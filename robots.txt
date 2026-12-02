@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yz28092000.github.io/sulamot/sitemap.xml
