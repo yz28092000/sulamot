@@ -2260,7 +2260,7 @@ function secUsers(sec) { return Object.keys(P).filter(function (id) { return !FO
 function secUsersA(sec) { return Object.keys(PA).filter(function (id) { return (PA[id].sec || "read") === sec; }); }
 function renderHome() {
   var nr = secUsers("read").length, nw = secUsers("write").length;
-  var h = (CFG.banner ? '<div class="adm-banner" role="status"><b>הודעה:</b> <span>' + esc(CFG.banner) + '</span></div>' : '') + '<section class="kwel">' + slmLogo("full") + '<span class="eyebrow">ברוכים הבאים לסולמאות</span><h1>על איזה סולם נעלה היום?</h1><p>בוחרים סולם ומתחילים לטפס, שלב אחר שלב. לכל סולם יש ספרייה, משחקים ודוח משלו, וכל אחד שומר את ההתקדמות שלו.</p><div class="nav-row kwel-act"><button class="btn primary" id="hreg">' + IC.plus + 'הרשמה</button><button class="btn" id="hintro">למסך הפתיחה</button>' + '' + '</div></section>' +
+  var h = (CFG.banner ? '<div class="adm-banner" role="status"><b>הודעה:</b> <span>' + esc(CFG.banner) + '</span></div>' : '') + '<section class="kwel">' + slmLogo("full") + '<span class="eyebrow">ברוכים הבאים לסולמאות</span><h1>על איזה סולם נעלה היום?</h1><p>בוחרים סולם ומתחילים לטפס, שלב אחר שלב. לכל סולם יש ספרייה, משחקים ודוח משלו, וכל אחד שומר את ההתקדמות שלו.</p><div class="nav-row kwel-act">' + (isRegistered() || ISOWN ? '' : '<button class="btn primary" id="hreg">' + IC.plus + 'הרשמה</button>') + '<button class="btn" id="hintro">למסך הפתיחה</button>' + '' + '</div></section>' +
     '<div class="doors">' +
     '<section class="door dr">' + ladderSvg("door-ldr", "rgba(255,255,255,.16)", "rgba(255,255,255,.12)", 8) + '<div class="mas" aria-hidden="true">' + ladderSvg("ldr", "#ffd24a", "#ffe9a0", 6) + '<span class="masc">' + owlSvg("cheer") + '</span></div><h2>סולם לקריאה</h2><ul class="plain"><li>' + ST.length + ' סיפורים בשלוש דרגות</li><li>הקראה, קריאה בקול ושאלות הבנה</li><li>' + Object.keys(GAMES).length + ' משחקים, ביניהם מירוץ, פיצרייה, מנוף ודייג</li><li>' + nr + ' קוראים</li></ul><button class="btn primary" id="hread">' + IC.play + 'עולים לסולם הקריאה</button></section>' +
     '<section class="door dw">' + ladderSvg("door-ldr", "rgba(255,255,255,.16)", "rgba(255,255,255,.12)", 8) + '<div class="mas" aria-hidden="true">' + ladderSvg("ldr", "#ffd24a", "#ffe9a0", 6) + '<span class="masc">' + bearSvg() + '</span></div><h2>סולם לכתיבה</h2><ul class="plain"><li>העתקה, הכתבה וכתיבה חופשית</li><li>בדיקת כתיב וכללי כתיבה</li><li>מחברת עם מצלמה, או לוח כתיבה</li><li>' + nw + ' כותבים</li></ul><button class="btn primary" id="hwrite">' + IC.play + 'עולים לסולם הכתיבה</button></section></div>';
@@ -2268,7 +2268,7 @@ function renderHome() {
   $("hread").addEventListener("click", function () { enterSec("read"); });
   $("hwrite").addEventListener("click", function () { enterSec("write"); });
   $("hintro").addEventListener("click", function () { go("intro"); });
-  $("hreg").addEventListener("click", function () { go("reg"); });
+  if ($("hreg")) $("hreg").addEventListener("click", function () { go("reg"); });
   if ($("hregs")) $("hregs").addEventListener("click", function () { go("admin"); });
 }
 var NAVH = [];
@@ -2304,6 +2304,7 @@ function render(keepScroll) {
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
   if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
+  var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
   if (V.view !== "read") micAbort();
   if (V.view !== "wsdo" && typeof wsMicAbort === "function") wsMicAbort();
