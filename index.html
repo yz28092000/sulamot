@@ -899,6 +899,7 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbmgrid > * { min-width: 0; }
 .sbmrows { display: grid; gap: 6px; max-height: 480px; overflow-y: auto; align-content: start; }
 .sf-links { display: none !important; }
+.org-badge:empty { display: none !important; }
 .sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
 @media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
@@ -2294,6 +2295,7 @@ function render(keepScroll) {
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
     if (V.view === "sbmsg" && (!SB.on || SB.ro)) V.view = "role";
+    sbFootLogos();
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
@@ -9799,7 +9801,7 @@ function renderSbAuth() {
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
   if (md !== "forgot") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
   if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
-  $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '<img src="' + SULAM + '" alt="סולם"></div><h1>' + t + '</h1>' +
+  $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
     (md === "up" ? '<p class="small">כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "כניסה", up: "יצירת חשבון", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
@@ -10171,6 +10173,17 @@ function sbAdmInv(A) {
   each("[data-sbivc]", function (b) { b.addEventListener("click", function () { var r = byId(b.getAttribute("data-sbivc")); if (r) { var m = sbInvMsg(r); copyText(m.body, $("sbcp")); var c = $("sbcp"); if (c) c.textContent = "הנוסח הועתק."; } }); });
   each("[data-sbivt]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivt"), r = byId(id); if (!r) return; upd(id, { sent_at: r.sent_at ? null : new Date().toISOString() }).then(function () { sbAdmInv(A); }, function () {}); }); });
   each("[data-sbivd]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivd"); SB.cli.from("invites").delete().eq("id", id).then(function (r) { if (r && r.error) return; I.rows = I.rows.filter(function (x) { return x.id !== id; }); sbAdmInv(A); }); }); });
+}
+
+/* ---------- the association's logo shows only inside an account, never on public screens ---------- */
+var SB_ORGLOGO = orgLogo;
+orgLogo = function (c) { return SB.on ? SB_ORGLOGO(c) : ""; };
+function sbFootLogos() {
+  var f = document.querySelector("#sitefoot .sf-logos"); if (!f) return;
+  if (f._img === undefined) f._img = f.querySelector('img[alt="סולם"]') || null;
+  if (!f._img) return;
+  if (!SB.on) { if (f._img.parentNode) f._img.remove(); }
+  else if (!f._img.parentNode) f.appendChild(f._img);
 }
 
 if (window.SB_CFG) sbStart(); else start();
