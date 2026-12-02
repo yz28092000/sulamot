@@ -5649,7 +5649,7 @@ function bindReg() {
     regSave(r).then(function (ok) { RG.last = r; RG.saved = ok; lsSet("slm_intro", "1"); regDone(); });
   });
 }
-function isRegistered() { return lsGet("slm_regd") === "1" || !!RG.dbReg; }
+function isRegistered() { if (window.SB_CFG && SB.on) return true; return lsGet("slm_regd") === "1" || !!RG.dbReg; }
 function adminIn() { if (ADM && ADM.inside) return true; try { return sessionStorage.getItem("slm_admin_in") === "1"; } catch (e) { return false; } }
 function gateOn() { if (window.SB_CFG) return false; return CFG.reqReg === true && !adminIn() && (ISOWN || !isRegistered()); }
 function regCheckDb() {
