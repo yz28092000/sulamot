@@ -1,0 +1,216 @@
+-- =====================================================================
+--  סולמאות · הגדרת Supabase
+--  מריצים את כל הקובץ פעם אחת: Supabase ← SQL Editor ← New query ← Run
+--  אפשר להריץ שוב בבטחה (הקובץ לא מוחק נתונים).
+--  מייל המנהל: yz28092000@gmail.com
+--  (אם תרצו מנהל אחר, מחליפים את הכתובת בפונקציה is_admin למטה,
+--   וגם בשורה ADMIN בתחילת קובץ התוכנה)
+-- =====================================================================
+
+-- ---------- 1. פרופיל לכל משתמש (נוצר אוטומטית בהרשמה) ----------
+create table if not exists public.profiles (
+  id          uuid primary key references auth.users (id) on delete cascade,
+  email       text not null,
+  full_name   text not null default '',
+  created_at  timestamptz not null default now(),
+  last_seen   timestamptz
+);
+
+-- ---------- 2. כל הנתונים של כל משתמש ----------
+-- כל שורה היא פריט אחד של המשתמש: תלמיד אחד עם כל ההיסטוריה שלו,
+-- הערכה, הגדרות הכיתה וכו'. המפתח k ייחודי לכל משתמש.
+create table if not exists public.user_data (
+  owner_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  k           text not null check (char_length(k) between 1 and 300),
+  v           jsonb not null,
+  updated_at  timestamptz not null default now(),
+  primary key (owner_id, k)
+);
+create index if not exists user_data_updated_idx on public.user_data (updated_at desc);
+
+-- ---------- 3. מי המנהל ----------
+-- המנהל מזוהה לפי המייל בטבלת המשתמשים של Supabase (לא לפי מה שהדפדפן שולח),
+-- ורק אחרי שהמייל אושר. כך אי אפשר "להתחזות" למנהל.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from auth.users u
+    where u.id = auth.uid()
+      and lower(u.email) = 'yz28092000@gmail.com'
+      and u.email_confirmed_at is not null
+  );
+$$;
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
+-- ---------- 4. יצירת פרופיל אוטומטית לכל נרשם חדש ----------
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, email, full_name)
+  values (new.id, new.email, coalesce(new.raw_user_meta_data ->> 'full_name', ''))
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+
+-- משתמשים שנרשמו לפני הרצת הקובץ מקבלים פרופיל עכשיו
+insert into public.profiles (id, email, full_name)
+select u.id, u.email, coalesce(u.raw_user_meta_data ->> 'full_name', '')
+from auth.users u
+on conflict (id) do nothing;
+
+-- ---------- 5. זמן עדכון אוטומטי ----------
+create or replace function public.touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+drop trigger if exists user_data_touch on public.user_data;
+create trigger user_data_touch
+  before insert or update on public.user_data
+  for each row execute function public.touch_updated_at();
+
+-- ---------- 6. אבטחה: Row Level Security ----------
+alter table public.profiles  enable row level security;
+alter table public.user_data enable row level security;
+
+-- מבקרים שלא נכנסו לא רואים ולא כותבים כלום
+revoke all on public.profiles  from anon;
+revoke all on public.user_data from anon;
+
+-- משתמש מחובר: מותר לו לעדכן בפרופיל רק את השם ואת זמן הכניסה האחרון (לא את המייל)
+revoke all on public.profiles from authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, last_seen) on public.profiles to authenticated;
+
+grant select, insert, update, delete on public.user_data to authenticated;
+
+-- מחיקה ויצירה מחדש של המדיניות, כדי שאפשר יהיה להריץ שוב
+drop policy if exists "profiles: read own, admin reads all" on public.profiles;
+drop policy if exists "profiles: update own"               on public.profiles;
+drop policy if exists "user_data: read own, admin reads all" on public.user_data;
+drop policy if exists "user_data: insert own"                on public.user_data;
+drop policy if exists "user_data: update own"                on public.user_data;
+drop policy if exists "user_data: delete own"                on public.user_data;
+
+-- פרופילים: כל אחד רואה רק את עצמו; המנהל רואה את כולם
+create policy "profiles: read own, admin reads all"
+  on public.profiles for select to authenticated
+  using (id = (select auth.uid()) or (select public.is_admin()));
+
+create policy "profiles: update own"
+  on public.profiles for update to authenticated
+  using (id = (select auth.uid()))
+  with check (id = (select auth.uid()));
+
+-- נתונים: כל אחד קורא וכותב רק את השורות שלו; המנהל קורא את כולן (בלי לשנות)
+create policy "user_data: read own, admin reads all"
+  on public.user_data for select to authenticated
+  using (owner_id = (select auth.uid()) or (select public.is_admin()));
+
+create policy "user_data: insert own"
+  on public.user_data for insert to authenticated
+  with check (owner_id = (select auth.uid()));
+
+create policy "user_data: update own"
+  on public.user_data for update to authenticated
+  using (owner_id = (select auth.uid()))
+  with check (owner_id = (select auth.uid()));
+
+create policy "user_data: delete own"
+  on public.user_data for delete to authenticated
+  using (owner_id = (select auth.uid()));
+
+-- ---------- 7. הודעות בין המנהל למורים ----------
+-- כל הודעה שייכת לשיחה של מורה אחד (owner_id). המורה רואה רק את השיחה שלו עם המנהל,
+-- והמנהל רואה את כל השיחות ויכול לכתוב לכולם.
+create table if not exists public.messages (
+  id          uuid primary key default gen_random_uuid(),
+  owner_id    uuid not null references auth.users (id) on delete cascade,
+  from_admin  boolean not null default false,
+  sender_id   uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  body        text not null check (char_length(body) between 1 and 2000),
+  created_at  timestamptz not null default now(),
+  read_at     timestamptz
+);
+create index if not exists messages_owner_idx on public.messages (owner_id, created_at);
+alter table public.messages enable row level security;
+revoke all on public.messages from anon;
+revoke all on public.messages from authenticated;
+grant select, delete on public.messages to authenticated;
+grant insert (owner_id, from_admin, sender_id, body) on public.messages to authenticated;
+grant update (read_at) on public.messages to authenticated;
+
+drop policy if exists "messages: read own conversation, admin reads all" on public.messages;
+drop policy if exists "messages: write"                                   on public.messages;
+drop policy if exists "messages: mark read"                               on public.messages;
+drop policy if exists "messages: admin deletes"                           on public.messages;
+
+create policy "messages: read own conversation, admin reads all"
+  on public.messages for select to authenticated
+  using (owner_id = (select auth.uid()) or (select public.is_admin()));
+
+-- מורה כותב רק בשיחה של עצמו; רק המנהל יכול לכתוב כ"מנהל"
+create policy "messages: write"
+  on public.messages for insert to authenticated
+  with check (
+    sender_id = (select auth.uid())
+    and ((not from_admin and owner_id = (select auth.uid()))
+         or (from_admin and (select public.is_admin())))
+  );
+
+-- סימון "נקרא": המורה מסמן הודעות מהמנהל, והמנהל מסמן הודעות מהמורים
+create policy "messages: mark read"
+  on public.messages for update to authenticated
+  using ((owner_id = (select auth.uid()) and from_admin) or ((select public.is_admin()) and not from_admin))
+  with check ((owner_id = (select auth.uid()) and from_admin) or ((select public.is_admin()) and not from_admin));
+
+create policy "messages: admin deletes"
+  on public.messages for delete to authenticated
+  using ((select public.is_admin()));
+
+-- ---------- 8. הזמנות: רשימת כתובות שהמנהל שולח להן את הקישור ----------
+create table if not exists public.invites (
+  id          uuid primary key default gen_random_uuid(),
+  email       text not null check (char_length(email) between 3 and 200),
+  name        text not null default '' check (char_length(name) <= 120),
+  sent_at     timestamptz,
+  created_at  timestamptz not null default now()
+);
+create unique index if not exists invites_email_uq on public.invites (lower(email));
+alter table public.invites enable row level security;
+revoke all on public.invites from anon;
+revoke all on public.invites from authenticated;
+grant select, insert, update, delete on public.invites to authenticated;
+drop policy if exists "invites: admin only" on public.invites;
+create policy "invites: admin only"
+  on public.invites for all to authenticated
+  using ((select public.is_admin()))
+  with check ((select public.is_admin()));
+
+-- =====================================================================
+--  סוף. בדיקה מהירה אחרי ההרצה (לא חובה):
+--  select tablename, rowsecurity from pg_tables where schemaname = 'public';
+--  ארבע הטבלאות (profiles, user_data, messages, invites) צריכות להופיע עם rowsecurity = true
+-- =====================================================================

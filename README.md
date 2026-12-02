@@ -1,6 +1,6 @@
 # סולמאות
 
-תוכנה ללימוד קריאה וכתיבה בעברית, עם חשבונות משתמשים (Supabase) ולוח ניהול.
+תוכנה ללימוד קריאה וכתיבה בעברית, עם חשבונות משתמשים (Supabase), לוח ניהול, הודעות בין המנהל למורים, הזמנות עם נוסח מוכן, והקלטת קריאה בקול (כרום).
 
 ## מבנה
 - `index.html` – התוכנה (קובץ אחד)
@@ -8,7 +8,7 @@
 - `supabase/supabase-setup.sql` – טבלאות והרשאות (RLS)
 
 ## התקנה
-1. **Supabase:** SQL Editor ← מדביקים את `supabase/supabase-setup.sql` ← Run (אפשר להריץ שוב).
+1. **Supabase:** SQL Editor ← מדביקים את `supabase/supabase-setup.sql` ← Run. אפשר ורצוי להריץ שוב אחרי כל עדכון של הקובץ; הנתונים נשמרים.
 2. **Authentication ← Providers ← Email:** משאירים **Confirm email** דלוק.
 3. **config.js:** ממלאים `url` ו־`anon` מ־Project Settings ← API.
 4. **GitHub Pages:** Settings ← Pages ← Source: **GitHub Actions**. כל push ל־`main` מפרסם אוטומטית.
