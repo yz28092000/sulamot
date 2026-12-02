@@ -889,6 +889,19 @@ body { background-image: radial-gradient(1100px 420px at 90% -120px, rgba(124, 7
 .sbro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fff6d6; color: #5a3a00; border-radius: 14px; padding: 8px 14px; }
 .sbtiles { margin: 12px 0; }
 tr.sbsel > td { background: #f3f0ff; }
+.sbbar .mbadge { margin-inline-start: 4px; }
+.sbthread { max-height: 360px; overflow-y: auto; display: grid; gap: 8px; padding: 6px 2px; align-content: start; }
+.sbm { border-radius: 14px; padding: 8px 12px; max-width: 88%; }
+.sbm-me { background: #e9e4ff; justify-self: start; } .sbm-they { background: #f1f1f1; justify-self: end; }
+.sbm-h { font-size: .8rem; color: #5b5675; } .sbm-t { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sbmform { display: grid; gap: 8px; margin-top: 10px; } .sbmform textarea { width: 100%; }
+.sbmgrid { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 12px; }
+.sbmgrid > * { min-width: 0; }
+.sbmrows { display: grid; gap: 6px; max-height: 480px; overflow-y: auto; align-content: start; }
+.sf-links { display: none !important; }
+.sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
+.sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
+@media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
 table.sbinner { margin: 6px 0; }
 .mailpanel h2 { margin-top: 0; }
 .mailpanel .btn svg { width: 20px; height: 20px; }
@@ -2188,9 +2201,10 @@ function renderHeader() {
     if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + esc(p.name.trim().charAt(0)) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' מפתחות') + '</span></span></div>';
   }
   else if (v !== "intro" && v !== "load") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
-  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="ltr">' + esc(SB.user.email || "") + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול</button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
+  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="ltr">' + esc(SB.user.email || "") + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול</button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
   $("hdr").innerHTML = h;
   if ($("sbout")) $("sbout").addEventListener("click", sbLogout);
+  if ($("sbmsgb")) $("sbmsgb").addEventListener("click", sbMsgOpen);
   if ($("sbadm")) $("sbadm").addEventListener("click", function () { SB.adm = null; go("sbadmin"); });
   var br = $("hdr").querySelector(".brand"); if (br && v !== "intro" && v !== "load") { br.classList.add("brandlink"); br.setAttribute("role", "button"); br.setAttribute("tabindex", "0"); br.setAttribute("aria-label", "חזרה למסך הבית"); br.addEventListener("click", goMain); br.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goMain(); } }); }
   Array.prototype.forEach.call($("hdr").querySelectorAll("[data-a]"), function (b) {
@@ -2279,15 +2293,16 @@ function render(keepScroll) {
     else if (SB.on && V.view === "sbauth") V.view = "role";
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
+    if (V.view === "sbmsg" && (!SB.on || SB.ro)) V.view = "role";
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbadmin: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
+  var NOCUR = { sbauth: 1, sbadmin: 1, sbmsg: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
   if (V.view !== "read") micAbort();
@@ -2314,6 +2329,7 @@ function render(keepScroll) {
   else if (v === "films") renderFilms();
   else if (v === "sbauth") renderSbAuth();
   else if (v === "sbadmin") renderSbAdmin();
+  else if (v === "sbmsg") renderSbMsg();
   else if (v === "worksheets") renderWSBank();
   else if (v === "wsdo") { if (WS.sheet && WS.pid === curId) renderWSDo(); else { V.view = "worksheets"; renderWSBank(); } }
   else if (v === "gplay") renderGPlay();
@@ -2868,7 +2884,7 @@ function micAbort() {
 }
 function micReset() { micAbort(); RD = micBlank(); }
 function micErr(code) {
-  if (code === "not_granted") return "לא ניתנה הרשאה להקלטה. אפשר לשנות זאת בתפריט ההרשאות של הדף, ואז לנסות שוב.";
+  if (code === "not_granted") return "לא ניתנה הרשאה למיקרופון. לוחצים על סמל המנעול שבשורת הכתובת, מאשרים את המיקרופון, ואז מנסים שוב.";
   if (code === "dismissed") return "בקשת האישור נסגרה. לחץ שוב כדי לנסות.";
   if (code === "unavailable") return "זיהוי דיבור בעברית אינו זמין כאן.";
   if (code === "rate_limited") return "יותר מדי בקשות. נסה שוב בעוד רגע.";
@@ -7598,7 +7614,7 @@ function wsItemHTML(it, gi) {
     }
     h += '</div>';
     if (!ch && !rec && !a.run) {
-      if (!DICT && !a.ms) h += '<p class="small">ההקלטה עם זיהוי טעויות פועלת בדפדפן כרום ובאפליקציית Claude למחשב. כאן מודדים זמן ומסמנים את הטעויות ידנית.</p>';
+      if (!DICT && !a.ms) h += '<p class="small">ההקלטה עם זיהוי טעויות פועלת בדפדפן כרום. כאן מודדים זמן ומסמנים את הטעויות ידנית.</p>';
       else if (DICT && !r) h += '<p class="small">בלחיצה הראשונה על ׳קוראים עם הקלטה׳ תופיע בקשה לאשר את המיקרופון. ההקלטה משמשת רק לזיהוי טעויות הקריאה, והקול עצמו לא נשמר.</p>';
     }
     if (WSM.err && WSM.eg === gi) h += '<p class="wsx wsxerr">' + esc(WSM.err) + '</p>';
@@ -9753,12 +9769,12 @@ function sbEnter(user) {
   sbLoad().then(function () {
     SB.on = true; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
     try { useStart(); } catch (e) {} try { cfgLoad(); } catch (e) {}
-    teacherIn(sbTeacher());
+    teacherIn(sbTeacher()); sbMsgPoll();
   }, function (e) { SB.msg = "לא הצלחתי לטעון את הנתונים מהשרת. בודקים את החיבור לאינטרנט ונכנסים שוב. (" + ((e && e.message) || "") + ")"; SB.cli.auth.signOut(); SB.user = null; V.view = "sbauth"; render(); });
 }
 function sbLogout() {
   var go2 = function () {
-    SB.on = false; SB.ro = false; SB.prev = null; SB.adm = null; sbClearLocal(); SB.last = {};
+    SB.on = false; SB.ro = false; SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "in"; SB.ok = "יצאת מהחשבון."; V.view = "sbauth"; render();
   };
@@ -9816,7 +9832,7 @@ function renderSbAuth() {
 /* ---------- admin dashboard: every account and every learner (read only) ---------- */
 function sbLast(p) { var t = p.created || 0; ["reads", "games", "writes", "atts", "ws", "att", "aloud"].forEach(function (f) { (p[f] || []).forEach(function (x) { if (x && x.t > t) t = x.t; }); }); return t; }
 function sbAdmLoad() {
-  SB.adm = { loading: true, users: [], learners: [], sel: null, q: "", err: "" }; renderSbAdmin();
+  SB.adm = { loading: true, users: [], learners: [], sel: null, q: "", err: "" }; if (!SB.admTab) SB.admTab = "acc"; renderSbAdmin();
   Promise.all([
     sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,created_at,last_seen").order("created_at"); }),
     sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); })
@@ -9830,9 +9846,11 @@ function renderSbAdmin() {
   if (!SB.admin) { go("role"); return; }
   if (!SB.adm) { sbAdmLoad(); return; }
   var A = SB.adm, m = $("main");
-  var h = '<div class="crumb"><span class="eyebrow">סולמאות</span><b>לוח ניהול</b></div><section class="card"><div class="adm-tools"><div><h1 style="margin:0">לוח ניהול</h1><p class="small">כל החשבונות וכל התלמידים. הנתונים מוצגים לקריאה בלבד.</p></div><div class="nav-row"><button class="btn sm" id="sbaref">רענון</button><button class="btn sm" id="sbacsv">' + IC.save + 'ייצוא לאקסל</button><span class="small" id="copied" role="status"></span></div></div></section>';
+  var h = '<div class="crumb"><span class="eyebrow">סולמאות</span><b>לוח ניהול</b></div><section class="card"><div class="adm-tools"><div><h1 style="margin:0">לוח ניהול</h1><p class="small">כל החשבונות וכל התלמידים. הנתונים מוצגים לקריאה בלבד.</p></div><div class="nav-row"><button class="btn sm" id="sbaref">רענון</button><button class="btn sm" id="sbacsv">' + IC.save + 'ייצוא לאקסל</button><button class="btn sm" id="sbamail">העתקת כל המיילים</button><span class="small" id="copied" role="status"></span></div></div></section>';
   if (A.loading) { m.innerHTML = h + '<section class="card"><p>טוען את הנתונים…</p></section>'; bindTop(); return; }
   if (A.err) { m.innerHTML = h + '<section class="card"><p class="sberr">לא הצלחתי לטעון: ' + esc(A.err) + '</p><p class="small">בודקים שהרצתם את קובץ ה־SQL, ושהמייל של המנהל אושר.</p></section>'; bindTop(); return; }
+  h += sbAdmTabs();
+  if (SB.admTab === "msg" || SB.admTab === "inv") { m.innerHTML = h + '<div id="sbtab"></div>'; bindTop(); if (SB.admTab === "msg") sbAdmMsg(A); else sbAdmInv(A); return; }
   var wk = Date.now() - 7 * 864e5, act = A.learners.filter(function (x) { return x.last >= wk; }).length, wsN = 0; A.learners.forEach(function (x) { wsN += (x.p.ws || []).length; });
   var byU = {}; A.learners.forEach(function (x) { (byU[x.owner] = byU[x.owner] || []).push(x); });
   h += '<section class="tiles sbtiles"><div class="tile"><span class="lab">חשבונות</span><b>' + A.users.length + '</b></div><div class="tile"><span class="lab">תלמידים</span><b>' + A.learners.length + '</b></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b></div><div class="tile"><span class="lab">דפי עבודה שהושלמו</span><b>' + wsN + '</b></div></section>';
@@ -9845,13 +9863,19 @@ function renderSbAdmin() {
   each("[data-sbu]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbu"); A.sel = A.sel === id ? null : id; renderSbAdmin(); }); });
   each("[data-sbv]", function (b) { b.addEventListener("click", function () { var x = A.learners.filter(function (y) { return y.k === b.getAttribute("data-sbv") && y.owner === b.getAttribute("data-sbo"); })[0]; if (x) sbView(x); }); });
   function bindTop() {
-    $("sbaref").addEventListener("click", sbAdmLoad);
+    each("[data-sbt]", function (b) { b.addEventListener("click", function () { SB.admTab = b.getAttribute("data-sbt"); renderSbAdmin(); }); });
+    $("sbaref").addEventListener("click", function () { if (A.m) A.m.rows = null; if (A.inv) A.inv.rows = null; sbAdmLoad(); sbMsgPoll(); });
+    $("sbamail").addEventListener("click", function () { copyText(A.users.map(function (u) { return u.email; }).join(", "), $("copied")); var c = $("copied"); if (c) c.textContent = "כל הכתובות הועתקו."; });
     $("sbacsv").addEventListener("click", function () {
       var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }, em = {}; A.users.forEach(function (u) { em[u.id] = u; });
       var rows = [["חשבון", "אימייל", "תלמיד", "סולם", "דרגה", "פעילות אחרונה", "קריאות", "משחקים", "תרגילי כתיבה", "דפי עבודה", "ממוצע דפי עבודה"]].concat(A.learners.map(function (x) { var u = em[x.owner] || {}, ws = x.p.ws || []; return [u.full_name, u.email, x.p.name, x.p.sec === "write" ? "כתיבה" : "קריאה", x.p.level, x.last ? new Date(x.last).toLocaleDateString("he-IL") : "", (x.p.reads || []).length, (x.p.games || []).length, (x.p.writes || []).length, ws.length, ws.length ? Math.round(avg(ws.map(function (w) { return w.sc; }))) + "%" : ""]; }));
       saveFile("סולמאות-כל-התלמידים-" + new Date().toISOString().slice(0, 10) + ".csv", "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"));
     });
   }
+}
+function sbAdmTabs() {
+  var T = [["acc", "חשבונות ותלמידים"], ["msg", "הודעות"], ["inv", "הזמנות"]];
+  return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
 }
 function sbLearnersHTML(L) {
   L = L.slice().sort(function (a, b) { return b.last - a.last; });
@@ -9892,6 +9916,8 @@ function sbStart() {
     $("main").innerHTML = '<section class="card"><h1>חסרים פרטי החיבור ל־Supabase</h1><p>בתחילת הקובץ ממלאים את SUPABASE_URL ואת SUPABASE_ANON_KEY (מ־Supabase: Project Settings ← API), שומרים ומרעננים את הדף.</p></section>'; return;
   }
   sbHook();
+  try { var dd = sbMakeDict(); if (dd) { DICT = dd; micInit(); } } catch (e) {}
+  setInterval(sbMsgPoll, 60000);
   SB.cli = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   SB.cli.auth.onAuthStateChange(function (ev, session) {
     if (ev === "PASSWORD_RECOVERY") { SB.mode = "reset"; SB.msg = ""; SB.ok = ""; SB.user = session && session.user; V.view = "sbauth"; render(); }
@@ -9900,6 +9926,250 @@ function sbStart() {
     var s = r && r.data && r.data.session;
     if (s && SB.mode !== "reset") sbEnter(s.user); else if (SB.mode !== "reset") { V.view = "sbauth"; render(); }
   }, function () { V.view = "sbauth"; render(); });
+}
+
+/* =====================================================================
+   תוספות לגרסת Supabase:
+   1. הקלטת קול בתרגילי שטף (זיהוי דיבור של הדפדפן, כרום)
+   2. הודעות בין המנהל למורים
+   3. הזמנות: רשימת כתובות ונוסח מוכן לשליחה
+   ===================================================================== */
+
+/* ---------- 1. voice: the browser's speech recognition, same interface as the dictation capability ---------- */
+function sbMakeDict() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  var hp = [], hf = [], hs = [], rec = null, on = false, stopping = false, listening = false, settled = false, fatal = "", restarts = 0, t0 = 0, doneFn = null, rejFn = null, resFn = null, guard = null;
+  function em(a, e) { a.forEach(function (f) { try { f(e); } catch (x) {} }); }
+  function attach(r) {
+    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    r.onstart = function () {
+      if (!settled) { settled = true; if (resFn) resFn(); }
+      if (!listening) { listening = true; em(hs, { state: "listening" }); }
+    };
+    r.onresult = function (ev) {
+      var part = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i], t = res[0] ? res[0].transcript : "";
+        if (res.isFinal) { if (String(t).trim()) em(hf, { text: t }); } else part += t;
+      }
+      em(hp, { text: part });
+    };
+    r.onerror = function (ev) {
+      var c = ev && ev.error;
+      if (c === "not-allowed" || c === "service-not-allowed") fatal = "not_granted";
+      else if (c !== "no-speech" && c !== "aborted") fatal = "upstream_error";
+    };
+    r.onend = function () {
+      if (rec !== r) return;
+      if (on && !stopping && !fatal && settled && restarts < 40) {
+        restarts++;
+        try { rec = new SR(); attach(rec); rec.start(); return; } catch (e) {}
+      }
+      finish();
+    };
+  }
+  function finish() {
+    if (!on) return;
+    on = false; clearTimeout(guard);
+    var was = listening; listening = false;
+    if (!settled) { settled = true; if (rejFn) rejFn({ code: fatal || "unavailable" }); }
+    else if (was) em(hs, { state: "idle", reason: fatal || "stopped" });
+    else em(hs, { state: "idle", reason: fatal || "stopped" });
+    var d = doneFn; doneFn = null; if (d) d();
+  }
+  return {
+    onPartial: function (f) { hp.push(f); },
+    onFinal: function (f) { hf.push(f); },
+    onState: function (f) { hs.push(f); },
+    start: function () {
+      return new Promise(function (res, rej) {
+        if (on) { rej({ code: "busy" }); return; }
+        on = true; stopping = false; listening = false; settled = false; fatal = ""; restarts = 0; t0 = Date.now(); resFn = res; rejFn = rej; doneFn = null;
+        try { rec = new SR(); attach(rec); rec.start(); }
+        catch (e) { on = false; rej({ code: "unavailable" }); return; }
+        guard = setTimeout(function () { if (on && !settled) { fatal = fatal || "dismissed"; try { rec.abort(); } catch (e) {} finish(); } }, 20000);
+      });
+    },
+    stop: function () {
+      return new Promise(function (res) {
+        if (!on) { res(); return; }
+        stopping = true; em(hs, { state: "finishing" });
+        var prev = doneFn; doneFn = function () { if (prev) prev(); res(); };
+        try { rec.stop(); } catch (e) { finish(); return; }
+        setTimeout(function () { if (on) finish(); }, 4000);
+      });
+    }
+  };
+}
+
+/* ---------- 2. messages between the admin and the teachers ---------- */
+var SBM = { rows: null, note: "" };
+function sbBadge(n) {
+  SB.unread = n || 0; ["sbmb", "sbmb2"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.unread || ""; b.hidden = !SB.unread; } });
+}
+function sbMsgPoll() {
+  if (!SB.on || SB.ro || !SB.cli || !SB.user) return;
+  var q = SB.cli.from("messages").select("id", { count: "exact", head: true }).is("read_at", null);
+  q = SB.admin ? q.eq("from_admin", false) : q.eq("owner_id", SB.user.id).eq("from_admin", true);
+  q.then(function (r) { if (r && !r.error) sbBadge(r.count || 0); }, function () {});
+}
+function sbMsgOpen() {
+  if (SB.admin) { SB.admTab = "msg"; go("sbadmin"); } else go("sbmsg");
+}
+function sbWhen(t) { try { return new Date(t).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return ""; } }
+function sbThreadHTML(rows, adminView, canDel) {
+  if (!rows.length) return '<p class="small">עוד אין הודעות בשיחה הזו.</p>';
+  return rows.map(function (m) {
+    var mine = adminView ? m.from_admin : !m.from_admin;
+    var who = m.from_admin ? "המנהל" : (adminView ? "המורה" : "אני");
+    return '<div class="sbm ' + (mine ? "sbm-me" : "sbm-they") + '"><div class="sbm-h"><b>' + esc(who) + '</b> · ' + esc(sbWhen(m.created_at)) + (canDel ? ' <button class="linkbtn" data-sbmdel="' + esc(m.id) + '">מחיקה</button>' : '') + '</div><div class="sbm-t">' + esc(m.body) + '</div></div>';
+  }).join("");
+}
+function sbMsgFetch(ownerId) {
+  return sbAll(function () { var q = SB.cli.from("messages").select("id,owner_id,from_admin,body,created_at,read_at"); if (ownerId) q = q.eq("owner_id", ownerId); return q.order("created_at", { ascending: true }); });
+}
+function sbMarkRead(ownerId, fromAdmin) {
+  return SB.cli.from("messages").update({ read_at: new Date().toISOString() }).eq("owner_id", ownerId).eq("from_admin", fromAdmin).is("read_at", null).then(function () { sbMsgPoll(); }, function () {});
+}
+function renderSbMsg() {
+  var m = $("main");
+  m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="small">כאן כותבים למנהל האתר ורואים את תשובותיו.</p><div id="sbthread" class="sbthread" role="log">טוען…</div>' +
+    '<form id="sbmform" class="sbmform"><label class="field"><span>הודעה חדשה</span><textarea id="sbmtx" rows="3" maxlength="2000" required></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbmgo">שליחה</button><span class="small" id="sbmnote" role="status"></span></div></form></section>';
+  function show() {
+    sbMsgFetch(SB.user.id).then(function (rows) {
+      if (V.view !== "sbmsg") return;
+      var th = $("sbthread"); if (!th) return; th.innerHTML = sbThreadHTML(rows, false, false); th.scrollTop = th.scrollHeight;
+      if (rows.some(function (x) { return x.from_admin && !x.read_at; })) sbMarkRead(SB.user.id, true);
+    }, function (e) { var th = $("sbthread"); if (th) th.innerHTML = '<p class="sberr">לא הצלחתי לטעון את ההודעות. בודקים שהרצתם את קובץ ה־SQL המעודכן. (' + esc((e && e.message) || "") + ')</p>'; });
+  }
+  show();
+  $("sbmform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var tx = $("sbmtx").value.trim(); if (!tx) return;
+    var btn = $("sbmgo"); btn.disabled = true; $("sbmnote").textContent = "שולח…";
+    SB.cli.from("messages").insert({ owner_id: SB.user.id, from_admin: false, body: tx }).then(function (r) {
+      btn.disabled = false;
+      if (r && r.error) { $("sbmnote").textContent = "השליחה נכשלה: " + (r.error.message || ""); return; }
+      $("sbmtx").value = ""; $("sbmnote").textContent = "ההודעה נשלחה."; show();
+    }, function () { btn.disabled = false; $("sbmnote").textContent = "השליחה נכשלה."; });
+  });
+}
+/* admin: the messages tab */
+function sbAdmMsg(A) {
+  var host = $("sbtab"); if (!host) return;
+  var M = A.m = A.m || { rows: null, sel: null, bc: false, bcOk: false, note: "" };
+  if (!M.rows) {
+    host.innerHTML = '<section class="card"><p>טוען הודעות…</p></section>';
+    sbMsgFetch(null).then(function (rows) { M.rows = rows; if (V.view === "sbadmin" && SB.admTab === "msg") sbAdmMsg(A); }, function (e) { host.innerHTML = '<section class="card"><p class="sberr">לא הצלחתי לטעון את ההודעות. בודקים שהרצתם את קובץ ה־SQL המעודכן. (' + esc((e && e.message) || "") + ')</p></section>'; });
+    return;
+  }
+  var by = {}; M.rows.forEach(function (r) { (by[r.owner_id] = by[r.owner_id] || []).push(r); });
+  var admId = SB.user.id;
+  var list = A.users.filter(function (u) { return u.id !== admId; }).map(function (u) {
+    var L = by[u.id] || [], last = L.length ? L[L.length - 1].created_at : "", un = L.filter(function (x) { return !x.from_admin && !x.read_at; }).length;
+    return { u: u, L: L, last: last, un: un };
+  }).sort(function (a, b) { return (b.un - a.un) || String(b.last).localeCompare(String(a.last)) || String(a.u.email).localeCompare(String(b.u.email)); });
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הודעות</h2><p class="small">שיחה עם כל מורה, והודעה אחת לכל המורים.</p></div><div class="nav-row"><button class="btn sm" id="sbmref">רענון</button><button class="btn sm primary" id="sbmbc">' + (M.bc ? "סגירה" : "הודעה לכולם") + '</button></div></div>';
+  if (M.bc) h += '<form id="sbbcf" class="sbmform"><label class="field"><span>הודעה לכל המורים (' + list.length + ' חשבונות)</span><textarea id="sbbctx" rows="3" maxlength="2000" required></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbbcgo">שליחה לכולם</button><span class="small" id="sbbcn" role="status">' + esc(M.note || "") + '</span></div></form>';
+  h += '</section><section class="sbmgrid"><div class="card sbmlist"><div class="sbmrows">' + (list.length ? list.map(function (x) {
+    return '<button class="sbmrow' + (M.sel === x.u.id ? " on" : "") + '" data-sbmo="' + esc(x.u.id) + '"><span><b>' + esc(x.u.full_name || x.u.email) + '</b><span class="small" dir="ltr"> ' + esc(x.u.email) + '</span></span>' + (x.un ? '<span class="mbadge">' + x.un + '</span>' : (x.L.length ? '<span class="small">' + x.L.length + '</span>' : '')) + '</button>';
+  }).join("") : '<p class="small">אין חשבונות נוספים.</p>') + '</div></div><div class="card sbmthread">';
+  var sel = list.filter(function (x) { return x.u.id === M.sel; })[0];
+  if (!sel) h += '<p class="small">בוחרים מורה מהרשימה כדי לראות את השיחה ולענות.</p>';
+  else h += '<h3 style="margin-top:0">' + esc(sel.u.full_name || sel.u.email) + '</h3><div class="sbthread" id="sbathread">' + sbThreadHTML(sel.L, true, true) + '</div><form id="sbrf" class="sbmform"><label class="field"><span>תשובה</span><textarea id="sbrtx" rows="3" maxlength="2000" required></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbrgo">שליחה</button><span class="small" id="sbrn" role="status"></span></div></form>';
+  h += '</div></section>';
+  host.innerHTML = h;
+  var th = $("sbathread"); if (th) th.scrollTop = th.scrollHeight;
+  $("sbmref").addEventListener("click", function () { M.rows = null; sbAdmMsg(A); sbMsgPoll(); });
+  $("sbmbc").addEventListener("click", function () { M.bc = !M.bc; M.note = ""; sbAdmMsg(A); });
+  each("[data-sbmo]", function (b) { b.addEventListener("click", function () {
+    M.sel = b.getAttribute("data-sbmo");
+    var unread = (by[M.sel] || []).some(function (x) { return !x.from_admin && !x.read_at; });
+    if (unread) { (by[M.sel] || []).forEach(function (x) { if (!x.from_admin) x.read_at = x.read_at || new Date().toISOString(); }); sbMarkRead(M.sel, false); }
+    sbAdmMsg(A);
+  }); });
+  each("[data-sbmdel]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-sbmdel");
+    SB.cli.from("messages").delete().eq("id", id).then(function (r) { if (r && r.error) return; M.rows = M.rows.filter(function (x) { return x.id !== id; }); sbAdmMsg(A); sbMsgPoll(); });
+  }); });
+  if ($("sbrf")) $("sbrf").addEventListener("submit", function (e) {
+    e.preventDefault(); var tx = $("sbrtx").value.trim(); if (!tx) return;
+    var btn = $("sbrgo"); btn.disabled = true; $("sbrn").textContent = "שולח…";
+    SB.cli.from("messages").insert({ owner_id: M.sel, from_admin: true, sender_id: SB.user.id, body: tx }).then(function (r) {
+      btn.disabled = false; if (r && r.error) { $("sbrn").textContent = "השליחה נכשלה: " + (r.error.message || ""); return; }
+      M.rows = null; sbAdmMsg(A);
+    }, function () { btn.disabled = false; $("sbrn").textContent = "השליחה נכשלה."; });
+  });
+  if ($("sbbcf")) $("sbbcf").addEventListener("submit", function (e) {
+    e.preventDefault(); var tx = $("sbbctx").value.trim(); if (!tx) return;
+    var btn = $("sbbcgo"); btn.disabled = true; $("sbbcn").textContent = "שולח…";
+    var rows = list.map(function (x) { return { owner_id: x.u.id, from_admin: true, sender_id: SB.user.id, body: tx }; }), chain = Promise.resolve();
+    for (var i = 0; i < rows.length; i += 100) (function (part) { chain = chain.then(function () { return SB.cli.from("messages").insert(part).then(function (r) { if (r && r.error) throw r.error; }); }); })(rows.slice(i, i + 100));
+    chain.then(function () { M.note = "נשלחה ל־" + rows.length + " חשבונות."; M.bc = false; M.rows = null; sbAdmMsg(A); }, function (er) { btn.disabled = false; $("sbbcn").textContent = "השליחה נכשלה: " + ((er && er.message) || ""); });
+  });
+}
+
+/* ---------- 3. invitations: addresses plus a ready message with the link ---------- */
+var SBINV = { su: "שמחים שבחרתם בנו! הקישור שלך לסולמאות", body: "שלום {שם},\n\nשמחים שבחרתם בנו! ברוכים הבאים לסולמאות, התוכנה שעולים בה שלב אחר שלב בקריאה ובכתיבה.\n\nמצפות לכם שעות של הנאה ולמידה: סיפורים מרתקים, משחקים צבעוניים, סרטים ודפי עבודה שמותאמים בדיוק לרמה שלכם.\n\nהקישור לתוכנה:\n{קישור}\n\nבהצלחה ובהנאה!\nיצחק זלוטניק\nהוראה מותאמת לחינוך המיוחד\n053-7338267 · " + (window.SB_CFG ? SB_CFG.admin : "") };
+function sbAppLink() { return location.origin + location.pathname; }
+function sbInvTpl() { var t = {}; try { t = JSON.parse(lsGet("sb_invtpl") || "{}") || {}; } catch (e) {} return { su: t.su || SBINV.su, body: t.body || SBINV.body }; }
+function sbInvMsg(r) {
+  var t = sbInvTpl(), nm = (r.name || "").trim();
+  return { su: t.su, body: t.body.replace(/\{שם\}/g, nm).replace(/שלום ,/g, "שלום,").replace(/\{קישור\}/g, sbAppLink()) };
+}
+function sbParseInv(txt) {
+  var out = [], seen = {};
+  String(txt || "").split(/\r?\n|;/).forEach(function (line) {
+    var rx = /[^\s@,<>()"']+@[^\s@,<>()"']+\.[^\s@,<>()"']+/g, ms = line.match(rx);
+    if (!ms) return;
+    var nm = line.replace(rx, " ").replace(/[<>(),"']/g, " ").replace(/\s+/g, " ").trim();
+    ms.forEach(function (em, i) { var k = em.toLowerCase(); if (seen[k]) return; seen[k] = 1; out.push({ email: em, name: ms.length === 1 ? nm : "" }); });
+  });
+  return out;
+}
+function sbAdmInv(A) {
+  var host = $("sbtab"); if (!host) return;
+  var I = A.inv = A.inv || { rows: null, note: "", edit: false };
+  if (!I.rows) {
+    host.innerHTML = '<section class="card"><p>טוען…</p></section>';
+    sbAll(function () { return SB.cli.from("invites").select("id,email,name,sent_at,created_at").order("created_at", { ascending: true }); }).then(function (rows) { I.rows = rows; if (V.view === "sbadmin" && SB.admTab === "inv") sbAdmInv(A); }, function (e) { host.innerHTML = '<section class="card"><p class="sberr">לא הצלחתי לטעון את ההזמנות. בודקים שהרצתם את קובץ ה־SQL המעודכן. (' + esc((e && e.message) || "") + ')</p></section>'; });
+    return;
+  }
+  var t = sbInvTpl(), notSent = I.rows.filter(function (r) { return !r.sent_at; });
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הזמנות</h2><p class="small">מוסיפים כתובות מייל, ולכל כתובת מקבלים נוסח מוכן עם הקישור לאתר. הכפתור ׳פתיחה ב־Gmail׳ פותח הודעה מוכנה, ואתם רק לוחצים שליחה.</p></div><div class="nav-row"><button class="btn sm" id="sbivt">' + (I.edit ? "סגירת הנוסח" : "עריכת הנוסח") + '</button></div></div>';
+  if (I.edit) h += '<div class="sbmform"><label class="field"><span>נושא</span><input id="sbivsu" value="' + esc(t.su) + '"></label><label class="field"><span>הנוסח. ׳{שם}׳ יוחלף בשם, ׳{קישור}׳ בקישור לאתר</span><textarea id="sbivbd" rows="9" class="wta">' + esc(t.body) + '</textarea></label><div class="nav-row"><button class="btn primary sm" id="sbivsv">שמירת הנוסח</button><button class="btn sm quiet" id="sbivrs">חזרה לנוסח המקורי</button></div></div>';
+  h += '<form id="sbinvf" class="sbmform"><label class="field"><span>כתובות להוספה (אחת בכל שורה, אפשר לכתוב שם לפני הכתובת)</span><textarea id="sbinvtx" rows="3" placeholder="רחל כהן rachel@example.com"></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbinvgo">הוספה לרשימה</button><span class="small" id="sbinvn" role="status">' + esc(I.note || "") + '</span></div></form></section>';
+  h += '<section class="card"><div class="adm-tools"><b>' + I.rows.length + ' כתובות · ' + notSent.length + ' עוד לא נשלח</b><div class="nav-row"><button class="btn sm" id="sbinvcp"' + (notSent.length ? "" : " disabled") + '>העתקת כתובות שלא נשלחו</button><span class="small" id="sbcp" role="status"></span></div></div>';
+  h += I.rows.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>מצב</th><th></th></tr></thead><tbody>' + I.rows.map(function (r) {
+    var m = sbInvMsg(r);
+    return '<tr><td>' + esc(r.name || "—") + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + (r.sent_at ? 'נשלח ' + esc(new Date(r.sent_at).toLocaleDateString("he-IL")) : 'לא נשלח') + '</td><td><a class="btn sm' + (r.sent_at ? " quiet" : " primary") + '" target="_blank" rel="noopener" data-sbivs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, m.su, m.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "פתיחה ב־Gmail") + '</a> <button class="btn sm quiet" data-sbivc="' + esc(r.id) + '">העתקת נוסח</button> <button class="btn sm quiet" data-sbivt="' + esc(r.id) + '">' + (r.sent_at ? "סימון כלא נשלח" : "סימון כנשלח") + '</button> <button class="btn sm quiet" data-sbivd="' + esc(r.id) + '">מחיקה</button></td></tr>';
+  }).join("") + '</tbody></table></div>' : '<p class="small">עוד לא נוספו כתובות.</p>';
+  h += '</section>';
+  host.innerHTML = h;
+  function byId(id) { return I.rows.filter(function (r) { return r.id === id; })[0]; }
+  function upd(id, o) { return SB.cli.from("invites").update(o).eq("id", id).then(function (r) { if (r && r.error) throw r.error; var x = byId(id); if (x) Object.assign(x, o); }); }
+  $("sbivt").addEventListener("click", function () { I.edit = !I.edit; sbAdmInv(A); });
+  if ($("sbivsv")) {
+    $("sbivsv").addEventListener("click", function () { lsSet("sb_invtpl", JSON.stringify({ su: $("sbivsu").value.trim() || SBINV.su, body: $("sbivbd").value.trim() || SBINV.body })); I.edit = false; I.note = "הנוסח נשמר."; sbAdmInv(A); });
+    $("sbivrs").addEventListener("click", function () { lsSet("sb_invtpl", "{}"); I.edit = false; I.note = "חזר הנוסח המקורי."; sbAdmInv(A); });
+  }
+  $("sbinvf").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var found = sbParseInv($("sbinvtx").value), have = {}; I.rows.forEach(function (r) { have[r.email.toLowerCase()] = 1; });
+    var fresh = found.filter(function (x) { return !have[x.email.toLowerCase()]; });
+    if (!found.length) { $("sbinvn").textContent = "לא נמצאו כתובות מייל בטקסט."; return; }
+    if (!fresh.length) { $("sbinvn").textContent = "כל הכתובות כבר ברשימה."; return; }
+    var btn = $("sbinvgo"); btn.disabled = true; $("sbinvn").textContent = "מוסיף…";
+    SB.cli.from("invites").insert(fresh.map(function (x) { return { email: x.email, name: x.name }; })).then(function (r) {
+      btn.disabled = false; if (r && r.error) { $("sbinvn").textContent = "ההוספה נכשלה: " + (r.error.message || ""); return; }
+      I.rows = null; I.note = "נוספו " + fresh.length + " כתובות" + (found.length > fresh.length ? " (" + (found.length - fresh.length) + " כבר היו ברשימה)" : "") + "."; sbAdmInv(A);
+    }, function () { btn.disabled = false; $("sbinvn").textContent = "ההוספה נכשלה."; });
+  });
+  $("sbinvcp").addEventListener("click", function () { copyText(notSent.map(function (r) { return r.email; }).join(", "), $("sbcp")); var c = $("sbcp"); if (c) c.textContent = "הכתובות הועתקו."; });
+  each("[data-sbivs]", function (a) { a.addEventListener("click", function () { var id = a.getAttribute("data-sbivs"), r = byId(id); if (r && !r.sent_at) setTimeout(function () { upd(id, { sent_at: new Date().toISOString() }).then(function () { if (SB.admTab === "inv") sbAdmInv(A); }, function () {}); }, 600); }); });
+  each("[data-sbivc]", function (b) { b.addEventListener("click", function () { var r = byId(b.getAttribute("data-sbivc")); if (r) { var m = sbInvMsg(r); copyText(m.body, $("sbcp")); var c = $("sbcp"); if (c) c.textContent = "הנוסח הועתק."; } }); });
+  each("[data-sbivt]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivt"), r = byId(id); if (!r) return; upd(id, { sent_at: r.sent_at ? null : new Date().toISOString() }).then(function () { sbAdmInv(A); }, function () {}); }); });
+  each("[data-sbivd]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivd"); SB.cli.from("invites").delete().eq("id", id).then(function (r) { if (r && r.error) return; I.rows = I.rows.filter(function (x) { return x.id !== id; }); sbAdmInv(A); }); }); });
 }
 
 if (window.SB_CFG) sbStart(); else start();
