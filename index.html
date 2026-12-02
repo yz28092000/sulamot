@@ -5589,10 +5589,10 @@ function renderIntro() {
     '<h2 class="isec rv">איך עולים בסולם</h2><p class="isub rv">ארבע מעלות, וכל אחת בונה על הקודמת.</p>' +
     '<section class="isteps"><span class="isteps-rail" aria-hidden="true"></span>' + STEPS.map(function (s, i) { return '<div class="istep rv" style="--d:' + i * 180 + 'ms"><span class="istep-n">' + (i + 1) + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'; }).join("") + '</section>' +
     '<section class="card intro-aud rv"><div class="iaud-l">' + ladderSvg("iaud-ldr", "#e0a100", "#ffd24a", 6) + '</div><div><h2>למי סולמאות מתאימה?</h2><ul class="iaud">' + AUD.map(function (a, i) { return '<li class="rv rv-side" style="--d:' + (200 + i * 120) + 'ms">' + a + '</li>'; }).join("") + '</ul></div></section>' +
-    '<section class="card intro-reg intro-join rv"><div><h2>רוצים להצטרף?</h2><p>נרשמים עם שם ואימייל, ומקבלים למייל קישור לתוכנה.</p></div><button class="btn primary lg" id="igoreg2">' + IC.plus + 'להרשמה</button></section>' +
+    (isRegistered() || ISOWN || introSeen() ? '' : '<section class="card intro-reg intro-join rv"><div><h2>רוצים להצטרף?</h2><p>נרשמים עם שם ואימייל, ומקבלים למייל קישור לתוכנה.</p></div><button class="btn primary lg" id="igoreg2">' + IC.plus + 'להרשמה</button></section>') +
     '<section class="card intro-enter rv"><div class="ie-l">' + ladderSvg("ie-ldr", "#ffd24a", "#ffe9a0", 6) + '</div><div class="ie-t"><h2>כניסה לתוכנה</h2><p>' + (gateOn() ? 'הכניסה לתוכנה פתוחה לנרשמים בלבד. נרשמים, ואז נכנסים.' : 'בוחרים סולם לקריאה או סולם לכתיבה, ומתחילים לטפס שלב אחר שלב.') + '</p></div><button class="btn primary lg" id="ienter">' + (gateOn() ? IC.plus + 'הרשמה וכניסה' : IC.play + 'כניסה לתוכנה') + '</button>' + (gateOn() && ISOWN ? '<p class="small ie-own">כך רואה את המסך מבקר שלא נרשם. כבעל התוכנה, נכנסים דרך ׳כניסת מנהל׳ בתחתית הדף.</p>' : '') + '</section></div>';
   $("main").innerHTML = h;
-  $("igoreg2").addEventListener("click", function () { go("reg"); });
+  if ($("igoreg2")) $("igoreg2").addEventListener("click", function () { go("reg"); });
   $("ienter").addEventListener("click", function () { if (gateOn()) { go("reg"); return; } lsSet("slm_intro", "1"); go("home"); });
   introReveal();
 }
