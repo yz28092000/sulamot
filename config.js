@@ -4,6 +4,6 @@
    לעולם לא לשים כאן את מפתח service_role. */
 window.SB_CFG = {
   url: "https://uxqbgveeenxwybontxpv.supabase.co",
-  anon: "sb_publishable_4rABwuUplEubur-4pdm1-Q_BmBDueQg",
+  anon: ""sb_publishable_4rABwuUplEubur-4pdm1-Q_BmBDueQg"",
   admin: "yz28092000@gmail.com"
 };
