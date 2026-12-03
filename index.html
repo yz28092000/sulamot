@@ -984,6 +984,7 @@ td.sbidle { color: #b42318; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
 @media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
 table.sbinner { margin: 6px 0; }
+.namehint { font-weight: 400; font-size: .8rem; color: var(--muted, #5b6781); }
 .mailpanel h2 { margin-top: 0; }
 .mailpanel .btn svg { width: 20px; height: 20px; }
 .mailpanel .nav-row { align-items: center; }
@@ -2466,7 +2467,7 @@ function renderPicker() {
   } else {
     h += '<p>עוד אין משתמשים בכניסה הזאת. אפשר ליצור את הראשון כאן.</p>';
   }
-  h += '</div><div class="card"><h2>משתמש חדש</h2><div class="field"><label for="nm">שם או כינוי</label><input id="nm" maxlength="24" autocomplete="off"></div>' +
+  h += '</div><div class="card"><h2>משתמש חדש</h2><div class="field"><label for="nm">שם או כינוי <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה)</small></label><input id="nm" maxlength="24" autocomplete="off" placeholder="נועה כ."></div>' +
     '<div class="field"><span>דרגה להתחלה</span><div class="row">' + LEVELS.map(function (L) { return '<button class="chip" data-nl="' + L.n + '" aria-pressed="' + (V.newLvl === L.n) + '">' + L.n + ' · ' + L.name + '</button>'; }).join("") + '</div></div>' +
     '<p class="small">אפשר לשנות דרגה בכל שלב. אם לא בטוחים, מתחילים בדרגה 1.</p>' +
     '<div class="nav-row"><span class="sp"></span><button class="btn primary" id="mk">יצירת משתמש</button></div></div></div>';
@@ -8422,7 +8423,7 @@ function tStu() {
   function av(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) + "%" : "—"; }
   var a = TD.add, h = '<section class="tiles tdtiles"><div class="tile"><span class="lab">תלמידים</span><b>' + ids.length + '</b><span class="sub">' + ids.filter(function (id) { return P[id].sec !== "write"; }).length + ' בקריאה · ' + ids.filter(function (id) { return P[id].sec === "write"; }).length + ' בכתיבה</span></div>' +
     '<div class="tile"><span class="lab">פעילים ב־30 יום</span><b>' + act + '</b><span class="sub">מתוך ' + ids.length + '</span></div><div class="tile"><span class="lab">הבנה בניסיון ראשון</span><b>' + av(fts) + '</b><span class="sub">ממוצע הכיתה</span></div><div class="tile"><span class="lab">דיוק בכתיבה</span><b>' + av(was) + '</b><span class="sub">ממוצע הכיתה</span></div></section>';
-  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate><label class="field"><span>שם התלמיד</span><input id="tdn" autocomplete="off" maxlength="40"></label>' +
+  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate><label class="field"><span>שם התלמיד <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה, למשל ״נועה כ.״)</small></span><input id="tdn" autocomplete="off" maxlength="40" placeholder="נועה כ."></label>' +
     '<div class="row"><span>סולם</span><button type="button" class="chip" data-tds="read" aria-pressed="' + (a.sec === "read") + '">קריאה</button><button type="button" class="chip" data-tds="write" aria-pressed="' + (a.sec === "write") + '">כתיבה</button></div>' +
     '<div class="row"><span>דרגה</span>' + [1, 2, 3].map(function (l) { return '<button type="button" class="chip" data-tdl="' + l + '" aria-pressed="' + (a.lv === l) + '">' + l + '</button>'; }).join("") + '</div>' +
     '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'הוספה</button></div><p class="small" id="tdmsg" role="status">' + esc(TD.msg) + '</p></form>' + (ISOWN ? '<p class="small">יש לך לומדים מגרסה קודמת של התוכנה? <button class="linkbtn" id="tdimp">ייבוא הלומדים לכיתה הזאת</button></p>' : '') + '</section>';
