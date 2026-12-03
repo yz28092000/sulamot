@@ -10,6 +10,7 @@
 .chticket { background: #fffbe6; color: #1d1d2b; border: 2px dashed #b3261e; border-radius: 12px; padding: 12px 16px; text-align: start; max-width: 460px; margin: 6px auto; box-shadow: 0 6px 18px -8px rgba(0,0,0,.35); }
 .chticket p { margin: 6px 0; }
 .chtk-h { display: flex; justify-content: space-between; gap: 10px; border-bottom: 2px solid #24407a; padding-bottom: 6px; color: #24407a; font-weight: 800; }
+.chtip { background: #eef3ff; border-radius: 8px; padding: 6px 10px; }
 .chtk-stop { color: #b3261e; font-weight: 800; }
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
@@ -4289,7 +4290,7 @@ function renderGames() {
   }
   var h = '<section class="gwelcome"><div class="gwm" aria-hidden="true">' + owlSvg("cheer") + '</div><div><span class="eyebrow">משחקים</span><h1>שלום, ' + esc(p.name) + '!</h1><p class="gwsay">' + (SEC === "write" ? "משחקים ותרגילים לכתיב ולהבעה בכתב. בחרו תרגיל ואספו כוכבים." : "בחרו משחק ואספו כוכבים. במשחקי השלבים, כל שלב שעוברים הוא עוד שלב בסולם.") + '</p><span class="gtot">★ ' + tot + ' כוכבים נאספו</span><button class="btn sm gbrk" id="gbreak">הפסקה קצרה</button></div></section>';
   var gsec = SEC === "write" ? "write" : "read";
-  var big = Object.keys(GAMES).filter(function (k) { return k !== "film" && GAMES[k].lv && !GAMES[k].arc && (gsec === "read" || GDSEC[GAMES[k].dom] !== "read"); });
+  var big = Object.keys(GAMES).filter(function (k) { return k !== "film" && GAMES[k].lv && !GAMES[k].arc && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === gsec || (gsec === "read" && !GDSEC[GAMES[k].dom])); });
   h += '<section class="gdom gd-new"><h2 class="gribbon">' + LADDER_IC + 'סולם השלבים</h2><div class="gcards big">' + big.map(card).join("") + '</div></section>';
   if (gsec === "read") [["comp", "gd-arc", "משחקי פעולה: הבנת הנקרא"], ["root", "gd-arc2", "משחקי פעולה: שורשים"]].forEach(function (a) { var ks = Object.keys(GAMES).filter(function (k) { return GAMES[k].arc && GAMES[k].dom === a[0]; }); if (ks.length) h += '<section class="gdom ' + a[1] + '"><h2 class="gribbon">' + a[2] + '</h2><div class="gcards big">' + ks.map(card).join("") + '</div></section>'; });
   GDORD[gsec].forEach(function (d) {
@@ -4412,7 +4413,7 @@ function gmEnd() {
   var msg = out ? "שלושת הלבבות נגמרו, ולכן המשחק הסתיים. צברתם " + GM.pts + " נקודות. אפשר לשחק שוב." : (k === 3 ? "כל התשובות נכונות." : (k === 2 ? "רוב התשובות נכונות." : (k === 1 ? "חלק מהתשובות נכונות. אפשר לשחק שוב ולקבל עוד כוכבים." : "הפעם רוב התשובות לא נכונות. תרגול נוסף יעזור.")));
   var extra = "";
   if (GM.id === "flash") extra = '<p class="small">ההבזק הכי קצר שזיהיתם: ' + GM.ex.min + ' אלפיות שנייה.</p>';
-  if (GM.id === "chase") extra = '<p class="small">' + (GM.ex.fines >= 4 ? "הנהג נעצר אחרי 4 קנסות. " : "") + "עברתם נכון ב־" + GM.ex.okN + " צמתים מתוך " + GM.n + ", וקיבלתם " + GM.ex.fines + " קנסות.</p>";
+  if (GM.id === "chase" || GM.id === "rules") extra = '<p class="small">' + (GM.ex.fines >= 4 ? "הנהג נעצר אחרי 4 קנסות. " : "") + "עברתם נכון ב־" + GM.ex.okN + " צמתים מתוך " + GM.n + ", וקיבלתם " + GM.ex.fines + " קנסות.</p>";
   if (GM.id === "race") extra = (GM.ex.place ? '<p class="rplace">' + (GM.ex.place === 1 ? "מקום ראשון במירוץ" : "מקום שני במירוץ") + '</p>' : '') + '<p class="small">עברתם נכון ב־' + GM.sc + ' שערים מתוך ' + GM.n + '.</p>';
   if (GM.id === "pizza") extra = '<p class="small">הכנתם ' + GM.n + ' פיצות במשמרת.</p>';
   if (GM.id === "post") extra = '<p class="small">מוינו ' + GM.ex.done + ' מכתבים' + (GM.ex.miss ? ', ו־' + GM.ex.miss + ' נפלו מהמסוע' : '') + '.</p>';
@@ -6960,7 +6961,7 @@ function chEngine(on) {
     g.gain.value = 0.0001; g.gain.setTargetAtTime(socVol(0.05), c.currentTime, 0.4);
     o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(c.destination); o.start(); o2.start();
     CHA.eng = { c: c, o: o, o2: o2, g: g };
-    CHA.watch = setInterval(function () { if (V.view !== "gplay" || GM.id !== "chase" || GM.ph !== "play" || !sndOn()) { chEngine(false); chSiren(false); } }, 600);
+    CHA.watch = setInterval(function () { if (V.view !== "gplay" || (GM.id !== "chase" && GM.id !== "rules") || GM.ph !== "play" || !sndOn()) { chEngine(false); chSiren(false); } }, 600);
   } catch (x) {}
 }
 function chEngineRev(k) { if (CHA.eng) try { var t = CHA.eng.c.currentTime; CHA.eng.o.frequency.setTargetAtTime(52 * k, t, 0.4); CHA.eng.o2.frequency.setTargetAtTime(26 * k, t, 0.4); } catch (x) {} }
@@ -6980,7 +6981,7 @@ function chSiren(on) {
 function chRun() {
   var G = cgInit(0.95, 420, 620), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, slow = !tpOn(), calm = calmOn(), alive = function () { return false; };
   var vMax = cf.v * (slow ? 0.7 : 1), v = 0, t = 0, scroll = 0, done = false, mode = "drive", ended = false;
-  var RW = Math.min(W * 0.66, 460), RX = (W - RW) / 2, LW = RW / 3, lanes = [0, 1, 2].map(function (k) { return RX + LW * (2 - k) + LW / 2; });
+  var RW = Math.min(W * (W < 560 ? 0.84 : 0.66), 460), RX = (W - RW) / 2, LW = RW / 3, lanes = [0, 1, 2].map(function (k) { return RX + LW * (2 - k) + LW / 2; });
   var car = { lane: 1, x: lanes[1], y: H - 150, tx: lanes[1], sway: 0 }, police = null, officer = null, parts = [], floats = [], flash = 0;
   var gap = Math.max(420, H * 0.95), gs = GM.items.map(function (it, i) { return { it: it, y: -160 - i * gap, done: false, k: i }; });
   var rnd = srand(41), deco = [], i;
@@ -7000,7 +7001,7 @@ function chRun() {
     if (ok) {
       GM.ex.okN++; GM.streak++; GM.pts += 100 + Math.min(GM.streak, 5) * 10; snd("good");
       floats.push({ x: car.x, y: car.y - 60, t: "✓ נסיעה בטוחה! +100", c: "#7dffb0", l: 1.3, fs: 20 }); cgBurst(parts, car.x, car.y - 40, ["#7dffb0", "#fff", "#ffd23f"], 18, 140);
-      gmSayNow(g0.it.t === "pun" ? "נכון! בסוף המשפט בא ׳" + g0.it.ok + "׳." : "נכון! ׳" + g0.it.ok + "׳ כתוב נכון.", "cheer"); gmHudUpdate(); task();
+      gmSayNow(g0.it.lab ? "נכון! " + g0.it.lab.ok + "." : (g0.it.t === "pun" ? "נכון! בסוף המשפט בא ׳" + g0.it.ok + "׳." : "נכון! ׳" + g0.it.ok + "׳ כתוב נכון."), "cheer"); gmHudUpdate(); task();
       if (!nextG()) finish();
     } else pullOver(g0, pick);
   }
@@ -7012,9 +7013,9 @@ function chRun() {
       if (!alive()) return; chSiren(false); officer = { x: police.x - 30, y: police.y - 20, tx: car.x - 34, ty: car.y + 4 };
       setTimeout(function () {
         if (!alive()) return;
-        var last = GM.ex.fines >= 4, it = g0.it, wrong = it.t === "pun" ? "׳" + pick + "׳ בסוף המשפט" : "׳" + pick + "׳", right = it.t === "pun" ? "׳" + it.ok + "׳ (" + it.fix + ")" : "׳" + it.ok + "׳";
-        var tk = '<div class="chticket" role="group" aria-label="דוח תנועה"><div class="chtk-h"><span>משטרת הכתיב</span><b>דו״ח מס׳ ' + GM.ex.fines + ' מתוך 4</b></div>' +
-          '<p><b>העבירה:</b> ' + esc(CHT[it.t][0]) + ' · נסעת בנתיב ' + esc(wrong) + '.</p><p><b>הכתיבה הנכונה:</b> ' + esc(right) + '</p>' +
+        var last = GM.ex.fines >= 4, it = g0.it, wrong = it.lab ? "שבו " + it.lab[pick] : (it.t === "pun" ? "׳" + pick + "׳ בסוף המשפט" : "׳" + pick + "׳"), right = it.lab ? it.lab.ok : (it.t === "pun" ? "׳" + it.ok + "׳ (" + it.fix + ")" : "׳" + it.ok + "׳");
+        var tk = '<div class="chticket" role="group" aria-label="דוח תנועה"><div class="chtk-h"><span>' + (GM.id === "rules" ? "משטרת כללי הכתיבה" : "משטרת הכתיב") + '</span><b>דו״ח מס׳ ' + GM.ex.fines + ' מתוך 4</b></div>' +
+          '<p><b>העבירה:</b> ' + esc(CHT[it.t][0]) + ' · נסעת בנתיב ' + esc(wrong) + '.</p><p><b>הכתיבה הנכונה:</b> ' + esc(right) + '</p>' + (it.tip ? '<p class="chtip"><b>הכלל:</b> ' + esc(it.tip) + '</p>' : '') +
           (last ? '<p class="chtk-stop">זה הקנס הרביעי. השוטר עוצר את הנהג, והנסיעה נגמרת.</p>' : '<p class="small">' + (GM.ex.fines === 3 ? 'עוד קנס אחד והנהג נעצר. נוסעים בזהירות!' : 'נשארו עוד ' + (4 - GM.ex.fines) + ' קנסות עד שהנהג נעצר. נוסעים בזהירות!') + '</p>') + '</div>';
         if (last) { flash = calm ? 0 : 1.2; chSiren(true); setTimeout(function () { chSiren(false); }, 1600); gmSayNow("ארבעה קנסות. הנהג נעצר.", "sad"); }
         var box = $("cgbox"), ov = document.createElement("div"); ov.className = "chov"; ov.id = "chov";
@@ -7034,7 +7035,7 @@ function chRun() {
     if (ended) return; ended = true; GM.ex.run = false; chEngine(false); chSiren(false);
     GM.sc = GM.ex.okN; GM.i = GM.n;
     if (arrest) { GM.mood = "sad"; GM.say = "הנהג נעצר אחרי 4 קנסות. בפעם הבאה קוראים כל שלט בעיון."; }
-    setTimeout(function () { if (V.view === "gplay" && GM.id === "chase") gmFinish(); }, arrest ? 300 : 900);
+    setTimeout(function () { if (V.view === "gplay" && (GM.id === "chase" || GM.id === "rules")) gmFinish(); }, arrest ? 300 : 900);
   }
   function road() {
     c.fillStyle = "#5aa04a"; c.fillRect(0, 0, W, H);
@@ -7077,12 +7078,13 @@ function chRun() {
     if (y < -80 || y > H + 40) return;
     c.fillStyle = "#6d7380"; c.fillRect(RX - 14, y - 6, 8, 58); c.fillRect(RX + RW + 6, y - 6, 8, 58); c.fillRect(RX - 14, y - 10, RW + 28, 8);
     it.o.forEach(function (o, k) {
-      var lx = lanes[k], bw = LW - 10, bh = it.t === "pun" ? 46 : 42, txt = o, fs = it.t === "pun" ? 34 : Math.max(14, Math.min(20, LW / 7));
+      var lx = lanes[k], bw = LW - 10, bh = it.draw ? Math.min(84, Math.max(56, LW * 0.56)) : (it.t === "pun" ? 46 : 42), txt = o, fs = it.t === "pun" ? 34 : Math.max(14, Math.min(20, LW / 7));
       var col = g0.done ? (o === it.ok ? "#1e8e4a" : (k === car.lane && g0.done ? "#b3261e" : "#2c6e3f")) : "#1e7a40";
       c.fillStyle = col; rr(c, lx - bw / 2, y - 8 - bh, bw, bh, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; rr(c, lx - bw / 2 + 3, y - 8 - bh + 3, bw - 6, bh - 6, 5); c.stroke();
-      if (it.t === "pun") { cgText(c, txt === "?" ? "?" : (txt === "." ? "●" : ","), lx, y - 8 - bh / 2 + 1, txt === "." ? 16 : fs, "#fff"); cgText(c, txt === "?" ? "סימן שאלה" : (txt === "." ? "נקודה" : "פסיק"), lx, y + 10, 12, "#fff", "rgba(0,0,0,.55)"); }
+      if (it.draw) { it.draw(c, it, o, lx, y - 8 - bh + 2, bw - 4, bh - 4); cgText(c, String(k + 1), lx, y + 10, 12, "#fff", "rgba(0,0,0,.55)"); }
+      else if (it.t === "pun") { cgText(c, txt === "?" ? "?" : (txt === "." ? "●" : ","), lx, y - 8 - bh / 2 + 1, txt === "." ? 16 : fs, "#fff"); cgText(c, txt === "?" ? "סימן שאלה" : (txt === "." ? "נקודה" : "פסיק"), lx, y + 10, 12, "#fff", "rgba(0,0,0,.55)"); }
       else { var ff = arFit(c, txt, bw - 12, 1, fs, 11); cgText(c, ff.L[0], lx, y - 8 - bh / 2 + 1, ff.fs, "#fff"); }
-      cgText(c, String(k + 1), lx - bw / 2 + 9, y - 8 - bh + 9, 11, "#fff");
+      if (!it.draw) cgText(c, String(k + 1), lx - bw / 2 + 9, y - 8 - bh + 9, 11, "#fff");
     });
     if (g0.done) { var pk = it.o[car.lane] === it.ok; if (!pk) { c.strokeStyle = "#ff5a4d"; c.lineWidth = 4; var bx = lanes[it.o.indexOf(it.o[car.lane])]; c.beginPath(); c.moveTo(bx - 14, y - 40); c.lineTo(bx + 14, y - 16); c.moveTo(bx + 14, y - 40); c.lineTo(bx - 14, y - 16); c.stroke(); } }
   }
@@ -7096,7 +7098,7 @@ function chRun() {
     c.restore();
   }
   chEngine(true);
-  cgLoop("chase", function (dt) {
+  cgLoop(GM.id, function (dt) {
     t += dt;
     var target = mode === "drive" ? vMax : 0; v += (target - v) * Math.min(1, dt * (mode === "drive" ? 1.2 : 2.2));
     var d = v * dt; scroll += d; gs.forEach(function (g0) { g0.y += d; });
@@ -7122,6 +7124,116 @@ GART.chase = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><r
   '<text x="115" y="16" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial">שלומ</text><text x="161" y="16" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial">שלום</text><text x="207" y="16" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial">שךום</text>' +
   '<rect x="148" y="78" width="26" height="46" rx="7" fill="#e8a000"/><rect x="152" y="90" width="18" height="18" rx="4" fill="#c98a00"/><rect x="104" y="104" width="26" height="46" rx="7" fill="#fff"/><rect x="108" y="118" width="9" height="5" fill="#ff3b3b"/><rect x="117" y="118" width="9" height="5" fill="#3b7bff"/>' +
   '<circle cx="117" cy="120" r="30" fill="#ff3b3b" opacity=".18"/><rect x="252" y="40" width="56" height="30" rx="5" fill="#1f57b8"/><text x="280" y="60" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial">כתיב</text></svg>';
+
+/* ============ handwriting-rules chase: the same road game, signs show notebook samples ============ */
+GAMES.rules = { dom: "sp", n: "מרדף כללי הכתיבה", d: "נוהגים בכביש, ועל כל שלט יש דוגמה מתוך מחברת. נכנסים לנתיב שבו כללי הכתיבה נשמרים: רווחים, שורה, שוליים וצורת האותיות. אחרי 4 קנסות הנהג נעצר.", hello: "בכל צומת יש כלל כתיבה. מסתכלים על שלוש הדוגמאות ונכנסים לנתיב שבו כתוב נכון. אחרי 4 קנסות המשטרה עוצרת את הנהג.", how: "", col: "#7a2f8f", lv: 1, act: 1 };
+GLV.rules = ["רחוב הרווחים", "שכונת השורות", "כביש השוליים", "כביש האותיות", "מרדף הכללים"];
+GLVD.rules = ["8 צמתים: רווחים בין מילים וכתיבה על השורה. נוסעים לאט.", "10 צמתים: רווחים, כתיבה על השורה ועצירה לפני השוליים.", "10 צמתים: שוליים, אותיות שיורדות מתחת לשורה וכיוון האות.", "12 צמתים: רווחים, שורה, אותיות מתחת לשורה וגודל אחיד. מהר יותר.", "12 צמתים: כל הכללים, הכי מהר."];
+GSCHED.rules = [["השלט הכחול שבצד הכביש אומר איזה כלל בודקים.", "על כל שלט מעל הנתיבים יש דוגמה ממחברת.", "עוברים לנתיב שבו הכלל נשמר: בחצים, בכפתורים או בלחיצה על הנתיב.", "טעות? השוטר עוצר, רושם קנס ומזכיר את הכלל. אחרי 4 קנסות הנהג נעצר."], "8–12 צמתים", "3–5 דקות", 1];
+var RLCF = [{ n: 8, ty: ["wspc", "wline"], v: 105 }, { n: 10, ty: ["wspc", "wline", "wmar"], v: 120 }, { n: 10, ty: ["wmar", "wdesc", "wdir"], v: 135 }, { n: 12, ty: ["wspc", "wline", "wdesc", "wsize"], v: 155 }, { n: 12, ty: ["wspc", "wline", "wmar", "wdesc", "wdir", "wsize"], v: 175 }];
+CHT.wspc = ["רווחים בין מילים", "איפה הרווחים בין המילים נכונים?"];
+CHT.wline = ["כתיבה על השורה", "איפה המילים כתובות על השורה?"];
+CHT.wmar = ["שוליים", "איפה הכתב נשאר בתוך השוליים?"];
+CHT.wdesc = ["אותיות מתחת לשורה", "איפה כל אות במקום הנכון ביחס לשורה?"];
+CHT.wdir = ["כיוון האות", "איפה האות כתובה בכיוון הנכון?"];
+CHT.wsize = ["גודל אחיד", "איפה כל האותיות באותו גודל?"];
+var RLLAB = {
+  wspc: { ok: "רווח קבוע בגודל של אות בין המילים", tight: "מילים צמודות בלי רווח", wide: "רווחים גדולים מדי", uneven: "רווחים לא אחידים" },
+  wline: { ok: "האותיות יושבות על השורה", above: "הכתב מרחף מעל השורה", cross: "השורה חוצה את המילים", wave: "הכתב עולה ויורד" },
+  wmar: { ok: "מתחילים מהשוליים הימניים ועוצרים לפני השמאליים", over: "הכתב עובר את השוליים השמאליים", start: "הכתב מתחיל בתוך השוליים הימניים" },
+  wdesc: { ok: "ק ואותיות סופיות יורדות מתחת לשורה, השאר על השורה", up: "אות שצריכה לרדת נשארה על השורה", down: "אות רגילה ירדה מתחת לשורה" },
+  wdir: { ok: "האות כתובה בכיוון הנכון", mirror: "האות הפוכה כמו במראה", flip: "האות הפוכה מלמעלה למטה" },
+  wsize: { ok: "כל האותיות באותו גודל", big: "אות אחת גדולה מדי", shrink: "האותיות הולכות וקטנות" }
+};
+var RLTIP = {
+  wspc: "בין מילה למילה משאירים רווח קבוע, בערך ברוחב של אות אחת. לא מצמידים ולא מרחיקים.",
+  wline: "כל האותיות יושבות על השורה, כאילו היא רצפה. לא מרחפים מעליה ולא חוצים אותה.",
+  wmar: "בעברית מתחילים לכתוב מהשוליים הימניים, ועוצרים לפני השוליים השמאליים. מה שלא נכנס עובר לשורה הבאה.",
+  wdesc: "ק, ך, ן, ף ו־ץ יורדות מתחת לשורה. כל שאר האותיות יושבות על השורה.",
+  wdir: "כותבים כל אות בצורה ובכיוון שלמדנו. אות הפוכה נראית כמו אות אחרת או כמו טעות.",
+  wsize: "כל האותיות באותו גובה, חוץ מ־ל שעולה למעלה ומהאותיות שיורדות למטה."
+};
+var RLPH = ["אני כותב יפה", "הילד קורא ספר", "אבא בא הביתה", "השמש זורחת היום", "אני אוהב לכתוב", "הכלב רץ בגינה", "סבתא אפתה עוגה", "הציפור שרה", "אנחנו לומדים יחד", "דני שותה מים", "יש לי מחברת", "הגשם יורד בחוץ", "אמא קנתה תפוחים", "המורה כתבה בלוח"];
+var RLDESC = ["קוף", "דג קטן", "חלון", "כנף", "עץ", "מקל", "ארון", "קיר", "שעון", "ענף", "בקבוק", "כדור קטן", "ספר ירוק", "מקום", "קפה"];
+var RLDIR = ["ב", "ג", "ד", "כ", "פ", "צ", "ק", "ר", "ש", "ע", "ל", "ז"];
+var RLSIZE = ["מחברת", "סבתא", "בית ספר", "גינה", "שולחן", "חבר טוב", "משפחה", "עוגיות", "תלמיד", "מכתב"];
+function rlItem(type, used) {
+  var vs = Object.keys(RLLAB[type]).filter(function (k) { return k !== "ok"; }), tr = 0, txt, src = { wspc: RLPH, wline: RLPH, wmar: RLPH, wdesc: RLDESC, wdir: RLDIR, wsize: RLSIZE }[type];
+  do { txt = gpick(src); } while (used[type + txt] && tr++ < 40);
+  used[type + txt] = 1;
+  if (type === "wspc" && txt.split(" ").length < 3) vs = vs.filter(function (v) { return v !== "uneven"; });
+  return { t: type, ok: "ok", o: shuffle(["ok"].concat(shuffle(vs).slice(0, 2))), txt: txt, lab: RLLAB[type], fix: RLLAB[type].ok, tip: RLTIP[type], draw: rlSign };
+}
+ARI.rules = function () {
+  var cf = RLCF[GM.ex.lv], used = {}, items = [];
+  for (var i = 0; i < cf.n; i++) items.push(rlItem(cf.ty[i % cf.ty.length], used));
+  GM.items = shuffle(items); GM.n = items.length; GM.ex.cf = cf; GM.ex.fines = 0; GM.ex.okN = 0;
+};
+ARR.rules = function () { ARR.chase(); };
+/* a notebook sample drawn inside a lane sign */
+var RLDN = { "ק": 1, "ך": 1, "ן": 1, "ף": 1, "ץ": 1 };
+function rlSign(c, it, v, x, y, w, h) {
+  var ink = "#1d2a6b", px = x - w / 2 + 3, pw = w - 6, top = y + 3, ph = h - 6;
+  c.save();
+  c.fillStyle = "#fffdf5"; rr(c, px, top, pw, ph, 4); c.fill(); c.beginPath(); rr(c, px, top, pw, ph, 4); c.clip();
+  var base = top + ph * 0.66, fs = Math.min(ph * 0.42, 30);
+  c.strokeStyle = "#8fb3e8"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(px, base); c.lineTo(px + pw, base); c.moveTo(px, base - fs * 0.95); c.lineTo(px + pw, base - fs * 0.95); c.stroke();
+  c.fillStyle = ink; c.textBaseline = "alphabetic"; c.textAlign = "left";
+  function font(f) { c.font = f + "px " + CGF; }
+  /* draws letters right to left from xr; opts per letter: dy (px), sc (scale) */
+  function letters(str, xr, f, per) {
+    var xx = xr;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i), o = per ? per(i, ch) : {}, s = o.sc || 1; font(f * s);
+      var cw = c.measureText(ch).width; xx -= cw;
+      if (ch !== " ") c.fillText(ch, xx, base + (o.dy || 0));
+      if (o.gap) xx -= o.gap;
+    }
+    return xr - xx;
+  }
+  function fitTo(str, maxW, f0) { font(f0); var wd = c.measureText(str).width; return wd > maxW ? Math.max(7, f0 * maxW / wd) : f0; }
+  var t = it.txt;
+  if (it.t === "wspc") {
+    var ws = t.split(" "), gapK = { ok: 0.45, tight: 0, wide: 1.5, uneven: -1 }[v], f = fs;
+    function total(f1) { font(f1); var s = 0; ws.forEach(function (wd) { s += c.measureText(wd).width; }); return s + (gapK >= 0 ? gapK * f1 * (ws.length - 1) : f1 * (0.1 + 1.6)); }
+    while (f > 7 && total(f) > pw - 8) f -= 0.5;
+    var xr = px + pw / 2 + total(f) / 2; font(f);
+    ws.forEach(function (wd, i) { var ww = c.measureText(wd).width; xr -= ww; c.fillText(wd, xr, base); xr -= gapK >= 0 ? gapK * f : (i === 0 ? f * 0.1 : f * 1.6); });
+  } else if (it.t === "wline") {
+    var f2 = fitTo(t, pw - 8, fs); font(f2); var tw = c.measureText(t).width, x0 = px + pw / 2 + tw / 2;
+    if (v === "wave") letters(t, x0, f2, function (i) { return { dy: Math.sin(i * 1.3) * f2 * 0.45 }; });
+    else { var dy = v === "above" ? -f2 * 0.55 : (v === "cross" ? f2 * 0.3 : 0); c.textAlign = "right"; c.fillText(t, x0, base + dy); }
+  } else if (it.t === "wmar") {
+    var mR = px + pw - Math.max(5, pw * 0.1), mL = px + Math.max(5, pw * 0.1);
+    c.strokeStyle = "#e0565a"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(mR, top); c.lineTo(mR, top + ph); c.moveTo(mL, top); c.lineTo(mL, top + ph); c.stroke();
+    var inner = mR - mL - 4, f3 = fitTo(t, inner * 0.92, fs); font(f3); c.textAlign = "right";
+    if (v === "ok") c.fillText(t, mR - 2, base);
+    else if (v === "start") c.fillText(t, px + pw - 1, base);
+    else { var f4 = fitTo(t + " " + t.split(" ")[0], inner * 1.25, fs); font(f4); c.fillText(t + " " + t.split(" ")[0], mR - 2, base); }
+  } else if (it.t === "wdesc") {
+    var f5 = fitTo(t, pw - 8, fs * 1.05); font(f5); var x5 = px + pw / 2 + c.measureText(t).width / 2;
+    var di = -1, oi = -1; for (var i = 0; i < t.length; i++) { if (RLDN[t.charAt(i)] && di < 0) di = i; if (!RLDN[t.charAt(i)] && t.charAt(i) !== " " && t.charAt(i) !== "ל" && oi < 0) oi = i; }
+    letters(t, x5, f5, function (i) { if (v === "up" && i === di) return { dy: -f5 * 0.3 }; if (v === "down" && i === oi) return { dy: f5 * 0.36 }; return {}; });
+  } else if (it.t === "wdir") {
+    var f6 = Math.min(ph * 0.6, 30); font(f6); var cw = c.measureText(t).width, cx = px + pw / 2;
+    c.save(); c.translate(cx, base - f6 * 0.35);
+    if (v === "mirror") c.scale(-1, 1); if (v === "flip") c.scale(1, -1);
+    c.textAlign = "center"; c.fillText(t, 0, f6 * 0.35); c.restore();
+  } else {
+    var f7 = fitTo(t, pw - 12, fs * 0.95), n = t.length, bi = Math.min(n - 1, 1 + Math.floor(n / 3)); font(f7);
+    var x7 = px + pw / 2 + c.measureText(t).width / 2 + (v === "big" ? f7 * 0.25 : 0);
+    letters(t, x7, f7, function (i) { if (v === "big" && i === bi) return { sc: 1.75 }; if (v === "shrink") return { sc: Math.max(0.45, 1.25 - i * 0.16) }; return {}; });
+  }
+  c.restore();
+}
+GART.rules = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#5aa04a"/><rect x="90" width="140" height="150" fill="#3b3f46"/><rect x="72" width="18" height="150" fill="#c9c2b0"/><rect x="230" width="18" height="150" fill="#c9c2b0"/>' +
+  '<g fill="#f3f3f3"><rect x="135" y="40" width="4" height="30"/><rect x="135" y="95" width="4" height="30"/><rect x="182" y="60" width="4" height="30"/><rect x="182" y="115" width="4" height="30"/></g>' +
+  '<rect x="84" y="36" width="152" height="6" fill="#6d7380"/>' +
+  '<g font-family="Arial" font-size="10" fill="#1d2a6b"><rect x="95" y="4" width="40" height="30" rx="4" fill="#fffdf5"/><line x1="95" y1="24" x2="135" y2="24" stroke="#8fb3e8"/><text x="115" y="16" text-anchor="middle">אבא בא</text>' +
+  '<rect x="141" y="4" width="40" height="30" rx="4" fill="#fffdf5"/><line x1="141" y1="24" x2="181" y2="24" stroke="#8fb3e8"/><text x="161" y="23" text-anchor="middle">אבא בא</text>' +
+  '<rect x="187" y="4" width="40" height="30" rx="4" fill="#fffdf5"/><line x1="187" y1="24" x2="227" y2="24" stroke="#8fb3e8"/><text x="207" y="23" text-anchor="middle">אבאבא</text></g>' +
+  '<rect x="148" y="84" width="26" height="46" rx="7" fill="#7a2f8f"/><rect x="152" y="96" width="18" height="18" rx="4" fill="#5e2270"/><rect x="104" y="104" width="26" height="46" rx="7" fill="#fff"/><rect x="108" y="118" width="9" height="5" fill="#ff3b3b"/><rect x="117" y="118" width="9" height="5" fill="#3b7bff"/>' +
+  '<circle cx="117" cy="120" r="30" fill="#3b7bff" opacity=".18"/><rect x="252" y="40" width="56" height="30" rx="5" fill="#1f57b8"/><text x="280" y="53" font-size="9" text-anchor="middle" fill="#fff" font-family="Arial">כללי</text><text x="280" y="64" font-size="9" text-anchor="middle" fill="#fff" font-family="Arial">הכתיבה</text></svg>';
 
 GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
 GLV.soccer = ["מסירה ראשונה", "שלושה שחקנים", "שחקנים שזזים", "ארבעה שחקנים", "משחק הגמר"];
