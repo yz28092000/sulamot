@@ -925,6 +925,18 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbfbitem.done { opacity: .72; } .sbfbmain { min-width: 0; }
 .sbfbface { display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; }
 .sbfbbody { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+.sbumine { display: inline-flex; gap: 6px; align-items: center; font-size: .9rem; }
+.sbugrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; } .sbugrid > * { min-width: 0; } .sbugrid > .card { display: block; }
+@media (max-width: 760px) { .sbugrid { grid-template-columns: 1fr; } }
+.sbtiles2 { margin: 0; }
+.sbubars { display: grid; gap: 7px; }
+.sbubar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto auto; gap: 8px; align-items: center; font-size: .92rem; }
+.sbulab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sbutrack { height: 12px; background: #eeeaf8; border-radius: 99px; overflow: hidden; } .sbutrack > span { display: block; height: 100%; background: #5b3fd1; border-radius: 99px; }
+.sbucols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; align-items: end; height: 170px; padding-top: 14px; overflow-x: auto; }
+.sbucol { display: grid; grid-template-rows: 14px 1fr 18px; height: 100%; align-items: end; justify-items: center; min-width: 0; }
+.sbucolv { font-size: .7rem; color: #5b5675; } .sbucolb { width: 100%; max-width: 26px; background: #7a5cf0; border-radius: 5px 5px 0 0; min-height: 0; align-self: end; }
+.sbucoll { font-size: .7rem; color: #5b5675; white-space: nowrap; }
 .sbfbtag { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: #e6e6ea; } .sbfbtag.new { background: #ffe0b8; color: #7a3a00; } .sf-legal { margin: 6px 0 0; font-size: .9rem; } .sf-legal a { color: inherit; }
 .sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
@@ -2321,7 +2333,7 @@ function render(keepScroll) {
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
     if (V.view === "sbmsg" && (!SB.on || SB.ro)) V.view = "role";
-    sbFootLogos();
+    sbFootLogos(); try { sbTrack(V.view); } catch (e) {}
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
@@ -9808,7 +9820,7 @@ function sbLogout() {
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "in"; SB.ok = "יצאת מהחשבון."; V.view = "sbauth"; render();
   };
-  clearTimeout(SB.t); sbFlush().then(go2, go2);
+  clearTimeout(SB.t); var tf = typeof sbTrackFlush === "function" ? sbTrackFlush() : Promise.resolve(); Promise.all([sbFlush(), tf]).then(go2, go2);
 }
 function sbAuthErr(e) {
   var m = String((e && e.message) || "");
@@ -9882,7 +9894,7 @@ function renderSbAdmin() {
   if (A.loading) { m.innerHTML = h + '<section class="card"><p>טוען את הנתונים…</p></section>'; bindTop(); return; }
   if (A.err) { m.innerHTML = h + '<section class="card"><p class="sberr">לא הצלחתי לטעון: ' + esc(A.err) + '</p><p class="small">בודקים שהרצתם את קובץ ה־SQL, ושהמייל של המנהל אושר.</p></section>'; bindTop(); return; }
   h += sbAdmTabs();
-  if (SB.admTab === "msg" || SB.admTab === "inv" || SB.admTab === "fb") { m.innerHTML = h + '<div id="sbtab"></div>'; bindTop(); if (SB.admTab === "msg") sbAdmMsg(A); else if (SB.admTab === "fb") sbAdmFb(A); else sbAdmInv(A); return; }
+  if (SB.admTab === "msg" || SB.admTab === "inv" || SB.admTab === "fb" || SB.admTab === "use") { m.innerHTML = h + '<div id="sbtab"></div>'; bindTop(); if (SB.admTab === "msg") sbAdmMsg(A); else if (SB.admTab === "fb") sbAdmFb(A); else if (SB.admTab === "use") sbAdmUse(A); else sbAdmInv(A); return; }
   var wk = Date.now() - 7 * 864e5, act = A.learners.filter(function (x) { return x.last >= wk; }).length, wsN = 0; A.learners.forEach(function (x) { wsN += (x.p.ws || []).length; });
   var byU = {}; A.learners.forEach(function (x) { (byU[x.owner] = byU[x.owner] || []).push(x); });
   h += '<section class="tiles sbtiles"><div class="tile"><span class="lab">חשבונות</span><b>' + A.users.length + '</b></div><div class="tile"><span class="lab">תלמידים</span><b>' + A.learners.length + '</b></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b></div><div class="tile"><span class="lab">דפי עבודה שהושלמו</span><b>' + wsN + '</b></div></section>';
@@ -9896,7 +9908,7 @@ function renderSbAdmin() {
   each("[data-sbv]", function (b) { b.addEventListener("click", function () { var x = A.learners.filter(function (y) { return y.k === b.getAttribute("data-sbv") && y.owner === b.getAttribute("data-sbo"); })[0]; if (x) sbView(x); }); });
   function bindTop() {
     each("[data-sbt]", function (b) { b.addEventListener("click", function () { SB.admTab = b.getAttribute("data-sbt"); renderSbAdmin(); }); });
-    $("sbaref").addEventListener("click", function () { if (A.m) A.m.rows = null; if (A.inv) A.inv.rows = null; if (A.fb) A.fb.rows = null; sbAdmLoad(); sbMsgPoll(); });
+    $("sbaref").addEventListener("click", function () { if (A.m) A.m.rows = null; if (A.inv) A.inv.rows = null; if (A.fb) A.fb.rows = null; SBUA.rows = null; sbAdmLoad(); sbMsgPoll(); });
     $("sbamail").addEventListener("click", function () { copyText(A.users.map(function (u) { return u.email; }).join(", "), $("copied")); var c = $("copied"); if (c) c.textContent = "כל הכתובות הועתקו."; });
     $("sbacsv").addEventListener("click", function () {
       var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }, em = {}; A.users.forEach(function (u) { em[u.id] = u; });
@@ -9906,7 +9918,7 @@ function renderSbAdmin() {
   }
 }
 function sbAdmTabs() {
-  var T = [["acc", "חשבונות ותלמידים"], ["msg", "הודעות"], ["fb", "פניות ודירוגים"], ["inv", "הזמנות"]];
+  var T = [["acc", "חשבונות ותלמידים"], ["use", "שימוש באתר"], ["msg", "הודעות"], ["fb", "פניות ודירוגים"], ["inv", "הזמנות"]];
   return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + (x[0] === "fb" ? ' <span class="mbadge" id="sbfbb"' + (SB.fbNew ? '' : ' hidden') + '>' + (SB.fbNew || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
 }
 function sbLearnersHTML(L) {
@@ -10309,6 +10321,148 @@ function sbAdmFb(A) {
     var rows = [["תאריך", "שם", "תפקיד", "אימייל", "טלפון", "דירוג", "פנייה", "טופל"]].concat(R.map(function (r) { return [new Date(r.created_at).toLocaleString("he-IL"), r.name, r.role, r.email, r.phone, r.rating || "", r.body, r.handled_at ? "כן" : "לא"]; }));
     saveFile("סולמאות-פניות-" + new Date().toISOString().slice(0, 10) + ".csv", "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"));
   });
+}
+
+/* ---------- 5. usage statistics: which screens are opened (no IP address), read only by the admin ---------- */
+var SBU = { q: [], t: null, sid: null, last: "" };
+var SBV = { sbauth: "מסך כניסה והרשמה", role: "בחירת תפקיד", tdash: "לוח המורה", slogin: "כניסת תלמיד", picker: "בחירת סולם", intro: "מסך פתיחה", home: "מסך הבית",
+  library: "ספריית הסיפורים", read: "קריאת סיפור", ask: "שאלות הבנה", sum: "סיכום סיפור", games: "משחקים", gplay: "משחק", films: "סרטונים",
+  worksheets: "דפי עבודה", wsdo: "מילוי דף עבודה", wpick: "בחירת תרגיל כתיבה", wdo: "תרגיל כתיבה", wsum: "סיכום כתיבה", stats: "דוח קריאה", wstats: "דוח כתיבה",
+  add: "הוספת לומד", cm: "תוכן מותאם", sbadmin: "לוח ניהול", sbmsg: "הודעות", sbfb: "פניות והערות" };
+function sbSid() {
+  if (SBU.sid) return SBU.sid;
+  try { SBU.sid = sessionStorage.getItem("sb_sid"); } catch (e) {}
+  if (!SBU.sid) { SBU.sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); try { sessionStorage.setItem("sb_sid", SBU.sid); } catch (e) {} }
+  return SBU.sid;
+}
+function sbDev() { var ua = navigator.userAgent || ""; if (/iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "t"; return /Mobi|iPhone|Android/i.test(ua) ? "m" : "d"; }
+function sbTrack(view) {
+  if (!SB.cli || SB.ro || !view || view === "load") return;
+  var d = null;
+  try { if (view === "gplay" && GM && GAMES[GM.id]) d = GAMES[GM.id].n; else if ((view === "read" || view === "ask" || view === "sum") && G && STORY[G.sid]) d = STORY[G.sid].title; } catch (e) {}
+  var key = view + "|" + (d || "") + "|" + (SB.on ? 1 : 0); if (key === SBU.last) return; SBU.last = key;
+  var r = { sid: sbSid(), view: view, detail: d, dev: sbDev(), role: ROLE || (SB.on ? "account" : "guest") };
+  if (SB.on && SB.user) r.user_id = SB.user.id;
+  SBU.q.push(r); clearTimeout(SBU.t); SBU.t = setTimeout(sbTrackFlush, 4000);
+}
+function sbTrackFlush() {
+  clearTimeout(SBU.t); if (!SBU.q.length || !SB.cli) return Promise.resolve();
+  var part = SBU.q.splice(0, 50);
+  return SB.cli.from("usage_events").insert(part).then(function () { if (SBU.q.length) SBU.t = setTimeout(sbTrackFlush, 1000); }, function () {});
+}
+window.addEventListener("pagehide", sbTrackFlush);
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sbTrackFlush(); });
+
+var SBUA = { days: 30, mine: false, rows: null, since: 0, err: "" };
+function sbUseLoad(A) {
+  var U = SBUA; U.rows = null; U.err = ""; U.since = U.days ? Date.now() - U.days * 864e5 : 0;
+  var since = new Date(U.since || 0).toISOString();
+  sbAll(function () { return SB.cli.from("usage_events").select("at,user_id,sid,view,detail,dev,role").gte("at", since).order("at", { ascending: true }); })
+    .then(function (rows) { U.rows = rows; if (V.view === "sbadmin" && SB.admTab === "use") sbAdmUse(A); }, function (e) { U.err = (e && e.message) || "שגיאה"; if (V.view === "sbadmin" && SB.admTab === "use") sbAdmUse(A); });
+}
+function sbUseStats(A) {
+  var U = SBUA, admId = SB.user && SB.user.id, R = (U.rows || []).filter(function (r) { return U.mine || r.user_id !== admId; });
+  var S = { ev: R.length, ses: {}, users: {}, guestSes: 0, sec: {}, games: {}, stories: {}, hours: [], wd: [0, 0, 0, 0, 0, 0, 0], dev: { m: 0, t: 0, d: 0 }, days: {}, acc: {} };
+  for (var i = 0; i < 24; i++) S.hours.push(0);
+  R.forEach(function (r) {
+    var t = new Date(r.at).getTime(), s = S.ses[r.sid] = S.ses[r.sid] || { a: t, b: t, u: null, dev: r.dev, n: 0 };
+    s.a = Math.min(s.a, t); s.b = Math.max(s.b, t); s.n++; if (r.user_id) s.u = r.user_id;
+    if (r.user_id) { var a = S.acc[r.user_id] = S.acc[r.user_id] || { ses: {}, ev: 0, last: 0 }; a.ses[r.sid] = 1; a.ev++; a.last = Math.max(a.last, t); S.users[r.user_id] = 1; }
+    var k = SBV[r.view] || r.view, x = S.sec[k] = S.sec[k] || { n: 0, s: {} }; x.n++; x.s[r.sid] = 1;
+    if (r.view === "gplay" && r.detail) S.games[r.detail] = (S.games[r.detail] || 0) + 1;
+    if (r.view === "read" && r.detail) S.stories[r.detail] = (S.stories[r.detail] || 0) + 1;
+  });
+  var sids = Object.keys(S.ses), dur = [];
+  sids.forEach(function (id) {
+    var s = S.ses[id], d0 = new Date(s.a); if (!s.u) S.guestSes++;
+    S.hours[d0.getHours()]++; S.wd[d0.getDay()]++; if (S.dev[s.dev] !== undefined) S.dev[s.dev]++;
+    var dk = d0.getFullYear() + "-" + ("0" + (d0.getMonth() + 1)).slice(-2) + "-" + ("0" + d0.getDate()).slice(-2); S.days[dk] = (S.days[dk] || 0) + 1;
+    if (s.n > 1) dur.push(Math.min(s.b - s.a, 3 * 36e5));
+  });
+  S.sesN = sids.length; S.userN = Object.keys(S.users).length; S.avgMin = dur.length ? dur.reduce(function (a, b) { return a + b; }, 0) / dur.length / 6e4 : -1;
+  S.newAcc = A.users.filter(function (u) { return u.created_at && new Date(u.created_at).getTime() >= U.since; }).length;
+  var L = { reads: 0, games: 0, writes: 0, ws: 0, active: 0 };
+  A.learners.forEach(function (x) { var on = false; ["reads", "games", "writes", "ws"].forEach(function (f) { (x.p[f] || []).forEach(function (e) { if (e && e.t >= U.since) { L[f]++; on = true; } }); }); if (on) L.active++; });
+  S.learn = L;
+  return S;
+}
+function sbTop(o, n) { return Object.keys(o).map(function (k) { return [k, typeof o[k] === "object" ? o[k].n : o[k], typeof o[k] === "object" ? Object.keys(o[k].s).length : null]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, n || 10); }
+function sbBars(list, unit) {
+  if (!list.length) return '<p class="small">אין נתונים בתקופה הזו.</p>';
+  var mx = Math.max.apply(null, list.map(function (x) { return x[1]; }).concat([1]));
+  return '<div class="sbubars">' + list.map(function (x) { return '<div class="sbubar"><span class="sbulab" title="' + esc(x[0]) + '">' + esc(x[0]) + '</span><span class="sbutrack"><span style="width:' + Math.max(2, Math.round(x[1] / mx * 100)) + '%"></span></span><b>' + x[1] + '</b>' + (x[2] != null ? '<span class="small">' + x[2] + ' ' + (unit || "כניסות") + '</span>' : '') + '</div>'; }).join("") + '</div>';
+}
+function sbCols(vals, labels, every) {
+  var mx = Math.max.apply(null, vals.concat([1]));
+  return '<div class="sbucols" style="--n:' + vals.length + '">' + vals.map(function (v, i) { return '<div class="sbucol" title="' + esc(labels[i]) + ': ' + v + '"><span class="sbucolv">' + (v || "") + '</span><span class="sbucolb" style="height:' + Math.round(v / mx * 100) + '%"></span><span class="sbucoll">' + ((i % (every || 1)) === 0 ? esc(labels[i]) : "") + '</span></div>'; }).join("") + '</div>';
+}
+function sbDaySeries(S) {
+  var U = SBUA, end = new Date(); end.setHours(0, 0, 0, 0);
+  var n = U.days ? Math.min(U.days, 90) : 90, vals = [], labs = [];
+  if (U.days > 90 || !U.days) {
+    var mm = {}; Object.keys(S.days).forEach(function (k) { var m = k.slice(0, 7); mm[m] = (mm[m] || 0) + S.days[k]; });
+    var ks = Object.keys(mm).sort(); return { vals: ks.map(function (k) { return mm[k]; }), labs: ks.map(function (k) { return k.slice(5) + "/" + k.slice(2, 4); }), every: 1 };
+  }
+  for (var i = n - 1; i >= 0; i--) { var d = new Date(end.getTime() - i * 864e5), k = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); vals.push(S.days[k] || 0); labs.push(d.getDate() + "/" + (d.getMonth() + 1)); }
+  return { vals: vals, labs: labs, every: n > 31 ? 7 : (n > 14 ? 3 : 1) };
+}
+var SBWD = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+function sbAdmUse(A) {
+  var host = $("sbtab"); if (!host) return;
+  var U = SBUA;
+  var top = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">שימוש באתר</h2><p class="small">כמה נכנסו, מתי, מאיזה מכשיר ולאן הלכו באתר. נאסף בלי כתובות IP.</p></div><div class="nav-row">' +
+    [[7, "7 ימים"], [30, "30 יום"], [90, "90 יום"], [365, "שנה"]].map(function (x) { return '<button class="btn sm' + (U.days === x[0] ? " primary" : "") + '" data-ud="' + x[0] + '">' + x[1] + '</button>'; }).join("") +
+    '<label class="sbumine"><input type="checkbox" id="umine"' + (U.mine ? " checked" : "") + '> לכלול את הכניסות שלי</label></div></div>' +
+    '<div class="nav-row"><button class="btn sm primary" id="urep">' + IC.save + 'הורדת דוח מסודר</button><button class="btn sm" id="ucsv">' + IC.save + 'ייצוא הנתונים לאקסל</button><button class="btn sm quiet" id="uref">רענון</button><span class="small" id="ucp" role="status"></span></div></section>';
+  if (U.err) { host.innerHTML = top + '<section class="card"><p class="sberr">לא הצלחתי לטעון: ' + esc(U.err) + '</p></section>'; return sbUseBind(A); }
+  if (!U.rows) { host.innerHTML = top + '<section class="card"><p>טוען נתוני שימוש…</p></section>'; sbUseBind(A); return sbUseLoad(A); }
+  var S = sbUseStats(A), ds = sbDaySeries(S), devT = S.dev.m + S.dev.t + S.dev.d || 1;
+  var h = top;
+  h += '<section class="tiles sbtiles">' + [["כניסות לאתר", S.sesN], ["משתמשים רשומים שנכנסו", S.userN], ["כניסות של אורחים", S.guestSes], ["מסכים שנפתחו", S.ev], ["זמן ממוצע בכניסה", S.avgMin < 0 ? "—" : (S.avgMin < 1 ? "פחות מדקה" : Math.round(S.avgMin) + " דק׳")], ["חשבונות חדשים", S.newAcc]].map(function (x) { return '<div class="tile"><span class="lab">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join("") + '</section>';
+  h += '<section class="card"><h3 style="margin-top:0">כניסות לפי ' + (U.days > 90 ? "חודש" : "יום") + '</h3>' + sbCols(ds.vals, ds.labs, ds.every) + '</section>';
+  h += '<section class="sbugrid"><div class="card"><h3 style="margin-top:0">לאן נכנסו באתר</h3><p class="small">מספר הפתיחות של כל מסך, ובכמה כניסות שונות.</p>' + sbBars(sbTop(S.sec, 14)) + '</div>' +
+    '<div class="card"><h3 style="margin-top:0">פעילות הלמידה בתקופה</h3><section class="tiles sbtiles sbtiles2">' + [["לומדים פעילים", S.learn.active], ["סיפורים שנקראו", S.learn.reads], ["משחקים ששוחקו", S.learn.games], ["דפי עבודה", S.learn.ws], ["תרגילי כתיבה", S.learn.writes]].map(function (x) { return '<div class="tile"><span class="lab">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join("") + '</section>' +
+    '<h3>מכשירים</h3>' + sbBars([["מחשב", S.dev.d], ["טלפון", S.dev.m], ["טאבלט", S.dev.t]].map(function (x) { return [x[0] + " · " + Math.round(x[1] / devT * 100) + "%", x[1]]; })) + '</div></section>';
+  h += '<section class="sbugrid"><div class="card"><h3 style="margin-top:0">המשחקים הפופולריים</h3>' + sbBars(sbTop(S.games, 8)) + '</div><div class="card"><h3 style="margin-top:0">הסיפורים הנקראים ביותר</h3>' + sbBars(sbTop(S.stories, 8)) + '</div></section>';
+  h += '<section class="sbugrid"><div class="card"><h3 style="margin-top:0">שעות הכניסה</h3>' + sbCols(S.hours, S.hours.map(function (_, i) { return i + ":00"; }), 3) + '</div><div class="card"><h3 style="margin-top:0">ימים בשבוע</h3>' + sbCols(S.wd, SBWD, 1) + '</div></section>';
+  var em = {}; A.users.forEach(function (u) { em[u.id] = u; });
+  var accs = Object.keys(S.acc).map(function (id) { var a = S.acc[id], u = em[id] || {}; return { n: u.full_name || u.email || "חשבון שנמחק", e: u.email || "", s: Object.keys(a.ses).length, ev: a.ev, last: a.last }; }).sort(function (a, b) { return b.s - a.s; });
+  h += '<section class="card"><h3 style="margin-top:0">כניסות לפי חשבון</h3>' + (accs.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>חשבון</th><th>אימייל</th><th>כניסות</th><th>מסכים</th><th>כניסה אחרונה</th></tr></thead><tbody>' + accs.map(function (a) { return '<tr><td>' + esc(a.n) + '</td><td dir="ltr">' + esc(a.e) + '</td><td>' + a.s + '</td><td>' + a.ev + '</td><td>' + esc(sbWhen(a.last)) + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<p class="small">אין כניסות של משתמשים רשומים בתקופה הזו.</p>') + '</section>';
+  host.innerHTML = h; sbUseBind(A, S, accs);
+}
+function sbUseBind(A, S, accs) {
+  var U = SBUA;
+  each("[data-ud]", function (b) { b.addEventListener("click", function () { U.days = +b.getAttribute("data-ud"); U.rows = null; sbAdmUse(A); }); });
+  if ($("umine")) $("umine").addEventListener("change", function () { U.mine = $("umine").checked; sbAdmUse(A); });
+  if ($("uref")) $("uref").addEventListener("click", function () { U.rows = null; sbAdmUse(A); });
+  if ($("ucsv")) $("ucsv").addEventListener("click", function () {
+    if (!U.rows) return; var em = {}; A.users.forEach(function (u) { em[u.id] = u; }); var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var dv = { m: "טלפון", t: "טאבלט", d: "מחשב" }, rows = [["תאריך ושעה", "כניסה", "חשבון", "אימייל", "מסך", "פרט", "מכשיר"]].concat(U.rows.map(function (r) { var u = em[r.user_id] || {}; return [new Date(r.at).toLocaleString("he-IL"), r.sid, u.full_name || (r.user_id ? "" : "אורח"), u.email || "", SBV[r.view] || r.view, r.detail || "", dv[r.dev] || ""]; }));
+    saveFile("סולמאות-שימוש-" + new Date().toISOString().slice(0, 10) + ".csv", "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"));
+  });
+  if ($("urep")) $("urep").addEventListener("click", function () { if (!U.rows) return; saveFile("סולמאות-דוח-שימוש-" + new Date().toISOString().slice(0, 10) + ".html", sbUseReport(A, S || sbUseStats(A), accs || [])); var c = $("ucp"); if (c) c.textContent = "הדוח ירד. פותחים אותו בדפדפן, ואפשר להדפיס או לשמור כ־PDF."; });
+}
+function sbUseReport(A, S, accs) {
+  var U = SBUA, e = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var per = U.days ? "ב־" + U.days + " הימים האחרונים" : "מאז ומעולם", from = U.days ? new Date(U.since).toLocaleDateString("he-IL") : "", to = new Date().toLocaleDateString("he-IL");
+  function tbl(head, rows) { return '<table><thead><tr>' + head.map(function (x) { return '<th>' + e(x) + '</th>'; }).join("") + '</tr></thead><tbody>' + (rows.length ? rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + e(x) + '</td>'; }).join("") + '</tr>'; }).join("") : '<tr><td colspan="' + head.length + '">אין נתונים</td></tr>') + '</tbody></table>'; }
+  function bars(list) { var mx = Math.max.apply(null, list.map(function (x) { return x[1]; }).concat([1])); return list.length ? '<div class="bars">' + list.map(function (x) { return '<div class="bar"><span class="l">' + e(x[0]) + '</span><span class="t"><span style="width:' + Math.max(2, Math.round(x[1] / mx * 100)) + '%"></span></span><b>' + x[1] + '</b></div>'; }).join("") + '</div>' : '<p>אין נתונים</p>'; }
+  var ds = sbDaySeries(S), devT = S.dev.m + S.dev.t + S.dev.d || 1;
+  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סולמאות – דוח שימוש</title><style>' +
+    'body{font:15px/1.6 Arial,"Segoe UI",sans-serif;color:#1d1a33;background:#fff;margin:0;padding:28px max(16px,4vw)}h1{margin:0;font-size:1.9rem;color:#4b2bd6}h2{font-size:1.2rem;margin:26px 0 8px;border-bottom:2px solid #e2ddf3;padding-bottom:4px}.sub{color:#5b5675;margin:2px 0 16px}' +
+    '.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.k div{border:1px solid #e2ddf3;border-radius:12px;padding:10px 12px}.k b{display:block;font-size:1.6rem;color:#4b2bd6}' +
+    'table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #e2ddf3;padding:6px 8px;text-align:right}th{background:#f3f0ff}.bars{display:grid;gap:5px}.bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 40px;gap:8px;align-items:center}.t{height:12px;background:#eeeaf8;border-radius:9px;overflow:hidden}.t span{display:block;height:100%;background:#5b3fd1}' +
+    '.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:700px){.two{grid-template-columns:1fr}}.foot{margin-top:30px;color:#5b5675;font-size:.85rem}@media print{body{padding:0}h2{break-after:avoid}table,.bars{break-inside:avoid}}</style></head><body>' +
+    '<h1>סולמאות · דוח שימוש באתר</h1><p class="sub">' + e(per) + (from ? ' (' + e(from) + ' עד ' + e(to) + ')' : '') + ' · הופק ב־' + e(new Date().toLocaleString("he-IL")) + (U.mine ? '' : ' · לא כולל את כניסות המנהל') + '</p>' +
+    '<h2>תמונת מצב</h2><div class="k">' + [["כניסות לאתר", S.sesN], ["משתמשים רשומים שנכנסו", S.userN], ["כניסות של אורחים", S.guestSes], ["מסכים שנפתחו", S.ev], ["זמן ממוצע בכניסה", S.avgMin < 0 ? "—" : (S.avgMin < 1 ? "פחות מדקה" : Math.round(S.avgMin) + " דקות")], ["חשבונות חדשים", S.newAcc], ["סך החשבונות", A.users.length], ["סך הלומדים", A.learners.length]].map(function (x) { return '<div>' + e(x[0]) + '<b>' + e(x[1]) + '</b></div>'; }).join("") + '</div>' +
+    '<h2>פעילות הלמידה</h2><div class="k">' + [["לומדים פעילים", S.learn.active], ["סיפורים שנקראו", S.learn.reads], ["משחקים ששוחקו", S.learn.games], ["דפי עבודה", S.learn.ws], ["תרגילי כתיבה", S.learn.writes]].map(function (x) { return '<div>' + e(x[0]) + '<b>' + e(x[1]) + '</b></div>'; }).join("") + '</div>' +
+    '<h2>כניסות לפי ' + (U.days > 90 ? "חודש" : "יום") + '</h2>' + tbl([U.days > 90 ? "חודש" : "תאריך", "כניסות"], ds.labs.map(function (l, i) { return [l, ds.vals[i]]; }).filter(function (r) { return r[1]; })) +
+    '<h2>לאן נכנסו באתר</h2>' + tbl(["מסך", "פתיחות", "כניסות שונות"], sbTop(S.sec, 40)) +
+    '<div class="two"><div><h2>המשחקים הפופולריים</h2>' + bars(sbTop(S.games, 10)) + '</div><div><h2>הסיפורים הנקראים ביותר</h2>' + bars(sbTop(S.stories, 10)) + '</div></div>' +
+    '<div class="two"><div><h2>מכשירים</h2>' + bars([["מחשב (" + Math.round(S.dev.d / devT * 100) + "%)", S.dev.d], ["טלפון (" + Math.round(S.dev.m / devT * 100) + "%)", S.dev.m], ["טאבלט (" + Math.round(S.dev.t / devT * 100) + "%)", S.dev.t]]) + '</div><div><h2>ימים בשבוע</h2>' + bars(SBWD.map(function (d, i) { return ["יום " + d, S.wd[i]]; })) + '</div></div>' +
+    '<h2>שעות הכניסה</h2>' + bars(S.hours.map(function (v, i) { return [i + ":00–" + (i + 1) + ":00", v]; }).filter(function (x) { return x[1]; })) +
+    '<h2>כניסות לפי חשבון</h2>' + tbl(["חשבון", "אימייל", "כניסות", "מסכים", "כניסה אחרונה"], accs.map(function (a) { return [a.n, a.e, a.s, a.ev, new Date(a.last).toLocaleString("he-IL")]; })) +
+    '<p class="foot">"כניסה" היא ביקור אחד באתר, מפתיחת הדף ועד סגירתו. הנתונים נאספים בלי כתובות IP ובלי עוגיות מעקב. פעילות הלמידה מחושבת מהנתונים השמורים של הלומדים. כדי לשמור כ־PDF: פותחים את הקובץ בדפדפן ← הדפסה ← שמירה כ־PDF.</p></body></html>';
 }
 
 if (window.SB_CFG) sbStart(); else start();

@@ -248,6 +248,36 @@ create policy "feedback: admin deletes"
   on public.feedback for delete to authenticated
   using ((select public.is_admin()));
 
+-- ---------- 10. סטטיסטיקת שימוש: אילו מסכים נפתחו (בלי כתובת IP), רק המנהל קורא ----------
+create table if not exists public.usage_events (
+  id       bigint generated always as identity primary key,
+  at       timestamptz not null default now(),
+  user_id  uuid default auth.uid() references auth.users (id) on delete set null,
+  sid      text not null check (char_length(sid) between 6 and 40),
+  view     text not null check (char_length(view) between 1 and 40),
+  detail   text check (detail is null or char_length(detail) <= 120),
+  dev      text check (dev is null or dev in ('m', 't', 'd')),
+  role     text check (role is null or char_length(role) <= 20)
+);
+create index if not exists usage_events_at_idx on public.usage_events (at desc);
+alter table public.usage_events enable row level security;
+revoke all on public.usage_events from anon;
+revoke all on public.usage_events from authenticated;
+grant insert (sid, view, detail, dev, role, user_id) on public.usage_events to anon, authenticated;
+grant select, delete on public.usage_events to authenticated;
+drop policy if exists "usage: anyone records" on public.usage_events;
+drop policy if exists "usage: admin reads" on public.usage_events;
+drop policy if exists "usage: admin deletes" on public.usage_events;
+create policy "usage: anyone records"
+  on public.usage_events for insert to anon, authenticated
+  with check (user_id is null or user_id = (select auth.uid()));
+create policy "usage: admin reads"
+  on public.usage_events for select to authenticated
+  using ((select public.is_admin()));
+create policy "usage: admin deletes"
+  on public.usage_events for delete to authenticated
+  using ((select public.is_admin()));
+
 -- =====================================================================
 --  סוף. בדיקה מהירה אחרי ההרצה (לא חובה):
 --  select tablename, rowsecurity from pg_tables where schemaname = 'public';
