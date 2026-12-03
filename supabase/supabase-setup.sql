@@ -278,6 +278,81 @@ create policy "usage: admin deletes"
   on public.usage_events for delete to authenticated
   using ((select public.is_admin()));
 
+-- ---------- 11. אישור מנהל לכל חשבון חדש ----------
+alter table public.profiles add column if not exists status text not null default 'pending';
+alter table public.profiles add column if not exists status_at timestamptz;
+alter table public.profiles add column if not exists provider text;
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'profiles_status_chk') then
+    alter table public.profiles add constraint profiles_status_chk check (status in ('pending', 'approved', 'blocked'));
+  end if;
+end $$;
+update public.profiles set status = 'approved', status_at = now() where lower(email) = 'yz28092000@gmail.com';
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, email, full_name, status, status_at, provider)
+  values (
+    new.id, new.email,
+    coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name', ''),
+    case when lower(new.email) = 'yz28092000@gmail.com' then 'approved' else 'pending' end,
+    now(),
+    coalesce(new.raw_app_meta_data ->> 'provider', 'email')
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+
+create or replace function public.is_approved()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select public.is_admin() or exists (select 1 from public.profiles p where p.id = auth.uid() and p.status = 'approved');
+$$;
+revoke all on function public.is_approved() from public, anon;
+grant execute on function public.is_approved() to authenticated;
+
+create or replace function public.admin_set_status(target uuid, new_status text)
+returns void language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not public.is_admin() then raise exception 'not allowed'; end if;
+  if new_status not in ('pending', 'approved', 'blocked') then raise exception 'bad status'; end if;
+  update public.profiles set status = new_status, status_at = now() where id = target;
+end;
+$$;
+revoke all on function public.admin_set_status(uuid, text) from public, anon;
+grant execute on function public.admin_set_status(uuid, text) to authenticated;
+
+-- חשבון שלא אושר לא קורא ולא כותב נתוני למידה והודעות
+drop policy if exists "user_data: read own, admin reads all" on public.user_data;
+drop policy if exists "user_data: insert own" on public.user_data;
+drop policy if exists "user_data: update own" on public.user_data;
+drop policy if exists "user_data: delete own" on public.user_data;
+create policy "user_data: read own, admin reads all" on public.user_data for select to authenticated
+  using ((owner_id = (select auth.uid()) and (select public.is_approved())) or (select public.is_admin()));
+create policy "user_data: insert own" on public.user_data for insert to authenticated
+  with check (owner_id = (select auth.uid()) and (select public.is_approved()));
+create policy "user_data: update own" on public.user_data for update to authenticated
+  using (owner_id = (select auth.uid()) and (select public.is_approved()))
+  with check (owner_id = (select auth.uid()) and (select public.is_approved()));
+create policy "user_data: delete own" on public.user_data for delete to authenticated
+  using (owner_id = (select auth.uid()) and (select public.is_approved()));
+drop policy if exists "messages: read own conversation, admin reads all" on public.messages;
+drop policy if exists "messages: write" on public.messages;
+create policy "messages: read own conversation, admin reads all" on public.messages for select to authenticated
+  using ((owner_id = (select auth.uid()) and (select public.is_approved())) or (select public.is_admin()));
+create policy "messages: write" on public.messages for insert to authenticated
+  with check (sender_id = (select auth.uid())
+    and ((not from_admin and owner_id = (select auth.uid()) and (select public.is_approved()))
+         or (from_admin and (select public.is_admin()))));
+
 -- =====================================================================
 --  סוף. בדיקה מהירה אחרי ההרצה (לא חובה):
 --  select tablename, rowsecurity from pg_tables where schemaname = 'public';

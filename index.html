@@ -937,6 +937,10 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbucol { display: grid; grid-template-rows: 14px 1fr 18px; height: 100%; align-items: end; justify-items: center; min-width: 0; }
 .sbucolv { font-size: .7rem; color: #5b5675; } .sbucolb { width: 100%; max-width: 26px; background: #7a5cf0; border-radius: 5px 5px 0 0; min-height: 0; align-self: end; }
 .sbucoll { font-size: .7rem; color: #5b5675; white-space: nowrap; }
+.sbor { display: flex; align-items: center; gap: 10px; color: #6b6585; font-size: .9rem; } .sbor::before, .sbor::after { content: ""; flex: 1; height: 1px; background: #e2ddf3; }
+.sbgoogle { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #fff; border: 1.5px solid #d8d3ea; color: #1f1f1f; font-weight: 700; }
+.sbgnote { margin: 0; text-align: center; }
+.sbpend { border: 2px solid #ffb347; } .sbst2 { font-size: .8rem; border-radius: 99px; padding: 1px 8px; white-space: nowrap; } .sbst2.p { background: #ffe0b8; color: #7a3a00; } .sbst2.b { background: #ffd9d9; color: #8a1c1c; } .sbst2.a { background: #dff3e4; color: #1e6b37; }
 .sbfbtag { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: #e6e6ea; } .sbfbtag.new { background: #ffe0b8; color: #7a3a00; } .sf-legal { margin: 6px 0 0; font-size: .9rem; } .sf-legal a { color: inherit; }
 .sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
@@ -2240,7 +2244,7 @@ function renderHeader() {
     if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + esc(p.name.trim().charAt(0)) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' מפתחות') + '</span></span></div>';
   }
   else if (v !== "intro" && v !== "load") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
-  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="ltr">' + esc(SB.user.email || "") + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול</button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
+  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="ltr">' + esc(SB.user.email || "") + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול <span class="mbadge" id="sbadmb"' + (SB.pendN ? '' : ' hidden') + '>' + (SB.pendN || '') + '</span></button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
   $("hdr").innerHTML = h;
   if ($("sbout")) $("sbout").addEventListener("click", sbLogout);
   if ($("sbmsgb")) $("sbmsgb").addEventListener("click", sbMsgOpen);
@@ -2328,7 +2332,8 @@ function goBack() {
 }
 function render(keepScroll) {
   if (window.SB_CFG && V.view !== "load") {
-    if (!SB.on && V.view !== "sbauth" && V.view !== "sbfb") V.view = "sbauth";
+    if (!SB.on && SB.wait && V.view !== "sbfb") V.view = "sbwait";
+    else if (!SB.on && V.view !== "sbauth" && V.view !== "sbfb") V.view = "sbauth";
     else if (SB.on && V.view === "sbauth") V.view = "role";
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
@@ -2337,7 +2342,7 @@ function render(keepScroll) {
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
+  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
@@ -2372,6 +2377,7 @@ function render(keepScroll) {
   else if (v === "sbadmin") renderSbAdmin();
   else if (v === "sbmsg") renderSbMsg();
   else if (v === "sbfb") renderSbFb();
+  else if (v === "sbwait") renderSbWait();
   else if (v === "worksheets") renderWSBank();
   else if (v === "wsdo") { if (WS.sheet && WS.pid === curId) renderWSDo(); else { V.view = "worksheets"; renderWSBank(); } }
   else if (v === "gplay") renderGPlay();
@@ -9805,14 +9811,27 @@ function sbTeacher() {
   return { id: id, n: m[id].n, code: m[id].code };
 }
 function sbEnter(user) {
-  SB.user = user; SB.admin = String(user.email || "").toLowerCase() === String(SB_CFG.admin).toLowerCase(); SB.msg = ""; SB.ok = "";
+  SB.user = user; SB.admin = String(user.email || "").toLowerCase() === String(SB_CFG.admin).toLowerCase(); SB.msg = ""; SB.ok = ""; SB.wait = null;
   V.view = "load"; render();
   SB.cli.from("profiles").update({ last_seen: new Date().toISOString() }).eq("id", user.id).then(function () {}, function () {});
-  sbLoad().then(function () {
-    SB.on = true; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
-    try { useStart(); } catch (e) {} try { cfgLoad(); } catch (e) {}
-    teacherIn(sbTeacher()); sbMsgPoll();
-  }, function (e) { SB.msg = "לא הצלחתי לטעון את הנתונים מהשרת. בודקים את החיבור לאינטרנט ונכנסים שוב. (" + ((e && e.message) || "") + ")"; SB.cli.auth.signOut(); SB.user = null; V.view = "sbauth"; render(); });
+  var chk = SB.admin ? Promise.resolve("approved") : SB.cli.from("profiles").select("status").eq("id", user.id).then(function (r) { if (r.error) throw r.error; return (r.data && r.data[0] && r.data[0].status) || "pending"; });
+  chk.then(function (st) {
+    if (st !== "approved") { SB.wait = st; V.view = "sbwait"; render(); window.scrollTo(0, 0); return; }
+    return sbLoad().then(function () {
+      SB.on = true; SB.wait = null; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
+      try { useStart(); } catch (e) {} try { cfgLoad(); } catch (e) {}
+      teacherIn(sbTeacher()); sbMsgPoll();
+    });
+  }).then(null, function (e) { SB.msg = "לא הצלחתי לטעון את הנתונים מהשרת. בודקים את החיבור לאינטרנט ונכנסים שוב. (" + ((e && e.message) || "") + ")"; SB.cli.auth.signOut(); SB.user = null; SB.wait = null; V.view = "sbauth"; render(); });
+}
+function renderSbWait() {
+  var bl = SB.wait === "blocked", u = SB.user || {};
+  $("main").innerHTML = '<section class="card sbauth sbwait"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
+    (bl ? '<h1>החשבון אינו פעיל</h1><p>הגישה לחשבון הזה נחסמה על ידי מנהל האתר. אם לדעתך מדובר בטעות, אפשר לפנות אליו.</p>'
+        : '<h1>הבקשה התקבלה ✓</h1><p>תודה שנרשמת לסולמאות! הבקשה שלך נשלחה למנהל האתר, ותוכל להיכנס מיד אחרי שהיא תאושר.</p><p class="small">נרשמת עם <b dir="ltr">' + esc(u.email || "") + '</b>. אפשר לחזור לכאן בכל זמן ולבדוק אם הבקשה אושרה.</p>') +
+    '<div class="nav-row">' + (bl ? '' : '<button class="btn primary" id="sbwchk">בדיקה אם אושרתי</button>') + '<button class="btn" data-sbfb="1">פנייה למנהל</button><button class="btn quiet" id="sbwout">יציאה</button></div><p class="sbmsg" id="sbwmsg" role="status"></p></section>';
+  if ($("sbwchk")) $("sbwchk").addEventListener("click", function () { $("sbwmsg").textContent = "בודק…"; sbEnter(SB.user); });
+  $("sbwout").addEventListener("click", function () { SB.wait = null; SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "in"; SB.ok = ""; V.view = "sbauth"; render(); });
 }
 function sbLogout() {
   var go2 = function () {
@@ -9842,12 +9861,19 @@ function renderSbAuth() {
   if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
   if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
-    (md === "up" ? '<p class="small">כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
+    (md === "up" ? '<p class="small">כל חשבון רואה רק את התלמידים והנתונים שלו. חשבון חדש נפתח אחרי אישור של מנהל האתר.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
-    '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "כניסה", up: "יצירת חשבון", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
+    '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "כניסה", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
+    (md === "in" || md === "up" ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
     '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">יצירת חשבון</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">כניסה</button>')) + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
+  if ($("sbgg")) $("sbgg").addEventListener("click", function () {
+    var b = $("sbgg"); b.disabled = true;
+    SB.cli.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
+      if (r && r.error) { b.disabled = false; SB.msg = /provider is not enabled|Unsupported provider/i.test(r.error.message || "") ? "הכניסה עם Google עוד לא הופעלה באתר. בינתיים נרשמים עם מייל וסיסמה." : sbAuthErr(r.error); $("sbmsg").innerHTML = '<span class="sberr">' + esc(SB.msg) + '</span>'; }
+    }, function (er) { b.disabled = false; $("sbmsg").innerHTML = '<span class="sberr">' + esc(sbAuthErr(er)) + '</span>'; });
+  });
   $("sbform").addEventListener("submit", function (e) {
     e.preventDefault();
     var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "";
@@ -9878,7 +9904,7 @@ function sbLast(p) { var t = p.created || 0; ["reads", "games", "writes", "atts"
 function sbAdmLoad() {
   SB.adm = { loading: true, users: [], learners: [], sel: null, q: "", err: "" }; if (!SB.admTab) SB.admTab = "acc"; renderSbAdmin();
   Promise.all([
-    sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,created_at,last_seen").order("created_at"); }),
+    sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,created_at,last_seen,status,provider").order("created_at"); }),
     sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); })
   ]).then(function (r) {
     var A = SB.adm; A.loading = false; A.users = r[0];
@@ -9898,12 +9924,22 @@ function renderSbAdmin() {
   var wk = Date.now() - 7 * 864e5, act = A.learners.filter(function (x) { return x.last >= wk; }).length, wsN = 0; A.learners.forEach(function (x) { wsN += (x.p.ws || []).length; });
   var byU = {}; A.learners.forEach(function (x) { (byU[x.owner] = byU[x.owner] || []).push(x); });
   h += '<section class="tiles sbtiles"><div class="tile"><span class="lab">חשבונות</span><b>' + A.users.length + '</b></div><div class="tile"><span class="lab">תלמידים</span><b>' + A.learners.length + '</b></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b></div><div class="tile"><span class="lab">דפי עבודה שהושלמו</span><b>' + wsN + '</b></div></section>';
+  var pend = A.users.filter(function (u) { return u.status === "pending"; });
+  if (pend.length) h += '<section class="card sbpend"><h2 style="margin-top:0">בקשות הצטרפות שממתינות לאישור <span class="mbadge">' + pend.length + '</span></h2><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>דרך</th><th></th></tr></thead><tbody>' +
+    pend.map(function (u) { return '<tr><td>' + esc(u.full_name || "—") + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + esc(sbWhen(u.created_at)) + '</td><td>' + (u.provider === "google" ? "Google" : "מייל וסיסמה") + '</td><td><button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">דחייה</button></td></tr>'; }).join("") + '</tbody></table></div></section>';
   var q = A.q.trim().toLowerCase(), us = A.users.filter(function (u) { return !q || (u.email + " " + u.full_name).toLowerCase().indexOf(q) >= 0 || (byU[u.id] || []).some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }); });
-  h += '<section class="card"><label class="field adm-q"><span class="vh">חיפוש</span><input id="sbaq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(A.q) + '"></label><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>כניסה אחרונה</th><th>תלמידים</th><th></th></tr></thead><tbody>' +
-    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
-      (on ? '<tr><td colspan="6">' + sbLearnersHTML(byU[u.id] || []) + '</td></tr>' : ''); }).join("") + '</tbody></table></div>' + (us.length ? '' : '<p class="small">אין תוצאות.</p>') + '</section>';
+  h += '<section class="card"><label class="field adm-q"><span class="vh">חיפוש</span><input id="sbaq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(A.q) + '"></label><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>כניסה אחרונה</th><th>מצב</th><th>תלמידים</th><th></th></tr></thead><tbody>' +
+    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
+      (on ? '<tr><td colspan="7">' + sbLearnersHTML(byU[u.id] || []) + '</td></tr>' : ''); }).join("") + '</tbody></table></div>' + (us.length ? '' : '<p class="small">אין תוצאות.</p>') + '</section>';
   m.innerHTML = h; bindTop();
   var qi = $("sbaq"); qi.addEventListener("input", function () { A.q = qi.value; var pos = qi.selectionStart; renderSbAdmin(); var n2 = $("sbaq"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} });
+  each("[data-sbsu]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-sbsu"), st = b.getAttribute("data-sbst"); b.disabled = true;
+    SB.cli.rpc("admin_set_status", { target: id, new_status: st }).then(function (r) {
+      if (r && r.error) { b.disabled = false; alertNote("הפעולה נכשלה: " + (r.error.message || "")); return; }
+      A.users.forEach(function (u) { if (u.id === id) u.status = st; }); sbMsgPoll(); renderSbAdmin();
+    }, function () { b.disabled = false; });
+  }); });
   each("[data-sbu]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbu"); A.sel = A.sel === id ? null : id; renderSbAdmin(); }); });
   each("[data-sbv]", function (b) { b.addEventListener("click", function () { var x = A.learners.filter(function (y) { return y.k === b.getAttribute("data-sbv") && y.owner === b.getAttribute("data-sbo"); })[0]; if (x) sbView(x); }); });
   function bindTop() {
@@ -9917,9 +9953,16 @@ function renderSbAdmin() {
     });
   }
 }
+function alertNote(t) { var c = $("copied"); if (c) c.textContent = t; }
+function sbStatusCell(u) {
+  if (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase()) return 'מנהל';
+  if (u.status === "pending") return '<span class="sbst2 p">ממתין</span> <button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button>';
+  if (u.status === "blocked") return '<span class="sbst2 b">חסום</span> <button class="btn sm quiet" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button>';
+  return '<span class="sbst2 a">פעיל</span> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">חסימה</button>';
+}
 function sbAdmTabs() {
   var T = [["acc", "חשבונות ותלמידים"], ["use", "שימוש באתר"], ["msg", "הודעות"], ["fb", "פניות ודירוגים"], ["inv", "הזמנות"]];
-  return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + (x[0] === "fb" ? ' <span class="mbadge" id="sbfbb"' + (SB.fbNew ? '' : ' hidden') + '>' + (SB.fbNew || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
+  return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "acc" ? ' <span class="mbadge" id="sbaccb"' + (SB.pendN ? '' : ' hidden') + '>' + (SB.pendN || '') + '</span>' : '') + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + (x[0] === "fb" ? ' <span class="mbadge" id="sbfbb"' + (SB.fbNew ? '' : ' hidden') + '>' + (SB.fbNew || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
 }
 function sbLearnersHTML(L) {
   L = L.slice().sort(function (a, b) { return b.last - a.last; });
@@ -10056,6 +10099,7 @@ function sbMsgPoll() {
   var q = SB.cli.from("messages").select("id", { count: "exact", head: true }).is("read_at", null);
   q = SB.admin ? q.eq("from_admin", false) : q.eq("owner_id", SB.user.id).eq("from_admin", true);
   q.then(function (r) { if (r && !r.error) sbBadge(r.count || 0); }, function () {});
+  if (SB.admin) SB.cli.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending").then(function (r) { if (r && !r.error) { SB.pendN = r.count || 0; ["sbaccb", "sbadmb"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.pendN || ""; b.hidden = !SB.pendN; } }); } }, function () {});
   if (SB.admin) SB.cli.from("feedback").select("id", { count: "exact", head: true }).is("handled_at", null).then(function (r) { if (r && !r.error) sbFbBadge(r.count || 0); }, function () {});
 }
 function sbMsgOpen() {
