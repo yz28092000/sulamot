@@ -11014,7 +11014,7 @@ function renderSbMsg() {
 }
 function renderSbMsgReady() {
   var m = $("main");
-  m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="small">כאן כותבים למנהל האתר ורואים את תשובותיו. <span class="sbe2e">🔒 מוצפן מקצה לקצה</span></p><div id="sbthread" class="sbthread sbthread-big" role="log">טוען…</div>' +
+  m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="small">כאן כותבים למנהל האתר ורואים את תשובותיו. <span class="sbe2e">🔒 ההודעות מוצפנות מקצה לקצה, למען שמירה על פרטיות המשתמשים</span></p><div id="sbthread" class="sbthread sbthread-big" role="log">טוען…</div>' +
     sbSendBox("sbmform", "sbmtx", "sbmgo", "sbmnote", "כתיבת הודעה למנהל…") + '</section>';
   function show() {
     sbMsgFetch(SB.user.id).then(e2eOpenAll).then(function (rows) {
@@ -11063,7 +11063,7 @@ function sbAdmMsg(A) {
     var L = by[u.id] || [], last = L.length ? L[L.length - 1].created_at : "", un = L.filter(function (x) { return !x.from_admin && !x.read_at; }).length;
     return { u: u, L: L, last: last, un: un };
   }).sort(function (a, b) { return (b.un - a.un) || String(b.last).localeCompare(String(a.last)) || String(a.u.email).localeCompare(String(b.u.email)); });
-  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הודעות</h2><p class="small">שיחה עם כל מורה, והודעה אחת לכל המורים. <span class="sbe2e">🔒 מוצפן מקצה לקצה</span></p></div><div class="nav-row"><button class="btn sm" id="sbmref">רענון</button><button class="btn sm primary" id="sbmbc">' + (M.bc ? "סגירה" : "הודעה לכולם") + '</button></div></div>';
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הודעות</h2><p class="small">שיחה עם כל מורה, והודעה אחת לכל המורים. <span class="sbe2e">🔒 ההודעות מוצפנות מקצה לקצה, למען שמירה על פרטיות המשתמשים</span></p></div><div class="nav-row"><button class="btn sm" id="sbmref">רענון</button><button class="btn sm primary" id="sbmbc">' + (M.bc ? "סגירה" : "הודעה לכולם") + '</button></div></div>';
   if (M.bc) h += '<form id="sbbcf" class="sbmform"><label class="field"><span>הודעה לכל המורים (' + list.length + ' חשבונות)</span><textarea id="sbbctx" rows="3" maxlength="2000" required></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbbcgo">שליחה לכולם</button><span class="small" id="sbbcn" role="status">' + esc(M.note || "") + '</span></div></form>';
   h += '</section><section class="sbmgrid"><div class="card sbmlist"><div class="sbmrows">' + (list.length ? list.map(function (x) {
     return '<button class="sbmrow' + (M.sel === x.u.id ? " on" : "") + '" data-sbmo="' + esc(x.u.id) + '"><span><b>' + esc(x.u.full_name || x.u.email) + '</b><span class="small" dir="ltr"> ' + esc(x.u.email) + '</span></span>' + (x.un ? '<span class="mbadge">' + x.un + '</span>' : (x.L.length ? '<span class="small">' + x.L.length + '</span>' : '')) + '</button>';
@@ -11901,9 +11901,9 @@ function e2eErrText(e) {
 /* the card shown instead of the conversation until this device has the key */
 function e2eGateHTML(st) {
   var t = st === "none" ? "הפעלת הצפנה מקצה לקצה" : (st === "mismatch" ? "המפתח הישן לא נפתח" : "פתיחת ההודעות המוצפנות");
-  var p = st === "none" ? "ההודעות כאן מוצפנות מקצה לקצה: רק את/ה והצד השני יכולים לקרוא אותן. כדי להפעיל, מקלידים את סיסמת הכניסה לאתר."
+  var p = st === "none" ? "למען שמירה על פרטיות המשתמשים, ההודעות כאן מוצפנות מקצה לקצה: רק את/ה והצד השני יכולים לקרוא אותן. כדי להפעיל, מקלידים את סיסמת הכניסה לאתר."
     : (st === "mismatch" ? "הסיסמה הוחלפה, ובמכשיר הזה אין את מפתח ההצפנה הקודם. אם זוכרים את הסיסמה הקודמת, מקלידים אותה כאן. אפשר גם ליצור מפתח חדש, אבל אז ההודעות הקודמות לא ייפתחו יותר."
-    : "ההודעות מוצפנות מקצה לקצה. כדי לפתוח אותן במכשיר הזה, מקלידים את סיסמת הכניסה לאתר. צריך לעשות את זה רק פעם אחת בכל מכשיר.");
+    : "למען שמירה על פרטיות המשתמשים, ההודעות מוצפנות מקצה לקצה. כדי לפתוח אותן במכשיר הזה, מקלידים את סיסמת הכניסה לאתר. צריך לעשות את זה רק פעם אחת בכל מכשיר.");
   return '<form class="e2egate" id="e2ef"><div class="e2eh"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h2>' + esc(t) + '</h2></div><p>' + esc(p) + '</p>' +
     '<label class="field"><span>' + (st === "mismatch" ? "הסיסמה הקודמת או הנוכחית" : "סיסמת הכניסה") + '</span><input id="e2epw" type="password" autocomplete="current-password" required minlength="6"></label>' +
     '<div class="nav-row"><button class="btn primary" type="submit" id="e2ego">' + (st === "none" ? "הפעלה" : "פתיחה") + '</button>' + (st === "mismatch" ? '<button class="btn quiet" type="button" id="e2enew">יצירת מפתח חדש</button>' : '') + '</div><p class="small" id="e2en" role="status"></p></form>';
