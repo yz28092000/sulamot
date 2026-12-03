@@ -409,3 +409,38 @@ create policy "media: admin deletes" on storage.objects for delete to authentica
 --  select tablename, rowsecurity from pg_tables where schemaname = 'public';
 --  ארבע הטבלאות (profiles, user_data, messages, invites) צריכות להופיע עם rowsecurity = true
 -- =====================================================================
+
+-- 13. Messages: teachers delete their own messages, voice messages (private "voice" bucket)
+alter table public.messages add column if not exists audio text;
+alter table public.messages drop constraint if exists messages_audio_check;
+alter table public.messages add constraint messages_audio_check check (
+  audio is null or (
+    audio ~ '^[0-9a-f-]{36}/[A-Za-z0-9._-]{1,80}$' and split_part(audio, '/', 1) = owner_id::text
+  )
+);
+
+drop policy if exists "messages: teacher deletes own" on public.messages;
+create policy "messages: teacher deletes own" on public.messages for delete to authenticated
+  using (owner_id = (select auth.uid()) and sender_id = (select auth.uid()) and not from_admin and (select public.is_approved()));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('voice', 'voice', false, 3145728, array['audio/*'])
+on conflict (id) do update set public = false, file_size_limit = 3145728, allowed_mime_types = array['audio/*'];
+
+drop policy if exists "voice: upload to own conversation" on storage.objects;
+create policy "voice: upload to own conversation" on storage.objects for insert to authenticated
+  with check (bucket_id = 'voice' and (
+    ((storage.foldername(name))[1] = (select auth.uid())::text and (select public.is_approved()))
+    or (select public.is_admin())
+  ));
+
+drop policy if exists "voice: listen in own conversation" on storage.objects;
+create policy "voice: listen in own conversation" on storage.objects for select to authenticated
+  using (bucket_id = 'voice' and (
+    ((storage.foldername(name))[1] = (select auth.uid())::text and (select public.is_approved()))
+    or (select public.is_admin())
+  ));
+
+drop policy if exists "voice: delete own recordings" on storage.objects;
+create policy "voice: delete own recordings" on storage.objects for delete to authenticated
+  using (bucket_id = 'voice' and (owner = (select auth.uid()) or (select public.is_admin())));

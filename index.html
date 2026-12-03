@@ -916,6 +916,17 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbm-who { font-size: .78rem; font-weight: 700; color: #333; margin-bottom: 1px; } .sbm-t { white-space: pre-wrap; overflow-wrap: anywhere; color: #000; }
 .sbm-f { font-size: .72rem; color: #666; text-align: end; margin-top: 2px; } .sbm-f .linkbtn { font-size: .72rem; color: #888; }
 .sbm-tick { color: #888; letter-spacing: -2px; } .sbm-tick.r { color: #34b7f1; }
+.sbm-aud { display: flex; align-items: center; gap: 6px; } .sbm-aud audio { width: 250px; max-width: 100%; height: 40px; } .sbm-mic { font-size: 1.1rem; }
+.sbm-f .linkbtn.armed { color: #b3261e; font-weight: 700; }
+.sbtool { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: #555; font-size: 1.35rem; display: grid; place-items: center; cursor: pointer; }
+.sbtool:hover { background: #f1f1f1; } .sbtool:focus-visible { outline: 3px solid #ffb800; outline-offset: 1px; } .sbtool:disabled { opacity: .4; }
+.sbemop { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 2px; margin-top: 6px; padding: 8px; background: #fff; border: 1px solid #ddd; border-radius: 16px; max-height: 190px; overflow: auto; }
+.sbemop button { border: 0; background: transparent; font-size: 1.4rem; height: 44px; border-radius: 10px; cursor: pointer; } .sbemop button:hover, .sbemop button:focus-visible { background: #f1eefc; outline: none; }
+.sbrec { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; padding: 8px 14px; background: #fff3f2; border: 1px solid #f3c4c0; border-radius: 16px; color: #000; font-weight: 700; }
+.sbrecdot { width: 12px; height: 12px; border-radius: 50%; background: #d93025; animation: sbpulse 1s infinite; } .sbrec span[role=timer] { flex: 1; min-width: 120px; }
+@keyframes sbpulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .sbrecdot { animation: none; } }
+.sbsend.sbrecing textarea { opacity: .5; }
 .sbsend { display: flex; align-items: flex-end; gap: 8px; margin-top: 10px; background: #fff; border: 1px solid #ddd; border-radius: 26px; padding: 6px 6px 6px 8px; }
 .sbsend textarea { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: transparent; color: #000; font: inherit; font-size: 1rem; line-height: 1.45; padding: 8px 10px; max-height: 160px; }
 .sbsend:focus-within { border-color: #8a7be0; box-shadow: 0 0 0 3px rgba(106,79,214,.15); }
@@ -10858,6 +10869,92 @@ function sbMsgOpen() {
   if (SB.admin) { SB.admTab = "msg"; go("sbadmin"); } else go("sbmsg");
 }
 function sbWhen(t) { try { return new Date(t).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return ""; } }
+/* messages: emoji, voice recording, playing voice, deleting */
+var SBEMO = ["😊", "🙂", "😀", "😄", "😉", "😅", "🤔", "😮", "😢", "🙏", "👍", "👏", "💪", "🙌", "👌", "🤝", "✅", "❌", "❓", "❗", "⭐", "🌟", "✨", "🎉", "🎈", "🎁", "💡", "📚", "📖", "✏️", "📝", "📅", "⏰", "📞", "🔔", "🏫", "🎓", "💙", "💚", "💛"];
+function sbVoiceOk() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function sbMediaBind(txId, noteId, ownerId, fromAdmin, onSent) {
+  var tx = $(txId), emo = $(txId + "-emo"), pop = $(txId + "-emop"), mic = $(txId + "-mic"), bar = $(txId + "-rec"), tm = $(txId + "-rect"), note = function (t) { var n = $(noteId); if (n) n.textContent = t; };
+  if (!tx) return;
+  if (emo && pop) {
+    emo.addEventListener("click", function () { var open = pop.hidden; pop.hidden = !open; emo.setAttribute("aria-expanded", open ? "true" : "false"); if (open) { var f = pop.querySelector("button"); if (f) f.focus(); } });
+    var close = function (back) { if (pop.hidden) return; pop.hidden = true; emo.setAttribute("aria-expanded", "false"); if (back) emo.focus(); };
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
+    tx.addEventListener("keydown", function (e) { if (e.key === "Escape") close(false); });
+    document.addEventListener("click", function (e) { if (!pop.isConnected) return; if (!pop.contains(e.target) && !emo.contains(e.target)) close(false); });
+    if (tx.form) tx.form.addEventListener("submit", function () { close(false); });
+    each("#" + txId + "-emop [data-sbemo]", function (b) { b.addEventListener("click", function () {
+      var e = b.getAttribute("data-sbemo"), a = tx.selectionStart == null ? tx.value.length : tx.selectionStart, z = tx.selectionEnd == null ? a : tx.selectionEnd;
+      if (tx.value.length + e.length > 2000) return;
+      tx.value = tx.value.slice(0, a) + e + tx.value.slice(z); tx.dispatchEvent(new Event("input"));
+      try { tx.focus(); tx.setSelectionRange(a + e.length, a + e.length); } catch (x) {}
+    }); });
+  }
+  if (!mic || !bar) return;
+  if (!sbVoiceOk()) { mic.hidden = true; return; }
+  var R = null;
+  function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+  function ui(on) { bar.hidden = !on; mic.disabled = on; if (tx.form) tx.form.classList.toggle("sbrecing", on); }
+  function stopAll() { if (!R) return; clearInterval(R.iv); clearTimeout(R.cap); try { R.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+  mic.addEventListener("click", function () {
+    if (R) return;
+    note("");
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"], type = "";
+      for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { type = types[i]; break; }
+      var rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream), chunks = [];
+      R = { rec: rec, stream: stream, t0: Date.now(), send: false };
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        var r = R, dur = (Date.now() - r.t0) / 1000; stopAll(); R = null; ui(false);
+        if (!r.send) { note("ההקלטה בוטלה."); return; }
+        if (dur < 1 || !chunks.length) { note("ההקלטה קצרה מדי."); return; }
+        var ct = String(rec.mimeType || type || "audio/webm").split(";")[0], ext = /mp4/.test(ct) ? "m4a" : (/ogg/.test(ct) ? "ogg" : "webm");
+        var blob = new Blob(chunks, { type: ct }), path = ownerId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+        if (blob.size > 3 * 1024 * 1024) { note("ההקלטה ארוכה מדי. אפשר להקליט עד שתי דקות."); return; }
+        note("שולח הודעה קולית…");
+        SB.cli.storage.from("voice").upload(path, blob, { contentType: ct, upsert: false }).then(function (u) {
+          if (u && u.error) throw u.error;
+          var row = { owner_id: ownerId, from_admin: !!fromAdmin, body: "🎤 הודעה קולית · " + fmt(dur), audio: path };
+          if (fromAdmin) row.sender_id = SB.user.id;
+          return SB.cli.from("messages").insert(row).then(function (r2) { if (r2 && r2.error) { SB.cli.storage.from("voice").remove([path]).then(function () {}, function () {}); throw r2.error; } onSent(); });
+        }).catch(function (e) { note("השליחה נכשלה: " + ((e && e.message) || "")); });
+      };
+      rec.start(250); ui(true); tm.textContent = "מקליט… 0:00";
+      R.iv = setInterval(function () { if (R) tm.textContent = "מקליט… " + fmt((Date.now() - R.t0) / 1000) + " (עד 2:00)"; }, 500);
+      R.cap = setTimeout(function () { if (R) { R.send = true; R.rec.stop(); } }, 120000);
+    }, function () { note("אין גישה למיקרופון. מאשרים בדפדפן גישה למיקרופון ומנסים שוב."); });
+  });
+  $(txId + "-recx").addEventListener("click", function () { if (R) { R.send = false; R.rec.stop(); } });
+  $(txId + "-recs").addEventListener("click", function () { if (R) { R.send = true; R.rec.stop(); } });
+}
+SB.aud = SB.aud || {};
+function sbAudioFill(root) {
+  if (!root || !SB.cli || !SB.cli.storage) return;
+  [].forEach.call(root.querySelectorAll("audio[data-sbaud]"), function (a) {
+    var p = a.getAttribute("data-sbaud"), c = SB.aud[p];
+    if (c && c.t > Date.now()) { a.src = c.u; return; }
+    try {
+      SB.cli.storage.from("voice").createSignedUrl(p, 3600).then(function (r) {
+        if (r && r.data && r.data.signedUrl) { SB.aud[p] = { u: r.data.signedUrl, t: Date.now() + 3000000 }; a.src = r.data.signedUrl; }
+        else a.parentNode.insertAdjacentHTML("beforeend", '<span class="small">ההקלטה לא זמינה</span>');
+      }, function () {});
+    } catch (e) {}
+  });
+}
+function sbDelBind(root, rows, after) {
+  [].forEach.call(root.querySelectorAll("[data-sbmdel]"), function (b) {
+    b.addEventListener("click", function () {
+      if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "למחוק? לחיצה נוספת"; b.classList.add("armed"); setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = "מחיקה"; b.classList.remove("armed"); } }, 4000); return; }
+      var id = b.getAttribute("data-sbmdel"), m = (rows || []).filter(function (x) { return x.id === id; })[0];
+      b.disabled = true; b.textContent = "מוחק…";
+      SB.cli.from("messages").delete().eq("id", id).select("id").then(function (r) {
+        if ((r && r.error) || (r && r.data && !r.data.length)) { b.disabled = false; b.textContent = "המחיקה נכשלה"; return; }
+        if (m && m.audio) SB.cli.storage.from("voice").remove([m.audio]).then(function () {}, function () {});
+        sbMsgPoll(); after(id);
+      }, function () { b.disabled = false; b.textContent = "המחיקה נכשלה"; });
+    });
+  });
+}
 function sbThreadHTML(rows, adminView, canDel) {
   if (!rows.length) return '<p class="sbm-empty">עוד אין הודעות בשיחה הזו. כותבים למטה ושולחים.</p>';
   var lastDay = "";
@@ -10866,15 +10963,22 @@ function sbThreadHTML(rows, adminView, canDel) {
     var sep = day !== lastDay ? '<div class="sbm-day"><span>' + esc(day) + '</span></div>' : ""; lastDay = day;
     var who = m.from_admin ? "המנהל" : (adminView ? "המורה" : "");
     var time = d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
-    return sep + '<div class="sbm ' + (mine ? "sbm-me" : "sbm-they") + '">' + (!mine && who ? '<div class="sbm-who">' + esc(who) + '</div>' : '') + '<div class="sbm-t">' + esc(m.body) + '</div><div class="sbm-f">' + esc(time) + (mine ? (m.read_at ? ' <span class="sbm-tick r" title="נקראה">✓✓</span>' : ' <span class="sbm-tick" title="נשלחה">✓</span>') : '') + (canDel ? ' · <button class="linkbtn" data-sbmdel="' + esc(m.id) + '">מחיקה</button>' : '') + '</div></div>';
+    var del = canDel === true || (canDel === "own" && mine), voice = !!m.audio;
+    var body = voice ? '<div class="sbm-aud"><span class="sbm-mic" aria-hidden="true">🎤</span><audio controls preload="none" data-sbaud="' + esc(m.audio) + '" aria-label="הודעה קולית"></audio></div>' + (/^🎤/.test(m.body || "") ? '' : '<div class="sbm-t">' + esc(m.body) + '</div>') : '<div class="sbm-t">' + esc(m.body) + '</div>';
+    return sep + '<div class="sbm ' + (mine ? "sbm-me" : "sbm-they") + '">' + (!mine && who ? '<div class="sbm-who">' + esc(who) + '</div>' : '') + body + '<div class="sbm-f">' + esc(time) + (mine ? (m.read_at ? ' <span class="sbm-tick r" title="נקראה">✓✓</span>' : ' <span class="sbm-tick" title="נשלחה">✓</span>') : '') + (del ? ' · <button type="button" class="linkbtn" data-sbmdel="' + esc(m.id) + '">מחיקה</button>' : '') + '</div></div>';
   }).join("");
 }
 function sbSendBox(id, txId, btnId, noteId, ph) {
-  return '<form id="' + id + '" class="sbsend"><label class="vh" for="' + txId + '">' + esc(ph) + '</label><textarea id="' + txId + '" rows="1" maxlength="2000" placeholder="' + esc(ph) + '" required></textarea><button class="sbsendbtn" type="submit" id="' + btnId + '" aria-label="שליחה"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z" fill="currentColor" transform="scale(-1,1) translate(-24,0)"/></svg></button></form><p class="small sbsendnote" id="' + noteId + '" role="status"></p>';
+  return '<form id="' + id + '" class="sbsend"><button type="button" class="sbtool" id="' + txId + '-emo" aria-label="הוספת אימוג׳י" aria-expanded="false" aria-controls="' + txId + '-emop"><span aria-hidden="true">😊</span></button><label class="vh" for="' + txId + '">' + esc(ph) + '</label><textarea id="' + txId + '" rows="1" maxlength="2000" placeholder="' + esc(ph) + '" required></textarea>' +
+    '<button type="button" class="sbtool" id="' + txId + '-mic" aria-label="הקלטת הודעה קולית"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
+    '<button class="sbsendbtn" type="submit" id="' + btnId + '" aria-label="שליחה"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z" fill="currentColor" transform="scale(-1,1) translate(-24,0)"/></svg></button></form>' +
+    '<div class="sbemop" id="' + txId + '-emop" role="group" aria-label="בחירת אימוג׳י" hidden>' + SBEMO.map(function (e) { return '<button type="button" data-sbemo="' + e + '" aria-label="' + e + '">' + e + '</button>'; }).join("") + '</div>' +
+    '<div class="sbrec" id="' + txId + '-rec" hidden><span class="sbrecdot" aria-hidden="true"></span><span id="' + txId + '-rect" role="timer" aria-live="off">מקליט… 0:00</span><button type="button" class="btn sm quiet" id="' + txId + '-recx">ביטול</button><button type="button" class="btn sm primary" id="' + txId + '-recs">עצירה ושליחה</button></div>' +
+    '<p class="small sbsendnote" id="' + noteId + '" role="status"></p>';
 }
 function sbAutoGrow(id) { var x = $(id); if (!x) return; var f = function () { x.style.height = "auto"; x.style.height = Math.min(x.scrollHeight, 160) + "px"; }; x.addEventListener("input", f); x.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (x.form) x.form.requestSubmit(); } }); }
 function sbMsgFetch(ownerId) {
-  return sbAll(function () { var q = SB.cli.from("messages").select("id,owner_id,from_admin,body,created_at,read_at"); if (ownerId) q = q.eq("owner_id", ownerId); return q.order("created_at", { ascending: true }); });
+  return sbAll(function () { var q = SB.cli.from("messages").select("id,owner_id,from_admin,sender_id,body,audio,created_at,read_at"); if (ownerId) q = q.eq("owner_id", ownerId); return q.order("created_at", { ascending: true }); });
 }
 function sbMarkRead(ownerId, fromAdmin) {
   return SB.cli.from("messages").update({ read_at: new Date().toISOString() }).eq("owner_id", ownerId).eq("from_admin", fromAdmin).is("read_at", null).then(function () { sbMsgPoll(); }, function () {});
@@ -10886,12 +10990,14 @@ function renderSbMsg() {
   function show() {
     sbMsgFetch(SB.user.id).then(function (rows) {
       if (V.view !== "sbmsg") return;
-      var th = $("sbthread"); if (!th) return; th.innerHTML = sbThreadHTML(rows, false, false); th.scrollTop = th.scrollHeight;
+      var th = $("sbthread"); if (!th) return; th.innerHTML = sbThreadHTML(rows, false, "own"); th.scrollTop = th.scrollHeight;
+      sbAudioFill(th); sbDelBind(th, rows, show);
       if (rows.some(function (x) { return x.from_admin && !x.read_at; })) sbMarkRead(SB.user.id, true);
     }, function (e) { var th = $("sbthread"); if (th) th.innerHTML = '<p class="sberr">לא הצלחתי לטעון את ההודעות. בודקים שהרצתם את קובץ ה־SQL המעודכן. (' + esc((e && e.message) || "") + ')</p>'; });
   }
   show();
   sbAutoGrow("sbmtx");
+  sbMediaBind("sbmtx", "sbmnote", SB.user.id, false, function () { $("sbmnote").textContent = "ההודעה הקולית נשלחה."; show(); });
   $("sbmform").addEventListener("submit", function (e) {
     e.preventDefault();
     var tx = $("sbmtx").value.trim(); if (!tx) return;
@@ -10937,11 +11043,9 @@ function sbAdmMsg(A) {
     if (unread) { (by[M.sel] || []).forEach(function (x) { if (!x.from_admin) x.read_at = x.read_at || new Date().toISOString(); }); sbMarkRead(M.sel, false); }
     sbAdmMsg(A);
   }); });
-  each("[data-sbmdel]", function (b) { b.addEventListener("click", function () {
-    var id = b.getAttribute("data-sbmdel");
-    SB.cli.from("messages").delete().eq("id", id).then(function (r) { if (r && r.error) return; M.rows = M.rows.filter(function (x) { return x.id !== id; }); sbAdmMsg(A); sbMsgPoll(); });
-  }); });
+  if (th) { sbAudioFill(th); sbDelBind(th, M.rows, function (id) { M.rows = M.rows.filter(function (x) { return x.id !== id; }); sbAdmMsg(A); }); }
   sbAutoGrow("sbrtx");
+  if (M.sel) sbMediaBind("sbrtx", "sbrn", M.sel, true, function () { M.rows = null; sbAdmMsg(A); });
   if ($("sbrf")) $("sbrf").addEventListener("submit", function (e) {
     e.preventDefault(); var tx = $("sbrtx").value.trim(); if (!tx) return;
     var btn = $("sbrgo"); btn.disabled = true; $("sbrn").textContent = "שולח…";
