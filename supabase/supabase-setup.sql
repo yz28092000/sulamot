@@ -412,6 +412,7 @@ create policy "media: admin deletes" on storage.objects for delete to authentica
 
 -- 13. Messages: teachers delete their own messages, voice messages (private "voice" bucket)
 alter table public.messages add column if not exists audio text;
+grant insert (audio) on public.messages to authenticated;
 alter table public.messages drop constraint if exists messages_audio_check;
 alter table public.messages add constraint messages_audio_check check (
   audio is null or (
