@@ -353,6 +353,57 @@ create policy "messages: write" on public.messages for insert to authenticated
     and ((not from_admin and owner_id = (select auth.uid()) and (select public.is_approved()))
          or (from_admin and (select public.is_admin()))));
 
+-- ---------- 12. הגדרות התוכנה, מודעות במסך הבית ותמונות ----------
+create table if not exists public.app_config (
+  key text primary key check (char_length(key) between 1 and 60),
+  value jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.app_config enable row level security;
+revoke all on public.app_config from anon, authenticated;
+grant select on public.app_config to anon, authenticated;
+grant insert, update, delete on public.app_config to authenticated;
+drop policy if exists "config: everyone reads" on public.app_config;
+drop policy if exists "config: admin writes" on public.app_config;
+create policy "config: everyone reads" on public.app_config for select to anon, authenticated using (true);
+create policy "config: admin writes" on public.app_config for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+create table if not exists public.announcements (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  title text not null default '' check (char_length(title) <= 120),
+  body text not null default '' check (char_length(body) <= 2000),
+  image_url text check (image_url is null or char_length(image_url) <= 600),
+  link_url text check (link_url is null or link_url ~ '^https://' and char_length(link_url) <= 600),
+  active boolean not null default true,
+  public_too boolean not null default true,
+  sort integer not null default 0,
+  until date,
+  check (char_length(btrim(title)) > 0 or char_length(btrim(body)) > 0 or image_url is not null)
+);
+alter table public.announcements enable row level security;
+revoke all on public.announcements from anon, authenticated;
+grant select on public.announcements to anon, authenticated;
+grant insert, update, delete on public.announcements to authenticated;
+drop policy if exists "ann: visitors read public active" on public.announcements;
+drop policy if exists "ann: users read active, admin reads all" on public.announcements;
+drop policy if exists "ann: admin writes" on public.announcements;
+create policy "ann: visitors read public active" on public.announcements for select to anon
+  using (active and public_too and (until is null or until >= current_date));
+create policy "ann: users read active, admin reads all" on public.announcements for select to authenticated
+  using ((active and (until is null or until >= current_date)) or (select public.is_admin()));
+create policy "ann: admin writes" on public.announcements for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 5242880, array['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
+on conflict (id) do update set public = true, file_size_limit = 5242880, allowed_mime_types = array['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+drop policy if exists "media: admin uploads" on storage.objects;
+drop policy if exists "media: admin updates" on storage.objects;
+drop policy if exists "media: admin deletes" on storage.objects;
+create policy "media: admin uploads" on storage.objects for insert to authenticated with check (bucket_id = 'media' and (select public.is_admin()));
+create policy "media: admin updates" on storage.objects for update to authenticated using (bucket_id = 'media' and (select public.is_admin())) with check (bucket_id = 'media' and (select public.is_admin()));
+create policy "media: admin deletes" on storage.objects for delete to authenticated using (bucket_id = 'media' and (select public.is_admin()));
+
 -- =====================================================================
 --  סוף. בדיקה מהירה אחרי ההרצה (לא חובה):
 --  select tablename, rowsecurity from pg_tables where schemaname = 'public';
