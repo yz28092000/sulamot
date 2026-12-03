@@ -900,6 +900,9 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbmrows { display: grid; gap: 6px; max-height: 480px; overflow-y: auto; align-content: start; }
 .sf-links { display: none !important; }
 .org-badge:empty { display: none !important; }
+.sbagree { display: flex; gap: 8px; align-items: flex-start; font-size: .95rem; line-height: 1.5; cursor: pointer; }
+.sbagree input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.sblegal { margin: 0; text-align: center; } .sf-legal { margin: 6px 0 0; font-size: .9rem; } .sf-legal a { color: inherit; }
 .sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
 @media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
@@ -9801,11 +9804,12 @@ function renderSbAuth() {
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
   if (md !== "forgot") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
   if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
+  if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
     (md === "up" ? '<p class="small">כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "כניסה", up: "יצירת חשבון", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
-    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">יצירת חשבון</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">כניסה</button>')) + '</p></section>';
+    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">יצירת חשבון</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">כניסה</button>')) + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
   $("sbform").addEventListener("submit", function (e) {
@@ -9816,10 +9820,11 @@ function renderSbAuth() {
     if (md === "up" && !nm) return bad("כותבים שם מלא.");
     if (md !== "forgot" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
     if ((md === "up" || md === "reset") && pw !== pw2) return bad("שתי הסיסמאות לא זהות.");
+    if (md === "up" && !($("sbagr") && $("sbagr").checked)) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbgo"); btn.disabled = true; $("sbmsg").textContent = "רגע…";
     var back = location.href.split("#")[0];
     var pr = md === "in" ? SB.cli.auth.signInWithPassword({ email: em, password: pw })
-      : md === "up" ? SB.cli.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm }, emailRedirectTo: back } })
+      : md === "up" ? SB.cli.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, terms_ok: new Date().toISOString(), terms_ver: "2026-12-03" }, emailRedirectTo: back } })
       : md === "forgot" ? SB.cli.auth.resetPasswordForEmail(em, { redirectTo: back })
       : SB.cli.auth.updateUser({ password: pw });
     pr.then(function (r) {
@@ -10179,6 +10184,8 @@ function sbAdmInv(A) {
 var SB_ORGLOGO = orgLogo;
 orgLogo = function (c) { return SB.on ? SB_ORGLOGO(c) : ""; };
 function sbFootLogos() {
+  var sf = document.getElementById("sitefoot");
+  if (sf && !document.getElementById("sflegal")) { var p = document.createElement("p"); p.id = "sflegal"; p.className = "sf-legal"; p.innerHTML = '<a href="terms.html">תקנון שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a>'; sf.appendChild(p); }
   var f = document.querySelector("#sitefoot .sf-logos"); if (!f) return;
   if (f._img === undefined) f._img = f.querySelector('img[alt="סולם"]') || null;
   if (!f._img) return;
