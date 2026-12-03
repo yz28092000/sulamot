@@ -951,6 +951,14 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbucol { display: grid; grid-template-rows: 14px 1fr 18px; height: 100%; align-items: end; justify-items: center; min-width: 0; }
 .sbucolv { font-size: .7rem; color: #5b5675; } .sbucolb { width: 100%; max-width: 26px; background: #7a5cf0; border-radius: 5px 5px 0 0; min-height: 0; align-self: end; }
 .sbucoll { font-size: .7rem; color: #5b5675; white-space: nowrap; }
+.sbwel { text-align: center; } .sbwel h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 6px 0 4px; }
+.sbwel-lead { font-size: 1.12rem; line-height: 1.6; max-width: 34em; margin: 0 auto 18px; color: #3d3860; }
+.sbwel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 16px; }
+@media (max-width: 520px) { .sbwel-btns { grid-template-columns: 1fr; } }
+.sbwel-btn { display: grid; gap: 4px; justify-items: center; padding: 20px 16px; border-radius: 20px; font: inherit; cursor: pointer; border: 2px solid transparent; transition: transform .12s; min-height: 96px; }
+.sbwel-btn b { font-size: 1.5rem; } .sbwel-btn span { font-size: .95rem; }
+.sbwel-btn.up { background: #ffd23f; color: #1d1756; box-shadow: 0 6px 0 #c99a00; } .sbwel-btn.in { background: #fff; color: #3b22b8; border-color: #6a4fd6; box-shadow: 0 6px 0 #d8cff8; }
+.sbwel-btn:hover { transform: translateY(-2px); } .sbwel-btn:focus-visible { outline: 3px solid #ffb800; outline-offset: 3px; }
 .sbor { display: flex; align-items: center; gap: 10px; color: #6b6585; font-size: .9rem; } .sbor::before, .sbor::after { content: ""; flex: 1; height: 1px; background: #e2ddf3; }
 .sbgoogle { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #fff; border: 1.5px solid #d8d3ea; color: #1f1f1f; font-weight: 700; }
 .sbgnote { margin: 0; text-align: center; }
@@ -9791,7 +9799,7 @@ function start() {
    The app keeps working on its local store; this layer loads the account's
    rows into it after sign-in and saves every change back to Supabase.
    ===================================================================== */
-var SB = { on: false, cli: null, user: null, admin: false, ro: false, last: {}, q: {}, t: null, busy: false, st: "ok", mode: "in", msg: "", ok: "", prev: null, adm: null };
+var SB = { on: false, cli: null, user: null, admin: false, ro: false, last: {}, q: {}, t: null, busy: false, st: "ok", mode: "welcome", msg: "", ok: "", prev: null, adm: null };
 var SBMAP = /^(kx-profiles-v2|kx-class-[^#]+)$/, SBSYNC = /^(kx-|slm_teachers$|slm_asm|slm_stu$)/;
 var LSO = { get: Storage.prototype.getItem, set: Storage.prototype.setItem, rm: Storage.prototype.removeItem };
 function sbIsLS(s) { try { return s === window.localStorage; } catch (e) { return false; } }
@@ -9876,7 +9884,7 @@ function sbLogout() {
   var go2 = function () {
     SB.on = false; SB.ro = false; SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; SBA.items = SBA.items.filter(function (x) { return x.public_too; }); SBA.all = null; SBSET = null; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
-    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "in"; SB.ok = "יצאת מהחשבון."; V.view = "sbauth"; render();
+    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = "יצאת מהחשבון."; V.view = "sbauth"; render();
   };
   clearTimeout(SB.t); var tf = typeof sbTrackFlush === "function" ? sbTrackFlush() : Promise.resolve(); Promise.all([sbFlush(), tf]).then(go2, go2);
 }
@@ -9891,8 +9899,17 @@ function sbAuthErr(e) {
   return "משהו השתבש: " + m;
 }
 /* ---------- sign in / sign up / forgot / new password ---------- */
+function renderSbWelcome() {
+  $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
+    '<h1>ברוכים הבאים לסולמאות</h1><p class="sbwel-lead">תוכנה ללימוד קריאה וכתיבה בעברית, שלב אחר שלב: סיפורים, משחקים, סרטונים ודפי עבודה שמתאימים את עצמם לכל לומד.</p>' +
+    (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
+    '<div class="sbwel-btns"><button class="sbwel-btn up" data-sbm="up"><b>הרשמה</b><span>שליחת בקשת הצטרפות למנהל האתר</span></button><button class="sbwel-btn in" data-sbm="in"><b>התחברות</b><span>כבר יש לי חשבון: מייל וסיסמה</span></button></div>' +
+    '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+  each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); window.scrollTo(0, 0); }); });
+}
 function renderSbAuth() {
-  var md = SB.mode, t = { "in": "כניסה לחשבון", up: "יצירת חשבון חדש", forgot: "שכחתי סיסמה", reset: "בחירת סיסמה חדשה" }[md];
+  if (SB.mode === "welcome" || !SB.mode) return renderSbWelcome();
+  var md = SB.mode, t = { "in": "התחברות", up: "בקשת הצטרפות", forgot: "שכחתי סיסמה", reset: "בחירת סיסמה חדשה" }[md];
   var f = '';
   if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required></label>';
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
@@ -9900,11 +9917,11 @@ function renderSbAuth() {
   if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
   if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
-    (md === "up" ? '<p class="small">כל חשבון רואה רק את התלמידים והנתונים שלו. חשבון חדש נפתח אחרי אישור של מנהל האתר.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
+    (md === "up" ? '<p class="small">ממלאים את הפרטים, והבקשה נשלחת למנהל האתר. אחרי שהיא תאושר נכנסים עם המייל והסיסמה שבחרתם. כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "in" ? '<p class="small">נכנסים עם המייל והסיסמה שבחרתם בהרשמה.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
-    '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "כניסה", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
-    (md === "in" || md === "up" ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
-    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">יצירת חשבון</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">כניסה</button>')) + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+    '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "התחברות", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
+    ((md === "in" || md === "up") && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
+    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-sbm="welcome">‹ חזרה למסך הפתיחה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
   if ($("sbgg")) $("sbgg").addEventListener("click", function () {
