@@ -992,6 +992,7 @@ td.sbidle { color: #b42318; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
 @media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
 table.sbinner { margin: 6px 0; }
+.socsb { font-weight: 800; background: #fff; color: #111; border-radius: 999px; padding: 2px 14px; white-space: nowrap; } .soctask { flex-wrap: wrap; } .st-soccer .cgcv { background: #2f9a47; }
 .namehint { font-weight: 400; font-size: .8rem; color: var(--muted, #5b6781); }
 .mailpanel h2 { margin-top: 0; }
 .mailpanel .btn svg { width: 20px; height: 20px; }
@@ -6796,6 +6797,172 @@ function arTok() { var t = GM.ex.tok; return function () { return GM.ex.tok === 
 function arPill(c, t, x, y, fs, bg, fg, pad) { c.font = fs + "px " + CGF; var w = c.measureText(t).width + (pad || 18) * 2, h = fs * 1.6; c.fillStyle = bg; rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fill(); cgText(c, t, x, y + 1, fs, fg); return w; }
 function arFloats(c, fl, dt) { fl.forEach(function (f) { f.l -= dt; f.y -= 34 * dt; if (f.l > 0) { c.globalAlpha = Math.min(1, f.l * 1.5); cgText(c, f.t, f.x, f.y, f.fs || 22, f.c, "rgba(0,0,0,.65)"); c.globalAlpha = 1; } }); for (var i = fl.length - 1; i >= 0; i--) if (fl[i].l <= 0) fl.splice(i, 1); }
 function arCloud(c, x, y, s, a) { c.globalAlpha = a || 1; c.fillStyle = "#fff"; c.beginPath(); c.moveTo(x + 16 * s, y); c.arc(x, y, 16 * s, 0, 7); c.moveTo(x + 41 * s, y - 9 * s); c.arc(x + 20 * s, y - 9 * s, 21 * s, 0, 7); c.moveTo(x + 58 * s, y); c.arc(x + 43 * s, y, 15 * s, 0, 7); c.rect(x, y - 2 * s, 43 * s, 17 * s); c.fill("nonzero"); c.globalAlpha = 1; }
+
+/* ============ soccer: pass the ball to the player whose shirt carries a correctly spelled word ============ */
+GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
+GLV.soccer = ["מסירה ראשונה", "שלושה שחקנים", "שחקנים שזזים", "ארבעה שחקנים", "משחק הגמר"];
+GLVD.soccer = ["2 שחקנים עם אותה מילה: אחת כתובה נכון ואחת עם שגיאה.", "3 שחקנים עם אותה מילה, ורק אחת כתובה נכון.", "3 שחקנים עם מילים שונות, והשחקנים זזים.", "4 שחקנים עם מילים שונות.", "4 שחקנים, מילים ארוכות יותר ושעון מסירה."];
+GSCHED.soccer = [["קוראים את המילה שעל החולצה של כל שחקן.", "בודקים איזו מילה כתובה נכון.", "לוחצים על השחקן הזה, והכדור עף אליו וממנו לשער.", "מסירה למילה עם שגיאה נחטפת על ידי היריבים, והכדור נכנס לשער שלנו."], "8–12 מסירות", "3–4 דקות", 1];
+var SOCCF = [{ n: 8, k: 2, same: 1, mv: 0, clock: 0 }, { n: 10, k: 3, same: 1, mv: 0, clock: 0 }, { n: 10, k: 3, same: 0, mv: 0.6, clock: 0 }, { n: 12, k: 4, same: 0, mv: 0.8, clock: 0 }, { n: 12, k: 4, same: 0, mv: 1, clock: 9 }];
+/* misspellings checked against a Hebrew dictionary, so a "wrong" word is never a real word */
+var SOCMISS = {"סוס":["שוס","סוש","ססו"],"דוב":["דבו"],"כלב":["קלב"],"ספר":["סרפ"],"דלת":["דלט","דתל"],"חתול":["כתול","חטול"],"שמש":["סמש","ששמ"],"פרח":["פרכ","פחר"],"כוכב":["קוכב","חוכב","כוקב"],"חלון":["חלן"],"שעון":["סעון"],"ענן":["אנן"],"ארנב":["ערנב","אנרב","ארבנ"],"גשם":["גסם"],"מטוס":["מתוס"],"פרפר":["פפרר","פררפ"],"גמל":["גלמ"],"נחש":["נחס","נשח"],"מכונית":["מקונית","מחונית","מכוניט"],"עפרון":["אפרון","ערפון","עפורן"],"גלידה":["גליהד"],"בננה":["בנהנ"],"אוטובוס":["עוטובוס","אותובוס","אוטובוש"],"תרנגול":["טרנגול","תרנגל","תנרגול"],"מחברת":["מחברט","מבחרת","מחבתר"],"רכבת":["רכבט","רבכת","רכתב"],"משקפים":["מסקפים","משכפים","מקשפים"],"אופנים":["עופנים","אונפים","אופינם"],"מספרים":["מפסרים","מסרפים"],"זית":["זיט","זתי"],"עיר":["איר"],"שלום":["סלום"],"ירח":["ירכ","יחר"],"כוס":["קוס"],"כיסא":["קיסא","חיסא","כישא"],"ילד":["ידל"],"טוב":["תוב"],"עוגה":["עגוה","עוהג"],"ארון":["ערון","ארן"],"אריה":["ארהי"],"מגבת":["מגבט","מגתב"],"חשמל":["חסמל","חמשל","חשלמ"],"חדש":["חדס"],"נמלה":["נלמה"],"שביל":["שיבל"],"תפוח":["טפוח","תפוכ"],"ענבים":["אנבים","עבנים","עניבם"],"אגס":["עגס","אסג"],"תמר":["טמר","תרמ"],"רימון":["רמון","רימן","רמיון"],"אפרסק":["עפרסק","אפרשק","אפרסכ"],"כבש":["קבש"],"נמר":["נרמ"],"פטיש":["פתיש","פטיס","פטש"],"מברג":["מרבג"],"צבת":["צתב"],"מקדחה":["מכדחה","מקדכה","מדקחה"],"אופניים":["עופניים","אפניים","אפוניים"],"חולצה":["כולצה","חוצלה","חולהצ"],"מכנסיים":["מקנסיים","מחנסיים","מנכסיים"],"כובע":["חובע","כובא","כבע"],"גרביים":["גרבים","גריבים"],"שולחן":["סולחן","שוחלן"],"מיטה":["מטיה","מיהט"],"ספה":["סהפ"],"שמח":["סמח","שחמ"],"עליז":["אליז","עילז"],"חכם":["ככם","חקם","חחם"],"נבון":["נבן"],"יפה":["יהפ"],"נאה":["נהא"],"קטן":["כטן"],"זעיר":["זער","זיער","זערי"],"עצוב":["אצוב"],"עגום":["אגום","עגם","עוגם"],"אמיץ":["עמיץ"],"נועז":["נואז","נעוז","נוזע"],"מתנה":["מטנה","מתהנ"],"סוף":["שוף"],"סיום":["סום","סים"],"התחלה":["הטחלה","התלחה","התחהל"],"ראשית":["רעשית","ראסית","ראשיט"],"עייף":["אייף","עיף"],"תשוש":["טשוש","תסוש","תשוס"],"כועס":["קועס","חועס","כואס"],"רוגז":["רוזג"],"צועק":["צואק","צועכ","צעוק"],"זועק":["זואק","זועכ","זעוק"],"מסתכל":["משתכל","מסטכל","מסתקל"],"מביט":["מיבט"],"צועד":["צואד","צעוד","צודע"],"נקי":["ניק"],"טהור":["תהור"],"חלש":["חלס"],"רפה":["רהפ"],"לילה":["לליה","ליהל"],"קצר":["קרצ"],"חזק":["כזק","חזכ","חקז"],"פתוח":["פטוח","פתוכ"],"מלא":["מלע"],"ריק":["ריכ","רקי"],"ישן":["יסן"],"רחוק":["רכוק","רחוכ"],"למעלה":["למאלה","למלעה","למעהל"],"למטה":["לטמה","למהט"],"נכנס":["נחנס","נכנש","נכסנ"],"יוצא":["יואצ"],"חושך":["כושך"],"רטוב":["רתוב","רטב","רטבו"],"יבש":["יבס"],"קשה":["קסה","קהש"],"שקט":["סקט","שכט","שטק"],"רועש":["רואש","רועס","רעוש"],"ראשון":["רעשון","ראסון","רשאון"],"אחרון":["עחרון","אכרון","אחרן"],"בוקר":["בוכר"],"מלוכלך":["מלוקלך","מלוחלך","מולכלך"],"רחב":["רבח"],"מתוק":["מטוק","מתוכ"],"עולה":["אולה","עלוה","עוהל"],"קונה":["קנוה","קוהנ"],"מוכר":["מוקר","מוחר","מורכ"],"שואל":["סואל","שולא"],"עונה":["ענוה","עוהנ"],"זוכר":["זוחר","זורכ"],"שוכח":["סוכח","שוקח","שוככ"],"כבד":["קבד","חבד"],"צוחק":["צוכק","צוחכ","צוקח"],"בוכה":["בוקה","בוחה","בכוה"],"מתחיל":["מטחיל","מתכיל","מתחל"],"מסיים":["מיסים"],"כתב":["קתב","חתב","כטב"],"כותב":["קותב","חותב","כוטב"],"מכתב":["מקתב","מחתב","מכטב"],"כתובת":["קתובת","חתובת","כתובט"],"כתיבה":["קתיבה","חתיבה","כתיהב"],"קרא":["כרא","קאר"],"קורא":["כורא","קואר"],"קריאה":["קיראה","קראיה","קריהא"],"מקרא":["מכרא","מרקא","מקאר"],"הקראה":["הכראה","הקרעה","הרקאה"],"למד":["לדמ"],"לומד":["לודמ"],"תלמיד":["טלמיד","תמליד","תלימד"],"מלמד":["ממלד","מלדמ"],"לימוד":["למיוד","ליומד"],"שמר":["שרמ"],"שומר":["שורמ"],"שמורה":["שמרוה"],"שולח":["שולכ","שוחל"],"שליח":["סליח","שליכ"],"משלוח":["משלוכ"],"שליחות":["שליכות","שליחוט","שילחות"],"פתח":["פטח","פתכ"],"פותח":["פוטח","פותכ"],"פתיחה":["פטיחה","פתיכה","פתיהח"],"מפתח":["מפטח","מפתכ","מתפח"],"סופר":["סורפ"],"סיפור":["ספיור","סיופר"],"ספרייה":["סרפייה","ספריהי"],"ספירה":["ספיהר"],"שמע":["סמע","שעמ"],"שומע":["סומע","שומא","שמוע"],"שמיעה":["סמיעה","שימעה","שמיהע"],"שמועה":["סמועה","שמואה","שמעוה"],"משמעות":["מסמעות","משעמות"],"אכל":["אלכ"],"אוכל":["אולכ"],"אכילה":["עכילה","אקילה","אחילה"],"מאכל":["מאקל","מאלכ"],"אוכלים":["עוכלים","אוקלים","אוחלים"],"גידול":["גדיול","גיודל"],"גודל":["גולד"],"חשב":["חסב"],"חושב":["כושב","חוסב"],"חשבון":["כשבון","חסבון","חבשון"],"מחשב":["מחסב"],"מחשבה":["מחסבה","מחשהב"],"עבד":["עדב"],"עובד":["עודב"],"עבודה":["עבדוה","עבוהד"],"מעבדה":["מעדבה","מעבהד"],"עובדים":["עבודים","עודבים","עובידם"],"שאל":["סאל"],"שאלה":["סאלה"],"שאלון":["סאלון"],"משאלה":["מסאלה"],"עזר":["ערז"],"עוזר":["עורז"],"עזרה":["ערזה","עזהר"],"עוזרים":["עזורים","עורזים","עוזירם"],"ברכה":["ברהכ"],"מבורך":["מוברך"],"ברכות":["ברחות","ברכוט"],"התפלל":["הטפלל","הפתלל","התלפל"],"תפילה":["תיפלה","תפליה","תפיהל"],"מתפלל":["מטפלל","מפתלל","מתלפל"],"מתפללים":["מטפללים","מתפללם","מפתללים"],"תפילות":["תפילוט","תיפלות","תפליות"],"שבת":["שתב"],"שבתון":["סבתון","שתבון","שבותן"],"שביתה":["סביתה","שביהת"],"שובת":["סובת","שותב"],"שבתות":["שבטות","שבתוט","שתבות"],"לובש":["לובס","לושב"],"תלבושת":["טלבושת","תלבוסת","תלבושט"],"הלבשה":["הלבסה","הבלשה","הלשבה"],"זיכרון":["זיקרון","זיחרון","זכרון"],"מזכרת":["מזקרת","מזחרת","מזכרט"],"הזכיר":["הזקיר","הזחיר","הכזיר"],"אזכרה":["עזכרה","אזקרה","אזחרה"],"קדוש":["קדוס"],"קדושה":["כדושה","קדוסה","קדשוה"],"קידוש":["כידוש","קידוס","קדיוש"],"מקדש":["מקדס","מדקש","מקשד"],"קדש":["קדס","קשד"],"ביקש":["ביכש","ביקס","בישק"],"מבקש":["מבכש","מבקס","מקבש"],"בקשה":["בקסה","בקהש"],"בקשות":["בקסות","בקשוט","בשקות"],"מבוקש":["מבוכש","מובקש","מבקוש"],"חוזק":["כוזק","חוזכ","חזוק"],"חיזוק":["כיזוק","חיזוכ","חזוק"],"מחזק":["מכזק","מחזכ","מזחק"],"התחזקות":["הטחזקות","התכזקות","התחזכות"],"שמחה":["סמחה","שמהח"],"משמח":["מסמח","ממשח","משחמ"],"שמחות":["סמחות"],"שמחים":["סמחים","שמיחם"],"שלמות":["סלמות","שלומת"],"השלמה":["הלשמה","השלהמ"],"תשלום":["טשלום","תסלום","תלשום"],"צדק":["צדכ","צקד"],"צדיק":["צדיכ","צידק"],"צדקה":["צדכה","צקדה","צדהק"],"צודק":["צודכ","צוקד"],"צדיקים":["צדיכים","צדקים","צידקים"],"ישיבה":["יסיבה","ישביה","ישיהב"],"מושב":["מובש"],"תושב":["טושב","תובש"],"יצא":["יצע","יאצ"],"יציאה":["יצאיה","יציהא"],"מוצא":["מואצ"],"תוצאה":["טוצאה","תוצעה","תצאה"],"תשובה":["טשובה","תסובה","תשבוה"],"השיב":["הישב"],"משיב":["מישב"],"שיבה":["שביה"],"הביא":["היבא","הבאי"],"מביא":["מיבא"],"הבאה":["האבה","הבהא"],"בנה":["בהנ"],"בונה":["בנוה","בוהנ"],"בניין":["בינין"],"בנייה":["ביניה","בניהי"],"מבנה":["מנבה","מבהנ"],"ראה":["רהא"],"רואה":["ראוה","רוהא"],"ראייה":["ריאיה","ראיהי"],"מראה":["מארה","מרהא"],"מראות":["מראוט"],"חיים":["כיים","חים"],"חיה":["כיה","חהי"],"מחייה":["מכייה","מיחיה","מחיהי"],"תחייה":["טחייה","תכייה","תיחיה"],"עלה":["עהל"],"עלייה":["אלייה","עיליה","עליהי"],"מעלית":["מאלית","מעליט","מלעית"],"מעלה":["מלעה","מעהל"],"נתן":["נטן"],"נותן":["נוטן"],"נתינה":["נתיהנ"],"נתון":["נטון"],"הליכה":["הליקה","הליהכ"],"הלכה":["הלהכ"],"טובה":["תובה","טבה","טבוה"],"הטיב":["התיב","הטבי"],"מיטיב":["מייטב"],"הטבה":["התבה","הטהב"]};
+function socMiss(w, n) { var L = (SOCMISS[w] || []).slice(); return (n > 1 ? L : shuffle(L)).slice(0, n); }
+ARI.soccer = function () {
+  var cf = SOCCF[GM.ex.lv], lv = GM.ex.lv, items = [], used = {};
+  var pool = Object.keys(SOCMISS).filter(function (w) { return lv < 2 ? w.length <= 5 : (lv > 3 ? w.length >= 4 : true); }).filter(function (w) { return socMiss(w, 2).length >= (cf.same ? cf.k - 1 : 1); });
+  function fresh() { var tr = 0, w; do { w = gpick(pool); } while (used[w] && tr++ < 60); used[w] = 1; return w; }
+  for (var i = 0; i < cf.n; i++) {
+    var w = fresh(), opts = [{ s: w, ok: true, w: w }];
+    if (cf.same) socMiss(w, cf.k - 1).forEach(function (d) { opts.push({ s: d, ok: false, w: w }); });
+    var guard = 0;
+    while (opts.length < cf.k && guard++ < 60) { var o = fresh(), dd = socMiss(o, 1); if (dd.length) opts.push({ s: dd[0], ok: false, w: o }); }
+    items.push({ w: w, opts: shuffle(opts) });
+  }
+  GM.ex.cf = cf; GM.ex.us = 0; GM.ex.them = 0; GM.items = items; GM.n = items.length;
+};
+ARR.soccer = function () {
+  var it = GM.items[GM.i];
+  $("main").innerHTML = gmFrame('<div class="cgtask soctask"><span class="arqtag">מסירה ' + (GM.i + 1) + ' מתוך ' + GM.n + '</span><span>מוסרים לשחקן שעל החולצה שלו המילה כתובה <b>נכון</b>.</span><span class="socsb" id="socsb" aria-live="polite"></span></div>' + cgHTML() + '<p class="small cghelp">אפשר ללחוץ על שחקן, או על המקשים 1–' + it.opts.length + '.</p><div class="arfoot" id="arfb" aria-live="polite"></div>', true);
+  gmBind(); socRun(it);
+};
+function socRun(it) {
+  var G = cgInit(0.6, 330, 560), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, mv = calmOn() ? cf.mv * 0.5 : cf.mv, alive = function () { return false; };
+  var t = 0, lock = false, parts = [], floats = [], shake = 0, banner = null, clock = cf.clock && tpOn() ? cf.clock : 0, left = clock;
+  var top = 26, bot = H - 26, mid = (top + bot) / 2, gL = 18, gR = W - 18, gh = Math.min(140, (bot - top) * 0.42);
+  var carrier = { x: W * 0.8, y: mid, col: "#1d5fc0", num: 10 };
+  var n = it.opts.length, PR = Math.max(16, Math.min(24, W / 34));
+  var mates = it.opts.map(function (o, i) {
+    var y = top + (bot - top) * (i + 0.5) / n, x = W * (0.42 + (i % 2) * 0.1);
+    return { o: o, bx: x, by: y, x: x, y: y, ph: i * 1.7, num: [7, 9, 11, 8][i], st: "", k: i };
+  });
+  var foes = mates.map(function (m, i) { return { x: (m.x + carrier.x) / 2 + (i % 2 ? 26 : -18), y: m.y + (i % 2 ? 20 : -18), bx: 0, by: 0, ph: i * 2.3 }; });
+  foes.forEach(function (f) { f.bx = f.x; f.by = f.y; });
+  var keeper = { x: gL + 22, y: mid, ty: mid }, myKeeper = { x: gR - 22, y: mid, ty: mid };
+  var ball = { x: carrier.x - PR - 6, y: carrier.y + PR * 0.6, anim: null, spin: 0 };
+  function sb() { var e = $("socsb"); if (e) e.innerHTML = '<b>אנחנו ' + GM.ex.us + '</b> : ' + GM.ex.them + ' יריבים'; }
+  sb();
+  var L = cgLayer(G), b = L.c, i;
+  for (i = 0; i < 10; i++) { b.fillStyle = i % 2 ? "#2f9a47" : "#35a54e"; b.fillRect(W * i / 10, 0, W / 10 + 1, H); }
+  b.strokeStyle = "rgba(255,255,255,.85)"; b.lineWidth = 3;
+  b.strokeRect(10, top - 10, W - 20, bot - top + 20);
+  b.beginPath(); b.moveTo(W / 2, top - 10); b.lineTo(W / 2, bot + 10); b.stroke();
+  b.beginPath(); b.arc(W / 2, mid, Math.min(60, H * 0.16), 0, 7); b.stroke();
+  b.fillStyle = "#fff"; b.beginPath(); b.arc(W / 2, mid, 4, 0, 7); b.fill();
+  [[10, 1], [W - 10, -1]].forEach(function (s) { b.strokeRect(s[1] > 0 ? s[0] : s[0] - W * 0.13, mid - gh * 1.1, W * 0.13, gh * 2.2); b.strokeRect(s[1] > 0 ? s[0] : s[0] - W * 0.05, mid - gh * 0.62, W * 0.05, gh * 1.24); });
+  function goal(x, dir, col) {
+    c.save(); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(dir > 0 ? x - 14 : x, mid - gh / 2, 14, gh);
+    c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = 1; for (var k = 0; k <= gh; k += 10) { c.beginPath(); c.moveTo(dir > 0 ? x - 14 : x, mid - gh / 2 + k); c.lineTo(dir > 0 ? x : x + 14, mid - gh / 2 + k); c.stroke(); }
+    c.strokeStyle = col; c.lineWidth = 6; c.beginPath(); c.moveTo(x, mid - gh / 2); c.lineTo(x, mid + gh / 2); c.stroke(); c.restore();
+  }
+  function player(x, y, col, num, alpha, glow) {
+    c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
+    c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(x, y + PR * 1.05, PR * 0.9, PR * 0.3, 0, 0, 7); c.fill();
+    if (glow) { c.shadowColor = glow; c.shadowBlur = 22 + 6 * Math.sin(t * 6); }
+    c.fillStyle = col; rr(c, x - PR * 0.85, y - PR * 0.55, PR * 1.7, PR * 1.5, PR * 0.45); c.fill(); c.shadowBlur = 0;
+    c.fillStyle = "#f2c9a0"; c.beginPath(); c.arc(x, y - PR * 0.95, PR * 0.48, 0, 7); c.fill();
+    c.fillStyle = "#3b2a1e"; c.beginPath(); c.arc(x, y - PR * 1.08, PR * 0.48, Math.PI, 0); c.fill();
+    if (num) cgText(c, String(num), x, y + PR * 0.2, Math.round(PR * 0.75), "#fff");
+    c.restore();
+  }
+  function mate(m) {
+    var fs = Math.max(16, Math.min(24, W / 32)); c.font = "bold " + fs + "px " + CGF;
+    var sw = Math.max(PR * 2, c.measureText(m.o.s).width + 22), sh = fs * 2.1, x = m.x, y = m.y;
+    var col = m.st === "no" ? "#8a95a8" : "#1d5fc0", glow = m.st === "win" ? "#ffe066" : (m.st === "show" ? "#4dff9a" : null);
+    c.save();
+    c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(x, y + sh * 0.62, sw * 0.5, PR * 0.32, 0, 0, 7); c.fill();
+    c.fillStyle = "#f2c9a0"; c.beginPath(); c.arc(x, y - sh * 0.5 - PR * 0.42, PR * 0.5, 0, 7); c.fill();
+    c.fillStyle = "#3b2a1e"; c.beginPath(); c.arc(x, y - sh * 0.5 - PR * 0.55, PR * 0.5, Math.PI, 0); c.fill();
+    if (glow) { c.shadowColor = glow; c.shadowBlur = 24 + 6 * Math.sin(t * 6); }
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x - sw / 2 + 10, y - sh / 2); c.lineTo(x + sw / 2 - 10, y - sh / 2); c.lineTo(x + sw / 2 + 8, y - sh / 2 + 10); c.lineTo(x + sw / 2, y - sh / 2 + 20);
+    c.lineTo(x + sw / 2 - 4, y + sh / 2); c.lineTo(x - sw / 2 + 4, y + sh / 2); c.lineTo(x - sw / 2, y - sh / 2 + 20); c.lineTo(x - sw / 2 - 8, y - sh / 2 + 10); c.closePath(); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = m.st === "no" ? "#d64545" : "#ffffff"; c.lineWidth = m.st === "no" ? 3 : 2; c.stroke();
+    c.fillStyle = "#ffffff"; c.font = "bold " + fs + "px " + CGF; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(m.o.s, x, y + 2);
+    if (m.st === "no") { c.strokeStyle = "#d64545"; c.lineWidth = 3; c.beginPath(); c.moveTo(x - sw / 2 + 6, y + 2); c.lineTo(x + sw / 2 - 6, y + 2); c.stroke(); }
+    c.restore();
+    cgText(c, String(m.k + 1), x - sw / 2 - 2, y - sh / 2 - 2, 13, "#fff", "rgba(0,0,0,.6)");
+    m.hw = sw / 2; m.hh = sh / 2 + PR;
+  }
+  function drawBall() {
+    c.save(); c.translate(ball.x, ball.y); var r = Math.max(8, PR * 0.42);
+    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(2, r * 0.9 + (ball.h || 0), r, r * 0.35, 0, 0, 7); c.fill();
+    c.translate(0, -(ball.h || 0)); c.rotate(ball.spin);
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = "#222"; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = "#222"; c.beginPath(); for (var k = 0; k < 5; k++) { var a = k / 5 * Math.PI * 2 - Math.PI / 2; c[k ? "lineTo" : "moveTo"](Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42); } c.fill();
+    c.restore();
+  }
+  function fly(x1, y1, dur, arc, then) { ball.anim = { x0: ball.x, y0: ball.y, x1: x1, y1: y1, p: 0, d: dur, arc: arc, then: then }; snd("pop"); }
+  function pick(m) {
+    if (lock || GM.paused || !m) return;
+    lock = true;
+    if (m.o.ok) {
+      fly(m.x - PR, m.y + PR * 0.5, 0.55, 30, function () {
+        m.st = "win"; floats.push({ x: m.x, y: m.y - PR * 3, t: "מסירה מדויקת!", c: "#fff7a8", l: 1.2 });
+        setTimeout(function () { if (!alive()) return; keeper.ty = mid + (Math.random() < 0.5 ? -1 : 1) * gh * 0.45; fly(gL + 4, mid + (keeper.ty > mid ? -1 : 1) * gh * 0.25, 0.5, 18, function () { scored(true, m); }); }, 300);
+      });
+    } else {
+      var f = foes[m.k], ix = (carrier.x + m.x) / 2, iy = (carrier.y + m.y) / 2; f.tx = ix; f.ty = iy;
+      fly(ix, iy, 0.45, 20, function () {
+        m.st = "no"; mates.forEach(function (x) { if (x.o.ok) x.st = "show"; });
+        floats.push({ x: ix, y: iy - 30, t: "נחטף!", c: "#ffd6cf", l: 1.2 });
+        setTimeout(function () { if (!alive()) return; myKeeper.ty = mid + gh * 0.45; fly(gR - 4, mid - gh * 0.2, 0.7, 26, function () { scored(false, m); }); }, 350);
+      });
+    }
+  }
+  function scored(ok, m) {
+    shake = calmOn() ? 0 : 0.3; cgBurst(parts, ball.x, ball.y, ok ? ["#ffd23f", "#fff", "#4dd0ff", "#7dffb0"] : ["#ff8a80", "#fff"], ok ? 40 : 18, ok ? 240 : 140);
+    if (ok) { GM.ex.us++; banner = { t: "גוֹל!", c: "#ffd23f", l: 1.6 }; GM.ex.sc = 1; gmCredit(1); if (!calmOn()) confetti(22); gmSayNow("גול! ׳" + it.w + "׳ כתובה נכון.", "cheer"); }
+    else { GM.ex.them++; banner = { t: "גול ליריבים", c: "#ff8a80", l: 1.6 }; GM.ex.sc = 0; gmCredit(0); gmSayNow("׳" + m.o.s + "׳ כתובה עם שגיאה. הכתיב הנכון: ׳" + m.o.w + "׳.", "sad"); }
+    sb(); gmHudUpdate();
+    var right = mates.filter(function (x) { return x.o.ok; })[0];
+    arFeedback(ok, ok ? "נכון! <b>" + esc(it.w) + "</b> כתובה נכון. המסירה הגיעה, והבקעתם גול." : "<b>" + esc(m.o.s) + "</b> כתובה עם שגיאה (נכון: <b>" + esc(m.o.w) + "</b>). המילה הנכונה הייתה <b>" + esc(right.o.s) + "</b>.", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למסירה הבאה", function () { gmNext(GM.ex.sc); });
+  }
+  function timeout() {
+    if (lock) return; lock = true; var f = foes[0]; f.tx = ball.x - 30; f.ty = ball.y;
+    mates.forEach(function (x) { if (x.o.ok) x.st = "show"; });
+    setTimeout(function () { if (!alive()) return; myKeeper.ty = mid - gh * 0.4; fly(gR - 4, mid + gh * 0.2, 0.7, 24, function () {
+      shake = calmOn() ? 0 : 0.3; GM.ex.them++; banner = { t: "הזמן נגמר", c: "#ff8a80", l: 1.6 }; GM.ex.sc = 0; gmCredit(0); sb(); gmHudUpdate();
+      gmSayNow("הזמן נגמר. המילה הנכונה: ׳" + it.w + "׳.", "sad");
+      arFeedback(false, "הזמן נגמר. המילה שכתובה נכון: <b>" + esc(it.w) + "</b>.", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למסירה הבאה", function () { gmNext(0); });
+    }); }, 400);
+  }
+  function hit(p) { var best = null, bd = 1e9; mates.forEach(function (m) { var hw = (m.hw || PR) + 14, hh = (m.hh || PR * 2) + 12, d = Math.hypot(p.x - m.x, p.y - m.y); if (Math.abs(p.x - m.x) <= hw && Math.abs(p.y - m.y) <= hh && d < bd) { bd = d; best = m; } }); return best; }
+  G.cv.addEventListener("pointerdown", function (e) { pick(hit(cgPt(G.cv, e))); });
+  cgKeys(function (e) { var k = parseInt(e.key, 10); if (k >= 1 && k <= mates.length) { e.preventDefault(); pick(mates[k - 1]); } });
+  cgLoop("soccer", function (dt) {
+    t += dt;
+    if (clock && !lock) { left -= dt; if (left <= 0) { left = 0; timeout(); } }
+    mates.forEach(function (m) { if (!lock && mv) { m.y = m.by + Math.sin(t * 0.9 * mv + m.ph) * 22 * mv; m.x = m.bx + Math.cos(t * 0.7 * mv + m.ph) * 10 * mv; } });
+    foes.forEach(function (f) { if (f.tx != null) { f.x += (f.tx - f.x) * Math.min(1, dt * 6); f.y += (f.ty - f.y) * Math.min(1, dt * 6); } else { f.x = f.bx + Math.sin(t * 1.3 + f.ph) * 8; f.y = f.by + Math.cos(t * 1.1 + f.ph) * 8; } });
+    keeper.y += (keeper.ty - keeper.y) * Math.min(1, dt * 5); myKeeper.y += (myKeeper.ty - myKeeper.y) * Math.min(1, dt * 5);
+    if (!lock) { keeper.ty = mid + Math.sin(t * 1.4) * gh * 0.2; myKeeper.ty = mid + Math.sin(t * 1.2 + 1) * gh * 0.15; }
+    if (ball.anim) {
+      var a = ball.anim; a.p = Math.min(1, a.p + dt / a.d); var e = 1 - Math.pow(1 - a.p, 2);
+      ball.x = a.x0 + (a.x1 - a.x0) * e; ball.y = a.y0 + (a.y1 - a.y0) * e; ball.h = Math.sin(a.p * Math.PI) * a.arc; ball.spin += dt * 14;
+      if (a.p >= 1) { ball.anim = null; ball.h = 0; if (a.then) a.then(); }
+    }
+    var sx = shake > 0 ? (Math.random() - 0.5) * 8 : 0; shake = Math.max(0, shake - dt);
+    c.save(); c.translate(sx, 0); c.drawImage(L.el, 0, 0, W, H);
+    goal(gL, 1, "#e63946"); goal(gR, -1, "#1d5fc0");
+    cgText(c, "השער של היריבים", gL + 60, top - 2, 13, "#fff", "rgba(0,0,0,.5)"); cgText(c, "השער שלנו", gR - 44, top - 2, 13, "#fff", "rgba(0,0,0,.5)");
+    player(keeper.x, keeper.y, "#e8a000", 1); player(myKeeper.x, myKeeper.y, "#7a3cff", 1);
+    foes.forEach(function (f) { player(f.x, f.y, "#d63b3b", 0, 0.92); });
+    player(carrier.x, carrier.y, carrier.col, carrier.num);
+    mates.forEach(mate);
+    drawBall();
+    if (clock) { var pc = left / clock; c.fillStyle = "rgba(0,0,0,.35)"; rr(c, W / 2 - 80, H - 20, 160, 12, 6); c.fill(); c.fillStyle = pc > 0.35 ? "#ffd23f" : "#ff6b6b"; rr(c, W / 2 - 80, H - 20, 160 * pc, 12, 6); c.fill(); }
+    cgParts(c, parts, dt, 60); arFloats(c, floats, dt);
+    if (banner) { banner.l -= dt; if (banner.l > 0) { var s = 1 + Math.max(0, banner.l - 1.3) * 1.5; c.globalAlpha = Math.min(1, banner.l * 1.5); cgText(c, banner.t, W / 2, mid, Math.round(Math.min(72, W / 9) * s), banner.c, "rgba(0,0,0,.65)"); c.globalAlpha = 1; } else banner = null; }
+    c.restore();
+  });
+  alive = arTok();
+}
+GART.soccer = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#2f9a47"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { return '<rect x="' + k * 40 + '" width="20" height="150" fill="#35a54e"/>'; }).join("") +
+  '<g stroke="#fff" stroke-width="3" fill="none" opacity=".9"><rect x="8" y="10" width="304" height="130"/><path d="M160 10V140"/><circle cx="160" cy="75" r="26"/><rect x="8" y="42" width="40" height="66"/></g>' +
+  '<rect x="2" y="55" width="8" height="40" fill="#fff" opacity=".6"/><path d="M8 55V95" stroke="#e63946" stroke-width="5"/>' +
+  '<rect x="112" y="18" width="70" height="24" rx="10" fill="#fff"/><text x="147" y="35" font-size="15" text-anchor="middle" fill="#111" font-family="Arial">מחברת</text><rect x="196" y="92" width="64" height="24" rx="10" fill="#fff"/><text x="228" y="109" font-size="15" text-anchor="middle" fill="#111" font-family="Arial">מחברט</text>' +
+  '<g><rect x="134" y="50" width="26" height="22" rx="7" fill="#1d5fc0"/><circle cx="147" cy="46" r="7" fill="#f2c9a0"/><rect x="215" y="124" width="26" height="22" rx="7" fill="#1d5fc0"/><circle cx="228" cy="120" r="7" fill="#f2c9a0"/></g>' +
+  '<circle cx="60" cy="74" r="9" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M60 70l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="#222"/><path d="M70 72 Q110 40 140 60" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg>';
 
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 GAMES.arch = { dom: "comp", n: "מטווח הקשתים", d: "קוראים סיפור, ויורים חץ במטרה שעליה כתובה התשובה הנכונה.", hello: "במשחק הזה קוראים סיפור ויורים חץ במטרה עם התשובה הנכונה.", col: "#c8402f", lv: 1, act: 1, arc: 1 };
