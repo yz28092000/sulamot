@@ -445,3 +445,66 @@ create policy "voice: listen in own conversation" on storage.objects for select 
 drop policy if exists "voice: delete own recordings" on storage.objects;
 create policy "voice: delete own recordings" on storage.objects for delete to authenticated
   using (bucket_id = 'voice' and (owner = (select auth.uid()) or (select public.is_admin())));
+
+-- 14. End-to-end encrypted messages
+-- Each user has an ECDH key pair. The public key is here; the private key never leaves the browser
+-- except wrapped (AES-GCM) with a key derived from the user's login password (PBKDF2), in msg_vault.
+create table if not exists public.msg_pubkeys (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  pub jsonb not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists msg_pubkeys_user_idx on public.msg_pubkeys (user_id, id desc);
+alter table public.msg_pubkeys enable row level security;
+
+create table if not exists public.msg_vault (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  key_id bigint not null references public.msg_pubkeys(id) on delete cascade,
+  wrapped text not null check (char_length(wrapped) <= 2000),
+  salt text not null check (char_length(salt) <= 100),
+  iv text not null check (char_length(iv) <= 100),
+  iters int not null default 310000 check (iters between 100000 and 5000000),
+  updated_at timestamptz not null default now()
+);
+alter table public.msg_vault enable row level security;
+
+create or replace function public.admin_uid()
+returns uuid language sql stable security definer set search_path = '' as $$
+  select u.id from auth.users u where lower(u.email) = 'yz28092000@gmail.com' and u.email_confirmed_at is not null limit 1;
+$$;
+revoke all on function public.admin_uid() from public, anon;
+grant execute on function public.admin_uid() to authenticated;
+
+-- the admin's newest public key, for approved teachers who write to the admin
+create or replace function public.admin_msg_key()
+returns table (id bigint, pub jsonb) language sql stable security definer set search_path = '' as $$
+  select k.id, k.pub from public.msg_pubkeys k
+  where k.user_id = public.admin_uid() and (public.is_approved() or public.is_admin())
+  order by k.id desc limit 1;
+$$;
+revoke all on function public.admin_msg_key() from public, anon;
+grant execute on function public.admin_msg_key() to authenticated;
+
+drop policy if exists "msg_pubkeys: read" on public.msg_pubkeys;
+create policy "msg_pubkeys: read" on public.msg_pubkeys for select to authenticated
+  using (user_id = (select auth.uid()) or (select public.is_admin())
+         or (user_id = (select public.admin_uid()) and (select public.is_approved())));
+drop policy if exists "msg_pubkeys: add own" on public.msg_pubkeys;
+create policy "msg_pubkeys: add own" on public.msg_pubkeys for insert to authenticated
+  with check (user_id = (select auth.uid()));
+
+drop policy if exists "msg_vault: own" on public.msg_vault;
+create policy "msg_vault: own" on public.msg_vault for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+revoke all on public.msg_pubkeys from anon, authenticated;
+revoke all on public.msg_vault from anon, authenticated;
+grant select on public.msg_pubkeys to authenticated;
+grant insert (user_id, pub) on public.msg_pubkeys to authenticated;
+grant select, delete on public.msg_vault to authenticated;
+grant insert (user_id, key_id, wrapped, salt, iv, iters, updated_at), update (key_id, wrapped, salt, iv, iters, updated_at) on public.msg_vault to authenticated;
+
+-- encrypted bodies are longer than the text they carry (the app still limits the text to 2000 characters)
+alter table public.messages drop constraint if exists messages_body_check;
+alter table public.messages add constraint messages_body_check check (char_length(body) between 1 and 12000);
