@@ -902,7 +902,30 @@ tr.sbsel > td { background: #f3f0ff; }
 .org-badge:empty { display: none !important; }
 .sbagree { display: flex; gap: 8px; align-items: flex-start; font-size: .95rem; line-height: 1.5; cursor: pointer; }
 .sbagree input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
-.sblegal { margin: 0; text-align: center; } .sf-legal { margin: 6px 0 0; font-size: .9rem; } .sf-legal a { color: inherit; }
+.sblegal { margin: 0; text-align: center; }
+.sffb { font: inherit; color: inherit; text-decoration: underline; }
+.sbfb { max-width: 720px; margin: 18px auto; } .sbfb h1 { margin: 0 0 4px; font-size: 1.7rem; }
+.sbfb form { display: grid; gap: 12px; }
+.sbfbgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; } .sbfbgrid > * { min-width: 0; }
+@media (max-width: 560px) { .sbfbgrid { grid-template-columns: 1fr; } }
+.sbrate { border: 0; padding: 0; margin: 0; } .sbrate legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.sbfaces { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.sbfacebtn { flex: 1 1 0; min-width: 62px; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 2px solid #e2ddf3; border-radius: 16px; background: #fff; cursor: pointer; font: inherit; font-size: .85rem; color: #2b2250; transition: transform .15s; }
+.sbfacebtn .sbface { filter: grayscale(.55); opacity: .75; transition: filter .15s, opacity .15s; }
+.sbfacebtn:hover .sbface, .sbfacebtn.on .sbface { filter: none; opacity: 1; }
+.sbfacebtn.on { border-color: #5b3fd1; background: #f3f0ff; transform: translateY(-2px); font-weight: 700; }
+.sbfbsum { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; margin-top: 12px; }
+.sbfbavg { display: flex; gap: 12px; align-items: center; } .sbfbavg b { font-size: 2rem; }
+.sbfbbars { display: grid; gap: 6px; flex: 1 1 260px; min-width: 0; }
+.sbfbbar { display: grid; grid-template-columns: 24px 1fr 28px; gap: 8px; align-items: center; }
+.sbfbtrack { height: 12px; background: #eeeaf8; border-radius: 99px; overflow: hidden; } .sbfbtrack > span { display: block; height: 100%; border-radius: 99px; min-width: 2px; }
+.sbfbfilter { margin-bottom: 10px; }
+.sbfblist { display: grid; gap: 10px; }
+.sbfbitem { display: grid; grid-template-columns: 64px 1fr; gap: 12px; border: 1px solid #e2ddf3; border-radius: 14px; padding: 12px; background: #fff; }
+.sbfbitem.done { opacity: .72; } .sbfbmain { min-width: 0; }
+.sbfbface { display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; }
+.sbfbbody { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+.sbfbtag { font-size: .75rem; border-radius: 99px; padding: 1px 8px; background: #e6e6ea; } .sbfbtag.new { background: #ffe0b8; color: #7a3a00; } .sf-legal { margin: 6px 0 0; font-size: .9rem; } .sf-legal a { color: inherit; }
 .sbmrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; border: 1px solid #d9d4ee; border-radius: 12px; padding: 8px 10px; background: #fff; cursor: pointer; font: inherit; }
 .sbmrow.on { background: #f3f0ff; border-color: #6a4fd6; }
 @media (max-width: 720px) { .sbmgrid { grid-template-columns: 1fr; } }
@@ -2293,7 +2316,7 @@ function goBack() {
 }
 function render(keepScroll) {
   if (window.SB_CFG && V.view !== "load") {
-    if (!SB.on && V.view !== "sbauth") V.view = "sbauth";
+    if (!SB.on && V.view !== "sbauth" && V.view !== "sbfb") V.view = "sbauth";
     else if (SB.on && V.view === "sbauth") V.view = "role";
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
@@ -2302,12 +2325,12 @@ function render(keepScroll) {
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbadmin: 1, sbmsg: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
+  var NOCUR = { sbauth: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2336,6 +2359,7 @@ function render(keepScroll) {
   else if (v === "sbauth") renderSbAuth();
   else if (v === "sbadmin") renderSbAdmin();
   else if (v === "sbmsg") renderSbMsg();
+  else if (v === "sbfb") renderSbFb();
   else if (v === "worksheets") renderWSBank();
   else if (v === "wsdo") { if (WS.sheet && WS.pid === curId) renderWSDo(); else { V.view = "worksheets"; renderWSBank(); } }
   else if (v === "gplay") renderGPlay();
@@ -9858,7 +9882,7 @@ function renderSbAdmin() {
   if (A.loading) { m.innerHTML = h + '<section class="card"><p>טוען את הנתונים…</p></section>'; bindTop(); return; }
   if (A.err) { m.innerHTML = h + '<section class="card"><p class="sberr">לא הצלחתי לטעון: ' + esc(A.err) + '</p><p class="small">בודקים שהרצתם את קובץ ה־SQL, ושהמייל של המנהל אושר.</p></section>'; bindTop(); return; }
   h += sbAdmTabs();
-  if (SB.admTab === "msg" || SB.admTab === "inv") { m.innerHTML = h + '<div id="sbtab"></div>'; bindTop(); if (SB.admTab === "msg") sbAdmMsg(A); else sbAdmInv(A); return; }
+  if (SB.admTab === "msg" || SB.admTab === "inv" || SB.admTab === "fb") { m.innerHTML = h + '<div id="sbtab"></div>'; bindTop(); if (SB.admTab === "msg") sbAdmMsg(A); else if (SB.admTab === "fb") sbAdmFb(A); else sbAdmInv(A); return; }
   var wk = Date.now() - 7 * 864e5, act = A.learners.filter(function (x) { return x.last >= wk; }).length, wsN = 0; A.learners.forEach(function (x) { wsN += (x.p.ws || []).length; });
   var byU = {}; A.learners.forEach(function (x) { (byU[x.owner] = byU[x.owner] || []).push(x); });
   h += '<section class="tiles sbtiles"><div class="tile"><span class="lab">חשבונות</span><b>' + A.users.length + '</b></div><div class="tile"><span class="lab">תלמידים</span><b>' + A.learners.length + '</b></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b></div><div class="tile"><span class="lab">דפי עבודה שהושלמו</span><b>' + wsN + '</b></div></section>';
@@ -9872,7 +9896,7 @@ function renderSbAdmin() {
   each("[data-sbv]", function (b) { b.addEventListener("click", function () { var x = A.learners.filter(function (y) { return y.k === b.getAttribute("data-sbv") && y.owner === b.getAttribute("data-sbo"); })[0]; if (x) sbView(x); }); });
   function bindTop() {
     each("[data-sbt]", function (b) { b.addEventListener("click", function () { SB.admTab = b.getAttribute("data-sbt"); renderSbAdmin(); }); });
-    $("sbaref").addEventListener("click", function () { if (A.m) A.m.rows = null; if (A.inv) A.inv.rows = null; sbAdmLoad(); sbMsgPoll(); });
+    $("sbaref").addEventListener("click", function () { if (A.m) A.m.rows = null; if (A.inv) A.inv.rows = null; if (A.fb) A.fb.rows = null; sbAdmLoad(); sbMsgPoll(); });
     $("sbamail").addEventListener("click", function () { copyText(A.users.map(function (u) { return u.email; }).join(", "), $("copied")); var c = $("copied"); if (c) c.textContent = "כל הכתובות הועתקו."; });
     $("sbacsv").addEventListener("click", function () {
       var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }, em = {}; A.users.forEach(function (u) { em[u.id] = u; });
@@ -9882,8 +9906,8 @@ function renderSbAdmin() {
   }
 }
 function sbAdmTabs() {
-  var T = [["acc", "חשבונות ותלמידים"], ["msg", "הודעות"], ["inv", "הזמנות"]];
-  return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
+  var T = [["acc", "חשבונות ותלמידים"], ["msg", "הודעות"], ["fb", "פניות ודירוגים"], ["inv", "הזמנות"]];
+  return '<div class="adm-tabs" role="tablist">' + T.map(function (x) { return '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === x[0]) + '" data-sbt="' + x[0] + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb2"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + (x[0] === "fb" ? ' <span class="mbadge" id="sbfbb"' + (SB.fbNew ? '' : ' hidden') + '>' + (SB.fbNew || '') + '</span>' : '') + '</button>'; }).join("") + '</div>';
 }
 function sbLearnersHTML(L) {
   L = L.slice().sort(function (a, b) { return b.last - a.last; });
@@ -10020,6 +10044,7 @@ function sbMsgPoll() {
   var q = SB.cli.from("messages").select("id", { count: "exact", head: true }).is("read_at", null);
   q = SB.admin ? q.eq("from_admin", false) : q.eq("owner_id", SB.user.id).eq("from_admin", true);
   q.then(function (r) { if (r && !r.error) sbBadge(r.count || 0); }, function () {});
+  if (SB.admin) SB.cli.from("feedback").select("id", { count: "exact", head: true }).is("handled_at", null).then(function (r) { if (r && !r.error) sbFbBadge(r.count || 0); }, function () {});
 }
 function sbMsgOpen() {
   if (SB.admin) { SB.admTab = "msg"; go("sbadmin"); } else go("sbmsg");
@@ -10185,12 +10210,105 @@ var SB_ORGLOGO = orgLogo;
 orgLogo = function (c) { return SB.on ? SB_ORGLOGO(c) : ""; };
 function sbFootLogos() {
   var sf = document.getElementById("sitefoot");
-  if (sf && !document.getElementById("sflegal")) { var p = document.createElement("p"); p.id = "sflegal"; p.className = "sf-legal"; p.innerHTML = '<a href="terms.html">תקנון שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a>'; sf.appendChild(p); }
+  if (sf && !document.getElementById("sflegal")) { var p = document.createElement("p"); p.id = "sflegal"; p.className = "sf-legal"; p.innerHTML = '<button class="linkbtn sffb" data-sbfb="1">פניות, הארות והערות</button> · <a href="terms.html">תקנון שימוש</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a>'; sf.appendChild(p); }
   var f = document.querySelector("#sitefoot .sf-logos"); if (!f) return;
   if (f._img === undefined) f._img = f.querySelector('img[alt="סולם"]') || null;
   if (!f._img) return;
   if (!SB.on) { if (f._img.parentNode) f._img.remove(); }
   else if (!f._img.parentNode) f.appendChild(f._img);
+}
+
+/* ---------- 4. feedback: anyone leaves a note and a 1–5 smiley rating; only the admin reads them ---------- */
+var SBFB_L = ["", "מאוכזב מאוד", "מאוכזב", "בסדר", "מרוצה", "מאושר"];
+var SBFB_C = ["", "#e5484d", "#f76b15", "#f2b705", "#7ac943", "#2a9d4b"];
+function sbFace(n, sz) {
+  var mouth = ["", "M11 25 Q18 17 25 25", "M12 24 Q18 20.5 24 24", "M12 23 L24 23", "M12 21 Q18 26.5 24 21", "M10.5 20 Q18 30 25.5 20 Z"][n];
+  return '<svg class="sbface" width="' + (sz || 40) + '" height="' + (sz || 40) + '" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5" fill="' + SBFB_C[n] + '"/><circle cx="12.5" cy="14" r="2.3" fill="#2b2250"/><circle cx="23.5" cy="14" r="2.3" fill="#2b2250"/><path d="' + mouth + '" stroke="#2b2250" stroke-width="2.4" stroke-linecap="round" fill="' + (n === 5 ? "#fff" : "none") + '"/></svg>';
+}
+var SBFB = { sent: false, rating: 0 };
+function sbFbOpen() { SBFB = { sent: false, rating: 0 }; go("sbfb"); window.scrollTo(0, 0); }
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-sbfb]"); if (b) { e.preventDefault(); sbFbOpen(); } });
+function renderSbFb() {
+  var m = $("main"), u = SB.on && SB.user ? SB.user : null;
+  var back = '<div class="nav-row"><button class="btn quiet" id="sbfbback">‹ חזרה</button></div>';
+  if (SBFB.sent) {
+    m.innerHTML = '<section class="card sbfb"><h1>תודה רבה!</h1><p>הפנייה התקבלה ותגיע ישירות למנהל האתר. אם השארת מייל או טלפון, נחזור אליך במידת הצורך.</p>' + back + '</section>';
+  } else {
+    var nm = u ? sbName() : "";
+    m.innerHTML = '<section class="card sbfb"><h1>פניות, הארות והערות</h1><p class="small">נשמח לשמוע מה דעתך על סולמאות, מה אפשר לשפר, ואם משהו לא עבד. שדות המסומנים ב־* הם שדות חובה.</p>' +
+      '<form id="sbfbf" novalidate>' +
+      '<fieldset class="sbrate"><legend>איך הייתה החוויה שלך?</legend><div class="sbfaces" role="radiogroup" aria-label="דירוג מ־1 עד 5">' +
+      [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="sbfacebtn' + (SBFB.rating === n ? " on" : "") + '" role="radio" aria-checked="' + (SBFB.rating === n) + '" aria-label="' + n + ' מתוך 5: ' + SBFB_L[n] + '" data-rate="' + n + '">' + sbFace(n, 46) + '<span>' + SBFB_L[n] + '</span></button>'; }).join("") +
+      '</div></fieldset>' +
+      '<div class="sbfbgrid"><label class="field"><span>שם *</span><input id="fbn" autocomplete="name" maxlength="120" value="' + esc(nm) + '"></label>' +
+      '<label class="field"><span>תפקיד *</span><input id="fbr" list="fbroles" maxlength="120" placeholder="למשל: מורה, הורה, מטפל"><datalist id="fbroles"><option value="מורה"><option value="מורה לחינוך מיוחד"><option value="הורה"><option value="מטפל/ת"><option value="קלינאי/ת תקשורת"><option value="תלמיד/ה"><option value="מנהל/ת בית ספר"></datalist></label>' +
+      '<label class="field"><span>אימייל (לא חובה)</span><input id="fbe" type="email" dir="ltr" autocomplete="email" maxlength="200" value="' + esc(u ? (u.email || "") : "") + '"></label>' +
+      '<label class="field"><span>טלפון (לא חובה)</span><input id="fbp" type="tel" dir="ltr" autocomplete="tel" maxlength="40"></label></div>' +
+      '<label class="field"><span>הפנייה, ההארה או ההערה</span><textarea id="fbt" rows="5" maxlength="4000"></textarea></label>' +
+      '<p class="sbmsg" id="fbmsg" role="status"></p>' +
+      '<div class="nav-row"><button class="btn primary lg" type="submit" id="fbgo">שליחה</button><button class="btn quiet" type="button" id="sbfbback">‹ חזרה</button></div>' +
+      '<p class="small">הפרטים נשמרים לפי <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>, ורק מנהל האתר רואה אותם.</p></form></section>';
+    each("[data-rate]", function (b) { b.addEventListener("click", function () { var n = +b.getAttribute("data-rate"); SBFB.rating = SBFB.rating === n ? 0 : n; if ($("fbmsg")) $("fbmsg").textContent = ""; each("[data-rate]", function (x) { var on = +x.getAttribute("data-rate") === SBFB.rating; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); }); }); });
+    $("sbfbf").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var o = { name: $("fbn").value.trim(), role: $("fbr").value.trim(), email: $("fbe").value.trim() || null, phone: $("fbp").value.trim() || null, rating: SBFB.rating || null, body: $("fbt").value.trim() };
+      function bad(t) { $("fbmsg").innerHTML = '<span class="sberr">' + esc(t) + '</span>'; }
+      if (!o.name) return bad("כותבים שם.");
+      if (!o.role) return bad("כותבים תפקיד.");
+      if (o.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) return bad("כתובת המייל לא תקינה.");
+      if (o.phone && !/^[0-9+\-\s()]{7,20}$/.test(o.phone)) return bad("מספר הטלפון לא תקין.");
+      if (!o.rating && !o.body) return bad("בוחרים דירוג או כותבים פנייה.");
+      if (u) o.user_id = u.id;
+      var btn = $("fbgo"); btn.disabled = true; $("fbmsg").textContent = "שולח…";
+      var cli = SB.cli || (window.supabase && SB_CFG && window.supabase.createClient(SB_CFG.url, SB_CFG.anon));
+      if (!cli) { btn.disabled = false; return bad("אין חיבור לשרת כרגע. נסו שוב מאוחר יותר."); }
+      cli.from("feedback").insert(o).then(function (r) {
+        btn.disabled = false;
+        if (r && r.error) return bad("השליחה נכשלה: " + (r.error.message || ""));
+        SBFB.sent = true; renderSbFb(); window.scrollTo(0, 0);
+      }, function () { btn.disabled = false; bad("השליחה נכשלה. בודקים את החיבור לאינטרנט ומנסים שוב."); });
+    });
+  }
+  each("#sbfbback", function (b) { b.addEventListener("click", function () { if (NAVH && NAVH.length) goBack(); else go(SB.on ? "role" : "sbauth"); }); });
+}
+function sbFbBadge(n) { SB.fbNew = n || 0; var b = $("sbfbb"); if (b) { b.textContent = SB.fbNew || ""; b.hidden = !SB.fbNew; } }
+function sbAdmFb(A) {
+  var host = $("sbtab"); if (!host) return;
+  var F = A.fb = A.fb || { rows: null, show: "all", del: null };
+  if (!F.rows) {
+    host.innerHTML = '<section class="card"><p>טוען פניות…</p></section>';
+    sbAll(function () { return SB.cli.from("feedback").select("id,created_at,name,role,email,phone,rating,body,handled_at,user_id").order("created_at", { ascending: false }); }).then(function (rows) { F.rows = rows; sbFbBadge(rows.filter(function (r) { return !r.handled_at; }).length); if (V.view === "sbadmin" && SB.admTab === "fb") sbAdmFb(A); }, function (e) { host.innerHTML = '<section class="card"><p class="sberr">לא הצלחתי לטעון את הפניות. (' + esc((e && e.message) || "") + ')</p></section>'; });
+    return;
+  }
+  var R = F.rows, rated = R.filter(function (r) { return r.rating; }), avgR = rated.length ? rated.reduce(function (s, r) { return s + r.rating; }, 0) / rated.length : 0;
+  var cnt = [0, 0, 0, 0, 0, 0]; rated.forEach(function (r) { cnt[r.rating]++; });
+  var mx = Math.max.apply(null, cnt.slice(1).concat([1]));
+  var newN = R.filter(function (r) { return !r.handled_at; }).length;
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">פניות ודירוגים</h2><p class="small">' + R.length + ' פניות · ' + newN + ' חדשות</p></div><div class="nav-row"><button class="btn sm" id="fbref">רענון</button><button class="btn sm" id="fbcsv">' + IC.save + 'ייצוא לאקסל</button><span class="small" id="fbcp" role="status"></span></div></div>';
+  h += '<div class="sbfbsum"><div class="sbfbavg">' + (rated.length ? sbFace(Math.round(avgR), 64) + '<div><b>' + avgR.toFixed(1) + '</b><span class="small"> מתוך 5</span><div class="small">ממוצע של ' + rated.length + ' דירוגים</div></div>' : '<p class="small">עוד אין דירוגים.</p>') + '</div>';
+  h += '<div class="sbfbbars">' + [5, 4, 3, 2, 1].map(function (n) { return '<div class="sbfbbar" title="' + SBFB_L[n] + ': ' + cnt[n] + '">' + sbFace(n, 24) + '<span class="sbfbtrack"><span style="width:' + Math.round(cnt[n] / mx * 100) + '%;background:' + SBFB_C[n] + '"></span></span><b>' + cnt[n] + '</b></div>'; }).join("") + '</div></div></section>';
+  h += '<section class="card"><div class="nav-row sbfbfilter"><button class="btn sm' + (F.show === "all" ? " primary" : "") + '" data-fbshow="all">הכול</button><button class="btn sm' + (F.show === "new" ? " primary" : "") + '" data-fbshow="new">חדשות (' + newN + ')</button><button class="btn sm' + (F.show === "done" ? " primary" : "") + '" data-fbshow="done">טופלו</button></div>';
+  var L = R.filter(function (r) { return F.show === "all" || (F.show === "new" ? !r.handled_at : !!r.handled_at); });
+  h += L.length ? '<div class="sbfblist">' + L.map(function (r) {
+    return '<div class="sbfbitem' + (r.handled_at ? " done" : "") + '"><div class="sbfbface">' + (r.rating ? sbFace(r.rating, 44) + '<span class="small">' + r.rating + '/5</span>' : '<span class="small">בלי דירוג</span>') + '</div><div class="sbfbmain"><div class="sbfbhead"><b>' + esc(r.name) + '</b> · ' + esc(r.role) + (r.handled_at ? ' <span class="sbfbtag">טופל</span>' : ' <span class="sbfbtag new">חדש</span>') + '</div>' +
+      '<div class="small">' + esc(sbWhen(r.created_at)) + (r.email ? ' · <span dir="ltr">' + esc(r.email) + '</span>' : '') + (r.phone ? ' · <span dir="ltr">' + esc(r.phone) + '</span>' : '') + (r.user_id ? ' · משתמש רשום' : '') + '</div>' +
+      (r.body ? '<p class="sbfbbody">' + esc(r.body) + '</p>' : '') +
+      '<div class="nav-row">' + '<button class="btn sm' + (r.handled_at ? " quiet" : " primary") + '" data-fbdone="' + esc(r.id) + '">' + (r.handled_at ? "החזרה לחדש" : "סימון כטופל") + '</button>' + (r.email ? '<a class="btn sm quiet" target="_blank" rel="noopener" href="' + esc(gmailUrl(r.email, "תודה על פנייתך לסולמאות", "שלום " + r.name + ",\n\n", SB_CFG.admin)) + '">מענה במייל</a>' : '') + (F.del === r.id ? '<button class="btn sm" data-fbdel2="' + esc(r.id) + '">למחוק לצמיתות?</button><button class="btn sm quiet" data-fbdel0="1">ביטול</button>' : '<button class="btn sm quiet" data-fbdel="' + esc(r.id) + '">מחיקה</button>') + '</div></div></div>';
+  }).join("") + '</div>' : '<p class="small">אין פניות להצגה.</p>';
+  h += '</section>';
+  host.innerHTML = h;
+  function upd(id, o) { return SB.cli.from("feedback").update(o).eq("id", id).then(function (r) { if (r && r.error) throw r.error; R.forEach(function (x) { if (x.id === id) Object.assign(x, o); }); sbFbBadge(R.filter(function (x) { return !x.handled_at; }).length); }); }
+  $("fbref").addEventListener("click", function () { F.rows = null; sbAdmFb(A); });
+  each("[data-fbshow]", function (b) { b.addEventListener("click", function () { F.show = b.getAttribute("data-fbshow"); sbAdmFb(A); }); });
+  each("[data-fbdone]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-fbdone"), r = R.filter(function (x) { return x.id === id; })[0]; if (!r) return; upd(id, { handled_at: r.handled_at ? null : new Date().toISOString() }).then(function () { sbAdmFb(A); }, function () {}); }); });
+  each("[data-fbdel]", function (b) { b.addEventListener("click", function () { F.del = b.getAttribute("data-fbdel"); sbAdmFb(A); }); });
+  each("[data-fbdel0]", function (b) { b.addEventListener("click", function () { F.del = null; sbAdmFb(A); }); });
+  each("[data-fbdel2]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-fbdel2"); SB.cli.from("feedback").delete().eq("id", id).then(function (r) { if (r && r.error) return; F.rows = R.filter(function (x) { return x.id !== id; }); F.del = null; sbFbBadge(F.rows.filter(function (x) { return !x.handled_at; }).length); sbAdmFb(A); }); }); });
+  $("fbcsv").addEventListener("click", function () {
+    var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var rows = [["תאריך", "שם", "תפקיד", "אימייל", "טלפון", "דירוג", "פנייה", "טופל"]].concat(R.map(function (r) { return [new Date(r.created_at).toLocaleString("he-IL"), r.name, r.role, r.email, r.phone, r.rating || "", r.body, r.handled_at ? "כן" : "לא"]; }));
+    saveFile("סולמאות-פניות-" + new Date().toISOString().slice(0, 10) + ".csv", "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"));
+  });
 }
 
 if (window.SB_CFG) sbStart(); else start();

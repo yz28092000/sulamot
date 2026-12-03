@@ -209,6 +209,45 @@ create policy "invites: admin only"
   using ((select public.is_admin()))
   with check ((select public.is_admin()));
 
+-- ---------- 9. פניות, הארות והערות (כל אחד שולח, רק המנהל קורא) ----------
+create table if not exists public.feedback (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  user_id     uuid default auth.uid() references auth.users (id) on delete set null,
+  name        text not null check (char_length(btrim(name)) between 1 and 120),
+  role        text not null check (char_length(btrim(role)) between 1 and 120),
+  email       text check (email is null or char_length(email) <= 200),
+  phone       text check (phone is null or char_length(phone) <= 40),
+  rating      smallint check (rating is null or rating between 1 and 5),
+  body        text not null default '' check (char_length(body) <= 4000),
+  handled_at  timestamptz,
+  check (rating is not null or char_length(btrim(body)) > 0)
+);
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+alter table public.feedback enable row level security;
+revoke all on public.feedback from anon;
+revoke all on public.feedback from authenticated;
+grant insert (name, role, email, phone, rating, body, user_id) on public.feedback to anon, authenticated;
+grant select, delete on public.feedback to authenticated;
+grant update (handled_at) on public.feedback to authenticated;
+drop policy if exists "feedback: anyone can send" on public.feedback;
+drop policy if exists "feedback: admin reads" on public.feedback;
+drop policy if exists "feedback: admin marks handled" on public.feedback;
+drop policy if exists "feedback: admin deletes" on public.feedback;
+create policy "feedback: anyone can send"
+  on public.feedback for insert to anon, authenticated
+  with check (user_id is null or user_id = (select auth.uid()));
+create policy "feedback: admin reads"
+  on public.feedback for select to authenticated
+  using ((select public.is_admin()));
+create policy "feedback: admin marks handled"
+  on public.feedback for update to authenticated
+  using ((select public.is_admin()))
+  with check ((select public.is_admin()));
+create policy "feedback: admin deletes"
+  on public.feedback for delete to authenticated
+  using ((select public.is_admin()));
+
 -- =====================================================================
 --  סוף. בדיקה מהירה אחרי ההרצה (לא חובה):
 --  select tablename, rowsecurity from pg_tables where schemaname = 'public';
