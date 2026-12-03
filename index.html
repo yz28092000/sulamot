@@ -6798,6 +6798,85 @@ function arPill(c, t, x, y, fs, bg, fg, pad) { c.font = fs + "px " + CGF; var w 
 function arFloats(c, fl, dt) { fl.forEach(function (f) { f.l -= dt; f.y -= 34 * dt; if (f.l > 0) { c.globalAlpha = Math.min(1, f.l * 1.5); cgText(c, f.t, f.x, f.y, f.fs || 22, f.c, "rgba(0,0,0,.65)"); c.globalAlpha = 1; } }); for (var i = fl.length - 1; i >= 0; i--) if (fl[i].l <= 0) fl.splice(i, 1); }
 function arCloud(c, x, y, s, a) { c.globalAlpha = a || 1; c.fillStyle = "#fff"; c.beginPath(); c.moveTo(x + 16 * s, y); c.arc(x, y, 16 * s, 0, 7); c.moveTo(x + 41 * s, y - 9 * s); c.arc(x + 20 * s, y - 9 * s, 21 * s, 0, 7); c.moveTo(x + 58 * s, y); c.arc(x + 43 * s, y, 15 * s, 0, 7); c.rect(x, y - 2 * s, 43 * s, 17 * s); c.fill("nonzero"); c.globalAlpha = 1; }
 
+/* soccer sounds: a stadium crowd, kicks, the referee's whistle, a roar and a goal call. All made in the browser, no sound files. */
+var SOCA = { amb: null, buf: null, watch: null };
+function socAC() {
+  if (!sndOn()) return null;
+  try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; if (!SND.ctx) SND.ctx = new C(); if (SND.ctx.state === "suspended") SND.ctx.resume(); return SND.ctx; } catch (e) { return null; }
+}
+function socNoiseBuf(c) {
+  if (SOCA.buf && SOCA.buf.sampleRate === c.sampleRate) return SOCA.buf;
+  var n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), last = 0;
+  for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.6 + last * 3.5; }
+  SOCA.buf = b; return b;
+}
+function socVol(v) { return calmOn() ? v * 0.45 : v; }
+function socCrowd(on) {
+  var c = socAC();
+  if (!on || !c) { if (SOCA.amb) { try { var a = SOCA.amb; a.g.gain.setTargetAtTime(0.0001, a.c.currentTime, 0.4); setTimeout(function () { try { a.src.stop(); a.lfo.stop(); } catch (e) {} }, 1500); } catch (e) {} SOCA.amb = null; } clearInterval(SOCA.watch); SOCA.watch = null; return; }
+  if (SOCA.amb) return;
+  try {
+    var src = c.createBufferSource(); src.buffer = socNoiseBuf(c); src.loop = true;
+    var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 620; bp.Q.value = 0.7;
+    var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800;
+    var g = c.createGain(); g.gain.value = 0.0001; g.gain.setTargetAtTime(socVol(0.05), c.currentTime, 0.8);
+    var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.23; lg.gain.value = socVol(0.018); lfo.connect(lg); lg.connect(g.gain);
+    src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(c.destination); src.start(); lfo.start();
+    SOCA.amb = { c: c, src: src, g: g, lfo: lfo };
+    SOCA.watch = setInterval(function () { if (V.view !== "gplay" || GM.id !== "soccer" || GM.ph !== "play" || !sndOn()) socCrowd(false); }, 600);
+  } catch (e) {}
+}
+function socKick() {
+  var c = socAC(); if (!c) return;
+  try {
+    var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.13);
+    g.gain.setValueAtTime(socVol(0.5), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2);
+    var s = c.createBufferSource(), hp = c.createBiquadFilter(), g2 = c.createGain(); s.buffer = socNoiseBuf(c); hp.type = "highpass"; hp.frequency.value = 1500;
+    g2.gain.setValueAtTime(socVol(0.22), t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    s.connect(hp); hp.connect(g2); g2.connect(c.destination); s.start(t, Math.random()); s.stop(t + 0.06);
+  } catch (e) {}
+}
+function socWhistle(kind) {
+  var c = socAC(); if (!c) return;
+  try {
+    var t = c.currentTime, parts = kind === "end" ? [[0, 0.32], [0.42, 0.32], [0.84, 0.9]] : (kind === "long" ? [[0, 0.75]] : [[0, 0.18], [0.26, 0.5]]);
+    parts.forEach(function (p) {
+      var o = c.createOscillator(), o2 = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), g = c.createGain(), bp = c.createBiquadFilter();
+      o.type = "square"; o.frequency.value = 2850; o2.type = "square"; o2.frequency.value = 2905; vib.frequency.value = 34; vg.gain.value = 90;
+      vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency); bp.type = "bandpass"; bp.frequency.value = 2900; bp.Q.value = 6;
+      var s = t + p[0], e = s + p[1];
+      g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(socVol(0.09), s + 0.02); g.gain.setValueAtTime(socVol(0.09), e - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, e);
+      o.connect(bp); o2.connect(bp); bp.connect(g); g.connect(c.destination); [o, o2, vib].forEach(function (x) { x.start(s); x.stop(e + 0.02); });
+    });
+  } catch (e) {}
+}
+function socRoar(good) {
+  var c = socAC(); if (!c) return;
+  try {
+    var t = c.currentTime, s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(), dur = good ? 3.2 : 1.8;
+    s.buffer = socNoiseBuf(c); s.loop = true; bp.type = "bandpass"; bp.Q.value = good ? 0.6 : 1.2;
+    if (good) { bp.frequency.setValueAtTime(500, t); bp.frequency.linearRampToValueAtTime(1100, t + 0.5); bp.frequency.linearRampToValueAtTime(800, t + dur); }
+    else { bp.frequency.setValueAtTime(520, t); bp.frequency.exponentialRampToValueAtTime(240, t + dur); }
+    var peak = socVol(good ? 0.42 : 0.2);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + (good ? 0.35 : 0.25)); g.gain.setValueAtTime(peak, t + dur * 0.45); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(bp); bp.connect(g); g.connect(c.destination); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+    if (good && !calmOn()) {
+      [0.4, 0.75, 1.1].forEach(function (d, k) { var o = c.createOscillator(), hg = c.createGain(); o.type = "sawtooth"; o.frequency.value = [233, 262, 233][k]; hg.gain.setValueAtTime(0.0001, t + d); hg.gain.exponentialRampToValueAtTime(0.05, t + d + 0.03); hg.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.28); var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; o.connect(lp); lp.connect(hg); hg.connect(c.destination); o.start(t + d); o.stop(t + d + 0.3); });
+    }
+    if (SOCA.amb) { var ag = SOCA.amb.g.gain; ag.setTargetAtTime(socVol(good ? 0.09 : 0.035), t, 0.2); ag.setTargetAtTime(socVol(0.05), t + dur, 0.8); }
+  } catch (e) {}
+}
+function socGoalCall(good) {
+  if (!sndOn() || !TTS.ok) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(good ? "גוֹל! גוֹל! גוֹל!" : "אוֹי, גוֹל עַצְמִי.");
+    u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = good ? 1.15 : 1; u.pitch = good ? 1.35 : 0.9; u.volume = 1;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
 /* ============ soccer: pass the ball to the player whose shirt carries a correctly spelled word ============ */
 GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
 GLV.soccer = ["מסירה ראשונה", "שלושה שחקנים", "שחקנים שזזים", "ארבעה שחקנים", "משחק הגמר"];
@@ -6823,7 +6902,7 @@ ARI.soccer = function () {
 ARR.soccer = function () {
   var it = GM.items[GM.i];
   $("main").innerHTML = gmFrame('<div class="cgtask soctask"><span class="arqtag">מסירה ' + (GM.i + 1) + ' מתוך ' + GM.n + '</span><span>מוסרים לשחקן שעל החולצה שלו המילה כתובה <b>נכון</b>.</span><span class="socsb" id="socsb" aria-live="polite"></span></div>' + cgHTML() + '<p class="small cghelp">אפשר ללחוץ על שחקן, או על המקשים 1–' + it.opts.length + '.</p><div class="arfoot" id="arfb" aria-live="polite"></div>', true);
-  gmBind(); socRun(it);
+  gmBind(); socRun(it); socCrowd(true); if (GM.i === 0) setTimeout(function () { socWhistle("start"); }, 250);
 };
 function socRun(it) {
   var G = cgInit(0.6, 330, 560), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, mv = calmOn() ? cf.mv * 0.5 : cf.mv, alive = function () { return false; };
@@ -6891,7 +6970,7 @@ function socRun(it) {
     c.fillStyle = "#222"; c.beginPath(); for (var k = 0; k < 5; k++) { var a = k / 5 * Math.PI * 2 - Math.PI / 2; c[k ? "lineTo" : "moveTo"](Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42); } c.fill();
     c.restore();
   }
-  function fly(x1, y1, dur, arc, then) { ball.anim = { x0: ball.x, y0: ball.y, x1: x1, y1: y1, p: 0, d: dur, arc: arc, then: then }; snd("pop"); }
+  function fly(x1, y1, dur, arc, then) { ball.anim = { x0: ball.x, y0: ball.y, x1: x1, y1: y1, p: 0, d: dur, arc: arc, then: then }; socKick(); }
   function pick(m) {
     if (lock || GM.paused || !m) return;
     lock = true;
@@ -6913,6 +6992,7 @@ function socRun(it) {
     shake = calmOn() ? 0 : 0.3; cgBurst(parts, ball.x, ball.y, ok ? ["#ffd23f", "#fff", "#4dd0ff", "#7dffb0"] : ["#ff8a80", "#fff"], ok ? 40 : 18, ok ? 240 : 140);
     if (ok) { GM.ex.us++; banner = { t: "גוֹל!", c: "#ffd23f", l: 1.6 }; GM.ex.sc = 1; gmCredit(1); if (!calmOn()) confetti(22); gmSayNow("גול! ׳" + it.w + "׳ כתובה נכון.", "cheer"); }
     else { GM.ex.them++; banner = { t: "גול ליריבים", c: "#ff8a80", l: 1.6 }; GM.ex.sc = 0; gmCredit(0); gmSayNow("׳" + m.o.s + "׳ כתובה עם שגיאה. הכתיב הנכון: ׳" + m.o.w + "׳.", "sad"); }
+    socRoar(ok); socGoalCall(ok); if (!ok) setTimeout(function () { socWhistle("short"); }, 900); if (GM.i + 1 >= GM.n) setTimeout(function () { socWhistle("end"); }, 2200);
     sb(); gmHudUpdate();
     var right = mates.filter(function (x) { return x.o.ok; })[0];
     arFeedback(ok, ok ? "נכון! <b>" + esc(it.w) + "</b> כתובה נכון. המסירה הגיעה, והבקעתם גול." : "<b>" + esc(m.o.s) + "</b> כתובה עם שגיאה (נכון: <b>" + esc(m.o.w) + "</b>). המילה הנכונה הייתה <b>" + esc(right.o.s) + "</b>.", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למסירה הבאה", function () { gmNext(GM.ex.sc); });
@@ -6921,7 +7001,7 @@ function socRun(it) {
     if (lock) return; lock = true; var f = foes[0]; f.tx = ball.x - 30; f.ty = ball.y;
     mates.forEach(function (x) { if (x.o.ok) x.st = "show"; });
     setTimeout(function () { if (!alive()) return; myKeeper.ty = mid - gh * 0.4; fly(gR - 4, mid + gh * 0.2, 0.7, 24, function () {
-      shake = calmOn() ? 0 : 0.3; GM.ex.them++; banner = { t: "הזמן נגמר", c: "#ff8a80", l: 1.6 }; GM.ex.sc = 0; gmCredit(0); sb(); gmHudUpdate();
+      socRoar(false); socWhistle("long"); shake = calmOn() ? 0 : 0.3; GM.ex.them++; banner = { t: "הזמן נגמר", c: "#ff8a80", l: 1.6 }; GM.ex.sc = 0; gmCredit(0); sb(); gmHudUpdate();
       gmSayNow("הזמן נגמר. המילה הנכונה: ׳" + it.w + "׳.", "sad");
       arFeedback(false, "הזמן נגמר. המילה שכתובה נכון: <b>" + esc(it.w) + "</b>.", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למסירה הבאה", function () { gmNext(0); });
     }); }, 400);
