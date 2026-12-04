@@ -1057,9 +1057,12 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbann-row { align-items: start; }
 @media (max-width: 640px) { .sbann-row { grid-auto-columns: 88%; } }
 .sbann-card { scroll-snap-align: start; background: #fff; color: #111; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(60,40,140,.10); display: flex; flex-direction: column; min-width: 0; }
-.sbann-row.one .sbann-card { flex-direction: row; } .sbann-row.one .sbann-img { width: 42%; max-height: 300px; aspect-ratio: auto; }
-@media (max-width: 640px) { .sbann-row.one .sbann-card { flex-direction: column; } .sbann-row.one .sbann-img { width: 100%; } }
-.sbann-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #f3f0ff; }
+.sbann-row.one .sbann-card { flex-direction: row; } .sbann-row.one .sbann-media { width: 42%; flex: none; }
+@media (max-width: 640px) { .sbann-row.one .sbann-card { flex-direction: column; } .sbann-row.one .sbann-media { width: 100%; } }
+.sbann-media { position: relative; overflow: hidden; background: #f3f0ff; display: flex; align-items: center; justify-content: center; min-height: 140px; }
+.sbann-media::before { content: ""; position: absolute; inset: -24px; background-image: var(--annbg); background-size: cover; background-position: center; filter: blur(22px) saturate(1.2); opacity: .55; }
+.sbann-img { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; object-fit: contain; margin: 0 auto; }
+.sbann-row.one .sbann-img { max-height: 380px; }
 .sbann-txt { padding: 12px 16px 14px; display: grid; gap: 6px; align-content: start; flex: 1; min-width: 0; }
 .sbann-txt h3 { margin: 0; font-size: 1.15rem; color: #111; } .sbann-txt p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #222; }
 .sbann-txt .btn { justify-self: start; }
@@ -12310,7 +12313,7 @@ function sbAnnFetch() {
 function sbAnnCard(x) {
   var link = x.link_url && /^https:\/\//.test(x.link_url) ? x.link_url : "";
   return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + '">' +
-    (x.image_url ? '<img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy">' : '') +
+    (x.image_url ? '<div class="sbann-media" style="--annbg:url(&quot;' + esc(encodeURI(x.image_url)) + '&quot;)"><img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy"></div>' : '') +
     '<div class="sbann-txt">' + (x.title ? '<h3>' + esc(x.title) + '</h3>' : '') + (x.body ? '<p>' + esc(x.body) + '</p>' : '') +
     (link ? '<a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">לפרטים נוספים</a>' : '') + '</div></article>';
 }
