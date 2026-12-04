@@ -48,6 +48,9 @@
 .pllog article.home { background: #fdf3f8; border-color: #f0cfe0; } .pllog article.note { border: 2px solid #e2b33c; background: #fffaea; } .jnote { font-weight: 700; color: #8a6200; }
 .jareas, .jfilt { margin: 8px 0; }
 .pllog header { flex-wrap: wrap; row-gap: 4px; }
+:root[data-uiz="90"] body { zoom: .9; } :root[data-uiz="115"] body { zoom: 1.15; } :root[data-uiz="130"] body { zoom: 1.3; }
+:root[data-uic="1"] #main, :root[data-uic="1"] .app-header { filter: contrast(1.25) saturate(1.1); }
+.meui .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; } .meui .row > span:first-child { min-width: 9em; font-weight: 600; }
 .sbjob { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; } .sbjob legend { font-weight: 600; margin-bottom: 4px; }
 .pllog article { border: 1px solid #e6e3f0; border-radius: 12px; padding: 10px 14px; } .pllog header { display: flex; gap: 10px; align-items: center; } .pllog header .btn { margin-inline-start: auto; } .pllog p { margin: 4px 0; }
 .plwords { display: flex; flex-wrap: wrap; gap: 6px; } .plwords span { background: #fff4f2; border: 1px solid #f0c8c2; border-radius: 99px; padding: 3px 12px; font-weight: 700; }
@@ -942,6 +945,7 @@ body { background-image: radial-gradient(1100px 420px at 90% -120px, rgba(124, 7
 .cgcv { display: block; width: 100%; touch-action: manipulation; cursor: pointer; }
 .cgcv:focus-visible { outline: 4px solid #ffd000; outline-offset: -4px; }
 /* supabase accounts */
+.sbme { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .sbdelbox { border: 2px solid #e0a4a4; background: #fff6f6; border-radius: 14px; padding: 12px 16px; margin: 6px 0; } .sbdelbox h3 { margin: 0 0 6px; color: #9b1c1c; }
 .btn.sbdanger { background: #b42318; color: #fff; border-color: #b42318; } .btn.sbdanger:disabled { opacity: .45; }
 .sbauth { max-width: 460px; margin: 18px auto; display: grid; gap: 10px; }
@@ -2475,12 +2479,12 @@ function render(keepScroll) {
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1 };
+  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2499,6 +2503,7 @@ function render(keepScroll) {
   else if (v === "slogin") renderSLogin();
   else if (v === "tdash") renderTDash();
   else if (v === "plan") renderPlan();
+  else if (v === "me") renderMe();
   else if (v === "group") renderGroup();
   else if (v === "intro") { m.className = "page"; renderIntro(); }
   else if (v === "reg") renderReg();
@@ -8074,6 +8079,110 @@ function roleDashBind() {
   tStu = function () { var r = oStu.apply(this, arguments); try { if ($("admbody")) { $("admbody").insertAdjacentHTML("afterbegin", roleDashHTML()); roleDashBind(); } } catch (e) {} return r; };
 })();
 
+/* ---------- the personal area for staff and parents: details, role, display, defaults, security ----------
+   Reading adjustments belong to learners (student entry only). Staff get their own display settings here. */
+var UI_DEF = { z: "100", con: "0", calm: "0", bg: "auto", dsec: "read", dlv: 1, dfs: "", dnk: "", dcalm: "" };
+var ME = { msg: "", pw: false };
+function uiKey() { var id = (typeof SB !== "undefined" && SB && SB.on && SB.user) ? SB.user.id : (TEACH && TEACH.id) || "local"; return "slm_ui_" + id; }
+function uiGet() {
+  var loc = {}, meta = null;
+  try { loc = JSON.parse(lsGet(uiKey()) || "{}") || {}; } catch (e) {}
+  try { if (typeof SB !== "undefined" && SB && SB.on && SB.user && SB.user.user_metadata) meta = SB.user.user_metadata.ui || null; } catch (e) {}
+  return Object.assign({}, UI_DEF, meta && (meta._t || 0) >= (loc._t || 0) ? meta : loc);
+}
+function uiSet(k, v) {
+  var o = uiGet(); o[k] = v; o._t = Date.now();
+  lsSet(uiKey(), JSON.stringify(o));
+  if (typeof sbUiSave === "function") sbUiSave(o);
+  applySettings();
+}
+function uiApply() {
+  var r = document.documentElement, staff = ROLE === "teacher";
+  if (!staff) { r.removeAttribute("data-uiz"); r.removeAttribute("data-uic"); return false; }
+  var u = uiGet();
+  if (u.z && u.z !== "100") r.setAttribute("data-uiz", u.z); else r.removeAttribute("data-uiz");
+  if (u.con === "1") r.setAttribute("data-uic", "1"); else r.removeAttribute("data-uic");
+  r.setAttribute("data-calm", u.calm === "1" ? "1" : "0");
+  if (!u.bg || u.bg === "auto") r.removeAttribute("data-bg"); else r.setAttribute("data-bg", u.bg);
+  return true;
+}
+/* new learners start with the staff member's defaults */
+function uiLearnerDefaults(p) {
+  if (ROLE !== "teacher" || !p) return;
+  var u = uiGet(); p.set = p.set || {};
+  if (u.dfs) p.set.fs = parseInt(u.dfs, 10);
+  if (u.dnk) p.set.nk = u.dnk;
+  if (u.dcalm) p.set.calm = u.dcalm;
+}
+function meGo() { curId = null; SEC = null; ME.msg = ""; go("me"); }
+function meRow(label, key, opts, cur) {
+  return '<div class="row"><span>' + label + '</span>' + opts.map(function (o) { return '<button type="button" class="chip" data-ui="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join("") + '</div>';
+}
+function renderMe() {
+  if (ROLE !== "teacher" || !TEACH) { go("home"); return; }
+  var u = uiGet(), site = typeof SB !== "undefined" && SB && SB.on, j = typeof myJob === "function" ? myJob() : "";
+  var nm = site ? sbName() : TEACH.n, em = site ? (SB.user.email || "") : (TEACH.e || "");
+  var h = '<div class="crumb"><button class="btn quiet sm" id="meback">חזרה ללוח</button></div>' +
+    '<section class="adm-head"><div><h1>האזור האישי</h1><p class="small">ההגדרות כאן הן שלך בלבד: הן לא משנות את מה שהתלמידים רואים.</p></div></section>' + (ME.msg ? '<p class="adm-banner" role="status">' + esc(ME.msg) + '</p>' : '');
+  /* details */
+  h += '<section class="card"><h2>הפרטים שלי</h2><form id="mef" class="plrow"><label class="field"><span>שם מלא</span><input id="men" maxlength="80" value="' + esc(nm) + '" autocomplete="name"></label>' +
+    (em ? '<label class="field"><span>אימייל</span><input dir="ltr" readonly value="' + esc(em) + '"></label>' : '') + '<button class="btn" type="submit">שמירת השם</button></form>' +
+    (typeof jobPick === "function" ? '<h3>התפקיד שלי</h3><p class="small">לפי התפקיד האתר מציע כלים מתאימים בלוח ובתוכנית של כל לומד.</p>' + jobPick(j) : '') + '</section>';
+  /* display */
+  h += '<section class="card"><h2>התצוגה שלי</h2><div class="rows meui">' +
+    meRow("גודל התצוגה", "z", [["90", "קטן"], ["100", "רגיל"], ["115", "גדול"], ["130", "גדול מאוד"]], u.z) +
+    meRow("ניגודיות", "con", [["0", "רגילה"], ["1", "מוגברת"]], u.con) +
+    meRow("צבע רקע", "bg", [["auto", "אוטומטי"], ["cream", "שמנת"], ["blue", "תכלת"]], u.bg) +
+    meRow("תנועה ואנימציות", "calm", [["0", "רגיל"], ["1", "מעט תנועה"]], u.calm) +
+    '</div><p class="small">ההגדרות חלות על המסכים שלך: הלוח, התוכנית של כל לומד, הדוחות והאזור האישי.' + (site ? ' הן נשמרות בחשבון ועוברות איתך לכל מכשיר.' : '') + '</p></section>';
+  /* defaults */
+  h += '<section class="card"><h2>ברירות מחדל לתלמידים חדשים</h2><p class="small">כך ייפתח כל תלמיד חדש שמוסיפים. אפשר לשנות לכל תלמיד בנפרד אחר כך.</p><div class="rows meui">' +
+    meRow("סולם", "dsec", [["read", "קריאה"], ["write", "כתיבה"]], u.dsec) +
+    meRow("דרגה", "dlv", [[1, "1"], [2, "2"], [3, "3"]], u.dlv) +
+    meRow("גודל כתב בקריאה", "dfs", [["", "לפי ברירת המחדל"], ["20", "קטן"], ["24", "רגיל"], ["30", "גדול"]], u.dfs) +
+    meRow("ניקוד", "dnk", [["", "לפי ברירת המחדל"], ["0", "בלי"], ["1", "עם ניקוד"]], u.dnk) +
+    meRow("מצב רגוע", "dcalm", [["", "לפי ברירת המחדל"], ["1", "פועל"], ["0", "כבוי"]], u.dcalm) + '</div></section>';
+  /* security */
+  h += '<section class="card" id="mesec"><h2>סיסמה ואבטחה</h2>' + (typeof sbMeSecurityHTML === "function" && site ? sbMeSecurityHTML() : '<div id="admbody"></div>') + '</section>';
+  /* deleting the account */
+  if (site && typeof sbMeDeleteHTML === "function") h += sbMeDeleteHTML();
+  $("main").innerHTML = h; ME.msg = "";
+  $("meback").addEventListener("click", function () { go("tdash"); });
+  each("[data-ui]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-ui"), v = b.getAttribute("data-v"); uiSet(k, k === "dlv" ? parseInt(v, 10) : v); if (k === "dsec" || k === "dlv") { TD.add.sec = uiGet().dsec; TD.add.lv = uiGet().dlv; } renderMe(); }); });
+  each("[data-job]", function (b) { b.addEventListener("click", function () { setMyJob(b.getAttribute("data-job")); ME.msg = "התפקיד עודכן."; renderMe(); }); });
+  $("mef").addEventListener("submit", function (e) {
+    e.preventDefault(); var n = $("men").value.trim().replace(/\s+/g, " "); if (!n) return;
+    (typeof sbMeName === "function" && site ? sbMeName(n) : teachersAll().then(function (all) { var t = all.filter(function (x) { return x.id === TEACH.id; })[0]; if (!t) return; t.n = n; return teacherSave(t); })).then(function () {
+      TEACH.n = n; try { tSession(TEACH); } catch (x) {} ME.msg = "השם נשמר."; renderMe(); try { renderHeader(); } catch (x) {}
+    }, function () { ME.msg = "השמירה לא הצליחה. מנסים שוב."; renderMe(); });
+  });
+  if (site && typeof sbMeBind === "function") sbMeBind(); else if ($("admbody")) { try { TD.msg = ""; ME_ACC(); var hh = $("admbody").querySelector("h2"); if (hh) hh.remove(); } catch (x) {} }
+}
+var ME_ACC = tAcc;
+(function () {
+  /* staff no longer see the learners' reading adjustments; their display comes from the personal area */
+  var oApply = applySettings;
+  applySettings = function () {
+    var r = oApply.apply(this, arguments);
+    if (ROLE === "teacher") { $("settings").hidden = true; uiApply(); } else uiApply();
+    return r;
+  };
+  /* the dashboard: "my account" moves to the personal area */
+  var oDash = renderTDash;
+  renderTDash = function () {
+    if (TD.tab === "acc") TD.tab = "stu";
+    if (TEACH && ME.addInit !== TEACH.id) { ME.addInit = TEACH.id; var u0 = uiGet(); TD.add.sec = u0.dsec || "read"; TD.add.lv = u0.dlv || 1; }
+    var r = oDash.apply(this, arguments);
+    try {
+      each('[data-tdt="acc"]', function (b) { b.remove(); });
+      var out = $("tdout");
+      if (out && !$("tdme")) { var b = document.createElement("button"); b.className = "btn sm"; b.id = "tdme"; b.textContent = "האזור האישי"; b.addEventListener("click", meGo); out.parentNode.insertBefore(b, out); }
+    } catch (e) {}
+    applySettings();
+    return r;
+  };
+})();
+
 GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
 GLV.soccer = ["מסירה ראשונה", "שלושה שחקנים", "שחקנים שזזים", "ארבעה שחקנים", "משחק הגמר"];
 GLVD.soccer = ["2 שחקנים עם אותה מילה: אחת כתובה נכון ואחת עם שגיאה.", "3 שחקנים עם אותה מילה, ורק אחת כתובה נכון.", "3 שחקנים עם מילים שונות, והשחקנים זזים.", "4 שחקנים עם מילים שונות.", "4 שחקנים, מילים ארוכות יותר ושעון מסירה."];
@@ -9852,7 +9961,7 @@ function studentResume(ss) {
 function renderTDash() {
   if (!TEACH) { go("tlogin"); return; }
   paRebuild();
-  var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && x[0] === "msg"); });
+  var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && (x[0] === "msg" || x[0] === "acc")); });
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
     '<section class="adm-head"><div><span class="eyebrow">סולמאות · לוח המורה</span><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" || window.SB_CFG ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
@@ -9892,7 +10001,7 @@ function tStu() {
   $("tdadd").addEventListener("submit", function (e) {
     e.preventDefault(); var n = $("tdn").value.trim().replace(/\s+/g, " ");
     if (!n) { $("tdmsg").textContent = "כותבים את שם התלמיד."; $("tdn").focus(); return; }
-    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; persist(id); paRebuild();
+    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; uiLearnerDefaults(P[id]); persist(id); paRebuild();
     TD.msg = n + " נוסף לכיתה."; tStu(); var i = $("tdn"); if (i) i.focus();
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
@@ -12906,38 +13015,62 @@ function sbDelAccBind(A) {
   });
 }
 
-/* the user's own account: details, role, and deleting the account */
-(function () {
-  var oAcc = tAcc;
-  tAcc = function () { if (!window.SB_CFG || !SB.on) return oAcc.apply(this, arguments); sbAccTab(); };
-})();
+/* the personal area, site parts: name in the account, password, deleting the account, display synced to the account */
 var SBME = { open: false };
-function sbAccTab() {
-  var u = SB.user || {}, j = myJob(), google = ((u.app_metadata || {}).provider === "google");
-  var h = '<section class="card"><h2>פרטי החשבון</h2><p><b>' + esc(sbName()) + '</b> · <span dir="ltr">' + esc(u.email || "") + '</span></p>' +
-    '<h3>התפקיד שלי</h3>' + jobPick(j) + '<p class="small" id="sbmejm" role="status"></p></section>';
-  if (SB.admin) h += '<section class="card"><h2>מחיקת החשבון</h2><p class="small">את חשבון המנהל אי אפשר למחוק מכאן.</p></section>';
-  else {
-    h += '<section class="card sbdelbox"><h2>מחיקת החשבון</h2><p>המחיקה היא לצמיתות ואי אפשר לשחזר אותה. יימחקו החשבון, כל התלמידים שלך והנתונים שלהם, ההודעות וההקלטות, והשיתופים עם אנשי צוות. לומדים שמורים אחרים שיתפו איתך יישארו אצלם.</p><p class="small">אחרי המחיקה אפשר להצטרף מחדש בבקשת הצטרפות רגילה, אבל הנתונים הקודמים לא יחזרו. כדאי להוריד קודם את הדוחות שרוצים לשמור.</p>';
-    if (!SBME.open) h += '<div class="nav-row"><button class="btn sbdanger" id="sbmedel">מחיקת החשבון שלי</button></div>';
-    else h += '<form id="sbmef" class="plform" novalidate>' + (google ? '' : '<label class="field"><span>הסיסמה שלך, לאישור</span><input id="sbmep" type="password" autocomplete="current-password"></label>') +
-      '<label class="field"><span>מקלידים את המייל שלך, כדי לאשר שזה בכוונה</span><input id="sbmee" type="email" dir="ltr" autocomplete="off" placeholder="' + esc(u.email || "") + '"></label>' +
-      '<div class="nav-row"><button class="btn sbdanger" type="submit" id="sbmego" disabled>מחיקה לצמיתות</button><button class="btn quiet" type="button" id="sbmex">ביטול</button></div><p class="small" id="sbmem" role="status"></p></form>';
-    h += '</section>';
-  }
-  $("admbody").innerHTML = h;
-  each("[data-job]", function (b) { b.addEventListener("click", function () { setMyJob(b.getAttribute("data-job")); renderTDash(); var m = $("sbmejm"); if (m) m.textContent = "התפקיד עודכן."; }); });
-  if ($("sbmedel")) $("sbmedel").addEventListener("click", function () { SBME.open = true; sbAccTab(); var e = $("sbmep") || $("sbmee"); if (e) e.focus(); });
+function sbGoogle() { return ((SB.user && SB.user.app_metadata) || {}).provider === "google"; }
+function sbUiSave(o) {
+  clearTimeout(SBME.t);
+  SBME.t = setTimeout(function () { SB.cli.auth.updateUser({ data: { ui: o } }).then(function (r) { if (r && r.data && r.data.user) SB.user = r.data.user; }, function () {}); }, 600);
+}
+function sbMeName(n) {
+  return Promise.all([SB.cli.auth.updateUser({ data: { full_name: n } }), SB.cli.from("profiles").update({ full_name: n }).eq("id", SB.user.id)]).then(function (r) {
+    if (r[0] && r[0].error) throw r[0].error; if (r[0] && r[0].data && r[0].data.user) SB.user = r[0].data.user;
+    var m = tLocal(); if (m[SB.user.id]) { m[SB.user.id].n = n; lsSet("slm_teachers", JSON.stringify(m)); }
+    try { render(); } catch (e) {}
+  });
+}
+function sbMeSecurityHTML() {
+  if (sbGoogle()) return '<p class="small">נכנסת עם חשבון Google, ולכן הסיסמה מנוהלת שם.</p>';
+  return '<form id="mepw" class="plform" novalidate><div class="plrow"><label class="field"><span>הסיסמה הנוכחית</span><input id="mepo" type="password" autocomplete="current-password"></label><label class="field"><span>סיסמה חדשה</span><input id="mepn" type="password" autocomplete="new-password" minlength="6"></label><label class="field"><span>הסיסמה החדשה שוב</span><input id="mepn2" type="password" autocomplete="new-password"></label></div><div class="nav-row"><button class="btn" type="submit" id="mepgo">החלפת הסיסמה</button></div><p class="small" id="mepm" role="status"></p></form><p class="small">ההודעות המוצפנות ממשיכות להיפתח גם עם הסיסמה החדשה.</p>';
+}
+function sbMeDeleteHTML() {
+  var u = SB.user || {};
+  if (SB.admin) return '<section class="card"><h2>מחיקת החשבון</h2><p class="small">את חשבון המנהל אי אפשר למחוק מכאן.</p></section>';
+  var h = '<section class="card sbdelbox"><h2>מחיקת החשבון</h2><p>המחיקה היא לצמיתות ואי אפשר לשחזר אותה. יימחקו החשבון, כל התלמידים שלך והנתונים שלהם, ההודעות וההקלטות, והשיתופים עם אנשי צוות. לומדים שמורים אחרים שיתפו איתך יישארו אצלם.</p><p class="small">אחרי המחיקה אפשר להצטרף מחדש בבקשת הצטרפות רגילה, אבל הנתונים הקודמים לא יחזרו. כדאי להוריד קודם את הדוחות שרוצים לשמור.</p>';
+  if (!SBME.open) return h + '<div class="nav-row"><button class="btn sbdanger" id="sbmedel">מחיקת החשבון שלי</button></div></section>';
+  return h + '<form id="sbmef" class="plform" novalidate>' + (sbGoogle() ? '' : '<label class="field"><span>הסיסמה שלך, לאישור</span><input id="sbmep" type="password" autocomplete="current-password"></label>') +
+    '<label class="field"><span>מקלידים את המייל שלך, כדי לאשר שזה בכוונה</span><input id="sbmee" type="email" dir="ltr" autocomplete="off" placeholder="' + esc(u.email || "") + '"></label>' +
+    '<div class="nav-row"><button class="btn sbdanger" type="submit" id="sbmego" disabled>מחיקה לצמיתות</button><button class="btn quiet" type="button" id="sbmex">ביטול</button></div><p class="small" id="sbmem" role="status"></p></form></section>';
+}
+function sbMeBind() {
+  var u = SB.user || {};
+  if ($("mepw")) $("mepw").addEventListener("submit", function (e) {
+    e.preventDefault(); var o = $("mepo").value, n = $("mepn").value, m = $("mepm");
+    if (!o) { m.textContent = "כותבים את הסיסמה הנוכחית."; return; }
+    if (n.length < 6) { m.textContent = "הסיסמה החדשה צריכה להכיל לפחות 6 תווים."; return; }
+    if (n !== $("mepn2").value) { m.textContent = "שתי הסיסמאות החדשות לא זהות."; return; }
+    $("mepgo").disabled = true; m.textContent = "בודק…";
+    SB.cli.auth.signInWithPassword({ email: u.email, password: o }).then(function (r) {
+      if (r.error) throw new Error("bad");
+      return SB.cli.auth.updateUser({ password: n });
+    }).then(function (r) {
+      if (r && r.error) throw new Error("upd");
+      /* keep the encrypted messages readable: reseal the private key with the new password */
+      var re = (typeof E2E !== "undefined" && E2E.st === "ready" && E2E.priv) ? e2eSeal(E2E.priv, n).then(function (s) { return SB.cli.from("msg_vault").update({ wrapped: s.wrapped, salt: s.salt, iv: s.iv, iters: s.iters, updated_at: new Date().toISOString() }).eq("user_id", u.id); }) : Promise.resolve();
+      return re.then(null, function () {});
+    }).then(function () { ME.msg = "הסיסמה הוחלפה."; renderMe(); }, function (er) { $("mepgo").disabled = false; m.textContent = er && er.message === "bad" ? "הסיסמה הנוכחית לא נכונה." : "ההחלפה לא הצליחה. מנסים שוב."; });
+  });
+  if ($("sbmedel")) $("sbmedel").addEventListener("click", function () { SBME.open = true; renderMe(); var e = $("sbmep") || $("sbmee"); if (e) { e.scrollIntoView({ block: "center" }); e.focus(); } });
   var f = $("sbmef"); if (!f) return;
   var em = $("sbmee"), go = $("sbmego"), m = $("sbmem");
   em.addEventListener("input", function () { go.disabled = em.value.trim().toLowerCase() !== String(u.email || "").toLowerCase(); });
-  $("sbmex").addEventListener("click", function () { SBME.open = false; sbAccTab(); });
+  $("sbmex").addEventListener("click", function () { SBME.open = false; renderMe(); });
   f.addEventListener("submit", function (e) {
     e.preventDefault(); if (go.disabled) return;
     var pw = $("sbmep") ? $("sbmep").value : null;
-    if (!google && !pw) { m.textContent = "כותבים את הסיסמה."; return; }
+    if (!sbGoogle() && !pw) { m.textContent = "כותבים את הסיסמה."; return; }
     go.disabled = true; m.textContent = "בודק…";
-    var check = google ? Promise.resolve({}) : SB.cli.auth.signInWithPassword({ email: u.email, password: pw });
+    var check = sbGoogle() ? Promise.resolve({}) : SB.cli.auth.signInWithPassword({ email: u.email, password: pw });
     check.then(function (r) {
       if (r && r.error) { go.disabled = false; m.textContent = "הסיסמה לא נכונה."; return; }
       m.textContent = "מוחק את החשבון…";
@@ -12951,6 +13084,8 @@ function sbAccTab() {
     }).then(null, function () { go.disabled = false; m.textContent = "אין חיבור לשרת. מנסים שוב."; });
   });
 }
+/* the name in the top bar opens the personal area */
+document.addEventListener("click", function (e) { var t = e.target && e.target.closest && e.target.closest(".sbme"); if (t && ROLE === "teacher" && SB.on) meGo(); });
 
 if (window.SB_CFG) sbStart(); else start();
 </script>
