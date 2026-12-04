@@ -9852,7 +9852,7 @@ function studentResume(ss) {
 function renderTDash() {
   if (!TEACH) { go("tlogin"); return; }
   paRebuild();
-  var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && (x[0] === "msg" || x[0] === "acc")); });
+  var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && x[0] === "msg"); });
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
     '<section class="adm-head"><div><span class="eyebrow">סולמאות · לוח המורה</span><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" || window.SB_CFG ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
@@ -11332,7 +11332,7 @@ function sbLogout() {
     SB.on = false; SB.ro = false; SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; SBA.items = SBA.items.filter(function (x) { return x.public_too; }); SBA.all = null; SBSET = null; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     try { if (typeof e2eForget === "function") e2eForget(); } catch (x) {}
-    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = "יצאת מהחשבון."; V.view = "sbauth"; render();
+    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = SB.bye || "יצאת מהחשבון."; SB.bye = ""; V.view = "sbauth"; render();
   };
   clearTimeout(SB.t); var tf = typeof sbTrackFlush === "function" ? sbTrackFlush() : Promise.resolve(); Promise.all([sbFlush(), tf]).then(go2, go2);
 }
@@ -12903,6 +12903,52 @@ function sbDelAccBind(A) {
       if (A.sel === u.id) A.sel = null; A.delSel = null; A.joinNote = ""; renderSbAdmin();
       var c = $("copied"); if (c) c.textContent = "החשבון של " + (u.full_name || u.email) + " נמחק.";
     }, function () { go.disabled = false; inp.disabled = false; m.textContent = "אין חיבור לשרת. מנסים שוב."; });
+  });
+}
+
+/* the user's own account: details, role, and deleting the account */
+(function () {
+  var oAcc = tAcc;
+  tAcc = function () { if (!window.SB_CFG || !SB.on) return oAcc.apply(this, arguments); sbAccTab(); };
+})();
+var SBME = { open: false };
+function sbAccTab() {
+  var u = SB.user || {}, j = myJob(), google = ((u.app_metadata || {}).provider === "google");
+  var h = '<section class="card"><h2>פרטי החשבון</h2><p><b>' + esc(sbName()) + '</b> · <span dir="ltr">' + esc(u.email || "") + '</span></p>' +
+    '<h3>התפקיד שלי</h3>' + jobPick(j) + '<p class="small" id="sbmejm" role="status"></p></section>';
+  if (SB.admin) h += '<section class="card"><h2>מחיקת החשבון</h2><p class="small">את חשבון המנהל אי אפשר למחוק מכאן.</p></section>';
+  else {
+    h += '<section class="card sbdelbox"><h2>מחיקת החשבון</h2><p>המחיקה היא לצמיתות ואי אפשר לשחזר אותה. יימחקו החשבון, כל התלמידים שלך והנתונים שלהם, ההודעות וההקלטות, והשיתופים עם אנשי צוות. לומדים שמורים אחרים שיתפו איתך יישארו אצלם.</p><p class="small">אחרי המחיקה אפשר להצטרף מחדש בבקשת הצטרפות רגילה, אבל הנתונים הקודמים לא יחזרו. כדאי להוריד קודם את הדוחות שרוצים לשמור.</p>';
+    if (!SBME.open) h += '<div class="nav-row"><button class="btn sbdanger" id="sbmedel">מחיקת החשבון שלי</button></div>';
+    else h += '<form id="sbmef" class="plform" novalidate>' + (google ? '' : '<label class="field"><span>הסיסמה שלך, לאישור</span><input id="sbmep" type="password" autocomplete="current-password"></label>') +
+      '<label class="field"><span>מקלידים את המייל שלך, כדי לאשר שזה בכוונה</span><input id="sbmee" type="email" dir="ltr" autocomplete="off" placeholder="' + esc(u.email || "") + '"></label>' +
+      '<div class="nav-row"><button class="btn sbdanger" type="submit" id="sbmego" disabled>מחיקה לצמיתות</button><button class="btn quiet" type="button" id="sbmex">ביטול</button></div><p class="small" id="sbmem" role="status"></p></form>';
+    h += '</section>';
+  }
+  $("admbody").innerHTML = h;
+  each("[data-job]", function (b) { b.addEventListener("click", function () { setMyJob(b.getAttribute("data-job")); renderTDash(); var m = $("sbmejm"); if (m) m.textContent = "התפקיד עודכן."; }); });
+  if ($("sbmedel")) $("sbmedel").addEventListener("click", function () { SBME.open = true; sbAccTab(); var e = $("sbmep") || $("sbmee"); if (e) e.focus(); });
+  var f = $("sbmef"); if (!f) return;
+  var em = $("sbmee"), go = $("sbmego"), m = $("sbmem");
+  em.addEventListener("input", function () { go.disabled = em.value.trim().toLowerCase() !== String(u.email || "").toLowerCase(); });
+  $("sbmex").addEventListener("click", function () { SBME.open = false; sbAccTab(); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); if (go.disabled) return;
+    var pw = $("sbmep") ? $("sbmep").value : null;
+    if (!google && !pw) { m.textContent = "כותבים את הסיסמה."; return; }
+    go.disabled = true; m.textContent = "בודק…";
+    var check = google ? Promise.resolve({}) : SB.cli.auth.signInWithPassword({ email: u.email, password: pw });
+    check.then(function (r) {
+      if (r && r.error) { go.disabled = false; m.textContent = "הסיסמה לא נכונה."; return; }
+      m.textContent = "מוחק את החשבון…";
+      return SB.cli.functions.invoke("delete-my-account", { body: { email: em.value.trim() } }).then(function (x) {
+        var d = (x && x.data) || {}; if (typeof d === "string") try { d = JSON.parse(d); } catch (y) { d = {}; }
+        if (!d.ok) { go.disabled = false; m.textContent = "המחיקה לא הצליחה. מנסים שוב בעוד רגע, או פונים למנהל האתר."; return; }
+        clearTimeout(SB.t); SB.q = {}; SBME.open = false;
+        try { sbClearLocal(); } catch (y) {}
+        SB.bye = "החשבון שלך נמחק. תודה שהשתמשת בסולמאות."; sbLogout();
+      });
+    }).then(null, function () { go.disabled = false; m.textContent = "אין חיבור לשרת. מנסים שוב."; });
   });
 }
 
