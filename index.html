@@ -40,6 +40,15 @@
 .pllist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #f7f6fb; }
 .pllist li span { display: flex; flex-direction: column; } .pllist li.done { opacity: .7; } .pllist li.late { background: #fff1ef; }
 .pllog { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.jbox h2 { margin-top: 0; } .jbox h3 { margin: 14px 0 6px; font-size: 1.02rem; } .jhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .jhead .linkbtn { margin-inline-start: auto; }
+.card.jbox { border-inline-start: 6px solid var(--jc, #7a6fd0); } .j-teacher { --jc: #3f7fd9; } .j-sped { --jc: #7a4fd0; } .j-slp { --jc: #1f9a8a; } .j-ot { --jc: #d9822b; } .j-parent { --jc: #c0478a; }
+.jrow, .jpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .jlr { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #e3e0ef; border-radius: 10px; min-height: 40px; }
+.jtag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; background: var(--jc, #7a6fd0); }
+.jar { display: inline-block; font-size: .8rem; padding: 2px 9px; border-radius: 999px; background: #f0eef8; color: #3b3660; }
+.pllog article.home { background: #fdf3f8; border-color: #f0cfe0; } .pllog article.note { border: 2px solid #e2b33c; background: #fffaea; } .jnote { font-weight: 700; color: #8a6200; }
+.jareas, .jfilt { margin: 8px 0; }
+.pllog header { flex-wrap: wrap; row-gap: 4px; }
+.sbjob { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; } .sbjob legend { font-weight: 600; margin-bottom: 4px; }
 .pllog article { border: 1px solid #e6e3f0; border-radius: 12px; padding: 10px 14px; } .pllog header { display: flex; gap: 10px; align-items: center; } .pllog header .btn { margin-inline-start: auto; } .pllog p { margin: 4px 0; }
 .plwords { display: flex; flex-wrap: wrap; gap: 6px; } .plwords span { background: #fff4f2; border: 1px solid #f0c8c2; border-radius: 99px; padding: 3px 12px; font-weight: 700; }
 .plparts { display: flex; flex-wrap: wrap; gap: 10px; } .plparts span { display: flex; flex-direction: column; background: #f3f6ff; border-radius: 12px; padding: 8px 14px; } .plparts b { font-size: 1.3rem; }
@@ -7558,31 +7567,34 @@ function renderPlan() {
   var games = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid && k !== "film" && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === (p.sec === "write" ? "write" : "read") || (p.sec !== "write" && !GDSEC[GAMES[k].dom])); });
   var h = '<div class="crumb"><button class="btn quiet sm" id="plback">חזרה ללוח המורה</button><span class="sp"></span><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
     '<section class="adm-head"><div><h1>התוכנית של ' + esc(p.name) + '</h1><p class="small">' + (p.sec === "write" ? "סולם הכתיבה" : "סולם הקריאה") + ', דרגה ' + p.level + (shared ? ' · משותף איתך על ידי ' + esc(shared.by || "מורה אחר") : '') + '</p></div></section>' + (PL.msg ? '<p class="adm-banner" role="status">' + esc(PL.msg) + '</p>' : '');
+  var par = typeof isParent === "function" && isParent();
+  if (typeof roleToolboxHTML === "function") h += roleToolboxHTML(p);
 
   /* placement */
   h += '<section class="card"><h2>מבדק מיפוי</h2>' + (p.place ? '<p>נעשה ב־' + fmtD(p.place.t) + '. הדרגה שהומלצה: <b>' + p.place.rec + '</b>.</p><div class="plparts">' + Object.keys(PLPART).map(function (k) { var v = p.place.parts[k]; return v === undefined ? "" : '<span><b>' + v + '%</b>' + PLPART[k] + '</span>'; }).join("") + '</div>' : '<p>עוד לא נעשה. המבדק לוקח בערך עשר דקות: צלילים, קריאת מילים, כתיב והבנה, והוא קובע את הדרגה ההתחלתית.</p>') +
-    '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div></section>';
+    (par ? '' : '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div>') + '</section>';
 
   /* goals */
-  h += '<section class="card"><h2>תוכנית לימודים אישית: מטרות</h2>';
-  if (!p.goals.length) h += '<p class="small">עוד אין מטרות. מטרה טובה היא מדידה ותחומה בזמן, למשל: "60 מילים נכונות בדקה עד סוף השליש".</p>';
+  h += '<section class="card"><h2>' + (par ? "המטרות שהצוות הציב" : "תוכנית לימודים אישית: מטרות") + '</h2>';
+  if (!p.goals.length && par) h += '<p class="small">הצוות עוד לא הציב מטרות.</p>';
+  else if (!p.goals.length) h += '<p class="small">עוד אין מטרות. מטרה טובה היא מדידה ותחומה בזמן, למשל: "60 מילים נכונות בדקה עד סוף השליש".</p>';
   p.goals.forEach(function (g) {
     var st = goalStatus(p, g), met = GMET[g.m] || { n: g.m, u: "" };
     h += '<article class="plgoal st-' + st.k + '"><div class="plgh"><div><h3>' + esc(g.title || met.n) + '</h3><p class="small">' + esc(met.n) + ': מ־' + g.base + ' ל־<b>' + g.target + (met.u === "%" ? "%" : "") + '</b> עד ' + fmtD(g.by) + '</p></div><span class="plst">' + ({ done: "הושגה", ok: "בדרך", low: "מתחת לקו", late: "עבר התאריך", none: "אין מדידות" })[st.k] + '</span></div>' +
       goalChart(p, g) + '<p class="small">' + esc(st.t) + '</p>' +
-      (g.m === "manual" ? '<form class="plrow" data-gpt="' + g.id + '"><label class="field"><span>מדידה חדשה</span><input type="number" step="any" required data-gptv></label><label class="field"><span>תאריך</span><input type="date" value="' + ymdIn(now) + '" data-gptd></label><button class="btn sm" type="submit">הוספה</button></form>' : '') +
-      '<div class="nav-row"><button class="btn sm quiet addel" data-gdel="' + g.id + '">' + (PL.edit === "del" + g.id ? "ללחוץ שוב כדי למחוק" : "מחיקת המטרה") + '</button></div></article>';
+      (g.m === "manual" && !par ? '<form class="plrow" data-gpt="' + g.id + '"><label class="field"><span>מדידה חדשה</span><input type="number" step="any" required data-gptv></label><label class="field"><span>תאריך</span><input type="date" value="' + ymdIn(now) + '" data-gptd></label><button class="btn sm" type="submit">הוספה</button></form>' : '') +
+      (par ? '' : '<div class="nav-row"><button class="btn sm quiet addel" data-gdel="' + g.id + '">' + (PL.edit === "del" + g.id ? "ללחוץ שוב כדי למחוק" : "מחיקת המטרה") + '</button></div>') + '</article>';
   });
   var opt = Object.keys(GMET).map(function (k) { return '<option value="' + k + '">' + esc(GMET[k].n) + '</option>'; }).join("");
-  h += '<form id="plgf" class="plform"><h3>מטרה חדשה</h3><label class="field"><span>מה רוצים להשיג (במילים שלך)</span><input id="plgt" maxlength="120" placeholder="למשל: קריאה שוטפת של קטעים בדרגה 2"></label>' +
+  if (par) h += '</section>'; else h += '<form id="plgf" class="plform"><h3>מטרה חדשה</h3><label class="field"><span>מה רוצים להשיג (במילים שלך)</span><input id="plgt" maxlength="120" placeholder="למשל: קריאה שוטפת של קטעים בדרגה 2"></label>' +
     '<div class="plrow"><label class="field"><span>איך מודדים</span><select id="plgm">' + opt + '</select></label><label class="field"><span>נקודת התחלה</span><input id="plgb" type="number" step="any" required></label><label class="field"><span>יעד</span><input id="plgg" type="number" step="any" required></label><label class="field"><span>עד תאריך</span><input id="plgd" type="date" required value="' + ymdIn(now + 70 * PD) + '"></label></div>' +
     '<p class="small" id="plgbh"></p><div class="nav-row"><button class="btn primary" type="submit">הוספת המטרה</button></div></form></section>';
 
   /* tasks */
-  h += '<section class="card"><h2>משימות לבית</h2>';
+  h += '<section class="card"><h2>' + (par ? "משימות לבית מהצוות" : "משימות לבית") + '</h2>';
   var tl = p.tasks.slice().sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.due || 9e15) - (b.due || 9e15); });
-  h += tl.length ? '<ul class="pllist">' + tl.map(function (t) { var late = !t.done && t.due && t.due < now - PD / 2; return '<li class="' + (t.done ? "done" : (late ? "late" : "")) + '"><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + (t.done ? "בוצעה ב־" + fmtD(t.done) : (t.due ? (late ? "באיחור, היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך")) + '</span></span><button class="btn sm quiet" data-tdel="' + esc(t.id) + '">הסרה</button></li>'; }).join("") + '</ul>' : '<p class="small">אין משימות. משימה מופיעה לתלמיד בראש מסך המשחקים והספרייה, ומסומנת כבוצעה כשהוא מסיים אותה.</p>';
-  h += '<form id="pltf" class="plform"><div class="plrow"><label class="field"><span>סוג</span><select id="pltk"><option value="game">משחק</option><option value="read">סיפור בספרייה</option><option value="ws">דף עבודה</option><option value="errs">מחברת הטעויות</option><option value="trace">כתיבת אותיות</option></select></label>' +
+  h += tl.length ? '<ul class="pllist">' + tl.map(function (t) { var late = !t.done && t.due && t.due < now - PD / 2; return '<li class="' + (t.done ? "done" : (late ? "late" : "")) + '"><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + (t.done ? "בוצעה ב־" + fmtD(t.done) : (t.due ? (late ? "באיחור, היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך")) + '</span></span>' + (par ? '' : '<button class="btn sm quiet" data-tdel="' + esc(t.id) + '">הסרה</button>') + '</li>'; }).join("") + '</ul>' : '<p class="small">אין משימות. משימה מופיעה לתלמיד בראש מסך המשחקים והספרייה, ומסומנת כבוצעה כשהוא מסיים אותה.</p>';
+  if (par) h += '</section>'; else h += '<form id="pltf" class="plform"><div class="plrow"><label class="field"><span>סוג</span><select id="pltk"><option value="game">משחק</option><option value="read">סיפור בספרייה</option><option value="ws">דף עבודה</option><option value="errs">מחברת הטעויות</option><option value="trace">כתיבת אותיות</option></select></label>' +
     '<label class="field" id="pltgw"><span>איזה משחק</span><select id="pltg">' + games.map(function (k) { return '<option value="' + k + '">' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label>' +
     '<label class="field" id="pltww" hidden><span>איזה תחום</span><select id="pltw">' + Object.keys(WSC).filter(function (c) { return WSC[c].sec === (p.sec === "write" ? "write" : "read"); }).map(function (c) { return '<option value="' + c + '">' + esc(WSC[c].n) + '</option>'; }).join("") + '</select></label>' +
     '<label class="field"><span>עד תאריך</span><input id="pltd" type="date" value="' + ymdIn(now + 7 * PD) + '"></label></div><div class="nav-row"><button class="btn primary" type="submit">שליחת המשימה</button></div></form></section>';
@@ -7592,40 +7604,36 @@ function renderPlan() {
     (es.open.length ? '<p class="plwords">' + es.open.slice(0, 30).map(function (w) { var e = p.errs[w]; return '<span title="טעויות: ' + e.n + '">' + esc(w) + (e.n > 1 ? '<sup>' + e.n + '</sup>' : '') + '</span>'; }).join("") + '</p>' : '<p class="small">מילים נכנסות לכאן כשהתלמיד טועה בהן במשחקי כתיב ובתרגיל "מסתכלים, מסתירים, כותבים".</p>') + '</section>';
 
   /* lesson log */
-  h += '<section class="card"><h2>יומן שיעורים</h2><form id="plsf" class="plform"><div class="plrow"><label class="field"><span>תאריך</span><input id="plsd" type="date" value="' + ymdIn(now) + '"></label><label class="field"><span>דקות</span><input id="plsm" type="number" min="1" max="240" value="45"></label></div>' +
-    '<label class="field"><span>מה עשינו</span><textarea id="plsa" rows="2" maxlength="800"></textarea></label><label class="field"><span>מה עבד ומה היה קשה</span><textarea id="plsb" rows="2" maxlength="800"></textarea></label><label class="field"><span>לשיעור הבא</span><textarea id="plsc" rows="2" maxlength="800"></textarea></label>' +
-    '<div class="nav-row"><button class="btn primary" type="submit">שמירה ביומן</button>' + (p.slog.length ? '<button class="btn" type="button" id="plsx">הורדת היומן</button>' : '') + '<span class="small" id="copied" role="status"></span></div></form>';
-  var sl = p.slog.slice().sort(function (a, b) { return b.t - a.t; });
-  if (sl.length) h += '<div class="pllog">' + sl.slice(0, 30).map(function (s) { return '<article><header><b>' + fmtD(s.t) + '</b><span class="small">' + (s.mins ? s.mins + " דקות" : "") + '</span><button class="btn sm quiet" data-sdel="' + esc(s.id) + '">מחיקה</button></header>' + (s.a ? '<p><b>מה עשינו:</b> ' + esc(s.a) + '</p>' : '') + (s.b ? '<p><b>מה עבד:</b> ' + esc(s.b) + '</p>' : '') + (s.c ? '<p><b>לשיעור הבא:</b> ' + esc(s.c) + '</p>' : '') + '</article>'; }).join("") + '</div>';
-  h += '</section>';
+  h += '<section class="card" id="pllog"><h2>' + (par ? "היומן של הצוות" : "יומן שיעורים") + '</h2>' + roleLogFormHTML(p, now) + roleLogListHTML(p) + '</section>';
 
   /* sharing with other staff (only where accounts exist) */
-  h += '<section class="card" id="plshare"><h2>שיתוף עם אנשי צוות</h2>' + (typeof sbShareHTML === "function" ? sbShareHTML(curId) : '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת באתר, כשכל אחת נכנסת עם החשבון שלה.</p>') + '</section>';
+  h += '<section class="card" id="plshare"><h2>הצוות של ' + esc(p.name) + '</h2>' + (typeof sbShareHTML === "function" ? sbShareHTML(curId) : '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת באתר, כשכל אחת נכנסת עם החשבון שלה.</p>') + '</section>';
 
   $("main").innerHTML = h;
   PL.msg = "";
   $("plback").addEventListener("click", function () { go("tdash"); });
   $("plrep").addEventListener("click", function () { go(p.sec === "write" ? "wstats" : "stats"); });
-  $("plplace").addEventListener("click", function () { if (p.tasks.some(function (t) { return t.k === "place" && !t.done; })) return; p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(curId); PL.msg = "המבדק נשלח. התלמיד יראה אותו בראש מסך המשחקים."; renderPlan(); });
+  if (typeof roleToolboxBind === "function") roleToolboxBind(p); roleLogBind(p);
+  if ($("plplace")) $("plplace").addEventListener("click", function () { if (p.tasks.some(function (t) { return t.k === "place" && !t.done; })) return; p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(curId); PL.msg = "המבדק נשלח. התלמיד יראה אותו בראש מסך המשחקים."; renderPlan(); });
   function baseHint() { var m = $("plgm").value, b = goalBase(p, m); $("plgbh").textContent = b === null ? "עוד אין נתונים במדד הזה. כותבים נקודת התחלה לפי מה שידוע." : "לפי שלוש המדידות האחרונות, נקודת ההתחלה היא בערך " + b + "."; if (b !== null) $("plgb").value = b; }
-  $("plgm").addEventListener("change", baseHint); baseHint();
-  $("plgf").addEventListener("submit", function (e) {
+  if ($("plgf")) { $("plgm").addEventListener("change", baseHint); baseHint(); }
+  if ($("plgf")) $("plgf").addEventListener("submit", function (e) {
     e.preventDefault(); var b = parseFloat($("plgb").value), g = parseFloat($("plgg").value), d = ymdOut($("plgd").value);
     if (isNaN(b) || isNaN(g) || !d) return; if (d <= now) { $("plgbh").textContent = "תאריך היעד צריך להיות בעתיד."; return; }
     p.goals.push({ id: uid(), title: $("plgt").value.trim(), m: $("plgm").value, base: b, target: g, start: now, by: d, pts: [] }); persist(curId); PL.msg = "המטרה נוספה."; renderPlan();
   });
   each("[data-gpt]", function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); var g = p.goals.filter(function (x) { return x.id === f.getAttribute("data-gpt"); })[0], v = parseFloat(f.querySelector("[data-gptv]").value), t = ymdOut(f.querySelector("[data-gptd]").value) || now; if (!g || isNaN(v)) return; g.pts = g.pts || []; g.pts.push({ t: t, v: v }); persist(curId); renderPlan(); }); });
   each("[data-gdel]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-gdel"); if (PL.edit !== "del" + id) { PL.edit = "del" + id; renderPlan(); return; } PL.edit = null; p.goals = p.goals.filter(function (x) { return x.id !== id; }); persist(curId); renderPlan(); }); });
-  $("pltk").addEventListener("change", function () { var k = $("pltk").value; $("pltgw").hidden = k !== "game"; $("pltww").hidden = k !== "ws"; });
-  $("pltf").addEventListener("submit", function (e) { e.preventDefault(); var k = $("pltk").value, t = { id: uid(), k: k, t: now, due: ymdOut($("pltd").value) }; if (k === "game") t.ref = $("pltg").value; if (k === "ws") t.ref = $("pltw").value; p.tasks.push(t); if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200); persist(curId); PL.msg = "המשימה נשלחה: " + taskTitle(t) + "."; renderPlan(); });
+  if ($("pltk")) $("pltk").addEventListener("change", function () { var k = $("pltk").value; $("pltgw").hidden = k !== "game"; $("pltww").hidden = k !== "ws"; });
+  if ($("pltf")) $("pltf").addEventListener("submit", function (e) { e.preventDefault(); var k = $("pltk").value, t = { id: uid(), k: k, t: now, due: ymdOut($("pltd").value) }; if (k === "game") t.ref = $("pltg").value; if (k === "ws") t.ref = $("pltw").value; p.tasks.push(t); if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200); persist(curId); PL.msg = "המשימה נשלחה: " + taskTitle(t) + "."; renderPlan(); });
   each("[data-tdel]", function (b) { b.addEventListener("click", function () { p.tasks = p.tasks.filter(function (x) { return x.id !== b.getAttribute("data-tdel"); }); persist(curId); renderPlan(); }); });
-  $("plsf").addEventListener("submit", function (e) {
-    e.preventDefault(); var a = $("plsa").value.trim(), b2 = $("plsb").value.trim(), c = $("plsc").value.trim(); if (!a && !b2 && !c) return;
-    p.slog.push({ id: uid(), t: ymdOut($("plsd").value) || now, mins: parseInt($("plsm").value, 10) || 0, a: a, b: b2, c: c }); if (p.slog.length > 400) p.slog.splice(0, p.slog.length - 400); persist(curId); PL.msg = "נשמר ביומן."; renderPlan();
+  if ($("plsf")) $("plsf").addEventListener("submit", function (e) {
+    e.preventDefault(); var en = roleLogEntry(p, now); if (!en) return;
+    p.slog.push(en); if (p.slog.length > 400) p.slog.splice(0, p.slog.length - 400); persist(curId); PL.msg = "נשמר ביומן."; renderPlan();
   });
   if ($("plsx")) $("plsx").addEventListener("click", function () {
     var q = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
-    var rows = [["תאריך", "דקות", "מה עשינו", "מה עבד", "לשיעור הבא"].join(",")].concat(p.slog.slice().sort(function (a, b) { return a.t - b.t; }).map(function (s) { return [fmtD(s.t), s.mins || "", q(s.a), q(s.b), q(s.c)].join(","); }));
+    var rows = [["תאריך", "מי כתב", "תפקיד", "דקות", "תחומים", "מה עשינו", "מה עבד", "לשיעור הבא"].join(",")].concat(p.slog.slice().sort(function (a, b) { return a.t - b.t; }).map(function (s) { var by = s.by || {}; return [fmtD(s.t), q(by.n), q(JOBS[by.j] ? JOBS[by.j].n : ""), s.mins || "", q((s.ar || []).join("; ")), q((s.k === "home" ? "דיווח מהבית: " : "") + (s.a || "")), q(s.b), q(s.c)].join(","); }));
     saveFile("יומן-שיעורים-" + p.name + ".csv", "﻿" + rows.join("\n"));
   });
   each("[data-sdel]", function (b) { b.addEventListener("click", function () { p.slog = p.slog.filter(function (x) { return x.id !== b.getAttribute("data-sdel"); }); persist(curId); renderPlan(); }); });
@@ -7863,6 +7871,205 @@ function tGrp() {
 (function () {
   var o1 = G5INIT.pic; G5INIT.pic = function () { o1(); GM.items.forEach(function (x) { x.wd = x.opts[x.a]; }); };
   var o2 = G5INIT.homo; G5INIT.homo = function () { o2(); GM.items.forEach(function (x) { x.wd = x.pic; }); };
+})();
+
+/* ---------- roles: what each member of the learner's team gets ----------
+   The role is picked at sign-up (site) or on the dashboard (here). Each role gets its own tools on the
+   dashboard and in the learner's plan, and the lesson log shows who wrote each entry. */
+var JOBS = {
+  teacher: { n: "מורה", tip: "כאן מנהלים את הכיתה: שולחים משימות לכמה תלמידים יחד, מעבירים שיעור קבוצתי על המסך, ורואים מי צריך תשומת לב.",
+    areas: ["קריאה בקול", "הבנת הנקרא", "כתיבה", "השתתפות בשיעור", "הכנת שיעורי בית"],
+    presets: [{ t: "קריאה שוטפת בקול", m: "wcpm" }, { t: "הבנת הנקרא", m: "comp" }, { t: "דיוק בכתיבה", m: "spell" }],
+    games: ["lantern", "race", "title", "detective", "crane", "conn"], team: ["sped", "slp", "ot", "parent"] },
+  sped: { n: "מורה שילוב", tip: "כאן בונים לכל לומד תוכנית אישית עם מטרות מדידות, שולחים מבדק מיפוי ומורידים דוח מטרות לישיבת צוות.",
+    areas: ["פענוח", "שטף קריאה", "הבנת הנקרא", "כתיב", "אסטרטגיות למידה", "קשב והתארגנות"],
+    presets: [{ t: "שטף קריאה", m: "wcpm" }, { t: "דיוק בקריאה", m: "acc" }, { t: "דיוק בכתיב", m: "spell" }, { t: "מילים שנכבשו במחברת הטעויות", m: "errs" }],
+    games: ["errs", "lcwc", "pic", "flash", "homo", "pref"], team: ["teacher", "slp", "ot", "parent"] },
+  slp: { n: "קלינאי/ת תקשורת", tip: "כאן מתעדים מפגשים לפי תחומי השפה, מציבים מטרות במודעות פונולוגית ובאוצר מילים, ושולחים משחקי צלילים וחרוזים לתרגול בבית.",
+    areas: ["מודעות פונולוגית", "שליפה ושיום", "אוצר מילים", "הבנת הנשמע", "הבעה בעל פה", "היגוי"],
+    presets: [{ t: "מודעות פונולוגית", m: "g:pa" }, { t: "אוצר מילים ושורשים", m: "g:root" }, { t: "הבנת הנקרא", m: "comp" }, { t: "שיום מהיר (מילים בדקה)", m: "manual" }],
+    games: ["syl", "sound", "rhyme", "family", "rain", "memo"], team: ["sped", "teacher", "parent"] },
+  ot: { n: "מרפא/ה בעיסוק", tip: "כאן מתעדים מפגשים לפי תחומי הכתיבה, מציבים מטרות לצורת אותיות, כיוון כתיבה ורווחים, ושולחים תרגול עקיבה על אותיות.",
+    areas: ["אחיזת עיפרון", "ישיבה ויציבה", "צורת אותיות", "כיוון כתיבה", "רווחים ושוליים", "ארגון בדף", "קצב כתיבה"],
+    presets: [{ t: "כתיבת אותיות וכללי כתיבה", m: "g:sp" }, { t: "אותיות בכיוון נכון (מתוך 10)", m: "manual" }, { t: "דקות כתיבה עם אחיזה נכונה", m: "manual" }],
+    games: ["trace", "rules", "look"], team: ["sped", "teacher", "parent"] },
+  parent: { n: "הורה", tip: "כאן רואים מה הילד תרגל ואת המשימות שהצוות שלח לבית. אחרי תרגול בבית כותבים דיווח קצר, והצוות רואה אותו.",
+    areas: ["קריאה משותפת", "משימות לבית", "מצב רוח ומוטיבציה"], presets: [], games: [], team: ["teacher", "sped", "slp", "ot"] }
+};
+var JOBORD = ["teacher", "sped", "slp", "ot", "parent"];
+var RL = { bulk: false, pick: false, f: "" };
+function myJob() {
+  if (typeof SB !== "undefined" && SB && SB.on) return JOBS[SB.job] ? SB.job : "";
+  var j = lsGet("slm_job"); return JOBS[j] ? j : "";
+}
+function myName() { try { if (typeof SB !== "undefined" && SB && SB.on) return sbName(); } catch (e) {} return (typeof TEACH !== "undefined" && TEACH && TEACH.n) || ""; }
+function setMyJob(j) {
+  if (!JOBS[j]) return;
+  if (typeof SB !== "undefined" && SB && SB.on && typeof sbSetJob === "function") { SB.job = j; sbSetJob(j); } else lsSet("slm_job", j);
+}
+function jobTag(j) { return JOBS[j] ? '<span class="jtag j-' + j + '">' + esc(JOBS[j].n) + '</span>' : ''; }
+function isParent() { return myJob() === "parent"; }
+function jobGames(p, j) {
+  var w = p.sec === "write" ? "write" : "read";
+  return (JOBS[j] ? JOBS[j].games : []).filter(function (k) { var g = GAMES[k]; if (!g) return false; if (k === "errs") return true; var s = GDSEC[g.dom]; return s === "both" || s === w; });
+}
+function jobPick(cur) {
+  return '<div class="jpick" role="radiogroup" aria-label="התפקיד שלי">' + JOBORD.map(function (j) { return '<button type="button" class="chip" role="radio" data-job="' + j + '" aria-checked="' + (cur === j) + '" aria-pressed="' + (cur === j) + '">' + esc(JOBS[j].n) + '</button>'; }).join("") + '</div>';
+}
+
+/* --- the learner's plan: the toolbox at the top --- */
+function roleToolboxHTML(p) {
+  var j = myJob(); if (!j) return '';
+  var J = JOBS[j], gs = jobGames(p, j), h = '<section class="card jbox j-' + j + '"><h2>הכלים שלי · ' + esc(J.n) + '</h2>';
+  if (j === "parent") {
+    var open = (p.tasks || []).filter(function (t) { return !t.done; });
+    h += '<p>' + (open.length ? 'יש ' + open.length + ' משימות פתוחות לבית. הן מופיעות לילד בראש מסך המשחקים, ומסומנות לבד כשהוא מסיים.' : 'אין כרגע משימות פתוחות לבית.') + '</p>' +
+      '<p class="small">רעיון לתרגול בבית: בספרייה יש כפתור "קוראים יחד". הוא מקריא את הסיפור ומדגיש כל מילה, והילד עוקב ואחר כך קורא לבד.</p>';
+    return h + '<div class="nav-row"><a class="btn" href="#pllog">לדיווח מהבית</a></div></section>';
+  }
+  if (J.presets.length) h += '<h3>מטרה מוכנה</h3><p class="small">לוחצים, והטופס של המטרה החדשה מתמלא. נשאר לבדוק את היעד והתאריך.</p><div class="jrow">' + J.presets.map(function (x, i) { return GMET[x.m] ? '<button type="button" class="chip" data-jpre="' + i + '">' + esc(x.t) + '</button>' : ''; }).join("") + '</div>';
+  if (gs.length) h += '<h3>משימה לבית בלחיצה</h3><div class="jrow">' + gs.map(function (k) { return '<button type="button" class="chip" data-jtask="' + k + '">' + esc(GAMES[k].n) + '</button>'; }).join("") + '</div>';
+  return h + '</section>';
+}
+function roleToolboxBind(p) {
+  var j = myJob(); if (!j || !JOBS[j]) return;
+  each("[data-jpre]", function (b) { b.addEventListener("click", function () {
+    var x = JOBS[j].presets[+b.getAttribute("data-jpre")]; if (!x || !$("plgm")) return;
+    $("plgt").value = x.t; $("plgm").value = x.m; $("plgm").dispatchEvent(new Event("change"));
+    if (x.m === "manual") $("plgb").value = "";
+    $("plgf").scrollIntoView({ behavior: "smooth", block: "center" }); try { $("plgg").focus({ preventScroll: true }); } catch (e) {}
+  }); });
+  each("[data-jtask]", function (b) { b.addEventListener("click", function () {
+    var k = b.getAttribute("data-jtask"), now = Date.now(), t = { id: uid(), k: k === "errs" ? "errs" : (k === "trace" ? "trace" : "game"), t: now, due: now + 7 * PD };
+    if (t.k === "game") t.ref = k;
+    p.tasks.push(t); if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200); persist(curId); PL.msg = "המשימה נשלחה: " + taskTitle(t) + "."; renderPlan();
+  }); });
+}
+
+/* --- the lesson log: who wrote what, structured by the writer's role --- */
+function roleLogFormHTML(p, now) {
+  var j = myJob();
+  if (j === "parent") return '<h3>דיווח מהבית</h3><form id="plhf" class="plform"><div class="plrow"><label class="field"><span>תאריך</span><input id="plhd" type="date" value="' + ymdIn(now) + '"></label><label class="field"><span>כמה דקות תרגלנו</span><input id="plhm" type="number" min="1" max="240" value="15"></label></div>' +
+    '<div class="row"><span>איך היה</span>' + [["easy", "בקלות"], ["ok", "בסדר"], ["hard", "היה קשה"]].map(function (x) { return '<button type="button" class="chip" data-hhow="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join("") + '</div>' +
+    '<label class="field"><span>מה עשינו ומה חשוב שהצוות ידע</span><textarea id="plha" rows="3" maxlength="800"></textarea></label><div class="nav-row"><button class="btn primary" type="submit">שליחת הדיווח</button></div></form>';
+  var ar = j ? JOBS[j].areas : [];
+  return '<form id="plsf" class="plform"><div class="plrow"><label class="field"><span>תאריך</span><input id="plsd" type="date" value="' + ymdIn(now) + '"></label><label class="field"><span>דקות</span><input id="plsm" type="number" min="1" max="240" value="45"></label></div>' +
+    (ar.length ? '<div class="row jareas"><span>עבדנו על</span>' + ar.map(function (a) { return '<button type="button" class="chip" data-sar="' + esc(a) + '" aria-pressed="false">' + esc(a) + '</button>'; }).join("") + '</div>' : '') +
+    '<label class="field"><span>מה עשינו</span><textarea id="plsa" rows="2" maxlength="800"></textarea></label><label class="field"><span>מה עבד ומה היה קשה</span><textarea id="plsb" rows="2" maxlength="800"></textarea></label><label class="field"><span>לשיעור הבא</span><textarea id="plsc" rows="2" maxlength="800"></textarea></label>' +
+    '<label class="sbagree"><input type="checkbox" id="plsn"> <span>לסמן כפתק לצוות (יופיע מודגש אצל כולם)</span></label>' +
+    '<div class="nav-row"><button class="btn primary" type="submit">שמירה ביומן</button>' + (p.slog.length ? '<button class="btn" type="button" id="plsx">הורדת היומן</button>' : '') + '<span class="small" id="copied" role="status"></span></div></form>';
+}
+function roleLogListHTML(p) {
+  var sl = p.slog.slice().sort(function (a, b) { return b.t - a.t; });
+  if (!sl.length) return '';
+  var js = {}; sl.forEach(function (s) { js[(s.by && s.by.j) || ""] = 1; });
+  var ks = Object.keys(js).filter(function (k) { return JOBS[k]; }), h = '';
+  if (ks.length > 1 || (ks.length && js[""])) h += '<div class="row jfilt"><span>הצגה</span><button type="button" class="chip" data-slf="" aria-pressed="' + !RL.f + '">כולם</button>' + ks.map(function (k) { return '<button type="button" class="chip" data-slf="' + k + '" aria-pressed="' + (RL.f === k) + '">' + esc(JOBS[k].n) + '</button>'; }).join("") + '</div>';
+  var mine = myName(), par = isParent();
+  return h + '<div class="pllog">' + sl.filter(function (s) { return !RL.f || (s.by && s.by.j) === RL.f; }).slice(0, 40).map(function (s) {
+    var by = s.by || {}, canDel = !par || (by.n === mine && by.j === "parent");
+    return '<article class="' + (s.k === "home" ? "home" : "") + (s.note ? " note" : "") + '"><header><b>' + fmtD(s.t) + '</b>' + (by.n ? '<span class="small">' + esc(by.n) + '</span>' : '') + jobTag(by.j) + '<span class="small">' + (s.mins ? s.mins + " דקות" : "") + '</span>' + (canDel ? '<button class="btn sm quiet" data-sdel="' + esc(s.id) + '">מחיקה</button>' : '') + '</header>' +
+      (s.note ? '<p class="jnote">פתק לצוות</p>' : '') +
+      (s.k === "home" ? '<p><b>דיווח מהבית' + (s.how ? ' · ' + ({ easy: "היה בקלות", ok: "היה בסדר", hard: "היה קשה" })[s.how] : '') + '</b></p>' : '') +
+      (s.ar && s.ar.length ? '<p class="jrow">' + s.ar.map(function (a) { return '<span class="jar">' + esc(a) + '</span>'; }).join("") + '</p>' : '') +
+      (s.a ? '<p>' + (s.k === "home" ? '' : '<b>מה עשינו:</b> ') + esc(s.a) + '</p>' : '') + (s.b ? '<p><b>מה עבד:</b> ' + esc(s.b) + '</p>' : '') + (s.c ? '<p><b>לשיעור הבא:</b> ' + esc(s.c) + '</p>' : '') + '</article>';
+  }).join("") + '</div>';
+}
+function roleLogBind(p) {
+  var now = Date.now();
+  each("[data-sar],[data-hhow]", function (b) { b.addEventListener("click", function () {
+    if (b.hasAttribute("data-hhow")) each("[data-hhow]", function (x) { if (x !== b) x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  }); });
+  each("[data-slf]", function (b) { b.addEventListener("click", function () { RL.f = b.getAttribute("data-slf"); renderPlan(); var l = $("pllog"); if (l) l.scrollIntoView({ block: "start" }); }); });
+  if ($("plhf")) $("plhf").addEventListener("submit", function (e) {
+    e.preventDefault(); var a = $("plha").value.trim(), how = ""; each("[data-hhow]", function (x) { if (x.getAttribute("aria-pressed") === "true") how = x.getAttribute("data-hhow"); });
+    if (!a && !how) return;
+    p.slog.push({ id: uid(), k: "home", t: rlWhen($("plhd").value, now), mins: parseInt($("plhm").value, 10) || 0, a: a, how: how, by: { n: myName(), j: "parent" } });
+    if (p.slog.length > 400) p.slog.splice(0, p.slog.length - 400); persist(curId); PL.msg = "הדיווח נשלח לצוות. תודה!"; renderPlan();
+  });
+}
+function rlWhen(v, now) { var d = ymdOut(v); return !d || v === ymdIn(now) ? now : d; }
+function roleLogEntry(p, now) {
+  var ar = []; each("[data-sar]", function (x) { if (x.getAttribute("aria-pressed") === "true") ar.push(x.getAttribute("data-sar")); });
+  var e = { id: uid(), t: rlWhen($("plsd").value, now), mins: parseInt($("plsm").value, 10) || 0, a: $("plsa").value.trim(), b: $("plsb").value.trim(), c: $("plsc").value.trim() };
+  if (!e.a && !e.b && !e.c && !ar.length) return null;
+  if (ar.length) e.ar = ar; if ($("plsn") && $("plsn").checked) e.note = 1;
+  var j = myJob(), n = myName(); if (j || n) e.by = { n: n, j: j };
+  return e;
+}
+
+/* --- the dashboard: a card with the role's tools, and a role picker --- */
+function roleDashHTML() {
+  var j = myJob(), ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; });
+  if (!j || RL.pick) return '<section class="card jbox"><h2>' + (j ? "שינוי התפקיד" : "מה התפקיד שלך?") + '</h2><p class="small">לפי התפקיד האתר מציע כלים מתאימים: מטרות מוכנות, תיעוד מפגש לפי התחום, משימות לבית ודיווחים מההורים.</p>' + jobPick(j) + (j ? '<div class="nav-row"><button class="btn quiet sm" id="jcancel">ביטול</button></div>' : '') + '</section>';
+  var J = JOBS[j], h = '<section class="card jbox j-' + j + '"><div class="jhead"><h2>' + esc(J.n) + '</h2><button class="linkbtn small" id="jchg">שינוי התפקיד</button></div><p>' + esc(J.tip) + '</p>';
+  if (j === "parent") {
+    var open = 0; ids.forEach(function (id) { open += (P[id].tasks || []).filter(function (t) { return !t.done; }).length; });
+    h += '<p class="small">' + (ids.length ? (open ? 'יש ' + open + ' משימות פתוחות לבית. ' : 'אין משימות פתוחות. ') + 'נכנסים ל"תוכנית" של הילד כדי לראות אותן ולשלוח דיווח לצוות.' : 'כשאיש צוות ישתף איתך את הילד, הוא יופיע כאן.') + '</p>';
+    return h + '</section>';
+  }
+  h += '<div class="nav-row">';
+  if (j === "teacher") h += '<button class="btn" id="jgrp">שיעור קבוצתי</button>';
+  if (j === "teacher" || j === "sped") h += '<button class="btn" id="jplace">מבדק מיפוי לכל מי שעוד לא עשה</button>';
+  if (ids.length) h += '<button class="btn" id="jbulk" aria-expanded="' + RL.bulk + '">משימה לכמה תלמידים</button>';
+  if (j !== "teacher" && ids.length) h += '<button class="btn" id="jrep">הורדת דוח מטרות</button>';
+  h += '</div><p class="small" id="jmsg" role="status"></p>';
+  if (RL.bulk && ids.length) {
+    var all = {}; ids.forEach(function (id) { jobGames(P[id], j).forEach(function (k) { all[k] = 1; }); });
+    var gl = Object.keys(all); if (!gl.length) gl = J.games.filter(function (k) { return GAMES[k]; });
+    h += '<form id="jbf" class="plform"><div class="plrow"><label class="field"><span>איזה משחק</span><select id="jbg">' + gl.map(function (k) { return '<option value="' + k + '">' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label><label class="field"><span>עד תאריך</span><input id="jbd" type="date" value="' + ymdIn(Date.now() + 7 * PD) + '"></label></div>' +
+      '<div class="jrow" role="group" aria-label="למי שולחים">' + ids.map(function (id) { return '<label class="jlr"><input type="checkbox" data-jbl="' + esc(id) + '" checked> ' + esc(P[id].name) + '</label>'; }).join("") + '</div>' +
+      '<div class="nav-row"><button class="btn primary" type="submit">שליחה</button></div></form>';
+  }
+  return h + '</section>';
+}
+function roleDashBind() {
+  each("[data-job]", function (b) { b.addEventListener("click", function () { setMyJob(b.getAttribute("data-job")); RL.pick = false; renderTDash(); }); });
+  if ($("jcancel")) $("jcancel").addEventListener("click", function () { RL.pick = false; tStu(); });
+  if ($("jchg")) $("jchg").addEventListener("click", function () { RL.pick = true; tStu(); });
+  if ($("jgrp")) $("jgrp").addEventListener("click", function () { TD.tab = "grp"; renderTDash(); });
+  if ($("jbulk")) $("jbulk").addEventListener("click", function () { RL.bulk = !RL.bulk; tStu(); });
+  var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }), now = Date.now();
+  if ($("jplace")) $("jplace").addEventListener("click", function () {
+    var n = 0; ids.forEach(function (id) { var p = P[id]; planNorm(p); if (p.place || p.tasks.some(function (t) { return t.k === "place" && !t.done; })) return; p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(id); n++; });
+    $("jmsg").textContent = n ? "המבדק נשלח ל־" + n + " תלמידים." : "כל התלמידים כבר עשו את המבדק או קיבלו אותו.";
+  });
+  if ($("jbf")) $("jbf").addEventListener("submit", function (e) {
+    e.preventDefault(); var k = $("jbg").value, d = ymdOut($("jbd").value), n = 0;
+    each("[data-jbl]", function (c) { if (!c.checked) return; var id = c.getAttribute("data-jbl"), p = P[id]; if (!p) return; planNorm(p);
+      var t = { id: uid(), k: k === "errs" ? "errs" : (k === "trace" ? "trace" : "game"), t: now, due: d }; if (t.k === "game") t.ref = k;
+      p.tasks.push(t); if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200); persist(id); n++; });
+    RL.bulk = false; tStu(); if ($("jmsg")) $("jmsg").textContent = n ? "המשימה \"" + GAMES[k].n + "\" נשלחה ל־" + n + " תלמידים." : "לא נבחרו תלמידים.";
+  });
+  if ($("jrep")) $("jrep").addEventListener("click", function () {
+    var q = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }, rows = [["תלמיד", "מטרה", "איך מודדים", "התחלה", "יעד", "עד תאריך", "מצב", "מדידה אחרונה"].join(",")];
+    ids.forEach(function (id) { var p = P[id]; planNorm(p);
+      if (!p.goals.length) rows.push([q(p.name), q("אין מטרות"), "", "", "", "", "", ""].join(","));
+      p.goals.forEach(function (g) { var st = goalStatus(p, g), pts = goalPoints(p, g), last = pts.length ? pts[pts.length - 1].v : "";
+        rows.push([q(p.name), q(g.title || (GMET[g.m] || {}).n), q((GMET[g.m] || {}).n), g.base, g.target, fmtD(g.by), q(({ done: "הושגה", ok: "בדרך", low: "מתחת לקו", late: "עבר התאריך", none: "אין מדידות" })[st.k]), last].join(",")); });
+    });
+    saveFile("דוח-מטרות-" + ymdIn(now) + ".csv", "﻿" + rows.join("\n"));
+  });
+}
+(function () {
+  var orig = renderTDash;
+  renderTDash = function () {
+    var par = isParent();
+    if (par && (TD.tab === "grp" || TD.tab === "asm" || TD.tab === "att")) TD.tab = "stu";
+    var r = orig.apply(this, arguments);
+    try {
+      var j = myJob();
+      if (j) { var ey = document.querySelector(".adm-head .eyebrow"); if (ey) ey.textContent = "סולמאות · " + JOBS[j].n; }
+      if (par) {
+        each("[data-tdt]", function (b) { var t = b.getAttribute("data-tdt"); if (t === "grp" || t === "asm" || t === "att") b.remove(); if (t === "stu") b.textContent = "הילדים שלי"; });
+        var cr = document.querySelector(".crumb b"); if (cr) cr.textContent = "הילדים שלי";
+      }
+    } catch (e) {}
+    return r;
+  };
+  var oStu = tStu;
+  tStu = function () { var r = oStu.apply(this, arguments); try { if ($("admbody")) { $("admbody").insertAdjacentHTML("afterbegin", roleDashHTML()); roleDashBind(); } } catch (e) {} return r; };
 })();
 
 GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
@@ -11097,7 +11304,8 @@ function sbEnter(user) {
   SB.user = user; SB.admin = String(user.email || "").toLowerCase() === String(SB_CFG.admin).toLowerCase(); SB.msg = ""; SB.ok = ""; SB.wait = null;
   V.view = "load"; render();
   SB.cli.from("profiles").update({ last_seen: new Date().toISOString() }).eq("id", user.id).then(function () {}, function () {});
-  var chk = SB.admin ? Promise.resolve("approved") : SB.cli.from("profiles").select("status").eq("id", user.id).then(function (r) { if (r.error) throw r.error; return (r.data && r.data[0] && r.data[0].status) || "pending"; });
+  SB.job = "";
+  var chk = SB.cli.from("profiles").select("status,job").eq("id", user.id).then(function (r) { if (r.error) { if (SB.admin) return "approved"; throw r.error; } var x = (r.data && r.data[0]) || {}; SB.job = x.job || ""; if (!SB.job && user.user_metadata && JOBS[user.user_metadata.job]) { SB.job = user.user_metadata.job; sbSetJob(SB.job); } return SB.admin ? "approved" : (x.status || "pending"); }, function (e) { if (SB.admin) return "approved"; throw e; });
   chk.then(function (st) {
     if (st !== "approved") { SB.wait = st; V.view = "sbwait"; render(); window.scrollTo(0, 0); return; }
     return sbLoad().then(function () {
@@ -11149,7 +11357,7 @@ function renderSbAuth() {
   if (SB.mode === "welcome" || !SB.mode) return renderSbWelcome();
   var md = SB.mode, t = { "in": "התחברות", up: "בקשת הצטרפות", forgot: "שכחתי סיסמה", reset: "בחירת סיסמה חדשה" }[md];
   var f = '';
-  if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required></label>';
+  if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required></label><label class="field"><span>התפקיד שלי</span><select id="sbj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '">' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>';
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
   if (md !== "forgot") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
   if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
@@ -11170,17 +11378,18 @@ function renderSbAuth() {
   });
   $("sbform").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "";
+    var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "", jb = $("sbj") ? $("sbj").value : "";
     function bad(m) { SB.msg = m; SB.ok = ""; $("sbmsg").innerHTML = '<span class="sberr">' + esc(m) + '</span>'; }
     if (md !== "reset" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return bad("כותבים כתובת מייל תקינה.");
     if (md === "up" && !nm) return bad("כותבים שם מלא.");
+    if (md === "up" && !JOBS[jb]) return bad("בוחרים תפקיד: הורה, מורה, מורה שילוב, קלינאי/ת תקשורת או מרפא/ה בעיסוק.");
     if (md !== "forgot" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
     if ((md === "up" || md === "reset") && pw !== pw2) return bad("שתי הסיסמאות לא זהות.");
     if (md === "up" && !($("sbagr") && $("sbagr").checked)) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbgo"); btn.disabled = true; $("sbmsg").textContent = "רגע…";
     var back = location.href.split("#")[0];
     var pr = md === "in" ? SB.cli.auth.signInWithPassword({ email: em, password: pw })
-      : md === "up" ? SB.cli.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, terms_ok: new Date().toISOString(), terms_ver: "2026-12-03" }, emailRedirectTo: back } })
+      : md === "up" ? SB.cli.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, job: jb, terms_ok: new Date().toISOString(), terms_ver: "2026-12-03" }, emailRedirectTo: back } })
       : md === "forgot" ? SB.cli.auth.resetPasswordForEmail(em, { redirectTo: back })
       : SB.cli.auth.updateUser({ password: pw });
     pr.then(function (r) {
@@ -11198,7 +11407,7 @@ function sbLast(p) { var t = p.created || 0; ["reads", "games", "writes", "atts"
 function sbAdmLoad() {
   SB.adm = { loading: true, users: [], learners: [], sel: null, q: "", err: "" }; if (!SB.admTab) SB.admTab = "ov"; renderSbAdmin();
   Promise.all([
-    sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,created_at,last_seen,status,provider").order("created_at"); }),
+    sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,job,created_at,last_seen,status,provider").order("created_at"); }),
     sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); })
   ]).then(function (r) {
     var A = SB.adm; A.loading = false; A.users = r[0];
@@ -11221,10 +11430,10 @@ function renderSbAdmin() {
   h += '<section class="tiles sbtiles"><div class="tile"><span class="lab">חשבונות</span><b>' + A.users.length + '</b></div><div class="tile"><span class="lab">תלמידים</span><b>' + A.learners.length + '</b></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b></div><div class="tile"><span class="lab">דפי עבודה שהושלמו</span><b>' + wsN + '</b></div></section>';
   var pend = A.users.filter(function (u) { return u.status === "pending"; });
   if (pend.length) h += '<section class="card sbpend"><h2 style="margin-top:0">בקשות הצטרפות שממתינות לאישור <span class="mbadge">' + pend.length + '</span></h2><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>דרך</th><th></th></tr></thead><tbody>' +
-    pend.map(function (u) { return '<tr><td>' + esc(u.full_name || "—") + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + esc(sbWhen(u.created_at)) + '</td><td>' + (u.provider === "google" ? "Google" : "מייל וסיסמה") + '</td><td><button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">דחייה</button></td></tr>'; }).join("") + '</tbody></table></div></section>';
+    pend.map(function (u) { return '<tr><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + esc(sbWhen(u.created_at)) + '</td><td>' + (u.provider === "google" ? "Google" : "מייל וסיסמה") + '</td><td><button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">דחייה</button></td></tr>'; }).join("") + '</tbody></table></div></section>';
   var q = A.q.trim().toLowerCase(), us = A.users.filter(function (u) { return !q || (u.email + " " + u.full_name).toLowerCase().indexOf(q) >= 0 || (byU[u.id] || []).some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }); });
   h += '<section class="card"><label class="field adm-q"><span class="vh">חיפוש</span><input id="sbaq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(A.q) + '"></label><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>כניסה אחרונה</th><th>מצב</th><th>תלמידים</th><th></th></tr></thead><tbody>' +
-    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
+    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
       (on ? '<tr><td colspan="7">' + sbLearnersHTML(byU[u.id] || []) + '</td></tr>' : ''); }).join("") + '</tbody></table></div>' + (us.length ? '' : '<p class="small">אין תוצאות.</p>') + '</section>';
   m.innerHTML = h; bindTop();
   var qi = $("sbaq"); qi.addEventListener("input", function () { A.q = qi.value; var pos = qi.selectionStart; renderSbAdmin(); var n2 = $("sbaq"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} });
@@ -12467,7 +12676,7 @@ function sbShareLoad() {
     SB.share.ok = true;
     (r.data || []).forEach(function (x) {
       var id = String(x.k).split("#")[1]; if (!id || !x.v || P[id] && !SHARED[id]) return;
-      P[id] = norm(JSON.parse(JSON.stringify(x.v))); SHARED[id] = { owner: x.owner_id, k: x.k, by: x.owner_name || "" };
+      P[id] = norm(JSON.parse(JSON.stringify(x.v))); SHARED[id] = { owner: x.owner_id, k: x.k, by: x.owner_name || "", bj: x.owner_job || "" };
     });
     try { paRebuild(); } catch (e) {}
     if (V.view === "tdash") renderTDash();
@@ -12491,31 +12700,45 @@ function sbSharePush(id) {
     return origRm.apply(this, arguments);
   };
 })();
+function sbSetJob(j) {
+  if (!SB.on && !SB.user) return;
+  SB.cli.rpc("set_my_job", { p_job: j }).then(function (r) { if (r && r.error) SB.cli.from("profiles").update({ job: j }).eq("id", SB.user.id).then(function () {}, function () {}); }, function () {});
+}
 function sbShareHTML(id) {
-  if (!SB.on || !SB.share.ok) return '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת, כשכל אחת נכנסת לאתר עם החשבון שלה.</p>';
-  if (SHARED[id]) return '<p>הלומד הזה שותף איתך על ידי <b>' + esc(SHARED[id].by || "מורה אחר") + '</b>. מה שמשנים כאן נשמר אצלו, והוא רואה את השינויים.</p>';
-  return '<p class="small">מקלידים את המייל של איש צוות שיש לו חשבון מאושר באתר. הוא יראה את הלומד בכיתה שלו, יוכל לעבוד איתו ולהוסיף ליומן, והכול נשמר כאן.</p>' +
-    '<form id="shf" class="plrow"><label class="field"><span>המייל של איש הצוות</span><input id="she" type="email" dir="ltr" autocomplete="off" required></label><button class="btn" type="submit">שיתוף</button></form><p class="small" id="shm" role="status"></p><ul class="pllist" id="shl"></ul>';
+  if (!SB.on || !SB.share.ok) return '<p class="small">אפשר לשתף לומד עם מורה, מורה שילוב, קלינאי/ת תקשורת, מרפא/ה בעיסוק או הורה, כשכל אחד נכנס לאתר עם החשבון שלו.</p>';
+  var h = '<ul class="pllist" id="shl"><li><span class="small">טוען את הצוות…</span></li></ul><p class="small" id="shsug"></p>';
+  if (SHARED[id]) return '<p>הלומד שותף איתך על ידי <b>' + esc(SHARED[id].by || "מורה אחר") + '</b>. מה שכותבים כאן נשמר אצלו, וכל הצוות רואה אותו.</p>' + h;
+  return '<p class="small">מוסיפים לצוות איש צוות או הורה לפי המייל שלו. גם הוא צריך חשבון מאושר באתר. הוא יראה את הלומד אצלו, יוכל לעבוד איתו ולכתוב ביומן, וכל הצוות יראה את מה שנכתב.</p>' + h +
+    '<form id="shf" class="plrow"><label class="field"><span>המייל של מי שמצטרף לצוות</span><input id="she" type="email" dir="ltr" autocomplete="off" required></label><button class="btn" type="submit">הוספה לצוות</button></form><p class="small" id="shm" role="status"></p>';
 }
 function sbShareBind(id) {
-  if (!SB.on || !SB.share.ok || SHARED[id] || !$("shf")) return;
-  var k = sbShareKey(id);
+  if (!SB.on || !SB.share.ok || !$("shl")) return;
+  var sh = SHARED[id], owner = sh ? sh.owner : SB.user.id, k = sh ? sh.k : sbShareKey(id);
   function list() {
-    SB.cli.rpc("learner_share_list", { p_k: k }).then(function (r) {
+    SB.cli.rpc("learner_team", { p_owner: owner, p_k: k }).then(function (r) {
       var L = (r && r.data) || [], ul = $("shl"); if (!ul) return;
-      ul.innerHTML = L.length ? L.map(function (x) { return '<li><span><b>' + esc(x.name || x.email) + '</b><span class="small" dir="ltr">' + esc(x.email || "") + '</span></span><button class="btn sm quiet" data-shx="' + esc(x.member_id) + '">הפסקת השיתוף</button></li>'; }).join("") : '';
+      if (r && r.error) { ul.innerHTML = ''; return; }
+      if (!sh && !L.some(function (x) { return x.is_owner; })) L.unshift({ member_id: SB.user.id, name: sbName(), job: SB.job, is_owner: true });
+      ul.innerHTML = L.map(function (x) {
+        var me = x.member_id === SB.user.id;
+        return '<li><span><b>' + esc(x.name || x.email || "") + (me ? ' (אני)' : '') + '</b> ' + jobTag(x.job) + (x.is_owner ? ' <span class="small">יצר/ה את הלומד</span>' : '') + (x.email && !me ? '<span class="small" dir="ltr">' + esc(x.email) + '</span>' : '') + '</span>' +
+          (!sh && !x.is_owner ? '<button class="btn sm quiet" data-shx="' + esc(x.member_id) + '">הוצאה מהצוות</button>' : '') + '</li>';
+      }).join("");
+      var have = {}; L.forEach(function (x) { if (x.job) have[x.job] = 1; }); have[SB.job] = 1;
+      var miss = ((JOBS[SB.job] || {}).team || []).filter(function (j) { return !have[j]; });
+      if ($("shsug")) $("shsug").textContent = miss.length ? "עוד אין בצוות: " + miss.map(function (j) { return JOBS[j].n; }).join(", ") + ". אפשר להוסיף אותם לפי המייל." : "";
       each("[data-shx]", function (b) { b.addEventListener("click", function () { SB.cli.from("learner_shares").delete().eq("owner_id", SB.user.id).eq("k", k).eq("member_id", b.getAttribute("data-shx")).then(function () { list(); }); }); });
-    });
+    }, function () {});
   }
-  $("shf").addEventListener("submit", function (e) {
+  if ($("shf")) $("shf").addEventListener("submit", function (e) {
     e.preventDefault(); var em = $("she").value.trim(), m = $("shm");
-    m.textContent = "משתף…";
+    m.textContent = "מוסיף…";
     sbFlush().then(function () { return SB.cli.rpc("share_learner", { p_k: k, p_email: em }); }).then(function (r) {
-      if (r.error) { m.textContent = "השיתוף נכשל: " + (r.error.message || ""); return; }
-      if (r.data === "not_found") { m.textContent = "לא נמצא חשבון מאושר עם המייל הזה. איש הצוות צריך להירשם לאתר ולקבל אישור."; return; }
+      if (r.error) { m.textContent = "ההוספה נכשלה: " + (r.error.message || ""); return; }
+      if (r.data === "not_found") { m.textContent = "לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור."; return; }
       if (r.data === "self") { m.textContent = "זה המייל שלך."; return; }
-      m.textContent = "הלומד שותף עם " + (r.data || em) + "."; $("she").value = ""; list();
-    }, function () { m.textContent = "השיתוף נכשל."; });
+      m.textContent = (r.data || em) + " נוסף/ה לצוות."; $("she").value = ""; list();
+    }, function () { m.textContent = "ההוספה נכשלה."; });
   });
   list();
 }
