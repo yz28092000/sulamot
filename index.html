@@ -11349,24 +11349,25 @@ function renderSbWelcome() {
   $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
     '<h1>ברוכים הבאים לסולמאות</h1><p class="sbwel-lead">תוכנה ללימוד קריאה וכתיבה בעברית, שלב אחר שלב: סיפורים, משחקים, סרטונים ודפי עבודה שמתאימים את עצמם לכל לומד.</p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
-    '<div class="sbwel-btns"><button class="sbwel-btn up" data-sbm="up"><b>הרשמה</b><span>שליחת בקשת הצטרפות למנהל האתר</span></button><button class="sbwel-btn in" data-sbm="in"><b>התחברות</b><span>כבר יש לי חשבון: מייל וסיסמה</span></button></div>' +
+    '<div class="sbwel-btns"><button class="sbwel-btn up" data-sbm="up"><b>הרשמה</b><span>שם ומייל בלבד. אחרי אישור המנהל יגיע אליך במייל קישור להשלמת ההרשמה</span></button><button class="sbwel-btn in" data-sbm="in"><b>התחברות</b><span>כבר יש לי חשבון: מייל וסיסמה</span></button></div>' +
     '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); window.scrollTo(0, 0); }); });
 }
 function renderSbAuth() {
+  if (SB.mode === "join") return renderSbJoin();
   if (SB.mode === "welcome" || !SB.mode) return renderSbWelcome();
   var md = SB.mode, t = { "in": "התחברות", up: "בקשת הצטרפות", forgot: "שכחתי סיסמה", reset: "בחירת סיסמה חדשה" }[md];
   var f = '';
-  if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required></label><label class="field"><span>התפקיד שלי</span><select id="sbj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '">' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>';
+  if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required maxlength="80"></label>';
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
-  if (md !== "forgot") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
-  if (md === "up" || md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
+  if (md !== "forgot" && md !== "up") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
+  if (md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
   if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
-    (md === "up" ? '<p class="small">ממלאים את הפרטים, והבקשה נשלחת למנהל האתר. אחרי שהיא תאושר נכנסים עם המייל והסיסמה שבחרתם. כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "in" ? '<p class="small">נכנסים עם המייל והסיסמה שבחרתם בהרשמה.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
+    (md === "up" ? '<p class="small">כותבים שם ומייל, והבקשה נשלחת למנהל האתר. אחרי שהוא יאשר, יגיע אליך למייל הזה קישור אישי. בקישור בוחרים תפקיד וסיסמה, ונכנסים. כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "in" ? '<p class="small">נכנסים עם המייל והסיסמה שבחרתם בהרשמה.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "התחברות", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
-    ((md === "in" || md === "up") && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
+    (md === "in" && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
     '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-sbm="welcome">‹ חזרה למסך הפתיחה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
@@ -11378,18 +11379,29 @@ function renderSbAuth() {
   });
   $("sbform").addEventListener("submit", function (e) {
     e.preventDefault();
-    var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "", jb = $("sbj") ? $("sbj").value : "";
+    var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "";
     function bad(m) { SB.msg = m; SB.ok = ""; $("sbmsg").innerHTML = '<span class="sberr">' + esc(m) + '</span>'; }
     if (md !== "reset" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return bad("כותבים כתובת מייל תקינה.");
     if (md === "up" && !nm) return bad("כותבים שם מלא.");
-    if (md === "up" && !JOBS[jb]) return bad("בוחרים תפקיד: הורה, מורה, מורה שילוב, קלינאי/ת תקשורת או מרפא/ה בעיסוק.");
-    if (md !== "forgot" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
-    if ((md === "up" || md === "reset") && pw !== pw2) return bad("שתי הסיסמאות לא זהות.");
+    if (md !== "forgot" && md !== "up" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
+    if (md === "reset" && pw !== pw2) return bad("שתי הסיסמאות לא זהות.");
     if (md === "up" && !($("sbagr") && $("sbagr").checked)) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbgo"); btn.disabled = true; $("sbmsg").textContent = "רגע…";
     var back = location.href.split("#")[0];
+    if (md === "up") {
+      SB.cli.rpc("request_join", { p_name: nm, p_email: em }).then(function (r) {
+        btn.disabled = false;
+        if (r.error) return bad(sbAuthErr(r.error));
+        var d = r.data;
+        if (d === "exists") return bad("כבר יש חשבון עם המייל הזה. נכנסים איתו, או בוחרים ׳שכחתי סיסמה׳.");
+        if (d === "already") return bad("כבר נשלחה בקשה עם המייל הזה. כשהמנהל יאשר אותה, יגיע אליך קישור במייל.");
+        if (d === "busy") return bad("יש כרגע הרבה בקשות שממתינות. מנסים שוב מחר.");
+        if (d !== "ok") return bad("בודקים את השם ואת כתובת המייל.");
+        SB.msg = ""; SB.ok = "הבקשה נשלחה ✓ אחרי שמנהל האתר יאשר אותה, יגיע אליך למייל " + em + " קישור אישי להשלמת ההרשמה. כדאי לבדוק גם בתיקיית הספאם."; SB.mode = "welcome"; renderSbAuth(); window.scrollTo(0, 0);
+      }, function (er) { btn.disabled = false; bad(sbAuthErr(er)); });
+      return;
+    }
     var pr = md === "in" ? SB.cli.auth.signInWithPassword({ email: em, password: pw })
-      : md === "up" ? SB.cli.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm, job: jb, terms_ok: new Date().toISOString(), terms_ver: "2026-12-03" }, emailRedirectTo: back } })
       : md === "forgot" ? SB.cli.auth.resetPasswordForEmail(em, { redirectTo: back })
       : SB.cli.auth.updateUser({ password: pw });
     pr.then(function (r) {
@@ -11408,9 +11420,10 @@ function sbAdmLoad() {
   SB.adm = { loading: true, users: [], learners: [], sel: null, q: "", err: "" }; if (!SB.admTab) SB.admTab = "ov"; renderSbAdmin();
   Promise.all([
     sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,job,created_at,last_seen,status,provider").order("created_at"); }),
-    sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); })
+    sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); }),
+    sbAll(function () { return SB.cli.from("join_requests").select("id,name,email,status,token,created_at,approved_at,sent_at").in("status", ["pending", "approved"]).order("created_at"); }).then(null, function () { return []; })
   ]).then(function (r) {
-    var A = SB.adm; A.loading = false; A.users = r[0];
+    var A = SB.adm; A.loading = false; A.users = r[0]; A.joins = r[2] || [];
     A.learners = r[1].filter(function (x) { return x.k.indexOf("#") > 0 && x.v && typeof x.v === "object"; }).map(function (x) { var p = norm(JSON.parse(JSON.stringify(x.v))); return { owner: x.owner_id, k: x.k, id: x.k.slice(x.k.indexOf("#") + 1), p: p, last: sbLast(p), up: x.updated_at }; });
     if (V.view === "sbadmin") renderSbAdmin();
   }, function (e) { SB.adm.loading = false; SB.adm.err = (e && e.message) || "שגיאה"; if (V.view === "sbadmin") renderSbAdmin(); });
@@ -11431,11 +11444,12 @@ function renderSbAdmin() {
   var pend = A.users.filter(function (u) { return u.status === "pending"; });
   if (pend.length) h += '<section class="card sbpend"><h2 style="margin-top:0">בקשות הצטרפות שממתינות לאישור <span class="mbadge">' + pend.length + '</span></h2><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>דרך</th><th></th></tr></thead><tbody>' +
     pend.map(function (u) { return '<tr><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + esc(sbWhen(u.created_at)) + '</td><td>' + (u.provider === "google" ? "Google" : "מייל וסיסמה") + '</td><td><button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">דחייה</button></td></tr>'; }).join("") + '</tbody></table></div></section>';
+  h += sbJoinHTML(A);
   var q = A.q.trim().toLowerCase(), us = A.users.filter(function (u) { return !q || (u.email + " " + u.full_name).toLowerCase().indexOf(q) >= 0 || (byU[u.id] || []).some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }); });
   h += '<section class="card"><label class="field adm-q"><span class="vh">חיפוש</span><input id="sbaq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(A.q) + '"></label><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>כניסה אחרונה</th><th>מצב</th><th>תלמידים</th><th></th></tr></thead><tbody>' +
     us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
       (on ? '<tr><td colspan="7">' + sbLearnersHTML(byU[u.id] || []) + '</td></tr>' : ''); }).join("") + '</tbody></table></div>' + (us.length ? '' : '<p class="small">אין תוצאות.</p>') + '</section>';
-  m.innerHTML = h; bindTop();
+  m.innerHTML = h; bindTop(); sbJoinBind(A);
   var qi = $("sbaq"); qi.addEventListener("input", function () { A.q = qi.value; var pos = qi.selectionStart; renderSbAdmin(); var n2 = $("sbaq"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} });
   each("[data-sbsu]", function (b) { b.addEventListener("click", function () {
     var id = b.getAttribute("data-sbsu"), st = b.getAttribute("data-sbst"); b.disabled = true;
@@ -11514,8 +11528,10 @@ function sbStart() {
   SB.cli.auth.onAuthStateChange(function (ev, session) {
     if (ev === "PASSWORD_RECOVERY") { SB.mode = "reset"; SB.msg = ""; SB.ok = ""; SB.user = session && session.user; V.view = "sbauth"; render(); }
   });
+  try { var jq = new URLSearchParams(location.search).get("join"); if (jq && /^[0-9a-f]{40,80}$/i.test(jq)) { SB.joinTok = jq; SB.mode = "join"; history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
   SB.cli.auth.getSession().then(function (r) {
     var s = r && r.data && r.data.session;
+    if (SB.joinTok) { V.view = "sbauth"; render(); return; }
     if (s && SB.mode !== "reset") sbEnter(s.user); else if (SB.mode !== "reset") { V.view = "sbauth"; render(); }
   }, function () { V.view = "sbauth"; render(); });
 }
@@ -11604,7 +11620,7 @@ function sbMsgPoll() {
   var q = SB.cli.from("messages").select("id", { count: "exact", head: true }).is("read_at", null);
   q = SB.admin ? q.eq("from_admin", false) : q.eq("owner_id", SB.user.id).eq("from_admin", true);
   q.then(function (r) { if (r && !r.error) sbBadge(r.count || 0); }, function () {});
-  if (SB.admin) SB.cli.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending").then(function (r) { if (r && !r.error) { SB.pendN = r.count || 0; ["sbaccb", "sbadmb"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.pendN || ""; b.hidden = !SB.pendN; } }); } }, function () {});
+  if (SB.admin) Promise.all([SB.cli.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending"), SB.cli.from("join_requests").select("id", { count: "exact", head: true }).eq("status", "pending").then(null, function () { return {}; })]).then(function (rr) { var r = rr[0], r2 = rr[1] || {}; if (r && !r.error) { SB.pendN = (r.count || 0) + (r2.error ? 0 : (r2.count || 0)); ["sbaccb", "sbadmb"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.pendN || ""; b.hidden = !SB.pendN; } }); } }, function () {});
   if (SB.admin) SB.cli.from("feedback").select("id", { count: "exact", head: true }).is("handled_at", null).then(function (r) { if (r && !r.error) sbFbBadge(r.count || 0); }, function () {});
 }
 function sbMsgOpen() {
@@ -12741,6 +12757,110 @@ function sbShareBind(id) {
     }, function () { m.textContent = "ההוספה נכשלה."; });
   });
   list();
+}
+
+/* ---------- join requests: name and email only; after approval, a personal link finishes the sign-up ---------- */
+var SBJOIN = { su: "בקשת ההצטרפות שלך לסולמאות אושרה", body: "שלום {שם},\n\nבקשת ההצטרפות שלך לסולמאות אושרה.\nכדי להשלים את ההרשמה נכנסים לקישור האישי הזה, בוחרים תפקיד וסיסמה, ומתחילים:\n{קישור}\n\nהקישור אישי ומתאים לכתובת המייל הזאת בלבד. הוא בתוקף 30 יום.\n\nבברכה,\nצוות סולמאות" };
+function sbJoinLink(tok) { return location.origin + location.pathname + "?join=" + tok; }
+function sbJoinMsg(r) { var f = function (t) { return t.replace(/\{שם\}/g, r.name || "").replace(/\{קישור\}/g, sbJoinLink(r.token)); }; return { su: f(SBJOIN.su), body: f(SBJOIN.body) }; }
+
+/* the personal link's form */
+function renderSbJoin() {
+  var J = SB.join = SB.join || { st: "load" };
+  var head = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div>';
+  if (J.st === "load") {
+    $("main").innerHTML = head + '<h1>השלמת ההרשמה</h1><p>בודק את הקישור…</p></section>';
+    SB.cli.rpc("join_info", { p_token: SB.joinTok }).then(function (r) {
+      var x = r && !r.error && r.data && r.data[0];
+      if (x) { J.st = "form"; J.name = x.name; J.email = x.email; } else J.st = "bad";
+      renderSbJoin();
+    }, function () { J.st = "bad"; renderSbJoin(); });
+    return;
+  }
+  if (J.st === "bad") {
+    $("main").innerHTML = head + '<h1>הקישור לא בתוקף</h1><p>אולי כבר השתמשו בו, או שעברו יותר מ־30 יום מהאישור. אם כבר השלמת את ההרשמה, נכנסים עם המייל והסיסמה. אחרת אפשר לשלוח בקשת הצטרפות חדשה.</p><div class="nav-row"><button class="btn primary" data-sbjm="in">התחברות</button><button class="btn" data-sbjm="up">בקשת הצטרפות</button></div></section>';
+    each("[data-sbjm]", function (b) { b.addEventListener("click", function () { SB.joinTok = null; SB.join = null; SB.mode = b.getAttribute("data-sbjm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
+    return;
+  }
+  $("main").innerHTML = head + '<h1>השלמת ההרשמה</h1><p class="small">הבקשה שלך אושרה. נשאר לבדוק את השם, לבחור תפקיד ולהגדיר סיסמה. אחר כך נכנסים מיד.</p>' +
+    '<form id="sbjf" novalidate><label class="field"><span>שם מלא</span><input id="sbjn" autocomplete="name" maxlength="80" required value="' + esc(J.name || "") + '"></label>' +
+    '<label class="field"><span>אימייל</span><input id="sbje" type="email" dir="ltr" autocomplete="username" readonly value="' + esc(J.email || "") + '"></label>' +
+    '<label class="field"><span>התפקיד שלי</span><select id="sbjj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '"' + (J.job === j ? ' selected' : '') + '>' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>' +
+    '<label class="field"><span>סיסמה</span><input id="sbjp" type="password" autocomplete="new-password" minlength="6" required></label><label class="field"><span>הסיסמה שוב</span><input id="sbjp2" type="password" autocomplete="new-password" required></label>' +
+    '<label class="sbagree"><input type="checkbox" id="sbjagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>' +
+    '<p class="sbmsg" id="sbjmsg" role="status"></p><div class="nav-row"><button class="btn primary lg" type="submit" id="sbjgo">יצירת החשבון וכניסה</button></div></form></section>';
+  try { $("sbjj").focus(); } catch (e) {}
+  $("sbjf").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nm = $("sbjn").value.trim(), jb = $("sbjj").value, pw = $("sbjp").value, m = $("sbjmsg");
+    function bad(t) { m.innerHTML = '<span class="sberr">' + esc(t) + '</span>'; }
+    if (!nm) return bad("כותבים שם מלא.");
+    if (!JOBS[jb]) return bad("בוחרים תפקיד.");
+    if (pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
+    if (pw !== $("sbjp2").value) return bad("שתי הסיסמאות לא זהות.");
+    if (!$("sbjagr").checked) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
+    var btn = $("sbjgo"); btn.disabled = true; m.textContent = "יוצר את החשבון…"; J.name = nm; J.job = jb;
+    SB.cli.functions.invoke("join-complete", { body: { token: SB.joinTok, name: nm, job: jb, password: pw } }).then(function (r) {
+      var d = (r && r.data) || {};
+      if (typeof d === "string") try { d = JSON.parse(d); } catch (x) { d = {}; }
+      if (!d.ok) {
+        btn.disabled = false;
+        if (d.error === "exists") return bad("כבר יש חשבון עם המייל הזה. נכנסים איתו, או בוחרים ׳שכחתי סיסמה׳ במסך ההתחברות.");
+        if (d.error === "bad_token") { J.st = "bad"; return renderSbJoin(); }
+        return bad("יצירת החשבון לא הצליחה. מנסים שוב בעוד רגע.");
+      }
+      m.textContent = "החשבון נוצר ✓ נכנס…";
+      return SB.cli.auth.signOut().then(null, function () {}).then(function () { return SB.cli.auth.signInWithPassword({ email: J.email, password: pw }); }).then(function (s) {
+        if (s.error || !s.data || !s.data.user) { SB.joinTok = null; SB.join = null; SB.mode = "in"; SB.ok = "החשבון נוצר. נכנסים עם המייל והסיסמה שבחרת."; SB.msg = ""; renderSbAuth(); return; }
+        var u = s.data.user; SB.joinTok = null; SB.join = null; SB.mode = "in";
+        try { if (typeof e2eWithPassword === "function") e2eWithPassword(pw, u.id); } catch (x) {}
+        sbEnter(u);
+      });
+    }, function () { btn.disabled = false; bad("אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב."); });
+  });
+}
+
+/* admin: the requests, approval, and the email with the link */
+function sbJoinHTML(A) {
+  var L = A.joins || []; if (!L.length) return '';
+  var pend = L.filter(function (r) { return r.status === "pending"; }), appr = L.filter(function (r) { return r.status === "approved"; });
+  var h = '<section class="card sbpend" id="sbjoins"><h2 style="margin-top:0">בקשות הצטרפות' + (pend.length ? ' <span class="mbadge">' + pend.length + '</span>' : '') + '</h2><p class="small">מאשרים בקשה, ואז שולחים לה את הקישור האישי במייל. בקישור המצטרף בוחר תפקיד וסיסמה, והחשבון נפתח כבר מאושר.</p>';
+  h += '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נשלחה</th><th>מצב</th><th></th></tr></thead><tbody>' + pend.concat(appr).map(function (r) {
+    var act;
+    if (r.status === "pending") act = '<button class="btn sm primary" data-sbja="' + esc(r.id) + '">אישור ושליחת קישור</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">דחייה</button>';
+    else { var mm = sbJoinMsg(r); act = '<a class="btn sm' + (r.sent_at ? '' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
+    var st = r.status === "pending" ? "ממתינה לאישור" : (r.sent_at ? "אושרה, הקישור נשלח " + new Date(r.sent_at).toLocaleDateString("he-IL") : "אושרה, הקישור עוד לא נשלח");
+    return '<tr' + (A.joinHi === r.id ? ' class="sbsel"' : '') + '><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + esc(sbWhen(r.created_at)) + '</td><td>' + st + '</td><td>' + act + '</td></tr>';
+  }).join("") + '</tbody></table></div><p class="small" id="sbjnote" role="status">' + esc(A.joinNote || "") + '</p></section>';
+  return h;
+}
+function sbJoinBind(A) {
+  var host = $("sbjoins"); if (!host) return;
+  function byId(id) { return (A.joins || []).filter(function (r) { return r.id === id; })[0]; }
+  function note(t) { A.joinNote = t; var n = $("sbjnote"); if (n) n.textContent = t; }
+  each("[data-sbja]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-sbja"), r = byId(id); b.disabled = true;
+    SB.cli.rpc("approve_join", { p_id: id }).then(function (x) {
+      if (x.error || !x.data) { b.disabled = false; note("האישור נכשל: " + ((x.error && x.error.message) || "")); return; }
+      r.status = "approved"; r.token = x.data; r.approved_at = new Date().toISOString(); A.joinHi = id;
+      A.joinNote = "הבקשה של " + r.name + " אושרה. עכשיו לוחצים ׳שליחת הקישור ב־Gmail׳ ושולחים את ההודעה שנפתחת.";
+      sbMsgPoll(); renderSbAdmin(); var s = document.querySelector('[data-sbjs="' + id + '"]'); if (s) { s.scrollIntoView({ block: "center" }); try { s.focus(); } catch (e) {} }
+    }, function () { b.disabled = false; note("האישור נכשל."); });
+  }); });
+  each("[data-sbjs]", function (a) { a.addEventListener("click", function () {
+    var id = a.getAttribute("data-sbjs"), r = byId(id); if (!r || r.sent_at) return; var t = new Date().toISOString();
+    setTimeout(function () { SB.cli.from("join_requests").update({ sent_at: t }).eq("id", id).then(function (x) { if (!x || !x.error) { r.sent_at = t; A.joinNote = "הקישור סומן כנשלח ל־" + r.email + "."; if (V.view === "sbadmin") renderSbAdmin(); } }, function () {}); }, 600);
+  }); });
+  each("[data-sbjc]", function (b) { b.addEventListener("click", function () { var r = byId(b.getAttribute("data-sbjc")); if (!r) return; var mm = sbJoinMsg(r); copyText(mm.body, $("sbjnote")); note("נוסח המייל עם הקישור הועתק. אפשר להדביק אותו בכל תוכנת מייל."); }); });
+  each("[data-sbjr]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-sbjr"), r = byId(id);
+    if (A.joinDel !== id) { A.joinDel = id; b.textContent = "ללחוץ שוב לאישור"; return; }
+    A.joinDel = null; b.disabled = true;
+    SB.cli.from("join_requests").update({ status: "rejected", token: null }).eq("id", id).then(function (x) {
+      if (x && x.error) { b.disabled = false; note("הפעולה נכשלה."); return; }
+      A.joins = A.joins.filter(function (y) { return y.id !== id; }); A.joinNote = (r ? r.name : "הבקשה") + " הוסרה מהרשימה."; sbMsgPoll(); renderSbAdmin();
+    }, function () { b.disabled = false; });
+  }); });
 }
 
 if (window.SB_CFG) sbStart(); else start();
