@@ -12824,11 +12824,11 @@ function renderSbJoin() {
 function sbJoinHTML(A) {
   var L = A.joins || []; if (!L.length) return '';
   var pend = L.filter(function (r) { return r.status === "pending"; }), appr = L.filter(function (r) { return r.status === "approved"; });
-  var h = '<section class="card sbpend" id="sbjoins"><h2 style="margin-top:0">בקשות הצטרפות' + (pend.length ? ' <span class="mbadge">' + pend.length + '</span>' : '') + '</h2><p class="small">מאשרים בקשה, ואז שולחים לה את הקישור האישי במייל. בקישור המצטרף בוחר תפקיד וסיסמה, והחשבון נפתח כבר מאושר.</p>';
+  var h = '<section class="card sbpend" id="sbjoins"><h2 style="margin-top:0">בקשות הצטרפות' + (pend.length ? ' <span class="mbadge">' + pend.length + '</span>' : '') + '</h2><p class="small">' + (SB.mailOff ? 'מאשרים בקשה, ואז שולחים לה את הקישור האישי במייל דרך Gmail.' : 'מאשרים בקשה, והקישור האישי נשלח אוטומטית למייל שבבקשה.') + ' בקישור המצטרף בוחר תפקיד וסיסמה, והחשבון נפתח כבר מאושר.</p>';
   h += '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נשלחה</th><th>מצב</th><th></th></tr></thead><tbody>' + pend.concat(appr).map(function (r) {
     var act;
     if (r.status === "pending") act = '<button class="btn sm primary" data-sbja="' + esc(r.id) + '">אישור ושליחת קישור</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">דחייה</button>';
-    else { var mm = sbJoinMsg(r); act = '<a class="btn sm' + (r.sent_at ? '' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
+    else { var mm = sbJoinMsg(r); act = (SB.mailOff ? '' : '<button class="btn sm' + (r.sent_at ? '' : ' primary') + '" data-sbjauto="' + esc(r.id) + '">' + (r.sent_at ? "שליחה אוטומטית שוב" : "שליחה אוטומטית") + '</button> ') + '<a class="btn sm' + (r.sent_at || !SB.mailOff ? ' quiet' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
     var st = r.status === "pending" ? "ממתינה לאישור" : (r.sent_at ? "אושרה, הקישור נשלח " + new Date(r.sent_at).toLocaleDateString("he-IL") : "אושרה, הקישור עוד לא נשלח");
     return '<tr' + (A.joinHi === r.id ? ' class="sbsel"' : '') + '><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + esc(sbWhen(r.created_at)) + '</td><td>' + st + '</td><td>' + act + '</td></tr>';
   }).join("") + '</tbody></table></div><p class="small" id="sbjnote" role="status">' + esc(A.joinNote || "") + '</p></section>';
@@ -12838,15 +12838,27 @@ function sbJoinBind(A) {
   var host = $("sbjoins"); if (!host) return;
   function byId(id) { return (A.joins || []).filter(function (r) { return r.id === id; })[0]; }
   function note(t) { A.joinNote = t; var n = $("sbjnote"); if (n) n.textContent = t; }
-  each("[data-sbja]", function (b) { b.addEventListener("click", function () {
-    var id = b.getAttribute("data-sbja"), r = byId(id); b.disabled = true;
-    SB.cli.rpc("approve_join", { p_id: id }).then(function (x) {
-      if (x.error || !x.data) { b.disabled = false; note("האישור נכשל: " + ((x.error && x.error.message) || "")); return; }
-      r.status = "approved"; r.token = x.data; r.approved_at = new Date().toISOString(); A.joinHi = id;
+  function viaRpc(id, r, b) {
+    return SB.cli.rpc("approve_join", { p_id: id }).then(function (x) {
+      if (x.error || !x.data) { if (b) b.disabled = false; note("האישור נכשל: " + ((x.error && x.error.message) || "")); return; }
+      r.status = "approved"; r.token = x.data; r.approved_at = r.approved_at || new Date().toISOString(); A.joinHi = id;
       A.joinNote = "הבקשה של " + r.name + " אושרה. עכשיו לוחצים ׳שליחת הקישור ב־Gmail׳ ושולחים את ההודעה שנפתחת.";
       sbMsgPoll(); renderSbAdmin(); var s = document.querySelector('[data-sbjs="' + id + '"]'); if (s) { s.scrollIntoView({ block: "center" }); try { s.focus(); } catch (e) {} }
-    }, function () { b.disabled = false; note("האישור נכשל."); });
-  }); });
+    }, function () { if (b) b.disabled = false; note("האישור נכשל."); });
+  }
+  function send(id, b) {
+    var r = byId(id); if (!r) return; b.disabled = true; note("שולח את הקישור ל־" + r.email + "…");
+    SB.cli.functions.invoke("join-notify", { body: { id: id } }).then(function (x) {
+      var d = (x && x.data) || {}; if (typeof d === "string") try { d = JSON.parse(d); } catch (e) { d = {}; }
+      if (!d.ok) return viaRpc(id, r, b);
+      r.status = "approved"; r.token = d.token; r.approved_at = r.approved_at || new Date().toISOString(); A.joinHi = id;
+      if (d.sent) { r.sent_at = new Date().toISOString(); A.joinNote = "הבקשה של " + r.name + " אושרה, והקישור נשלח אוטומטית ל־" + r.email + "."; }
+      else { if (d.reason === "no_mail_service") SB.mailOff = true; A.joinNote = "הבקשה של " + r.name + " אושרה, אבל השליחה האוטומטית " + (d.reason === "no_mail_service" ? "עוד לא הוגדרה" : "נכשלה") + ". לוחצים ׳שליחת הקישור ב־Gmail׳ ושולחים את ההודעה שנפתחת."; }
+      sbMsgPoll(); renderSbAdmin();
+    }, function () { viaRpc(id, r, b); });
+  }
+  each("[data-sbja]", function (b) { b.addEventListener("click", function () { send(b.getAttribute("data-sbja"), b); }); });
+  each("[data-sbjauto]", function (b) { b.addEventListener("click", function () { send(b.getAttribute("data-sbjauto"), b); }); });
   each("[data-sbjs]", function (a) { a.addEventListener("click", function () {
     var id = a.getAttribute("data-sbjs"), r = byId(id); if (!r || r.sent_at) return; var t = new Date().toISOString();
     setTimeout(function () { SB.cli.from("join_requests").update({ sent_at: t }).eq("id", id).then(function (x) { if (!x || !x.error) { r.sent_at = t; A.joinNote = "הקישור סומן כנשלח ל־" + r.email + "."; if (V.view === "sbadmin") renderSbAdmin(); } }, function () {}); }, 600);
