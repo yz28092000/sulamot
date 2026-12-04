@@ -11423,9 +11423,9 @@ function sbAdmLoad() {
   Promise.all([
     sbAll(function () { return SB.cli.from("profiles").select("id,email,full_name,job,created_at,last_seen,status,provider").order("created_at"); }),
     sbAll(function () { return SB.cli.from("user_data").select("owner_id,k,v,updated_at").like("k", "kx-%").order("owner_id"); }),
-    sbAll(function () { return SB.cli.from("join_requests").select("id,name,email,status,token,created_at,approved_at,sent_at").in("status", ["pending", "approved"]).order("created_at"); }).then(null, function () { return []; })
+    sbAll(function () { return SB.cli.from("join_requests").select("id,name,email,status,token,created_at,approved_at,sent_at").order("created_at"); }).then(null, function () { return []; })
   ]).then(function (r) {
-    var A = SB.adm; A.loading = false; A.users = r[0]; A.joins = r[2] || [];
+    var A = SB.adm; A.loading = false; A.users = r[0]; A.joinsPast = {}; (r[2] || []).forEach(function (x) { if (x.status === "done" || x.status === "rejected") A.joinsPast[String(x.email).toLowerCase()] = x.status; }); A.joins = (r[2] || []).filter(function (x) { return x.status === "pending" || x.status === "approved"; });
     A.learners = r[1].filter(function (x) { return x.k.indexOf("#") > 0 && x.v && typeof x.v === "object"; }).map(function (x) { var p = norm(JSON.parse(JSON.stringify(x.v))); return { owner: x.owner_id, k: x.k, id: x.k.slice(x.k.indexOf("#") + 1), p: p, last: sbLast(p), up: x.updated_at }; });
     if (V.view === "sbadmin") renderSbAdmin();
   }, function (e) { SB.adm.loading = false; SB.adm.err = (e && e.message) || "שגיאה"; if (V.view === "sbadmin") renderSbAdmin(); });
@@ -12833,7 +12833,7 @@ function sbJoinHTML(A) {
     if (r.status === "pending") act = '<button class="btn sm primary" data-sbja="' + esc(r.id) + '">אישור ושליחת קישור</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">דחייה</button>';
     else { var mm = sbJoinMsg(r); act = (SB.mailOff ? '' : '<button class="btn sm' + (r.sent_at ? '' : ' primary') + '" data-sbjauto="' + esc(r.id) + '">' + (r.sent_at ? "שליחה אוטומטית שוב" : "שליחה אוטומטית") + '</button> ') + '<a class="btn sm' + (r.sent_at || !SB.mailOff ? ' quiet' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
     var st = r.status === "pending" ? "ממתינה לאישור" : (r.sent_at ? "אושרה, הקישור נשלח " + new Date(r.sent_at).toLocaleDateString("he-IL") : "אושרה, הקישור עוד לא נשלח");
-    return '<tr' + (A.joinHi === r.id ? ' class="sbsel"' : '') + '><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + esc(sbWhen(r.created_at)) + '</td><td>' + st + '</td><td>' + act + '</td></tr>';
+    return '<tr' + (A.joinHi === r.id ? ' class="sbsel"' : '') + '><td>' + esc(r.name) + ((A.joinsPast || {})[String(r.email).toLowerCase()] ? ' <span class="small">(' + (A.joinsPast[String(r.email).toLowerCase()] === "done" ? "היה רשום בעבר" : "בקשה קודמת בוטלה") + ')</span>' : '') + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + esc(sbWhen(r.created_at)) + '</td><td>' + st + '</td><td>' + act + '</td></tr>';
   }).join("") + '</tbody></table></div><p class="small" id="sbjnote" role="status">' + esc(A.joinNote || "") + '</p></section>';
   return h;
 }
