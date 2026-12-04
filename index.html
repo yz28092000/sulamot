@@ -942,6 +942,8 @@ body { background-image: radial-gradient(1100px 420px at 90% -120px, rgba(124, 7
 .cgcv { display: block; width: 100%; touch-action: manipulation; cursor: pointer; }
 .cgcv:focus-visible { outline: 4px solid #ffd000; outline-offset: -4px; }
 /* supabase accounts */
+.sbdelbox { border: 2px solid #e0a4a4; background: #fff6f6; border-radius: 14px; padding: 12px 16px; margin: 6px 0; } .sbdelbox h3 { margin: 0 0 6px; color: #9b1c1c; }
+.btn.sbdanger { background: #b42318; color: #fff; border-color: #b42318; } .btn.sbdanger:disabled { opacity: .45; }
 .sbauth { max-width: 460px; margin: 18px auto; display: grid; gap: 10px; }
 .sbauth h1 { margin: 4px 0 0; font-size: 1.7rem; }
 .sbauth-logos { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -11447,9 +11449,10 @@ function renderSbAdmin() {
   h += sbJoinHTML(A);
   var q = A.q.trim().toLowerCase(), us = A.users.filter(function (u) { return !q || (u.email + " " + u.full_name).toLowerCase().indexOf(q) >= 0 || (byU[u.id] || []).some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }); });
   h += '<section class="card"><label class="field adm-q"><span class="vh">חיפוש</span><input id="sbaq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(A.q) + '"></label><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נרשם</th><th>כניסה אחרונה</th><th>מצב</th><th>תלמידים</th><th></th></tr></thead><tbody>' +
-    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button></td></tr>' +
+    us.map(function (u) { var n = (byU[u.id] || []).length, on = A.sel === u.id; return '<tr' + (on ? ' class="sbsel"' : '') + '><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? ' <span class="small">(מנהל)</span>' : '') + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + (u.created_at ? new Date(u.created_at).toLocaleDateString("he-IL") : "") + '</td><td>' + (u.last_seen ? new Date(u.last_seen).toLocaleString("he-IL") : "—") + '</td><td>' + sbStatusCell(u) + '</td><td>' + n + '</td><td><button class="btn sm' + (on ? ' primary' : '') + '" data-sbu="' + esc(u.id) + '"' + (n ? '' : ' disabled') + '>' + (on ? 'סגירה' : 'התלמידים') + '</button>' + (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase() ? '' : ' <button class="btn sm quiet addel" data-sbdel="' + esc(u.id) + '">מחיקה</button>') + '</td></tr>' +
+      (A.delSel === u.id ? '<tr class="sbdelrow"><td colspan="7">' + sbDelAccHTML(u, (byU[u.id] || []).length) + '</td></tr>' : '') +
       (on ? '<tr><td colspan="7">' + sbLearnersHTML(byU[u.id] || []) + '</td></tr>' : ''); }).join("") + '</tbody></table></div>' + (us.length ? '' : '<p class="small">אין תוצאות.</p>') + '</section>';
-  m.innerHTML = h; bindTop(); sbJoinBind(A);
+  m.innerHTML = h; bindTop(); sbJoinBind(A); sbDelAccBind(A);
   var qi = $("sbaq"); qi.addEventListener("input", function () { A.q = qi.value; var pos = qi.selectionStart; renderSbAdmin(); var n2 = $("sbaq"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} });
   each("[data-sbsu]", function (b) { b.addEventListener("click", function () {
     var id = b.getAttribute("data-sbsu"), st = b.getAttribute("data-sbst"); b.disabled = true;
@@ -12873,6 +12876,34 @@ function sbJoinBind(A) {
       A.joins = A.joins.filter(function (y) { return y.id !== id; }); A.joinNote = (r ? r.name : "הבקשה") + " הוסרה מהרשימה."; sbMsgPoll(); renderSbAdmin();
     }, function () { b.disabled = false; });
   }); });
+}
+
+/* admin: delete an account for good */
+function sbDelAccHTML(u, n) {
+  return '<div class="sbdelbox" role="group" aria-label="מחיקת חשבון"><h3>מחיקת החשבון של ' + esc(u.full_name || u.email) + '</h3>' +
+    '<p>המחיקה היא לצמיתות ואי אפשר לשחזר אותה. יימחקו החשבון, ' + (n === 1 ? 'התלמיד שלו וכל הנתונים שלו' : (n ? n + ' התלמידים שלו וכל הנתונים שלהם' : 'כל הנתונים שלו')) + ', ההודעות וההקלטות שלו, והשיתופים עם אנשי צוות. לומדים ששותפו איתו על ידי מורים אחרים נשארים אצלם.</p>' +
+    '<p class="small">אם רוצים רק לעצור את הגישה, עדיף ׳חסימה׳: אפשר לבטל אותה בכל זמן.</p>' +
+    '<form id="sbdelf" class="plrow"><label class="field"><span>כדי לאשר, מקלידים את המייל של החשבון</span><input id="sbdele" type="email" dir="ltr" autocomplete="off" placeholder="' + esc(u.email) + '"></label>' +
+    '<button class="btn sbdanger" type="submit" id="sbdelgo" disabled>מחיקה לצמיתות</button><button class="btn quiet" type="button" id="sbdelx">ביטול</button></form><p class="small" id="sbdelm" role="status"></p></div>';
+}
+function sbDelAccBind(A) {
+  each("[data-sbdel]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbdel"); A.delSel = A.delSel === id ? null : id; renderSbAdmin(); var e = $("sbdele"); if (e) { e.scrollIntoView({ block: "center" }); e.focus(); } }); });
+  var f = $("sbdelf"); if (!f) return;
+  var u = A.users.filter(function (x) { return x.id === A.delSel; })[0]; if (!u) return;
+  var inp = $("sbdele"), go = $("sbdelgo"), m = $("sbdelm");
+  inp.addEventListener("input", function () { go.disabled = inp.value.trim().toLowerCase() !== String(u.email).toLowerCase(); });
+  $("sbdelx").addEventListener("click", function () { A.delSel = null; renderSbAdmin(); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); if (go.disabled) return;
+    go.disabled = true; inp.disabled = true; m.textContent = "מוחק…";
+    SB.cli.functions.invoke("admin-delete-user", { body: { id: u.id, email: u.email } }).then(function (r) {
+      var d = (r && r.data) || {}; if (typeof d === "string") try { d = JSON.parse(d); } catch (x) { d = {}; }
+      if (!d.ok) { go.disabled = false; inp.disabled = false; m.textContent = "המחיקה לא הצליחה" + (d.error === "not_allowed" ? ": רק המנהל יכול למחוק חשבונות." : (d.error === "bad_target" ? ": אי אפשר למחוק את חשבון המנהל." : ". מנסים שוב בעוד רגע.")); return; }
+      A.users = A.users.filter(function (x) { return x.id !== u.id; }); A.learners = A.learners.filter(function (x) { return x.owner !== u.id; });
+      if (A.sel === u.id) A.sel = null; A.delSel = null; A.joinNote = ""; renderSbAdmin();
+      var c = $("copied"); if (c) c.textContent = "החשבון של " + (u.full_name || u.email) + " נמחק.";
+    }, function () { go.disabled = false; inp.disabled = false; m.textContent = "אין חיבור לשרת. מנסים שוב."; });
+  });
 }
 
 if (window.SB_CFG) sbStart(); else start();
