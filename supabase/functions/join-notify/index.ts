@@ -22,11 +22,11 @@ Deno.serve(async (req) => {
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: who } = await db.auth.getUser(jwt);
     const u = who?.user;
-    if (!u || String(u.email || "").toLowerCase() !== ADMIN || !u.email_confirmed_at) return out({ error: "not_allowed" });
+    if (!u || String(u.email || "").toLowerCase() !== ADMIN || !u.email_confirmed_at) { console.log("join-notify: not_allowed", u ? u.email : "no user"); return out({ error: "not_allowed" }); }
 
     const { id } = await req.json();
     const { data: rq } = await db.from("join_requests").select("id,name,email,status,token").eq("id", String(id || "")).maybeSingle();
-    if (!rq || (rq.status !== "pending" && rq.status !== "approved")) return out({ error: "not_found" });
+    if (!rq || (rq.status !== "pending" && rq.status !== "approved")) { console.log("join-notify: not_found", id); return out({ error: "not_found" }); }
     let token = rq.token;
     if (rq.status === "pending" || !token) {
       token = token || crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     }
 
     const key = Deno.env.get("BREVO_API_KEY"), sender = Deno.env.get("BREVO_SENDER");
-    if (!key || !sender) return out({ ok: true, token, sent: false, reason: "no_mail_service" });
+    if (!key || !sender) { console.log("join-notify: no mail service"); return out({ ok: true, token, sent: false, reason: "no_mail_service" }); }
 
     const link = SITE + "?join=" + token, name = rq.name || "";
     const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#1f1b33;max-width:560px">
@@ -49,10 +49,12 @@ Deno.serve(async (req) => {
       headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
       body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: rq.email, name }], replyTo: { email: ADMIN }, subject: "בקשת ההצטרפות שלך לסולמאות אושרה", htmlContent: html, textContent: text }),
     });
-    if (!r.ok) { const t = await r.text(); return out({ ok: true, token, sent: false, reason: "send_failed", detail: t.slice(0, 300) }); }
+    if (!r.ok) { const t = await r.text(); console.log("join-notify: brevo", r.status, t.slice(0, 300)); return out({ ok: true, token, sent: false, reason: "send_failed", detail: t.slice(0, 300) }); }
     await db.from("join_requests").update({ sent_at: new Date().toISOString() }).eq("id", rq.id);
+    console.log("join-notify: sent");
     return out({ ok: true, token, sent: true });
-  } catch (_e) {
+  } catch (e) {
+    console.log("join-notify: server error", String(e));
     return out({ error: "server" });
   }
 });
