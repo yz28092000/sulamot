@@ -15,6 +15,47 @@
 .ktav, .chsent { font-family: "KtavYad", "Secular One", sans-serif; font-size: 1.2em; font-weight: 400; }
 .chtip { background: #eef3ff; border-radius: 8px; padding: 6px 10px; }
 .chtk-stop { color: #b3261e; font-weight: 800; }
+
+/* remedial tools */
+.tstrip { background: #fff; border: 2px solid #e2dcff; border-radius: 22px; padding: 14px 18px; margin: 14px 0; color: #1d1d2b; }
+.tstrip h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.tslist { display: flex; flex-wrap: wrap; gap: 10px; }
+.tsitem { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; padding: 10px 16px; border-radius: 14px; border: 2px solid #6a4fd6; background: #f6f3ff; color: #1d1d2b; font: inherit; cursor: pointer; text-align: start; }
+.tsitem:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
+.tsitem.tserr { border-color: #b3261e; background: #fff4f2; }
+.tslate { color: #b3261e; font-weight: 700; }
+.plgoal { border: 2px solid #e3e0ef; border-radius: 16px; padding: 14px 16px; margin: 12px 0; }
+.plgoal.st-ok, .plgoal.st-done { border-color: #8fd9b4; } .plgoal.st-low, .plgoal.st-late { border-color: #f0b0a8; }
+.plgh { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; } .plgh h3 { margin: 0; }
+.plst { flex: none; font-weight: 700; font-size: .85rem; padding: 3px 10px; border-radius: 99px; background: #eee; color: #222; }
+.st-ok .plst, .st-done .plst { background: #dcf8ea; color: #0b4d31; } .st-low .plst, .st-late .plst { background: #ffe3df; color: #8a1c14; }
+.gchart { width: 100%; max-width: 560px; height: auto; display: block; margin-top: 8px; direction: ltr; }
+.gc-grid { stroke: #ecebf3; stroke-width: 1; } .gc-lab { font-size: 11px; fill: #555; }
+.gc-aim { stroke: #c2570c; stroke-width: 2.5; stroke-dasharray: 7 6; } .gc-goal { fill: #fff; stroke: #c2570c; stroke-width: 3; }
+.gc-line { fill: none; stroke: #2b5bd7; stroke-width: 2.5; } .gc-pt { fill: #2b5bd7; stroke: #fff; stroke-width: 1.5; }
+.gc-key { display: flex; gap: 16px; } .gc-key i { display: inline-block; width: 18px; height: 0; border-top: 3px solid #2b5bd7; margin-inline-end: 6px; vertical-align: middle; } .gc-key .k-aim { border-top: 3px dashed #c2570c; }
+.plform { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #ddd; } .plform h3 { margin: 0; }
+.plrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; } .plrow .field { flex: 1 1 160px; min-width: 0; }
+.pllist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pllist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #f7f6fb; }
+.pllist li span { display: flex; flex-direction: column; } .pllist li.done { opacity: .7; } .pllist li.late { background: #fff1ef; }
+.pllog { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.pllog article { border: 1px solid #e6e3f0; border-radius: 12px; padding: 10px 14px; } .pllog header { display: flex; gap: 10px; align-items: center; } .pllog header .btn { margin-inline-start: auto; } .pllog p { margin: 4px 0; }
+.plwords { display: flex; flex-wrap: wrap; gap: 6px; } .plwords span { background: #fff4f2; border: 1px solid #f0c8c2; border-radius: 99px; padding: 3px 12px; font-weight: 700; }
+.plparts { display: flex; flex-wrap: wrap; gap: 10px; } .plparts span { display: flex; flex-direction: column; background: #f3f6ff; border-radius: 12px; padding: 8px 14px; } .plparts b { font-size: 1.3rem; }
+.grpick { display: flex; flex-wrap: wrap; gap: 8px 16px; border: 1px solid #ddd; border-radius: 14px; padding: 12px; } .grchk { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.grstage { background: #fff; color: #1d1d2b; border-radius: 26px; padding: 22px; font-size: 1.25rem; display: flex; flex-direction: column; gap: 14px; }
+.grtop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .grtop .btn { margin-inline-start: auto; }
+.grturn { font-size: 1.6rem; background: #ffe9a8; border-radius: 99px; padding: 6px 20px; }
+.grstage .gopt { font-size: 1.5rem; min-height: 64px; }
+.grscore { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; } .grscore li { display: flex; justify-content: space-between; background: #f7f6fb; border-radius: 12px; padding: 10px 14px; font-size: 1.1rem; }
+.trbox { width: min(100%, 420px); margin: 0 auto; } .trcv { width: 100%; height: auto; aspect-ratio: 1; touch-action: none; border-radius: 18px; border: 2px solid #cfe0f5; background: #fff; cursor: crosshair; }
+.trname { font-size: 1.6rem; } .trfont { justify-content: center; }
+.karbox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.karw { border-radius: 6px; transition: background-color .12s; } .karw.on { background: #ffe066; box-shadow: 0 0 0 3px #ffe066; color: #000; }
+.shtag { font-size: .75rem; background: #e6f0ff; color: #1d4fa0; border-radius: 99px; padding: 1px 8px; font-weight: 700; }
+.karnext { width: 100%; margin: 4px 0 0; font-weight: 700; color: #0b4d31; }
+@media (prefers-reduced-motion: reduce) { .karw { transition: none; } }
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1989,7 +2030,7 @@ function admLoadAll() {
 }
 var LS = "kx-profiles-v2", LSKEY = LS;
 function lsRead() { try { var r = localStorage.getItem(LSKEY); return r ? JSON.parse(r) : {}; } catch (e) { return {}; } }
-function lsWrite() { try { localStorage.setItem(LSKEY, JSON.stringify(P)); } catch (e) {} }
+function lsWrite() { try { var o = P; if (typeof SHARED === "object" && Object.keys(SHARED).length) { o = {}; Object.keys(P).forEach(function (k) { if (!SHARED[k]) o[k] = P[k]; }); } localStorage.setItem(LSKEY, JSON.stringify(o)); } catch (e) {} }
 function lsCur(v) {
   var key = SEC === "write" ? "kx-cur-w" : "kx-cur";
   try {
@@ -2013,6 +2054,7 @@ function norm(d) {
   d.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.id === "string"; }) : [];
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
+  planNorm(d);
   return d;
 }
 function newProfile(name, level) { return norm({ name: name, level: level, sec: SEC === "write" ? "write" : "read", created: Date.now(), set: Object.assign({}, (typeof CFG !== "undefined" && CFG.defs) || {}) }); }
@@ -2422,12 +2464,12 @@ function render(keepScroll) {
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1 };
+  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2445,6 +2487,8 @@ function render(keepScroll) {
   else if (v === "tlogin") renderTLogin();
   else if (v === "slogin") renderSLogin();
   else if (v === "tdash") renderTDash();
+  else if (v === "plan") renderPlan();
+  else if (v === "group") renderGroup();
   else if (v === "intro") { m.className = "page"; renderIntro(); }
   else if (v === "reg") renderReg();
   else if (v === "regs") { V.view = "admin"; ADM.tab = "regs"; renderAdmin(); }
@@ -2636,6 +2680,7 @@ function renderRead() {
   $("toq").addEventListener("click", function () {
     var p = cur();
     p.reads.push({ t: Date.now(), s: st.id, ms: elapsed(T.rs, T.rh), w: st.words });
+    taskHook("read", st.id);
     if (p.reads.length > 500) p.reads.splice(0, p.reads.length - 500);
     persist(curId);
     if (!hasQ) { V.view = "sum"; render(); return; }
@@ -4328,7 +4373,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, look: gmLook, lcwc: gmLcwc, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -4421,6 +4466,8 @@ function gmFinish() {
     p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
     if (GAMES[GM.id].lv) { var la = glvGet(p, GM.id); la[GM.ex.lv] = Math.max(la[GM.ex.lv], gmStars(pc)); }
     if (p.games.length > 300) p.games.splice(0, p.games.length - 300);
+    if (GM.id === "place") plFinish(p);
+    taskHook("game", GM.id);
     persist(curId);
   }
   renderGPlay();
@@ -4431,6 +4478,7 @@ function gmEnd() {
   var msg = out ? "שלושת הלבבות נגמרו, ולכן המשחק הסתיים. צברתם " + GM.pts + " נקודות. אפשר לשחק שוב." : (k === 3 ? "כל התשובות נכונות." : (k === 2 ? "רוב התשובות נכונות." : (k === 1 ? "חלק מהתשובות נכונות. אפשר לשחק שוב ולקבל עוד כוכבים." : "הפעם רוב התשובות לא נכונות. תרגול נוסף יעזור.")));
   var extra = "";
   if (GM.id === "flash") extra = '<p class="small">ההבזק הכי קצר שזיהיתם: ' + GM.ex.min + ' אלפיות שנייה.</p>';
+  if (GM.id === "place" && cur() && cur().place) extra = '<p class="small">המבדק הסתיים. תודה! לפי התשובות מתחילים מדרגה ' + cur().place.rec + '. המורה יראה את הפירוט.</p>';
   if (GM.id === "chase" || GM.id === "rules") extra = '<p class="small">' + (GM.ex.fines >= 4 ? "הנהג נעצר אחרי 4 קנסות. " : "") + "עברתם נכון ב־" + GM.ex.okN + " צמתים מתוך " + GM.n + ", וקיבלתם " + GM.ex.fines + " קנסות.</p>";
   if (GM.id === "race") extra = (GM.ex.place ? '<p class="rplace">' + (GM.ex.place === 1 ? "מקום ראשון במירוץ" : "מקום שני במירוץ") + '</p>' : '') + '<p class="small">עברתם נכון ב־' + GM.sc + ' שערים מתוך ' + GM.n + '.</p>';
   if (GM.id === "pizza") extra = '<p class="small">הכנתם ' + GM.n + ' פיצות במשמרת.</p>';
@@ -5708,7 +5756,7 @@ function hmsgStart() {
 }
 function renderIntro() {
   var nLv = Object.keys(GAMES).filter(function (k) { return GAMES[k].lv; }).length * 5;
-  var stats = [[ST.length, "סיפורים לקריאה"], [Object.keys(GAMES).length, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [2, "סולמות: קריאה וכתיבה"]];
+  var stats = [[ST.length, "סיפורים לקריאה"], [Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid; }).length, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [2, "סולמות: קריאה וכתיבה"]];
   var h = '<div class="intro">' +
     '<section class="intro-hero">' + slmLogo("full") + '<h1>ברוכים הבאים לסולמאות</h1>' + homeMsgsHTML() + '<p class="intro-lead">תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב. סיפורים, תרגילי כתיבה ומשחקים שמותאמים לקצב של כל לומד.</p>' +
     '<div class="scrollcue" aria-hidden="true"><span>גוללים למטה ומגלים מה יש בסולמאות</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>' +
@@ -6581,6 +6629,7 @@ function gmQ() {
   if ($("gqsay")) $("gqsay").addEventListener("click", function () { gmRead(it.say); });
   each("[data-qo]", function (b) { b.addEventListener("click", function () {
     var i = parseInt(b.getAttribute("data-qo"), 10);
+    if (it.wd && !it.logged) { it.logged = 1; errLog(it.wd, i === it.a); }
     if (i === it.a) { it.done = true; it.good = true; it.sc = GM.tries === 0 ? 1 : 0.5; gmCredit(it.sc); if (it.sc === 1) confetti(14); renderGPlay(); return; }
     it.tried = (it.tried || []).concat(i);
     if (GM.tries >= 1) { it.done = true; it.good = false; it.sc = 0; gmCredit(0); } else { GM.tries++; GM.msg = "לא בדיוק. אפשר לנסות שוב."; gmOops(); }
@@ -6626,7 +6675,7 @@ function gmLcwc() {
   if ($("gqsay")) $("gqsay").addEventListener("click", function () { gmRead(it.w); });
   if ($("lchide")) $("lchide").addEventListener("click", function () { it.ph = "write"; it.val = ""; renderGPlay(); var e = $("lcin"); if (e) e.focus(); });
   var inp = $("lcin");
-  function check() { it.val = inp.value.trim(); if (!it.val) return; it.tries++; it.good = hPlain(it.val).replace(/\s+/g, "") === it.w; it.ph = "res"; if (it.good) { it.sc = it.tries === 1 ? 1 : 0.5; gmCredit(it.sc); if (it.sc === 1) confetti(14); } else if (it.tries >= 2) { it.sc = 0; gmCredit(0); } else gmOops(); renderGPlay(); }
+  function check() { it.val = inp.value.trim(); if (!it.val) return; it.tries++; it.good = hPlain(it.val).replace(/\s+/g, "") === it.w; it.ph = "res"; if (it.tries === 1) errLog(it.w, it.good); if (it.good) { it.sc = it.tries === 1 ? 1 : 0.5; gmCredit(it.sc); if (it.sc === 1) confetti(14); } else if (it.tries >= 2) { it.sc = 0; gmCredit(0); } else gmOops(); renderGPlay(); }
   if (inp) { inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); check(); } }); $("lcchk").addEventListener("click", check); }
   if ($("lcagain")) $("lcagain").addEventListener("click", function () { it.ph = "look"; renderGPlay(); });
   if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
@@ -7017,6 +7066,7 @@ function chRun() {
   cgKeys(function (e) { if (e.key === "ArrowRight") { e.preventDefault(); steer(-1); } else if (e.key === "ArrowLeft") { e.preventDefault(); steer(1); } else { var k = parseInt(e.key, 10); if (k >= 1 && k <= 3) { e.preventDefault(); if (mode === "drive") { car.lane = k - 1; car.tx = lanes[k - 1]; } } } });
   function judge(g0) {
     g0.done = true; var pick = g0.it.o[car.lane], ok = pick === g0.it.ok;
+    if (g0.it.t === "sp" || g0.it.t === "fin") errLog(g0.it.ok, ok);
     if (g0.it.demo) demo = { it: g0.it, t: 0 };
     if (ok && g0.it.t === "wturn") { car.sway = 0; floats.push({ x: Math.max(90, Math.min(W - 90, car.x)), y: car.y - 95, t: g0.it.num ? "פנייה ימינה ↱" : "↰ פנייה שמאלה", c: "#fff", l: 1.4, fs: 18 }); }
     if (ok) {
@@ -7340,6 +7390,481 @@ GART.rules = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><r
   '<rect x="148" y="84" width="26" height="46" rx="7" fill="#7a2f8f"/><rect x="152" y="96" width="18" height="18" rx="4" fill="#5e2270"/><rect x="104" y="104" width="26" height="46" rx="7" fill="#fff"/><rect x="108" y="118" width="9" height="5" fill="#ff3b3b"/><rect x="117" y="118" width="9" height="5" fill="#3b7bff"/>' +
   '<circle cx="117" cy="120" r="30" fill="#3b7bff" opacity=".18"/><rect x="252" y="40" width="56" height="30" rx="5" fill="#1f57b8"/><text x="280" y="53" font-size="9" text-anchor="middle" fill="#fff" font-family="Arial">כללי</text><text x="280" y="64" font-size="9" text-anchor="middle" fill="#fff" font-family="Arial">הכתיבה</text></svg>';
 
+/* =====================================================================
+   Remedial-teaching tools: individual plan (goals + progress chart with an aim line),
+   lesson log, home tasks, the personal error notebook (spaced repetition),
+   a placement check, a group (projector) lesson, shared reading with word
+   highlighting, a grammar lab and letter tracing.
+   ===================================================================== */
+var SHARED = SHARED || {};
+function planNorm(p) {
+  if (!p) return p;
+  p.goals = Array.isArray(p.goals) ? p.goals : [];
+  p.slog = Array.isArray(p.slog) ? p.slog : [];
+  p.tasks = Array.isArray(p.tasks) ? p.tasks : [];
+  p.errs = p.errs && typeof p.errs === "object" && !Array.isArray(p.errs) ? p.errs : {};
+  return p;
+}
+var PD = 86400000;
+function ymdIn(t) { var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function ymdOut(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12).getTime() : null; }
+
+/* ---------- 1. the error notebook: words the learner got wrong come back until they stick ---------- */
+var ERRBOX = [0, 1, 2, 4, 8, 16];
+function errWord(w) { return hPlain(String(w || "")).replace(/[^א-ת]/g, ""); }
+function errLog(w, ok) {
+  var p = cur(); w = errWord(w); if (!p || w.length < 2) return;
+  planNorm(p);
+  var e = p.errs[w], now = Date.now();
+  if (!ok) { e = e || { n: 0, b: 0 }; e.n++; e.b = 0; e.t = now; e.d = now + 10 * 60000; delete e.m; p.errs[w] = e; }
+  else if (e && !e.m) { e.b = Math.min(ERRBOX.length, (e.b || 0) + 1); e.t = now; if (e.b >= ERRBOX.length) e.m = now; else e.d = now + ERRBOX[e.b] * PD; }
+  else return;
+  var ks = Object.keys(p.errs); if (ks.length > 300) { ks.sort(function (a, b) { return (p.errs[a].t || 0) - (p.errs[b].t || 0); }); ks.slice(0, ks.length - 300).forEach(function (k) { delete p.errs[k]; }); }
+  persist(curId);
+}
+function errStats(p) {
+  planNorm(p); var now = Date.now(), all = Object.keys(p.errs), due = [], open = [], done = [];
+  all.forEach(function (w) { var e = p.errs[w]; if (e.m) done.push(w); else { open.push(w); if ((e.d || 0) <= now) due.push(w); } });
+  due.sort(function (a, b) { return (p.errs[b].n || 0) - (p.errs[a].n || 0); });
+  open.sort(function (a, b) { return (p.errs[b].n || 0) - (p.errs[a].n || 0); });
+  return { due: due, open: open, done: done };
+}
+GAMES.errs = { dom: "errs", hid: 1, n: "מחברת הטעויות", d: "המילים שהיו קשות לך במשחקים ובכתיבה חוזרות לכאן, עד שהן נכתבות נכון בלי לחשוב.", hello: "מסתכלים על המילה, מסתירים, כותבים מהזיכרון ובודקים. מילה שנכתבת נכון כמה פעמים, במרווחים שהולכים וגדלים, יוצאת מהמחברת.", how: "", col: "#b3261e" };
+GSCHED.errs = [["מסתכלים על המילה ושמים לב לאותיות הקשות.", "מסתירים וכותבים מהזיכרון.", "בודקים: מה שנכתב נכון מתקדם במחברת, ומה שלא חוזר מחר."], "עד 8 מילים", "3–5 דקות"];
+G5INIT.errs = function () {
+  var p = cur(), s = errStats(p), list = s.due.slice(0, 8);
+  if (list.length < 4) s.open.forEach(function (w) { if (list.length < 8 && list.indexOf(w) < 0) list.push(w); });
+  if (!list.length) list = g5pick(LCW, 6);
+  GM.items = list.map(function (w) { return { w: w, ph: "look", tries: 0, val: "" }; }); GM.n = GM.items.length;
+};
+
+/* ---------- 2. home tasks ---------- */
+var TASKK = { game: "משחק", read: "סיפור בספרייה", ws: "דף עבודה", errs: "מחברת הטעויות", place: "מבדק מיפוי", trace: "כתיבת אותיות" };
+function taskTitle(t) {
+  if (t.k === "game") return GAMES[t.ref] ? "משחק: " + GAMES[t.ref].n : "משחק";
+  if (t.k === "ws") return "דף עבודה: " + ((WSC[t.ref] || {}).n || "");
+  if (t.k === "read") return "לקרוא סיפור בספרייה ולענות על השאלות";
+  if (t.k === "errs") return "חזרה במחברת הטעויות";
+  if (t.k === "place") return "מבדק מיפוי קצר";
+  return TASKK[t.k] || "משימה";
+}
+function taskHook(kind, ref) {
+  var p = cur(); if (!p) return; planNorm(p);
+  var hit = false;
+  p.tasks.forEach(function (t) {
+    if (t.done) return;
+    var m = (t.k === kind && (!t.ref || t.ref === ref)) || (t.k === "errs" && kind === "game" && ref === "errs") || (t.k === "place" && kind === "game" && ref === "place") || (t.k === "trace" && kind === "game" && ref === "trace");
+    if (m) { t.done = Date.now(); hit = true; }
+  });
+  if (hit) persist(curId);
+}
+function taskOpen(t) {
+  if (t.k === "game" || t.k === "errs" || t.k === "place" || t.k === "trace") { gmOpen(t.k === "game" ? t.ref : t.k); return; }
+  if (t.k === "ws") { go("worksheets"); return; }
+  go("library");
+}
+function taskStripHTML() {
+  var p = cur(); if (!p || ROLE === "teacher") return "";
+  planNorm(p);
+  var open = p.tasks.filter(function (t) { return !t.done; }).sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15); }), es = errStats(p);
+  if (!open.length && !es.due.length) return "";
+  var now = Date.now(), h = '<section class="tstrip" aria-labelledby="tsh"><h2 id="tsh">המשימות שלי</h2><div class="tslist">';
+  open.slice(0, 6).forEach(function (t) {
+    var late = t.due && t.due < now - PD / 2;
+    h += '<button class="tsitem" data-tsk="' + esc(t.id) + '"><b>' + esc(taskTitle(t)) + '</b><span class="small' + (late ? " tslate" : "") + '">' + (t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך יעד") + '</span></button>';
+  });
+  if (es.due.length) h += '<button class="tsitem tserr" data-tskerr="1"><b>מחברת הטעויות</b><span class="small">' + es.due.length + (es.due.length === 1 ? " מילה מחכה לחזרה" : " מילים מחכות לחזרה") + '</span></button>';
+  return h + '</div></section>';
+}
+function taskStripBind() {
+  var p = cur(); if (!p) return;
+  each("[data-tsk]", function (b) { b.addEventListener("click", function () { var t = p.tasks.filter(function (x) { return x.id === b.getAttribute("data-tsk"); })[0]; if (t) taskOpen(t); }); });
+  each("[data-tskerr]", function (b) { b.addEventListener("click", function () { gmOpen("errs"); }); });
+}
+function taskStripInject() {
+  var h = taskStripHTML(), m = $("main"); if (!h || !m) return;
+  var anchor = m.querySelector(".gwelcome") || m.firstElementChild;
+  if (anchor && anchor.classList && anchor.classList.contains("gwelcome")) anchor.insertAdjacentHTML("afterend", h); else m.insertAdjacentHTML("afterbegin", h);
+  taskStripBind();
+}
+(function () {
+  ["renderGames", "renderLibrary", "renderWPick"].forEach(function (fn) {
+    var orig = window[fn]; if (typeof orig !== "function") return;
+    window[fn] = function () { var r = orig.apply(this, arguments); try { taskStripInject(); } catch (e) {} return r; };
+  });
+})();
+
+/* ---------- 3. goals with a progress chart and an aim line ---------- */
+var GMET = {
+  wcpm: { n: "מילים נכונות בדקה (קריאה בקול)", u: "מילים", short: "מילים נכונות בדקה" },
+  acc: { n: "דיוק בקריאה בקול", u: "%", short: "דיוק בקריאה" },
+  comp: { n: "הבנת הנקרא בניסיון ראשון", u: "%", short: "הבנה" },
+  spell: { n: "דיוק בכתיבה", u: "%", short: "דיוק בכתיבה" },
+  errs: { n: "מילים שנכבשו במחברת הטעויות", u: "מילים", short: "מילים שנכבשו" },
+  manual: { n: "מדידה ידנית (המורה מזין)", u: "", short: "מדידה" }
+};
+Object.keys(GDOM).forEach(function (d) { GMET["g:" + d] = { n: "הצלחה במשחקי " + GDOM[d], u: "%", short: GDOM[d] }; });
+function goalPoints(p, g) {
+  var m = g.m, out = [];
+  if (m === "wcpm") (p.aloud || []).forEach(function (a) { if (a.wpm && a.n >= 10) out.push({ t: a.t, v: Math.round(a.wpm * (a.acc > 1 ? a.acc / 100 : a.acc)) }); });
+  else if (m === "acc") (p.aloud || []).forEach(function (a) { if (a.n >= 10) out.push({ t: a.t, v: Math.round((a.acc > 1 ? a.acc : a.acc * 100)) }); });
+  else if (m === "comp") {
+    var by = {}; (p.atts || []).forEach(function (a) { var k = a.s + "|" + ymdIn(a.t); (by[k] = by[k] || { t: a.t, n: 0, ok: 0 }); by[k].n++; if (a.n === 0) by[k].ok++; by[k].t = Math.max(by[k].t, a.t); });
+    Object.keys(by).forEach(function (k) { var x = by[k]; if (x.n >= 2) out.push({ t: x.t, v: Math.round(x.ok / x.n * 100) }); });
+  }
+  else if (m === "spell") (p.writes || []).forEach(function (w) { if (typeof w.acc === "number") out.push({ t: w.t, v: Math.round(w.acc) }); });
+  else if (m === "errs") { var ms = []; Object.keys(p.errs || {}).forEach(function (w) { if (p.errs[w].m) ms.push(p.errs[w].m); }); ms.sort(); ms.forEach(function (t, i) { out.push({ t: t, v: i + 1 }); }); }
+  else if (m === "manual") out = (g.pts || []).slice();
+  else if (m.indexOf("g:") === 0) { var d = m.slice(2); (p.games || []).forEach(function (x) { if (GAMES[x.g] && GAMES[x.g].dom === d) out.push({ t: x.t, v: x.sc }); }); }
+  out.sort(function (a, b) { return a.t - b.t; });
+  return out;
+}
+function goalBase(p, m) {
+  var pts = goalPoints(p, { m: m }).slice(-3); if (!pts.length) return null;
+  return Math.round(pts.reduce(function (s, x) { return s + x.v; }, 0) / pts.length);
+}
+function goalStatus(p, g) {
+  var pts = goalPoints(p, g).filter(function (x) { return x.t >= g.start - PD; }), now = Date.now();
+  var aim = function (t) { var f = Math.max(0, Math.min(1, (t - g.start) / Math.max(PD, g.by - g.start))); return g.base + (g.target - g.base) * f; };
+  if (!pts.length) return { k: "none", t: "עוד אין מדידות מאז שהוגדרה המטרה.", last: null };
+  var tail = pts.slice(-3), lv = Math.round(tail.reduce(function (s, x) { return s + x.v; }, 0) / tail.length), up = g.target >= g.base;
+  var reached = up ? lv >= g.target : lv <= g.target, onTrack = up ? lv >= aim(now) - 0.5 : lv <= aim(now) + 0.5;
+  if (reached) return { k: "done", t: "המטרה הושגה: הממוצע של המדידות האחרונות הוא " + lv + ".", last: lv };
+  if (now > g.by) return { k: "late", t: "תאריך היעד עבר, והממוצע האחרון הוא " + lv + " מתוך " + g.target + ".", last: lv };
+  return onTrack ? { k: "ok", t: "בדרך הנכונה: הממוצע האחרון (" + lv + ") נמצא על קו היעד או מעליו.", last: lv } : { k: "low", t: "מתחת לקו היעד: הממוצע האחרון הוא " + lv + ", ולפי הקו צריך להיות בערך " + Math.round(aim(now)) + ". כדאי לשנות משהו בתרגול.", last: lv };
+}
+function goalChart(p, g) {
+  var W = 560, H = 210, L = 40, R = 14, T = 14, B = 30, pts = goalPoints(p, g).filter(function (x) { return x.t >= g.start - 30 * PD; });
+  var t0 = Math.min(g.start, pts.length ? pts[0].t : g.start), t1 = Math.max(g.by, pts.length ? pts[pts.length - 1].t : g.by, t0 + PD);
+  var vmax = Math.max(g.target, g.base, 10); pts.forEach(function (x) { vmax = Math.max(vmax, x.v); }); vmax = Math.ceil(vmax * 1.12 / 5) * 5;
+  var X = function (t) { return L + (t - t0) / (t1 - t0) * (W - L - R); }, Y = function (v) { return T + (1 - v / vmax) * (H - T - B); };
+  var h = '<svg class="gchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(GMET[g.m] ? GMET[g.m].short : "") + ': ' + pts.length + ' מדידות, קו יעד מ־' + g.base + ' ל־' + g.target + '">';
+  for (var k = 0; k <= 4; k++) { var v = Math.round(vmax * k / 4), y = Y(v); h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" class="gc-grid"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" class="gc-lab" text-anchor="end">' + v + '</text>'; }
+  h += '<text x="' + L + '" y="' + (H - 8) + '" class="gc-lab" text-anchor="start">' + fmtD(t0) + '</text><text x="' + (W - R) + '" y="' + (H - 8) + '" class="gc-lab" text-anchor="end">' + fmtD(t1) + '</text>';
+  h += '<line x1="' + X(g.start) + '" y1="' + Y(g.base) + '" x2="' + X(g.by) + '" y2="' + Y(g.target) + '" class="gc-aim"/>';
+  h += '<circle cx="' + X(g.by) + '" cy="' + Y(g.target) + '" r="5" class="gc-goal"/>';
+  if (pts.length > 1) h += '<polyline class="gc-line" points="' + pts.map(function (x) { return X(x.t).toFixed(1) + "," + Y(x.v).toFixed(1); }).join(" ") + '"/>';
+  pts.forEach(function (x) { h += '<circle cx="' + X(x.t).toFixed(1) + '" cy="' + Y(x.v).toFixed(1) + '" r="4" class="gc-pt"><title>' + fmtD(x.t) + ": " + x.v + '</title></circle>'; });
+  return h + '</svg><div class="gc-key small"><span><i class="k-pt"></i>מדידות</span><span><i class="k-aim"></i>קו היעד</span></div>';
+}
+
+/* ---------- 4. the plan page for one learner (teacher) ---------- */
+var PL = { msg: "", edit: null, open: {} };
+function planGo(id) { var p = P[id]; if (!p) return; SEC = p.sec === "write" ? "write" : "read"; curId = id; applySettings(); PL.msg = ""; go("plan"); }
+function renderPlan() {
+  var p = cur(); if (!p) { go("tdash"); return; }
+  planNorm(p);
+  var shared = SHARED[curId], es = errStats(p), now = Date.now();
+  var games = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid && k !== "film" && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === (p.sec === "write" ? "write" : "read") || (p.sec !== "write" && !GDSEC[GAMES[k].dom])); });
+  var h = '<div class="crumb"><button class="btn quiet sm" id="plback">חזרה ללוח המורה</button><span class="sp"></span><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
+    '<section class="adm-head"><div><h1>התוכנית של ' + esc(p.name) + '</h1><p class="small">' + (p.sec === "write" ? "סולם הכתיבה" : "סולם הקריאה") + ', דרגה ' + p.level + (shared ? ' · משותף איתך על ידי ' + esc(shared.by || "מורה אחר") : '') + '</p></div></section>' + (PL.msg ? '<p class="adm-banner" role="status">' + esc(PL.msg) + '</p>' : '');
+
+  /* placement */
+  h += '<section class="card"><h2>מבדק מיפוי</h2>' + (p.place ? '<p>נעשה ב־' + fmtD(p.place.t) + '. הדרגה שהומלצה: <b>' + p.place.rec + '</b>.</p><div class="plparts">' + Object.keys(PLPART).map(function (k) { var v = p.place.parts[k]; return v === undefined ? "" : '<span><b>' + v + '%</b>' + PLPART[k] + '</span>'; }).join("") + '</div>' : '<p>עוד לא נעשה. המבדק לוקח בערך עשר דקות: צלילים, קריאת מילים, כתיב והבנה, והוא קובע את הדרגה ההתחלתית.</p>') +
+    '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div></section>';
+
+  /* goals */
+  h += '<section class="card"><h2>תוכנית לימודים אישית: מטרות</h2>';
+  if (!p.goals.length) h += '<p class="small">עוד אין מטרות. מטרה טובה היא מדידה ותחומה בזמן, למשל: "60 מילים נכונות בדקה עד סוף השליש".</p>';
+  p.goals.forEach(function (g) {
+    var st = goalStatus(p, g), met = GMET[g.m] || { n: g.m, u: "" };
+    h += '<article class="plgoal st-' + st.k + '"><div class="plgh"><div><h3>' + esc(g.title || met.n) + '</h3><p class="small">' + esc(met.n) + ': מ־' + g.base + ' ל־<b>' + g.target + (met.u === "%" ? "%" : "") + '</b> עד ' + fmtD(g.by) + '</p></div><span class="plst">' + ({ done: "הושגה", ok: "בדרך", low: "מתחת לקו", late: "עבר התאריך", none: "אין מדידות" })[st.k] + '</span></div>' +
+      goalChart(p, g) + '<p class="small">' + esc(st.t) + '</p>' +
+      (g.m === "manual" ? '<form class="plrow" data-gpt="' + g.id + '"><label class="field"><span>מדידה חדשה</span><input type="number" step="any" required data-gptv></label><label class="field"><span>תאריך</span><input type="date" value="' + ymdIn(now) + '" data-gptd></label><button class="btn sm" type="submit">הוספה</button></form>' : '') +
+      '<div class="nav-row"><button class="btn sm quiet addel" data-gdel="' + g.id + '">' + (PL.edit === "del" + g.id ? "ללחוץ שוב כדי למחוק" : "מחיקת המטרה") + '</button></div></article>';
+  });
+  var opt = Object.keys(GMET).map(function (k) { return '<option value="' + k + '">' + esc(GMET[k].n) + '</option>'; }).join("");
+  h += '<form id="plgf" class="plform"><h3>מטרה חדשה</h3><label class="field"><span>מה רוצים להשיג (במילים שלך)</span><input id="plgt" maxlength="120" placeholder="למשל: קריאה שוטפת של קטעים בדרגה 2"></label>' +
+    '<div class="plrow"><label class="field"><span>איך מודדים</span><select id="plgm">' + opt + '</select></label><label class="field"><span>נקודת התחלה</span><input id="plgb" type="number" step="any" required></label><label class="field"><span>יעד</span><input id="plgg" type="number" step="any" required></label><label class="field"><span>עד תאריך</span><input id="plgd" type="date" required value="' + ymdIn(now + 70 * PD) + '"></label></div>' +
+    '<p class="small" id="plgbh"></p><div class="nav-row"><button class="btn primary" type="submit">הוספת המטרה</button></div></form></section>';
+
+  /* tasks */
+  h += '<section class="card"><h2>משימות לבית</h2>';
+  var tl = p.tasks.slice().sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.due || 9e15) - (b.due || 9e15); });
+  h += tl.length ? '<ul class="pllist">' + tl.map(function (t) { var late = !t.done && t.due && t.due < now - PD / 2; return '<li class="' + (t.done ? "done" : (late ? "late" : "")) + '"><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + (t.done ? "בוצעה ב־" + fmtD(t.done) : (t.due ? (late ? "באיחור, היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך")) + '</span></span><button class="btn sm quiet" data-tdel="' + esc(t.id) + '">הסרה</button></li>'; }).join("") + '</ul>' : '<p class="small">אין משימות. משימה מופיעה לתלמיד בראש מסך המשחקים והספרייה, ומסומנת כבוצעה כשהוא מסיים אותה.</p>';
+  h += '<form id="pltf" class="plform"><div class="plrow"><label class="field"><span>סוג</span><select id="pltk"><option value="game">משחק</option><option value="read">סיפור בספרייה</option><option value="ws">דף עבודה</option><option value="errs">מחברת הטעויות</option><option value="trace">כתיבת אותיות</option></select></label>' +
+    '<label class="field" id="pltgw"><span>איזה משחק</span><select id="pltg">' + games.map(function (k) { return '<option value="' + k + '">' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label>' +
+    '<label class="field" id="pltww" hidden><span>איזה תחום</span><select id="pltw">' + Object.keys(WSC).filter(function (c) { return WSC[c].sec === (p.sec === "write" ? "write" : "read"); }).map(function (c) { return '<option value="' + c + '">' + esc(WSC[c].n) + '</option>'; }).join("") + '</select></label>' +
+    '<label class="field"><span>עד תאריך</span><input id="pltd" type="date" value="' + ymdIn(now + 7 * PD) + '"></label></div><div class="nav-row"><button class="btn primary" type="submit">שליחת המשימה</button></div></form></section>';
+
+  /* error notebook */
+  h += '<section class="card"><h2>מחברת הטעויות</h2><p>' + es.open.length + ' מילים בתרגול, מתוכן ' + es.due.length + ' מחכות לחזרה עכשיו. ' + es.done.length + ' מילים כבר נכבשו.</p>' +
+    (es.open.length ? '<p class="plwords">' + es.open.slice(0, 30).map(function (w) { var e = p.errs[w]; return '<span title="טעויות: ' + e.n + '">' + esc(w) + (e.n > 1 ? '<sup>' + e.n + '</sup>' : '') + '</span>'; }).join("") + '</p>' : '<p class="small">מילים נכנסות לכאן כשהתלמיד טועה בהן במשחקי כתיב ובתרגיל "מסתכלים, מסתירים, כותבים".</p>') + '</section>';
+
+  /* lesson log */
+  h += '<section class="card"><h2>יומן שיעורים</h2><form id="plsf" class="plform"><div class="plrow"><label class="field"><span>תאריך</span><input id="plsd" type="date" value="' + ymdIn(now) + '"></label><label class="field"><span>דקות</span><input id="plsm" type="number" min="1" max="240" value="45"></label></div>' +
+    '<label class="field"><span>מה עשינו</span><textarea id="plsa" rows="2" maxlength="800"></textarea></label><label class="field"><span>מה עבד ומה היה קשה</span><textarea id="plsb" rows="2" maxlength="800"></textarea></label><label class="field"><span>לשיעור הבא</span><textarea id="plsc" rows="2" maxlength="800"></textarea></label>' +
+    '<div class="nav-row"><button class="btn primary" type="submit">שמירה ביומן</button>' + (p.slog.length ? '<button class="btn" type="button" id="plsx">הורדת היומן</button>' : '') + '<span class="small" id="copied" role="status"></span></div></form>';
+  var sl = p.slog.slice().sort(function (a, b) { return b.t - a.t; });
+  if (sl.length) h += '<div class="pllog">' + sl.slice(0, 30).map(function (s) { return '<article><header><b>' + fmtD(s.t) + '</b><span class="small">' + (s.mins ? s.mins + " דקות" : "") + '</span><button class="btn sm quiet" data-sdel="' + esc(s.id) + '">מחיקה</button></header>' + (s.a ? '<p><b>מה עשינו:</b> ' + esc(s.a) + '</p>' : '') + (s.b ? '<p><b>מה עבד:</b> ' + esc(s.b) + '</p>' : '') + (s.c ? '<p><b>לשיעור הבא:</b> ' + esc(s.c) + '</p>' : '') + '</article>'; }).join("") + '</div>';
+  h += '</section>';
+
+  /* sharing with other staff (only where accounts exist) */
+  h += '<section class="card" id="plshare"><h2>שיתוף עם אנשי צוות</h2>' + (typeof sbShareHTML === "function" ? sbShareHTML(curId) : '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת באתר, כשכל אחת נכנסת עם החשבון שלה.</p>') + '</section>';
+
+  $("main").innerHTML = h;
+  PL.msg = "";
+  $("plback").addEventListener("click", function () { go("tdash"); });
+  $("plrep").addEventListener("click", function () { go(p.sec === "write" ? "wstats" : "stats"); });
+  $("plplace").addEventListener("click", function () { if (p.tasks.some(function (t) { return t.k === "place" && !t.done; })) return; p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(curId); PL.msg = "המבדק נשלח. התלמיד יראה אותו בראש מסך המשחקים."; renderPlan(); });
+  function baseHint() { var m = $("plgm").value, b = goalBase(p, m); $("plgbh").textContent = b === null ? "עוד אין נתונים במדד הזה. כותבים נקודת התחלה לפי מה שידוע." : "לפי שלוש המדידות האחרונות, נקודת ההתחלה היא בערך " + b + "."; if (b !== null) $("plgb").value = b; }
+  $("plgm").addEventListener("change", baseHint); baseHint();
+  $("plgf").addEventListener("submit", function (e) {
+    e.preventDefault(); var b = parseFloat($("plgb").value), g = parseFloat($("plgg").value), d = ymdOut($("plgd").value);
+    if (isNaN(b) || isNaN(g) || !d) return; if (d <= now) { $("plgbh").textContent = "תאריך היעד צריך להיות בעתיד."; return; }
+    p.goals.push({ id: uid(), title: $("plgt").value.trim(), m: $("plgm").value, base: b, target: g, start: now, by: d, pts: [] }); persist(curId); PL.msg = "המטרה נוספה."; renderPlan();
+  });
+  each("[data-gpt]", function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); var g = p.goals.filter(function (x) { return x.id === f.getAttribute("data-gpt"); })[0], v = parseFloat(f.querySelector("[data-gptv]").value), t = ymdOut(f.querySelector("[data-gptd]").value) || now; if (!g || isNaN(v)) return; g.pts = g.pts || []; g.pts.push({ t: t, v: v }); persist(curId); renderPlan(); }); });
+  each("[data-gdel]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-gdel"); if (PL.edit !== "del" + id) { PL.edit = "del" + id; renderPlan(); return; } PL.edit = null; p.goals = p.goals.filter(function (x) { return x.id !== id; }); persist(curId); renderPlan(); }); });
+  $("pltk").addEventListener("change", function () { var k = $("pltk").value; $("pltgw").hidden = k !== "game"; $("pltww").hidden = k !== "ws"; });
+  $("pltf").addEventListener("submit", function (e) { e.preventDefault(); var k = $("pltk").value, t = { id: uid(), k: k, t: now, due: ymdOut($("pltd").value) }; if (k === "game") t.ref = $("pltg").value; if (k === "ws") t.ref = $("pltw").value; p.tasks.push(t); if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200); persist(curId); PL.msg = "המשימה נשלחה: " + taskTitle(t) + "."; renderPlan(); });
+  each("[data-tdel]", function (b) { b.addEventListener("click", function () { p.tasks = p.tasks.filter(function (x) { return x.id !== b.getAttribute("data-tdel"); }); persist(curId); renderPlan(); }); });
+  $("plsf").addEventListener("submit", function (e) {
+    e.preventDefault(); var a = $("plsa").value.trim(), b2 = $("plsb").value.trim(), c = $("plsc").value.trim(); if (!a && !b2 && !c) return;
+    p.slog.push({ id: uid(), t: ymdOut($("plsd").value) || now, mins: parseInt($("plsm").value, 10) || 0, a: a, b: b2, c: c }); if (p.slog.length > 400) p.slog.splice(0, p.slog.length - 400); persist(curId); PL.msg = "נשמר ביומן."; renderPlan();
+  });
+  if ($("plsx")) $("plsx").addEventListener("click", function () {
+    var q = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
+    var rows = [["תאריך", "דקות", "מה עשינו", "מה עבד", "לשיעור הבא"].join(",")].concat(p.slog.slice().sort(function (a, b) { return a.t - b.t; }).map(function (s) { return [fmtD(s.t), s.mins || "", q(s.a), q(s.b), q(s.c)].join(","); }));
+    saveFile("יומן-שיעורים-" + p.name + ".csv", "﻿" + rows.join("\n"));
+  });
+  each("[data-sdel]", function (b) { b.addEventListener("click", function () { p.slog = p.slog.filter(function (x) { return x.id !== b.getAttribute("data-sdel"); }); persist(curId); renderPlan(); }); });
+  if (typeof sbShareBind === "function") sbShareBind(curId);
+}
+
+/* ---------- 5. grammar lab: tenses, person, gender and number ---------- */
+/* each verb: past (he, she, they), present (he, she, they), future (he, she, they), and what follows it */
+var GRV = [
+  ["הלך", "הלכה", "הלכו", "הולך", "הולכת", "הולכים", "ילך", "תלך", "ילכו", "לגן"],
+  ["אכל", "אכלה", "אכלו", "אוכל", "אוכלת", "אוכלים", "יאכל", "תאכל", "יאכלו", "תפוח"],
+  ["כתב", "כתבה", "כתבו", "כותב", "כותבת", "כותבים", "יכתוב", "תכתוב", "יכתבו", "מכתב"],
+  ["קרא", "קראה", "קראו", "קורא", "קוראת", "קוראים", "יקרא", "תקרא", "יקראו", "ספר"],
+  ["למד", "למדה", "למדו", "לומד", "לומדת", "לומדים", "ילמד", "תלמד", "ילמדו", "שיר חדש"],
+  ["שמע", "שמעה", "שמעו", "שומע", "שומעת", "שומעים", "ישמע", "תשמע", "ישמעו", "סיפור"],
+  ["סגר", "סגרה", "סגרו", "סוגר", "סוגרת", "סוגרים", "יסגור", "תסגור", "יסגרו", "את הדלת"],
+  ["פתח", "פתחה", "פתחו", "פותח", "פותחת", "פותחים", "יפתח", "תפתח", "יפתחו", "את החלון"],
+  ["צייר", "ציירה", "ציירו", "מצייר", "מציירת", "מציירים", "יצייר", "תצייר", "יציירו", "פרח"],
+  ["שיחק", "שיחקה", "שיחקו", "משחק", "משחקת", "משחקים", "ישחק", "תשחק", "ישחקו", "בכדור"],
+  ["שתה", "שתתה", "שתו", "שותה", "שותה", "שותים", "ישתה", "תשתה", "ישתו", "מים"],
+  ["בנה", "בנתה", "בנו", "בונה", "בונה", "בונים", "יבנה", "תבנה", "יבנו", "מגדל"]
+];
+var GRSUBJ = [["דני", 0], ["אבא", 0], ["המורה יוסי", 0], ["נועה", 1], ["אמא", 1], ["המורה רחל", 1], ["הילדים", 2], ["החברים שלי", 2]];
+var GRTIME = [["אתמול", 0, "עבר"], ["עכשיו", 1, "הווה"], ["מחר", 2, "עתיד"]];
+var GRADJ = [["גדול", "גדולה", "גדולים", "גדולות"], ["קטן", "קטנה", "קטנים", "קטנות"], ["חדש", "חדשה", "חדשים", "חדשות"], ["שמח", "שמחה", "שמחים", "שמחות"], ["נקי", "נקייה", "נקיים", "נקיות"], ["יפה", "יפה", "יפים", "יפות"], ["טעים", "טעימה", "טעימים", "טעימות"]];
+var GRNOUN = [["הילד", 0, [0, 1, 3]], ["הילדה", 1, [0, 1, 3]], ["הילדים", 2, [0, 1, 3]], ["הילדות", 3, [0, 1, 3]], ["הספר", 0, [0, 1, 2]], ["המחברת", 1, [0, 1, 2, 4]], ["הבתים", 2, [0, 1, 2, 4]], ["העוגיות", 3, [6, 0, 1]], ["הכלב", 0, [0, 1, 3]], ["העוגה", 1, [6, 0, 1]], ["הפרחים", 2, [5, 0, 1]], ["המכוניות", 3, [0, 1, 2, 4]]];
+var GRNAME = ["זכר יחיד", "נקבה יחידה", "זכר רבים", "נקבה רבות"];
+function grItem(kind) {
+  var v = gpick(GRV), s = gpick(GRSUBJ), tm = gpick(GRTIME), w, r;
+  if (kind === 0) { /* tense */
+    var forms = [v[s[1]], v[3 + s[1]], v[6 + s[1]]], ok = forms[tm[1]];
+    if (forms[0] === forms[1] || forms[1] === forms[2]) return grItem(1);
+    r = g5opts(ok, forms.filter(function (x) { return x !== ok; }));
+    return { q: "איזו מילה מתאימה לזמן במשפט?", preC: tm[0] + " " + s[0] + " ___ " + v[9] + ".", opts: r.opts, a: r.a, ex: "המילה <b>" + tm[0] + "</b> אומרת שזה " + tm[2] + ", ולכן <b>" + ok + "</b>." };
+  }
+  if (kind === 1) { /* person */
+    var b0 = tm[1] * 3, set = [v[b0], v[b0 + 1], v[b0 + 2]], ok2 = set[s[1]];
+    var others = set.filter(function (x) { return x !== ok2; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    if (others.length < 2) return grItem(0);
+    r = g5opts(ok2, others);
+    return { q: "איזו מילה מתאימה למי שעושה את הפעולה?", preC: tm[0] + " " + s[0] + " ___ " + v[9] + ".", opts: r.opts, a: r.a, ex: "<b>" + s[0] + "</b> " + (s[1] === 0 ? "הוא זכר יחיד" : (s[1] === 1 ? "היא נקבה יחידה" : "הם רבים")) + ", ולכן <b>" + ok2 + "</b>." };
+  }
+  var n = gpick(GRNOUN), a = GRADJ[gpick(n[2])], ok3 = a[n[1]];
+  var oth = a.filter(function (x) { return x !== ok3; }).filter(function (x, i, arr) { return arr.indexOf(x) === i; });
+  r = g5opts(ok3, shuffle(oth).slice(0, 2));
+  return { q: "איזו מילה מתאימה לשם?", preC: n[0] + " ___.", opts: r.opts, a: r.a, ex: "<b>" + n[0] + "</b> הוא " + GRNAME[n[1]] + ", ולכן <b>" + n[0] + " " + ok3 + "</b>." };
+}
+GAMES.gram = { dom: "wx", n: "מעבדת הדקדוק", d: "בוחרים את צורת המילה שמתאימה: עבר, הווה או עתיד, הוא, היא או הם, זכר או נקבה, יחיד או רבים.", hello: "מסתכלים על המילה שמספרת מתי ומי, ובוחרים את הצורה שמתאימה לה.", how: "", col: "#6a3fb5" };
+GSCHED.gram = [["קוראים את המשפט עם החסר.", "מחפשים את המילה שמספרת מתי (אתמול, עכשיו, מחר) או מי.", "בוחרים את הצורה שמתאימה."], "10 משפטים", "4–6 דקות"];
+G5INIT.gram = function () { var it = []; for (var i = 0; i < 10; i++) it.push(grItem(i % 3)); GM.items = shuffle(it); GM.n = GM.items.length; };
+
+/* ---------- 6. letter tracing: printed or handwritten letters ---------- */
+GAMES.trace = { dom: "sp", n: "כותבים אותיות", d: "עוקבים עם האצבע או עם העכבר אחרי צורת האות, בכתב דפוס או בכתב יד, ובודקים כמה מהאות כוסתה.", hello: "עוברים עם האצבע על האות האפורה, לאט ובזהירות. כשמסיימים לוחצים על בדיקה.", how: "", col: "#0f7a6a" };
+GSCHED.trace = [["בוחרים כתב דפוס או כתב יד.", "עוברים עם האצבע על כל הקווים של האות.", "לוחצים על בדיקה. אפשר למחוק ולנסות שוב."], "8 אותיות", "4–6 דקות"];
+var TRL = "אבגדהוזחטיכלמנסעפצקרשתךםןףץ";
+G5INIT.trace = function () { GM.ex.font = GM.ex.font || "print"; GM.items = shuffle(TRL.split("")).slice(0, 8).map(function (l) { return { l: l, tries: 0 }; }); GM.n = GM.items.length; };
+function trFont(px) { return px + "px " + (GM.ex.font === "ktav" ? '"KtavYad", ' : '"Heebo", "Arial", ') + "sans-serif"; }
+function gmTrace() {
+  var it = GM.items[GM.i];
+  var h = '<div class="gpanel gcenter gq"><p class="gqq">' + (it.done ? "" : "עוברים עם האצבע על האות ") + '<b class="trname">' + it.l + '</b></p>' +
+    '<div class="row trfont" role="group" aria-label="סוג הכתב"><button class="chip" data-trf="print" aria-pressed="' + (GM.ex.font !== "ktav") + '">כתב דפוס</button><button class="chip" data-trf="ktav" aria-pressed="' + (GM.ex.font === "ktav") + '">כתב יד</button></div>' +
+    '<div class="trbox"><canvas id="trcv" class="trcv" width="600" height="600" aria-label="משטח כתיבה לאות ' + it.l + '"></canvas></div>' +
+    (it.done ? gmFb(it.sc > 0, it.fb) + '<div class="nav-row">' + (it.sc < 1 && it.tries < 2 ? '<button class="btn" id="tragain">לנסות שוב</button>' : '') + '<button class="btn primary lg" id="gnext">' + (GM.i + 1 >= GM.n ? "לסיום" : "הבא") + '</button></div>'
+      : '<div class="nav-row"><button class="btn" id="trclr">מחיקה</button><button class="btn primary lg" id="trchk">בדיקה</button></div><p class="small" id="trmsg" role="status"></p>') + '</div>';
+  $("main").innerHTML = gmFrame(h); gmBind();
+  var cv = $("trcv"), c = cv.getContext("2d"), S = 600, LW = 34, strokes = it.strokes || [], draw = null;
+  function guide(ctx, col) { ctx.font = trFont(GM.ex.font === "ktav" ? 470 : 400); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = col; ctx.fillText(it.l, S / 2, GM.ex.font === "ktav" ? 400 : 430); }
+  function paint() {
+    c.clearRect(0, 0, S, S); c.fillStyle = "#fff"; c.fillRect(0, 0, S, S);
+    c.strokeStyle = "#cfe0f5"; c.lineWidth = 3; [140, 430].forEach(function (y) { c.beginPath(); c.moveTo(20, y); c.lineTo(S - 20, y); c.stroke(); });
+    guide(c, "#d9d9e3");
+    c.strokeStyle = it.done ? (it.sc > 0 ? "#0f9d63" : "#b3261e") : "#2b5bd7"; c.lineWidth = LW; c.lineCap = "round"; c.lineJoin = "round";
+    strokes.forEach(function (s) { c.beginPath(); s.forEach(function (pt, k) { if (k) c.lineTo(pt[0], pt[1]); else c.moveTo(pt[0], pt[1]); }); if (s.length === 1) c.lineTo(s[0][0] + 0.1, s[0][1]); c.stroke(); });
+  }
+  (document.fonts && document.fonts.load ? document.fonts.load(trFont(100), it.l) : Promise.resolve()).then(paint, paint); paint();
+  function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * S, (e.clientY - r.top) / r.height * S]; }
+  if (!it.done) {
+    cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} draw = [pt(e)]; strokes.push(draw); it.strokes = strokes; paint(); });
+    cv.addEventListener("pointermove", function (e) { if (!draw) return; e.preventDefault(); draw.push(pt(e)); paint(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { cv.addEventListener(ev, function () { draw = null; }); });
+  }
+  each("[data-trf]", function (b) { b.addEventListener("click", function () { GM.ex.font = b.getAttribute("data-trf"); it.strokes = []; renderGPlay(); }); });
+  if ($("trclr")) $("trclr").addEventListener("click", function () { strokes.length = 0; paint(); });
+  if ($("tragain")) $("tragain").addEventListener("click", function () { it.done = false; it.strokes = []; renderGPlay(); });
+  if ($("trchk")) $("trchk").addEventListener("click", function () {
+    if (!strokes.length) { $("trmsg").textContent = "עוד לא כתבת. עוברים עם האצבע על האות האפורה."; return; }
+    var N = 150, k = S / N, mk = function () { var o = document.createElement("canvas"); o.width = o.height = N; return o; };
+    var g1 = mk(), x1 = g1.getContext("2d"); x1.scale(1 / k, 1 / k); guide(x1, "#000");
+    var g2 = mk(), x2 = g2.getContext("2d"); x2.scale(1 / k, 1 / k); x2.strokeStyle = "#000"; x2.lineWidth = LW + 14; x2.lineCap = "round"; x2.lineJoin = "round";
+    strokes.forEach(function (s) { x2.beginPath(); s.forEach(function (q, j) { if (j) x2.lineTo(q[0], q[1]); else x2.moveTo(q[0], q[1]); }); if (s.length === 1) x2.lineTo(s[0][0] + 0.1, s[0][1]); x2.stroke(); });
+    var g3 = mk(), x3 = g3.getContext("2d"); x3.scale(1 / k, 1 / k); x3.strokeStyle = "#000"; x3.lineWidth = LW; x3.lineCap = "round"; x3.lineJoin = "round";
+    strokes.forEach(function (s) { x3.beginPath(); s.forEach(function (q, j) { if (j) x3.lineTo(q[0], q[1]); else x3.moveTo(q[0], q[1]); }); x3.stroke(); });
+    var gl = mk(), xl = gl.getContext("2d"); xl.scale(1 / k, 1 / k); xl.strokeStyle = "#000"; xl.lineWidth = 46; xl.lineJoin = "round"; xl.font = trFont(GM.ex.font === "ktav" ? 470 : 400); xl.textAlign = "center"; xl.textBaseline = "alphabetic"; xl.strokeText(it.l, S / 2, GM.ex.font === "ktav" ? 400 : 430); guide(xl, "#000");
+    var A = x1.getImageData(0, 0, N, N).data, B = x2.getImageData(0, 0, N, N).data, C = x3.getImageData(0, 0, N, N).data, D = xl.getImageData(0, 0, N, N).data, tot = 0, cov = 0, ink = 0, out = 0;
+    for (var i = 3; i < A.length; i += 4) { if (A[i] > 100) { tot++; if (B[i] > 100) cov++; } if (C[i] > 100) { ink++; if (D[i] < 100) out++; } }
+    var cr = tot ? cov / tot : 0, orr = ink ? out / ink : 1;
+    it.tries++; it.done = true;
+    it.sc = cr >= 0.72 && orr <= 0.3 ? 1 : (cr >= 0.5 && orr <= 0.45 ? 0.5 : 0);
+    it.fb = it.sc === 1 ? "יפה מאוד! כיסית " + Math.round(cr * 100) + "% מהאות ונשארת בתוכה." : (it.sc === 0.5 ? "כמעט. כיסית " + Math.round(cr * 100) + "% מהאות." + (orr > 0.3 ? " חלק מהקו יצא מחוץ לאות." : " חסרים עוד קטעים של האות.") : (cr < 0.5 ? "חסרים עוד הרבה קטעים של האות. עוברים על כל הקווים האפורים." : "הקו יצא הרבה מחוץ לאות. כותבים לאט, על האות האפורה."));
+    if (it.sc > 0 || it.tries >= 2) gmCredit(it.sc); if (it.sc === 1) confetti(14);
+    renderGPlay();
+  });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+}
+
+/* ---------- 7. placement check ---------- */
+var PLPART = { pa: "מודעות לצלילים", dec: "קריאת מילים", sp: "כתיב", comp: "הבנת הנקרא" };
+GAMES.place = { dom: "place", hid: 1, n: "מבדק מיפוי", d: "כמה משימות קצרות שעוזרות לדעת מאיפה להתחיל: צלילים, קריאת מילים, כתיב והבנה.", hello: "זה לא מבחן. עונים הכי טוב שאפשר, ואם לא יודעים, מנחשים. בסוף נדע מאיזה שלב להתחיל.", how: "", col: "#2b5bd7" };
+GSCHED.place = [["שומעים מילה ובוחרים באיזה צליל היא מתחילה.", "קוראים מילה ובוחרים אותה מתוך כמה מילים דומות.", "משלימים אות חסרה, וקוראים קטעים קצרים עם שאלה."], "13 שאלות", "8–12 דקות"];
+function plTake(id, n, part) { var keep = GM.items, kn = GM.n; G5INIT[id](); var it = GM.items.slice(0, n); GM.items = keep; GM.n = kn; it.forEach(function (x) { x.part = part; x.auto = 0; }); return it; }
+G5INIT.place = function () {
+  var it = [].concat(plTake("sound", 2, "pa"), plTake("rhyme", 2, "pa"), plTake("pic", 3, "dec"), plTake("homo", 3, "sp"), plTake("title", 1, "comp"), plTake("infer", 2, "comp"));
+  GM.items = it; GM.n = it.length;
+};
+function plFinish(p) {
+  var by = {}; GM.items.forEach(function (x) { var b = by[x.part] = by[x.part] || { s: 0, n: 0 }; b.n++; b.s += x.sc || 0; });
+  var parts = {}; Object.keys(by).forEach(function (k) { parts[k] = Math.round(by[k].s / by[k].n * 100); });
+  var core = ((parts.dec || 0) + (parts.comp || 0)) / 2, rec = core < 50 ? 1 : (core < 80 ? 2 : 3);
+  p.place = { t: Date.now(), parts: parts, rec: rec }; p.level = rec;
+}
+
+/* ---------- 8. group lesson on a projector ---------- */
+var GRP = { ph: "setup", ids: [], act: "rhyme", rounds: 2, items: [], i: 0, res: {}, tried: [] };
+var GRPACT = ["sound", "rhyme", "syl", "pic", "pref", "homo", "conn", "gram", "title", "infer"];
+function renderGroup() {
+  var m = $("main");
+  if (GRP.ph === "setup") {
+    var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
+    m.innerHTML = '<div class="crumb"><button class="btn quiet sm" id="grback">חזרה ללוח המורה</button></div><section class="card"><h1>שיעור קבוצתי</h1><p>מקרינים על הלוח, והתלמידים עונים בתורות. כל תשובה נרשמת בדוח של התלמיד שענה.</p>' +
+      '<fieldset class="grpick"><legend>מי משתתף</legend>' + (ids.length ? ids.map(function (id) { return '<label class="grchk"><input type="checkbox" value="' + esc(id) + '"' + (GRP.ids.indexOf(id) >= 0 ? " checked" : "") + '> ' + esc(P[id].name) + '</label>'; }).join("") : '<p class="small">עוד אין תלמידים בכיתה.</p>') + '</fieldset>' +
+      '<div class="plrow"><label class="field"><span>מה מתרגלים</span><select id="gract">' + GRPACT.filter(function (k) { return GAMES[k] && G5INIT[k]; }).map(function (k) { return '<option value="' + k + '"' + (GRP.act === k ? " selected" : "") + '>' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label>' +
+      '<label class="field"><span>שאלות לכל תלמיד</span><select id="grrnd">' + [1, 2, 3, 4].map(function (n) { return '<option' + (GRP.rounds === n ? " selected" : "") + '>' + n + '</option>'; }).join("") + '</select></label></div>' +
+      '<div class="nav-row"><button class="btn primary lg" id="grgo">מתחילים</button><span class="small" id="grmsg" role="status"></span></div></section>';
+    $("grback").addEventListener("click", function () { go("tdash"); });
+    $("grgo").addEventListener("click", function () {
+      GRP.ids = [].slice.call(document.querySelectorAll(".grpick input:checked")).map(function (x) { return x.value; });
+      GRP.act = $("gract").value; GRP.rounds = parseInt($("grrnd").value, 10) || 2;
+      if (GRP.ids.length < 1) { $("grmsg").textContent = "בוחרים לפחות תלמיד אחד."; return; }
+      var need = GRP.ids.length * GRP.rounds, pool = [], keep = GM; GM = { id: GRP.act, items: [], ex: {}, n: 0 };
+      var guard = 0; while (pool.length < need && guard++ < 10) { G5INIT[GRP.act](); pool = pool.concat(GM.items); }
+      GM = keep; GRP.items = pool.slice(0, need); GRP.i = 0; GRP.res = {}; GRP.tried = []; GRP.ph = "play"; GRP.t0 = Date.now(); renderGroup();
+    });
+    return;
+  }
+  if (GRP.ph === "end") {
+    var rows = GRP.ids.map(function (id) { var r = GRP.res[id] || []; var s = r.reduce(function (a, b) { return a + b; }, 0); return { n: P[id] ? P[id].name : "", s: s, k: r.length }; });
+    m.innerHTML = '<section class="card grend"><h1>סוף השיעור</h1><ul class="grscore">' + rows.map(function (r) { return '<li><b>' + esc(r.n) + '</b><span>' + r.s + ' מתוך ' + r.k + '</span></li>'; }).join("") + '</ul><p class="small">התוצאות נשמרו בדוח של כל תלמיד.</p><div class="nav-row"><button class="btn primary" id="grnew">שיעור נוסף</button><button class="btn" id="grback">חזרה ללוח המורה</button></div></section>';
+    $("grnew").addEventListener("click", function () { GRP.ph = "setup"; renderGroup(); });
+    $("grback").addEventListener("click", function () { GRP.ph = "setup"; go("tdash"); });
+    return;
+  }
+  var it = GRP.items[GRP.i], who = GRP.ids[GRP.i % GRP.ids.length], pw = P[who];
+  var pre = it.preT ? '<div class="gqtext">' + esc(it.preT) + '</div>' : (it.preC ? '<div class="gqtext">' + esc(it.preC).replace("___", '<u class="gblank">____</u>') + '</div>' : "");
+  var big = it.bigw ? '<span class="gqw">' + esc(it.bigw) + '</span>' : (it.big || "");
+  m.innerHTML = '<section class="grstage" aria-live="polite"><div class="grtop"><span class="grturn">התור של <b>' + esc(pw ? pw.name : "") + '</b></span><span class="small">שאלה ' + (GRP.i + 1) + ' מתוך ' + GRP.items.length + '</span><button class="btn sm quiet" id="grstop">סיום השיעור</button></div>' +
+    pre + '<p class="gqq">' + it.q + '</p>' + (big ? '<div class="gqbig">' + big + '</div>' : '') + (it.say && TTS.ok ? '<button class="btn sm quiet" id="grsay">' + IC.speaker + 'השמעה</button>' : '') +
+    '<div class="gopts' + (it.long ? " glong" : "") + (it.letters ? " gletters" : "") + '">' + it.opts.map(function (o, i) { var cls = "gopt"; if (it.done && i === it.a) cls += " ok"; else if (GRP.tried.indexOf(i) >= 0) cls += " no"; return '<button class="' + cls + '" data-gro="' + i + '"' + (it.done ? " disabled" : "") + '>' + o + '</button>'; }).join("") + '</div>' +
+    (it.done ? gmFb(it.good, (it.good ? "נכון! " : "התשובה הנכונה: <b>" + it.opts[it.a] + "</b>. ") + (it.ex || "")) + '<div class="nav-row"><button class="btn primary lg" id="grnext">' + (GRP.i + 1 >= GRP.items.length ? "לסיכום" : "לתלמיד הבא") + '</button></div>' : '') + '</section>';
+  if ($("grsay")) $("grsay").addEventListener("click", function () { gmRead(it.say); });
+  $("grstop").addEventListener("click", grSave);
+  each("[data-gro]", function (b) { b.addEventListener("click", function () {
+    var i = parseInt(b.getAttribute("data-gro"), 10); it.done = true; it.good = i === it.a; if (!it.good) GRP.tried = [i];
+    (GRP.res[who] = GRP.res[who] || []).push(it.good ? 1 : 0); snd(it.good ? "good" : "bad"); if (it.good) confetti(12); renderGroup();
+  }); });
+  if ($("grnext")) $("grnext").addEventListener("click", function () { GRP.i++; GRP.tried = []; if (GRP.i >= GRP.items.length) grSave(); else renderGroup(); });
+}
+function grSave() {
+  var keep = curId;
+  GRP.ids.forEach(function (id) {
+    var r = GRP.res[id]; if (!r || !r.length || !P[id]) return;
+    var p = P[id]; p.games = p.games || [];
+    p.games.push({ g: GRP.act, t: Date.now(), sc: Math.round(r.reduce(function (a, b) { return a + b; }, 0) / r.length * 100), n: r.length, ms: Date.now() - (GRP.t0 || Date.now()), lv: p.level, grp: 1 });
+    if (p.games.length > 300) p.games.splice(0, p.games.length - 300);
+    persist(id);
+  });
+  curId = keep; GRP.ph = "end"; renderGroup();
+}
+
+/* ---------- 9. shared reading: the story is read aloud and every word lights up ---------- */
+var KAR = { on: false, tok: 0 };
+function karStop() { KAR.tok++; KAR.on = false; clearTimeout(KAR.tm); try { window.speechSynthesis.cancel(); } catch (e) {} each(".karw.on", function (x) { x.classList.remove("on"); }); var b = $("karbtn"); if (b) b.innerHTML = IC.play + "קריאה משותפת"; }
+function karPrep(st) {
+  each("#passage .s .t", function (el, i) {
+    if (el.querySelector(".karw")) return;
+    var txt = el.textContent, parts = txt.split(/(\s+)/), off = 0;
+    el.innerHTML = parts.map(function (w) { var s = off; off += w.length; return /\S/.test(w) ? '<span class="karw" data-o="' + s + '">' + esc(w) + '</span>' : w; }).join("");
+  });
+}
+function karRun(st, onDone) {
+  if (!TTS.ok) return;
+  stopSpeech(); karPrep(st); var my = ++KAR.tok; KAR.on = true;
+  var b = $("karbtn"); if (b) b.innerHTML = IC.stop + "עצירת הקריאה המשותפת";
+  var sents = [].slice.call(document.querySelectorAll("#passage .s"));
+  function sent(i) {
+    if (my !== KAR.tok) return;
+    if (i >= sents.length) { karStop(); if (onDone) onDone(); return; }
+    var el = sents[i], words = [].slice.call(el.querySelectorAll(".karw")), text = el.querySelector(".t").textContent, gotB = false, wi = -1;
+    try { el.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    function light(k) { words.forEach(function (w, j) { w.classList.toggle("on", j === k); }); wi = k; }
+    var u = new SpeechSynthesisUtterance(text); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = cur() ? Math.min(cur().set.rate || 0.9, 0.9) * 0.9 : 0.8;
+    u.onboundary = function (e) { if (my !== KAR.tok || e.name === "sentence") return; gotB = true; var c = e.charIndex, k = 0; words.forEach(function (w, j) { if (+w.getAttribute("data-o") <= c) k = j; }); light(k); };
+    u.onstart = function () {
+      light(0);
+      var per = 60000 / (150 * u.rate);
+      (function tick(k) { KAR.tm = setTimeout(function () { if (my !== KAR.tok || gotB || k >= words.length) return; light(k); tick(k + 1); }, k === 0 ? 50 : per * Math.max(0.6, Math.min(1.8, words[k - 1].textContent.length / 4))); })(1);
+    };
+    u.onend = function () { clearTimeout(KAR.tm); if (my !== KAR.tok) return; light(-1); setTimeout(function () { sent(i + 1); }, 250); };
+    u.onerror = function () { if (my === KAR.tok) karStop(); };
+    try { window.speechSynthesis.speak(u); } catch (e) { karStop(); }
+  }
+  sent(0);
+}
+function karInject() {
+  var st = STORY[G.sid], bar = document.querySelector(".ttsbar"); if (!st || !bar || $("karbox")) return;
+  bar.insertAdjacentHTML("afterend", '<div class="karbox" id="karbox"><button class="btn sm" id="karbtn">' + IC.play + 'קריאה משותפת</button><span class="small">מקשיבים ועוקבים אחרי כל מילה שנצבעת, ואחר כך קוראים את אותו קטע לבד.</span></div>');
+  $("karbtn").addEventListener("click", function () {
+    if (KAR.on) { karStop(); return; }
+    karRun(st, function () {
+      var p = cur(); if (p) { p.shared = p.shared || []; p.shared.push({ t: Date.now(), s: st.id }); if (p.shared.length > 200) p.shared.splice(0, p.shared.length - 200); persist(curId); }
+      var box = $("karbox"); if (box) box.insertAdjacentHTML("beforeend", '<p class="karnext" role="status">עכשיו תורך: קוראים את אותו קטע לבד, בקול. ' + (DICT ? 'לוחצים על "קריאה בקול שלי" כדי לקבל משוב.' : '') + '</p>');
+      var mp = $("micpanel"); if (mp) try { mp.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    });
+  });
+}
+(function () {
+  var orig = window.renderRead; if (typeof orig !== "function") return;
+  window.renderRead = function () { KAR.tok++; KAR.on = false; var r = orig.apply(this, arguments); try { karInject(); } catch (e) {} return r; };
+})();
+
+GDOM.place = "מבדק"; GDOM.errs = "חזרה אישית";
+function tGrp() {
+  $("admbody").innerHTML = '<section class="card"><h2>שיעור קבוצתי</h2><p>מקרינים משחק על הלוח או על המקרן. התלמידים עונים בתורות, והתוצאה של כל אחד נרשמת בדוח שלו.</p><div class="nav-row"><button class="btn primary lg" id="tgrgo">פתיחת שיעור קבוצתי</button></div></section>';
+  $("tgrgo").addEventListener("click", function () { GRP.ph = "setup"; curId = null; go("group"); });
+}
+(function () {
+  var o1 = G5INIT.pic; G5INIT.pic = function () { o1(); GM.items.forEach(function (x) { x.wd = x.opts[x.a]; }); };
+  var o2 = G5INIT.homo; G5INIT.homo = function () { o2(); GM.items.forEach(function (x) { x.wd = x.pic; }); };
+})();
+
 GAMES.soccer = { dom: "spell", n: "כדורגל המילים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים רק לשחקן שהמילה שלו כתובה נכון, ומבקיעים גול. מסירה למילה עם שגיאה נחטפת, והכדור נכנס לשער שלנו.", hello: "במשחק הזה מוסרים את הכדור לשחקן שעל החולצה שלו מילה כתובה נכון. כל מסירה נכונה היא גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
 GLV.soccer = ["מסירה ראשונה", "שלושה שחקנים", "שחקנים שזזים", "ארבעה שחקנים", "משחק הגמר"];
 GLVD.soccer = ["2 שחקנים עם אותה מילה: אחת כתובה נכון ואחת עם שגיאה.", "3 שחקנים עם אותה מילה, ורק אחת כתובה נכון.", "3 שחקנים עם מילים שונות, והשחקנים זזים.", "4 שחקנים עם מילים שונות.", "4 שחקנים, מילים ארוכות יותר ושעון מסירה."];
@@ -7436,6 +7961,7 @@ function socRun(it) {
   function pick(m) {
     if (lock || GM.paused || !m) return;
     lock = true;
+    if (m.o.w) errLog(m.o.w, !!m.o.ok);
     if (m.o.ok) {
       fly(m.x - PR, m.y + PR * 0.5, 0.55, 30, function () {
         m.st = "win"; floats.push({ x: m.x, y: m.y - PR * 3, t: "מסירה מדויקת!", c: "#fff7a8", l: 1.2 });
@@ -8487,7 +9013,7 @@ function wsCheck() {
   var rds = []; F.forEach(function (f, g) { var a = WS.ans[g]; if (f.it.t === "read" && a && a.mic) rds.push(a.mic); });
   var rec = { c: S.cat, lv: S.lv, no: S.no, t: Date.now(), sc: sc, n: F.length, ms: Date.now() - WS.t0 };
   if (rds.length) rec.rd = { acc: Math.round(avg(rds.map(function (x) { return x.acc; })) * 100), er: rds.reduce(function (s2, x) { return s2 + x.errs; }, 0), wpm: Math.round(avg(rds.map(function (x) { return x.wpm; }))), w: rds.reduce(function (s2, x) { var b = x.st.filter(function (t) { return t.k === "x" || t.k === "a"; }).map(function (t) { return t.w; }); return s2.concat(b); }, []).slice(0, 12) };
-  p.ws = p.ws || []; p.ws.push(rec);
+  p.ws = p.ws || []; p.ws.push(rec); taskHook("ws", S.cat);
   if (p.ws.length > 300) p.ws.splice(0, p.ws.length - 300);
   p.wsn = p.wsn || {}; p.wsn[S.cat] = S.no; persist(curId); useTrack("ws:" + S.cat);
   var after = wsLevel(p, S.cat).lv;
@@ -9117,13 +9643,13 @@ function studentResume(ss) {
 function renderTDash() {
   if (!TEACH) { go("tlogin"); return; }
   paRebuild();
-  var tabs = [["stu", "התלמידים שלי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && (x[0] === "msg" || x[0] === "acc")); });
+  var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && (x[0] === "msg" || x[0] === "acc")); });
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
     '<section class="adm-head"><div><span class="eyebrow">סולמאות · לוח המורה</span><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" || window.SB_CFG ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
   $("tdout").addEventListener("click", teacherOut);
   each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
-  ({ stu: tStu, att: tAtt, msg: tMsg, asm: admAsm, code: tCodeTab, acc: tAcc })[TD.tab]();
+  ({ stu: tStu, grp: tGrp, att: tAtt, msg: tMsg, asm: admAsm, code: tCodeTab, acc: tAcc })[TD.tab]();
   tMsgBadge(); var mi = $("tdmsgic"); if (mi) mi.addEventListener("click", function () { TD.tab = "msg"; renderTDash(); });
 }
 function tStats(p) {
@@ -9147,9 +9673,9 @@ function tStu() {
   if (!ids.length) h += '<section class="card"><p>עוד אין תלמידים. מוסיפים תלמיד בטופס למעלה, ואז התלמיד נכנס ב׳כניסת תלמידים׳ עם קוד הכיתה <b>' + esc(TEACH.code) + '</b>.</p></section>';
   else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + ids.map(function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
-    return '<tr><td>' + esc(p.name) + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td>' + esc(p.name) + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
-        : '<button class="btn sm primary" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
+        : '<button class="btn sm primary" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }).join("") + '</tbody></table></div></section>';
   $("admbody").innerHTML = h; asmLoad();
   each("[data-tds]", function (b) { b.addEventListener("click", function () { TD.add.sec = b.getAttribute("data-tds"); each("[data-tds]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
@@ -9162,6 +9688,7 @@ function tStu() {
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
   each("[data-tdrep]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-tdrep"), p = P[id]; if (!p) return; SEC = p.sec === "write" ? "write" : "read"; curId = id; applySettings(); go(SEC === "write" ? "wstats" : "stats"); }); });
+  each("[data-tdplan]", function (b) { b.addEventListener("click", function () { planGo(b.getAttribute("data-tdplan")); }); });
   each("[data-tdasm]", function (b) { b.addEventListener("click", function () { asmLoad(); asmNew(null, b.getAttribute("data-tdasm")); TD.tab = "asm"; renderTDash(); }); });
   each("[data-tddel]", function (b) { b.addEventListener("click", function () { TD.confirm = b.getAttribute("data-tddel"); tStu(); }); });
   each("[data-tdno]", function (b) { b.addEventListener("click", function () { TD.confirm = null; tStu(); }); });
@@ -10576,7 +11103,7 @@ function sbEnter(user) {
     return sbLoad().then(function () {
       SB.on = true; SB.wait = null; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
       try { useStart(); } catch (e) {} try { cfgLoad(); } catch (e) {}
-      teacherIn(sbTeacher()); sbMsgPoll(); sbCfgLoad();
+      teacherIn(sbTeacher()); sbMsgPoll(); sbCfgLoad(); try { sbShareLoad(); } catch (e) {}
     });
   }).then(null, function (e) { SB.msg = "לא הצלחתי לטעון את הנתונים מהשרת. בודקים את החיבור לאינטרנט ונכנסים שוב. (" + ((e && e.message) || "") + ")"; SB.cli.auth.signOut(); SB.user = null; SB.wait = null; V.view = "sbauth"; render(); });
 }
@@ -10591,6 +11118,7 @@ function renderSbWait() {
 }
 function sbLogout() {
   var go2 = function () {
+    try { Object.keys(SHARED).forEach(function (k) { delete SHARED[k]; }); } catch (e) {}
     SB.on = false; SB.ro = false; SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; SBA.items = SBA.items.filter(function (x) { return x.public_too; }); SBA.all = null; SBSET = null; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     try { if (typeof e2eForget === "function") e2eForget(); } catch (x) {}
@@ -11925,6 +12453,71 @@ function e2eGateBind(st, done) {
     if (!armed) { armed = true; $("e2en").textContent = "אחרי יצירת מפתח חדש, ההודעות הקודמות לא ייפתחו. מקלידים את הסיסמה הנוכחית ולוחצים שוב על 'יצירת מפתח חדש'."; return; }
     run(true);
   });
+}
+
+/* ---------- sharing a learner with other staff ----------
+   The learner stays with the teacher who created it. Staff it is shared with see it in their class,
+   marked as shared, and their changes are saved back to the owner's row through update_shared_learner. */
+SB.share = { ok: false, rows: {}, t: {} };
+function sbShareKey(id) { return "kx-class-" + SB.user.id + "#" + id; }
+function sbShareLoad() {
+  if (!SB.on || !SB.user) return Promise.resolve();
+  return SB.cli.rpc("my_shared_learners").then(function (r) {
+    if (r.error) { SB.share.ok = false; return; }
+    SB.share.ok = true;
+    (r.data || []).forEach(function (x) {
+      var id = String(x.k).split("#")[1]; if (!id || !x.v || P[id] && !SHARED[id]) return;
+      P[id] = norm(JSON.parse(JSON.stringify(x.v))); SHARED[id] = { owner: x.owner_id, k: x.k, by: x.owner_name || "" };
+    });
+    try { paRebuild(); } catch (e) {}
+    if (V.view === "tdash") renderTDash();
+  }, function () { SB.share.ok = false; });
+}
+function sbSharePush(id) {
+  var s = SHARED[id]; if (!s || !P[id]) return;
+  clearTimeout(SB.share.t[id]);
+  SB.share.t[id] = setTimeout(function () {
+    sbStat("saving");
+    SB.cli.rpc("update_shared_learner", { p_owner: s.owner, p_k: s.k, p_v: P[id] }).then(function (r) { sbStat(r.error || r.data === false ? "err" : "ok"); }, function () { sbStat("err"); });
+  }, 900);
+}
+(function () {
+  var orig = persist;
+  persist = function (id) { if (SHARED[id]) { sbSharePush(id); return; } return orig.apply(this, arguments); };
+  var origRm = removeProfile;
+  removeProfile = function (id) {
+    var s = SHARED[id];
+    if (s) { SB.cli.from("learner_shares").delete().eq("owner_id", s.owner).eq("k", s.k).eq("member_id", SB.user.id).then(function () {}, function () {}); delete SHARED[id]; delete P[id]; try { paRebuild(); } catch (e) {} return; }
+    return origRm.apply(this, arguments);
+  };
+})();
+function sbShareHTML(id) {
+  if (!SB.on || !SB.share.ok) return '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת, כשכל אחת נכנסת לאתר עם החשבון שלה.</p>';
+  if (SHARED[id]) return '<p>הלומד הזה שותף איתך על ידי <b>' + esc(SHARED[id].by || "מורה אחר") + '</b>. מה שמשנים כאן נשמר אצלו, והוא רואה את השינויים.</p>';
+  return '<p class="small">מקלידים את המייל של איש צוות שיש לו חשבון מאושר באתר. הוא יראה את הלומד בכיתה שלו, יוכל לעבוד איתו ולהוסיף ליומן, והכול נשמר כאן.</p>' +
+    '<form id="shf" class="plrow"><label class="field"><span>המייל של איש הצוות</span><input id="she" type="email" dir="ltr" autocomplete="off" required></label><button class="btn" type="submit">שיתוף</button></form><p class="small" id="shm" role="status"></p><ul class="pllist" id="shl"></ul>';
+}
+function sbShareBind(id) {
+  if (!SB.on || !SB.share.ok || SHARED[id] || !$("shf")) return;
+  var k = sbShareKey(id);
+  function list() {
+    SB.cli.rpc("learner_share_list", { p_k: k }).then(function (r) {
+      var L = (r && r.data) || [], ul = $("shl"); if (!ul) return;
+      ul.innerHTML = L.length ? L.map(function (x) { return '<li><span><b>' + esc(x.name || x.email) + '</b><span class="small" dir="ltr">' + esc(x.email || "") + '</span></span><button class="btn sm quiet" data-shx="' + esc(x.member_id) + '">הפסקת השיתוף</button></li>'; }).join("") : '';
+      each("[data-shx]", function (b) { b.addEventListener("click", function () { SB.cli.from("learner_shares").delete().eq("owner_id", SB.user.id).eq("k", k).eq("member_id", b.getAttribute("data-shx")).then(function () { list(); }); }); });
+    });
+  }
+  $("shf").addEventListener("submit", function (e) {
+    e.preventDefault(); var em = $("she").value.trim(), m = $("shm");
+    m.textContent = "משתף…";
+    sbFlush().then(function () { return SB.cli.rpc("share_learner", { p_k: k, p_email: em }); }).then(function (r) {
+      if (r.error) { m.textContent = "השיתוף נכשל: " + (r.error.message || ""); return; }
+      if (r.data === "not_found") { m.textContent = "לא נמצא חשבון מאושר עם המייל הזה. איש הצוות צריך להירשם לאתר ולקבל אישור."; return; }
+      if (r.data === "self") { m.textContent = "זה המייל שלך."; return; }
+      m.textContent = "הלומד שותף עם " + (r.data || em) + "."; $("she").value = ""; list();
+    }, function () { m.textContent = "השיתוף נכשל."; });
+  });
+  list();
 }
 
 if (window.SB_CFG) sbStart(); else start();
