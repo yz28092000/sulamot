@@ -1,0 +1,1 @@
+-- sql25: tts_cache table and public "tts" bucket for the server reading voice
