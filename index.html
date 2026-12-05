@@ -24,6 +24,22 @@
 .tsitem:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
 .tsitem.tserr { border-color: #b3261e; background: #fff4f2; }
 .tslate { color: #b3261e; font-weight: 700; }
+/* site search and the teacher's switch to a learner's screen */
+.hsrch { display: inline-flex; align-items: center; gap: 6px; } .hsrch svg { width: 18px; height: 18px; }
+.srdlg { position: fixed; inset: 0; z-index: 9600; background: rgba(20,14,50,.5); display: flex; align-items: flex-start; justify-content: center; padding: 8vh 14px 14px; }
+.srbox { background: #fff; border-radius: 20px; padding: 14px 16px; width: min(640px, 100%); max-height: 84vh; overflow: auto; box-shadow: 0 20px 50px rgba(0,0,0,.3); display: grid; gap: 10px; }
+.srhead { display: flex; gap: 8px; align-items: center; justify-content: space-between; } .srfield { flex: 1; display: block; }
+.srfield input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.15rem; padding: 10px 14px; border-radius: 14px; border: 2px solid #ddd6ff; }
+.srfield input:focus { outline: 3px solid #6E56F5; outline-offset: 1px; }
+#srres { display: grid; gap: 6px; } .srit { display: flex; gap: 10px; align-items: center; text-align: start; font: inherit; background: #fff; border: 2px solid #eee9fb; border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+.srit:hover, .srit:focus-visible { border-color: #6E56F5; background: #f6f3ff; outline: none; }
+.srk { flex: 0 0 auto; font-size: .78rem; font-weight: 700; background: #efeaff; color: #4a3fa0; border-radius: 999px; padding: 2px 9px; } .srt { display: grid; } .srt mark { background: #ffe58a; border-radius: 3px; }
+.srhint { margin: 0; color: #777; }
+.stugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.stucard { display: grid; justify-items: center; gap: 4px; font: inherit; padding: 14px 10px; border-radius: 16px; border: 2px solid #e6e1f5; background: #fff; cursor: pointer; }
+.stucard:hover, .stucard:focus-visible { border-color: #6E56F5; background: #f6f3ff; } .stucard .avatar { width: 46px; height: 46px; font-size: 1.3rem; }
+#stupvbar { position: sticky; top: 0; z-index: 8900; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; background: #ffe58a; color: #2b2250; padding: 6px 12px; font-size: .95rem; }
+.stugo { margin-top: 10px; }
 /* reading voice panel */
 .ttsdlg { position: fixed; inset: 0; z-index: 9500; background: rgba(20,14,50,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .ttsbox { background: #fff; border-radius: 20px; padding: 16px 18px; width: min(620px, 100%); max-height: 90vh; overflow: auto; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
@@ -12367,6 +12383,177 @@ function ttsPanel() {
   render = function () {
     o.apply(this, arguments);
     try { if (V.view === "me" && TTS.ok && !$("mettsc")) { var m = $("main"); m.insertAdjacentHTML("beforeend", '<section class="card" id="mettsc"><h2>קול ההקראה</h2><p class="small">בחירת הקול שמקריא באתר במכשיר הזה, והקראה עם ניקוד או בלי.' + (ttsCanEdit() ? ' כאן גם עורכים את מילון ההגייה של כל האתר.' : '') + '</p><button class="btn" id="mettsb">בחירת קול והגדרות הקראה</button></section>'); $("mettsb").addEventListener("click", ttsPanel); } } catch (e) {}
+  };
+})();
+
+/* =====================================================================
+   Site search (stories, games, worksheet topics, learners, screens and tools)
+   and a teacher's direct switch to a learner's own screen.
+   ===================================================================== */
+var SRCH = { q: "", open: false, back: null };
+function srNorm(s) { return hPlain(String(s || "")).replace(/[״"׳'.,!?:;()\-–־]/g, " ").replace(/\s+/g, " ").trim().toLowerCase(); }
+function srStaff() { return ROLE === "teacher" || (typeof SB !== "undefined" && SB && SB.on && ROLE !== "student"); }
+function srIndex() {
+  var L = [], staff = srStaff(), p = cur(), stu = ROLE === "student" || (!staff && p);
+  function add(kind, title, sub, text, go) { L.push({ k: kind, t: title, s: sub || "", x: srNorm(title + " " + (sub || "") + " " + (text || "")), go: go }); }
+  /* screens and tools */
+  if (staff) {
+    add("מסך", "לוח המורה", "התלמידים, הכיתה וההערכות", "בית תלמידים כיתה", function () { curId = null; SEC = null; TD.tab = "stu"; go("tdash"); });
+    add("מסך", "מסך התלמידים", "פתיחת המסך של תלמיד במכשיר הזה", "תלמיד מצב תלמיד כניסה", function () { stuPick(); });
+    add("מסך", "מאגר דפי עבודה להדפסה", "כתיבה וקריאה לפי תחום ורמה", "דפי עבודה הדפסה pdf חוברת", function () { curId = null; WSB2.grp = "write"; WSB2.cat = "sp"; go("wsprint"); });
+    add("מסך", "הערכות", "טופס הערכת קריאה וכתיבה", "אבחון הערכה מבדק", function () { curId = null; SEC = null; TD.tab = "asm"; go("tdash"); });
+    add("מסך", "יומן נוכחות", "", "נוכחות", function () { curId = null; SEC = null; TD.tab = "att"; go("tdash"); });
+    add("מסך", "שיעור קבוצתי", "", "קבוצה שיעור", function () { curId = null; SEC = null; TD.tab = "grp"; go("tdash"); });
+    add("מסך", "הודעות", "", "הודעות צוות", function () { curId = null; SEC = null; TD.tab = "msg"; go("tdash"); });
+    add("מסך", "כניסת תלמידים", "קוד הכיתה", "קוד כניסה", function () { curId = null; SEC = null; TD.tab = "code"; go("tdash"); });
+    add("מסך", "האזור האישי", "פרטים, הגדרות וקול ההקראה", "הגדרות סיסמה קול הקראה", function () { go("me"); });
+    if (typeof SB !== "undefined" && SB && SB.admin) add("מסך", "לוח ניהול", "חשבונות, מודעות, מנויים והדגמה", "ניהול מנהל מודעות מנויים", function () { go("sbadmin"); });
+    Object.keys(P).forEach(function (id) {
+      var x = P[id]; if (typeof FOREIGN === "object" && FOREIGN[id]) return;
+      add("תלמיד", x.name, (x.sec === "write" ? "סולם כתיבה" : "סולם קריאה") + " · דרגה " + x.level + " · התוכנית האישית", "", function () { planGo(id); });
+      add("תלמיד", "המסך של " + x.name, "פתיחת המסך של התלמיד במכשיר הזה", x.name, function () { stuScreen(id); });
+    });
+  } else if (p) {
+    add("מסך", SEC === "write" ? "ספריית כתיבה" : "ספרייה", "", "סיפורים", function () { go(SEC === "write" ? "wpick" : "library"); });
+    add("מסך", "משחקים", "", "משחק", function () { go("games"); });
+    add("מסך", "דפי עבודה", "", "דף עבודה", function () { go("worksheets"); });
+    add("מסך", "סרטונים", "", "סרט סרטון", function () { go("films"); });
+  }
+  /* stories */
+  var seen = {};
+  ST.concat(Object.keys(STORY).map(function (k) { return STORY[k]; })).forEach(function (s) {
+    if (!s || seen[s.id]) return; seen[s.id] = 1;
+    add("סיפור", s.title, "דרגה " + s.lvl + (s.topic ? " · " + s.topic : ""), (s.s || []).join(" "), function () {
+      if (stu && p) { if (SEC === "write") { go("wpick"); } else startStory(s.id); }
+      else { curId = null; WSB2.grp = "write"; WSB2.cat = "lib"; WK.lvl = s.lvl; go("wsprint"); }
+    });
+  });
+  /* games */
+  if (stu && p) Object.keys(GAMES).forEach(function (k) { var g = GAMES[k]; if (g && g.n) add("משחק", g.n, g.d || "", g.how || "", function () { gmOpen(k); }); });
+  /* worksheet topics */
+  Object.keys(WSC).forEach(function (k) {
+    var c = WSC[k];
+    add("דפי עבודה", c.n, c.d, "", function () { if (stu && p) wsOpen(k); else { curId = null; WSB2.grp = c.sec; WSB2.cat = k; WSB2.page = 0; go("wsprint"); } });
+  });
+  return L;
+}
+function srFind(q) {
+  var n = srNorm(q); if (!n) return [];
+  var words = n.split(" "), L = srIndex(), out = [];
+  L.forEach(function (it) {
+    var t = srNorm(it.t), sc = 0;
+    if (t === n) sc += 100; else if (t.indexOf(n) === 0) sc += 60; else if (t.indexOf(n) >= 0) sc += 40;
+    if (words.every(function (w) { return it.x.indexOf(w) >= 0; })) sc += 20; else if (!sc) return;
+    if (it.k === "מסך" || it.k === "תלמיד") sc += 5;
+    out.push({ it: it, sc: sc });
+  });
+  out.sort(function (a, b) { return b.sc - a.sc; });
+  return out.slice(0, 30).map(function (x) { return x.it; });
+}
+function srMark(t, q) {
+  var n = hPlain(q).trim(); if (!n) return esc(t);
+  var i = hPlain(t).indexOf(n); if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + n.length)) + '</mark>' + esc(t.slice(i + n.length));
+}
+function srOpen() {
+  if ($("srdlg")) { $("srq").focus(); return; }
+  SRCH.back = document.activeElement;
+  var d = document.createElement("div"); d.id = "srdlg"; d.className = "srdlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "חיפוש באתר");
+  d.innerHTML = '<div class="srbox"><div class="srhead"><label class="srfield"><span class="vh">מה מחפשים</span><input id="srq" type="search" autocomplete="off" placeholder="חיפוש סיפור, משחק, תלמיד או מסך" value="' + esc(SRCH.q) + '"></label><button class="btn sm quiet" id="srx" aria-label="סגירת החיפוש">✕</button></div><div id="srres" role="listbox" aria-label="תוצאות"></div><p class="small srhint">אפשר לפתוח את החיפוש מכל מקום בלחיצה על / במקלדת.</p></div>';
+  document.body.appendChild(d);
+  function close() { d.remove(); try { if (SRCH.back) SRCH.back.focus(); } catch (e) {} }
+  function draw() {
+    var q = $("srq").value; SRCH.q = q; var R = srFind(q), box = $("srres");
+    if (!q.trim()) { box.innerHTML = '<p class="small">מקלידים מילה, למשל שם של סיפור, של תלמיד או ״דפי עבודה״.</p>'; return; }
+    if (!R.length) { box.innerHTML = '<p class="small" role="status">לא נמצא דבר עבור ״' + esc(q) + '״. אפשר לנסות מילה אחרת.</p>'; return; }
+    box.innerHTML = '<p class="vh" role="status">' + R.length + ' תוצאות</p>' + R.map(function (r, i) { return '<button class="srit" role="option" data-sri="' + i + '"><span class="srk">' + esc(r.k) + '</span><span class="srt"><b>' + srMark(r.t, q) + '</b>' + (r.s ? '<span class="small">' + esc(r.s) + '</span>' : '') + '</span></button>'; }).join("");
+    each("[data-sri]", function (b) { b.addEventListener("click", function () { var r = R[+b.getAttribute("data-sri")]; close(); try { r.go(); } catch (e) {} window.scrollTo(0, 0); }); });
+  }
+  $("srq").addEventListener("input", draw);
+  $("srq").addEventListener("keydown", function (e) { if (e.key === "Enter") { var f = d.querySelector("[data-sri]"); if (f) f.click(); } else if (e.key === "ArrowDown") { var f2 = d.querySelector("[data-sri]"); if (f2) { e.preventDefault(); f2.focus(); } } });
+  d.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); return; }
+    var items = Array.prototype.slice.call(d.querySelectorAll("[data-sri]")), i = items.indexOf(document.activeElement);
+    if (i >= 0 && e.key === "ArrowDown" && items[i + 1]) { e.preventDefault(); items[i + 1].focus(); }
+    if (i >= 0 && e.key === "ArrowUp") { e.preventDefault(); (items[i - 1] || $("srq")).focus(); }
+  });
+  d.addEventListener("click", function (e) { if (e.target === d) close(); });
+  $("srx").addEventListener("click", close);
+  $("srq").focus(); $("srq").select(); draw();
+}
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target; if (t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable)) return;
+  if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "intro") return;
+  e.preventDefault(); srOpen();
+});
+(function () {
+  var o = renderHeader;
+  renderHeader = function () {
+    o.apply(this, arguments);
+    try {
+      if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "intro" || V.view === "sbwait") return;
+      var hdr = $("hdr"); if (!hdr || $("hsrch")) return;
+      var b = document.createElement("button"); b.id = "hsrch"; b.className = "hsrch"; b.type = "button"; b.setAttribute("aria-label", "חיפוש באתר");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>חיפוש</span>';
+      b.addEventListener("click", srOpen);
+      var nav = hdr.querySelector(".nav"); if (nav) nav.insertBefore(b, nav.firstChild.nextSibling); else hdr.appendChild(b);
+    } catch (e) {}
+  };
+})();
+
+/* ---------- a teacher opens a learner's own screen on this device ---------- */
+var STUPV = null;
+function stuPick() {
+  var old = $("stupk"); if (old) old.remove();
+  var ids = Object.keys(P).filter(function (id) { return !(typeof FOREIGN === "object" && FOREIGN[id]); }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
+  var d = document.createElement("div"); d.id = "stupk"; d.className = "srdlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "stupkh");
+  d.innerHTML = '<div class="srbox"><div class="srhead"><h2 id="stupkh" style="margin:0">מסך התלמידים</h2><button class="btn sm quiet" id="stupkx" aria-label="סגירה">✕</button></div><p class="small">בוחרים תלמיד, ובמכשיר הזה נפתח המסך שלו: הספרייה, המשחקים ודפי העבודה, בדיוק כמו בכניסת תלמיד. כל מה שהוא עושה נשמר אצלו. חוזרים ללוח המורה בכפתור שבראש המסך.</p>' +
+    (ids.length > 6 ? '<label class="srfield"><span class="vh">חיפוש תלמיד</span><input id="stupkq" type="search" placeholder="חיפוש לפי שם"></label>' : '') +
+    (ids.length ? '<div class="stugrid" id="stugrid">' + ids.map(function (id) { var x = P[id]; return '<button class="stucard" data-stu="' + esc(id) + '" data-n="' + esc(srNorm(x.name)) + '"><span class="avatar" aria-hidden="true">' + esc(x.name.trim().charAt(0)) + '</span><b>' + esc(x.name) + '</b><span class="small">' + (x.sec === "write" ? "כתיבה" : "קריאה") + ' · דרגה ' + x.level + '</span></button>'; }).join("") + '</div>' : '<p>עוד אין תלמידים. מוסיפים תלמיד בלוח המורה.</p>') + '</div>';
+  document.body.appendChild(d);
+  var back = document.activeElement;
+  function close() { d.remove(); try { if (back) back.focus(); } catch (e) {} }
+  $("stupkx").addEventListener("click", close); d.addEventListener("click", function (e) { if (e.target === d) close(); });
+  d.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  if ($("stupkq")) $("stupkq").addEventListener("input", function () { var q = srNorm($("stupkq").value); each("[data-stu]", function (b) { b.hidden = q && b.getAttribute("data-n").indexOf(q) < 0; }); });
+  each("[data-stu]", function (b) { b.addEventListener("click", function () { close(); stuScreen(b.getAttribute("data-stu")); }); });
+  ($("stupkq") || d.querySelector("[data-stu]") || $("stupkx")).focus();
+}
+function stuScreen(id) {
+  var p = P[id]; if (!p || !TEACH) return;
+  STUPV = { tab: TD.tab };
+  ROLE = "student"; STU = { tid: TEACH.id, code: TEACH.code, tn: TEACH.n, pid: id, n: p.name, pv: 1 };
+  SEC = p.sec === "write" ? "write" : "read"; curId = id; applySettings(); try { attMark(id); } catch (e) {}
+  NAVH = []; go(SEC === "write" ? "wpick" : "library"); window.scrollTo(0, 0);
+}
+function stuScreenEnd() {
+  if (!STUPV) return; var tab = STUPV.tab; STUPV = null;
+  ROLE = "teacher"; STU = null; curId = null; SEC = null; try { stopSpeech(); } catch (e) {}
+  applySettings(); TD.tab = tab || "stu"; NAVH = []; go("tdash"); window.scrollTo(0, 0);
+}
+document.addEventListener("click", function (e) {
+  if (!STUPV) return; var b = e.target.closest && e.target.closest('[data-a="switch"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); stuScreenEnd();
+}, true);
+(function () {
+  var o = render;
+  render = function () {
+    o.apply(this, arguments);
+    try {
+      var bar = $("stupvbar");
+      if (STUPV && ROLE === "student" && curId && P[curId]) {
+        if (!bar) { bar = document.createElement("div"); bar.id = "stupvbar"; bar.setAttribute("role", "status"); document.body.insertBefore(bar, document.body.firstChild); }
+        bar.innerHTML = '<span>המסך של <b>' + esc(P[curId].name) + '</b>, נפתח מלוח המורה</span><button class="btn sm" id="stupvout">חזרה ללוח המורה</button>';
+        $("stupvout").addEventListener("click", stuScreenEnd);
+      } else if (bar) bar.remove();
+      if (V.view === "tdash" && ROLE === "teacher" && !$("stugo")) {
+        var head = document.querySelector("#main .adm-head"); if (head) {
+          var w = document.createElement("div"); w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button><button class="btn" id="stusr">חיפוש</button>';
+          head.appendChild(w); $("stugo").addEventListener("click", stuPick); $("stusr").addEventListener("click", srOpen);
+        }
+      }
+    } catch (e) {}
   };
 })();
 
