@@ -1113,6 +1113,9 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbann-media::before { content: ""; position: absolute; inset: -24px; background-image: var(--annbg); background-size: cover; background-position: center; filter: blur(22px) saturate(1.2); opacity: .55; }
 .sbann-img { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; object-fit: contain; margin: 0 auto; }
 .sbann-row.one .sbann-img { max-height: 380px; }
+.sbann-card.imgonly .sbann-media, .sbann-row.one .sbann-card.imgonly .sbann-media { width: 100%; flex: 1 1 auto; min-height: 220px; }
+.sbann-card.imgonly .sbann-img, .sbann-row.one .sbann-card.imgonly .sbann-img { width: 100%; height: auto; max-height: min(72vh, 620px); object-fit: contain; }
+.sbann-card.imgonly .sbann-media::before { inset: -40px; opacity: .85; }
 .sbann-txt { padding: 12px 16px 14px; display: grid; gap: 6px; align-content: start; flex: 1; min-width: 0; }
 .sbann-txt h3 { margin: 0; font-size: 1.15rem; color: #111; } .sbann-txt p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #222; }
 .sbann-txt .btn { justify-self: start; }
@@ -12830,10 +12833,11 @@ function sbAnnFetch() {
 }
 function sbAnnCard(x) {
   var link = x.link_url && /^https:\/\//.test(x.link_url) ? x.link_url : "";
-  return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + '">' +
+  var only = x.image_url && !x.title && !x.body && !link;
+  return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + (only ? " imgonly" : "") + '">' +
     (x.image_url ? '<div class="sbann-media" style="--annbg:url(&quot;' + esc(encodeURI(x.image_url)) + '&quot;)"><img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy"></div>' : '') +
-    '<div class="sbann-txt">' + (x.title ? '<h3>' + esc(x.title) + '</h3>' : '') + (x.body ? '<p>' + esc(x.body) + '</p>' : '') +
-    (link ? '<a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">לפרטים נוספים</a>' : '') + '</div></article>';
+    (only ? '' : '<div class="sbann-txt">' + (x.title ? '<h3>' + esc(x.title) + '</h3>' : '') + (x.body ? '<p>' + esc(x.body) + '</p>' : '') +
+    (link ? '<a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">לפרטים נוספים</a>' : '') + '</div>') + '</article>';
 }
 function sbAnnHTML() {
   var L = SBA.items; if (!L.length) return "";
