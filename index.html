@@ -1116,6 +1116,18 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbann-card.imgonly .sbann-media, .sbann-row.one .sbann-card.imgonly .sbann-media { width: 100%; flex: 1 1 auto; min-height: 220px; }
 .sbann-card.imgonly .sbann-img, .sbann-row.one .sbann-card.imgonly .sbann-img { width: 100%; height: auto; max-height: min(72vh, 620px); object-fit: contain; }
 .sbann-card.imgonly .sbann-media::before { inset: -40px; opacity: .85; }
+/* the frame follows the size of the announcement image */
+.sbann-card.imgonly { width: fit-content; max-width: 100%; justify-self: center; background: transparent; }
+.sbann-card.imgonly .sbann-media, .sbann-row.one .sbann-card.imgonly .sbann-media { width: auto; min-height: 0; display: block; background: none; }
+.sbann-card.imgonly .sbann-media::before { display: none; }
+.sbann-card.imgonly .sbann-img, .sbann-row.one .sbann-card.imgonly .sbann-img { width: auto; max-width: min(1040px, calc(100vw - 32px)); height: auto; max-height: min(72vh, 620px); margin: 0; object-fit: initial; display: block; }
+.sbann-row:not(.one) .sbann-card.imgonly .sbann-img { max-width: 100%; }
+.sbann-row.one .sbann-card.imgonly .sbann-img { max-width: calc(min(1040px, 100vw - 32px) * min(var(--anns, 1), 1)); max-height: min(90vh, calc(min(72vh, 620px) * var(--anns, 1))); }
+.sbprevd .sbann-row.one .sbann-card.imgonly .sbann-img { max-width: 100%; max-height: min(90vh, calc(420px * var(--anns, 1))); }
+.sbprevm .sbann-row.one .sbann-card.imgonly .sbann-img { max-width: 100%; max-height: calc(360px * var(--anns, 1)); }
+.sbannszrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .sbannszrow input[type=range] { flex: 1 1 180px; accent-color: #6E56F5; }
+.sbann-media picture { display: contents; }
+.sbann-row .sbann-card.imgonly { align-self: start; }
 .sbann-img { z-index: 0; }
 .sbann-card.imgonly .sbann-img { animation: annKB 16s ease-in-out infinite alternate; transform-origin: 50% 40%; }
 @keyframes annKB { from { transform: scale(1); } to { transform: scale(1.07) translateY(-1%); } }
@@ -12861,7 +12873,7 @@ function sbCfgLoad() {
   return Promise.all([a, b]).then(function () { SBA.loaded = true; if (SBA_VIEWS[V.view]) render(true); });
 }
 function sbAnnFetch() {
-  return SB.cli.from("announcements").select("id,title,body,image_url,image_mobile_url,link_url,active,public_too,sort,until,created_at").order("sort", { ascending: true }).then(function (r) {
+  return SB.cli.from("announcements").select("id,title,body,image_url,image_mobile_url,ann_size,link_url,active,public_too,sort,until,created_at").order("sort", { ascending: true }).then(function (r) {
     if (!r || r.error) return;
     var today = new Date().toISOString().slice(0, 10);
     SBA.items = (r.data || []).filter(function (x) { return x.active && (!x.until || x.until >= today) && (SB.on || x.public_too); })
@@ -12874,7 +12886,8 @@ function sbAnnCard(x, force) {
   var dimg = force ? sbAnnImg(x, force === "m") : sbAnnImg(x, false), mimg = force ? "" : (x.image_mobile_url && x.image_mobile_url !== dimg ? x.image_mobile_url : "");
   x = Object.assign({}, x, { image_url: dimg });
   var only = x.image_url && !x.title && !x.body && !link;
-  return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + (only ? " imgonly" : "") + '">' +
+  var sz = Math.max(30, Math.min(160, parseInt(x.ann_size, 10) || 100));
+  return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + (only ? " imgonly" : "") + '"' + (only && sz !== 100 ? ' style="--anns:' + (sz / 100) + '"' : '') + '>' +
     (x.image_url ? '<div class="sbann-media" style="--annbg:url(&quot;' + esc(encodeURI(x.image_url)) + '&quot;)">' + (mimg ? '<picture><source media="(max-width: 640px)" srcset="' + esc(mimg) + '">' : '') + '<img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy">' + (mimg ? '</picture>' : '') + sbAnnFx() +
       (x.id ? '<button type="button" class="sbann-full" data-annfull="' + esc(x.id) + '" aria-label="הצגת המודעה על כל המסך" title="על כל המסך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') + '</div>' : '') +
     (only ? '' : '<div class="sbann-txt">' + (x.title ? '<h3>' + esc(x.title) + '</h3>' : '') + (x.body ? '<p>' + esc(x.body) + '</p>' : '') +
@@ -12964,7 +12977,7 @@ function sbAnnImgField(E, key, id, label, hint) {
     '<label class="btn sm"><input type="file" data-annfile="' + key + '" accept="image/png,image/jpeg,image/webp,image/gif" hidden>' + (u ? "החלפה" : "בחירת תמונה") + '</label>' + (u ? '<button type="button" class="btn sm quiet" data-annrm="' + key + '">הסרה</button>' : '') + '</div><span class="small">' + hint + '</span></div>';
 }
 function sbAnnPrevHTML(E) {
-  var x = { title: (E.title || "").trim(), body: (E.body || "").trim(), image_url: E.image_url, image_mobile_url: E.image_mobile_url, link_url: E.link_url };
+  var x = { title: (E.title || "").trim(), body: (E.body || "").trim(), image_url: E.image_url, image_mobile_url: E.image_mobile_url, link_url: E.link_url, ann_size: E.ann_size };
   return '<div class="sbprevd"><span class="small">במחשב</span><div class="sbann-row one">' + sbAnnCard(x, "d") + '</div></div><div class="sbprevm"><span class="small">בטלפון</span><div class="sbann-row one">' + sbAnnCard(x, "m") + '</div></div>';
 }
 function sbAdmAnn(A) {
@@ -12987,6 +13000,7 @@ function sbAdmAnn(A) {
       '<div class="sbannimgs">' + sbAnnImgField(E, "image_url", "d", "תמונה למחשבים", "מומלץ תמונה לרוחב, למשל 1600 על 900 פיקסלים.") +
       sbAnnImgField(E, "image_mobile_url", "m", "תמונה לטלפונים", "מומלץ תמונה לאורך, למשל 1080 על 1350 פיקסלים. אם אין, בטלפון מוצגת תמונת המחשב.") + '</div>' +
       '<p class="small">שתי התמונות לא חובה. תמונה גדולה מוקטנת אוטומטית.</p>' +
+      '<div class="field sbannsz"><span id="annszl">גודל המודעה באתר: <b id="annszv">' + (E.ann_size || 100) + '%</b></span><div class="sbannszrow"><button type="button" class="btn sm" data-annsz="-10" aria-label="הקטנה">−</button><input type="range" id="annsz" min="30" max="160" step="5" value="' + (E.ann_size || 100) + '" aria-labelledby="annszl"><button type="button" class="btn sm" data-annsz="10" aria-label="הגדלה">+</button><button type="button" class="btn sm quiet" data-annsz="0">רגיל</button></div><span class="small">חל על מודעה שהיא תמונה בלבד. המסגרת מתאימה את עצמה לגודל התמונה. בתצוגה המקדימה רואים את השינוי מיד.</span></div>' +
       '<label class="field"><span>קישור לפרטים נוספים (לא חובה, מתחיל ב־https://)</span><input id="annl" dir="ltr" maxlength="600" value="' + esc(E.link_url || "") + '"></label>' +
       '<div class="sbannopts"><label><input type="checkbox" id="anna"' + (E.active !== false ? " checked" : "") + '> מוצגת עכשיו</label><label><input type="checkbox" id="annp"' + (E.public_too !== false ? " checked" : "") + '> גם במסך הכניסה, למבקרים שלא נכנסו</label><label>מוצגת עד (לא חובה) <input type="date" id="annu" value="' + esc(E.until || "") + '" min="' + today + '"></label></div>' +
       '<p class="sbmsg" id="annfmsg" role="status"></p><div class="nav-row"><button class="btn primary" type="submit" id="anngo">' + IC.save + 'שמירה ופרסום</button><button class="btn quiet" type="button" id="anncancel">ביטול</button></div></form>' +
@@ -13021,6 +13035,9 @@ function sbAdmAnn(A) {
     function prev() { E.title = $("annt").value; E.body = $("annb").value; E.link_url = $("annl").value.trim(); $("annprev").innerHTML = sbAnnPrevHTML(E); }
     ["annt", "annb", "annl"].forEach(function (id) { $(id).addEventListener("input", prev); });
     E._new = E._new || {};
+    function setSz(v) { v = Math.max(30, Math.min(160, Math.round(v / 5) * 5)); E.ann_size = v; $("annsz").value = v; $("annszv").textContent = v + "%"; prev(); }
+    $("annsz").addEventListener("input", function () { setSz(+$("annsz").value); });
+    each("[data-annsz]", function (b) { b.addEventListener("click", function () { var d = +b.getAttribute("data-annsz"); setSz(d ? (E.ann_size || 100) + d : 100); }); });
     $("anncancel").addEventListener("click", function () { if (!E._saved) Object.keys(E._new).forEach(function (k) { if (E._new[k]) sbRmImg(E[k]); }); SBA.edit = null; sbAdmAnn(A); });
     each("[data-annrm]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-annrm"); prev(); if (E._new[k]) sbRmImg(E[k]); E[k] = null; E._new[k] = false; sbAdmAnn(A); }); });
     each("[data-annfile]", function (inp) { inp.addEventListener("change", function () {
@@ -13031,7 +13048,7 @@ function sbAdmAnn(A) {
     }); });
     $("annf").addEventListener("submit", function (e) {
       e.preventDefault(); prev();
-      var o = { title: E.title.trim(), body: E.body.trim(), image_url: E.image_url || null, image_mobile_url: E.image_mobile_url || null, link_url: E.link_url || null, active: $("anna").checked, public_too: $("annp").checked, until: $("annu").value || null };
+      var o = { title: E.title.trim(), body: E.body.trim(), image_url: E.image_url || null, image_mobile_url: E.image_mobile_url || null, ann_size: E.ann_size || 100, link_url: E.link_url || null, active: $("anna").checked, public_too: $("annp").checked, until: $("annu").value || null };
       if (o.link_url && !/^https:\/\//.test(o.link_url)) { $("annfmsg").innerHTML = '<span class="sberr">הקישור צריך להתחיל ב־https://</span>'; return; }
       if (!o.title && !o.body && !o.image_url && !o.image_mobile_url) { $("annfmsg").innerHTML = '<span class="sberr">כותבים כותרת או טקסט, או מוסיפים תמונה.</span>'; return; }
       $("anngo").disabled = true; $("annfmsg").textContent = "שומר…";
