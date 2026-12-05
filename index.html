@@ -24,6 +24,17 @@
 .tsitem:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
 .tsitem.tserr { border-color: #b3261e; background: #fff4f2; }
 .tslate { color: #b3261e; font-weight: 700; }
+/* folding panels */
+section.card.cfable { position: relative; } .cfable .cardh { padding-inline-end: 46px; }
+.cardtg { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #e6e1f5; background: #fff; color: #4a3fa0; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cardtg svg { width: 20px; height: 20px; transition: transform .2s ease; } .cardtg:hover, .cardtg:focus-visible { border-color: #6E56F5; background: #f4f1ff; }
+.card.cfold .cardtg svg { transform: rotate(90deg); }
+.card.cfold > :not(.cf-keep):not(.cardtg) { display: none !important; } .card.cfold .cf-keep :not(.cardh):not(.cardh *):not(:has(.cardh)) { display: none !important; } .card.cfold .cf-keep { display: block !important; }
+body.site #tdout { display: none !important; }
+@media (max-width: 640px) { .tiles.tdtiles, .tiles.sbtiles { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; } .tiles.tdtiles .tile, .tiles.sbtiles .tile { padding: 10px 12px; min-width: 0; } .tiles.tdtiles .tile b, .tiles.sbtiles .tile b { font-size: 1.6rem; } } .card.cfold { padding-bottom: 14px; } .card.cfold .cf-keep { margin-bottom: 0; } .card.cfold .cf-keep h2, .card.cfold h2.cardh, .card.cfold h3.cardh { margin-bottom: 0; }
+.foldbar { display: flex; justify-content: flex-end; gap: 6px; align-items: center; font-size: .9rem; margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .cardtg svg { transition: none; } }
+body.stupv .sbbar { display: none !important; }
 /* site search and the teacher's switch to a learner's screen */
 .hsrch { display: inline-flex; align-items: center; gap: 6px; } .hsrch svg { width: 18px; height: 18px; }
 .srdlg { position: fixed; inset: 0; z-index: 9600; background: rgba(20,14,50,.5); display: flex; align-items: flex-start; justify-content: center; padding: 8vh 14px 14px; }
@@ -12541,7 +12552,7 @@ document.addEventListener("click", function (e) {
   render = function () {
     o.apply(this, arguments);
     try {
-      var bar = $("stupvbar");
+      var bar = $("stupvbar"); document.body.classList.toggle("stupv", !!(STUPV && ROLE === "student"));
       if (STUPV && ROLE === "student" && curId && P[curId]) {
         if (!bar) { bar = document.createElement("div"); bar.id = "stupvbar"; bar.setAttribute("role", "status"); document.body.insertBefore(bar, document.body.firstChild); }
         bar.innerHTML = '<span>המסך של <b>' + esc(P[curId].name) + '</b>, נפתח מלוח המורה</span><button class="btn sm" id="stupvout">חזרה ללוח המורה</button>';
@@ -12549,12 +12560,67 @@ document.addEventListener("click", function (e) {
       } else if (bar) bar.remove();
       if (V.view === "tdash" && ROLE === "teacher" && !$("stugo")) {
         var head = document.querySelector("#main .adm-head"); if (head) {
-          var w = document.createElement("div"); w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button><button class="btn" id="stusr">חיפוש</button>';
-          head.appendChild(w); $("stugo").addEventListener("click", stuPick); $("stusr").addEventListener("click", srOpen);
+          var w = document.createElement("div"); w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button>';
+          head.appendChild(w); $("stugo").addEventListener("click", stuPick);
         }
       }
     } catch (e) {}
   };
+})();
+
+/* =====================================================================
+   Folding panels: every panel with a heading can be closed to its title
+   and opened again. The choice is remembered on this device, per screen.
+   ===================================================================== */
+var FOLD = { st: {}, skip: { read: 1, ask: 1, sum: 1, gplay: 1, wsdo: 1, wdo: 1, rprobe: 1, wprobe: 1, sbauth: 1, load: 1, intro: 1, sbsub: 1, sbwait: 1, role: 1, tlogin: 1, slogin: 1, home: 1 }, t: null };
+try { FOLD.st = JSON.parse(localStorage.getItem("slm_fold") || "{}") || {}; } catch (e) { FOLD.st = {}; }
+function foldSave() { try { localStorage.setItem("slm_fold", JSON.stringify(FOLD.st)); } catch (e) {} }
+function foldKey(h) { return (V.view === "sbadmin" ? "sbadmin:" + (SB && SB.admTab || "") : (V.view === "tdash" ? "tdash:" + (TD.tab || "") : V.view)) + "|" + String(h.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+function foldSet(sec, closed) {
+  sec.classList.toggle("cfold", closed);
+  var b = sec.querySelector(":scope > .cardtg");
+  if (b) { b.setAttribute("aria-expanded", String(!closed)); b.setAttribute("aria-label", (closed ? "פתיחת " : "סגירת ") + "החלונית " + (sec.getAttribute("data-ft") || "")); b.title = closed ? "פתיחה" : "סגירה"; }
+}
+function foldScan() {
+  try { document.body.classList.toggle("site", !!window.SB_CFG); } catch (e) {}
+  var m = $("main"); if (!m || FOLD.skip[V.view]) { foldBar(0); return; }
+  var n = 0;
+  Array.prototype.forEach.call(m.querySelectorAll("section.card"), function (sec) {
+    if (sec.closest(".srdlg,.ttsdlg,.sbannfs")) return;
+    var h = sec.querySelector("h2") || sec.querySelector("h3"); if (!h) return;
+    var keep = h; while (keep.parentNode && keep.parentNode !== sec) keep = keep.parentNode;
+    if (keep.parentNode !== sec || !keep.nextElementSibling && !keep.previousElementSibling) return;
+    n++;
+    if (sec.getAttribute("data-fk")) return;
+    var k = foldKey(h); sec.setAttribute("data-fk", k); sec.setAttribute("data-ft", String(h.textContent || "").trim().slice(0, 40)); keep.classList.add("cf-keep");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cardtg";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    sec.appendChild(b); h.classList.add("cardh"); sec.classList.add("cfable");
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var c = !sec.classList.contains("cfold"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; foldSave(); });
+    foldSet(sec, !!FOLD.st[k]);
+  });
+  foldBar(n);
+}
+function foldBar(n) {
+  var m = $("main"), bar = $("foldbar");
+  if (!m || n < 3) { if (bar) bar.remove(); return; }
+  if (bar && bar.parentNode === m) return;
+  if (bar) bar.remove();
+  bar = document.createElement("div"); bar.id = "foldbar"; bar.className = "foldbar";
+  bar.innerHTML = '<button type="button" class="linkbtn" data-fall="1">סגירת כל החלוניות</button><span aria-hidden="true">·</span><button type="button" class="linkbtn" data-fall="0">פתיחת כולן</button>';
+  m.insertBefore(bar, m.firstChild);
+  each("[data-fall]", function (b) { b.addEventListener("click", function () {
+    var c = b.getAttribute("data-fall") === "1";
+    Array.prototype.forEach.call(m.querySelectorAll("section.card[data-fk]"), function (sec) { var k = sec.getAttribute("data-fk"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; });
+    foldSave();
+  }); });
+}
+(function () {
+  try {
+    var obs = new MutationObserver(function () { clearTimeout(FOLD.t); FOLD.t = setTimeout(foldScan, 60); });
+    var start = function () { var m = document.getElementById("main"); if (m) obs.observe(m, { childList: true, subtree: true }); else setTimeout(start, 200); };
+    start();
+  } catch (e) {}
 })();
 
 /* =====================================================================
