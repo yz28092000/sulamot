@@ -1153,6 +1153,12 @@ tr.sbsel > td { background: #f3f0ff; }
 .sbannedit form { display: grid; gap: 10px; } .sbannimg { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .sbannimg img { max-height: 110px; max-width: 200px; border-radius: 10px; object-fit: cover; }
 .sbannopts { display: grid; gap: 6px; } .sbannopts label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .sbannprev { max-width: 520px; }
+.sbannimgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.sbannimgf { border: 1px dashed #cfc6ef; border-radius: 14px; padding: 10px; }
+.sbannprev2 { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+.sbprevd, .sbprevm { display: grid; gap: 6px; min-width: 0; }
+.sbprevm .sbann-card { flex-direction: column !important; } .sbprevm .sbann-media { width: 100% !important; }
+@media (max-width: 760px) { .sbannprev2 { grid-template-columns: 1fr; } .sbprevm { max-width: 300px; } }
 .sbannlist { display: grid; gap: 8px; } .sbannli { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; border: 1px solid #e6e1f5; border-radius: 14px; padding: 8px; background: #fff; }
 .sbannli.off { opacity: .6; } .sbannli img { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; } .sbannnoimg { width: 72px; text-align: center; font-size: 1.6rem; }
 .sbannlit { display: grid; min-width: 0; } @media (max-width: 640px) { .sbannli { grid-template-columns: 56px 1fr; } .sbannli .nav-row { grid-column: 1 / -1; } .sbannli img { width: 56px; height: 44px; } }
@@ -12855,18 +12861,21 @@ function sbCfgLoad() {
   return Promise.all([a, b]).then(function () { SBA.loaded = true; if (SBA_VIEWS[V.view]) render(true); });
 }
 function sbAnnFetch() {
-  return SB.cli.from("announcements").select("id,title,body,image_url,link_url,active,public_too,sort,until,created_at").order("sort", { ascending: true }).then(function (r) {
+  return SB.cli.from("announcements").select("id,title,body,image_url,image_mobile_url,link_url,active,public_too,sort,until,created_at").order("sort", { ascending: true }).then(function (r) {
     if (!r || r.error) return;
     var today = new Date().toISOString().slice(0, 10);
     SBA.items = (r.data || []).filter(function (x) { return x.active && (!x.until || x.until >= today) && (SB.on || x.public_too); })
       .sort(function (a, b) { return (a.sort - b.sort) || String(b.created_at).localeCompare(String(a.created_at)); });
   }, function () {});
 }
-function sbAnnCard(x) {
+function sbAnnImg(x, mob) { return (mob && x.image_mobile_url) || x.image_url || x.image_mobile_url || ""; }
+function sbAnnCard(x, force) {
   var link = x.link_url && /^https:\/\//.test(x.link_url) ? x.link_url : "";
+  var dimg = force ? sbAnnImg(x, force === "m") : sbAnnImg(x, false), mimg = force ? "" : (x.image_mobile_url && x.image_mobile_url !== dimg ? x.image_mobile_url : "");
+  x = Object.assign({}, x, { image_url: dimg });
   var only = x.image_url && !x.title && !x.body && !link;
   return '<article class="sbann-card' + (x.image_url ? "" : " noimg") + (only ? " imgonly" : "") + '">' +
-    (x.image_url ? '<div class="sbann-media" style="--annbg:url(&quot;' + esc(encodeURI(x.image_url)) + '&quot;)"><img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy">' + sbAnnFx() +
+    (x.image_url ? '<div class="sbann-media" style="--annbg:url(&quot;' + esc(encodeURI(x.image_url)) + '&quot;)">' + (mimg ? '<picture><source media="(max-width: 640px)" srcset="' + esc(mimg) + '">' : '') + '<img class="sbann-img" src="' + esc(x.image_url) + '" alt="' + esc(x.title || "תמונה מהמודעה") + '" loading="lazy">' + (mimg ? '</picture>' : '') + sbAnnFx() +
       (x.id ? '<button type="button" class="sbann-full" data-annfull="' + esc(x.id) + '" aria-label="הצגת המודעה על כל המסך" title="על כל המסך"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '') + '</div>' : '') +
     (only ? '' : '<div class="sbann-txt">' + (x.title ? '<h3>' + esc(x.title) + '</h3>' : '') + (x.body ? '<p>' + esc(x.body) + '</p>' : '') +
     (link ? '<a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">לפרטים נוספים</a>' : '') + '</div>') + '</article>';
@@ -12885,6 +12894,8 @@ function sbAnnFullClose() {
 }
 function sbAnnFullKey(e) { if (e.key === "Escape") { e.preventDefault(); sbAnnFullClose(); } else if (e.key === "Tab" && SBAF.el) { e.preventDefault(); SBAF.el.querySelector(".sbannfs-x").focus(); } }
 function sbAnnFull(x, auto) {
+  var mob = false; try { mob = window.matchMedia("(max-width: 640px), (orientation: portrait) and (max-width: 900px)").matches; } catch (e) {}
+  if (x) x = Object.assign({}, x, { image_url: sbAnnImg(x, mob) });
   if (!x || !x.image_url || SBAF.el) return;
   var link = x.link_url && /^https:\/\//.test(x.link_url) ? x.link_url : "";
   var el = document.createElement("div"); el.className = "sbannfs"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", x.title || "מודעה");
@@ -12903,7 +12914,7 @@ document.addEventListener("click", function (e) {
   var id = b.getAttribute("data-annfull"), x = (SBA.items || []).filter(function (y) { return y.id === id; })[0]; if (x) sbAnnFull(x, false);
 });
 function sbAnnAuto() {
-  var x = (SBA.items || []).filter(function (y) { return y.image_url && y.id; })[0]; if (!x) return;
+  var x = (SBA.items || []).filter(function (y) { return (y.image_url || y.image_mobile_url) && y.id; })[0]; if (!x) return;
   var key = "slm_annfs_" + x.id; try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) { return; }
   setTimeout(function () { sbAnnFull(x, true); }, 400);
 }
@@ -12947,6 +12958,15 @@ function sbUpload(file) {
 }
 
 /* ---------- admin: announcements and settings tab ---------- */
+function sbAnnImgField(E, key, id, label, hint) {
+  var u = E[key];
+  return '<div class="field sbannimgf"><span>' + label + '</span><div class="sbannimg">' + (u ? '<img src="' + esc(u) + '" alt="">' : '<span class="small">אין תמונה</span>') +
+    '<label class="btn sm"><input type="file" data-annfile="' + key + '" accept="image/png,image/jpeg,image/webp,image/gif" hidden>' + (u ? "החלפה" : "בחירת תמונה") + '</label>' + (u ? '<button type="button" class="btn sm quiet" data-annrm="' + key + '">הסרה</button>' : '') + '</div><span class="small">' + hint + '</span></div>';
+}
+function sbAnnPrevHTML(E) {
+  var x = { title: (E.title || "").trim(), body: (E.body || "").trim(), image_url: E.image_url, image_mobile_url: E.image_mobile_url, link_url: E.link_url };
+  return '<div class="sbprevd"><span class="small">במחשב</span><div class="sbann-row one">' + sbAnnCard(x, "d") + '</div></div><div class="sbprevm"><span class="small">בטלפון</span><div class="sbann-row one">' + sbAnnCard(x, "m") + '</div></div>';
+}
 function sbAdmAnn(A) {
   var host = $("sbtab"); if (!host) return;
   if (SBA.all === null) {
@@ -12964,17 +12984,18 @@ function sbAdmAnn(A) {
     h += '<section class="card sbannedit"><h3 style="margin-top:0">' + (E.id ? "עריכת מודעה" : "מודעה חדשה") + '</h3><form id="annf" novalidate>' +
       '<label class="field"><span>כותרת</span><input id="annt" maxlength="120" value="' + esc(E.title || "") + '"></label>' +
       '<label class="field"><span>טקסט המודעה</span><textarea id="annb" rows="4" maxlength="2000">' + esc(E.body || "") + '</textarea></label>' +
-      '<div class="field"><span>תמונה (לא חובה)</span><div class="sbannimg">' + (E.image_url ? '<img src="' + esc(E.image_url) + '" alt="">' : '<span class="small">אין תמונה</span>') +
-      '<label class="btn sm"><input type="file" id="annfile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>' + (E.image_url ? "החלפת התמונה" : "בחירת תמונה") + '</label>' + (E.image_url ? '<button type="button" class="btn sm quiet" id="annrmimg">הסרת התמונה</button>' : '') + '</div><span class="small">תמונה גדולה מוקטנת אוטומטית. עד 5MB.</span></div>' +
+      '<div class="sbannimgs">' + sbAnnImgField(E, "image_url", "d", "תמונה למחשבים", "מומלץ תמונה לרוחב, למשל 1600 על 900 פיקסלים.") +
+      sbAnnImgField(E, "image_mobile_url", "m", "תמונה לטלפונים", "מומלץ תמונה לאורך, למשל 1080 על 1350 פיקסלים. אם אין, בטלפון מוצגת תמונת המחשב.") + '</div>' +
+      '<p class="small">שתי התמונות לא חובה. תמונה גדולה מוקטנת אוטומטית.</p>' +
       '<label class="field"><span>קישור לפרטים נוספים (לא חובה, מתחיל ב־https://)</span><input id="annl" dir="ltr" maxlength="600" value="' + esc(E.link_url || "") + '"></label>' +
       '<div class="sbannopts"><label><input type="checkbox" id="anna"' + (E.active !== false ? " checked" : "") + '> מוצגת עכשיו</label><label><input type="checkbox" id="annp"' + (E.public_too !== false ? " checked" : "") + '> גם במסך הכניסה, למבקרים שלא נכנסו</label><label>מוצגת עד (לא חובה) <input type="date" id="annu" value="' + esc(E.until || "") + '" min="' + today + '"></label></div>' +
       '<p class="sbmsg" id="annfmsg" role="status"></p><div class="nav-row"><button class="btn primary" type="submit" id="anngo">' + IC.save + 'שמירה ופרסום</button><button class="btn quiet" type="button" id="anncancel">ביטול</button></div></form>' +
-      '<h4>תצוגה מקדימה</h4><div id="annprev" class="sbannprev">' + sbAnnCard({ title: E.title, body: E.body, image_url: E.image_url, link_url: E.link_url }) + '</div></section>';
+      '<h4>תצוגה מקדימה</h4><div id="annprev" class="sbannprev2">' + sbAnnPrevHTML(E) + '</div></section>';
   }
   h += '<section class="card"><h3 style="margin-top:0">כל המודעות</h3>' + (L.length ? '<div class="sbannlist">' + L.map(function (x, i) {
     var exp = x.until && x.until < today, st = !x.active ? "מוסתרת" : (exp ? "פג תוקף" : "מוצגת");
-    return '<div class="sbannli' + (!x.active || exp ? " off" : "") + '">' + (x.image_url ? '<img src="' + esc(x.image_url) + '" alt="">' : '<span class="sbannnoimg" aria-hidden="true">📢</span>') +
-      '<div class="sbannlit"><b>' + esc(x.title || (x.body || "").slice(0, 40) || "מודעה עם תמונה") + '</b><span class="small">' + st + (x.public_too ? " · גם במסך הכניסה" : " · רק למשתמשים מחוברים") + (x.until ? " · עד " + esc(new Date(x.until).toLocaleDateString("he-IL")) : "") + '</span></div>' +
+    return '<div class="sbannli' + (!x.active || exp ? " off" : "") + '">' + (sbAnnImg(x, false) ? '<img src="' + esc(sbAnnImg(x, false)) + '" alt="">' : '<span class="sbannnoimg" aria-hidden="true">📢</span>') +
+      '<div class="sbannlit"><b>' + esc(x.title || (x.body || "").slice(0, 40) || "מודעה עם תמונה") + '</b><span class="small">' + st + (x.public_too ? " · גם במסך הכניסה" : " · רק למשתמשים מחוברים") + (x.image_url && x.image_mobile_url ? " · תמונה למחשב ולטלפון" : (x.image_mobile_url ? " · תמונה לטלפון בלבד" : "")) + (x.until ? " · עד " + esc(new Date(x.until).toLocaleDateString("he-IL")) : "") + '</span></div>' +
       '<div class="nav-row">' + (i > 0 ? '<button class="btn sm quiet" data-annup="' + esc(x.id) + '" aria-label="הזזה למעלה">▲</button>' : '') + '<button class="btn sm" data-annon="' + esc(x.id) + '">' + (x.active ? "הסתרה" : "הצגה") + '</button><button class="btn sm" data-annedit="' + esc(x.id) + '">עריכה</button>' +
       (SBA.del === x.id ? '<button class="btn sm" data-anndel2="' + esc(x.id) + '">למחוק?</button><button class="btn sm quiet" data-anndel0="1">ביטול</button>' : '<button class="btn sm quiet" data-anndel="' + esc(x.id) + '">מחיקה</button>') + '</div></div>';
   }).join("") + '</div>' : '<p class="small">עוד אין מודעות. לוחצים ׳מודעה חדשה׳.</p>') + '</section>';
@@ -12994,24 +13015,25 @@ function sbAdmAnn(A) {
   each("[data-anndel0]", function (b) { b.addEventListener("click", function () { SBA.del = null; sbAdmAnn(A); }); });
   each("[data-anndel2]", function (b) { b.addEventListener("click", function () {
     var id = b.getAttribute("data-anndel2"), x = SBA.all.filter(function (y) { return y.id === id; })[0]; SBA.del = null;
-    SB.cli.from("announcements").delete().eq("id", id).then(function (r) { if (r && r.error) return msg("המחיקה לא הצליחה."); sbRmImg(x && x.image_url); SBA.msg = "המודעה נמחקה."; reload(); });
+    SB.cli.from("announcements").delete().eq("id", id).then(function (r) { if (r && r.error) return msg("המחיקה לא הצליחה."); sbRmImg(x && x.image_url); sbRmImg(x && x.image_mobile_url); SBA.msg = "המודעה נמחקה."; reload(); });
   }); });
   if (E) {
-    function prev() { E.title = $("annt").value; E.body = $("annb").value; E.link_url = $("annl").value.trim(); $("annprev").innerHTML = sbAnnCard({ title: E.title.trim(), body: E.body.trim(), image_url: E.image_url, link_url: E.link_url }); }
+    function prev() { E.title = $("annt").value; E.body = $("annb").value; E.link_url = $("annl").value.trim(); $("annprev").innerHTML = sbAnnPrevHTML(E); }
     ["annt", "annb", "annl"].forEach(function (id) { $(id).addEventListener("input", prev); });
-    $("anncancel").addEventListener("click", function () { if (E._newImg && !E._saved) sbRmImg(E.image_url); SBA.edit = null; sbAdmAnn(A); });
-    if ($("annrmimg")) $("annrmimg").addEventListener("click", function () { prev(); if (E._newImg) sbRmImg(E.image_url); E.image_url = null; E._newImg = false; sbAdmAnn(A); });
-    $("annfile").addEventListener("change", function () {
-      var f = this.files && this.files[0]; if (!f) return; prev();
+    E._new = E._new || {};
+    $("anncancel").addEventListener("click", function () { if (!E._saved) Object.keys(E._new).forEach(function (k) { if (E._new[k]) sbRmImg(E[k]); }); SBA.edit = null; sbAdmAnn(A); });
+    each("[data-annrm]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-annrm"); prev(); if (E._new[k]) sbRmImg(E[k]); E[k] = null; E._new[k] = false; sbAdmAnn(A); }); });
+    each("[data-annfile]", function (inp) { inp.addEventListener("change", function () {
+      var k = inp.getAttribute("data-annfile"), f = inp.files && inp.files[0]; if (!f) return; prev();
       if (f.size > 15 * 1048576) { $("annfmsg").textContent = "הקובץ גדול מדי."; return; }
       $("annfmsg").textContent = "מעלה את התמונה…";
-      sbUpload(f).then(function (url) { if (E._newImg) sbRmImg(E.image_url); E.image_url = url; E._newImg = true; sbAdmAnn(A); }, function (e) { $("annfmsg").innerHTML = '<span class="sberr">ההעלאה נכשלה: ' + esc((e && e.message) || "") + '</span>'; });
-    });
+      sbUpload(f).then(function (url) { if (E._new[k]) sbRmImg(E[k]); E[k] = url; E._new[k] = true; sbAdmAnn(A); }, function (e) { $("annfmsg").innerHTML = '<span class="sberr">ההעלאה נכשלה: ' + esc((e && e.message) || "") + '</span>'; });
+    }); });
     $("annf").addEventListener("submit", function (e) {
       e.preventDefault(); prev();
-      var o = { title: E.title.trim(), body: E.body.trim(), image_url: E.image_url || null, link_url: E.link_url || null, active: $("anna").checked, public_too: $("annp").checked, until: $("annu").value || null };
+      var o = { title: E.title.trim(), body: E.body.trim(), image_url: E.image_url || null, image_mobile_url: E.image_mobile_url || null, link_url: E.link_url || null, active: $("anna").checked, public_too: $("annp").checked, until: $("annu").value || null };
       if (o.link_url && !/^https:\/\//.test(o.link_url)) { $("annfmsg").innerHTML = '<span class="sberr">הקישור צריך להתחיל ב־https://</span>'; return; }
-      if (!o.title && !o.body && !o.image_url) { $("annfmsg").innerHTML = '<span class="sberr">כותבים כותרת או טקסט, או מוסיפים תמונה.</span>'; return; }
+      if (!o.title && !o.body && !o.image_url && !o.image_mobile_url) { $("annfmsg").innerHTML = '<span class="sberr">כותבים כותרת או טקסט, או מוסיפים תמונה.</span>'; return; }
       $("anngo").disabled = true; $("annfmsg").textContent = "שומר…";
       var q = E.id ? SB.cli.from("announcements").update(o).eq("id", E.id) : SB.cli.from("announcements").insert(Object.assign(o, { sort: -Math.round(Date.now() / 1000) }));
       q.then(function (r) {

@@ -707,3 +707,6 @@ create table if not exists public.ai_calls (
 create index if not exists ai_calls_user_t on public.ai_calls (user_id, t);
 alter table public.ai_calls enable row level security;
 -- no policies: only the server function (service role) reads and writes this table.
+
+-- sql19: a separate announcement image for phones
+alter table public.announcements add column if not exists image_mobile_url text;
