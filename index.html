@@ -24,6 +24,13 @@
 .tsitem:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
 .tsitem.tserr { border-color: #b3261e; background: #fff4f2; }
 .tslate { color: #b3261e; font-weight: 700; }
+/* reading voice panel */
+.ttsdlg { position: fixed; inset: 0; z-index: 9500; background: rgba(20,14,50,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ttsbox { background: #fff; border-radius: 20px; padding: 16px 18px; width: min(620px, 100%); max-height: 90vh; overflow: auto; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.ttshead { display: flex; justify-content: space-between; align-items: center; } .ttshead h2 { margin: 0; }
+.ttsvl { display: grid; gap: 6px; margin: 8px 0; } .ttsv { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 2px solid #e6e1f5; border-radius: 12px; padding: 8px 10px; } .ttsv.on { border-color: #6E56F5; background: #f4f1ff; }
+.ttsv label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; cursor: pointer; } .ttsgood { background: #e3f6ec; color: #17603d; border-radius: 999px; padding: 1px 8px; font-size: .8rem; font-weight: 700; }
+.ttsdr { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; } .ttsdr input { flex: 1 1 120px; min-width: 0; font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid #e3e0ef; }
 /* worksheets, report, certificates, stickers, class pace */
 .wspentry { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .wspentry h2 { margin: 0; }
 .wspcats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -12256,6 +12263,109 @@ function renderWSPrint() {
       hero.parentNode.insertBefore(d, hero.nextSibling);
       $("wspgo").addEventListener("click", function () { WSB2.grp = SEC === "write" ? "write" : "read"; WSB2.cat = WSORD[WSB2.grp][0]; go("wsprint"); });
     } catch (e) {}
+  };
+})();
+
+/* =====================================================================
+   Reading voice: prefer the better Hebrew voices, let each device choose one,
+   read with or without nikud, and fix words through a pronunciation dictionary.
+   ===================================================================== */
+var TTSX = { open: false, nk: "keep", pick: "", msg: "", dict: null };
+try { TTSX.nk = localStorage.getItem("slm_tts_nk") || "keep"; TTSX.pick = localStorage.getItem("slm_tts_voice") || ""; } catch (e) {}
+function ttsHeVoices() { try { return (window.speechSynthesis.getVoices() || []).filter(function (x) { return /^(he|iw)([-_]|$)/i.test(x.lang || ""); }); } catch (e) { return []; } }
+function ttsScore(v, noPick) {
+  var n = v.name || "", s = 0;
+  if (!noPick && TTSX.pick && n === TTSX.pick) s += 1000;
+  if (/natural|neural|online/i.test(n)) s += 60;
+  if (/google/i.test(n)) s += 40;
+  if (/microsoft/i.test(n)) s += 20;
+  if (/avri|hila/i.test(n)) s += 10;
+  return s;
+}
+function ttsBest() { var he = ttsHeVoices(); he.sort(function (a, b) { return ttsScore(b) - ttsScore(a); }); return he[0] || null; }
+loadVoices = function () {
+  try { TTS.voice = ttsBest(); TTS.haveHe = !!TTS.voice; updateTtsUi(); } catch (e) {}
+};
+/* the words the reader gets wrong, and how to say them */
+var NIQ = "[֑-ׇ]*";
+function ttsDict() { return (CFG && Array.isArray(CFG.say) ? CFG.say : []).filter(function (x) { return x && x.w && x.s; }); }
+function ttsWordRe(w) {
+  var L = hPlain(w).replace(/[^א-ת]/g, "").split(""); if (!L.length) return null;
+  return new RegExp("(^|[^א-ת֑-ׇ])" + L.join(NIQ) + NIQ + "(?=$|[^א-ת֑-ׇ])", "g");
+}
+function ttsFix(t) {
+  var s = String(t == null ? "" : t);
+  ttsDict().forEach(function (d) { var re = ttsWordRe(d.w); if (re) s = s.replace(re, function (m, pre) { return pre + d.s; }); });
+  s = s.replace(/־/g, " ");
+  if (TTSX.nk === "strip") s = hPlain(s);
+  return s;
+}
+(function () {
+  var O = window.SpeechSynthesisUtterance; if (!O || O.__slm) return;
+  var U = function (t) { return new O(ttsFix(t)); };
+  U.prototype = O.prototype; U.__slm = true; window.SpeechSynthesisUtterance = U;
+})();
+/* a button beside the reading status, and the voice panel */
+(function () {
+  var o = updateTtsUi;
+  updateTtsUi = function () {
+    o.apply(this, arguments);
+    var s = $("ttsStatus"); if (!s || !TTS.ok || $("ttsvbtn")) return;
+    var b = document.createElement("button"); b.className = "chip"; b.id = "ttsvbtn"; b.type = "button"; b.textContent = "קול ההקראה";
+    b.addEventListener("click", ttsPanel); s.parentNode.insertBefore(b, s.nextSibling);
+  };
+})();
+function ttsSample(v, txt) {
+  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt || "שָׁלוֹם! זֶה הַקּוֹל שֶׁל הַהַקְרָאָה בְּסֻלָּמוֹת. הַיֶּלֶד קָרָא סֵפֶר יָפֶה."); u.lang = "he-IL"; if (v) u.voice = v; u.rate = cur() && cur().set ? cur().set.rate || 0.9 : 0.9; window.speechSynthesis.speak(u); } catch (e) {}
+}
+function ttsCanEdit() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.on && SB.admin); }
+function ttsPanel() {
+  var old = $("ttsdlg"); if (old) old.remove();
+  var he = ttsHeVoices().sort(function (a, b) { return ttsScore(b, true) - ttsScore(a, true) || String(a.name).localeCompare(String(b.name)); }), curV = TTS.voice ? TTS.voice.name : "";
+  if (TTSX.dict === null) TTSX.dict = JSON.parse(JSON.stringify(ttsDict()));
+  var d = document.createElement("div"); d.id = "ttsdlg"; d.className = "ttsdlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "ttsdh");
+  var h = '<div class="ttsbox"><div class="ttshead"><h2 id="ttsdh">קול ההקראה</h2><button class="btn sm quiet" id="ttsx" aria-label="סגירה">✕</button></div>';
+  if (!he.length) h += '<p>לא נמצא קול עברי במכשיר הזה. בדפדפן Edge יש קולות עבריים טובים מובנים (״אברי״ ו״הילה״). במחשב Windows אפשר גם להוסיף עברית בהגדרות: זמן ושפה ← דיבור. בטלפון אנדרואיד: הגדרות ← נגישות ← המרת טקסט לדיבור ← שפה עברית.</p>';
+  else h += '<p class="small">בוחרים את הקול שקורא הכי טוב במכשיר הזה. הקולות המסומנים ״מומלץ״ הם בדרך כלל הטובים ביותר. הבחירה נשמרת במכשיר.</p><div class="ttsvl" role="radiogroup" aria-label="קולות">' + he.map(function (v, i) {
+    var good = /natural|neural|online|google/i.test(v.name);
+    return '<div class="ttsv' + (v.name === curV ? ' on' : '') + '"><label><input type="radio" name="ttsv" value="' + i + '"' + (v.name === curV ? ' checked' : '') + '> <b>' + esc(v.name.replace(/\s*-\s*Hebrew.*$/i, "")) + '</b>' + (good ? ' <span class="ttsgood">מומלץ</span>' : '') + (v.localService ? '' : ' <span class="small">(דרך האינטרנט)</span>') + '</label><button type="button" class="btn sm" data-ttsp="' + i + '">השמעה</button></div>';
+  }).join("") + '</div>';
+  h += '<h3>ניקוד בהקראה</h3><div class="row" role="radiogroup"><button type="button" class="chip" data-ttsn="keep" aria-pressed="' + (TTSX.nk !== "strip") + '">להקריא עם הניקוד</button><button type="button" class="chip" data-ttsn="strip" aria-pressed="' + (TTSX.nk === "strip") + '">להקריא בלי ניקוד</button></div><p class="small">יש קולות שקוראים מדויק יותר עם ניקוד, ויש שמתבלבלים ממנו. כדאי לנסות את שתי האפשרויות עם ׳השמעה׳.</p>';
+  if (ttsCanEdit()) {
+    h += '<h3>מילון הגייה לכל האתר</h3><p class="small">מילה שהקריין הוגה לא נכון: כותבים אותה, ואיך להגות אותה (עדיף עם ניקוד, או בכתיב שנשמע נכון). התיקון חל על כל ההקראות באתר, בכל המכשירים.</p><div id="ttsdict">' +
+      TTSX.dict.map(function (x, i) { return '<div class="ttsdr"><input data-tdw="' + i + '" value="' + esc(x.w) + '" placeholder="המילה" aria-label="המילה"><span aria-hidden="true">←</span><input data-tds="' + i + '" value="' + esc(x.s) + '" placeholder="איך להגות" aria-label="איך להגות"><button type="button" class="btn sm" data-tdp="' + i + '">השמעה</button><button type="button" class="btn sm quiet" data-tdx="' + i + '" aria-label="הסרה">הסרה</button></div>'; }).join("") +
+      '</div><div class="nav-row"><button type="button" class="btn sm" id="ttsdadd">+ מילה</button><button type="button" class="btn sm primary" id="ttsdsave">' + IC.save + 'שמירת המילון</button></div>';
+  }
+  h += '<p class="small" id="ttsmsg" role="status">' + esc(TTSX.msg) + '</p><div class="nav-row"><button type="button" class="btn primary" id="ttsok">סיום</button></div></div>';
+  d.innerHTML = h; document.body.appendChild(d); TTSX.msg = "";
+  var back = document.activeElement; $("ttsx").focus();
+  function close() { d.remove(); TTSX.dict = null; try { if (back) back.focus(); } catch (e) {} }
+  function grab() { each("[data-tdw]", function (x) { TTSX.dict[+x.getAttribute("data-tdw")].w = x.value.trim(); }); each("[data-tds]", function (x) { TTSX.dict[+x.getAttribute("data-tds")].s = x.value.trim(); }); }
+  $("ttsx").addEventListener("click", close); $("ttsok").addEventListener("click", close);
+  d.addEventListener("click", function (e) { if (e.target === d) close(); });
+  d.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  each('input[name="ttsv"]', function (r) { r.addEventListener("change", function () { var v = he[+r.value]; TTSX.pick = v.name; try { localStorage.setItem("slm_tts_voice", v.name); } catch (e) {} TTS.voice = v; TTS.haveHe = true; updateTtsUi(); ttsSample(v); if (ttsCanEdit()) grab(); ttsPanel(); }); });
+  each("[data-ttsp]", function (b) { b.addEventListener("click", function () { ttsSample(he[+b.getAttribute("data-ttsp")]); }); });
+  each("[data-ttsn]", function (b) { b.addEventListener("click", function () { TTSX.nk = b.getAttribute("data-ttsn"); try { localStorage.setItem("slm_tts_nk", TTSX.nk); } catch (e) {} if (ttsCanEdit()) grab(); ttsPanel(); ttsSample(TTS.voice); }); });
+  if (ttsCanEdit()) {
+    $("ttsdadd").addEventListener("click", function () { grab(); TTSX.dict.push({ w: "", s: "" }); ttsPanel(); var ins = document.querySelectorAll("[data-tdw]"); if (ins.length) ins[ins.length - 1].focus(); });
+    each("[data-tdx]", function (b) { b.addEventListener("click", function () { grab(); TTSX.dict.splice(+b.getAttribute("data-tdx"), 1); ttsPanel(); }); });
+    each("[data-tdp]", function (b) { b.addEventListener("click", function () { grab(); var x = TTSX.dict[+b.getAttribute("data-tdp")]; if (x && x.s) ttsSample(TTS.voice, x.s); }); });
+    $("ttsdsave").addEventListener("click", function () {
+      grab(); var say = TTSX.dict.filter(function (x) { return x.w && x.s; }).slice(0, 300).map(function (x) { return { w: x.w.slice(0, 40), s: x.s.slice(0, 80) }; });
+      $("ttsmsg").textContent = "שומר…";
+      SB.cli.from("app_config").select("value").eq("key", "app").then(function (r) {
+        var val = Object.assign({}, (r && !r.error && r.data && r.data[0] && r.data[0].value) || {}, { say: say });
+        return SB.cli.from("app_config").upsert({ key: "app", value: val, updated_at: new Date().toISOString() }, { onConflict: "key" });
+      }).then(function (r) { if (r && r.error) { $("ttsmsg").textContent = "השמירה נכשלה: " + (r.error.message || ""); return; } CFG.say = say; TTSX.dict = JSON.parse(JSON.stringify(say)); TTSX.msg = "המילון נשמר (" + say.length + " מילים). התיקונים חלים מעכשיו בכל האתר."; ttsPanel(); }, function () { $("ttsmsg").textContent = "השמירה נכשלה."; });
+    });
+  }
+}
+(function () {
+  var o = render;
+  render = function () {
+    o.apply(this, arguments);
+    try { if (V.view === "me" && TTS.ok && !$("mettsc")) { var m = $("main"); m.insertAdjacentHTML("beforeend", '<section class="card" id="mettsc"><h2>קול ההקראה</h2><p class="small">בחירת הקול שמקריא באתר במכשיר הזה, והקראה עם ניקוד או בלי.' + (ttsCanEdit() ? ' כאן גם עורכים את מילון ההגייה של כל האתר.' : '') + '</p><button class="btn" id="mettsb">בחירת קול והגדרות הקראה</button></section>'); $("mettsb").addEventListener("click", ttsPanel); } } catch (e) {}
   };
 })();
 
