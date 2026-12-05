@@ -14609,9 +14609,9 @@ function sbAdmBk(A) {
 }
 
 /* ---------- a high-quality reading voice from the server (Gemini), kept per sentence ---------- */
-var CTTS = { on: true, ready: false, voice: "Kore", cache: {}, audio: null, err: "" };
+var CTTS = { on: true, ready: false, voice: "Puck", cache: {}, audio: null, err: "" };
 var CTTSV = [["Kore", "קול נשי, רגוע"], ["Aoede", "קול נשי, חם"], ["Leda", "קול נשי, צעיר"], ["Zephyr", "קול נשי, בהיר"], ["Puck", "קול גברי, עליז"], ["Charon", "קול גברי, רציני"], ["Orus", "קול גברי, יציב"], ["Fenrir", "קול גברי, נמרץ"]];
-try { CTTS.on = localStorage.getItem("slm_tts_cloud") !== "0"; CTTS.voice = localStorage.getItem("slm_tts_cv") || "Kore"; } catch (e) {}
+try { CTTS.on = localStorage.getItem("slm_tts_cloud") !== "0"; CTTS.voice = localStorage.getItem("slm_tts_cv") || "Puck"; } catch (e) {}
 function cttsActive() { return !!(CTTS.on && CTTS.ready && window.SB_CFG && SB.on && SB.cli); }
 function cttsInit() {
   if (!SB.cli || CTTS.asked) return; CTTS.asked = true;

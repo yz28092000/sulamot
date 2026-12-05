@@ -67,6 +67,32 @@ Deno.serve(async (req) => {
       const { data: who } = await c.auth.getUser(jwt); if (!who?.user) return out({ error: "not_signed_in" }); uid = who.user.id;
     }
     if (body.ping) return out({ on: !!key, voices: VOICES });
+    if (server && body.drain) {
+      /* prepare queued sentences in the background, until the time budget or the daily quota runs out */
+      const t0 = Date.now(), res = { done: 0, cached: 0, failed: 0, left: 0, stop: "" };
+      const q = await c.from("tts_queue").select("id,text,voice,tries").eq("done", false).lt("tries", 4).order("id").limit(60);
+      for (const it of q.data || []) {
+        if (Date.now() - t0 > 110000) { res.stop = "time"; break; }
+        const tx = String(it.text).replace(/\s+/g, " ").trim().slice(0, 700), vv = VOICES.includes(it.voice) ? it.voice : "Kore";
+        const dg = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("v2|" + vv + "|" + tx)));
+        const hh = Array.from(dg).map((x) => x.toString(16).padStart(2, "0")).join(""), pp = hh.slice(0, 2) + "/" + hh + ".wav";
+        const ex = await c.from("tts_cache").select("h").eq("h", hh).maybeSingle();
+        if (ex.data) { await c.from("tts_queue").update({ done: true, done_at: new Date().toISOString() }).eq("id", it.id); res.cached++; continue; }
+        try {
+          const g = await gen(key, tx, vv);
+          const up = await c.storage.from("tts").upload(pp, new Blob([g.bytes], { type: "audio/wav" }), { contentType: "audio/wav", upsert: true, cacheControl: "31536000" });
+          if (up.error) throw new Error("store " + up.error.message);
+          await c.from("tts_cache").upsert({ h: hh, chars: tx.length });
+          await c.from("tts_queue").update({ done: true, done_at: new Date().toISOString(), err: null }).eq("id", it.id); res.done++;
+        } catch (e) {
+          const m = String((e as Error).message || e);
+          if (/rate_limited/.test(m)) { res.stop = "rate_limited"; break; }
+          await c.from("tts_queue").update({ tries: (it.tries || 0) + 1, err: m.slice(0, 300) }).eq("id", it.id); res.failed++;
+        }
+      }
+      const lc = await c.from("tts_queue").select("id", { count: "exact", head: true }).eq("done", false).lt("tries", 4); res.left = lc.count || 0;
+      console.log("tts drain", JSON.stringify(res)); return out(res);
+    }
     if (!key) return out({ error: "not_configured" });
     const text = String(body.text || "").replace(/\s+/g, " ").trim().slice(0, 700);
     const voice = VOICES.includes(body.voice) ? body.voice : "Kore";
