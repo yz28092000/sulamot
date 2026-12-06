@@ -2633,7 +2633,7 @@ function renderHeader() {
     h += '</nav>';
     if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + esc(p.name.trim().charAt(0)) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' מפתחות') + '</span></span></div>';
   }
-  else if (v !== "intro" && v !== "load" && !(v === "sbauth" && typeof SB !== "undefined" && SB.mode === "welcome")) h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
+  else if (v !== "intro" && v !== "load") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
   if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="auto" title="' + esc(SB.user.email || "") + '">' + esc(String(sbName() || "").trim().split(/\s+/)[0]) + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול <span class="mbadge" id="sbadmb"' + (SB.pendN ? '' : ' hidden') + '>' + (SB.pendN || '') + '</span></button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
   $("hdr").innerHTML = h;
   if ($("sbout")) $("sbout").addEventListener("click", sbLogout);
@@ -2710,6 +2710,8 @@ function go(view) {
   V.view = view; render();
 }
 function goBack() {
+  /* on the site's sign-in, sign-up and password forms, back returns to the welcome screen */
+  if (V.view === "sbauth" && typeof SB !== "undefined" && SB.mode && SB.mode !== "welcome") { SB.mode = "welcome"; SB.msg = ""; render(); window.scrollTo(0, 0); return; }
   while (NAVH.length) {
     var h = NAVH.pop();
     if (h.v === V.view && h.sec === SEC && h.cid === curId) continue;
