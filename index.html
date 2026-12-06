@@ -59,6 +59,7 @@ body.stupv .sbbar { display: none !important; }
 .ttsv label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; cursor: pointer; } .ttsgood { background: #e3f6ec; color: #17603d; border-radius: 999px; padding: 1px 8px; font-size: .8rem; font-weight: 700; }
 .ttsdr { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; } .ttsdr input { flex: 1 1 120px; min-width: 0; font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid #e3e0ef; }
 /* worksheets, report, certificates, stickers, class pace */
+.jmove { margin: 0 0 10px; } .jmove .jrow { margin-top: 4px; }
 .wspentry { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .wspentry h2 { margin: 0; }
 .wspcats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
 .wspcat { display: flex; flex-direction: column; gap: 3px; text-align: start; padding: 12px 14px; border-radius: 14px; border: 2px solid #e6e1f5; border-inline-start: 6px solid var(--wc); background: #fff; font: inherit; cursor: pointer; }
@@ -2809,11 +2810,12 @@ function renderLibrary() {
   h += '</section>';
   h += '<section class="card"><div class="row"><span>הדרגה שלי</span>' + LEVELS.map(function (L) { return '<button class="chip" data-lvl="' + L.n + '" aria-pressed="' + (p.level === L.n) + '">' + L.n + ' · ' + L.name + '</button>'; }).join("") + '</div>' +
     '<div class="filters"><div class="row"><span>להציג</span>' +
-    [["mine", "הדרגה שלי"], ["all", "הכול"], ["1", "דרגה 1"], ["2", "דרגה 2"], ["3", "דרגה 3"]].map(function (x) { return '<button class="chip" data-fl="' + x[0] + '" aria-pressed="' + (V.fl === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
+    [["mine", "הדרגה שלי"], ["all", "כל הדרגות"]].map(function (x) { return '<button class="chip" data-fl="' + x[0] + '" aria-pressed="' + (V.fl === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
     '<div class="row"><span>נושא</span><button class="chip" data-ft="all" aria-pressed="' + (V.ft === "all") + '">הכול</button>' +
     TOPICS.map(function (t) { return '<button class="chip" data-ft="' + esc(t) + '" aria-pressed="' + (V.ft === t) + '">' + esc(t) + '</button>'; }).join("") + '</div></div></section>';
   h += customSection(p);
-  var lv = V.fl === "mine" ? p.level : (V.fl === "all" ? 0 : parseInt(V.fl, 10));
+  if (V.fl !== "all") V.fl = "mine";
+  var lv = V.fl === "mine" ? p.level : 0;
   var list = ST.filter(function (s) { return (!lv || s.lvl === lv) && (V.ft === "all" || s.topic === V.ft); });
   if (!list.length) h += '<p class="small">אין סיפורים שמתאימים לסינון הזה. אפשר לבחור "הכול".</p>';
   else {
@@ -7766,7 +7768,7 @@ function renderPlan() {
   try { apRun(curId); } catch (e) {}
   var shared = SHARED[curId], es = errStats(p), now = Date.now();
   var games = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid && k !== "film" && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === (p.sec === "write" ? "write" : "read") || (p.sec !== "write" && !GDSEC[GAMES[k].dom])); });
-  var h = '<div class="crumb"><button class="btn quiet sm" id="plback">חזרה ללוח המורה</button><span class="sp"></span><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
+  var h = '<div class="crumb"><span class="sp"></span><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
     '<section class="adm-head"><div><h1>התוכנית של ' + esc(p.name) + '</h1><p class="small">' + (p.sec === "write" ? "סולם הכתיבה" : "סולם הקריאה") + ', דרגה ' + p.level + (shared ? ' · משותף איתך על ידי ' + esc(shared.by || "מורה אחר") : '') + '</p></div></section>' + (PL.msg ? '<p class="adm-banner" role="status">' + esc(PL.msg) + '</p>' : '');
   var par = typeof isParent === "function" && isParent();
   if (typeof roleToolboxHTML === "function") h += roleToolboxHTML(p);
@@ -7814,7 +7816,7 @@ function renderPlan() {
 
   $("main").innerHTML = h;
   PL.msg = "";
-  $("plback").addEventListener("click", function () { go("tdash"); });
+  if ($("plback") && V.view === "plan") $("plback").addEventListener("click", function () { go("tdash"); });
   $("plrep").addEventListener("click", function () { go(p.sec === "write" ? "wstats" : "stats"); });
   if (typeof roleToolboxBind === "function") roleToolboxBind(p); roleLogBind(p); apBind(p);
   if ($("plplace")) $("plplace").addEventListener("click", function () { if (p.tasks.some(function (t) { return t.k === "place" && !t.done; })) return; p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(curId); PL.msg = "המבדק נשלח. התלמיד יראה אותו בראש מסך המשחקים."; renderPlan(); });
@@ -7965,12 +7967,12 @@ function renderGroup() {
   var m = $("main");
   if (GRP.ph === "setup") {
     var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
-    m.innerHTML = '<div class="crumb"><button class="btn quiet sm" id="grback">חזרה ללוח המורה</button></div><section class="card"><h1>שיעור קבוצתי</h1><p>מקרינים על הלוח, והתלמידים עונים בתורות. כל תשובה נרשמת בדוח של התלמיד שענה.</p>' +
+    m.innerHTML = '<section class="card"><h1>שיעור קבוצתי</h1><p>מקרינים על הלוח, והתלמידים עונים בתורות. כל תשובה נרשמת בדוח של התלמיד שענה.</p>' +
       '<fieldset class="grpick"><legend>מי משתתף</legend>' + (ids.length ? ids.map(function (id) { return '<label class="grchk"><input type="checkbox" value="' + esc(id) + '"' + (GRP.ids.indexOf(id) >= 0 ? " checked" : "") + '> ' + esc(P[id].name) + '</label>'; }).join("") : '<p class="small">עוד אין תלמידים בכיתה.</p>') + '</fieldset>' +
       '<div class="plrow"><label class="field"><span>מה מתרגלים</span><select id="gract">' + GRPACT.filter(function (k) { return GAMES[k] && G5INIT[k]; }).map(function (k) { return '<option value="' + k + '"' + (GRP.act === k ? " selected" : "") + '>' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label>' +
       '<label class="field"><span>שאלות לכל תלמיד</span><select id="grrnd">' + [1, 2, 3, 4].map(function (n) { return '<option' + (GRP.rounds === n ? " selected" : "") + '>' + n + '</option>'; }).join("") + '</select></label></div>' +
       '<div class="nav-row"><button class="btn primary lg" id="grgo">מתחילים</button><span class="small" id="grmsg" role="status"></span></div></section>';
-    $("grback").addEventListener("click", function () { go("tdash"); });
+    if ($("grback")) $("grback").addEventListener("click", function () { go("tdash"); });
     $("grgo").addEventListener("click", function () {
       GRP.ids = [].slice.call(document.querySelectorAll(".grpick input:checked")).map(function (x) { return x.value; });
       GRP.act = $("gract").value; GRP.rounds = parseInt($("grrnd").value, 10) || 2;
@@ -8213,7 +8215,6 @@ function roleDashHTML() {
     return h + '</section>';
   }
   h += '<div class="nav-row">';
-  if (j === "teacher") h += '<button class="btn" id="jgrp">שיעור קבוצתי</button>';
   if (j === "teacher" || j === "sped") h += '<button class="btn" id="jplace">מבדק מיפוי לכל מי שעוד לא עשה</button>';
   if (ids.length) h += '<button class="btn" id="jbulk" aria-expanded="' + RL.bulk + '">משימה לכמה תלמידים</button>';
   if (j !== "teacher" && ids.length) h += '<button class="btn" id="jrep">הורדת דוח מטרות</button>';
@@ -8318,7 +8319,7 @@ function renderMe() {
   if (ROLE !== "teacher" || !TEACH) { go("home"); return; }
   var u = uiGet(), site = typeof SB !== "undefined" && SB && SB.on, j = typeof myJob === "function" ? myJob() : "";
   var nm = site ? sbName() : TEACH.n, em = site ? (SB.user.email || "") : (TEACH.e || "");
-  var h = '<div class="crumb"><button class="btn quiet sm" id="meback">חזרה ללוח</button></div>' +
+  var h = (ROLE === "teacher" ? '' : '<div class="crumb"><button class="btn quiet sm" id="meback">חזרה ללוח</button></div>') +
     '<section class="adm-head"><div><h1>האזור האישי</h1><p class="small">ההגדרות כאן הן שלך בלבד: הן לא משנות את מה שהתלמידים רואים.</p></div></section>' + (ME.msg ? '<p class="adm-banner" role="status">' + esc(ME.msg) + '</p>' : '');
   /* details */
   h += '<section class="card"><h2>הפרטים שלי</h2><form id="mef" class="plrow"><label class="field"><span>שם מלא</span><input id="men" maxlength="80" value="' + esc(nm) + '" autocomplete="name"></label>' +
@@ -8343,7 +8344,7 @@ function renderMe() {
   /* deleting the account */
   if (site && typeof sbMeDeleteHTML === "function") h += sbMeDeleteHTML();
   $("main").innerHTML = h; ME.msg = "";
-  $("meback").addEventListener("click", function () { go("tdash"); });
+  if ($("meback")) $("meback").addEventListener("click", function () { go("tdash"); });
   each("[data-ui]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-ui"), v = b.getAttribute("data-v"); uiSet(k, k === "dlv" ? parseInt(v, 10) : v); if (k === "dsec" || k === "dlv") { TD.add.sec = uiGet().dsec; TD.add.lv = uiGet().dlv; } renderMe(); }); });
   each("[data-job]", function (b) { b.addEventListener("click", function () { setMyJob(b.getAttribute("data-job")); ME.msg = "התפקיד עודכן."; renderMe(); }); });
   $("mef").addEventListener("submit", function (e) {
@@ -9406,11 +9407,11 @@ function wsGrade(it, a) {
 function wsRungs(lv) { var h = '<span class="wsrung" role="img" aria-label="רמה ' + lv + ' מתוך 5">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return h + '</span>'; }
 function renderWSBank() {
   var p = cur(), sec = SEC === "write" ? "write" : "read", rec = wsRecommend(p, sec), rl = wsLevel(p, rec.c), C = WSC[rec.c], done = (p.ws || []).filter(function (x) { return WSC[x.c] && WSC[x.c].sec === sec; });
-  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>בכל תחום יש 5 רמות, וכל דף נבנה מחדש מהמאגר. הרמה בכל תחום נקבעת אוטומטית לפי נתוני הלמידה: משחקים, קריאות, תשובות ודפים קודמים. אחרי כל דף הרמה מתעדכנת.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע ' + Math.round(avg(done.map(function (x) { return x.sc; }))) + '%.' : 'עוד לא הושלמו דפים.') + '</p></div>' +
+  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>בכל תחום יש 5 רמות, וכל דף נבנה מחדש מהמאגר. הרמה בכל תחום נקבעת אוטומטית לפי נתוני הלמידה: משחקים, קריאות, תשובות ודפים קודמים. אחרי כל דף הרמה מתעדכנת.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע ' + Math.round(avg(done.map(function (x) { return x.sc; }))) + '%.' : 'עוד לא הושלמו דפים. בתחום שעוד לא תרגלת מתחילים לפי דרגת הקריאה (' + p.level + ').') + '</p></div>' +
     '<div class="wsrec" style="--wc:' + C.col + '"><span class="wsrec-t">הדף הבא שלך</span><b><span aria-hidden="true">' + C.ic + '</span> ' + C.n + '</b><span>רמה ' + rl.lv + ': ' + WSLV[rl.lv - 1] + ' ' + wsRungs(rl.lv) + '</span><span class="small">' + esc(rec.why) + '</span><button class="btn primary lg" id="wsrec">' + IC.play + 'פותחים את הדף</button></div></section>';
   h += '<section class="wsgrid">' + WSORD[sec].map(function (k) {
     var c = WSC[k], l = wsLevel(p, k), my = (p.ws || []).filter(function (x) { return x.c === k; }), last = my[my.length - 1];
-    return '<article class="wscard" style="--wc:' + c.col + '"><div class="wsc-h"><span class="wsc-ic" aria-hidden="true">' + c.ic + '</span><h2>' + c.n + '</h2></div><p>' + c.d + '</p><div class="wsc-lv"><span>הרמה שלך: <b>' + l.lv + '</b> · ' + WSLV[l.lv - 1] + '</span>' + wsRungs(l.lv) + '</div><p class="small wsc-why">' + esc(l.why.join(" ")) + '</p><p class="small">' + (last ? 'הושלמו ' + my.length + ' דפים · אחרון: ' + last.sc + '%' : 'עוד לא הושלמו דפים') + '</p><button class="btn primary" data-wsc="' + k + '">' + IC.play + 'לדף ברמה ' + l.lv + '</button></article>';
+    return '<article class="wscard" style="--wc:' + c.col + '"><div class="wsc-h"><span class="wsc-ic" aria-hidden="true">' + c.ic + '</span><h2>' + c.n + '</h2></div><p>' + c.d + '</p><div class="wsc-lv"><span>הרמה שלך: <b>' + l.lv + '</b> · ' + WSLV[l.lv - 1] + '</span>' + wsRungs(l.lv) + '</div>' + (function () { var w = l.why.filter(function (x) { return !/^נקודת ההתחלה היא|^עוד אין בתחום/.test(x); }); return w.length ? '<p class="small wsc-why">' + esc(w.join(" ")) + '</p>' : ''; })() + (last ? '<p class="small">הושלמו ' + my.length + ' דפים · אחרון: ' + last.sc + '%</p>' : '') + '<button class="btn primary" data-wsc="' + k + '">' + IC.play + 'לדף ברמה ' + l.lv + '</button></article>';
   }).join("") + '</section>';
   $("main").innerHTML = h;
   $("wsrec").addEventListener("click", function () { wsOpen(rec.c); });
@@ -10159,7 +10160,7 @@ function renderTDash() {
   paRebuild();
   var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]].filter(function (x) { return !(window.SB_CFG && (x[0] === "msg" || x[0] === "acc")); });
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
-    '<section class="adm-head"><div><span class="eyebrow">סולמאות · לוח המורה</span><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" || window.SB_CFG ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
+    '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" || window.SB_CFG ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
   $("tdout").addEventListener("click", teacherOut);
   each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
@@ -12162,7 +12163,7 @@ function paceHTML() {
     if (anyLate) late++;
     rows.push({ k: has ? (anyLate ? 0 : 1) : 2, h: '<tr><td>' + esc(p.name) + '</td>' + cells.join("") + '<td>' + (anyLate ? '<span class="aplate">עבר יותר משבוע</span>' : (has ? 'בזמן' : '<span class="small">אין מבדק פתיחה</span>')) + '</td><td><button class="btn sm" data-pcplan="' + esc(id) + '">לתוכנית</button></td></tr>' });
   });
-  if (!rows.length) return "";
+  if (!rows.some(function (r) { return r.k < 2; })) return "";
   rows.sort(function (a, b) { return a.k - b.k; });
   return '<section class="card pacecard"><h2>מי עומד בקצב</h2>' + (late ? '<p class="aplate" role="status">תזכורת: ל־' + late + ' תלמידים עבר יותר משבוע מהמדידה האחרונה. כדאי לעשות מבדק השבוע.</p>' : '<p class="small">המצב לפי המבדקים והתרגול. הקו להיום מחושב מהמטרה האוטומטית בתוכנית של כל תלמיד.</p>') +
     '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>קצב קריאה (עכשיו / הקו)</th><th>דיוק בכתיבה (עכשיו / הקו)</th><th>מדידה</th><th></th></tr></thead><tbody>' + rows.map(function (r) { return r.h; }).join("") + '</tbody></table></div></section>';
@@ -12174,8 +12175,11 @@ function paceHTML() {
     o.apply(this, arguments);
     try {
       var host = $("admbody"); if (!host) return;
-      var h = (FEAT("wsprint") ? '<section class="card wspentry"><div><h2>מאגר דפי עבודה להדפסה</h2><p class="small">כתיבה וקריאה, לפי תחום ורמה, עם דפי תשובות והכתבות מהספרייה.</p></div><button class="btn primary" id="wspgo2">למאגר ההדפסה</button></section>' : '') + (FEAT("probes") ? paceHTML() : ''); if (!h) return;
+      var jrow = host.querySelector("section.jbox .nav-row");
+      if (FEAT("wsprint") && jrow) { var wb = document.createElement("button"); wb.className = "btn"; wb.id = "wspgo2"; wb.textContent = "מאגר דפי עבודה להדפסה"; jrow.appendChild(wb); }
+      var h = (FEAT("wsprint") && !jrow ? '<section class="card wspentry"><div><h2>מאגר דפי עבודה להדפסה</h2><p class="small">כתיבה וקריאה, לפי תחום ורמה, עם דפי תשובות והכתבות מהספרייה.</p></div><button class="btn primary" id="wspgo2">למאגר ההדפסה</button></section>' : '') + (FEAT("probes") ? paceHTML() : ''); if (!h) return;
       var t = host.querySelector(".tdtiles"), w = document.createElement("div"); w.innerHTML = h;
+      if (!h && $("wspgo2")) $("wspgo2").addEventListener("click", function () { curId = null; WSB2.grp = "write"; WSB2.cat = "sp"; go("wsprint"); });
       var ref = t && t.nextSibling ? t.nextSibling : host.firstChild;
       while (w.firstChild) host.insertBefore(w.firstChild, ref);
       if ($("wspgo2")) $("wspgo2").addEventListener("click", function () { curId = null; WSB2.grp = "write"; WSB2.cat = "sp"; go("wsprint"); });
@@ -12306,7 +12310,7 @@ function renderWSPrint() {
   renderWSBank = function () {
     o.apply(this, arguments);
     try {
-      var hero = document.querySelector(".wshero"); if (!hero || !FEAT("wsprint")) return;
+      var hero = document.querySelector(".wshero"); if (!hero || !FEAT("wsprint") || ROLE === "student") return;
       var d = document.createElement("section"); d.className = "card wspentry";
       d.innerHTML = '<div><h2>מאגר דפי עבודה להדפסה</h2><p class="small">מאות דפים לפי תחום ורמה, עם דפי תשובות. מדפיסים או שומרים כ־PDF.</p></div><button class="btn primary" id="wspgo">' + IC.save + 'למאגר ההדפסה</button>';
       hero.parentNode.insertBefore(d, hero.nextSibling);
@@ -12747,6 +12751,26 @@ function orgBind() {
   });
 }
 
+/* plan: the role's ready goals and one-tap tasks sit inside the goal and task forms */
+(function () {
+  if (typeof renderPlan !== "function") return;
+  var o = renderPlan;
+  renderPlan = function () {
+    var r = o.apply(this, arguments);
+    try {
+      var rb = $("plrep"), rc = Array.prototype.filter.call(document.querySelectorAll("#main section.card h2"), function (h) { return /^דוחות/.test(h.textContent.trim()); })[0];
+      var rrow = rc && rc.parentNode.querySelector("button") && rc.parentNode.querySelector("button").parentNode;
+      if (rb && rrow) { rb.classList.remove("sm"); rrow.insertBefore(rb, rrow.firstChild); var cr = document.querySelector("#main > .crumb"); if (cr && !cr.querySelector("button")) cr.parentNode.removeChild(cr); }
+      var jb = document.querySelector("#main section.jbox"); if (!jb || myJob() === "parent") return r;
+      var pre = jb.querySelectorAll("[data-jpre]"), tk = jb.querySelectorAll("[data-jtask]"), gf = $("plgf"), tf = $("pltf");
+      function box(label, btns, form) { var d = document.createElement("div"); d.className = "jmove"; d.innerHTML = '<p class="small"><b>' + label + '</b></p>'; var row = document.createElement("div"); row.className = "jrow"; Array.prototype.forEach.call(btns, function (b) { row.appendChild(b); }); d.appendChild(row); var h = form.querySelector("h3"); form.insertBefore(d, h ? h.nextSibling : form.firstChild); }
+      if (pre.length && gf) box("מטרה מוכנה: לוחצים, והטופס מתמלא. נשאר לבדוק את היעד והתאריך.", pre, gf);
+      if (tk.length && tf) box("משימה בלחיצה אחת:", tk, tf);
+      if (!jb.querySelector("[data-jpre],[data-jtask]")) jb.parentNode.removeChild(jb);
+    } catch (e) {}
+    return r;
+  };
+})();
 /* =====================================================================
    Supabase: email + password accounts, every account sees only its own data,
    and an admin dashboard (read only) for the admin email.
