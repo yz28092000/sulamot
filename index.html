@@ -12651,6 +12651,7 @@ function foldBar(n) {
    groups learners by institution and class, and mail goes only to the
    teachers of the group in question.
    ===================================================================== */
+try { TD.by = localStorage.getItem("slm_orgby") === "tch" ? "tch" : "inst"; TD.tch = ""; } catch (e) {}
 function orgIds() { return Object.keys(P).filter(function (id) { return !(typeof FOREIGN === "object" && FOREIGN[id]); }); }
 function orgOn(ids) { return (ids || orgIds()).some(function (id) { return P[id] && (P[id].inst || P[id].cls); }); }
 function orgVals(k) {
@@ -12681,14 +12682,17 @@ function orgBindFields(px) {
   var t = $(px + "_tch"), m = $(px + "_tmail"); if (!t || !m) return;
   t.addEventListener("change", function () { if (!m.value.trim()) { var k = orgTchMail(t.value.trim()); if (k) m.value = k; } });
 }
-/* the institution filter above the table */
+/* how the table is grouped (institution and class, or teacher), and the filter above it */
 function orgFilterHTML(ids) {
-  if (!orgOn(ids)) return "";
-  var insts = orgVals("inst"), none = ids.some(function (id) { return !P[id].inst; });
-  if (TD.inst && TD.inst !== "-" && insts.indexOf(TD.inst) < 0) TD.inst = "";
-  if (insts.length + (none ? 1 : 0) < 2) return "";
-  var o = [["", "כל המוסדות"]].concat(insts.map(function (x) { return [x, x]; })); if (none) o.push(["-", "ללא מוסד"]);
-  return '<div class="row orgfilter" role="group" aria-label="סינון לפי מוסד"><span>מוסד</span>' + o.map(function (x) { return '<button type="button" class="chip" data-orgf="' + esc(x[0]) + '" aria-pressed="' + (TD.inst === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+  if (!orgOn(ids) && !ids.some(function (id) { return P[id].tch; })) return "";
+  var byT = TD.by === "tch", k = byT ? "tch" : "inst", f = byT ? "tch" : "inst", vals = orgVals(k), none = ids.some(function (id) { return !P[id][k]; });
+  if (TD[f] && TD[f] !== "-" && vals.indexOf(TD[f]) < 0) TD[f] = "";
+  var h = '<div class="row orgfilter" role="group" aria-label="חלוקת הרשימה"><span>חלוקה לפי</span><button type="button" class="chip" data-orgby="inst" aria-pressed="' + !byT + '">מוסד וכיתה</button><button type="button" class="chip" data-orgby="tch" aria-pressed="' + byT + '">מורה</button></div>';
+  if (vals.length + (none ? 1 : 0) >= 2) {
+    var o = [["", byT ? "כל המורים" : "כל המוסדות"]].concat(vals.map(function (x) { return [x, x]; })); if (none) o.push(["-", byT ? "ללא מורה" : "ללא מוסד"]);
+    h += '<div class="row orgfilter" role="group" aria-label="' + (byT ? "סינון לפי מורה" : "סינון לפי מוסד") + '"><span>' + (byT ? "מורה" : "מוסד") + '</span>' + o.map(function (x) { return '<button type="button" class="chip" data-orgf="' + esc(x[0]) + '" aria-pressed="' + (TD[f] === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+  }
+  return h;
 }
 function orgMails(list) { var s = {}; list.forEach(function (id) { var m = P[id].tmail; if (m) s[m.toLowerCase()] = m; }); return Object.keys(s).map(function (k) { return s[k]; }); }
 function orgMailBtn(list, title) {
@@ -12696,24 +12700,31 @@ function orgMailBtn(list, title) {
   var href = "mailto:?bcc=" + ms.map(encodeURIComponent).join(",") + "&subject=" + encodeURIComponent(title);
   return '<a class="btn sm orgmail" href="' + esc(href) + '" title="' + esc(ms.join(", ")) + '">מייל ל' + (ms.length === 1 ? "מורה" : "־" + ms.length + " המורים") + '</a>';
 }
-/* rows grouped by institution, then class */
+/* rows grouped by institution then class, or by teacher then institution and class */
+function orgN(n) { return n === 1 ? "תלמיד אחד" : n + " תלמידים"; }
+function orgSort(a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b, "he", { numeric: true }); }
 function orgRows(ids, rowFn) {
-  if (!orgOn(ids)) return ids.map(rowFn).join("");
-  var list = ids.filter(function (id) { var i = P[id].inst; return TD.inst === "" || (TD.inst === "-" ? !i : i === TD.inst); });
-  var byI = {}; list.forEach(function (id) { var p = P[id], i = p.inst || "", c = p.cls || ""; (byI[i] = byI[i] || {}); (byI[i][c] = byI[i][c] || []).push(id); });
-  var insts = Object.keys(byI).sort(function (a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b, "he"); }), h = "";
-  insts.forEach(function (i) {
-    var cl = byI[i], cls = Object.keys(cl).sort(function (a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b, "he", { numeric: true }); }), all = [];
-    cls.forEach(function (c) { all = all.concat(cl[c]); });
-    h += '<tr class="orgi"><th colspan="10"><div class="orgh"><span class="orgt">' + (i ? esc(i) : "ללא מוסד") + '</span> <span class="small">' + (all.length === 1 ? 'תלמיד אחד' : all.length + ' תלמידים') + (cls.length > 1 ? ' · ' + cls.length + ' כיתות' : '') + '</span>' + orgMailBtn(all, "סולמאות" + (i ? " · " + i : "")) + '</div></th></tr>';
-    cls.forEach(function (c) {
-      var g = cl[c], tchs = {}; g.forEach(function (id) { if (P[id].tch) tchs[P[id].tch] = 1; });
-      var tn = Object.keys(tchs);
-      if (c || tn.length) h += '<tr class="orgc"><th colspan="10"><div class="orgh"><span class="orgt">' + (c ? "כיתה " + esc(c) : "ללא כיתה") + '</span>' + (tn.length ? ' <span class="small">המורה בכיתה: ' + esc(tn.join(", ")) + '</span>' : '') + ' <span class="small">· ' + (g.length === 1 ? 'תלמיד אחד' : g.length + ' תלמידים') + '</span>' + (cls.length > 1 ? orgMailBtn(g, "סולמאות" + (i ? " · " + i : "") + (c ? " · כיתה " + c : "")) : '') + '</div></th></tr>';
+  var byT = TD.by === "tch";
+  if (!orgOn(ids) && !(byT && ids.some(function (id) { return P[id].tch; }))) return ids.map(rowFn).join("");
+  var k1 = byT ? "tch" : "inst", fv = TD[k1] || "";
+  var list = ids.filter(function (id) { var v = P[id][k1]; return fv === "" || (fv === "-" ? !v : v === fv); });
+  var top = {}; list.forEach(function (id) { var p = P[id], a = p[k1] || "", b2 = byT ? [p.inst, p.cls ? "כיתה " + p.cls : ""].filter(Boolean).join(" · ") : (p.cls || ""); (top[a] = top[a] || {}); (top[a][b2] = top[a][b2] || []).push(id); });
+  var h = "";
+  Object.keys(top).sort(orgSort).forEach(function (a) {
+    var sub = top[a], subs = Object.keys(sub).sort(orgSort), all = [];
+    subs.forEach(function (x) { all = all.concat(sub[x]); });
+    var name = a ? esc(a) : (byT ? "ללא מורה" : "ללא מוסד"), info = orgN(all.length);
+    if (byT) { var ins = {}; all.forEach(function (id) { if (P[id].inst) ins[P[id].inst] = 1; }); var ni = Object.keys(ins).length; if (ni > 1) info += " · " + ni + " מוסדות"; }
+    else if (subs.length > 1) info += " · " + subs.length + " כיתות";
+    h += '<tr class="orgi"><th colspan="10"><div class="orgh"><span class="orgt">' + name + '</span> <span class="small">' + info + '</span>' + orgMailBtn(all, "סולמאות" + (a ? " · " + a : "")) + '</div></th></tr>';
+    subs.forEach(function (x) {
+      var g = sub[x], extra = "";
+      if (!byT) { var tchs = {}; g.forEach(function (id) { if (P[id].tch) tchs[P[id].tch] = 1; }); var tn = Object.keys(tchs); if (tn.length) extra = ' <span class="small">המורה בכיתה: ' + esc(tn.join(", ")) + '</span>'; }
+      if (x || extra) h += '<tr class="orgc"><th colspan="10"><div class="orgh"><span class="orgt">' + (x ? (byT ? esc(x) : "כיתה " + esc(x)) : (byT ? "ללא מוסד" : "ללא כיתה")) + '</span>' + extra + ' <span class="small">· ' + orgN(g.length) + '</span>' + (!byT && subs.length > 1 ? orgMailBtn(g, "סולמאות" + (a ? " · " + a : "") + (x ? " · כיתה " + x : "")) : '') + '</div></th></tr>';
       h += g.map(rowFn).join("");
     });
   });
-  return h || '<tr><td colspan="10">אין תלמידים במוסד הזה.</td></tr>';
+  return h || '<tr><td colspan="10">אין תלמידים בקבוצה הזאת.</td></tr>';
 }
 function orgEditRow(id) {
   var p = P[id];
@@ -12721,7 +12732,8 @@ function orgEditRow(id) {
     '<div class="nav-row"><button class="btn primary" type="submit">שמירה</button><button class="btn quiet" type="button" id="tde_x">ביטול</button></div><p class="small" id="tde_m" role="status"></p></form></td></tr>';
 }
 function orgBind() {
-  each("[data-orgf]", function (b) { b.addEventListener("click", function () { TD.inst = b.getAttribute("data-orgf"); TD.edit = null; tStu(); }); });
+  each("[data-orgf]", function (b) { b.addEventListener("click", function () { TD[TD.by === "tch" ? "tch" : "inst"] = b.getAttribute("data-orgf"); TD.edit = null; tStu(); }); });
+  each("[data-orgby]", function (b) { b.addEventListener("click", function () { TD.by = b.getAttribute("data-orgby"); TD.edit = null; lsSet("slm_orgby", TD.by); tStu(); }); });
   each("[data-tded]", function (b) { b.addEventListener("click", function () { TD.edit = b.getAttribute("data-tded"); TD.confirm = null; tStu(); var e = $("tde_n"); if (e) e.focus(); }); });
   orgBindFields("tda");
   var f = $("tde"); if (!f) return;
