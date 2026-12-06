@@ -2,6 +2,7 @@
 // through Brevo (free plan). Needs two secrets: BREVO_API_KEY, and BREVO_SENDER (the sender address
 // verified in Brevo). Without them it still approves, and answers sent:false so the site falls back to Gmail.
 // verify_jwt is off because the site uses a publishable (non-JWT) key; the admin's session token is checked below.
+// The link is sent only after the approval and its token are saved, so a link that goes out always works.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const CORS = {
@@ -30,7 +31,8 @@ Deno.serve(async (req) => {
     let token = rq.token;
     if (rq.status === "pending" || !token) {
       token = token || crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-      await db.from("join_requests").update({ status: "approved", approved_at: new Date().toISOString(), token }).eq("id", rq.id);
+      const up = await db.from("join_requests").update({ status: "approved", approved_at: new Date().toISOString(), token }).eq("id", rq.id).select("token").maybeSingle();
+      if (up.error || !up.data || up.data.token !== token) { console.log("join-notify: approve_failed", up.error ? up.error.message : "no row"); return out({ error: "approve_failed" }); }
     }
 
     const key = Deno.env.get("BREVO_API_KEY"), sender = Deno.env.get("BREVO_SENDER");
