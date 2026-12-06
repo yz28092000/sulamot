@@ -366,6 +366,7 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 .prow .go:hover b { text-decoration: underline; }
 .field { display: grid; gap: 6px; font-weight: 500; }
 .field input { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-height: 52px; width: 100%; }
+.r3tog { margin-inline-start: auto; color: #fff; background: rgba(0,0,0,.22); border-color: transparent; }
 .field select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-height: 52px; width: 100%; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(19em, 1fr)); gap: 20px; align-items: start; }
 
@@ -5163,6 +5164,16 @@ function raceRun() {
   var S = { me: 0, riv: 0, v: 0, lane: 1, cx: rx + lw * 1.5, boost: 0, slow: 0, gi: 0, ok: 0, count: 3.4, done: false, rivFin: false, parts: [], shake: 0, end: 0 };
   var noRiv = !tpOn(), rivLane = Math.random() < 0.5 ? 0 : 2, last = 0, FONT = '"Secular One", "Varela Round", Arial, sans-serif';
   GM.ex.run = true; GM.ex.S = S; GM.ex.gates = gates;
+  /* 3D view: the same race, drawn from behind the car */
+  var R = null;
+  function start3d() {
+    if (!r3Want() || !r3GL()) return;
+    r3Load().then(function () { if (!GM.ex.run || V.view !== "gplay" || GM.id !== "race" || R) return; R = r3Make({ box: box, cv: cv, W: W2, H: H, theme: "race", kz: 0.05, start: 1, finish: 1, color: 0xff4a3d, signScale: 1.45 }); }, function () {});
+  }
+  function stop3d() { r3Dispose(); R = null; cv.style.background = ""; }
+  function sign3(g) { var Y = 40; return { cvs: r3Grab(road + 44, 80, rx - 22, Y - 30, function (oc) { var sv = c; c = oc; try { gate(g, Y); } finally { c = sv; } }), w: (road + 44) / road, h: 80 / road, lift: 2.1 }; }
+  r3Toggle(document.querySelector("#main .rctl"), r3Want(), function (on) { if (on) start3d(); else stop3d(); });
+  start3d();
   function prompt() {
     var e = $("rprompt"); if (!e) return;
     var g = gates[S.gi];
@@ -5243,13 +5254,29 @@ function raceRun() {
     if (S.count > 0) bigText(S.count > 0.4 ? String(Math.ceil(S.count - 0.4)) : "צאו!", "#ffd000");
     if (S.done) bigText(noRiv ? "סיום" : (S.rivFin ? "מקום שני" : "מקום ראשון"), S.rivFin ? "#9fd0ff" : "#ffd000");
   }
+  function draw3(dt) {
+    try {
+      R.frame({ dist: S.me, px: (S.cx - rx) / road, tilt: (rx + lw * (S.lane + 0.5) - S.cx) / lw, t: performance.now() / 1000, shake: S.shake, boost: S.boost > 0 && S.count <= 0 && !S.done ? 1 : 0,
+        objs: noRiv ? [] : [{ key: "riv", kind: "rival", fx: (rivLane + 0.5) / 3, ahead: S.riv - S.me }],
+        gates: gates.map(function (g, i) { return { key: "g" + i, ahead: g.d - S.me, ver: g.res + "/" + g.pick, paint: function () { return sign3(g); } }; }),
+        startAhead: -30 - S.me, finishAhead: L - S.me });
+    } catch (e) { stop3d(); draw(dt); return; }
+    c.clearRect(0, 0, W2, H);
+    S.parts.forEach(function (p) { p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; if (p.l > 0) { c.globalAlpha = Math.min(1, p.l * 2); c.fillStyle = p.c; c.fillRect(p.x - 4, p.y - 4, 8, 8); } });
+    c.globalAlpha = 1; S.parts = S.parts.filter(function (p) { return p.l > 0; });
+    var lg = gates[S.gi - 1];
+    if (lg && lg.d - S.me > -140 && S.count <= 0 && !S.done) { c.save(); c.globalAlpha = Math.max(0, 1 + (lg.d - S.me) / 140); c.font = "64px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 8; c.strokeStyle = "#fff"; c.strokeText(lg.res ? "✓" : "✗", W2 / 2, H * 0.32); c.fillStyle = lg.res ? "#12a36b" : "#e0362c"; c.fillText(lg.res ? "✓" : "✗", W2 / 2, H * 0.32); c.restore(); }
+    if (S.count > 0) bigText(S.count > 0.4 ? String(Math.ceil(S.count - 0.4)) : "צאו!", "#ffd000");
+    if (S.done) bigText(noRiv ? "סיום" : (S.rivFin ? "מקום שני" : "מקום ראשון"), S.rivFin ? "#9fd0ff" : "#ffd000");
+  }
   function finish() {
+    stop3d();
     GM.ex.run = false; if (RC.kh) { document.removeEventListener("keydown", RC.kh); RC.kh = null; }
     GM.sc = S.ok; GM.i = RC.n; GM.ex.place = noRiv ? 0 : (S.rivFin ? 2 : 1);
     if (V.view === "gplay" && GM.id === "race") gmFinish();
   }
   function frame(ts) {
-    if (!GM.ex.run || V.view !== "gplay" || GM.id !== "race") return;
+    if (!GM.ex.run || V.view !== "gplay" || GM.id !== "race") { if (R) stop3d(); return; }
     if (GM.paused) { last = ts; requestAnimationFrame(frame); return; }
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; dt *= gmSpd();
     if (S.count > 0) {
@@ -5275,7 +5302,7 @@ function raceRun() {
     } else { S.end -= dt; S.v *= 0.97; S.me += S.v * dt; if (!noRiv) S.riv += RC.v0 * 1.06 * dt; if (S.end <= 0) { finish(); return; } }
     S.cx += (rx + lw * (S.lane + 0.5) - S.cx) * Math.min(1, dt * 12);
     S.shake = Math.max(0, S.shake - dt);
-    draw(dt);
+    if (R) draw3(dt); else draw(dt);
     var me = $("rme"), rv = $("rriv");
     if (me) me.style.setProperty("--p", Math.min(1, S.me / L).toFixed(3));
     if (rv && noRiv) rv.style.display = "none";
@@ -5283,6 +5310,218 @@ function raceRun() {
     requestAnimationFrame(frame);
   }
   prompt(); draw(0); requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   3D view for the road games (race, police chase, handwriting rules).
+   The game logic and its 2D drawing stay as they are; this draws the same
+   state with Three.js: a camera behind the car, the road to the horizon,
+   trees and houses on the sides, and the gate signs as textures painted
+   by the game's own 2D sign code. Without WebGL, or when the learner picks
+   the flat view, the game simply keeps its 2D drawing.
+   ===================================================================== */
+var R3 = { url: "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js", sri: "sha384-Lwojr+0fOVR25P8bdL6E0T2dv0q0ZT4Yy2Ia1dGOz6b5jLSzWZkdqlw0cKTQYKzT", p: null, cur: null, gl: null };
+function r3Want() { try { return localStorage.getItem("slm_3d") !== "0"; } catch (e) { return true; } }
+function r3SetWant(on) { try { localStorage.setItem("slm_3d", on ? "1" : "0"); } catch (e) {} }
+function r3GL() {
+  if (R3.gl !== null) return R3.gl;
+  try { var c = document.createElement("canvas"); R3.gl = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { R3.gl = false; }
+  return R3.gl;
+}
+function r3Load() {
+  if (window.THREE && THREE.WebGLRenderer) return Promise.resolve(window.THREE);
+  if (R3.p) return R3.p;
+  R3.p = new Promise(function (res, rej) {
+    var s = document.createElement("script"), to = setTimeout(function () { rej(new Error("timeout")); }, 15000);
+    s.src = R3.url; s.integrity = R3.sri; s.crossOrigin = "anonymous"; s.async = true;
+    s.onload = function () { clearTimeout(to); if (window.THREE && THREE.WebGLRenderer) res(window.THREE); else rej(new Error("no three")); };
+    s.onerror = function () { clearTimeout(to); R3.p = null; rej(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return R3.p;
+}
+function r3Dispose() {
+  var r = R3.cur; R3.cur = null; if (!r) return;
+  try { r.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); } }); } catch (e) {}
+  try { r.ren.dispose(); r.ren.forceContextLoss(); } catch (e) {}
+  if (r.el && r.el.parentNode) r.el.parentNode.removeChild(r.el);
+}
+/* opts: box (element), cv (the game's 2D canvas, kept on top for overlays and taps), W, H, theme ("race" | "city"), kz (world units per px of road) */
+function r3Make(o) {
+  r3Dispose();
+  var T = THREE, W = o.W, H = o.H, RW3 = 9, KZ = o.kz || 0.05, city = o.theme === "city";
+  var ren;
+  try { ren = new T.WebGLRenderer({ antialias: true, powerPreference: "low-power" }); } catch (e) { return null; }
+  ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); ren.setSize(W, H);
+  try { ren.outputColorSpace = T.SRGBColorSpace; } catch (e) {}
+  var el = ren.domElement; el.className = "r3cv"; el.setAttribute("aria-hidden", "true");
+  if (getComputedStyle(o.box).position === "static") o.box.style.position = "relative";
+  el.style.cssText = "position:absolute;left:" + o.cv.offsetLeft + "px;top:" + o.cv.offsetTop + "px;width:" + W + "px;height:" + H + "px;border-radius:12px;";
+  o.box.insertBefore(el, o.box.firstChild);
+  o.cv.style.position = "relative"; o.cv.style.zIndex = "1"; o.cv.style.background = "transparent";
+
+  var scene = new T.Scene(), sky = city ? 0xcfe4f7 : 0xbfe6ff;
+  scene.background = new T.Color(sky); scene.fog = new T.Fog(sky, 55, 150);
+  var cam = new T.PerspectiveCamera(56, W / H, 0.1, 400);
+  scene.add(new T.HemisphereLight(0xffffff, city ? 0x6c8a5a : 0x4f8a3a, 1.05));
+  var sun = new T.DirectionalLight(0xfff4e0, 1.1); sun.position.set(-20, 30, 10); scene.add(sun);
+
+  function mat(c, e) { return new T.MeshLambertMaterial(Object.assign({ color: c }, e || {})); }
+  function tex(cvs) { var t = new T.CanvasTexture(cvs); try { t.colorSpace = T.SRGBColorSpace; } catch (e) {} t.anisotropy = Math.min(4, ren.capabilities.getMaxAnisotropy()); return t; }
+
+  /* ground and road */
+  var ground = new T.Mesh(new T.PlaneGeometry(400, 400), mat(city ? 0x5aa04a : 0x5fc24f)); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -120); scene.add(ground);
+  var rc = document.createElement("canvas"); rc.width = 256; rc.height = 256; var x = rc.getContext("2d");
+  x.fillStyle = city ? "#3b3f46" : "#4b4f5e"; x.fillRect(0, 0, 256, 256);
+  for (var n = 0; n < 900; n++) { x.fillStyle = "rgba(255,255,255," + (Math.random() * 0.05).toFixed(3) + ")"; x.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); }
+  x.fillStyle = "rgba(255,255,255,.9)"; for (var j = 1; j < 3; j++) { x.fillRect(256 * j / 3 - 3, 0, 6, 128); }
+  x.fillStyle = "#fff"; x.fillRect(6, 0, 5, 256); x.fillRect(245, 0, 5, 256);
+  var rtex = tex(rc); rtex.wrapS = rtex.wrapT = T.RepeatWrapping; rtex.repeat.set(1, 40);
+  var LEN = 320, road = new T.Mesh(new T.PlaneGeometry(RW3, LEN), new T.MeshLambertMaterial({ map: rtex }));
+  road.rotation.x = -Math.PI / 2; road.position.set(0, 0, -LEN / 2 + 30); scene.add(road);
+  /* curbs (race) or sidewalks (city) */
+  var cc = document.createElement("canvas"); cc.width = 16; cc.height = 64; var y2 = cc.getContext("2d");
+  if (city) { y2.fillStyle = "#c9c2b0"; y2.fillRect(0, 0, 16, 64); y2.fillStyle = "#b3ac9a"; y2.fillRect(0, 31, 16, 2); }
+  else { y2.fillStyle = "#e8423a"; y2.fillRect(0, 0, 16, 32); y2.fillStyle = "#fff"; y2.fillRect(0, 32, 16, 32); }
+  var ctex = tex(cc); ctex.wrapS = ctex.wrapT = T.RepeatWrapping; ctex.repeat.set(1, LEN / (city ? 2 : 3));
+  var curbW = city ? 1.6 : 0.6, curbs = [-1, 1].map(function (s) {
+    var m = new T.Mesh(new T.BoxGeometry(curbW, city ? 0.18 : 0.12, LEN), new T.MeshLambertMaterial({ map: ctex }));
+    m.position.set(s * (RW3 / 2 + curbW / 2), city ? 0.09 : 0.06, -LEN / 2 + 30); scene.add(m); return m;
+  });
+
+  /* scenery on both sides, recycled as the road moves */
+  var deco = [], trunkG = new T.CylinderGeometry(0.16, 0.22, 1.2, 6), topG = new T.IcosahedronGeometry(1.15, 0), coneG = new T.ConeGeometry(1.1, 2.4, 7);
+  var houseG = new T.BoxGeometry(3, 2.4, 3), roofG = new T.ConeGeometry(2.5, 1.5, 4), trunkM = mat(0x7a4b2a), leafM = [mat(0x2f9e44), mat(0x3aa655), mat(0x2f7a2f)];
+  var houseC = [0xe8b04a, 0xd46a4a, 0x6fa3d8, 0x9b7ad8, 0xe58fb0, 0xf1e3c8], roofM = mat(0x8a3b2a);
+  function tree(k) {
+    var g = new T.Group(), tr = new T.Mesh(trunkG, trunkM); tr.position.y = 0.6; g.add(tr);
+    var top = new T.Mesh(k % 3 === 0 ? coneG : topG, leafM[k % 3]); top.position.y = k % 3 === 0 ? 2.3 : 1.9; g.add(top);
+    if (!city && k % 4 === 0) { var fl = new T.Mesh(new T.SphereGeometry(0.18, 6, 4), mat(0xff6fa0)); fl.position.set(0.7, 2.2, 0.5); g.add(fl); }
+    return g;
+  }
+  function house(k) {
+    var g = new T.Group(), b = new T.Mesh(houseG, mat(houseC[k % houseC.length])); b.position.y = 1.2; g.add(b);
+    var r = new T.Mesh(roofG, roofM); r.position.y = 3.15; r.rotation.y = Math.PI / 4; g.add(r);
+    var w = new T.Mesh(new T.PlaneGeometry(0.7, 0.7), mat(0xbfe3ff, { emissive: 0x223344 })); w.position.set(0, 1.4, 1.51); g.add(w);
+    return g;
+  }
+  for (var i = 0; i < 34; i++) {
+    var side = i % 2 ? 1 : -1, isH = city && (i % 3 !== 0), m2 = isH ? house(i) : tree(i);
+    m2.position.set(side * (RW3 / 2 + curbW + (isH ? 3.2 : 1.6 + (i * 7) % 5)), 0, -i * 5.2 + 20);
+    if (isH) m2.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+    m2.scale.setScalar(0.8 + ((i * 13) % 5) / 10);
+    scene.add(m2); deco.push(m2);
+  }
+  /* finish line and start line (race) */
+  function stripe(z) {
+    var sc = document.createElement("canvas"); sc.width = 128; sc.height = 32; var s2 = sc.getContext("2d");
+    for (var a = 0; a < 16; a++) for (var b = 0; b < 4; b++) { s2.fillStyle = (a + b) % 2 ? "#fff" : "#2b2250"; s2.fillRect(a * 8, b * 8, 8, 8); }
+    var mm = new T.Mesh(new T.PlaneGeometry(RW3, 1.6), new T.MeshBasicMaterial({ map: tex(sc) })); mm.rotation.x = -Math.PI / 2; mm.position.y = 0.02; scene.add(mm); return mm;
+  }
+
+  /* vehicles */
+  var wheelG = new T.CylinderGeometry(0.36, 0.36, 0.3, 12), wheelM = mat(0x1d1d27), glassM = mat(0x9fd0f0, { emissive: 0x112233 });
+  function car(color, police) {
+    var g = new T.Group(), body = new T.Mesh(new T.BoxGeometry(1.8, 0.62, 3.7), mat(color)); body.position.y = 0.62; g.add(body);
+    var cab = new T.Mesh(new T.BoxGeometry(1.5, 0.55, 1.8), police ? mat(0xe8eef8) : mat(color)); cab.position.set(0, 1.2, 0.2); g.add(cab);
+    var ws = new T.Mesh(new T.BoxGeometry(1.42, 0.42, 0.05), glassM); ws.position.set(0, 1.2, -0.72); ws.rotation.x = -0.35; g.add(ws);
+    var bw = new T.Mesh(new T.BoxGeometry(1.42, 0.4, 0.05), glassM); bw.position.set(0, 1.2, 1.12); bw.rotation.x = 0.35; g.add(bw);
+    g.userData.wheels = [];
+    [[-0.95, -1.15], [0.95, -1.15], [-0.95, 1.2], [0.95, 1.2]].forEach(function (p) { var w = new T.Mesh(wheelG, wheelM); w.rotation.z = Math.PI / 2; w.position.set(p[0], 0.36, p[1]); g.add(w); g.userData.wheels.push(w); });
+    [[-0.55, -1.86], [0.55, -1.86]].forEach(function (p) { var l = new T.Mesh(new T.BoxGeometry(0.36, 0.16, 0.04), mat(0xfff6b0, { emissive: 0x887722 })); l.position.set(p[0], 0.7, p[1]); g.add(l); });
+    [[-0.6, 1.86], [0.6, 1.86]].forEach(function (p) { var l = new T.Mesh(new T.BoxGeometry(0.4, 0.14, 0.04), mat(0xff3030, { emissive: 0x661010 })); l.position.set(p[0], 0.7, p[1]); g.add(l); });
+    if (police) {
+      var st = new T.Mesh(new T.BoxGeometry(1.82, 0.16, 3.72), mat(0x1d3b8a)); st.position.y = 0.66; g.add(st);
+      var red = new T.Mesh(new T.BoxGeometry(0.6, 0.18, 0.36), new T.MeshBasicMaterial({ color: 0xff2a2a })), blue = new T.Mesh(new T.BoxGeometry(0.6, 0.18, 0.36), new T.MeshBasicMaterial({ color: 0x2a6bff }));
+      red.position.set(-0.32, 1.56, 0.2); blue.position.set(0.32, 1.56, 0.2); g.add(red); g.add(blue); g.userData.bar = [red, blue];
+    }
+    var sh = new T.Mesh(new T.CircleGeometry(1.6, 16), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.scale.set(0.75, 1.3, 1); sh.position.y = 0.03; g.add(sh);
+    return g;
+  }
+  function person() {
+    var g = new T.Group(), b = new T.Mesh(new T.CylinderGeometry(0.28, 0.32, 1.0, 8), mat(0x1d3b8a)); b.position.y = 0.9; g.add(b);
+    var h = new T.Mesh(new T.SphereGeometry(0.24, 10, 8), mat(0xf2c9a0)); h.position.y = 1.62; g.add(h);
+    var cap = new T.Mesh(new T.CylinderGeometry(0.27, 0.27, 0.14, 10), mat(0x0f1f4d)); cap.position.y = 1.84; g.add(cap);
+    return g;
+  }
+  var me = car(o.color || 0xff4a3d, false); scene.add(me);
+  var others = {};
+  function other(key, kind) { if (others[key]) return others[key]; var m = kind === "person" ? person() : car(kind === "police" ? 0xffffff : (kind === "rival" ? 0x3b86ff : 0x888888), kind === "police"); scene.add(m); others[key] = m; return m; }
+
+  /* gate signs: a texture from the game's own sign drawing, on two poles */
+  var gates = {}, poleG = new T.CylinderGeometry(0.12, 0.12, 1, 8), poleM = mat(0x6d7380);
+  function gate(key, cvs, wPx, hPx, lift) {
+    var g = gates[key];
+    if (!g) {
+      g = new T.Group(); var w = RW3 * wPx, h = RW3 * hPx;
+      var t = tex(cvs), pl = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, side: T.DoubleSide }));
+      pl.position.y = lift + h / 2; g.add(pl);
+      [-1, 1].forEach(function (s) { var p = new T.Mesh(poleG, poleM); p.scale.y = lift + h * 0.6; p.position.set(s * (w / 2 - 0.05), (lift + h * 0.6) / 2, -0.02); g.add(p); });
+      g.userData = { pl: pl, t: t, ver: "" }; g.scale.setScalar(o.signScale || 1); scene.add(g); gates[key] = g;
+    }
+    return g;
+  }
+  var starts = o.start != null ? stripe(0) : null, fin = o.finish != null ? stripe(0) : null;
+  var api = {
+    ren: ren, scene: scene, el: el,
+    /* s: { dist, px (0..1 across the road), objs: [{key, kind, fx, ahead, lights}], gates: [{key, ahead, ver, paint() -> {cvs, w, h, lift}}], boost, shake, t, startAhead, finishAhead } */
+    frame: function (s) {
+      var dz = s.dist * KZ;
+      rtex.offset.y = (dz / LEN) * 40 % 1; ctex.offset.y = (dz / LEN) * (LEN / (city ? 2 : 3)) % 1;
+      var span = 34 * 5.2;
+      deco.forEach(function (d, k) { var z0 = -k * 5.2 + 20; d.position.z = ((z0 + dz) % span + span) % span - span + 24; });
+      var px = (s.px - 0.5) * RW3;
+      me.position.set(px, 0, 0); me.rotation.y = -(s.tilt || 0) * 0.6; me.rotation.z = (s.tilt || 0) * 0.05;
+      me.userData.wheels.forEach(function (w) { w.rotation.x = -dz * 2.2; });
+      var seen = {};
+      (s.objs || []).forEach(function (q) {
+        var m = other(q.key, q.kind); seen[q.key] = 1; m.visible = q.ahead * KZ < 160 && q.ahead * KZ > -14;
+        m.position.set((q.fx - 0.5) * RW3 + (q.dx || 0), 0, -q.ahead * KZ); m.rotation.y = q.rot || 0;
+        if (m.userData.wheels) m.userData.wheels.forEach(function (w) { w.rotation.x = -dz * 2.2; });
+        if (m.userData.bar) { var on = Math.floor(s.t * 4) % 2 === 0 || !q.lights; m.userData.bar[0].material.color.set(q.lights && on ? 0xff2a2a : 0x661111); m.userData.bar[1].material.color.set(q.lights && !on ? 0x2a6bff : 0x11225a); }
+      });
+      Object.keys(others).forEach(function (k) { if (!seen[k]) others[k].visible = false; });
+      var gs = {};
+      (s.gates || []).forEach(function (q) {
+        var z = -q.ahead * KZ; if (z < -170 || z > 16) { if (gates[q.key]) gates[q.key].visible = false; return; }
+        var g = gates[q.key], pt;
+        if (!g || g.userData.ver !== q.ver) {
+          pt = q.paint(); if (!pt) return;
+          if (!g) g = gate(q.key, pt.cvs, pt.w, pt.h, pt.lift);
+          else { g.userData.t.image = pt.cvs; g.userData.t.needsUpdate = true; }
+          g.userData.ver = q.ver;
+        }
+        g.visible = true; g.position.set(0, 0, z); gs[q.key] = 1;
+      });
+      if (starts) starts.position.z = -(s.startAhead || 0) * KZ;
+      if (fin) fin.position.z = -(s.finishAhead || 0) * KZ;
+      var back = s.camBack ? 3 : 0, fov = 56 + (s.boost > 0 ? 8 : 0);
+      if (Math.abs(cam.fov - fov) > 0.1) { cam.fov += (fov - cam.fov) * 0.12; cam.updateProjectionMatrix(); }
+      var sh = s.shake > 0 ? Math.sin(s.t * 70) * 0.12 : 0;
+      cam.position.set(px * 0.55 + sh, 4.3 + back * 0.6, 7.6 + back);
+      cam.lookAt(px * 0.35, 1.1, -14);
+      ren.render(scene, cam);
+    }
+  };
+  R3.cur = api;
+  return api;
+}
+/* a small switch under the game: 3D view or flat view */
+/* leaving the game screen frees the 3D view */
+(function () { var o = render; render = function () { if (R3.cur && V.view !== "gplay") r3Dispose(); return o.apply(this, arguments); }; })();
+function r3Toggle(host, on, cb) {
+  if (!host || !r3GL()) return;
+  var b = document.createElement("button"); b.type = "button"; b.className = "btn sm quiet r3tog"; b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.textContent = on ? "תצוגה: תלת־ממד" : "תצוגה: מלמעלה";
+  b.addEventListener("click", function () { var n = b.getAttribute("aria-pressed") !== "true"; r3SetWant(n); b.setAttribute("aria-pressed", n ? "true" : "false"); b.textContent = n ? "תצוגה: תלת־ממד" : "תצוגה: מלמעלה"; cb(n); });
+  host.appendChild(b);
+}
+/* paint a part of a game's 2D drawing into its own canvas, at a fixed scale */
+function r3Grab(w, h, ox, oy, fn) {
+  var k = 2, cv = document.createElement("canvas"); cv.width = Math.ceil(w * k); cv.height = Math.ceil(h * k);
+  var c = cv.getContext("2d"); c.setTransform(k, 0, 0, k, -ox * k, -oy * k); try { c.direction = "rtl"; } catch (e) {}
+  fn(c); return cv;
 }
 
 /* ---------- 9. pizza shop ---------- */
@@ -7385,7 +7624,7 @@ function chRun() {
     }, 1500);
   }
   function finish(arrest) {
-    if (ended) return; ended = true; GM.ex.run = false; chEngine(false); chSiren(false);
+    if (ended) return; ended = true; GM.ex.run = false; chEngine(false); chSiren(false); stop3d();
     GM.sc = GM.ex.okN; GM.i = GM.n;
     if (arrest) { GM.mood = "sad"; GM.say = "הנהג נעצר אחרי 4 קנסות. בפעם הבאה קוראים כל שלט בעיון."; }
     setTimeout(function () { if (V.view === "gplay" && (GM.id === "chase" || GM.id === "rules")) gmFinish(); }, arrest ? 300 : 900);
@@ -7442,6 +7681,26 @@ function chRun() {
     });
     if (g0.done) { var pk = it.o[car.lane] === it.ok; if (!pk) { c.strokeStyle = "#ff5a4d"; c.lineWidth = 4; var bx = lanes[it.o.indexOf(it.o[car.lane])]; c.beginPath(); c.moveTo(bx - 14, y - 40); c.lineTo(bx + 14, y - 16); c.moveTo(bx + 14, y - 40); c.lineTo(bx - 14, y - 16); c.stroke(); } }
   }
+  /* 3D view: the same drive, drawn from behind the car */
+  var R = null;
+  function start3d() {
+    if (!r3Want() || !r3GL()) return;
+    r3Load().then(function () { if (ended || V.view !== "gplay" || (GM.id !== "chase" && GM.id !== "rules") || R) return; R = r3Make({ box: $("cgbox"), cv: G.cv, W: W, H: H, theme: "city", kz: 0.05, color: 0xe8a000 }); }, function () {});
+  }
+  function stop3d() { r3Dispose(); R = null; G.cv.style.background = ""; }
+  function sign3(g0) {
+    var it = g0.it, Y = 110, rd = it.road, cl = { it: it, y: Y, done: g0.done, k: g0.k };
+    return { cvs: r3Grab(RW + 40, 140, RX - 20, Y - 110, function (oc) { var sv = c; c = oc; it.road = null; try { gantry(cl); } finally { c = sv; it.road = rd; } }), w: (RW + 40) / RW, h: 140 / RW, lift: 1.4 };
+  }
+  function frame3(dt) {
+    var objs = [];
+    if (police) objs.push({ key: "pol", kind: "police", fx: (police.x - RX) / RW, ahead: car.y - police.y, lights: mode === "stop" || !!officer });
+    if (officer) objs.push({ key: "cop", kind: "person", fx: (officer.x - RX) / RW, ahead: car.y - officer.y, rot: Math.PI / 2 });
+    R.frame({ dist: scroll, px: (car.x - RX) / RW, tilt: (car.tx - car.x) / LW, t: t, shake: 0, boost: 0, camBack: !!police, objs: objs,
+      gates: gs.map(function (g0) { return { key: "g" + g0.k, ahead: car.y - g0.y, ver: g0.done + "/" + car.lane, paint: function () { return sign3(g0); } }; }) });
+  }
+  r3Toggle(document.querySelector("#main .rctl"), r3Want(), function (on) { if (on) start3d(); else stop3d(); });
+  start3d();
   function cop(o) {
     c.save(); c.translate(o.x, o.y);
     c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(2, 16, 12, 5, 0, 0, 7); c.fill();
@@ -7460,6 +7719,16 @@ function chRun() {
     car.x += (car.tx - car.x) * Math.min(1, dt * 7); car.sway = (car.tx - car.x) * 0.004;
     if (police) { police.y += (police.ty - police.y) * Math.min(1, dt * 2.5); police.x += (police.tx - police.x) * Math.min(1, dt * 2); if (police.leave && police.y > H + 150) police = null; }
     if (officer) { officer.x += (officer.tx - officer.x) * Math.min(1, dt * 2.5); officer.y += (officer.ty - officer.y) * Math.min(1, dt * 2.5); }
+    if (R) {
+      try { frame3(dt); } catch (e) { stop3d(); }
+    }
+    if (R) {
+      c.clearRect(0, 0, W, H);
+      if (flash > 0) { flash -= dt; c.fillStyle = Math.floor(t * 3) % 2 ? "rgba(255,40,40,.16)" : "rgba(40,90,255,.16)"; c.fillRect(0, 0, W, H); }
+      cgParts(c, parts, dt, 60); arFloats(c, floats, dt);
+      if (demo) { demo.t += dt; rlDemo(c, demo, W, H); if (demo.t > 3.1) demo = null; }
+      return;
+    }
     road();
     gs.forEach(gantry);
     if (mode === "drive" && v > 40 && !calm) { c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 2; for (var k = 0; k < 6; k++) { var sx2 = RX + ((k * 97 + Math.floor(t * 9) * 31) % RW), sy2 = (t * 600 + k * 120) % H; c.beginPath(); c.moveTo(sx2, sy2); c.lineTo(sx2, sy2 + 26); c.stroke(); } }
