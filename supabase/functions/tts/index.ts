@@ -65,6 +65,7 @@ Deno.serve(async (req) => {
     if (!server) {
       const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
       const { data: who } = await c.auth.getUser(jwt); if (!who?.user) return out({ error: "not_signed_in" }); uid = who.user.id;
+      const pr = await c.from("profiles").select("status").eq("id", who.user.id).maybeSingle(); if (!pr.data || pr.data.status !== "approved") return out({ error: "not_approved" });
     }
     if (body.ping) return out({ on: !!key, voices: VOICES });
     if (server && body.drain) {

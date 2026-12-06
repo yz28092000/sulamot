@@ -130,6 +130,7 @@ Deno.serve(async (req) => {
     const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: who } = await c.auth.getUser(jwt); const u = who?.user;
     if (!u) return out({ error: "not_signed_in" });
+    const pr = await c.from("profiles").select("status").eq("id", u.id).maybeSingle(); if (!pr.data || pr.data.status !== "approved") return out({ error: "not_approved" });
     const isAdmin = String(u.email || "").toLowerCase() === ADMIN;
     if (body.action === "report") {
       const to = String(body.to || "").trim();
@@ -138,7 +139,7 @@ Deno.serve(async (req) => {
       const { count } = await c.from("ai_calls").select("id", { count: "exact", head: true }).eq("user_id", u.id).eq("kind", "mail").gte("t", since);
       if ((count || 0) >= 40) return out({ error: "rate_limited" });
       await c.from("ai_calls").insert({ user_id: u.id, kind: "mail" });
-      const html = String(body.html || "").slice(0, 200000).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+="[^"]*"/gi, "");
+      const html = String(body.html || "").slice(0, 200000).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<\/?(script|iframe|object|embed|form|input|button|link|meta|base|svg|math)\b[^>]*>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/(href|src)\s*=\s*(["']?)\s*(javascript|data|vbscript):[^"'\s>]*\2/gi, "");
       const name = (u.user_metadata && u.user_metadata.full_name) || u.email;
       const re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, cc = (Array.isArray(body.cc) ? body.cc : []).map((x: Any) => String(x || "").trim()).filter((x: string) => re.test(x) && x.length <= 200 && x.toLowerCase() !== to.toLowerCase()).slice(0, 3);
       const ok = await send(to, to, String(body.subject || "דוח התקדמות").slice(0, 120), wrap(`<p>${esc(name)} שלח/ה לך דוח התקדמות מסולמאות.</p>` + html), cc, String(u.email || ""));

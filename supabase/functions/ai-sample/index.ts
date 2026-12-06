@@ -25,6 +25,7 @@ Deno.serve(async (req) => {
     const { data: who } = await db.auth.getUser(jwt);
     const u = who?.user;
     if (!u) return out({ error: "not_signed_in" });
+    const pr = await db.from("profiles").select("status").eq("id", u.id).maybeSingle(); if (!pr.data || pr.data.status !== "approved") return out({ error: "not_approved" });
     const body = await req.json();
     if (body && body.ping) return out({ on: !!key, daily: DAILY });
     if (!key) return out({ error: "not_configured" });
