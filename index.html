@@ -171,6 +171,21 @@ body.stupv .sbbar { display: none !important; }
 .shtag { font-size: .75rem; background: #e6f0ff; color: #1d4fa0; border-radius: 99px; padding: 1px 8px; font-weight: 700; }
 .karnext { width: 100%; margin: 4px 0 0; font-weight: 700; color: #0b4d31; }
 @media (prefers-reduced-motion: reduce) { .karw { transition: none; } }
+.orgset { border: 1px solid #e3e0ef; border-radius: 14px; padding: 10px 14px 6px; margin: 0; }
+.orgset legend { font-weight: 700; padding: 0 6px; } .orgset legend small { font-weight: 400; color: #555; }
+.orggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+.orggrid .field input { max-width: none; width: 100%; }
+@media (max-width: 640px) { .orggrid { grid-template-columns: 1fr; } }
+.orgfilter { margin: 0 0 10px; }
+.orgtable tr.orgi th { background: #efeafe; color: #2d1f7a; text-align: start; font-size: 1.02rem; padding: 10px 12px; }
+.orgtable tr.orgc th { background: #f7f6fb; text-align: start; font-weight: 400; padding: 7px 12px 7px 12px; padding-inline-start: 26px; }
+.orgtable tr.orgc .orgt { font-weight: 700; }
+.orgtable th .orgmail { margin-inline-start: 12px; vertical-align: middle; min-height: 0; padding: 3px 12px; text-decoration: none; }
+.orgtable tr.orgedit td { background: #fbfaff; }
+.orgh { position: sticky; right: 12px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: calc(100vw - 72px); }
+.orgh .orgmail { margin-inline-start: 4px; }
+.rptcc { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.rptcc input { width: 20px; height: 20px; }
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2240,6 +2255,7 @@ function norm(d) {
   d.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.id === "string"; }) : [];
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
+  ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
   planNorm(d);
   return d;
 }
@@ -9985,7 +10001,7 @@ function storyPic(st) {
 
 /* ---------- teachers and students ---------- */
 var ROLE = null, TEACH = null, STU = null, CURCOL = null, CUNSUB = null, ASMP = "assess";
-var TD = { tab: "stu", msg: "", confirm: null, add: { sec: "read", lv: 1 } }, TL = { mode: "in", msg: "" }, SL = { step: "code", msg: "", t: null, sec: "read" };
+var TD = { tab: "stu", msg: "", confirm: null, edit: null, inst: "", add: { sec: "read", lv: 1, inst: "", cls: "", tch: "", tmail: "" } }, TL = { mode: "in", msg: "" }, SL = { step: "code", msg: "", t: null, sec: "read" };
 var TCODE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function tCode() { var s = ""; for (var i = 0; i < 6; i++) s += TCODE.charAt(Math.floor(Math.random() * TCODE.length)); return s; }
 function tHash(id, pw) {
@@ -10164,24 +10180,26 @@ function tStu() {
   function av(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) + "%" : "—"; }
   var a = TD.add, h = '<section class="tiles tdtiles"><div class="tile"><span class="lab">תלמידים</span><b>' + ids.length + '</b><span class="sub">' + ids.filter(function (id) { return P[id].sec !== "write"; }).length + ' בקריאה · ' + ids.filter(function (id) { return P[id].sec === "write"; }).length + ' בכתיבה</span></div>' +
     '<div class="tile"><span class="lab">פעילים ב־30 יום</span><b>' + act + '</b><span class="sub">מתוך ' + ids.length + '</span></div><div class="tile"><span class="lab">הבנה בניסיון ראשון</span><b>' + av(fts) + '</b><span class="sub">ממוצע הכיתה</span></div><div class="tile"><span class="lab">דיוק בכתיבה</span><b>' + av(was) + '</b><span class="sub">ממוצע הכיתה</span></div></section>';
-  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate><label class="field"><span>שם התלמיד <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה, למשל ״נועה כ.״)</small></span><input id="tdn" autocomplete="off" maxlength="40" placeholder="נועה כ."></label>' +
+  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate><label class="field"><span>שם התלמיד <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה, למשל ״נועה כ.״)</small></span><input id="tdn" autocomplete="off" maxlength="40" placeholder="נועה כ."></label>' + orgFields("tda", a) +
     '<div class="row"><span>סולם</span><button type="button" class="chip" data-tds="read" aria-pressed="' + (a.sec === "read") + '">קריאה</button><button type="button" class="chip" data-tds="write" aria-pressed="' + (a.sec === "write") + '">כתיבה</button></div>' +
     '<div class="row"><span>דרגה</span>' + [1, 2, 3].map(function (l) { return '<button type="button" class="chip" data-tdl="' + l + '" aria-pressed="' + (a.lv === l) + '">' + l + '</button>'; }).join("") + '</div>' +
     '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'הוספה</button></div><p class="small" id="tdmsg" role="status">' + esc(TD.msg) + '</p></form>' + (ISOWN ? '<p class="small">יש לך לומדים מגרסה קודמת של התוכנה? <button class="linkbtn" id="tdimp">ייבוא הלומדים לכיתה הזאת</button></p>' : '') + '</section>';
   if (!ids.length) h += '<section class="card"><p>עוד אין תלמידים. מוסיפים תלמיד בטופס למעלה, ואז התלמיד נכנס ב׳כניסת תלמידים׳ עם קוד הכיתה <b>' + esc(TEACH.code) + '</b>.</p></section>';
-  else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2><div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + ids.map(function (id) {
+  else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
-    return '<tr><td>' + esc(p.name) + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    if (TD.edit === id) return orgEditRow(id);
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
-  }).join("") + '</tbody></table></div></section>';
-  $("admbody").innerHTML = h; asmLoad();
+  }) + '</tbody></table></div></section>';
+  $("admbody").innerHTML = h; asmLoad(); orgBind();
   each("[data-tds]", function (b) { b.addEventListener("click", function () { TD.add.sec = b.getAttribute("data-tds"); each("[data-tds]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
   each("[data-tdl]", function (b) { b.addEventListener("click", function () { TD.add.lv = +b.getAttribute("data-tdl"); each("[data-tdl]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
   $("tdadd").addEventListener("submit", function (e) {
     e.preventDefault(); var n = $("tdn").value.trim().replace(/\s+/g, " ");
     if (!n) { $("tdmsg").textContent = "כותבים את שם התלמיד."; $("tdn").focus(); return; }
-    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; uiLearnerDefaults(P[id]); persist(id); paRebuild();
+    var og = orgRead("tda"); if (og.err) { $("tdmsg").textContent = og.err; return; }
+    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); persist(id); paRebuild();
     TD.msg = n + " נוסף לכיתה."; tStu(); var i = $("tdn"); if (i) i.focus();
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
@@ -12076,7 +12094,9 @@ function renderRpt() {
   var h = '<div class="crumb"><button class="btn quiet sm" id="rptback">חזרה לתוכנית של ' + esc(p.name) + '</button></div><section class="adm-head"><div><h1>דוח התקדמות להורים</h1><p class="small">' + esc(p.name) + '</p></div></section>' +
     '<section class="card"><div class="row"><span>תקופה</span>' + [[30, "חודש"], [60, "חודשיים"], [90, "שלושה חודשים"]].map(function (o) { return '<button class="chip" data-rpd="' + o[0] + '" aria-pressed="' + (RPT.days === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div>' +
     '<label class="field"><span>דבר הצוות (לא חובה)</span><textarea id="rptnote" rows="3" maxlength="1500">' + esc(RPT.note) + '</textarea></label>' + prButtons("r") +
-    (canMail ? '<div class="rptmail"><label class="field"><span>שליחה במייל להורה</span><input id="rptto" type="email" dir="ltr" placeholder="name@example.com" value="' + esc(RPT.to) + '"></label><button class="btn" id="rptsend">שליחת הדוח במייל</button></div><p class="small" id="rptmsg" role="status">' + esc(RPT.msg) + '</p>' : '') +
+    (canMail ? '<div class="rptmail"><label class="field"><span>שליחה במייל להורה</span><input id="rptto" type="email" dir="ltr" placeholder="name@example.com" value="' + esc(RPT.to) + '"></label><button class="btn" id="rptsend">שליחת הדוח במייל</button></div>' +
+      (p.tmail ? '<label class="rptcc"><input type="checkbox" id="rptcc"' + (RPT.cc === false ? '' : ' checked') + '> לשלוח עותק גם למורה בכיתה: ' + esc(p.tch || "") + ' <span dir="ltr">' + esc(p.tmail) + '</span></label>' : '') +
+      '<p class="small" id="rptmsg" role="status">' + esc(RPT.msg) + '</p>' : '') +
     '</section><section class="card rptprev"><h2>תצוגה מקדימה</h2><div class="rptbox">' + rptHTML(p, RPT.days, RPT.note, true) + '</div></section>';
   $("main").innerHTML = h; RPT.msg = "";
   $("rptback").addEventListener("click", function () { go("plan"); });
@@ -12084,10 +12104,11 @@ function renderRpt() {
   $("rptnote").addEventListener("input", function () { RPT.note = $("rptnote").value; });
   prBind(function () { return { html: rptHTML(p, RPT.days, RPT.note, false), name: "דוח-" + p.name.replace(/[\\\/:*?"<>|]/g, "") + ".html" }; });
   if ($("rptsend")) $("rptsend").addEventListener("click", function () {
-    var to = $("rptto").value.trim(); RPT.to = to;
+    var to = $("rptto").value.trim(), ccb = $("rptcc"), cc = ccb && ccb.checked && p.tmail ? [p.tmail] : []; RPT.to = to; if (ccb) RPT.cc = ccb.checked;
+    if (!to && cc.length) { to = cc[0]; cc = []; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) { $("rptmsg").textContent = "כותבים כתובת מייל תקינה."; return; }
     $("rptsend").disabled = true; $("rptmsg").textContent = "שולח…";
-    sbSendReport(to, "דוח התקדמות: " + p.name, rptHTML(p, RPT.days, RPT.note, true)).then(function (ok) { RPT.msg = ok ? "הדוח נשלח אל " + to + "." : "השליחה לא הצליחה. אפשר להוריד את הקובץ ולשלוח אותו בעצמכם."; renderRpt(); });
+    sbSendReport(to, "דוח התקדמות: " + p.name, rptHTML(p, RPT.days, RPT.note, true), cc).then(function (ok) { RPT.msg = ok ? "הדוח נשלח אל " + [to].concat(cc).join(" ועותק אל ") + "." : "השליחה לא הצליחה. אפשר להוריד את הקובץ ולשלוח אותו בעצמכם."; renderRpt(); });
   });
 }
 
@@ -12421,7 +12442,7 @@ function srIndex() {
     if (typeof SB !== "undefined" && SB && SB.admin) add("מסך", "לוח ניהול", "חשבונות, מודעות, מנויים והדגמה", "ניהול מנהל מודעות מנויים", function () { go("sbadmin"); });
     Object.keys(P).forEach(function (id) {
       var x = P[id]; if (typeof FOREIGN === "object" && FOREIGN[id]) return;
-      add("תלמיד", x.name, (x.sec === "write" ? "סולם כתיבה" : "סולם קריאה") + " · דרגה " + x.level + " · התוכנית האישית", "", function () { planGo(id); });
+      add("תלמיד", x.name, (x.sec === "write" ? "סולם כתיבה" : "סולם קריאה") + " · דרגה " + x.level + (x.inst ? " · " + x.inst : "") + (x.cls ? " · כיתה " + x.cls : "") + " · התוכנית האישית", [x.inst, x.cls, x.tch].join(" "), function () { planGo(id); });
       add("תלמיד", "המסך של " + x.name, "פתיחת המסך של התלמיד במכשיר הזה", x.name, function () { stuScreen(id); });
     });
   } else if (p) {
@@ -12622,6 +12643,97 @@ function foldBar(n) {
     start();
   } catch (e) {}
 })();
+
+
+/* =====================================================================
+   Schools and classes: each learner can carry an institution, a class,
+   the class teacher and that teacher's email. The teacher dashboard
+   groups learners by institution and class, and mail goes only to the
+   teachers of the group in question.
+   ===================================================================== */
+function orgIds() { return Object.keys(P).filter(function (id) { return !(typeof FOREIGN === "object" && FOREIGN[id]); }); }
+function orgOn(ids) { return (ids || orgIds()).some(function (id) { return P[id] && (P[id].inst || P[id].cls); }); }
+function orgVals(k) {
+  var seen = {}; orgIds().forEach(function (id) { var v = P[id] && P[id][k]; if (v) seen[v] = 1; });
+  return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, "he"); });
+}
+function orgTchMail(name) {
+  var m = ""; orgIds().some(function (id) { var p = P[id]; if (p && p.tch === name && p.tmail) { m = p.tmail; return true; } return false; }); return m;
+}
+function orgDL(id, vals) { return '<datalist id="' + id + '">' + vals.map(function (v) { return '<option value="' + esc(v) + '">'; }).join("") + '</datalist>'; }
+function orgFields(px, v) {
+  v = v || {};
+  function f(k, lab, ph, extra) { return '<label class="field"><span>' + lab + '</span><input id="' + px + '_' + k + '" autocomplete="off" ' + extra + ' placeholder="' + ph + '" value="' + esc(v[k] || "") + '"></label>'; }
+  return '<fieldset class="orgset"><legend>שיוך למוסד ולכיתה <small>(לא חובה)</small></legend><div class="orggrid">' +
+    f("inst", "שם המוסד", "למשל: תלמוד תורה אור", 'maxlength="60" list="' + px + '_dli"') +
+    f("cls", "כיתה", "למשל: ג׳2", 'maxlength="60" list="' + px + '_dlc"') +
+    f("tch", "המורה בכיתה", "שם המורה", 'maxlength="60" list="' + px + '_dlt"') +
+    f("tmail", "המייל של המורה בכיתה", "name@example.com", 'type="email" dir="ltr" maxlength="120"') +
+    '</div>' + orgDL(px + "_dli", orgVals("inst")) + orgDL(px + "_dlc", orgVals("cls")) + orgDL(px + "_dlt", orgVals("tch")) +
+    (px === "tda" ? '<p class="small">הפרטים נשארים בטופס, כך שקל להוסיף כמה תלמידים מאותה כיתה ברצף.</p>' : '') + '</fieldset>';
+}
+function orgRead(px) {
+  var v = {}; ["inst", "cls", "tch", "tmail"].forEach(function (k) { var e = $(px + "_" + k); v[k] = e ? e.value.trim().replace(/\s+/g, " ").slice(0, k === "tmail" ? 120 : 60) : ""; });
+  if (v.tmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.tmail)) return { err: "המייל של המורה בכיתה לא תקין. אפשר גם להשאיר אותו ריק.", v: v };
+  return { v: v };
+}
+function orgBindFields(px) {
+  var t = $(px + "_tch"), m = $(px + "_tmail"); if (!t || !m) return;
+  t.addEventListener("change", function () { if (!m.value.trim()) { var k = orgTchMail(t.value.trim()); if (k) m.value = k; } });
+}
+/* the institution filter above the table */
+function orgFilterHTML(ids) {
+  if (!orgOn(ids)) return "";
+  var insts = orgVals("inst"), none = ids.some(function (id) { return !P[id].inst; });
+  if (TD.inst && TD.inst !== "-" && insts.indexOf(TD.inst) < 0) TD.inst = "";
+  if (insts.length + (none ? 1 : 0) < 2) return "";
+  var o = [["", "כל המוסדות"]].concat(insts.map(function (x) { return [x, x]; })); if (none) o.push(["-", "ללא מוסד"]);
+  return '<div class="row orgfilter" role="group" aria-label="סינון לפי מוסד"><span>מוסד</span>' + o.map(function (x) { return '<button type="button" class="chip" data-orgf="' + esc(x[0]) + '" aria-pressed="' + (TD.inst === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+}
+function orgMails(list) { var s = {}; list.forEach(function (id) { var m = P[id].tmail; if (m) s[m.toLowerCase()] = m; }); return Object.keys(s).map(function (k) { return s[k]; }); }
+function orgMailBtn(list, title) {
+  var ms = orgMails(list); if (!ms.length) return "";
+  var href = "mailto:?bcc=" + ms.map(encodeURIComponent).join(",") + "&subject=" + encodeURIComponent(title);
+  return '<a class="btn sm orgmail" href="' + esc(href) + '" title="' + esc(ms.join(", ")) + '">מייל ל' + (ms.length === 1 ? "מורה" : "־" + ms.length + " המורים") + '</a>';
+}
+/* rows grouped by institution, then class */
+function orgRows(ids, rowFn) {
+  if (!orgOn(ids)) return ids.map(rowFn).join("");
+  var list = ids.filter(function (id) { var i = P[id].inst; return TD.inst === "" || (TD.inst === "-" ? !i : i === TD.inst); });
+  var byI = {}; list.forEach(function (id) { var p = P[id], i = p.inst || "", c = p.cls || ""; (byI[i] = byI[i] || {}); (byI[i][c] = byI[i][c] || []).push(id); });
+  var insts = Object.keys(byI).sort(function (a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b, "he"); }), h = "";
+  insts.forEach(function (i) {
+    var cl = byI[i], cls = Object.keys(cl).sort(function (a, b) { return !a ? 1 : !b ? -1 : a.localeCompare(b, "he", { numeric: true }); }), all = [];
+    cls.forEach(function (c) { all = all.concat(cl[c]); });
+    h += '<tr class="orgi"><th colspan="10"><div class="orgh"><span class="orgt">' + (i ? esc(i) : "ללא מוסד") + '</span> <span class="small">' + (all.length === 1 ? 'תלמיד אחד' : all.length + ' תלמידים') + (cls.length > 1 ? ' · ' + cls.length + ' כיתות' : '') + '</span>' + orgMailBtn(all, "סולמאות" + (i ? " · " + i : "")) + '</div></th></tr>';
+    cls.forEach(function (c) {
+      var g = cl[c], tchs = {}; g.forEach(function (id) { if (P[id].tch) tchs[P[id].tch] = 1; });
+      var tn = Object.keys(tchs);
+      if (c || tn.length) h += '<tr class="orgc"><th colspan="10"><div class="orgh"><span class="orgt">' + (c ? "כיתה " + esc(c) : "ללא כיתה") + '</span>' + (tn.length ? ' <span class="small">המורה בכיתה: ' + esc(tn.join(", ")) + '</span>' : '') + ' <span class="small">· ' + (g.length === 1 ? 'תלמיד אחד' : g.length + ' תלמידים') + '</span>' + (cls.length > 1 ? orgMailBtn(g, "סולמאות" + (i ? " · " + i : "") + (c ? " · כיתה " + c : "")) : '') + '</div></th></tr>';
+      h += g.map(rowFn).join("");
+    });
+  });
+  return h || '<tr><td colspan="10">אין תלמידים במוסד הזה.</td></tr>';
+}
+function orgEditRow(id) {
+  var p = P[id];
+  return '<tr class="orgedit"><td colspan="10"><form id="tde" class="tdadd" novalidate><label class="field"><span>שם התלמיד</span><input id="tde_n" maxlength="40" value="' + esc(p.name) + '"></label>' + orgFields("tde", p) +
+    '<div class="nav-row"><button class="btn primary" type="submit">שמירה</button><button class="btn quiet" type="button" id="tde_x">ביטול</button></div><p class="small" id="tde_m" role="status"></p></form></td></tr>';
+}
+function orgBind() {
+  each("[data-orgf]", function (b) { b.addEventListener("click", function () { TD.inst = b.getAttribute("data-orgf"); TD.edit = null; tStu(); }); });
+  each("[data-tded]", function (b) { b.addEventListener("click", function () { TD.edit = b.getAttribute("data-tded"); TD.confirm = null; tStu(); var e = $("tde_n"); if (e) e.focus(); }); });
+  orgBindFields("tda");
+  var f = $("tde"); if (!f) return;
+  orgBindFields("tde");
+  $("tde_x").addEventListener("click", function () { TD.edit = null; tStu(); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); var id = TD.edit, p = P[id]; if (!p) return;
+    var n = $("tde_n").value.trim().replace(/\s+/g, " "); if (!n) { $("tde_m").textContent = "כותבים את שם התלמיד."; return; }
+    var og = orgRead("tde"); if (og.err) { $("tde_m").textContent = og.err; return; }
+    p.name = n.slice(0, 40); Object.assign(p, og.v); persist(id); paRebuild(); TD.edit = null; TD.msg = "הפרטים של " + p.name + " נשמרו."; tStu();
+  });
+}
 
 /* =====================================================================
    Supabase: email + password accounts, every account sees only its own data,
@@ -14511,8 +14623,8 @@ FEAT = function (k) {
 (function () { var o = sbAiCall; sbAiCall = function () { if (!FEAT("ai")) return Promise.reject({ code: "not_granted" }); return o.apply(this, arguments); }; })();
 
 /* ---------- report by email ---------- */
-function sbSendReport(to, subject, html) {
-  return SB.cli.functions.invoke("mailer", { body: { action: "report", to: to, subject: subject, html: html } }).then(function (r) { return !!(r && r.data && r.data.ok); }, function () { return false; });
+function sbSendReport(to, subject, html, cc) {
+  return SB.cli.functions.invoke("mailer", { body: { action: "report", to: to, cc: cc || [], subject: subject, html: html } }).then(function (r) { return !!(r && r.data && r.data.ok); }, function () { return false; });
 }
 
 /* ---------- what users see: trial and subscription notices, the blocked screen ---------- */

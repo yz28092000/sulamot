@@ -17,11 +17,11 @@ const esc = (t: unknown) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 
 function db() { return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } }); }
 
-async function send(to: string, name: string, subject: string, html: string): Promise<boolean> {
+async function send(to: string, name: string, subject: string, html: string, cc: string[] = [], replyTo = ""): Promise<boolean> {
   const key = Deno.env.get("BREVO_API_KEY"), sender = Deno.env.get("BREVO_SENDER");
   if (!key || !sender) { console.log("mailer: no mail service"); return false; }
   const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: to, name: name || to }], replyTo: { email: ADMIN }, subject, htmlContent: html }) });
+    body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: to, name: name || to }], ...(cc.length ? { cc: cc.map((e) => ({ email: e })) } : {}), replyTo: { email: replyTo || ADMIN }, subject, htmlContent: html }) });
   if (!r.ok) console.log("mailer: brevo", r.status, (await r.text()).slice(0, 200));
   return r.ok;
 }
@@ -84,8 +84,16 @@ async function weekly(c: Any, M: Any, onlyTo?: string): Promise<{ sent: number; 
       const trial = Date.parse(u.created_at) + (subs.trial_days || 0) * D; if (Date.now() > trial) { skipped++; continue; }
     }
     const L = await learnersOf(c, u.id); if (!L.length) { skipped++; continue; }
-    const blocks = L.slice(0, 40).map((p) => learnerBlock(p, !parent)), late = blocks.filter((b) => b.late).length;
-    const body = `<p>שלום ${esc(u.full_name || "")},</p><p>זה הסיכום של השבוע ב${parent ? "תרגול של הילדים" : "כיתה"}.</p>` + (!parent && late ? `<p style="background:#fff4d6;padding:8px 12px;border-radius:10px">ל־${late} תלמידים עבר יותר משבוע מהמדידה האחרונה.</p>` : "") + blocks.map((b) => b.html).join("");
+    const gk = (p: Any) => [p.inst || "\uffff", p.cls || "\uffff"].join("|");
+    const LS = L.slice(0, 40).sort((a, b) => gk(a).localeCompare(gk(b), "he", { numeric: true }));
+    const blocks = LS.map((p) => learnerBlock(p, !parent)), late = blocks.filter((b) => b.late).length, grouped = LS.some((p) => p.inst || p.cls);
+    let prev = "", list = "";
+    LS.forEach((p, i) => {
+      const k = gk(p);
+      if (grouped && k !== prev) { prev = k; list += `<h2 style="margin:18px 0 2px;font-size:17px;border-bottom:2px solid #e3e0ef;padding-bottom:4px">${esc(p.inst || "ללא מוסד")}${p.cls ? " · כיתה " + esc(p.cls) : ""}${p.tch ? `<span style="font-weight:normal;font-size:14px"> · המורה בכיתה: ${esc(p.tch)}</span>` : ""}</h2>`; }
+      list += blocks[i].html;
+    });
+    const body = `<p>שלום ${esc(u.full_name || "")},</p><p>זה הסיכום של השבוע ב${parent ? "תרגול של הילדים" : "כיתה"}.</p>` + (!parent && late ? `<p style="background:#fff4d6;padding:8px 12px;border-radius:10px">ל־${late} תלמידים עבר יותר משבוע מהמדידה האחרונה.</p>` : "") + list;
     if (await send(u.email, u.full_name, (M.subject || "סולמאות: סיכום השבוע") + (onlyTo ? " (דוגמה)" : ""), wrap(body, M.footer))) sent++;
   }
   return { sent, skipped };
@@ -132,7 +140,8 @@ Deno.serve(async (req) => {
       await c.from("ai_calls").insert({ user_id: u.id, kind: "mail" });
       const html = String(body.html || "").slice(0, 200000).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son\w+="[^"]*"/gi, "");
       const name = (u.user_metadata && u.user_metadata.full_name) || u.email;
-      const ok = await send(to, to, String(body.subject || "דוח התקדמות").slice(0, 120), wrap(`<p>${esc(name)} שלח/ה לך דוח התקדמות מסולמאות.</p>` + html));
+      const re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, cc = (Array.isArray(body.cc) ? body.cc : []).map((x: Any) => String(x || "").trim()).filter((x: string) => re.test(x) && x.length <= 200 && x.toLowerCase() !== to.toLowerCase()).slice(0, 3);
+      const ok = await send(to, to, String(body.subject || "דוח התקדמות").slice(0, 120), wrap(`<p>${esc(name)} שלח/ה לך דוח התקדמות מסולמאות.</p>` + html), cc, String(u.email || ""));
       return out({ ok });
     }
     if (!isAdmin) return out({ error: "not_allowed" });
