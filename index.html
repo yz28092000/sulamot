@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cgbox:has(.chov) { position: relative; }
+<!doctype html><html lang="he" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'self' blob: data: https://docs.google.com https://drive.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cgbox:has(.chov) { position: relative; }
 .chov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; padding: 12px; background: rgba(10, 20, 50, .35); border-radius: inherit; overflow: auto; }
 .chov .chticket { width: min(100%, 440px); margin: auto 0 0; }
 .chov .nav-row { margin-bottom: auto; }
@@ -187,6 +187,63 @@ body.stupv .sbbar { display: none !important; }
 .orgh .orgmail { margin-inline-start: 4px; }
 .rptcc { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .rptcc input { width: 20px; height: 20px; }
+
+/* ---------- מעלות התורה: beit midrash ---------- */
+.mtpage { --wood: #3a2416; --wood2: #5b3920; --parch: #f6edd6; --ink: #2b1a0e; --gold: #c9a24b; --gold2: #e6c97f; --wine: #7b1e22;
+  font-family: "Frank Ruhl Libre", "David Libre", David, "Times New Roman", serif; color: var(--ink); border-radius: 22px; overflow: hidden;
+  background: repeating-linear-gradient(92deg, rgba(255,255,255,.025) 0 3px, rgba(0,0,0,.035) 3px 7px), linear-gradient(180deg, var(--wood2), var(--wood)); padding: 0 0 22px; box-shadow: 0 10px 30px rgba(43,26,14,.35); }
+.mthall { text-align: center; padding: 34px 20px 26px; position: relative; color: var(--gold2); border-bottom: 3px double var(--gold); }
+.mtarch { width: 120px; height: 30px; margin: 0 auto 6px; border: 2px solid var(--gold); border-bottom: 0; border-radius: 60px 60px 0 0; opacity: .8; }
+.mttitle { font-family: inherit; font-weight: 900; font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: .02em; margin: 0; color: var(--gold2); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.mtsub { margin: 8px auto 0; max-width: 34em; color: #f1e3bd; font-size: 1.08rem; line-height: 1.7; }
+.mtadm { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.mtst { font-family: Rubik, Arial, sans-serif; font-size: .85rem; padding: 4px 12px; border-radius: 99px; background: rgba(0,0,0,.25); color: #f1e3bd; border: 1px solid rgba(230,201,127,.5); }
+.mtst.on { background: rgba(70,120,60,.45); }
+.mtshelf { display: grid; gap: 18px; padding: 22px clamp(12px, 3vw, 26px) 4px; }
+.mtempty { text-align: center; color: #f1e3bd; font-size: 1.1rem; }
+.mtbook { display: flex; background: var(--parch); border-radius: 6px 14px 14px 6px; box-shadow: 0 6px 0 rgba(0,0,0,.25), inset 0 0 40px rgba(160,120,50,.18); border: 1px solid #c8ab6c; overflow: hidden; }
+.mtspine { flex: 0 0 18px; background: linear-gradient(90deg, #5e1417, var(--wine) 45%, #4a0f12); border-inline-end: 2px solid var(--gold); }
+.mtbody { flex: 1; min-width: 0; padding: 16px 20px 18px; }
+.mtbody h2 { font-family: inherit; font-weight: 700; font-size: 1.55rem; margin: 0 0 2px; color: var(--ink); }
+.mtdaf { margin: 0 0 12px; color: var(--wine); font-weight: 500; font-size: 1.08rem; }
+.mtacts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.mtacts .sp { flex: 1; }
+.mtbtn { font-family: "Frank Ruhl Libre", David, serif; font-size: 1.02rem; font-weight: 700; min-height: 44px; padding: 8px 18px; border-radius: 10px; border: 1.5px solid var(--wine); background: #fffaf0; color: var(--wine); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.mtbtn:hover { background: #fbefd5; }
+.mtbtn.gold { background: linear-gradient(180deg, #e9cf86, var(--gold)); border-color: #8c6a22; color: #2b1a0e; }
+.mtbtn.ghost { background: transparent; border-color: rgba(230,201,127,.8); color: var(--gold2); }
+.mtbody .mtbtn.ghost, .mted .mtbtn.ghost { border-color: #b59a62; color: #5b3920; }
+.mtbtn:focus-visible { outline: 3px solid #2b5bd7; outline-offset: 2px; }
+.mtcnt { font-size: .8rem; background: rgba(43,26,14,.12); border-radius: 99px; padding: 1px 8px; }
+.mtview { margin-top: 14px; }
+.mtview iframe { width: 100%; aspect-ratio: 16 / 9.6; border: 2px solid #c8ab6c; border-radius: 8px; background: #fff; }
+.mtnote { font-family: Rubik, Arial, sans-serif; font-size: .86rem; color: #6b5338; margin: 6px 0; }
+.mtnote a { color: var(--wine); }
+.mtpad { margin-top: 16px; padding: 14px 14px 10px; border-radius: 10px; border: 1px solid #d8c18c; background: repeating-linear-gradient(180deg, #fffdf6 0 33px, #ecdcb4 33px 34px); }
+.mtrow { display: grid; grid-template-columns: 2.4em 1fr; gap: 4px 10px; align-items: start; margin-bottom: 12px; }
+.mtqn { grid-row: span 2; font-weight: 900; color: var(--wine); font-size: 1.25rem; text-align: center; padding-top: 2px; }
+.mtqt { font-weight: 500; font-size: 1.05rem; }
+.mtrow textarea { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 1.12rem; line-height: 1.6; padding: 8px 12px; border: 1.5px solid #cdb27a; border-radius: 8px; background: #fffef9; resize: vertical; min-height: 48px; color: var(--ink); }
+.mtrow textarea:focus { outline: 3px solid var(--gold); border-color: var(--wine); }
+.mtsaved { font-family: Rubik, Arial, sans-serif; font-size: .85rem; color: #4d6b3a; }
+.mtfolder { margin: 20px clamp(12px, 3vw, 26px) 0; background: var(--parch); border-radius: 12px; padding: 10px 16px; border: 1px solid #c8ab6c; }
+.mtfolder summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; min-height: 40px; display: flex; align-items: center; }
+.mtfolder iframe { width: 100%; height: 420px; border: 1px solid #d8c18c; border-radius: 8px; background: #fff; }
+.mtfoot { text-align: center; color: #e9d7aa; font-family: Rubik, Arial, sans-serif; font-size: .85rem; margin: 16px 0 0; }
+.mted { background: var(--parch); margin: 20px clamp(12px, 3vw, 26px) 0; border-radius: 14px; padding: 18px; }
+.mted .field input, .mted .field select, .mted .field textarea { max-width: none; width: 100%; box-sizing: border-box; }
+.mtedit { border: 1px solid #c8ab6c; border-radius: 12px; padding: 10px 14px; margin: 14px 0; background: #fffaf0; }
+.mtedit legend { font-weight: 700; color: var(--wine); padding: 0 6px; }
+.mtgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+.mtgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mtrowx { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.mtrowx .sp { flex: 1; }
+.mtn { flex: 1 1 14em; max-width: 22em; }
+.mted .field select, .mted .field textarea, .mted .field input { font-size: 1rem; min-height: 44px; }
+.mted .field textarea { line-height: 1.6; }
+.mtrev summary { cursor: pointer; padding: 6px 0; }
+@media (max-width: 640px) { .mtgrid { grid-template-columns: 1fr; } .mtbody { padding: 14px; } .mtbody h2 { font-size: 1.3rem; } .mtspine { flex-basis: 10px; } }
+@media (prefers-reduced-motion: reduce) { .mtbtn { transition: none; } }
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2675,12 +2732,12 @@ function render(keepScroll) {
     if (SB.ro && V.view !== "stats" && V.view !== "wstats") { sbViewEnd(); return; }
   }
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
+  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, mt: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2721,6 +2778,7 @@ function render(keepScroll) {
   else if (v === "sbfb") renderSbFb();
   else if (v === "sbwait") renderSbWait();
   else if (v === "worksheets") renderWSBank();
+  else if (v === "mt") renderMT();
   else if (v === "wsdo") { if (WS.sheet && WS.pid === curId) renderWSDo(); else { V.view = "worksheets"; renderWSBank(); } }
   else if (v === "gplay") renderGPlay();
   else if (v === "library") renderLibrary();
@@ -12786,6 +12844,191 @@ function orgBind() {
       return { q: x.q.q, preT: txt, say: txt + " " + x.q.q, opts: r.opts, a: r.a, long: 1, ex: esc(x.q.x || "") };
     });
   };
+})();
+
+/* =====================================================================
+   מעלות התורה: a beit-midrash corner for Gemara lessons.
+   The admin turns it on or off and lists the lessons: a presentation
+   from Google Drive, the relevant daf (opened on Sefaria), and the
+   questions of the worksheet. Learners open the presentation, open
+   the daf, and type their answers quickly; the teacher sees them in
+   the learner's plan.
+   ===================================================================== */
+var MT = { cfg: { on: false, folder: "", items: [] }, ok: false, edit: false, open: null, show: null, draft: null, msg: "", t: null };
+var MASK = [["ברכות", "Berakhot", 64], ["שבת", "Shabbat", 157], ["עירובין", "Eruvin", 105], ["פסחים", "Pesachim", 121], ["שקלים", "Shekalim", 22], ["יומא", "Yoma", 88], ["סוכה", "Sukkah", 56], ["ביצה", "Beitzah", 40], ["ראש השנה", "Rosh_Hashanah", 35], ["תענית", "Taanit", 31], ["מגילה", "Megillah", 32], ["מועד קטן", "Moed_Katan", 29], ["חגיגה", "Chagigah", 27], ["יבמות", "Yevamot", 122], ["כתובות", "Ketubot", 112], ["נדרים", "Nedarim", 91], ["נזיר", "Nazir", 66], ["סוטה", "Sotah", 49], ["גיטין", "Gittin", 90], ["קידושין", "Kiddushin", 82], ["בבא קמא", "Bava_Kamma", 119], ["בבא מציעא", "Bava_Metzia", 119], ["בבא בתרא", "Bava_Batra", 176], ["סנהדרין", "Sanhedrin", 113], ["מכות", "Makkot", 24], ["שבועות", "Shevuot", 49], ["עבודה זרה", "Avodah_Zarah", 76], ["הוריות", "Horayot", 14], ["זבחים", "Zevachim", 120], ["מנחות", "Menachot", 110], ["חולין", "Chullin", 142], ["בכורות", "Bekhorot", 61], ["ערכין", "Arakhin", 34], ["תמורה", "Temurah", 34], ["כריתות", "Keritot", 28], ["מעילה", "Meilah", 22], ["תמיד", "Tamid", 33], ["נדה", "Niddah", 73]];
+function mtMas(n) { return MASK.filter(function (m) { return m[0] === n; })[0] || null; }
+function mtHeNum(n) {
+  n = Math.max(1, Math.min(999, n | 0)); var h = ["", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"][Math.floor(n / 100)], t = n % 100;
+  if (t === 15) return h + "טו"; if (t === 16) return h + "טז";
+  return h + ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"][Math.floor(t / 10)] + ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"][t % 10];
+}
+function mtGer(s) { return s.length > 1 ? s.slice(0, -1) + "״" + s.slice(-1) : s + "׳"; }
+function mtDafTxt(it) { var m = mtMas(it.mas); if (!m || !it.daf) return ""; return "מסכת " + m[0] + " דף " + mtGer(mtHeNum(it.daf)) + (it.am === "b" ? " עמוד ב" : " עמוד א"); }
+function mtDafUrl(it) { var m = mtMas(it.mas); if (!m || !it.daf) return ""; return "https://www.sefaria.org.il/" + m[1] + "." + Math.max(2, Math.min(m[2], it.daf | 0)) + (it.am === "b" ? "b" : "a") + "?lang=he"; }
+/* a Drive or Docs link: an address to show inside the page, and one to open */
+function mtDrive(u) {
+  u = String(u || "").trim(); if (!/^https:\/\/(docs|drive)\.google\.com\//.test(u)) return null;
+  var m = u.match(/\/presentation\/d\/([\w-]{10,})/); if (m) return { kind: "slides", embed: "https://docs.google.com/presentation/d/" + m[1] + "/embed?start=false&loop=false", open: "https://docs.google.com/presentation/d/" + m[1] + "/present" };
+  m = u.match(/\/document\/d\/([\w-]{10,})/); if (m) return { kind: "doc", embed: "https://docs.google.com/document/d/" + m[1] + "/preview", open: "https://docs.google.com/document/d/" + m[1] + "/view" };
+  m = u.match(/\/file\/d\/([\w-]{10,})/) || u.match(/[?&]id=([\w-]{10,})/); if (m && !/folders/.test(u)) return { kind: "file", embed: "https://drive.google.com/file/d/" + m[1] + "/preview", open: "https://drive.google.com/file/d/" + m[1] + "/view" };
+  m = u.match(/\/folders\/([\w-]{10,})/); if (m) return { kind: "folder", embed: "https://drive.google.com/embeddedfolderview?id=" + m[1] + "#grid", open: "https://drive.google.com/drive/folders/" + m[1] };
+  return null;
+}
+function mtAdmin() { if (ROLE === "student") return false; return (window.SB_CFG && typeof SB !== "undefined" && SB.on) ? !!SB.admin : !!ISOWN; }
+function mtNorm(c) {
+  c = c && typeof c === "object" ? c : {};
+  return { on: !!c.on, folder: String(c.folder || "").slice(0, 400), items: (Array.isArray(c.items) ? c.items : []).slice(0, 200).map(function (x) {
+    return { id: String(x.id || uid()).slice(0, 30), t: String(x.t || "").slice(0, 100), drive: String(x.drive || "").slice(0, 400), mas: String(x.mas || ""), daf: Math.max(0, Math.min(200, parseInt(x.daf, 10) || 0)), am: x.am === "b" ? "b" : "a", qs: String(x.qs || "").slice(0, 4000), n: Math.max(1, Math.min(30, parseInt(x.n, 10) || 8)) };
+  }) };
+}
+function mtLoad(cb) {
+  var done = function (v) { var was = JSON.stringify(MT.cfg); MT.cfg = mtNorm(v); MT.ok = true; if (cb) cb(); else if (was !== JSON.stringify(MT.cfg) && typeof renderHeader === "function" && V.view !== "load") { try { renderHeader(); } catch (e) {} } };
+  if (window.SB_CFG && typeof SB !== "undefined" && SB.cli) { sbCfgGet("mt").then(done, function () { if (cb) cb(); }); return; }
+  if (typeof DBX !== "undefined" && DBX) { DBX.doc("config/mt").get().then(function (d) { done(d && d.exists ? d.data() : null); }, function () { if (cb) cb(); }); return; }
+  if (cb) cb();
+}
+function mtSave(c) {
+  if (window.SB_CFG && typeof SB !== "undefined" && SB.cli) return sbCfgPut("mt", c).then(function (r) { if (r && r.error) throw r.error; });
+  if (typeof DBX !== "undefined" && DBX) return DBX.doc("config/mt").set(c);
+  return Promise.reject(new Error("no_store"));
+}
+(function () { var n = 0; (function tick() { if (MT.ok || n++ > 40) return; mtLoad(); setTimeout(tick, 1500); })(); })();
+
+/* the learner's answers */
+function mtQs(it) { var q = it.qs.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); if (q.length) return q; var a = []; for (var i = 0; i < it.n; i++) a.push(""); return a; }
+function mtAns(p, it) { p.mt = p.mt && typeof p.mt === "object" ? p.mt : {}; var r = p.mt[it.id] = p.mt[it.id] || { a: [], t: 0 }; return r; }
+
+function mtFont() { if (document.getElementById("mtfont")) return; var l = document.createElement("link"); l.id = "mtfont"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap"; document.head.appendChild(l); }
+
+function renderMT() {
+  mtFont();
+  var p = cur(), adm = mtAdmin(), C = MT.cfg, m = $("main");
+  if (!MT.ok) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">טוען…</p></div></section>'; mtLoad(renderMT); return; }
+  if (!C.on && !adm) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">המדור סגור כרגע.</p></div></section>'; return; }
+  if (MT.edit && adm) { mtEditor(); return; }
+  var fd = mtDrive(C.folder), h = '<section class="mtpage"><div class="mthall"><div class="mtarch" aria-hidden="true"></div><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">שיעורי גמרא: מצגת, הדף עצמו ודף התשובות, במקום אחד.</p>' +
+    (adm ? '<div class="mtadm"><span class="mtst ' + (C.on ? "on" : "") + '">' + (C.on ? "המדור פתוח לתלמידים" : "המדור סגור לתלמידים") + '</span><button class="mtbtn ghost" id="mtedit">ניהול השיעורים</button></div>' : '') + '</div>';
+  if (!C.items.length) h += '<div class="mtshelf"><p class="mtempty">' + (adm ? 'עוד אין שיעורים. בוחרים "ניהול השיעורים" ומוסיפים שיעור ראשון.' : 'עוד אין שיעורים במדור.') + '</p></div>';
+  else h += '<div class="mtshelf">' + C.items.map(function (it, i) {
+    var dv = mtDrive(it.drive), dt = mtDafTxt(it), du = mtDafUrl(it), a = p ? mtAns(p, it) : null, qn = mtQs(it).length, filled = a ? a.a.filter(function (x) { return x && x.trim(); }).length : 0, op = MT.open === it.id, sh = MT.show === it.id;
+    return '<article class="mtbook' + (op || sh ? " open" : "") + '"><div class="mtspine" aria-hidden="true"></div><div class="mtbody"><h2>' + esc(it.t || "שיעור") + '</h2>' + (dt ? '<p class="mtdaf">' + dt + '</p>' : '') +
+      '<div class="mtacts">' + (dv ? '<button class="mtbtn" data-mtshow="' + i + '" aria-expanded="' + sh + '">' + (sh ? "סגירת המצגת" : "פתיחת המצגת") + '</button>' : '') +
+      (du ? '<a class="mtbtn" href="' + esc(du) + '" target="_blank" rel="noopener">פתיחת הדף בספריא</a>' : '') +
+      '<button class="mtbtn gold" data-mtans="' + i + '" aria-expanded="' + op + '">' + (op ? "סגירת דף התשובות" : "כתיבת תשובות") + (a && filled ? ' <span class="mtcnt">' + filled + '/' + qn + '</span>' : '') + '</button></div>' +
+      (sh && dv ? '<div class="mtview"><iframe src="' + esc(dv.embed) + '" title="' + esc(it.t) + '" allowfullscreen loading="lazy"></iframe><p class="mtnote"><a href="' + esc(dv.open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a> · אם המצגת לא נטענת, צריך לשתף אותה בדרייב כך שכל מי שיש לו את הקישור יכול לצפות.</p></div>' : '') +
+      (op ? mtPad(p, it, i) : '') + '</div></article>';
+  }).join("") + '</div>';
+  if (fd && fd.kind === "folder") h += '<details class="mtfolder"' + (adm ? '' : '') + '><summary>כל המצגות בתיקייה</summary><iframe src="' + esc(fd.embed) + '" title="תיקיית המצגות" loading="lazy"></iframe><p class="mtnote"><a href="' + esc(fd.open) + '" target="_blank" rel="noopener">פתיחת התיקייה בדרייב</a></p></details>';
+  h += '<p class="mtfoot">הדפים נפתחים באתר ספריא, בחלון חדש.</p></section>';
+  m.innerHTML = h; mtBind();
+}
+function mtPad(p, it, i) {
+  var qs = mtQs(it), titled = !!it.qs.trim();
+  if (!p) return '<div class="mtpad"><p class="mtnote">דף התשובות נפתח במסך של תלמיד. כאן מוצגות השאלות בלבד.</p><ol class="mtq">' + qs.map(function (q, k) { return '<li>' + (q ? esc(q) : 'שאלה ' + (k + 1)) + '</li>'; }).join("") + '</ol></div>';
+  var a = mtAns(p, it);
+  return '<div class="mtpad" data-mtpad="' + i + '"><p class="mtnote">כותבים תשובה ועוברים לשאלה הבאה במקש Enter. הכול נשמר מעצמו.</p>' + qs.map(function (q, k) {
+    return '<label class="mtrow"><span class="mtqn">' + mtGer(mtHeNum(k + 1)) + '</span><span class="mtqt">' + (titled ? esc(q) : 'תשובה ' + (k + 1)) + '</span><textarea rows="2" data-mta="' + k + '" dir="rtl" maxlength="1500" aria-label="' + esc(titled ? q : "תשובה " + (k + 1)) + '">' + esc(a.a[k] || "") + '</textarea></label>';
+  }).join("") + '<div class="mtacts"><span class="mtsaved" id="mtsaved" role="status">' + (a.t ? "נשמר" : "") + '</span><button class="mtbtn ghost" id="mtprint">הדפסת התשובות</button></div></div>';
+}
+function mtBind() {
+  if ($("mtedit")) $("mtedit").addEventListener("click", function () { MT.edit = true; MT.draft = JSON.parse(JSON.stringify(MT.cfg)); MT.msg = ""; renderMT(); });
+  each("[data-mtshow]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtshow")]; MT.show = MT.show === it.id ? null : it.id; renderMT(); }); });
+  each("[data-mtans]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtans")]; MT.open = MT.open === it.id ? null : it.id; renderMT(); var f = document.querySelector("[data-mta]"); if (f) f.focus(); }); });
+  var pad = document.querySelector("[data-mtpad]"); if (!pad) return;
+  var it = MT.cfg.items[+pad.getAttribute("data-mtpad")], p = cur(); if (!p) return;
+  var fields = Array.prototype.slice.call(pad.querySelectorAll("[data-mta]"));
+  function grow(t) { t.style.height = "auto"; t.style.height = Math.min(320, t.scrollHeight + 2) + "px"; }
+  fields.forEach(function (t, k) {
+    grow(t);
+    t.addEventListener("input", function () { grow(t); var a = mtAns(p, it); a.a[k] = t.value; a.t = Date.now(); $("mtsaved").textContent = "שומר…"; clearTimeout(MT.t); MT.t = setTimeout(function () { persist(curId); $("mtsaved").textContent = "נשמר"; }, 600); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); var nx = fields[k + 1]; if (nx) nx.focus(); else t.blur(); } });
+  });
+  if ($("mtprint")) $("mtprint").addEventListener("click", function () {
+    var a = mtAns(p, it), qs = mtQs(it), titled = !!it.qs.trim();
+    var b = prHead(it.t || "שיעור", [mtDafTxt(it), p.name, fmtD(Date.now())].filter(Boolean).join(" · ")) + '<ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + esc(a.a[k] || "—").replace(/\n/g, "<br>") + '</li>'; }).join("") + '</ol>';
+    prPrint(prDoc(it.t || "תשובות", b), "תשובות");
+  });
+}
+function mtEditor() {
+  var D = MT.draft, m = $("main");
+  var h = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">ניהול מעלות התורה</h1><p class="mtsub">רק המנהל רואה את המסך הזה.</p></div><div class="mtshelf mted">' +
+    '<div class="mtrowx"><span>מוצג לתלמידים</span><button class="chip" data-mton="1" aria-pressed="' + D.on + '">פועל</button><button class="chip" data-mton="0" aria-pressed="' + !D.on + '">כבוי</button></div>' +
+    '<label class="field"><span>קישור לתיקיית המצגות בדרייב (לא חובה)</span><input id="mtfold" dir="ltr" placeholder="https://drive.google.com/drive/folders/…" value="' + esc(D.folder) + '"></label>' +
+    '<p class="mtnote">כדי שהתלמידים יוכלו לצפות, משתפים בדרייב את התיקייה ואת המצגות במצב "כל מי שיש לו את הקישור יכול לצפות".</p>' +
+    D.items.map(function (it, i) {
+      return '<fieldset class="mtedit"><legend>שיעור ' + (i + 1) + '</legend><div class="mtgrid">' +
+        '<label class="field"><span>כותרת השיעור</span><input data-mte="t" data-i="' + i + '" maxlength="100" value="' + esc(it.t) + '"></label>' +
+        '<label class="field"><span>קישור למצגת בדרייב</span><input data-mte="drive" data-i="' + i + '" dir="ltr" placeholder="https://docs.google.com/presentation/d/…" value="' + esc(it.drive) + '"></label>' +
+        '<label class="field"><span>מסכת</span><select data-mte="mas" data-i="' + i + '"><option value="">בלי דף</option>' + MASK.map(function (x) { return '<option' + (it.mas === x[0] ? ' selected' : '') + '>' + x[0] + '</option>'; }).join("") + '</select></label>' +
+        '<div class="mtgrid2"><label class="field"><span>דף</span><input data-mte="daf" data-i="' + i + '" type="number" min="2" max="200" value="' + (it.daf || "") + '"></label><label class="field"><span>עמוד</span><select data-mte="am" data-i="' + i + '"><option value="a"' + (it.am !== "b" ? " selected" : "") + '>א</option><option value="b"' + (it.am === "b" ? " selected" : "") + '>ב</option></select></label></div>' +
+        '</div><label class="field"><span>שאלות דף העבודה, שאלה בכל שורה (אם משאירים ריק, יופיעו שורות תשובה ממוספרות)</span><textarea data-mte="qs" data-i="' + i + '" rows="4" maxlength="4000">' + esc(it.qs) + '</textarea></label>' +
+        '<div class="mtrowx"><label class="field mtn"><span>מספר שורות תשובה, כשאין שאלות</span><input data-mte="n" data-i="' + i + '" type="number" min="1" max="30" value="' + it.n + '"></label><span class="sp"></span><button class="mtbtn ghost" data-mtdel="' + i + '">הסרת השיעור</button></div></fieldset>';
+    }).join("") +
+    '<div class="mtacts"><button class="mtbtn" id="mtadd">הוספת שיעור</button><span class="sp"></span><button class="mtbtn ghost" id="mtcancel">ביטול</button><button class="mtbtn gold" id="mtsave">שמירה</button></div><p class="mtnote" id="mtmsg" role="status">' + esc(MT.msg) + '</p></div></section>';
+  m.innerHTML = h;
+  function grab() {
+    D.folder = $("mtfold").value.trim();
+    each("[data-mte]", function (e) { var it = D.items[+e.getAttribute("data-i")], k = e.getAttribute("data-mte"); it[k] = (k === "daf" || k === "n") ? (parseInt(e.value, 10) || 0) : e.value; });
+  }
+  each("[data-mton]", function (b) { b.addEventListener("click", function () { grab(); D.on = b.getAttribute("data-mton") === "1"; mtEditor(); }); });
+  $("mtadd").addEventListener("click", function () { grab(); D.items.push({ id: uid(), t: "", drive: "", mas: "", daf: 0, am: "a", qs: "", n: 8 }); mtEditor(); var ins = document.querySelectorAll('[data-mte="t"]'); if (ins.length) ins[ins.length - 1].focus(); });
+  each("[data-mtdel]", function (b) { b.addEventListener("click", function () { grab(); D.items.splice(+b.getAttribute("data-mtdel"), 1); mtEditor(); }); });
+  $("mtcancel").addEventListener("click", function () { MT.edit = false; renderMT(); });
+  $("mtsave").addEventListener("click", function () {
+    grab(); var bad = [];
+    if (D.folder && !mtDrive(D.folder)) bad.push("קישור התיקייה אינו קישור של גוגל דרייב.");
+    D.items.forEach(function (it, i) { if (!it.t.trim()) bad.push("לשיעור " + (i + 1) + " חסרה כותרת."); if (it.drive && !mtDrive(it.drive)) bad.push("הקישור בשיעור " + (i + 1) + " אינו קישור של גוגל דרייב."); if (it.mas && !(it.daf >= 2)) bad.push("בשיעור " + (i + 1) + " חסר מספר דף."); });
+    if (bad.length) { $("mtmsg").textContent = bad[0]; return; }
+    var c = mtNorm(D); $("mtmsg").textContent = "שומר…";
+    mtSave(c).then(function () { MT.cfg = c; MT.edit = false; MT.msg = ""; try { renderHeader(); } catch (e) {} renderMT(); }, function () { $("mtmsg").textContent = "השמירה לא הצליחה. נסו שוב."; });
+  });
+}
+
+/* entry points: the learner's top bar, the teacher's dashboard, search, and the plan */
+(function () {
+  if (typeof renderHeader === "function") {
+    var oH = renderHeader;
+    renderHeader = function () {
+      oH.apply(this, arguments);
+      try {
+        if (ROLE !== "student" || !cur() || !MT.cfg.on) return;
+        var nav = document.querySelector("header .nav, .nav"); if (!nav || nav.querySelector("[data-mtnav]")) return;
+        var b = document.createElement("button"); b.setAttribute("data-mtnav", "1"); b.textContent = "📜 מעלות התורה"; if (V.view === "mt") b.setAttribute("aria-current", "page");
+        var sw = nav.querySelector('[data-a="switch"]'); nav.insertBefore(b, sw || null);
+        b.addEventListener("click", function () { MT.open = null; MT.show = null; go("mt"); });
+      } catch (e) {}
+    };
+  }
+  if (typeof tStu === "function") {
+    var oS = tStu;
+    tStu = function () {
+      oS.apply(this, arguments);
+      try {
+        if (!(MT.cfg.on || mtAdmin())) return;
+        var jrow = document.querySelector("#admbody section.jbox .nav-row"); if (!jrow || $("mtgo")) return;
+        var b = document.createElement("button"); b.className = "btn"; b.id = "mtgo"; b.textContent = "מעלות התורה" + (MT.cfg.on ? "" : " (סגור לתלמידים)"); jrow.appendChild(b);
+        b.addEventListener("click", function () { curId = null; MT.edit = false; go("mt"); });
+      } catch (e) {}
+    };
+  }
+  if (typeof renderPlan === "function") {
+    var oP = renderPlan;
+    renderPlan = function () {
+      var r = oP.apply(this, arguments);
+      try {
+        var p = cur(); if (!p || !p.mt) return r;
+        var rows = MT.cfg.items.filter(function (it) { var a = p.mt[it.id]; return a && a.a && a.a.some(function (x) { return x && x.trim(); }); });
+        if (!rows.length) return r;
+        var s = document.createElement("section"); s.className = "card";
+        s.innerHTML = '<h2>מעלות התורה: התשובות של ' + esc(p.name) + '</h2>' + rows.map(function (it) {
+          var a = p.mt[it.id], qs = mtQs(it), titled = !!it.qs.trim();
+          return '<details class="mtrev"><summary><b>' + esc(it.t) + '</b> <span class="small">' + (mtDafTxt(it) ? esc(mtDafTxt(it)) + ' · ' : '') + 'עודכן ' + fmtD(a.t) + '</span></summary><ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + (a.a[k] && a.a[k].trim() ? esc(a.a[k]).replace(/\n/g, "<br>") : '<span class="small">לא נכתבה תשובה</span>') + '</li>'; }).join("") + '</ol></details>';
+        }).join("");
+        var m = $("main"); m.appendChild(s);
+      } catch (e) {}
+      return r;
+    };
+  }
 })();
 
 /* plan: the role's ready goals and one-tap tasks sit inside the goal and task forms */
