@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cgbox:has(.chov) { position: relative; }
+<!doctype html><html lang="he" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cgbox:has(.chov) { position: relative; }
 .chov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; padding: 12px; background: rgba(10, 20, 50, .35); border-radius: inherit; overflow: auto; }
 .chov .chticket { width: min(100%, 440px); margin: auto 0 0; }
 .chov .nav-row { margin-bottom: auto; }
@@ -2059,7 +2059,7 @@ tr.attout td { color: var(--ink2); }
 <main id="main" class="page"></main>
 <footer class="site-foot" id="sitefoot"><p>© כל הזכויות שמורות ליצחק זלוטניק · <span dir="ltr">053-7338267</span> · <span dir="ltr">yz28092000@gmail.com</span></p></footer>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 
 <script>
 /* ---------- content ---------- */
@@ -9693,7 +9693,7 @@ var WSH2C = null;
 function wsLoadH2C() {
   if (window.html2canvas) return Promise.resolve();
   if (WSH2C) return WSH2C;
-  WSH2C = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; s.onload = function () { window.html2canvas ? res() : rej(); }; s.onerror = rej; document.head.appendChild(s); });
+  WSH2C = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"; s.integrity = "sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"; s.crossOrigin = "anonymous"; s.onload = function () { window.html2canvas ? res() : rej(); }; s.onerror = rej; document.head.appendChild(s); });
   WSH2C.catch(function () { WSH2C = null; });
   return WSH2C;
 }
