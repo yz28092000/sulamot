@@ -12756,6 +12756,8 @@ function orgBind() {
 var SB = { on: false, cli: null, user: null, admin: false, ro: false, last: {}, q: {}, t: null, busy: false, st: "ok", mode: "welcome", msg: "", ok: "", prev: null, adm: null };
 var SBMAP = /^(kx-profiles-v2|kx-class-[^#]+)$/, SBSYNC = /^(kx-|slm_teachers$|slm_asm|slm_stu$)/;
 var LSO = { get: Storage.prototype.getItem, set: Storage.prototype.setItem, rm: Storage.prototype.removeItem };
+/* a new password: at least 8 characters, with letters and digits */
+function sbPwBad(pw) { if (pw.length < 8) return "הסיסמה צריכה להכיל לפחות 8 תווים."; if (!/\d/.test(pw) || !/[^\d\s]/.test(pw)) return "הסיסמה צריכה לכלול גם אותיות וגם ספרות."; return ""; }
 function sbIsLS(s) { try { return s === window.localStorage; } catch (e) { return false; } }
 function sbHook() {
   Storage.prototype.setItem = function (k, v) { LSO.set.call(this, k, v); if (SB.on && !SB.ro && sbIsLS(this) && SBSYNC.test(k)) sbDirty(k); };
@@ -12850,7 +12852,7 @@ function sbAuthErr(e) {
   if (/Invalid login credentials/i.test(m)) return "האימייל או הסיסמה לא נכונים.";
   if (/Email not confirmed/i.test(m)) return "צריך קודם לאשר את כתובת המייל: לוחצים על הקישור שנשלח אליכם במייל, ואז נכנסים.";
   if (/already registered|already been registered/i.test(m)) return "כבר יש חשבון עם המייל הזה. נכנסים איתו, או בוחרים ׳שכחתי סיסמה׳.";
-  if (/at least 6|Password should be/i.test(m)) return "הסיסמה צריכה להכיל לפחות 6 תווים.";
+  if (/at least|Password should be|weak/i.test(m)) return "הסיסמה צריכה להכיל לפחות 8 תווים, ובהם אותיות וספרות.";
   if (/rate limit|too many/i.test(m)) return "יותר מדי ניסיונות. מחכים כמה דקות ומנסים שוב.";
   if (/Failed to fetch|NetworkError|network/i.test(m)) return "אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.";
   return "משהו השתבש: " + m;
@@ -12871,7 +12873,7 @@ function renderSbAuth() {
   var f = '';
   if (md === "up") f += '<label class="field"><span>שם מלא</span><input id="sbn" autocomplete="name" required maxlength="80"></label>';
   if (md !== "reset") f += '<label class="field"><span>אימייל</span><input id="sbe" type="email" dir="ltr" autocomplete="email" required></label>';
-  if (md !== "forgot" && md !== "up") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="6"></label>';
+  if (md !== "forgot" && md !== "up") f += '<label class="field"><span>' + (md === "reset" ? "סיסמה חדשה" : "סיסמה") + '</span><input id="sbp" type="password" autocomplete="' + (md === "in" ? "current-password" : "new-password") + '" required minlength="' + (md === "in" ? 6 : 8) + '"></label>';
   if (md === "reset") f += '<label class="field"><span>הסיסמה שוב</span><input id="sbp2" type="password" autocomplete="new-password" required></label>';
   if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
@@ -12894,7 +12896,8 @@ function renderSbAuth() {
     function bad(m) { SB.msg = m; SB.ok = ""; $("sbmsg").innerHTML = '<span class="sberr">' + esc(m) + '</span>'; }
     if (md !== "reset" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return bad("כותבים כתובת מייל תקינה.");
     if (md === "up" && !nm) return bad("כותבים שם מלא.");
-    if (md !== "forgot" && md !== "up" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
+    if (md === "in" && pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
+    if (md === "reset" && sbPwBad(pw)) return bad(sbPwBad(pw));
     if (md === "reset" && pw !== pw2) return bad("שתי הסיסמאות לא זהות.");
     if (md === "up" && !($("sbagr") && $("sbagr").checked)) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbgo"); btn.disabled = true; $("sbmsg").textContent = "רגע…";
@@ -14355,7 +14358,7 @@ function renderSbJoin() {
     '<form id="sbjf" novalidate><label class="field"><span>שם מלא</span><input id="sbjn" autocomplete="name" maxlength="80" required value="' + esc(J.name || "") + '"></label>' +
     '<label class="field"><span>אימייל</span><input id="sbje" type="email" dir="ltr" autocomplete="username" readonly value="' + esc(J.email || "") + '"></label>' +
     '<label class="field"><span>התפקיד שלי</span><select id="sbjj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '"' + (J.job === j ? ' selected' : '') + '>' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>' +
-    '<label class="field"><span>סיסמה</span><input id="sbjp" type="password" autocomplete="new-password" minlength="6" required></label><label class="field"><span>הסיסמה שוב</span><input id="sbjp2" type="password" autocomplete="new-password" required></label>' +
+    '<label class="field"><span>סיסמה</span><input id="sbjp" type="password" autocomplete="new-password" minlength="8" required></label><p class="small">לפחות 8 תווים, עם אותיות וספרות.</p><label class="field"><span>הסיסמה שוב</span><input id="sbjp2" type="password" autocomplete="new-password" required></label>' +
     '<label class="sbagree"><input type="checkbox" id="sbjagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>' +
     '<p class="sbmsg" id="sbjmsg" role="status"></p><div class="nav-row"><button class="btn primary lg" type="submit" id="sbjgo">יצירת החשבון וכניסה</button></div></form></section>';
   try { $("sbjj").focus(); } catch (e) {}
@@ -14365,7 +14368,7 @@ function renderSbJoin() {
     function bad(t) { m.innerHTML = '<span class="sberr">' + esc(t) + '</span>'; }
     if (!nm) return bad("כותבים שם מלא.");
     if (!JOBS[jb]) return bad("בוחרים תפקיד.");
-    if (pw.length < 6) return bad("הסיסמה צריכה להכיל לפחות 6 תווים.");
+    if (sbPwBad(pw)) return bad(sbPwBad(pw));
     if (pw !== $("sbjp2").value) return bad("שתי הסיסמאות לא זהות.");
     if (!$("sbjagr").checked) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbjgo"); btn.disabled = true; m.textContent = "יוצר את החשבון…"; J.name = nm; J.job = jb;
@@ -14488,7 +14491,7 @@ function sbMeName(n) {
 }
 function sbMeSecurityHTML() {
   if (sbGoogle()) return '<p class="small">נכנסת עם חשבון Google, ולכן הסיסמה מנוהלת שם.</p>';
-  return '<form id="mepw" class="plform" novalidate><div class="plrow"><label class="field"><span>הסיסמה הנוכחית</span><input id="mepo" type="password" autocomplete="current-password"></label><label class="field"><span>סיסמה חדשה</span><input id="mepn" type="password" autocomplete="new-password" minlength="6"></label><label class="field"><span>הסיסמה החדשה שוב</span><input id="mepn2" type="password" autocomplete="new-password"></label></div><div class="nav-row"><button class="btn" type="submit" id="mepgo">החלפת הסיסמה</button></div><p class="small" id="mepm" role="status"></p></form><p class="small">ההודעות המוצפנות ממשיכות להיפתח גם עם הסיסמה החדשה.</p>';
+  return '<form id="mepw" class="plform" novalidate><div class="plrow"><label class="field"><span>הסיסמה הנוכחית</span><input id="mepo" type="password" autocomplete="current-password"></label><label class="field"><span>סיסמה חדשה</span><input id="mepn" type="password" autocomplete="new-password" minlength="8" placeholder="8 תווים לפחות, אותיות וספרות"></label><label class="field"><span>הסיסמה החדשה שוב</span><input id="mepn2" type="password" autocomplete="new-password"></label></div><div class="nav-row"><button class="btn" type="submit" id="mepgo">החלפת הסיסמה</button></div><p class="small" id="mepm" role="status"></p></form><p class="small">ההודעות המוצפנות ממשיכות להיפתח גם עם הסיסמה החדשה.</p>';
 }
 function sbMeDeleteHTML() {
   var u = SB.user || {};
@@ -14504,7 +14507,7 @@ function sbMeBind() {
   if ($("mepw")) $("mepw").addEventListener("submit", function (e) {
     e.preventDefault(); var o = $("mepo").value, n = $("mepn").value, m = $("mepm");
     if (!o) { m.textContent = "כותבים את הסיסמה הנוכחית."; return; }
-    if (n.length < 6) { m.textContent = "הסיסמה החדשה צריכה להכיל לפחות 6 תווים."; return; }
+    if (sbPwBad(n)) { m.textContent = sbPwBad(n); return; }
     if (n !== $("mepn2").value) { m.textContent = "שתי הסיסמאות החדשות לא זהות."; return; }
     $("mepgo").disabled = true; m.textContent = "בודק…";
     SB.cli.auth.signInWithPassword({ email: u.email, password: o }).then(function (r) {

@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   try {
     const b = await req.json();
     const token = String(b.token || ""), name = String(b.name || "").trim(), job = String(b.job || ""), password = String(b.password || "");
-    if (token.length < 40 || !name || name.length > 80 || !JOBS.includes(job) || password.length < 6 || password.length > 72) return out({ error: "bad_input" });
+    if (token.length < 40 || !name || name.length > 80 || !JOBS.includes(job) || password.length < 8 || !/\d/.test(password) || !/[^\d\s]/.test(password) || password.length > 72) return out({ error: "bad_input" });
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
     const { data: rq } = await admin.from("join_requests").select("id,email,approved_at").eq("token", token).eq("status", "approved").maybeSingle();
     if (!rq || !rq.approved_at || Date.now() - new Date(rq.approved_at).getTime() > 30 * 864e5) return out({ error: "bad_token" });
