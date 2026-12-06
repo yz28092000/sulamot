@@ -366,6 +366,7 @@ svg.ic.fill { fill: currentColor; stroke: none; }
 .prow .go:hover b { text-decoration: underline; }
 .field { display: grid; gap: 6px; font-weight: 500; }
 .field input { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-height: 52px; width: 100%; }
+.field select { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-height: 52px; width: 100%; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(19em, 1fr)); gap: 20px; align-items: start; }
 
 /* library */
@@ -14069,6 +14070,8 @@ function sbAnnAuto() {
 }
 function sbAnnInject() {
   if (!window.SB_CFG || SB.ro || !SBA_VIEWS[V.view]) return;
+  /* registration, sign-in and password forms open clean, without announcements */
+  if (V.view === "sbauth" && SB.mode && SB.mode !== "welcome") return;
   var m = $("main"); if (!m || m.querySelector(".sbann-wrap")) return;
   var ticker = (V.view === "sbauth" || V.view === "tdash" || V.view === "library" || V.view === "picker" || V.view === "wpick" || V.view === "sbwait") && !m.querySelector("#hmsgs") ? homeMsgsHTML() : "";
   var h = ticker + sbAnnHTML(); if (!h) return;
@@ -14651,7 +14654,7 @@ function renderSbJoin() {
     SB.cli.rpc("join_info", { p_token: SB.joinTok }).then(function (r) {
       var x = r && !r.error && r.data && r.data[0];
       if (x) { J.st = "form"; J.name = x.name; J.email = x.email; } else J.st = "bad";
-      renderSbJoin();
+      renderSbJoin(); window.scrollTo(0, 0);
     }, function () { J.st = "bad"; renderSbJoin(); });
     return;
   }
