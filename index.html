@@ -361,6 +361,17 @@ body.stupv .sbbar { display: none !important; }
 .simlink { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .simlink > div { flex: 1; min-width: 14em; } .simlink h2 { margin: 0; }
 .simlic svg { width: 64px; height: 64px; background: #0f8a7a; border-radius: 16px; padding: 6px; }
 /* SIMCSS-END */
+/* VBCSS */
+.vbt { margin: 10px auto; border-collapse: separate; border-spacing: 0 6px; width: min(30em, 100%); font-size: 1.35rem; }
+.vbt th { width: 5.5em; text-align: start; padding: 6px 12px; background: var(--accent-soft, #eef); border-radius: 0 12px 12px 0; font-weight: 700; }
+.vbt td { padding: 4px 10px; background: var(--surface, #fff); border-radius: 12px 0 0 12px; }
+.vbt .vbin { width: 100%; font: inherit; padding: 6px 10px; border: 2px solid var(--line, #ccc); border-radius: 10px; background: #fff; }
+.vbt .vbin:focus { outline: 3px solid var(--accent, #6a3fb5); outline-offset: 1px; }
+.vbgiven { color: var(--ink2, #555); }
+.vbres { display: block; padding: 4px 10px; border-radius: 10px; font-weight: 700; }
+.vbres.ok { background: #dff6e6; color: #146c3a; } .vbres.ok::before { content: "✓ "; }
+.vbres.no { background: #ffe5e2; color: #9b2c22; } .vbres.no::before { content: "✗ "; } .vbres small { font-size: .85em; color: #146c3a; font-weight: 800; }
+/* VBCSS-END */
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4790,7 +4801,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { if (GM.id === "rq") rqEnd(); else gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -4809,11 +4820,13 @@ function gmIntro() {
   }
   if (GM.id === "rq") opts += rqOptsHTML();
   if (GM.id === "sim") opts += simOptsHTML();
+  if (GM.id === "vtab") opts += vbTabOpts();
   if (g.act && !g.lv) opts += '<div class="row gspdrow"><span>מהירות המשחק</span>' + GSPD.map(function (x, k) { return '<button class="chip" data-gsp="' + k + '" aria-pressed="' + (gmSpdK() === k) + '">' + x[1] + '</button>'; }).join("") + '</div>';
   $("main").innerHTML = gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + g.col + '"><div class="hud"><div class="hmas" aria-hidden="true">' + owlSvg("cheer") + '</div><div class="hbub">' + esc(g.hello) + '</div></div><div class="gpanel gintro"><div class="gintroart" aria-hidden="true">' + (GART[GM.id] || "") + '</div><h2>' + g.n + '</h2><p>' + g.d + '</p>' + gmSchedHTML(GM.id) + opts + '<div class="nav-row"><button class="btn primary lg" id="gstart">' + IC.play + (g.lv ? "לשלב " + (GM.ex.lv + 1) : "יוצאים לדרך!") + '</button></div></div></section>';
   gmBind();
   if (GM.id === "rq") rqOptsBind();
   if (GM.id === "sim") simOptsBind();
+  if (GM.id === "vtab") vbTabBind();
   each("[data-wpm]", function (b) { b.addEventListener("click", function () { GM.ex.wpm = parseInt(b.getAttribute("data-wpm"), 10); gmIntro(); }); });
   each("[data-sp]", function (b) { b.addEventListener("click", function () { GM.ex.sp = parseFloat(b.getAttribute("data-sp")); gmIntro(); }); });
   each("[data-lv]", function (b) { b.addEventListener("click", function () { GM.ex.lv = parseInt(b.getAttribute("data-lv"), 10); snd("tick"); gmIntro(); }); });
@@ -9034,6 +9047,173 @@ GART.soccer = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 
 
+
+
+
+/* ===== VB-BEGIN: פעלים ודקדוק (verbs, tense, person, gender, number) ===== */
+/* regular verbs (פָּעַל, שלמים): root, future vowel (o: יכתוב, a: ילמד), the rest of a sentence */
+var VBL = [
+  ["כתב", "o", "מכתב לסבא"], ["שמר", "o", "על אח קטן"], ["סגר", "o", "את הדלת"], ["גמר", "o", "את שיעורי הבית"], ["זכר", "o", "את כל המילים"],
+  ["שבר", "o", "כוס בטעות"], ["רקד", "o", "בחתונה"], ["בדק", "o", "את התשובות"], ["מכר", "o", "פירות בשוק"], ["קשר", "o", "את השרוכים"],
+  ["למד", "a", "פרק חדש"], ["לבש", "a", "מעיל חם"], ["פתח", "a", "את החלון"], ["שמע", "a", "סיפור יפה"]
+];
+function vbForms(v) {
+  var r = v[0], a = r[0], b = r[1], c = r[2], o = v[1] === "o", st = o ? a + b + "ו" + c : r;
+  return {
+    root: r, obj: v[2], inf: "ל" + a + b + "ו" + c,
+    past: { "1s": r + "תי", "2ms": r + "ת", "2fs": r + "ת", "3ms": r, "3fs": r + "ה", "1p": r + "נו", "2mp": r + "תם", "2fp": r + "תן", "3p": r + "ו" },
+    pres: { ms: a + "ו" + b + c, fs: a + "ו" + b + c + "ת", mp: a + "ו" + b + c + "ים", fp: a + "ו" + b + c + "ות" },
+    fut: { "1s": "א" + st, "2ms": "ת" + st, "2fs": "ת" + r + "י", "3ms": "י" + st, "3fs": "ת" + st, "1p": "נ" + st, "2mp": "ת" + r + "ו", "3mp": "י" + r + "ו" }
+  };
+}
+/* who does it: the key for each tense (null when the form is not taught here) */
+var VBS = [
+  { s: "אני", g: "", past: "1s", pres: null, fut: "1s" }, { s: "אתה", g: "זכר יחיד", past: "2ms", pres: "ms", fut: "2ms" }, { s: "את", g: "נקבה יחידה", past: "2fs", pres: "fs", fut: "2fs" },
+  { s: "הוא", g: "זכר יחיד", past: "3ms", pres: "ms", fut: "3ms" }, { s: "היא", g: "נקבה יחידה", past: "3fs", pres: "fs", fut: "3fs" }, { s: "אנחנו", g: "", past: "1p", pres: null, fut: "1p" },
+  { s: "אתם", g: "זכר רבים", past: "2mp", pres: "mp", fut: "2mp" }, { s: "אתן", g: "נקבה רבות", past: "2fp", pres: "fp", fut: null },
+  { s: "הם", g: "זכר רבים", past: "3p", pres: "mp", fut: "3mp" }, { s: "הן", g: "נקבה רבות", past: "3p", pres: "fp", fut: null },
+  { s: "דני", g: "זכר יחיד", past: "3ms", pres: "ms", fut: "3ms" }, { s: "שרה", g: "נקבה יחידה", past: "3fs", pres: "fs", fut: "3fs" },
+  { s: "הילדים", g: "זכר רבים", past: "3p", pres: "mp", fut: "3mp" }, { s: "הבנות", g: "נקבה רבות", past: "3p", pres: "fp", fut: null }
+];
+var VBT = { past: { n: "עבר", w: ["אתמול", "בשבוע שעבר", "לפני שעה"] }, pres: { n: "הווה", w: ["עכשיו", "כרגע", "בכל בוקר"] }, fut: { n: "עתיד", w: ["מחר", "בשבוע הבא", "בעוד שעה"] } };
+var VBTK = ["past", "pres", "fut"];
+function vbForm(F, subj, t) { var k = subj[t]; return k ? F[t][k] : null; }
+/* a sentence with a blank for the verb: returns everything a question needs */
+function vbSent(opt) {
+  opt = opt || {};
+  for (var guard = 0; guard < 60; guard++) {
+    var v = gpick(VBL), F = vbForms(v), t = opt.t || gpick(VBTK), subj = gpick(VBS.filter(function (x) { return x[t]; }));
+    var form = vbForm(F, subj, t); if (!form) continue;
+    var tw = gpick(VBT[t].w);
+    return { v: v, F: F, t: t, subj: subj, form: form, tw: tw, sent: tw + " " + subj.s + " ___ " + F.obj + ".", full: tw + " " + subj.s + " " + form + " " + F.obj + "." };
+  }
+}
+function vbUniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+
+/* ---------- nouns: singular, plural, gender ---------- */
+var NOUNS = [["ילד", "ילדים", "m"], ["ילדה", "ילדות", "f"], ["ספר", "ספרים", "m"], ["מחברת", "מחברות", "f"], ["שולחן", "שולחנות", "m"], ["עיפרון", "עפרונות", "m"], ["כיסא", "כיסאות", "m"], ["חלון", "חלונות", "m"], ["בית", "בתים", "m"], ["עיר", "ערים", "f"], ["יום", "ימים", "m"], ["לילה", "לילות", "m"], ["ציפור", "ציפורים", "f"], ["אבן", "אבנים", "f"], ["תיק", "תיקים", "m"], ["כדור", "כדורים", "m"], ["עץ", "עצים", "m"], ["פרח", "פרחים", "m"], ["דלת", "דלתות", "f"], ["מילה", "מילים", "f"], ["שנה", "שנים", "f"], ["תלמיד", "תלמידים", "m"], ["חבר", "חברים", "m"], ["סוס", "סוסים", "m"], ["דג", "דגים", "m"], ["ביצה", "ביצים", "f"], ["שבוע", "שבועות", "m"], ["מקום", "מקומות", "m"], ["כלב", "כלבים", "m"], ["גינה", "גינות", "f"], ["תמונה", "תמונות", "f"], ["ארון", "ארונות", "m"], ["רחוב", "רחובות", "m"], ["שיר", "שירים", "m"], ["עוגה", "עוגות", "f"], ["כוס", "כוסות", "f"], ["רגל", "רגליים", "f"], ["עין", "עיניים", "f"], ["אוזן", "אוזניים", "f"], ["חדר", "חדרים", "m"]];
+var NIRR = ["שולחן", "עיפרון", "כיסא", "חלון", "בית", "עיר", "יום", "לילה", "ציפור", "אבן", "מילה", "שנה", "ביצה", "שבוע", "מקום", "ארון", "רחוב", "כוס", "רגל", "עין", "אוזן"];
+var ADJ4 = [["גדול", "גדולה", "גדולים", "גדולות"], ["קטן", "קטנה", "קטנים", "קטנות"], ["חדש", "חדשה", "חדשים", "חדשות"], ["ישן", "ישנה", "ישנים", "ישנות"], ["ארוך", "ארוכה", "ארוכים", "ארוכות"], ["חזק", "חזקה", "חזקים", "חזקות"]];
+var HFINR = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+function nWrongPl(n) {
+  var s = n[0], base = n[2] === "f" ? s.replace(/[הת]$/, "") : s.replace(/ה$/, ""), last = base.slice(-1); if (HFINR[last]) base = base.slice(0, -1) + HFINR[last];
+  var b2 = s.slice(-1) && HFINR[s.slice(-1)] ? s.slice(0, -1) + HFINR[s.slice(-1)] : s;
+  return vbUniq([base + "ים", base + "ות", b2 + "ים", b2 + "ות", s]).filter(function (x) { return x !== n[1]; });
+}
+function nCount(n) { return n[2] === "f" ? ["אחת", "שלוש"] : ["אחד", "שלושה"]; }
+
+/* ---------- question makers (used by the games, the race and the worksheets) ---------- */
+var VBQ = {
+  tenseFill: function () { var x = vbSent(), forms = vbUniq(VBTK.map(function (t) { return vbForm(x.F, x.subj, t) || x.F[t][t === "pres" ? "ms" : "3ms"]; })); if (forms.length < 3) return VBQ.tenseFill(); return { q: "איזו מילה מתאימה לזמן במשפט?", sent: x.sent, ok: x.form, wrong: forms.filter(function (f) { return f !== x.form; }), hint: x.tw, ex: "המילה <b>" + x.tw + "</b> אומרת שזה " + VBT[x.t].n + ", ולכן: <b>" + x.full + "</b>", say: x.full }; },
+  tenseName: function () { var x = vbSent(); return { q: "באיזה זמן?", big: x.subj.s + " " + x.form, ok: VBT[x.t].n, wrong: VBTK.filter(function (t) { return t !== x.t; }).map(function (t) { return VBT[t].n; }), keep: 1, ex: "<b>" + x.subj.s + " " + x.form + "</b> זה " + VBT[x.t].n + ". אפשר לומר: " + x.full, say: x.subj.s + " " + x.form }; },
+  change: function () {
+    var x = vbSent({ t: gpick(["past", "fut"]) }), to = x.t === "past" ? "fut" : "past", y = vbForm(x.F, x.subj, to); if (!y) return VBQ.change();
+    var tw = gpick(VBT[to].w), wrong = vbUniq([x.form, x.F.pres[x.subj.pres || "ms"], vbForm(x.F, VBS[3], to), vbForm(x.F, VBS[8], to)]).filter(function (f) { return f !== y; });
+    return { q: "משנים את הזמן: מה כותבים במקום החסר?", pre: x.full, sent: tw + " " + x.subj.s + " ___ " + x.F.obj + ".", ok: y, wrong: wrong, hint: tw, ex: "<b>" + tw + "</b> זה " + VBT[to].n + ": " + tw + " " + x.subj.s + " <b>" + y + "</b> " + x.F.obj + ".", say: tw + " " + x.subj.s + " " + y + " " + x.F.obj };
+  },
+  person: function () {
+    var x = vbSent(), others = vbUniq(VBS.map(function (s) { return vbForm(x.F, s, x.t); })).filter(function (f) { return f !== x.form; });
+    return { q: "מי עושה? בוחרים את הצורה שמתאימה.", sent: x.sent, ok: x.form, wrong: shuffle(others).slice(0, 3), hint: x.subj.s, ex: "<b>" + x.subj.s + "</b>" + (x.subj.g ? " (" + x.subj.g + ")" : "") + ", ולכן: <b>" + x.full + "</b>", say: x.full };
+  },
+  pronoun: function () {
+    for (var g = 0; g < 40; g++) {
+      var v = gpick(VBL), F = vbForms(v), t = gpick(VBTK), f = gpick(vbUniq(Object.keys(F[t]).map(function (k) { return F[t][k]; })));
+      var fit = VBS.slice(0, 10).filter(function (s) { return vbForm(F, s, t) === f; }), no = VBS.slice(0, 10).filter(function (s) { return vbForm(F, s, t) && vbForm(F, s, t) !== f; });
+      if (!fit.length || no.length < 3) continue;
+      var ok = gpick(fit);
+      return { q: "מי אומר את זה? בוחרים את המילה שמתאימה.", big: f + " " + F.obj, ok: ok.s, wrong: shuffle(no.map(function (s) { return s.s; })).slice(0, 3), ex: "<b>" + ok.s + " " + f + "</b>" + (fit.length > 1 ? " (גם: " + fit.filter(function (s) { return s !== ok; }).map(function (s) { return s.s; }).join(", ") + ")" : "") + ".", say: f };
+    }
+  },
+  gender: function () {
+    var v = gpick(VBL), F = vbForms(v), k = gpick(["ms", "fs", "mp", "fp"]), nm = { ms: "זכר יחיד", fs: "נקבה יחידה", mp: "זכר רבים", fp: "נקבה רבות" };
+    return { q: "זכר או נקבה? יחיד או רבים?", big: F.pres[k], ok: nm[k], wrong: Object.keys(nm).filter(function (x) { return x !== k; }).map(function (x) { return nm[x]; }), keep: 1, ex: "<b>" + F.pres[k] + "</b>: " + { ms: "הוא " + F.pres.ms, fs: "היא " + F.pres.fs, mp: "הם " + F.pres.mp, fp: "הן " + F.pres.fp }[k] + ". סימן: ־ת בסוף = נקבה, ־ים = זכר רבים, ־ות = נקבה רבות.", say: F.pres[k] };
+  },
+  plural: function () { var n = gpick(NOUNS), c = nCount(n); return { q: "אחד והרבה: מה כותבים?", sent: n[0] + " " + c[0] + ", " + c[1] + " ___.", ok: n[1], wrong: shuffle(nWrongPl(n)).slice(0, 3), hint: c[1], ex: "<b>" + n[0] + " ← " + n[1] + "</b>" + (NIRR.indexOf(n[0]) >= 0 ? ". זו מילה מיוחדת, כדאי לזכור אותה." : "."), say: c[1] + " " + n[1] }; },
+  single: function () { var n = gpick(NOUNS), oth = shuffle(NOUNS.filter(function (x) { return x !== n && x[0][0] === n[0][0]; }).concat(shuffle(NOUNS).slice(0, 4))).map(function (x) { return x[0]; }).filter(function (x) { return x !== n[0]; }); return { q: "מה המילה ביחיד?", big: n[1], ok: n[0], wrong: vbUniq(oth).slice(0, 3), ex: "<b>" + n[1] + " ← " + n[0] + "</b>.", say: n[1] }; },
+  adj: function () {
+    var n = gpick(NOUNS), a = gpick(ADJ4), pl = Math.random() < 0.45, w = "ה" + (pl ? n[1] : n[0]), k = (n[2] === "f" ? 1 : 0) + (pl ? 2 : 0), nm = ["זכר יחיד", "נקבה יחידה", "זכר רבים", "נקבה רבות"];
+    return { q: "איזו מילה מתאימה?", sent: w + " ה___.", ok: a[k], wrong: a.filter(function (x, i) { return i !== k; }), ex: "<b>" + w + "</b> " + nm[k] + ", ולכן <b>" + w + " ה" + a[k] + "</b>." + (pl && NIRR.indexOf(n[0]) >= 0 ? " שימו לב: הסיום של המילה מטעה, אבל היא " + (n[2] === "f" ? "נקבה" : "זכר") + "." : ""), say: w + " ה" + a[k] };
+  },
+  ngender: function () { var n = gpick(NOUNS.filter(function (x) { return NIRR.indexOf(x[0]) >= 0 || Math.random() < 0.3; })), c = nCount(n); return { q: "זכר או נקבה?", big: n[0], ok: n[2] === "f" ? "נקבה" : "זכר", wrong: [n[2] === "f" ? "זכר" : "נקבה"], keep: 1, ex: "אומרים <b>" + n[0] + " " + c[0] + "</b>, ולכן " + (n[2] === "f" ? "נקבה" : "זכר") + ".", say: n[0] }; }
+};
+/* to a gmQ item */
+function vbItem(kind) {
+  var x = VBQ[kind](), opts = shuffle([x.ok].concat(x.wrong));
+  var it = { q: x.q, opts: opts, a: opts.indexOf(x.ok), ex: x.ex, say: x.sent ? x.sent.replace("___", "…") : (x.big || ""), hint: x.hint ? "שימו לב למילה <b>" + esc(x.hint) + "</b> במשפט." : "", long: opts.some(function (o) { return o.length > 9; }) ? 1 : 0 };
+  if (x.sent) it.preC = (x.pre ? x.pre + "  ←  " : "") + x.sent;
+  if (x.big) it.big = '<span class="gqw">' + esc(x.big) + '</span>';
+  return it;
+}
+function vbMake(kinds, n) { var out = []; for (var i = 0; i < n; i++) out.push(vbItem(kinds[i % kinds.length])); GM.items = shuffle(out); GM.n = GM.items.length; }
+
+/* ---------- games ---------- */
+GDOM.gr = "פעלים ודקדוק"; GDSEC.gr = "both";
+if (GDORD.read.indexOf("gr") < 0) GDORD.read.splice(GDORD.read.indexOf("spell"), 0, "gr");
+if (GDORD.write.indexOf("gr") < 0) GDORD.write.splice(1, 0, "gr");
+if (GAMES.gram) GAMES.gram.dom = "gr";
+function vbArt(a, b, big, sm) { return '<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="' + a + '"/><text x="24" y="' + (sm ? 26 : 32) + '" text-anchor="middle" font-size="' + (sm ? 12 : 18) + '" font-weight="800" fill="#fff">' + big + '</text>' + (sm ? '<text x="24" y="40" text-anchor="middle" font-size="7" font-weight="700" fill="' + b + '" fill-opacity=".92">' + sm + '</text>' : '') + '</svg>'; }
+GAMES.vtime = { dom: "gr", n: "מכונת הזמן", d: "אתמול, עכשיו או מחר? בוחרים את צורת הפועל שמתאימה לזמן, ומשנים משפט מעבר לעתיד.", hello: "המילה ׳אתמול׳ או ׳מחר׳ מגלה לנו מתי!", how: "", col: "#7a3fd1" };
+GAMES.vwho = { dom: "gr", n: "מי עושה את הפעולה?", d: "אני, אתה, את, הוא, היא, אנחנו, הם: מתאימים את הפועל למי שעושה, בזכר ובנקבה, ביחיד וברבים.", hello: "מי עושה? לפי זה בוחרים את הצורה.", how: "", col: "#d1407a" };
+GAMES.plur = { dom: "gr", n: "אחד ורבים", d: "ספר אחד, שלושה ספרים. מילים ביחיד וברבים, מילים מיוחדות כמו שולחנות וציפורים, ותיאורים שמתאימים בזכר ובנקבה.", hello: "אחד... שניים... הרבה!", how: "", col: "#e07a10" };
+GAMES.vtab = { dom: "gr", n: "לוח הנטיות", d: "ממלאים טבלה של פועל: אני, אתה, את, הוא, היא, אנחנו, אתם, הם, בעבר, בהווה ובעתיד.", hello: "בונים את כל המשפחה של הפועל!", how: "", col: "#2a7fc1" };
+GART.vtime = vbArt("#7a3fd1", "#fff", "מתי?", "אתמול · מחר"); GART.vwho = vbArt("#d1407a", "#fff", "מי?", "הוא · היא · הם"); GART.plur = vbArt("#e07a10", "#fff", "1 ← 3", "יחיד ורבים"); GART.vtab = vbArt("#2a7fc1", "#fff", "כתבתי", "לוח נטיות");
+if (GAMES.gram && !GART.gram) GART.gram = vbArt("#6a3fb5", "#fff", "גדול/ה", "מעבדת דקדוק");
+GSCHED.vtime = [["קוראים את המשפט ומחפשים מילת זמן: אתמול, עכשיו, מחר.", "בוחרים את צורת הפועל שמתאימה לזמן.", "לפעמים משנים משפט מעבר לעתיד, או מעתיד לעבר."], "10 שאלות", "4–6 דקות", 0];
+GSCHED.vwho = [["מחפשים במשפט מי עושה את הפעולה.", "בוחרים את צורת הפועל שמתאימה לו: זכר או נקבה, יחיד או רבים.", "לפעמים הפוך: רואים פועל ומוצאים מי אמר אותו."], "10 שאלות", "4–6 דקות", 0];
+GSCHED.plur = [["רואים מילה ביחיד וכותבים אותה ברבים, או הפוך.", "מתאימים תיאור: ילד גדול, ציפור גדולה, ציפורים גדולות.", "מגלים מילים מיוחדות שהסיום שלהן מטעה."], "10 שאלות", "4–6 דקות", 0];
+GSCHED.vtab = [["רואים פועל וזמן, למשל: לכתוב, בעבר.", "ממלאים את המשבצות הריקות בטבלה.", "לוחצים על בדיקה ורואים מה נכון."], "3 טבלאות", "5–8 דקות", 0];
+G5INIT.vtime = function () { vbMake(["tenseFill", "tenseName", "change", "tenseFill", "tenseName"], 10); };
+G5INIT.vwho = function () { vbMake(["person", "pronoun", "gender", "person", "pronoun"], 10); };
+G5INIT.plur = function () { vbMake(["plural", "single", "adj", "ngender", "plural"], 10); };
+
+/* the conjugation table */
+var VBTROWS = { past: ["אני", "אתה", "את", "הוא", "היא", "אנחנו", "אתם", "אתן", "הם"], pres: ["הוא", "היא", "הם", "הן"], fut: ["אני", "אתה", "את", "הוא", "היא", "אנחנו", "אתם", "הם"] };
+G5INIT.vtab = function () {
+  var vs = shuffle(VBL.slice()).slice(0, 3), ts = shuffle(VBTK.slice());
+  GM.ex.mode = GM.ex.mode || (SEC === "write" ? "type" : "pick");
+  GM.items = vs.map(function (v, i) {
+    var F = vbForms(v), t = ts[i], rows = VBTROWS[t].map(function (p) { var s = VBS.filter(function (x) { return x.s === p; })[0]; return { p: p, f: vbForm(F, s, t), g: false, v: "" }; });
+    var giv = t === "pres" ? [0] : [3, rows.length - 1]; giv.forEach(function (j) { rows[j].g = true; });
+    return { v: v, F: F, t: t, rows: rows, done: false };
+  });
+  GM.n = GM.items.length;
+};
+function vbTabOpts() { var m = GM.ex.mode || (SEC === "write" ? "type" : "pick"); return '<div class="row" role="group" aria-label="איך ממלאים"><span>איך ממלאים</span><button class="chip" data-vbm="type" aria-pressed="' + (m === "type") + '">מקלידים</button><button class="chip" data-vbm="pick" aria-pressed="' + (m === "pick") + '">בוחרים מרשימה</button></div>'; }
+function gmVtab() {
+  var it = GM.items[GM.i], typ = (GM.ex.mode || "type") === "type", all = vbUniq(it.rows.map(function (r) { return r.f; }));
+  var h = '<div class="gpanel gcenter gq vbtab"><p class="gqq">ממלאים את הטבלה של הפועל <b>' + it.F.inf + '</b> בזמן <b>' + VBT[it.t].n + '</b></p><p class="small">דוגמה: ' + it.rows.filter(function (r) { return r.g; }).map(function (r) { return r.p + " " + r.f; }).join(" · ") + ' (' + it.F.obj + ')</p><table class="vbt"><tbody>' +
+    it.rows.map(function (r, j) {
+      var cell;
+      if (r.g) cell = '<b class="vbgiven">' + r.f + '</b>';
+      else if (it.done) cell = '<span class="vbres ' + (r.ok ? "ok" : "no") + '">' + esc(r.v || "—") + (r.ok ? "" : ' <small>← ' + r.f + '</small>') + '</span>';
+      else if (typ) cell = '<input class="vbin" data-vr="' + j + '" value="' + esc(r.v) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + r.p + '" dir="rtl">';
+      else cell = '<select class="vbin" data-vr="' + j + '" aria-label="' + r.p + '"><option value="">בוחרים…</option>' + shuffle(all.slice()).map(function (f) { return '<option' + (r.v === f ? " selected" : "") + '>' + f + '</option>'; }).join("") + '</select>';
+      return '<tr><th>' + r.p + '</th><td>' + cell + '</td></tr>';
+    }).join("") + '</tbody></table>' +
+    (it.done ? gmFb(it.sc === 1, it.sc === 1 ? "כל הטבלה נכונה!" : "נכונות " + it.right + " מתוך " + it.need + ". הצורות הנכונות כתובות ליד מה שצריך לתקן.") + '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (GM.i + 1 >= GM.n ? "לסיום" : "הבא") + '</button></div>' : '<div class="nav-row"><button class="btn primary lg" id="vbchk">בדיקה</button></div>') + '</div>';
+  $("main").innerHTML = gmFrame(h); gmBind();
+  each("[data-vr]", function (el) {
+    var j = +el.getAttribute("data-vr");
+    el.addEventListener("input", function () { it.rows[j].v = el.value; }); el.addEventListener("change", function () { it.rows[j].v = el.value; });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var ins = document.querySelectorAll("[data-vr]"), k = Array.prototype.indexOf.call(ins, el); if (ins[k + 1]) ins[k + 1].focus(); else $("vbchk").click(); } });
+  });
+  var f0 = document.querySelector("[data-vr]"); if (f0 && typ) f0.focus();
+  if ($("vbchk")) $("vbchk").addEventListener("click", function () {
+    var need = 0, right = 0;
+    it.rows.forEach(function (r) { if (r.g) return; need++; r.ok = hPlain(String(r.v || "")).replace(/\s+/g, "") === r.f; if (r.ok) right++; });
+    it.need = need; it.right = right; it.sc = right === need ? 1 : (right / need >= 0.5 ? 0.5 : 0); it.done = true; gmCredit(it.sc); if (it.sc === 1) confetti(14); else snd("soft"); renderGPlay();
+  });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc); });
+}
+
+/* an item for the 3D reading race */
+function vbRQItem(lv) {
+  var k = lv <= 1 ? gpick(["tenseFill", "person", "plural"]) : gpick(["tenseFill", "person", "plural", "adj", "change"]), x = VBQ[k]();
+  return { id: "gr" + Math.floor(Math.random() * 1e7), l: lv, k: "gram", t: (x.pre ? x.pre + " " : "") + x.sent, q: x.q, o: [x.ok].concat(x.wrong), hint: x.hint || "", why: x.ex.replace(/<[^>]+>/g, "") };
+}
+function vbTabBind() { each("[data-vbm]", function (b) { b.addEventListener("click", function () { GM.ex.mode = b.getAttribute("data-vbm"); snd("tick"); gmIntro(); }); }); }
+/* ===== VB-END ===== */
+
 /* ===== SIM-BEGIN: מילים דומות וסימנים (spelling strategy) ===== */
 GAMES.sim = { dom: "spell", n: "מילים דומות וסימנים", d: "לו או לא? עם או אם? לומדים סימנים קבועים שעוזרים לבחור את האות הנכונה, ומתרגלים אותם.", hello: "יש לי סימן שעוזר לזכור!", how: "קודם מכירים את הסימנים. אחר כך משלימים מילה במשפט או אות חסרה במילה. אחרי טעות מופיע הסימן שעוזר לבחור נכון.", col: "#0f8a7a" };
 GART.sim = '<svg viewBox="0 0 48 48"><rect x="3" y="8" width="19" height="15" rx="4" fill="#fff" fill-opacity=".9"/><text x="12.5" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0f8a7a">לא</text><rect x="26" y="8" width="19" height="15" rx="4" fill="#fff" fill-opacity=".55"/><text x="35.5" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0b5c52">לו</text><path d="M14 28c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z" fill="#5ac8fa"/><text x="14" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">ט</text><circle cx="33" cy="32" r="4" fill="#ffd23f"/><circle cx="40" cy="34" r="3.2" fill="#ffd23f"/><path d="M27 45c0-5 3-8 6-8s6 3 6 8zM36 45c0-4 2-6 4-6s4 2 4 6z" fill="#ffd23f"/><text x="36" y="43.5" text-anchor="middle" font-size="7" font-weight="800" fill="#7a5a00">א</text></svg>';
@@ -9109,12 +9289,13 @@ function simSignFor(correct, typed) {
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-simgo]"); if (b) { snd("tick"); gmOpen("sim"); } });
 /* ===== SIM-END ===== */
 
+
 /* ===== RQ-BEGIN: מרוץ הקריאה הגדול (3D reading race) ===== */
 GAMES.rq = { dom: "comp", n: "מרוץ הקריאה הגדול", d: "מרוץ מכוניות בתלת־ממד: עוצרים בתחנות קריאה, עונים נכון ומקבלים טורבו!", hello: "חגרו חגורות! בדרך לניצחון!", how: "נוסעים במסלול ואוספים כוכבים. בכל תחנה עוצרים, קוראים קטע קצר ועונים על שאלה. תשובה נכונה נותנת האצה, ושלוש תשובות נכונות ברצף מפעילות טורבו. טעות מאטה את המכונית, ואפשר לנסות שוב.", col: "#e23b2e", arc: 1, big3d: 1 };
 GART.rq = '<svg viewBox="0 0 48 48"><path d="M6 40 L18 10 h12 L42 40z" fill="#3a3d42"/><path d="M23 14h2v5h-2zM23 23h2v6h-2zM22.5 33h3v6h-3z" fill="#fff"/><rect x="10" y="26" width="10" height="13" rx="3" fill="currentColor"/><rect x="11.5" y="29" width="7" height="3" rx="1" fill="#fff" fill-opacity=".8"/><rect x="30" y="20" width="8" height="10" rx="2.5" fill="#2f6fe0"/><circle cx="40" cy="8" r="5" fill="#ffd23f"/></svg>';
 GSCHED.rq = [["נוהגים במסלול ואוספים כוכבים.", "בתחנה עוצרים וקוראים את הקטע. אפשר לשמוע אותו בקול.", "עונים על השאלה. אפשר לחזור ולקרוא שוב.", "תשובה נכונה נותנת האצה, ושלוש ברצף נותנות טורבו."], "3–10 תחנות", "4–10 דקות", 0];
 
-var RQSK = { sent: "הבנת משפט", route: "הבנת הוראות", info: "איתור מידע", infer: "הסקת מסקנות", seq: "רצף אירועים", main: "רעיון מרכזי", word: "מילה לפי הקשר", hidden: "מסר סמוי" };
+var RQSK = { sent: "הבנת משפט", route: "הבנת הוראות", info: "איתור מידע", infer: "הסקת מסקנות", seq: "רצף אירועים", main: "רעיון מרכזי", word: "מילה לפי הקשר", hidden: "מסר סמוי", gram: "פעלים ודקדוק" };
 var RQLV = ["", "מתחילים", "מתקדמים", "אלופים"];
 var RQTR = { s: ["קצר", 150], m: ["בינוני", 210], l: ["ארוך", 290] };
 var RQLEN = { any: "כל האורכים", s: "קצרים", m: "בינוניים", l: "ארוכים" };
@@ -9237,18 +9418,20 @@ function rqLenOf(t) { var w = rqWords(t); return w <= 14 ? "s" : (w <= 35 ? "m" 
 function rqPick(s) {
   var rnd = Math.random, N = s.st, all = RQBANK.concat(rqCustom());
   var sk = s.sk && s.sk.length ? s.sk : Object.keys(RQSK).filter(function (k) { return s.lv >= 2 || (k !== "main" && k !== "word" && k !== "hidden"); });
-  var wantRoute = sk.indexOf("route") >= 0, others = sk.filter(function (k) { return k !== "route"; });
+  var wantRoute = sk.indexOf("route") >= 0, wantGram = sk.indexOf("gram") >= 0 && typeof vbRQItem === "function", others = sk.filter(function (k) { return k !== "route" && k !== "gram"; });
   function pool(lvOk, lenOk) { return all.filter(function (q) { return others.indexOf(q.k) >= 0 && lvOk(q) && lenOk(q); }); }
   var lenF = function (q) { return s.len === "any" || rqLenOf(q.t) === s.len; }, anyLen = function () { return true; };
   var P = pool(function (q) { return q.l === s.lv; }, lenF);
   if (P.length < N) P = pool(function (q) { return q.l === s.lv; }, anyLen);
   if (P.length < N) P = pool(function (q) { return Math.abs(q.l - s.lv) <= 1; }, anyLen);
   var nRoute = wantRoute ? (others.length ? Math.max(1, Math.round(N / 4)) : N) : 0;
-  if (!P.length) nRoute = N;
+  var nGram = wantGram ? (others.length || wantRoute ? Math.max(1, Math.round(N / 4)) : N - nRoute) : 0;
+  if (!P.length) { if (wantGram && !wantRoute) nGram = N; else if (wantGram) { nRoute = Math.ceil(N / 2); nGram = N - nRoute; } else nRoute = N; }
   /* round-robin over skills so each race mixes them */
   var bySk = {}; shuffle(P.slice()).forEach(function (q) { (bySk[q.k] = bySk[q.k] || []).push(q); });
   var ks = shuffle(Object.keys(bySk)), out = [], i = 0, guard = 0;
-  while (out.length < N - nRoute && guard++ < 400) { var k = ks[i++ % ks.length], l = bySk[k]; if (l && l.length) out.push(l.shift()); if (!ks.some(function (x) { return bySk[x].length; })) break; }
+  while (out.length < N - nRoute - nGram && guard++ < 400) { var k = ks[i++ % ks.length], l = bySk[k]; if (l && l.length) out.push(l.shift()); if (!ks.some(function (x) { return bySk[x].length; })) break; }
+  for (var gi = 0; gi < nGram; gi++) out.push(vbRQItem(s.lv));
   while (out.length < N) out.push(rqRouteItem(s.lv, rnd));
   out = shuffle(out);
   return out.map(function (q) {
@@ -9307,13 +9490,13 @@ function rqBankEditor() {
   function draw() {
     var list = rqCustom(), cnt = {};
     RQBANK.forEach(function (q) { var k = q.l + ":" + q.k; cnt[k] = (cnt[k] || 0) + 1; });
-    var tab = '<table class="rqtab"><thead><tr><th>מיומנות</th><th>רמה 1</th><th>רמה 2</th><th>רמה 3</th></tr></thead><tbody>' + Object.keys(RQSK).map(function (k) { return '<tr><td>' + RQSK[k] + '</td>' + [1, 2, 3].map(function (l) { return '<td>' + (k === "route" ? "∞" : (cnt[l + ":" + k] || 0) + (list.filter(function (q) { return q.l === l && q.k === k; }).length ? ' + ' + list.filter(function (q) { return q.l === l && q.k === k; }).length : '')) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>';
+    var tab = '<table class="rqtab"><thead><tr><th>מיומנות</th><th>רמה 1</th><th>רמה 2</th><th>רמה 3</th></tr></thead><tbody>' + Object.keys(RQSK).map(function (k) { return '<tr><td>' + RQSK[k] + '</td>' + [1, 2, 3].map(function (l) { return '<td>' + ((k === "route" || k === "gram") ? "∞" : (cnt[l + ":" + k] || 0) + (list.filter(function (q) { return q.l === l && q.k === k; }).length ? ' + ' + list.filter(function (q) { return q.l === l && q.k === k; }).length : '')) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table>';
     var mine = list.length ? '<ul class="rqmine">' + list.map(function (q) { return '<li><span><b>' + RQSK[q.k] + ' · רמה ' + q.l + ':</b> ' + esc((q.q || q.t).slice(0, 70)) + '</span><button class="btn quiet sm" data-rqdel="' + esc(q.id) + '">מחיקה</button></li>'; }).join("") + '</ul>' : '<p class="small">עדיין לא הוספתם שאלות משלכם.</p>';
     d.innerHTML = '<div class="rqmbox"><div class="rqmhead"><h2>מאגר השאלות</h2><button class="btn quiet" id="rqbx" aria-label="סגירה">סגירה</button></div>' +
-      '<p class="small">המשחק בוחר שאלות לפי הרמה והמיומנות שבחרתם. משימות ההוראות (בחירת מסלול) נוצרות אוטומטית, ולכן אין להן מגבלה.</p>' + tab +
+      '<p class="small">המשחק בוחר שאלות לפי הרמה והמיומנות שבחרתם. משימות ההוראות (בחירת מסלול) ושאלות הפעלים והדקדוק נוצרות אוטומטית, ולכן אין להן מגבלה.</p>' + tab +
       '<h3>השאלות שלי</h3>' + mine +
       '<h3>הוספת שאלה</h3><form id="rqbf" class="rqbf">' +
-      '<div class="row"><label>מיומנות <select id="rqfk">' + Object.keys(RQSK).filter(function (k) { return k !== "route"; }).map(function (k) { return '<option value="' + k + '">' + RQSK[k] + '</option>'; }).join("") + '</select></label><label>רמה <select id="rqfl"><option value="1">1 · מתחילים</option><option value="2">2 · מתקדמים</option><option value="3">3 · אלופים</option></select></label></div>' +
+      '<div class="row"><label>מיומנות <select id="rqfk">' + Object.keys(RQSK).filter(function (k) { return k !== "route" && k !== "gram"; }).map(function (k) { return '<option value="' + k + '">' + RQSK[k] + '</option>'; }).join("") + '</select></label><label>רמה <select id="rqfl"><option value="1">1 · מתחילים</option><option value="2">2 · מתקדמים</option><option value="3">3 · אלופים</option></select></label></div>' +
       '<label>קטע הקריאה<textarea id="rqft" rows="3" required></textarea></label>' +
       '<div id="rqfmc"><label>השאלה<input id="rqfq"></label><label>התשובה הנכונה<input id="rqfa"></label><label>תשובות שגויות (כל אחת בשורה)<textarea id="rqfw" rows="3"></textarea></label><label>הפרט החשוב בקטע (לא חובה, יסומן אחרי טעות)<input id="rqfh"></label></div>' +
       '<div id="rqfsq" hidden><label>האירועים לפי הסדר הנכון (כל אירוע בשורה)<textarea id="rqfs" rows="4"></textarea></label></div>' +
@@ -10604,7 +10787,7 @@ var WSC = {
 };
 var WSORD = { read: ["pa", "al", "dec", "flu", "comp", "voc", "root"], write: ["sp", "spell", "wx"] };
 /* from reading level 4 the worksheets put comprehension, vocabulary and roots first, and leave out the early-reading skills */
-function wsOrd(sec, p) { p = p || (typeof cur === "function" ? cur() : null); return sec === "read" && p && p.level >= 4 ? ["comp", "voc", "root", "flu"] : WSORD[sec]; }
+function wsOrd(sec, p) { p = p || (typeof cur === "function" ? cur() : null); return sec === "read" && p && p.level >= 4 ? ["comp", "voc", "root", "flu", "vr"] : WSORD[sec]; }
 var WS = { cat: null, lv: 1, auto: true, sheet: null, ans: {}, checked: false, res: null, t0: 0, rt: {} };
 var WXP = ["אני אוהב לקרוא ספרים כי", "בשבת בבוקר אני", "כשאני עוזר בבית, אני", "כשירד גשם חזק, הילדים", "החבר שלי שמח מאוד כי", "בחג אנחנו", "אחרי הלימודים אני", "הדבר שהכי קשה לי הוא", "כשאני מצליח במשהו, אני מרגיש", "בטיול האחרון ראינו"];
 var WXT = ["יום שישי בבית", "טיול משפחתי שאני זוכר", "חבר טוב: מה עושה אותו לחבר טוב", "איך אני עוזר בבית", "הספר שאני הכי אוהב", "חג הסוכות במשפחה שלנו", "יום מיוחד בבית הספר", "דבר חדש שלמדתי השנה"];
@@ -10746,6 +10929,33 @@ var WSGEN = {
     return [A, B, C, D];
   }
 };
+/* ===== VBWS-BEGIN: verb worksheets ===== */
+WSC.vr = { n: "פעלים, יחיד ורבים", d: "עבר, הווה ועתיד, מי עושה, זכר ונקבה, יחיד ורבים.", sec: "read", doms: ["gr"], col: "#7a3fd1", ic: "⏳" };
+WSC.vw = { n: "כותבים פעלים", d: "משלימים פעלים בזמן הנכון, ממלאים לוח נטיות וכותבים ברבים.", sec: "write", doms: ["gr"], col: "#2a7fc1", ic: "🖊️" };
+if (WSORD.read.indexOf("vr") < 0) WSORD.read.push("vr");
+if (WSORD.write.indexOf("vw") < 0) WSORD.write.splice(1, 0, "vw");
+function vbBlank(t) { return esc(t).replace("___", '<u class="gblank">____</u>'); }
+function vbWsMC(kind) { var x = VBQ[kind](), q = x.sent ? (x.pre ? esc(x.pre) + "<br>" : "") + vbBlank(x.sent) : '<span class="wsbig">' + esc(x.big) + '</span>'; return wsMC(q, x.ok, x.wrong); }
+function vbN(n, f) { var a = []; for (var i = 0; i < n; i++) a.push(f(i)); return a; }
+WSGEN.vr = function (lv) {
+  return [
+    { h: "באיזה זמן?", ins: "קוראים את הפועל ובוחרים: עבר, הווה או עתיד.", items: vbN(2 + lv, function () { return vbWsMC("tenseName"); }) },
+    { h: "איזו מילה מתאימה למשפט?", ins: "מחפשים את מילת הזמן (אתמול, עכשיו, מחר) ובוחרים את הפועל.", items: vbN(2 + lv, function () { return vbWsMC("tenseFill"); }) },
+    { h: "אחד והרבה", ins: "בוחרים את המילה ברבים.", items: vbN(2 + lv, function () { return vbWsMC("plural"); }) },
+    lv >= 2 ? { h: "מי עושה?", ins: "בוחרים את הפועל שמתאים למי שעושה את הפעולה.", items: vbN(1 + lv, function () { return vbWsMC("person"); }) } : null,
+    lv >= 3 ? { h: "תיאור מתאים", ins: "בוחרים את התיאור שמתאים: זכר או נקבה, יחיד או רבים.", items: vbN(1 + lv, function () { return vbWsMC("adj"); }) } : null
+  ];
+};
+WSGEN.vw = function (lv) {
+  return [
+    { h: "משלימים את הפועל", ins: "כותבים את הפועל בזמן הנכון. הפועל כתוב בסוגריים.", items: vbN(2 + lv, function () { var x = vbSent({ t: lv <= 1 ? gpick(["past", "pres"]) : undefined }); return { t: "fill", q: vbBlank(x.sent) + ' <small>(' + x.F.inf + ')</small>', a: [x.form], ph: "כותבים כאן" }; }) },
+    { h: "לוח הנטיות", ins: "כותבים את הפועל לפי מי שעושה ולפי הזמן.", items: vbN(2 + lv, function () { var x = vbSent(); return { t: "fill", q: '<b>' + x.subj.s + '</b> · ' + VBT[x.t].n + ' · ' + x.F.inf, a: [x.form], ph: "כותבים כאן" }; }) },
+    { h: "מאחד לרבים", ins: "כותבים את המילה ברבים.", items: vbN(2 + lv, function () { var n = gpick(NOUNS), c = nCount(n); return { t: "fill", q: n[0] + " " + c[0] + " ← " + c[1] + ' <u class="gblank">____</u>', a: [n[1]], ph: "כותבים כאן" }; }) },
+    lv >= 2 ? { h: "משנים את הזמן", ins: "קוראים את המשפט, וכותבים את הפועל החסר בזמן החדש.", items: vbN(lv, function () { var x = VBQ.change(); return { t: "fill", q: esc(x.pre) + "<br>" + vbBlank(x.sent), a: [x.ok], ph: "כותבים כאן" }; }) } : null,
+    lv >= 3 ? { h: "כותבים משפטים", ins: "כותבים משפט שלם עם הפועל, בזמן שמבקשים.", items: vbN(lv - 1, function () { var v = gpick(VBL), t = gpick(VBTK); return { t: "open", q: "משפט ב<b>" + VBT[t].n + "</b> עם הפועל <b>" + vbForms(v).inf + "</b>", min: 4, short: 1 }; }) } : null
+  ];
+};
+/* ===== VBWS-END ===== */
 function wsMatch(src, L, Rf) { var rows = src.map(function (x) { return { l: L(x), r: Rf(x) }; }), R = shuffle(rows.map(function (x) { return x.r; })); return { t: "match", L: rows.map(function (x) { return x.l; }), R: R, a: rows.map(function (x) { return R.indexOf(x.r); }) }; }
 function wsSentOrder(lv, n) {
   var mn = [3, 4, 4, 5, 6][Math.min(4, lv - 1)], mx = mn + 2, pool = [];
