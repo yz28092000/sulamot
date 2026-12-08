@@ -345,6 +345,22 @@ body.stupv .sbbar { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .rqcard, .rqcup, .rqcd.show { animation: none; } .rqcd.show { opacity: 1; } }
 /* RQCSS-END */
+/* SIMCSS */
+.simsheet { text-align: start; margin-top: 8px; } .simsheet h3 { margin: 0 0 8px; }
+.simcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 10px; }
+.simcard { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+.simcard p { margin: 6px 0 0; line-height: 1.6; font-size: .98rem; }
+.simw { display: flex; align-items: center; gap: 8px; }
+.simw span { font-family: var(--font-head); font-size: 1.7rem; line-height: 1; background: #e6f6f3; color: #0b5c52; border-radius: 10px; padding: 4px 10px; }
+.simw i { font-style: normal; color: var(--ink2); }
+.simw .simbig { font-size: 2rem; background: #0f8a7a; color: #fff; min-width: 1.4em; text-align: center; }
+.simf-rain .simw .simbig { background: #2f86d6; } .simf-fam .simw .simbig { background: #d98a00; }
+.simtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .simtags span { font-size: 1.15rem; background: rgba(0, 0, 0, .05); border-radius: 8px; padding: 2px 8px; } .simtags u { text-decoration: none; color: #c0392b; font-weight: 800; }
+.simhint { background: #fff6d6; border: 2px solid #f0c63c; border-radius: 14px; padding: 8px 12px; margin: 8px auto; max-width: 40em; line-height: 1.6; }
+.simsent { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.7; }
+.simlink { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .simlink > div { flex: 1; min-width: 14em; } .simlink h2 { margin: 0; }
+.simlic svg { width: 64px; height: 64px; background: #0f8a7a; border-radius: 16px; padding: 6px; }
+/* SIMCSS-END */
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3996,7 +4012,9 @@ function wWhy(correct, typed) {
     else parts.push("נוספה האות “" + o.b + "”");
   });
   ops.forEach(function (o) { if (o.t === "sub" && wIsConf(o.a, o.b)) conf.push(o.a + "/" + o.b); });
-  return { text: parts.join(" · "), conf: conf };
+  var sg = typeof simSignFor === "function" ? simSignFor(correct, typed) : "";
+  if (sg) parts.push("סימן: " + sg);
+  return { text: parts.join(" · "), conf: conf, sign: sg };
 }
 
 /* writing rules */
@@ -4772,7 +4790,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { if (GM.id === "rq") rqEnd(); else gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -4790,10 +4808,12 @@ function gmIntro() {
     opts += '<h3 class="lvh">בוחרים שלב בסולם</h3>' + glvMapHTML(GM.id) + '<p class="small lvnow"><b>שלב ' + (GM.ex.lv + 1) + ': ' + GLV[GM.id][GM.ex.lv] + '.</b> ' + GLVD[GM.id][GM.ex.lv] + '</p>';
   }
   if (GM.id === "rq") opts += rqOptsHTML();
+  if (GM.id === "sim") opts += simOptsHTML();
   if (g.act && !g.lv) opts += '<div class="row gspdrow"><span>מהירות המשחק</span>' + GSPD.map(function (x, k) { return '<button class="chip" data-gsp="' + k + '" aria-pressed="' + (gmSpdK() === k) + '">' + x[1] + '</button>'; }).join("") + '</div>';
   $("main").innerHTML = gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + g.col + '"><div class="hud"><div class="hmas" aria-hidden="true">' + owlSvg("cheer") + '</div><div class="hbub">' + esc(g.hello) + '</div></div><div class="gpanel gintro"><div class="gintroart" aria-hidden="true">' + (GART[GM.id] || "") + '</div><h2>' + g.n + '</h2><p>' + g.d + '</p>' + gmSchedHTML(GM.id) + opts + '<div class="nav-row"><button class="btn primary lg" id="gstart">' + IC.play + (g.lv ? "לשלב " + (GM.ex.lv + 1) : "יוצאים לדרך!") + '</button></div></div></section>';
   gmBind();
   if (GM.id === "rq") rqOptsBind();
+  if (GM.id === "sim") simOptsBind();
   each("[data-wpm]", function (b) { b.addEventListener("click", function () { GM.ex.wpm = parseInt(b.getAttribute("data-wpm"), 10); gmIntro(); }); });
   each("[data-sp]", function (b) { b.addEventListener("click", function () { GM.ex.sp = parseFloat(b.getAttribute("data-sp")); gmIntro(); }); });
   each("[data-lv]", function (b) { b.addEventListener("click", function () { GM.ex.lv = parseInt(b.getAttribute("data-lv"), 10); snd("tick"); gmIntro(); }); });
@@ -7263,6 +7283,7 @@ function gmQ() {
   var big = it.bigw ? picLine('<span class="gqw">' + esc(it.bigw) + '</span>', it.bigw) : (it.pic ? picLine(it.big, it.pic) : it.big);
   var h = '<div class="gpanel gcenter gq">' + pre + '<p class="gqq">' + it.q + '</p>' + (big ? '<div class="gqbig">' + big + '</div>' : "") +
     (it.say && TTS.ok ? '<button class="btn sm quiet" id="gqsay">' + IC.speaker + 'השמעה</button>' : "") +
+    (it.hint && it.tried && it.tried.length && !it.done ? '<p class="simhint" role="note"><b>סימן שעוזר:</b> ' + it.hint + '</p>' : "") +
     '<div class="gopts' + (it.long ? " glong" : "") + (it.letters ? " gletters" : "") + '">' + it.opts.map(function (o, i) {
       var cls = "gopt", tr = (it.tried || []).indexOf(i) >= 0; if (it.done && i === it.a) cls += " ok"; else if (tr) cls += " no";
       return '<button class="' + cls + '" data-qo="' + i + '"' + (it.done || tr ? " disabled" : "") + '>' + o + '</button>';
@@ -9012,6 +9033,81 @@ GART.soccer = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><
 
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 
+
+/* ===== SIM-BEGIN: מילים דומות וסימנים (spelling strategy) ===== */
+GAMES.sim = { dom: "spell", n: "מילים דומות וסימנים", d: "לו או לא? עם או אם? לומדים סימנים קבועים שעוזרים לבחור את האות הנכונה, ומתרגלים אותם.", hello: "יש לי סימן שעוזר לזכור!", how: "קודם מכירים את הסימנים. אחר כך משלימים מילה במשפט או אות חסרה במילה. אחרי טעות מופיע הסימן שעוזר לבחור נכון.", col: "#0f8a7a" };
+GART.sim = '<svg viewBox="0 0 48 48"><rect x="3" y="8" width="19" height="15" rx="4" fill="#fff" fill-opacity=".9"/><text x="12.5" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0f8a7a">לא</text><rect x="26" y="8" width="19" height="15" rx="4" fill="#fff" fill-opacity=".55"/><text x="35.5" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0b5c52">לו</text><path d="M14 28c-3 5-5 8-5 11a5 5 0 0 0 10 0c0-3-2-6-5-11z" fill="#5ac8fa"/><text x="14" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">ט</text><circle cx="33" cy="32" r="4" fill="#ffd23f"/><circle cx="40" cy="34" r="3.2" fill="#ffd23f"/><path d="M27 45c0-5 3-8 6-8s6 3 6 8zM36 45c0-4 2-6 4-6s4 2 4 6z" fill="#ffd23f"/><text x="36" y="43.5" text-anchor="middle" font-size="7" font-weight="800" fill="#7a5a00">א</text></svg>';
+GSCHED.sim = [["מכירים את הסימנים בדף הפתיחה.", "משלימים את המילה החסרה במשפט, או את האות החסרה במילה.", "אחרי טעות מופיע הסימן שעוזר לבחור נכון."], "10 שאלות", "4–6 דקות", 0];
+
+/* word pairs that sound alike: each has a sign, and sentences where only one of them fits (the number is the right one) */
+var SIMPAIRS = [
+  { id: "lo", w: ["לא", "לו"], sign: "<b>לא</b> באל״ף: כשאומרים ׳לא׳, אין או מסרבים. <b>לו</b> בו״ו: שייך לו, נותנים לו (ו׳ כמו ב׳הוא׳).",
+    s: [["אני ___ רוצה לישון עכשיו.", 0], ["אבא נתן ___ מתנה ליום ההולדת.", 1], ["הכלב ___ נובח בלילה.", 0], ["יש ___ אח קטן ושמו דוד.", 1], ["המורה אמרה ___: כל הכבוד!", 1], ["היום ___ ירד גשם.", 0], ["החתול ___ אוכל לחם.", 0], ["סבא הקריא ___ סיפור לפני השינה.", 1]] },
+  { id: "im", w: ["עם", "אם"], sign: "<b>עם</b> בעי״ן: ביחד עם מישהו או עם משהו. <b>אם</b> באל״ף: אמא, או ׳אם... אז...׳.",
+    s: [["הלכתי לגן ___ החבר שלי.", 0], ["___ ירד גשם, ניקח מטרייה.", 1], ["אכלתי לחם ___ גבינה.", 0], ["___ תסיים את השיעורים, נצא לשחק.", 1], ["סבא ישב ___ הנכדים.", 0], ["___ ובת הלכו יחד לשוק.", 1], ["שתיתי תה ___ לימון.", 0], ["___ תשאל, תקבל תשובה.", 1]] },
+  { id: "al", w: ["על", "אל"], sign: "<b>על</b> בעי״ן: מעל, למעלה (על השולחן). <b>אל</b> באל״ף: לכיוון מישהו או משהו (הלך אל אבא).",
+    s: [["הספר מונח ___ השולחן.", 0], ["הילד רץ ___ אמא שלו.", 1], ["הציפור ישבה ___ הענף.", 0], ["שלחתי מכתב ___ סבתא.", 1], ["הכובע ___ הראש.", 0], ["המורה פנתה ___ התלמידים.", 1]] },
+  { id: "kol", w: ["קל", "כל"], sign: "<b>קל</b> בקו״ף: לא כבד ולא קשה. <b>כל</b> בכ״ף: כולם, הכול.",
+    s: [["התיק הזה ___ מאוד, לא כבד בכלל.", 0], ["___ הילדים יצאו להפסקה.", 1], ["המבחן היה ___, ועניתי מהר.", 0], ["אני קורא ___ יום פרק בספר.", 1], ["הכדור הזה ___, אפשר להרים אותו ביד אחת.", 0], ["___ הכבוד על העבודה!", 1]] }
+];
+/* word groups that share a letter: a meaning that points to the letter */
+var SIMFAM = [
+  { id: "fam", name: "המשפחה", L: "א", vs: "ע", sign: "<b>כל המשפחה באל״ף:</b> אבא, אמא, אח, אחות, סבא, סבתא. מילה שקשורה למשפחה, כותבים בא׳ ולא בע׳.",
+    words: ["אבא", "אמא", "אח", "אחות", "סבא", "סבתא", "אחים", "אחיות", "אב", "אם"] },
+  { id: "rain", name: "גשם ומים", L: "ט", vs: "ת", sign: "<b>ט׳ כמו טיפה:</b> מילים של גשם וטיפות מים כותבים בטי״ת – טיפה, מטר, ממטרה, מטרייה, טל, רטוב. שימו לב: לשתות ותה הם שתייה, והם בתי״ו.",
+    words: ["טיפה", "טיפות", "מטר", "ממטרה", "מטרייה", "טל", "רטוב", "רטובה", "שיטפון", "רטיבות"] }
+];
+function simSheetHTML() {
+  return '<div class="simsheet"><h3>דף הסימנים</h3><div class="simcards">' +
+    SIMPAIRS.map(function (p) { return '<div class="simcard"><div class="simw"><span>' + p.w[0] + '</span><i>או</i><span>' + p.w[1] + '</span></div><p>' + p.sign + '</p></div>'; }).join("") +
+    SIMFAM.map(function (f) { return '<div class="simcard simfam simf-' + f.id + '"><div class="simw"><span class="simbig">' + f.L + '</span><b>' + f.name + '</b></div><p>' + f.sign + '</p><div class="simtags">' + f.words.slice(0, 6).map(function (w) { var i = w.indexOf(f.L); return '<span>' + esc(w.slice(0, i)) + '<u>' + f.L + '</u>' + esc(w.slice(i + 1)) + '</span>'; }).join("") + '</div></div>'; }).join("") +
+    '</div></div>';
+}
+var SIMF = [["all", "כל הסימנים"], ["lo", "לא / לו"], ["im", "עם / אם"], ["al", "על / אל"], ["kol", "קל / כל"], ["fam", "המשפחה: א׳"], ["rain", "גשם ומים: ט׳"]];
+function simOptsHTML() {
+  var f = GM.ex.f || "all";
+  return simSheetHTML() + '<div class="row" role="group" aria-label="מה מתרגלים"><span>מה מתרגלים</span>' + SIMF.map(function (x) { return '<button class="chip" data-simf="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>';
+}
+function simOptsBind() { each("[data-simf]", function (b) { b.addEventListener("click", function () { GM.ex.f = b.getAttribute("data-simf"); snd("tick"); gmIntro(); }); }); }
+G5INIT.sim = function () {
+  var f = GM.ex.f || "all", out = [];
+  var pairs = SIMPAIRS.filter(function (p) { return f === "all" || f === p.id; }), fams = SIMFAM.filter(function (x) { return f === "all" || f === x.id; });
+  function pairItem(p, s) {
+    var opts = shuffle(p.w.slice()), right = p.w[s[1]];
+    return { q: "איזו מילה מתאימה למשפט?", big: '<span class="gqw simsent">' + esc(s[0]).replace("___", '<u class="gblank">?</u>') + '</span>', say: s[0].replace("___", right), opts: opts, a: opts.indexOf(right), wd: right, hint: p.sign, ex: "<b>" + esc(s[0].replace("___", right)) + "</b><br>" + p.sign };
+  }
+  function letterItem(x, w) {
+    var i = w.indexOf(x.L), opts = shuffle([x.L, x.vs]);
+    return { q: "איזו אות חסרה? (רמז: " + x.name + ")", big: '<span class="gqw">' + esc(w.slice(0, i)) + '<u class="gblank">?</u>' + esc(w.slice(i + 1)) + '</span>', say: w, opts: opts, a: opts.indexOf(x.L), letters: 1, wd: w, hint: x.sign, ex: "המילה היא <b>" + w + "</b>. " + x.sign };
+  }
+  function pickItem(x, w) {
+    var i = w.indexOf(x.L), bad = w.slice(0, i) + x.vs + w.slice(i + 1), opts = shuffle([w, bad]);
+    return { q: "איזו מילה כתובה נכון?", say: w, opts: opts, a: opts.indexOf(w), wd: w, hint: x.sign, ex: "כותבים <b>" + w + "</b>. " + x.sign };
+  }
+  var nP = pairs.length ? (fams.length ? 6 : 10) : 0, nF = 10 - nP;
+  var ps = []; pairs.forEach(function (p) { p.s.forEach(function (s) { ps.push([p, s]); }); });
+  shuffle(ps).slice(0, nP).forEach(function (x) { out.push(pairItem(x[0], x[1])); });
+  var fs = []; fams.forEach(function (x) { x.words.forEach(function (w) { fs.push([x, w]); }); });
+  shuffle(fs).slice(0, nF).forEach(function (x, j) { out.push(j % 3 === 2 ? pickItem(x[0], x[1]) : letterItem(x[0], x[1])); });
+  GM.items = shuffle(out); GM.n = GM.items.length;
+};
+
+/* a sign for a spelling mistake in writing: returns "" when none fits */
+function simSignFor(correct, typed) {
+  var c = String(correct || "").replace(/[^א-ת]/g, ""), t = String(typed || "").replace(/[^א-ת]/g, "");
+  if (!c || !t || c === t) return "";
+  for (var i = 0; i < SIMPAIRS.length; i++) { var p = SIMPAIRS[i]; if (p.w.indexOf(c) >= 0 && p.w.indexOf(t) >= 0) return p.sign.replace(/<[^>]+>/g, ""); }
+  var bases = [c]; if (/^[הובלשמכ]/.test(c) && c.length > 2) bases.push(c.slice(1)); if (/^[וש][הבלמכ]/.test(c) && c.length > 3) bases.push(c.slice(2));
+  for (var j = 0; j < SIMFAM.length; j++) {
+    var x = SIMFAM[j];
+    if (bases.some(function (b) { return x.words.indexOf(b) >= 0; }) && c.length === t.length) {
+      for (var k = 0; k < c.length; k++) if (c[k] !== t[k] && c[k] === x.L && t[k] === x.vs) return x.sign.replace(/<[^>]+>/g, "");
+    }
+  }
+  return "";
+}
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-simgo]"); if (b) { snd("tick"); gmOpen("sim"); } });
+/* ===== SIM-END ===== */
 
 /* ===== RQ-BEGIN: מרוץ הקריאה הגדול (3D reading race) ===== */
 GAMES.rq = { dom: "comp", n: "מרוץ הקריאה הגדול", d: "מרוץ מכוניות בתלת־ממד: עוצרים בתחנות קריאה, עונים נכון ומקבלים טורבו!", hello: "חגרו חגורות! בדרך לניצחון!", how: "נוסעים במסלול ואוספים כוכבים. בכל תחנה עוצרים, קוראים קטע קצר ועונים על שאלה. תשובה נכונה נותנת האצה, ושלוש תשובות נכונות ברצף מפעילות טורבו. טעות מאטה את המכונית, ואפשר לנסות שוב.", col: "#e23b2e", arc: 1, big3d: 1 };
@@ -12413,6 +12509,7 @@ function renderWPick() {
   var mine = (p.custom || []).filter(function (c) { return c.s && c.s.length; });
   var list = V.wl === "mine" ? mine : ST.filter(function (s) { return V.wl === 0 || s.lvl === V.wl; });
   var h = '<div><span class="eyebrow">ספריית כתיבה</span><h1 style="font-size:1.9rem">שלום, ' + esc(p.name) + '</h1></div>' +
+    '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' +
     '<section class="card"><h2>1. בוחרים קטע</h2><div class="row" role="group" aria-label="סינון קטעים">' +
     [[1, "דרגה 1"], [2, "דרגה 2"], [3, "דרגה 3"], [4, "דרגה 4"], [5, "דרגה 5"], [0, "הכול"]].map(function (x) { return '<button class="chip" data-wl="' + x[0] + '" aria-pressed="' + (V.wl === x[0]) + '">' + x[1] + '</button>'; }).join("") +
     (mine.length ? '<button class="chip" data-wl="mine" aria-pressed="' + (V.wl === "mine") + '">' + MYT + '</button>' : "") + '</div>' +
