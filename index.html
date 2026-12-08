@@ -401,6 +401,22 @@ body.stupv .sbbar { display: none !important; }
 @media (max-width: 700px) { .lmtab thead { display: none; } .lmtab tr:not(.lmstage) { display: grid; grid-template-columns: 2em minmax(0, 1fr); } .lmtab tr:not(.lmstage) td { border: 0; padding: 3px 6px; } .lmtab tr:not(.lmstage) td:nth-child(n+3) { grid-column: 2; } .lmtab tr:not(.lmstage) { border-bottom: 1px solid var(--line, #e5e2f0); padding: 6px 0; } }
 @media print { .lmacts, .crumb, .lmtabs, .lmchk, .linkbtn { display: none !important; } .lmtab td, .lmtab th { padding: 4px; } }
 /* LMCSS-END */
+/* LFCSS */
+.lfk { font-family: "KtavYad", "Secular One", sans-serif; } .lfp { font-family: "Heebo", "Noto Sans Hebrew", Arial, sans-serif; font-weight: 700; }
+.lflet { text-align: center !important; } .lflet > span:first-child { font-size: 2.3rem; line-height: 1.1; display: inline-block; min-width: 1.4em; }
+.lfsh { font-family: Arial, sans-serif; }
+.lfbigl { font-size: 1.8rem; letter-spacing: .3em; margin-inline-start: 6px; }
+.lftab td { vertical-align: middle; text-align: center; } .lftab td.lflet, .lftab td:nth-last-child(2) { text-align: start; }
+.lfc { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line, #d9d4ea); background: #fff; font-size: 1.3rem; font-weight: 800; cursor: pointer; }
+span.lfc { cursor: default; }
+.lfv1 { background: #fff3d6; border-color: #e3b341; color: #8a5a00; } .lfv2 { background: #dff6e6; border-color: #1f9d55; color: #146c3a; }
+.lfna { color: var(--ink2, #999); }
+.lfnote { width: 100%; min-width: 8em; font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line, #ccc); border-radius: 8px; }
+.lfcnt { float: left; font-weight: 700; margin-inline-start: 8px; } .lftrb { float: left; margin-inline-start: 8px; padding: 2px 10px !important; min-height: 30px !important; }
+.lfprinttitle { display: none; }
+@media (max-width: 700px) { .lftab tr:not(.lmstage) { display: grid; grid-template-columns: 3.5em repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 4px; } .lftab tr:not(.lmstage) td { padding: 2px; } .lftab tr:not(.lmstage) td:nth-child(n+2) { grid-column: auto; } .lftab tr:not(.lmstage) td:nth-child(n+7) { grid-column: 2 / -1; } .lftab td:nth-child(2), .lmtab td:nth-child(2) { min-width: 0 !important; } .lftab td[data-h]::before { content: attr(data-h); display: block; font-size: .68rem; color: var(--ink2, #666); margin-bottom: 2px; } .lftab td.lflet { grid-row: span 2; } .lfc { width: 100%; max-width: 44px; height: 40px; } .lfcnt, .lftrb { float: none; } }
+@media print { .lfprinttitle { display: block; font-size: 16pt; } .lmnext, .lmbar, .adm-head, .lftrb, header, footer, .site-foot { display: none !important; } .lfc { width: 30px; height: 30px; border: 1.5px solid #555; } .lfnote { border: 0; border-bottom: 1px solid #777; border-radius: 0; } .lflet > span:first-child { font-size: 1.8rem; } .lftab { font-size: 10pt; } .lmtab tr { break-inside: avoid; } }
+/* LFCSS-END */
 </style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2913,7 +2929,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "lform" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2934,6 +2950,7 @@ function render(keepScroll) {
   else if (v === "tdash") renderTDash();
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
+  else if (v === "lform") renderLform();
   else if (v === "rprobe") renderRProbe();
   else if (v === "wprobe") renderWProbe();
   else if (v === "wk") renderWk();
@@ -8296,7 +8313,7 @@ function renderPlan() {
   try { apRun(curId); } catch (e) {}
   var shared = SHARED[curId], es = errStats(p), now = Date.now();
   var games = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid && k !== "film" && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === (p.sec === "write" ? "write" : "read") || (p.sec !== "write" && !GDSEC[GAMES[k].dom])); });
-  var h = '<div class="crumb"><span class="sp"></span><button class="btn sm" data-lmgoto="' + (p.sec === "write" ? "w" : "r") + '">מפת הלמידה</button><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
+  var h = '<div class="crumb"><span class="sp"></span><button class="btn sm" data-lmgoto="' + (p.sec === "write" ? "w" : "r") + '">מפת הלמידה</button><button class="btn sm" data-lmlf="1">עיצוב אותיות</button><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
     '<section class="adm-head"><div><h1>התוכנית של ' + esc(p.name) + '</h1><p class="small">' + (p.sec === "write" ? "סולם הכתיבה" : "סולם הקריאה") + ', דרגה ' + p.level + (shared ? ' · משותף איתך על ידי ' + esc(shared.by || "מורה אחר") : '') + '</p></div></section>' + (PL.msg ? '<p class="adm-banner" role="status">' + esc(PL.msg) + '</p>' : '');
   var par = typeof isParent === "function" && isParent();
   if (typeof roleToolboxHTML === "function") h += roleToolboxHTML(p);
@@ -8422,7 +8439,7 @@ G5INIT.gram = function () { var it = []; for (var i = 0; i < 10; i++) it.push(gr
 GAMES.trace = { dom: "sp", n: "כותבים אותיות", d: "עוקבים עם האצבע או עם העכבר אחרי צורת האות, בכתב דפוס או בכתב יד, ובודקים כמה מהאות כוסתה.", hello: "עוברים עם האצבע על האות האפורה, לאט ובזהירות. כשמסיימים לוחצים על בדיקה.", how: "", col: "#0f7a6a" };
 GSCHED.trace = [["בוחרים כתב דפוס או כתב יד.", "עוברים עם האצבע על כל הקווים של האות.", "לוחצים על בדיקה. אפשר למחוק ולנסות שוב."], "8 אותיות", "4–6 דקות"];
 var TRL = "אבגדהוזחטיכלמנסעפצקרשתךםןףץ";
-G5INIT.trace = function () { GM.ex.font = GM.ex.font || "print"; GM.items = shuffle(TRL.split("")).slice(0, 8).map(function (l) { return { l: l, tries: 0 }; }); GM.n = GM.items.length; };
+G5INIT.trace = function () { if (typeof LFONLY !== "undefined" && LFONLY) { GM.ex.only = LFONLY.l; GM.ex.font = LFONLY.f; LFONLY = null; } GM.ex.font = GM.ex.font || "print"; var trp = GM.ex.only && GM.ex.only.length ? GM.ex.only.slice() : TRL.split(""); while (trp.length < 6) trp = trp.concat(GM.ex.only); GM.items = shuffle(trp).slice(0, 8).map(function (l) { return { l: l, tries: 0 }; }); GM.n = GM.items.length; };
 function trFont(px) { return px + "px " + (GM.ex.font === "ktav" ? '"KtavYad", ' : '"Heebo", "Arial", ') + "sans-serif"; }
 function gmTrace() {
   var it = GM.items[GM.i];
@@ -11015,7 +11032,7 @@ var LMAP = {
     { id: "r22", s: 4, gr: "ה–ו ומעלה", n: "קריאה עיונית: טענה, נימוק ועמדת הכותב", d: "קטעי מידע וטיעון: מה הכותב טוען ולמה.", g: ["arch"], ws: ["comp"], lv: 4 }
   ] },
   w: { n: "סולם הכתיבה", st: ["ניצני כתיבה", "כתיבה מבוססת ידע אלפביתי", "כתיב נכון", "משפט", "טקסט"], t: [
-    { id: "w1", s: 0, gr: "גן–א", n: "צורת האותיות וכיוון הכתיבה", d: "כותבים כל אות בצורה ובכיוון הנכונים.", g: ["trace"], ws: [] },
+    { id: "w1", s: 0, gr: "גן–א", n: "צורת האותיות וכיוון הכתיבה", d: "כותבים כל אות בצורה ובכיוון הנכונים.", g: ["trace"], ws: [], lf: 1 },
     { id: "w2", s: 0, gr: "א", n: "כתיבה פונטית: מצליל לאות", d: "שומעים מילה וכותבים אות לכל צליל.", g: ["lcwc"], ws: ["sp"] },
     { id: "w3", s: 1, gr: "א", n: "כללי הכתיבה: רווח, שורה וכתב קריא", d: "רווח בין מילים, כתיבה על השורה ובשוליים, אותיות ברורות.", g: ["rules"], ws: [], wr: "acc" },
     { id: "w4", s: 1, gr: "א", n: "אותיות סופיות", d: "ך ם ן ף ץ בסוף מילה.", g: ["chase"], ws: ["sp"] },
@@ -11044,9 +11061,12 @@ function lmEval(p, t) {
   if (t.rd) (p.reads || []).forEach(function (r) { rs.push({ s: 80, t: r.t, rd: 1 }); });
   rs.sort(function (a, b) { return a.t - b.t; });
   var last = rs.slice(-3), av = last.length ? Math.round(last.reduce(function (a, b) { return a + b.s; }, 0) / last.length) : null;
-  var m = ((p.set && p.set.lmap) || {})[t.id], auto = rs.length >= 2 && av >= 80 || rs.some(function (r) { return r.w && r.s >= 90; });
+  var lf = null;
+  if (t.lf && typeof lfStats === "function" && lfAny(p)) { ["y", "p"].forEach(function (s) { var S = lfStats(p, s); if (!lf || S.m / S.all > lf.r) lf = { r: S.m / S.all, m: S.m, all: S.all, s: s }; }); }
+  var m = ((p.set && p.set.lmap) || {})[t.id], auto = rs.length >= 2 && av >= 80 || rs.some(function (r) { return r.w && r.s >= 90; }) || !!(lf && lf.r >= 0.9);
+  if (lf && !rs.length) rs.push({ s: Math.round(lf.r * 100), t: Date.now() });
   var st = m === 1 ? "done" : (m === 0 ? (rs.length ? "prog" : "none") : (auto ? "done" : (rs.length ? "prog" : "none")));
-  return { n: rs.length, av: av, st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0 };
+  return { n: rs.length, av: av, st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0, lf: lf };
 }
 function lmNext(p, k, skip) {
   var L = LMAP[k], out = [];
@@ -11057,6 +11077,7 @@ function lmCanMark() { return ROLE === "teacher" && !(typeof STU !== "undefined"
 function lmActs(t, p, big) {
   var gs = lmGames(t).slice(0, big ? 3 : 2), h = gs.map(function (g) { return '<button class="btn ' + (big ? "primary" : "sm") + '" data-lmg="' + g + '">' + (big ? "משחק: " : "") + esc(GAMES[g].n) + '</button>'; }).join("");
   t.ws.slice(0, 1).forEach(function (c) { if (!WSC[c]) return; var lv = wsLevel(p, c).lv; h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmw="' + c + '">' + (big ? "דף עבודה: " : "דף: ") + esc(WSC[c].n) + ' · רמה ' + lv + '</button>'; });
+  if (t.lf) h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmlf="1">דף מעקב עיצוב אותיות</button>';
   if (t.wr || t.rd) h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmgo="' + (t.wr ? "wpick" : "library") + '">' + (t.wr ? "כתיבה מתוך קטע" : "קריאת סיפור") + '</button>';
   return h;
 }
@@ -11070,6 +11091,7 @@ function renderLmap() {
   var h = '<div class="crumb"><button class="btn sm" id="lmback">‹ ' + (ROLE === "teacher" ? "לתוכנית של " + esc(p.name) : "חזרה") + '</button><span class="sp"></span><button class="btn sm" id="lmprint">הדפסה</button></div>' +
     '<section class="adm-head"><div><h1>מפת הלמידה ' + who + '</h1><p class="small">כל הנושאים לפי סדר הלימוד המומלץ. מה שכבר נעשה בתוכנה מתמלא לבד' + (can ? ', ואפשר גם לסמן ידנית מה כבר נלמד.' : '.') + '</p></div></section>' +
     '<div class="lmtabs" role="tablist">' + ["r", "w"].map(function (x) { return '<button role="tab" class="chip" data-lmk="' + x + '" aria-selected="' + (x === k) + '" aria-pressed="' + (x === k) + '">' + LMAP[x].n + '</button>'; }).join("") + '</div>' +
+    (k === "w" ? '<p><button class="btn" data-lmlf="1">דף מעקב עיצוב אותיות</button></p>' : '') +
     '<div class="lmbar" aria-label="התקדמות"><div style="width:' + Math.round(done / L.t.length * 100) + '%"></div><span>' + done + ' מתוך ' + L.t.length + ' נושאים נלמדו</span></div>';
   if (nx) h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>' + esc(nx.n) + '</h2><p>' + esc(nx.d) + ' <span class="small">(' + L.st[nx.s] + ' · ' + nx.gr + ')</span></p><div class="lmacts">' + lmActs(nx, p, true) + '</div>' + (nx2 ? '<p class="small lmafter">ואחר כך: <b>' + esc(nx2.n) + '</b></p>' : '') + '</section>';
   else h += '<section class="card lmnext lmall"><h2>כל הנושאים בסולם נלמדו!</h2><p>אפשר לחזור לכל נושא מהטבלה ולתרגל שוב.</p></section>';
@@ -11080,7 +11102,7 @@ function renderLmap() {
     if (t.s !== lastS) { lastS = t.s; h += '<tr class="lmstage"><th colspan="' + (can ? 7 : 6) + '">שלב ' + (t.s + 1) + ': ' + L.st[t.s] + '</th></tr>'; }
     var stl = { done: "נלמד", prog: "בתהליך", none: "עוד לא" }[e.st], isNx = nx && nx.id === t.id;
     h += '<tr class="lm-' + e.st + (isNx ? ' lmcur' : '') + '"><td>' + (i + 1) + '</td><td><b>' + esc(t.n) + '</b><br><span class="small">' + esc(t.d) + '</span></td><td>' + t.gr + '</td>' +
-      '<td>' + (e.n ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.av + '%' : '') : '<span class="small">עוד לא תרגל</span>') + '</td>' +
+      '<td>' + (e.lf ? 'דף מעקב: ' + e.lf.m + '/' + e.lf.all + ' שולטים<br>' : '') + (e.n && !(e.lf && e.n === 1) ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.av + '%' : '') : (e.lf ? '' : '<span class="small">עוד לא תרגל</span>')) + '</td>' +
       '<td><span class="lmst lmst-' + e.st + '">' + (e.st === "done" ? "✓ " : "") + stl + '</span>' + (e.manual ? '<br><span class="small">סומן ידנית</span>' : (e.auto ? '<br><span class="small">לפי התוצאות</span>' : '')) + '</td>' +
       (can ? '<td><label class="lmchk"><input type="checkbox" data-lmm="' + t.id + '"' + (e.st === "done" ? " checked" : "") + ' aria-label="' + esc(t.n) + ' נלמד"></label>' + (e.manual ? '<button class="linkbtn small" data-lmr="' + t.id + '">אוטומטי</button>' : '') + '</td>' : '') +
       '<td class="lmacts">' + lmActs(t, p, false) + '</td></tr>';
@@ -11104,11 +11126,99 @@ function lmCardHTML(p, k) {
   return '<section class="card lmmini"><div><span class="lmtag">השלב הבא במסלול</span><h2>' + esc(nx.n) + '</h2><p class="small">' + esc(nx.d) + '</p></div><div class="lmacts">' + (g ? '<button class="btn primary" data-lmg2="' + g + '">' + esc(GAMES[g].n) + '</button>' : '') + '<button class="btn" data-lmopen="' + k + '">המסלול המלא</button></div></section>';
 }
 document.addEventListener("click", function (e) {
+  var lb = e.target && e.target.closest && e.target.closest("[data-lmlf]"); if (lb) { snd("tick"); go("lform"); return; }
   var b = e.target && e.target.closest && e.target.closest("[data-lmg2],[data-lmopen],[data-lmgoto]"); if (!b) return;
   if (b.hasAttribute("data-lmg2")) { snd("tick"); gmOpen(b.getAttribute("data-lmg2")); }
   else { V.lmk = b.getAttribute("data-lmopen") || b.getAttribute("data-lmgoto"); snd("tick"); go("lmap"); }
 });
 /* ===== LMAP-END ===== */
+/* ===== LFORM-BEGIN: דף מעקב עיצוב אותיות (manual letter-formation tracking) ===== */
+/* letters grouped by movement, easy first; the house/roof/cellar model: inside the line, rising above it, going below it */
+var LFG = {
+  y: { n: "כתב יד", g: [
+    { n: "תנועות בסיס", d: "לפני האותיות: קווים וצורות שמהן בנויות כל האותיות.", l: ["|", "—", "○", "◡", "╱"], lab: { "|": "קו מאונך", "—": "קו מאוזן", "○": "עיגול", "◡": "קשת", "╱": "קו אלכסוני" }, base: 1 },
+    { n: "אותיות קו", d: "תנועה ישרה וקצרה, בתוך ה״בית״ (בין שתי השורות).", l: ["ו", "י"] },
+    { n: "אותיות שמתחילות כמו ר׳", d: "קשת עליונה פתוחה, ואחריה המשך.", l: ["ר", "ד", "כ", "ב"] },
+    { n: "אותיות עגולות", d: "תנועה סיבובית סגורה או כמעט סגורה.", l: ["ס", "ם", "ט", "פ", "ש"] },
+    { n: "אותיות גשר", d: "עולים, עוברים מעל ויורדים, כמו גשר.", l: ["ח", "ה", "ת"] },
+    { n: "אותיות עם זווית ושינוי כיוון", d: "באמצע האות משנים כיוון.", l: ["א", "ג", "נ", "ז", "צ", "ע", "מ"] },
+    { n: "אות שעולה ל״גג״", d: "עולה אל מעל לשורה העליונה.", l: ["ל"] },
+    { n: "אותיות שיורדות ל״מרתף״", d: "יורדות אל מתחת לשורה התחתונה. ך ו־ק מתחילות כמו ר׳.", l: ["ן", "ך", "ק", "ף", "ץ"] }
+  ] },
+  p: { n: "כתב דפוס", g: [
+    { n: "תנועות בסיס", d: "לפני האותיות: קווים וצורות שמהן בנויות כל האותיות.", l: ["|", "—", "○", "◡", "╱"], lab: { "|": "קו מאונך", "—": "קו מאוזן", "○": "עיגול", "◡": "קשת", "╱": "קו אלכסוני" }, base: 1 },
+    { n: "קווים ישרים", d: "קו קצר בתוך ה״בית״.", l: ["ו", "י", "ז"] },
+    { n: "קו עליון ופינה", d: "קו מאוזן למעלה, ומשם יורדים.", l: ["ר", "ד", "ה", "ח", "ת"] },
+    { n: "אותיות פתוחות", d: "כמו ארגז שפתוח לצד אחד.", l: ["ב", "כ", "נ", "ג", "פ"] },
+    { n: "אותיות סגורות ועגולות", d: "סוגרים את הצורה בסוף.", l: ["ס", "ם", "ט", "מ"] },
+    { n: "אלכסון והצטלבות", d: "קווים באלכסון שנפגשים.", l: ["א", "ע", "צ", "ש"] },
+    { n: "אות שעולה ל״גג״", d: "עולה אל מעל לשורה העליונה.", l: ["ל"] },
+    { n: "אותיות שיורדות ל״מרתף״", d: "יורדות אל מתחת לשורה התחתונה.", l: ["ן", "ך", "ק", "ף", "ץ"] }
+  ] }
+};
+var LFC = ["נקודת התחלה וכיוון", "צורה נכונה", "גודל ומקום בשורה", "מהזיכרון, בלי דוגמה", "שוטף בתוך מילה"];
+var LFCS = ["התחלה", "צורה", "מקום", "זיכרון", "שטף"];
+var LFV = ["", "½", "✓"], LFVN = ["עוד לא", "בתהליך", "שולט"];
+function lfData(p, s) { p.set = p.set || {}; var d = p.set.lf = p.set.lf || {}; d[s] = d[s] || { c: {}, n: {}, t: {} }; return d[s]; }
+function lfMast(D, l, base) { var c = D.c[l] || []; var k = base ? 3 : LFC.length; for (var i = 0; i < k; i++) if (c[i] !== 2) return false; return true; }
+function lfStats(p, s) {
+  var D = lfData(p, s), all = 0, m = 0, st = LFG[s].g.map(function (g) { var mm = g.l.filter(function (l) { return lfMast(D, l, g.base); }).length; all += g.l.length; m += mm; return { m: mm, n: g.l.length, any: g.l.some(function (l) { return (D.c[l] || []).some(function (v) { return v; }); }) }; });
+  var nx = -1; for (var i = 0; i < st.length; i++) if (st[i].m < st[i].n) { nx = i; break; }
+  return { st: st, m: m, all: all, nx: nx };
+}
+function lfAny(p) { var d = (p.set && p.set.lf) || {}; return ["y", "p"].some(function (s) { return d[s] && Object.keys(d[s].c || {}).length; }); }
+function renderLform() {
+  var p = cur(); if (!p) { go(ROLE === "teacher" ? "tdash" : "home"); return; }
+  var s = V.lfs || "y", G = LFG[s], D = lfData(p, s), can = lmCanMark(), S = lfStats(p, s), blank = !!V.lfblank;
+  try { document.fonts.load("40px KtavYad"); } catch (e) {}
+  var fnt = s === "y" ? "lfk" : "lfp";
+  var h = '<div class="crumb"><button class="btn sm" id="lfback">‹ חזרה</button><span class="sp"></span><button class="btn sm" id="lfprint">הדפסה</button><button class="btn sm" id="lfblank">דף ריק להדפסה</button></div>' +
+    '<section class="adm-head"><div><h1>דף מעקב: עיצוב אותיות</h1><p class="small">' + esc(p.name) + ' · סולם הכתיבה. האותיות מסודרות לפי משפחות של תנועה, מהקל אל הקשה' + (can ? '. לוחצים על משבצת כדי לסמן: ריק, ½ בתהליך, ✓ שולט.' : '.') + '</p></div></section>' +
+    '<div class="lmtabs" role="tablist">' + ["y", "p"].map(function (x) { return '<button role="tab" class="chip" data-lfs="' + x + '" aria-selected="' + (x === s) + '" aria-pressed="' + (x === s) + '">' + LFG[x].n + '</button>'; }).join("") + '</div>' +
+    '<div class="lmbar"><div style="width:' + Math.round(S.m / S.all * 100) + '%"></div><span>' + S.m + ' מתוך ' + S.all + ' שולטים</span></div>';
+  if (S.nx >= 0) { var g0 = G.g[S.nx], lets = g0.base ? "" : g0.l.join(" "); h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>שלב ' + (S.nx + 1) + ': ' + g0.n + '</h2><p>' + g0.d + (lets ? ' <span class="lfbigl ' + fnt + '">' + lets + '</span>' : '') + '</p><div class="lmacts">' + (g0.base ? '' : '<button class="btn primary" data-lftr="' + S.nx + '">תרגול האותיות של השלב</button>') + '</div>' + (S.nx + 1 < G.g.length ? '<p class="small lmafter">ואחר כך: <b>' + G.g[S.nx + 1].n + '</b></p>' : '') + '</section>'; }
+  else h += '<section class="card lmnext lmall"><h2>כל האותיות ב' + G.n + ' שולטות!</h2></section>';
+  h += '<section class="card lfsheet' + (blank ? ' lfblankm' : '') + '"><h2 class="lfprinttitle">דף מעקב עיצוב אותיות · ' + G.n + ' · ' + esc(p.name) + '</h2><div class="lmtwrap"><table class="lmtab lftab"><thead><tr><th>אות</th>' + LFC.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '<th>הערה</th><th>עודכן</th></tr></thead><tbody>';
+  G.g.forEach(function (g, gi) {
+    var st = S.st[gi];
+    h += '<tr class="lmstage"><th colspan="' + (LFC.length + 3) + '">שלב ' + (gi + 1) + ': ' + g.n + ' <span class="small">· ' + g.d + '</span><span class="lfcnt">' + (blank ? '' : st.m + '/' + st.n) + '</span>' + (!g.base && !blank ? '<button class="btn sm lftrb" data-lftr="' + gi + '">תרגול</button>' : '') + '</th></tr>';
+    g.l.forEach(function (l) {
+      var c = D.c[l] || [], ok = !blank && lfMast(D, l, g.base);
+      h += '<tr' + (ok ? ' class="lm-done"' : '') + '><td class="lflet"><span class="' + (g.base ? 'lfsh' : fnt) + '">' + esc(l) + '</span>' + (g.base ? '<br><span class="small">' + g.lab[l] + '</span>' : '') + '</td>' +
+        LFC.map(function (cn, ci) {
+          if (g.base && ci > 2) return '<td class="lfna" data-h="' + LFCS[ci] + '">—</td>';
+          var v = blank ? 0 : (c[ci] || 0);
+          return '<td data-h="' + LFCS[ci] + '">' + (can && !blank ? '<button class="lfc lfv' + v + '" data-lfl="' + esc(l) + '" data-lfi="' + ci + '" aria-label="' + esc((g.lab && g.lab[l]) || l) + ', ' + cn + ': ' + LFVN[v] + '">' + LFV[v] + '</button>' : '<span class="lfc lfv' + v + '">' + LFV[v] + '</span>') + '</td>';
+        }).join("") +
+        '<td>' + (can && !blank ? '<input class="lfnote" data-lfn="' + esc(l) + '" value="' + esc(D.n[l] || "") + '" placeholder="הערה" aria-label="הערה">' : '<span class="small">' + (blank ? "" : esc(D.n[l] || "")) + '</span>') + '</td>' +
+        '<td class="small">' + (!blank && D.t[l] ? new Date(D.t[l]).toLocaleDateString("he-IL") : '') + '</td></tr>';
+    });
+  });
+  h += '</tbody></table></div><p class="small lmsrc">שולט = ✓ בכל העמודות. בתנועות הבסיס מספיקות שלוש העמודות הראשונות. הסדר מהקל אל הקשה, לפי מודל ״הבית, הגג והמרתף״: אותיות בתוך השורה, אותיות שעולות מעליה ואותיות שיורדות מתחתיה.</p></section>';
+  $("main").innerHTML = h;
+  $("lfback").addEventListener("click", function () { V.lfblank = false; goBack(); });
+  $("lfprint").addEventListener("click", function () { V.lfblank = false; renderLform(); setTimeout(function () { window.print(); }, 60); });
+  $("lfblank").addEventListener("click", function () { V.lfblank = true; renderLform(); setTimeout(function () { window.print(); V.lfblank = false; renderLform(); }, 60); });
+  each("[data-lfs]", function (b) { b.addEventListener("click", function () { V.lfs = b.getAttribute("data-lfs"); renderLform(); }); });
+  each("[data-lfl]", function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-lfl"), i = +b.getAttribute("data-lfi"), c = D.c[l] = D.c[l] || [0, 0, 0, 0, 0];
+      c[i] = ((c[i] || 0) + 1) % 3; D.t[l] = Date.now(); persist(curId); snd("tick");
+      var y = window.scrollY; renderLform(); window.scrollTo(0, y);
+      var nb = document.querySelector('[data-lfl="' + l + '"][data-lfi="' + i + '"]'); if (nb) nb.focus();
+    });
+  });
+  each("[data-lfn]", function (el) { el.addEventListener("change", function () { var l = el.getAttribute("data-lfn"); D.n[l] = el.value.slice(0, 120); D.t[l] = Date.now(); persist(curId); }); });
+  each("[data-lftr]", function (b) {
+    b.addEventListener("click", function () {
+      var g = G.g[+b.getAttribute("data-lftr")], letters = g.l.slice(), font = s === "y" ? "ktav" : "print";
+      if (ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv)) stuScreen(curId);
+      gmOpen("trace"); GM.ex.only = letters; GM.ex.font = font; gmIntro();
+    });
+  });
+}
+var LFONLY = null;
+/* ===== LFORM-END ===== */
 function wsMatch(src, L, Rf) { var rows = src.map(function (x) { return { l: L(x), r: Rf(x) }; }), R = shuffle(rows.map(function (x) { return x.r; })); return { t: "match", L: rows.map(function (x) { return x.l; }), R: R, a: rows.map(function (x) { return R.indexOf(x.r); }) }; }
 function wsSentOrder(lv, n) {
   var mn = [3, 4, 4, 5, 6][Math.min(4, lv - 1)], mx = mn + 2, pool = [];
