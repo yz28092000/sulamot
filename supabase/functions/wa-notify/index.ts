@@ -2,7 +2,7 @@
 //  - header x-cron-key (matching server_keys "cron", readable only by the server): events from database triggers and the daily summary.
 //      body { type: "signup" | "join" | "join_done" | "login" | "feedback", id } or { type: "daily" }
 //  - signed-in admin (Authorization: Bearer <user token>): { action: "test" | "daily_now" | "status" | "setkey" }.
-// Settings: app_config "wa" { on, signup, join, login, feedback, daily } (missing = on).
+// Settings: app_config "wa" { on, mail, wa, signup, join, login, feedback, daily } (missing = on). Email goes through Brevo to the admin.
 // Key and phone: server_keys "wa_apikey" / "wa_phone" (readable only by the server), set by the admin from the site.
 // Discreet: messages carry no names, emails, phone numbers or message text; the details stay in the admin panel.
 // verify_jwt is off; callers are checked here.
@@ -33,6 +33,31 @@ async function send(text: string): Promise<{ ok: boolean; why?: string }> {
     const ok = r.ok && !/error|invalid|not\s+allowed/i.test(body.slice(0, 400));
     return ok ? { ok: true } : { ok: false, why: "callmebot: " + body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160) };
   } catch (e) { return { ok: false, why: String(e).slice(0, 160) }; }
+}
+
+const SITE = "https://yz28092000.github.io/sulamot/";
+const esc = (t: unknown) => String(t ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]!));
+async function mail(text: string): Promise<{ ok: boolean; why?: string }> {
+  const key = Deno.env.get("BREVO_API_KEY"), sender = Deno.env.get("BREVO_SENDER");
+  if (!key || !sender) return { ok: false, why: "no_mail_service" };
+  const lines = text.split("\n"), subject = "סולמאות: " + lines[0].replace(/^[^\p{L}\d]+/u, "").slice(0, 90);
+  const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#111;max-width:560px;margin:auto">
+  <div style="background:#3730a3;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">סולמאות · עדכון</div>
+  <div style="border:1px solid #e3e0ef;border-top:0;padding:14px 16px;border-radius:0 0 12px 12px">${lines.map((l) => l ? esc(l) : "&nbsp;").join("<br>")}
+  <p style="margin-top:16px"><a href="${SITE}">ללוח הניהול בסולמאות</a></p>
+  <p style="font-size:12px;color:#666">אפשר לבחור אילו עדכונים יגיעו בלוח הניהול, בלשונית גיבויים.</p></div></div>`;
+  try {
+    const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
+      body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: ADMIN }], subject, htmlContent: html }) });
+    return r.ok ? { ok: true } : { ok: false, why: "brevo " + r.status };
+  } catch (e) { return { ok: false, why: String(e).slice(0, 120) }; }
+}
+/* every update goes by email, and also by WhatsApp once it is connected */
+async function notify(c: Any, text: string): Promise<{ ok: boolean; why?: string; mail?: boolean; wa?: boolean }> {
+  const w = await cfg(c), k = await creds(c);
+  const m = w.mail !== false ? await mail(text) : { ok: false, why: "mail_off" };
+  const a = k.key && w.wa !== false ? await send(text) : { ok: false, why: "wa_off" };
+  return { ok: m.ok || a.ok, mail: m.ok, wa: a.ok, why: m.ok || a.ok ? undefined : (m.why + " / " + a.why) };
 }
 
 async function cfg(c: Any): Promise<Any> { const r = await c.from("app_config").select("value").eq("key", "wa").maybeSingle(); return (r.data && r.data.value) || {}; }
@@ -104,15 +129,15 @@ Deno.serve(async (req) => {
   if (cronKey && req.headers.get("x-cron-key") === cronKey) {
     const text = await event(c, b);
     if (!text) return out({ ok: true, sent: false });
-    const r = await send(text);
-    return out({ ok: r.ok, sent: r.ok, why: r.why });
+    const r = await notify(c, text);
+    return out({ ...r, sent: r.ok });
   }
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!tok) return out({ error: "unauthorized" }, 401);
   const u = await c.auth.getUser(tok);
   if (!u.data || !u.data.user || u.data.user.email !== ADMIN) return out({ error: "forbidden" }, 403);
-  if (b.action === "test") { const r = await send("✅ הודעת בדיקה מסולמאות. אם קיבלת אותה, ההתראות בוואטסאפ עובדות."); return out({ ok: r.ok, why: r.why }); }
-  if (b.action === "daily_now") { const r = await send(await daily(c)); return out({ ok: r.ok, why: r.why }); }
+  if (b.action === "test") return out(await notify(c, "✅ הודעת בדיקה מסולמאות\nאם קיבלת אותה, העדכונים האוטומטיים עובדים."));
+  if (b.action === "daily_now") return out(await notify(c, await daily(c)));
   if (b.action === "status") { const k = await creds(c); return out({ ok: true, ready: !!(k.key && k.phone), phone: k.phone ? k.phone.slice(0, 4) + "…" + k.phone.slice(-3) : "" }); }
   if (b.action === "setkey") {
     const key = String(b.apikey || "").trim();
