@@ -42,7 +42,8 @@ async function mail(text: string): Promise<{ ok: boolean; why?: string }> {
   if (!key || !sender) return { ok: false, why: "no_mail_service" };
   const lines = text.split("\n"), subject = "סולמאות: " + lines[0].replace(/^[^\p{L}\d]+/u, "").slice(0, 90);
   const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.7;color:#111;max-width:560px;margin:auto">
-  <div style="background:#3730a3;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-size:18px;font-weight:bold">סולמאות · עדכון</div>
+  <div style="text-align:center;padding:14px 16px 8px;border:1px solid #e3e0ef;border-bottom:0;border-radius:12px 12px 0 0;background:#fff"><a href="${SITE}"><img src="${SITE}mail-logo.png" width="210" alt="סולמאות" style="display:inline-block;width:210px;max-width:70%;height:auto;border:0"></a></div>
+  <div style="background:#3730a3;height:4px;line-height:4px;font-size:0">&nbsp;</div>
   <div style="border:1px solid #e3e0ef;border-top:0;padding:14px 16px;border-radius:0 0 12px 12px">${lines.map((l) => l ? esc(l) : "&nbsp;").join("<br>")}
   <p style="margin-top:16px"><a href="${SITE}">ללוח הניהול בסולמאות</a></p>
   <p style="font-size:12px;color:#666">אפשר לבחור אילו עדכונים יגיעו בלוח הניהול, בלשונית גיבויים.</p></div></div>`;
