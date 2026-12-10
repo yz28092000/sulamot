@@ -2,3 +2,10 @@
 node_modules/
 .env
 *.log
+
+# sources: build outputs and test artefacts
+src/supabase/_test.html
+src/supabase/sulamot-supabase.html
+src/*.png
+src/inv_*.json
+node_modules/

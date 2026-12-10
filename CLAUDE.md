@@ -1,0 +1,47 @@
+# סולמאות (Sulamot) – notes for Claude
+
+A Hebrew (RTL) app for reading and writing practice for learners with difficulties. One codebase, two outputs:
+
+- **The site** (GitHub Pages, this repository root, `index.html`) – runs on Supabase.
+- **The Claude version** – a claude.ai artifact, slug `c35c321f-bca3-46b6-9e3a-4a2d8c585ef7`, published from `src/new.html` (plus `three.min.js`).
+
+Talk to the user in Hebrew. Keep answers short.
+
+## Where things are
+
+- `src/new.html` – **the single source of truth** for the app (HTML, CSS, JS in one file, ~14k lines). The artifact is this file as is.
+- `src/supabase/sb.js … sb9.js` – site-only layer (Supabase auth, admin, data). Added on top of `new.html` by the build.
+- `src/supabase/build_sb.py` – builds `src/supabase/sulamot-supabase.html` from `new.html` + `sb*.js`. It patches exact strings in `new.html`; if it fails after an edit, the edited line is one it relies on – keep such lines unchanged.
+- `src/deploy.py` – runs the build and writes the root `index.html` (swaps the inline config for `<script src="config.js">`).
+- `supabase/functions/*` – Edge functions (deployed with the Supabase MCP, all `verify_jwt: false`). `supabase/*.sql` – migrations already applied.
+- Supabase project id: `uxqbgveeenxwybontxpv`.
+
+### Conventions inside new.html
+
+- Big features live in marked blocks, e.g. `/* ===== RQ-BEGIN … RQ-END ===== */` (3D reading race), `VB` (verbs and grammar), `SIM` (spelling signs), `LMAP` (learning map), `LFORM` (letter-formation sheet), `HOME2` (student dashboard), `READ2` (reading tools), `TSNAP` (teacher snapshot), `DAYS` (study days), `VBWS` (verb worksheets). CSS blocks are marked the same way (`/* BRAND2-BEGIN */`, `HOME2CSS`, …) and sit at the end of the **last** `<style>` block so they win.
+- Games: `GAMES[id]` (with `dom`), `GART[id]` (icon), `GSCHED[id]`, `G5INIT[id]` (items for the shared question engine `gmQ`), dispatch map in `renderGPlay`.
+- Worksheets: `WSC[cat]`, `WSGEN[cat](lv)`, `WSORD`.
+- Views: `go(view)`, render dispatch `else if (v === "…")`; teacher-allowed views are listed in one long `V.view !== …` guard (add new views next to `"lmap"`, not next to `"plan"` – the build patches that spot).
+- Learner record: `P[id]`, normalised in `norm()`; save with `persist(id)`. New fields need a line in `norm()`.
+- The original Sulamot logo is `slmLogo(kind)`. The association (עמותת סולם) logo must **not** appear anywhere.
+
+## Build, test, deploy
+
+```bash
+cd src
+python3 supabase/build_sb.py && node mktest.js     # site build + test page
+npm i playwright && npx playwright install chromium   # once
+node t97.js        # each t*.js prints "ERRS []" when clean; inv.js takes an inventory of screens
+python3 deploy.py  # writes ../index.html
+```
+Commit and push `main`; the Pages workflow deploys (it publishes everything except `src/`). If the run fails, wait ~90s and re-run: `gh workflow run "Deploy static content to Pages" --ref main`.
+
+Artifact: publish `src/new.html` as `index.html` with the artifact tools (`publish_files`, base_version from `get_artifact`).
+
+## Rules
+
+- Never delete or rewrite existing learning content (stories, questions, worksheets) or remove working features; redesigns are visual/additive only.
+- Never overwrite `config.js`, never delete `google6fd5051bddeb7b90.html`, never put a service_role key or other secret in the repo (it is public).
+- Images must not show women or girls over 6; avatars and illustrations use animals and objects.
+- Torah content only from Tanach, Bavli, Yerushalmi, Shulchan Aruch, Rambam; never invent sources; no practical halachic rulings.
+- Ask before sending email for the user. Passwords and one-time codes are entered by the user only.
