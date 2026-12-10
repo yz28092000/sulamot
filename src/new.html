@@ -2322,6 +2322,12 @@ input, select, textarea { border-radius: 12px; }
 .mtsck:focus-visible { outline: 3px solid #2b5bd7; }
 .mtsbx.ck { border-color: #2f8a3a; background: rgba(47,138,58,.16); }
 .mtsbx.ck .mtsx { top: -12px; left: -12px; width: 24px; height: 24px; line-height: 24px; font-size: 15px; }
+.mtsck.n { color: #1b2f8a; font-weight: 700; }
+.mtspick { position: absolute; z-index: 5; display: grid; grid-template-columns: repeat(7, 40px); gap: 4px; padding: 6px; background: #fffdf5; border: 1.5px solid #c8a04a; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.3); direction: rtl; user-select: none; }
+.mtspick button { height: 40px; border-radius: 8px; border: 1px solid #d8c18c; background: #fff; font: 700 18px Arial, sans-serif; color: #1b2f8a; cursor: pointer; padding: 0; }
+.mtspick button.x { color: #9b1c1c; } .mtspick button.del { grid-column: span 2; font-size: 14px; color: #5b3920; }
+.mtspick button.on { background: #f0d998; border-color: #8e6a22; }
+.mtspick button:focus-visible { outline: 3px solid #2b5bd7; outline-offset: 1px; }
 /* MT2CSS-END */
 </style>
 
@@ -15145,7 +15151,7 @@ function mtEditor() {
         var s = document.createElement("section"); s.className = "card";
         s.innerHTML = '<h2>מעלות התורה: התשובות של ' + esc(p.name) + '</h2>' + rows.map(function (it) {
           var a = p.mt[it.id], qs = mtQs(it), titled = mtTitled(it);
-          return '<details class="mtrev"><summary><b>' + esc(it.t) + '</b> <span class="small">' + (mtDafTxt(it) ? esc(mtDafTxt(it)) + ' · ' : '') + 'עודכן ' + fmtD(a.t) + '</span></summary>' + ((a.a || []).some(function (x) { return x && x.trim(); }) ? '<ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + (a.a[k] && a.a[k].trim() ? esc(a.a[k]).replace(/\n/g, "<br>") : '<span class="small">לא נכתבה תשובה</span>') + '</li>'; }).join("") + '</ol>' : '') + (a.b && it.pg && it.pg.length ? '<b>על הדף:</b><ol class="mtsrev">' + it.bx.concat(a.fx || []).filter(function (b) { return (a.b[b.id] || "").trim(); }).map(function (b) { return '<li>' + (b.k === "c" ? (a.b[b.id] === "v" ? "סימן ✓" : "סימן ✗") : esc(a.b[b.id]).replace(/\n/g, "<br>")) + '</li>'; }).join("") + '</ol>' : '') + '</details>';
+          return '<details class="mtrev"><summary><b>' + esc(it.t) + '</b> <span class="small">' + (mtDafTxt(it) ? esc(mtDafTxt(it)) + ' · ' : '') + 'עודכן ' + fmtD(a.t) + '</span></summary>' + ((a.a || []).some(function (x) { return x && x.trim(); }) ? '<ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + (a.a[k] && a.a[k].trim() ? esc(a.a[k]).replace(/\n/g, "<br>") : '<span class="small">לא נכתבה תשובה</span>') + '</li>'; }).join("") + '</ol>' : '') + (a.b && it.pg && it.pg.length ? '<b>על הדף:</b><ol class="mtsrev">' + it.bx.concat(a.fx || []).filter(function (b) { return (a.b[b.id] || "").trim(); }).map(function (b) { return '<li>' + (b.k === "c" ? (/^\d/.test(a.b[b.id]) ? "מספר " + a.b[b.id] : "סימן " + mtsMk(a.b[b.id])) : esc(a.b[b.id]).replace(/\n/g, "<br>")) + '</li>'; }).join("") + '</ol>' : '') + '</details>';
         }).join("");
         var m = $("main"); m.appendChild(s);
       } catch (e) {}
@@ -15159,6 +15165,8 @@ function mtEditor() {
    the computer (PDF or picture); its pages become pictures in the "media" bucket, writing places are
    found on the lines of the page (and can be moved, added or removed), and the learner types on the
    page itself, as if writing on the printed sheet. Answers: p.mt[id].b = { boxId: text }. */
+function mtsMk(v) { return v === "v" ? "✓" : v === "x" ? "✗" : /^\d{1,2}$/.test(v || "") ? v : ""; }
+function mtsMkName(v) { return v === "v" ? "וי" : v === "x" ? "איקס" : /^\d{1,2}$/.test(v || "") ? "מספר " + v : "ריק"; }
 function mtsId() { return Math.random().toString(36).slice(2, 10); }
 var MTS = { lib: null, drag: null, zoom: 1, qopen: false };
 function mtsOn() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.cli); }
@@ -15359,7 +15367,7 @@ function mtsPagesHTML(it, mode, a) {
     return '<div class="mtspg" data-mtspg="' + p + '" style="aspect-ratio:' + pg.w + ' / ' + pg.h + '"><img src="' + esc(pg.u) + '" alt="עמוד ' + (p + 1) + ' של דף העבודה" draggable="false">' + bs.map(function (b, k) {
       var pos = 'right:' + ((1 - b.x - b.w) * 100).toFixed(3) + '%;top:' + (b.y * 100).toFixed(3) + '%;width:' + (b.w * 100).toFixed(3) + '%;height:' + (b.h * 100).toFixed(3) + '%';
       if (mode === "edit") return '<div class="mtsbx' + (b.k === "c" ? " ck" : "") + '" data-mtsbx="' + esc(b.id) + '" style="' + pos + '"><button type="button" class="mtsx" data-mtsdel="' + esc(b.id) + '" aria-label="הסרת מקום כתיבה">×</button></div>';
-      if (b.k === "c") { var v = (a && a.b && a.b[b.id]) || ""; return '<button type="button" class="mtsck' + (v ? " " + v : "") + '" data-mtsck="' + esc(b.id) + '" style="' + pos + ';font-size:' + (b.w * 100 * 0.95).toFixed(2) + 'cqw" aria-label="ריבוע סימון ' + (k + 1) + ' בעמוד ' + (p + 1) + ': ' + (v === "v" ? "וי" : v === "x" ? "איקס" : "ריק") + '">' + (v === "v" ? "✓" : v === "x" ? "✗" : "") + '</button>'; }
+      if (b.k === "c") { var v = (a && a.b && a.b[b.id]) || ""; return '<button type="button" class="mtsck' + (v === "v" || v === "x" ? " " + v : v ? " n" : "") + '" data-mtsck="' + esc(b.id) + '" style="' + pos + ';font-size:' + (b.w * 100 * (/^\d\d$/.test(v) ? 0.62 : 0.9)).toFixed(2) + 'cqw" aria-haspopup="true" aria-label="ריבוע סימון ' + (k + 1) + ' בעמוד ' + (p + 1) + ': ' + mtsMkName(v) + '">' + mtsMk(v) + '</button>'; }
       return '<textarea class="mtsta' + (b.fx ? " fx" : "") + '" data-mtsb="' + esc(b.id) + '" dir="rtl" maxlength="1500" spellcheck="false" aria-label="מקום כתיבה ' + (k + 1) + ' בעמוד ' + (p + 1) + '" style="' + pos + ';font-size:' + mtsFont(it, b).toFixed(2) + 'cqw">' + esc((a && a.b && a.b[b.id]) || "") + '</textarea>';
     }).join("") + '</div>';
   }).join("");
@@ -15369,7 +15377,7 @@ function mtsEdit(D, i, done) {
   var it = D.items[i]; it.bx = it.bx || [];
   var ov = document.getElementById("mtsov") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "mtsov" }));
   ov.className = "mtsov mtpage"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "מקומות הכתיבה בדף");
-  ov.innerHTML = '<div class="mtsbar"><b>מקומות הכתיבה · ' + esc(it.t || "שיעור") + ' <span class="mtcnt">' + it.bx.length + '</span></b><span class="sp"></span><button class="mtbtn" id="mtssq" aria-pressed="' + !!MTS.sq + '">' + (MTS.sq ? "סיום הוספת ריבועים" : "הוספת ריבוע ✓✗") + '</button><button class="mtbtn" id="mtsauto">זיהוי אוטומטי מחדש</button><button class="mtbtn ghost" id="mtsclr">הסרת כולם</button><button class="mtbtn gold" id="mtsdone">סיום</button></div>' +
+  ov.innerHTML = '<div class="mtsbar"><b>מקומות הכתיבה · ' + esc(it.t || "שיעור") + ' <span class="mtcnt">' + it.bx.length + '</span></b><span class="sp"></span><button class="mtbtn" id="mtssq" aria-pressed="' + !!MTS.sq + '">' + (MTS.sq ? "סיום הוספת ריבועים" : "הוספת ריבוע ✓✗ / מספור") + '</button><button class="mtbtn" id="mtsauto">זיהוי אוטומטי מחדש</button><button class="mtbtn ghost" id="mtsclr">הסרת כולם</button><button class="mtbtn gold" id="mtsdone">סיום</button></div>' +
     '<p class="mtnote mtshelp">גוררים על הדף כדי לסמן מקום כתיבה חדש (תכלת). ריבועי ✓✗ מסומנים בירוק; כדי להוסיף אחד לוחצים "הוספת ריבוע" ואז על המקום בדף. לוחצים על × כדי להסיר. שינוי נשמר בלחיצה על "שמירה" במסך הניהול.</p><div class="mtspages edit">' + mtsPagesHTML(it, "edit") + '</div>';
   var close = function () { MTS.sq = false; ov.remove(); document.removeEventListener("keydown", esc1); (done || mtEditor)(); };
   function esc1(e) { if (e.key === "Escape") close(); }
@@ -15399,7 +15407,7 @@ function mtsEdit(D, i, done) {
 /* the learner: write on the page */
 function mtsSheet(p, it, i) {
   var a = p ? mtAns(p, it) : null;
-  return '<div class="mtsheetwrap" data-mtsw="' + i + '"><div class="mtsbar in"><span class="mtnote">' + (p ? 'כותבים על הדף במקומות המסומנים. כדי לכתוב במקום אחר לוחצים פעמיים על המקום בדף. בריבוע קטן לוחצים: פעם אחת ✓, פעמיים ✗, שלוש פעמים מחיקה. הכול נשמר מעצמו.' : 'כך התלמיד יראה את הדף.') + '</span><span class="sp"></span>' +
+  return '<div class="mtsheetwrap" data-mtsw="' + i + '"><div class="mtsbar in"><span class="mtnote">' + (p ? 'כותבים על הדף במקומות המסומנים. כדי לכתוב במקום אחר לוחצים פעמיים על המקום בדף. בריבוע קטן לוחצים ובוחרים ✓, ✗ או מספר (אפשר גם להקליד מספר). הכול נשמר מעצמו.' : 'כך התלמיד יראה את הדף.') + '</span><span class="sp"></span>' +
     '<button class="mtbtn" id="mtszo" aria-label="הקטנת הדף">−</button><button class="mtbtn" id="mtszi" aria-label="הגדלת הדף">+</button>' + (p ? '<button class="mtbtn ghost" id="mtsprint">הדפסה</button>' : '') + '<span class="mtsaved" id="mtssaved" role="status">' + (a && a.t ? "נשמר" : "") + '</span></div>' +
     '<div class="mtspages' + (p ? " wr" : "") + '" style="--z:' + MTS.zoom + '">' + mtsPagesHTML(it, "write", a) + '</div></div>';
 }
@@ -15415,10 +15423,38 @@ function mtsBind(it) {
     t.addEventListener("input", function () { a.b[t.getAttribute("data-mtsb")] = t.value; save(); });
     t.addEventListener("keydown", function (e) { if (e.key === "Tab" && !e.shiftKey && k === tas.length - 1) return; if (e.key === "Enter" && !e.shiftKey && t.scrollHeight <= t.clientHeight + 2) { e.preventDefault(); var nx = tas[k + 1]; if (nx) nx.focus(); } });
   });
-  w.querySelectorAll("[data-mtsck]").forEach(function (bt) { bt.addEventListener("click", function () {
-    var id = bt.getAttribute("data-mtsck"), v = a.b[id] || "", nv = v === "" ? "v" : v === "v" ? "x" : ""; a.b[id] = nv;
-    bt.className = "mtsck" + (nv ? " " + nv : ""); bt.textContent = nv === "v" ? "✓" : nv === "x" ? "✗" : ""; bt.setAttribute("aria-label", bt.getAttribute("aria-label").replace(/: .*$/, ": " + (nv === "v" ? "וי" : nv === "x" ? "איקס" : "ריק"))); save();
-  }); });
+  /* a square: a small chooser with ✓, ✗ and numbers; on the keyboard: digits, v or x, Delete */
+  function setMk(bt, nv) {
+    var id = bt.getAttribute("data-mtsck"); a.b[id] = nv; save();
+    var w0 = parseFloat(bt.style.width) || 2; bt.className = "mtsck" + (nv === "v" || nv === "x" ? " " + nv : nv ? " n" : ""); bt.textContent = mtsMk(nv);
+    bt.style.fontSize = (w0 * (/^\d\d$/.test(nv) ? 0.62 : 0.9)).toFixed(2) + "cqw";
+    bt.setAttribute("aria-label", bt.getAttribute("aria-label").replace(/: .*$/, ": " + mtsMkName(nv)));
+  }
+  function closePick(back) { var o = document.querySelector(".mtspick"); if (!o) return; var b0 = o._bt; o.remove(); document.removeEventListener("mousedown", outside, true); if (back && b0) b0.focus(); }
+  function outside(e) { if (!e.target.closest(".mtspick") && !e.target.closest("[data-mtsck]")) closePick(); }
+  function openPick(bt) {
+    closePick(); var pg = bt.closest(".mtspg"), o = document.createElement("div"); o.className = "mtspick"; o.setAttribute("role", "group"); o.setAttribute("aria-label", "בחירת סימון"); o._bt = bt;
+    var cur0 = a.b[bt.getAttribute("data-mtsck")] || "", opts = [["v", "✓"], ["x", "✗"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return [String(n), String(n)]; })).concat([["", "מחיקה"]]);
+    o.innerHTML = opts.map(function (x) { return '<button type="button" data-mv="' + x[0] + '" class="' + (x[0] === "v" ? "v" : x[0] === "x" ? "x" : x[0] ? "n" : "del") + (x[0] === cur0 && cur0 ? " on" : "") + '" aria-label="' + (x[0] ? mtsMkName(x[0]) : "מחיקה") + '">' + x[1] + '</button>'; }).join("");
+    pg.appendChild(o);
+    var pr = pg.getBoundingClientRect(), br = bt.getBoundingClientRect(), ow = o.offsetWidth, oh = o.offsetHeight;
+    var left = Math.max(4, Math.min(pr.width - ow - 4, br.left - pr.left + br.width / 2 - ow / 2)), top = br.bottom - pr.top + 6; if (top + oh > pr.height - 4) top = br.top - pr.top - oh - 6;
+    o.style.left = left + "px"; o.style.top = Math.max(4, top) + "px";
+    o.querySelectorAll("[data-mv]").forEach(function (c) { c.addEventListener("click", function () { setMk(bt, c.getAttribute("data-mv")); closePick(true); }); });
+    o.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closePick(true); } });
+    setTimeout(function () { document.addEventListener("mousedown", outside, true); }, 0);
+    var first = o.querySelector(".on") || o.querySelector("button"); if (first) first.focus();
+  }
+  w.querySelectorAll("[data-mtsck]").forEach(function (bt) {
+    var typed = "", tm = null;
+    bt.addEventListener("click", function () { if (document.querySelector(".mtspick") && document.querySelector(".mtspick")._bt === bt) closePick(); else openPick(bt); });
+    bt.addEventListener("keydown", function (e) {
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); typed = (typed + e.key).slice(-2); clearTimeout(tm); tm = setTimeout(function () { typed = ""; }, 900); var n = String(parseInt(typed, 10)); if (n !== "0") setMk(bt, n); return; }
+      if (/^[vVו]$/.test(e.key)) { e.preventDefault(); setMk(bt, "v"); return; }
+      if (/^[xXס]$/.test(e.key)) { e.preventDefault(); setMk(bt, "x"); return; }
+      if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); setMk(bt, ""); }
+    });
+  });
   /* a double click anywhere on the page opens a text box right there (the text starts where the click was) */
   w.querySelectorAll("[data-mtspg]").forEach(function (pg) {
     pg.addEventListener("dblclick", function (e) {
@@ -15440,7 +15476,7 @@ function mtsBind(it) {
     var W = 720, body = it.pg.map(function (pg, pp) {
       var r = pg.h / pg.w, bs = it.bx.concat(a.fx || []).filter(function (b) { return b.p === pp && (a.b[b.id] || "").trim(); });
       return '<div class="pg" style="width:' + W + 'px;height:' + Math.round(W * r) + 'px"><img src="' + esc(pg.u) + '">' + bs.map(function (b) {
-        if (b.k === "c") return '<div class="t c" style="right:' + ((1 - b.x - b.w) * 100) + '%;top:' + (b.y * 100) + '%;width:' + (b.w * 100) + '%;height:' + (b.h * 100) + '%;font-size:' + (b.w * W * 0.95).toFixed(1) + 'px">' + (a.b[b.id] === "v" ? "✓" : a.b[b.id] === "x" ? "✗" : "") + '</div>';
+        if (b.k === "c") return '<div class="t c" style="right:' + ((1 - b.x - b.w) * 100) + '%;top:' + (b.y * 100) + '%;width:' + (b.w * 100) + '%;height:' + (b.h * 100) + '%;font-size:' + (b.w * W * 0.95).toFixed(1) + 'px">' + mtsMk(a.b[b.id]) + '</div>';
         return '<div class="t" style="right:' + ((1 - b.x - b.w) * 100) + '%;top:' + (b.y * 100) + '%;width:' + (b.w * 100) + '%;min-height:' + (b.h * 100) + '%;font-size:' + (mtsFont(it, b) * W / 100).toFixed(1) + 'px">' + esc(a.b[b.id]).replace(/\n/g, "<br>") + '</div>';
       }).join("") + '</div>';
     }).join("");
