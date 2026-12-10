@@ -2432,12 +2432,23 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 760px) { .tskpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tsgrid2 { grid-template-columns: 1fr; } .tsbar { grid-template-columns: 7em minmax(0, 1fr) 3em; grid-template-areas: "n t v" "g c c"; } }
 @media print { html.tsprint body > *:not(main):not(#main), html.tsprint .app-header, html.tsprint #settings { display: none !important; } html.tsprint #main > *:not(#tsnap) { display: none !important; } html.tsprint #tsnap { box-shadow: none !important; border: 0 !important; } html.tsprint #tsnap button { display: none !important; } html.tsprint .tsgrid2 { break-inside: avoid; } }
 /* TSNAPCSS-END */
+/* DAYSCSS-BEGIN */
+.sdset .row { flex-wrap: wrap; gap: 6px; } .sdtag { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.attoff { color: var(--muted); font-weight: 600; } tr.attoffrow td { color: var(--muted); background: rgba(0, 0, 0, .025); }
+.attmon td.attoffd { background: repeating-linear-gradient(45deg, rgba(0, 0, 0, .035) 0 4px, transparent 4px 8px); }
+.h2rungs i.off { opacity: .35; background: rgba(255, 255, 255, .06); }
+.set > summary { list-style: none; } .set > summary::-webkit-details-marker { display: none; }
+.setchev { margin-inline-start: auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); transition: transform .2s; }
+.setchev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.set[open] > summary .setchev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .setchev { transition: none; } }
+/* DAYSCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
 
 <details class="set" id="settings" hidden>
-  <summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>התאמות קריאה</summary>
+  <summary><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>התאמות קריאה<span class="setchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
   <div class="rows">
     <div class="row"><span>גודל כתב</span><button class="chip" data-set="fs" data-v="20">קטן</button><button class="chip" data-set="fs" data-v="24">רגיל</button><button class="chip" data-set="fs" data-v="30">גדול</button></div>
     <div class="row"><span>רווח בין שורות</span><button class="chip" data-set="lh" data-v="1.7">צפוף</button><button class="chip" data-set="lh" data-v="2">רגיל</button><button class="chip" data-set="lh" data-v="2.4">רחב</button></div>
@@ -2660,6 +2671,7 @@ function norm(d) {
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
   ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
+  d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   planNorm(d);
   return d;
 }
@@ -11423,15 +11435,16 @@ function h2Stats(p) {
     days[h2Day(x.t)] = 1;
     pts += x.k === "read" ? 10 : x.k === "att" ? (x.ok ? 5 : 1) : x.k === "write" ? 15 : Math.max(2, Math.round((x.sc || 0) / 10));
   });
-  var today = new Date(); today.setHours(12, 0, 0, 0);
-  var streak = 0, d = new Date(today); if (!days[h2Day(d)]) d.setDate(d.getDate() - 1);
-  while (days[h2Day(d)]) { streak++; d.setDate(d.getDate() - 1); }
+  var today = new Date(); today.setHours(12, 0, 0, 0); var sd = sdOf(p), isSd = function (x) { return !sd || sd.indexOf(x.getDay()) >= 0; };
+  /* the streak counts study days in a row; a day off does not break it */
+  var streak = 0, d = new Date(today), guard = 0; if (!days[h2Day(d)]) d.setDate(d.getDate() - 1);
+  while (guard++ < 400) { if (days[h2Day(d)]) streak++; else if (isSd(d)) break; d.setDate(d.getDate() - 1); }
   var keys = Object.keys(days).map(Number).sort(), best = 0, run = 0, prev = null;
   keys.forEach(function (k) { var dt = new Date(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100, 12); if (prev && (dt - prev) / 864e5 < 1.5) run++; else run = 1; best = Math.max(best, run); prev = dt; });
   var wk = [], s0 = new Date(today); s0.setDate(s0.getDate() - s0.getDay());
-  for (var i = 0; i < 7; i++) { var x = new Date(s0); x.setDate(s0.getDate() + i); wk.push({ on: !!days[h2Day(x)], today: h2Day(x) === h2Day(today), fut: x > today }); }
-  var wkOn = wk.filter(function (x) { return x.on; }).length;
-  return { a: a, pts: pts, streak: streak, best: best, wk: wk, wkOn: wkOn, days: keys.length, todayK: h2Day(today) };
+  for (var i = 0; i < 7; i++) { var x = new Date(s0); x.setDate(s0.getDate() + i); wk.push({ on: !!days[h2Day(x)], today: h2Day(x) === h2Day(today), fut: x > today, sd: isSd(x) }); }
+  var wkOn = wk.filter(function (x) { return x.on && x.sd; }).length, goal = sd ? sd.length : 5;
+  return { a: a, pts: pts, streak: streak, best: best, wk: wk, wkOn: wkOn, goal: goal, days: keys.length, todayK: h2Day(today) };
 }
 var H2BADGES = [
   { id: "first", n: "צעד ראשון", d: "הפעילות הראשונה בסולמאות", ic: "★", f: function (p, S) { return [Math.min(1, S.a.length), 1]; } },
@@ -11445,7 +11458,7 @@ var H2BADGES = [
   { id: "w1", n: "דף עבודה ראשון", d: "פותרים דף עבודה", ic: "✎", f: function (p, S) { return [Math.min(1, (p.ws || []).length), 1]; } },
   { id: "wr5", n: "כותב צעיר", d: "חמישה תרגולי כתיבה", ic: "✍", f: function (p, S) { return [Math.min(5, (p.writes || []).length), 5]; } },
   { id: "top", n: "בדיוק!", d: "100% במשחק או בדף עבודה", ic: "✓", f: function (p, S) { return [S.a.some(function (x) { return (x.k === "game" || x.k === "ws") && x.sc >= 100; }) ? 1 : 0, 1]; } },
-  { id: "wk5", n: "יעד שבועי", d: "חמישה ימי למידה בשבוע אחד", ic: "◆", f: function (p, S) { return [Math.min(5, S.wkOn), 5]; } }
+  { id: "wk5", n: "יעד שבועי", d: "כל ימי הלימוד בשבוע אחד", ic: "◆", f: function (p, S) { return [Math.min(S.goal, S.wkOn), S.goal]; } }
 ];
 function h2Badges(p, S) { return H2BADGES.map(function (b) { var r = b.f(p, S); return { b: b, cur: r[0], goal: r[1], ok: r[0] >= r[1] }; }); }
 function h2Tasks(p, S, w) {
@@ -11462,7 +11475,7 @@ function h2HTML(p, w) {
   var dn = ["א", "ב", "ג", "ד", "ה", "ו", "ש"], tdone = T.filter(function (x) { return x.ok; }).length;
   var h = '<section class="h2hero" aria-label="הלוח שלי"><div class="h2who"><button class="h2avbtn" id="h2av" aria-label="בחירת דמות">' + av + '<span class="h2edit">החלפה</span></button><div><p class="h2hi">' + hi + ',</p><h1 class="h2name">' + esc(p.name) + '</h1><p class="h2sub">' + (S.streak ? 'יום ' + S.streak + ' ברצף. ממשיכים לטפס!' : 'כל יום של למידה הוא שלב בסולם.') + '</p>' +
     '<button class="btn h2go" id="h2go">' + (w ? "מתחילים לכתוב" : "מתחילים לקרוא") + '</button></div></div>' +
-    '<div class="h2stats"><div class="h2ladder" aria-label="השבוע שלי: ' + S.wkOn + ' ימי למידה"><span class="h2lab">השבוע שלי</span><div class="h2rungs">' + S.wk.map(function (d, i) { return '<i class="' + (d.on ? "on" : "") + (d.today ? " today" : "") + '" style="--i:' + i + '"><b>' + dn[i] + '</b></i>'; }).join("") + '</div><span class="h2num">' + S.wkOn + ' מתוך 5 ימים ליעד</span></div>' +
+    '<div class="h2stats"><div class="h2ladder" aria-label="השבוע שלי: ' + S.wkOn + ' ימי למידה"><span class="h2lab">השבוע שלי</span><div class="h2rungs">' + S.wk.map(function (d, i) { return '<i class="' + (d.on ? "on" : "") + (d.today ? " today" : "") + (d.sd ? "" : " off") + '" style="--i:' + i + '"' + (d.sd ? '' : ' title="לא יום לימוד"') + '><b>' + dn[i] + '</b></i>'; }).join("") + '</div><span class="h2num">' + Math.min(S.wkOn, S.goal) + ' מתוך ' + S.goal + ' ימי לימוד השבוע' + (sdOf(p) ? ' (' + sdTxt(p) + ')' : '') + '</span></div>' +
     '<div class="h2pill h2pts"><b>' + S.pts + '</b><span>נקודות</span></div><div class="h2pill h2str"><b>' + S.streak + '</b><span>ימים ברצף</span></div></div></section>';
   h += '<div class="h2row"><section class="card h2tasks"><h2>המשימות של היום <span class="h2cnt">' + tdone + '/' + T.length + '</span></h2><ul>' + T.map(function (t, i) { return '<li class="' + (t.ok ? "ok" : "") + '"><span class="h2chk" aria-hidden="true">' + (t.ok ? "✓" : "") + '</span><span class="h2tn">' + esc(t.n) + '</span>' + (t.ok ? '<span class="small">בוצע</span>' : '<button class="btn sm" data-h2t="' + esc(t.act) + '">לביצוע</button>') + '</li>'; }).join("") + '</ul></section>' +
     '<section class="card h2badges"><h2>ההישגים שלי <span class="h2cnt">' + got + '/' + B.length + '</span></h2><div class="h2bgrid">' + B.map(function (x) { return '<div class="h2b' + (x.ok ? " ok" : "") + '" title="' + esc(x.b.d) + '"><span class="h2bi" aria-hidden="true">' + x.b.ic + '</span><b>' + x.b.n + '</b><span class="small">' + (x.ok ? esc(x.b.d) : x.cur + '/' + x.goal) + '</span></div>'; }).join("") + '</div></section></div>';
@@ -11594,7 +11607,7 @@ function tsSnapHTML(p) {
   var tm = at.filter(function (x) { return x.m; }), tAv = tm.length ? Math.round(tm.reduce(function (s, x) { return s + x.m; }, 0) / tm.length / 1000) : null;
   var act = function (r) { var g = (TSPLG[r.k] || []).filter(function (x) { return GAMES[x]; })[0]; return g ? '<button class="btn sm" data-tsg="' + g + '">תרגול: ' + esc(GAMES[g].n) + '</button>' : ''; };
   return '<section class="card tsnap" id="tsnap"><div class="tshead"><div><h2>תמונת מצב: ' + esc(p.name) + '</h2><p class="small">מבוסס על כל התשובות, המשחקים ודפי העבודה. מתעדכן לבד.</p></div><button class="btn" id="tspdf">ייצוא ל־PDF</button></div>' +
-    '<div class="tskpi"><div><b>' + (first === null ? "—" : first + "%") + '</b><span>הבנה בניסיון ראשון</span></div><div><b>' + (prAv === null ? "—" : prAv + "%") + '</b><span>ממוצע במשחקים ובדפים</span></div><div><b>' + at.length + '</b><span>שאלות הבנה שנענו</span></div><div><b>' + (tAv === null ? "—" : tAv + " שנ׳") + '</b><span>זמן ממוצע לשאלה</span></div></div>' +
+    '<div class="tskpi"><div><b>' + (first === null ? "—" : first + "%") + '</b><span>הבנה בניסיון ראשון</span></div><div><b>' + (prAv === null ? "—" : prAv + "%") + '</b><span>ממוצע במשחקים ובדפים</span></div><div><b>' + at.length + '</b><span>שאלות הבנה שנענו</span></div><div><b>' + (tAv === null ? "—" : tAv + " שנ׳") + '</b><span>זמן ממוצע לשאלה</span></div>' + (function () { var a = sdAttend(p, 30); return a ? '<div><b>' + (a.pc === null ? "—" : a.pc + "%") + '</b><span>נוכחות ב־30 יום (' + a.ok + '/' + a.tot + ')</span><span class="small">ימים ' + sdTxt(p) + '</span></div>' : ''; })() + '</div>' +
     '<div class="tsgrid2"><div class="tsbox"><h3>אחוז הצלחה לאורך זמן</h3><div class="tsleg"><span><i style="background:#3730a3"></i>הבנת הנקרא</span><span><i style="background:#12b0a1"></i>משחקים ודפי עבודה</span></div>' + tsLine(W8) + '</div>' +
     '<div class="tsbox"><h3>פרופיל מיומנויות הבנה</h3>' + tsBars(PL) + '</div></div>' +
     '<div class="tsgrid2"><div class="tsbox tsgood"><h3>תחומי חוזק</h3>' + (strong.length ? '<ul>' + strong.map(function (r) { return '<li><b>' + r.n + '</b> · ' + r.pc + '%</li>'; }).join("") + '</ul>' : '<p class="small">עוד אין מספיק נתונים.</p>') + '</div>' +
@@ -11620,6 +11633,29 @@ function tsBind(p) {
   };
 })();
 /* ===== TSNAP-END ===== */
+/* ===== DAYS-BEGIN: a learner's fixed study days ===== */
+var SDNAME = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+function sdOf(p) { return p && Array.isArray(p.days) && p.days.length ? p.days : null; }
+function sdIs(p, key) { var d = sdOf(p); return !d || d.indexOf(new Date(key + "T12:00:00").getDay()) >= 0; }
+function sdTxt(p) { var d = sdOf(p); return d ? d.map(function (i) { return SDNAME[i]; }).join(", ") : ""; }
+/* was the learner there on that day: an entry in the log, or any activity */
+function sdPresent(p, key) { if ((p.att || []).some(function (x) { return x && dKey(x.t) === key; })) return true; var a = attActs(p, key); return !!(a.r || a.g || a.w || a.q); }
+/* attendance on study days over the last n days (today included) */
+function sdAttend(p, n) {
+  var d = sdOf(p); if (!d) return null;
+  var tot = 0, ok = 0, extra = 0, t = Date.now();
+  for (var i = 0; i < n; i++) { var k = dKey(t - i * 864e5); if (sdIs(p, k)) { tot++; if (sdPresent(p, k)) ok++; } else if (sdPresent(p, k)) extra++; }
+  return { tot: tot, ok: ok, extra: extra, pc: tot ? Math.round(ok / tot * 100) : null };
+}
+function sdField(px, v) {
+  var cur = (v && Array.isArray(v.days)) ? v.days : [];
+  return '<fieldset class="orgset sdset"><legend>ימי לימוד <small>(לא חובה)</small></legend><div class="row" role="group" aria-label="ימי לימוד">' +
+    [0, 1, 2, 3, 4, 5].map(function (i) { return '<button type="button" class="chip" data-sd="' + px + '" data-sdi="' + i + '" aria-pressed="' + (cur.indexOf(i) >= 0) + '">יום ' + SDNAME[i] + '</button>'; }).join("") +
+    '</div><p class="small">הימים שבהם התלמיד לומד. לפיהם נספרים הנוכחות, הדוחות והיעד השבועי. בלי בחירה, כל הימים נספרים.</p></fieldset>';
+}
+function sdRead(px) { var a = []; each('[data-sd="' + px + '"][aria-pressed="true"]', function (b) { a.push(+b.getAttribute("data-sdi")); }); return a.sort(); }
+function sdBind(px) { each('[data-sd="' + px + '"]', function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); snd("tick"); }); }); }
+/* ===== DAYS-END ===== */
 function wsMatch(src, L, Rf) { var rows = src.map(function (x) { return { l: L(x), r: Rf(x) }; }), R = shuffle(rows.map(function (x) { return x.r; })); return { t: "match", L: rows.map(function (x) { return x.l; }), R: R, a: rows.map(function (x) { return R.indexOf(x.r); }) }; }
 function wsSentOrder(lv, n) {
   var mn = [3, 4, 4, 5, 6][Math.min(4, lv - 1)], mx = mn + 2, pool = [];
@@ -12437,7 +12473,7 @@ function tStu() {
   else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
     if (TD.edit === id) return orgEditRow(id);
-    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }) + '</tbody></table></div></section>';
@@ -12592,13 +12628,14 @@ function attRender(map, title, rerender, pre) {
   var ids = Object.keys(map || {}).sort(function (a, b) { return map[a].name.localeCompare(map[b].name, "he"); }), h = pre || "";
   h += '<section class="card"><div class="adm-tools"><div><h2>יומן נוכחות' + (title ? ' · ' + esc(title) : '') + '</h2><p class="small">היומן מתמלא לבד: בכל פעם שתלמיד נכנס לתוכנה נרשמים התאריך והשעה.</p></div><div class="row"><button class="chip" data-attm="day" aria-pressed="' + (ATT.mode === "day") + '">לפי יום</button><button class="chip" data-attm="month" aria-pressed="' + (ATT.mode === "month") + '">לפי חודש</button></div></div>';
   if (ATT.mode === "day") {
-    var k = ATT.day, pres = ids.filter(function (id) { return attDays(map[id], k).length; }), wd = new Date(k + "T12:00:00").getDay();
+    var k = ATT.day, pres = ids.filter(function (id) { return attDays(map[id], k).length; }), wd = new Date(k + "T12:00:00").getDay(), sch = ids.filter(function (id) { return sdIs(map[id], k); }), presS = sch.filter(function (id) { return attDays(map[id], k).length; }), presX = pres.length - presS.length;
     h += '<div class="attnav"><button class="btn sm" id="attprev">‹ יום קודם</button><label class="field attdate"><span class="vh">תאריך</span><input type="date" id="attday" value="' + k + '"></label><button class="btn sm" id="attnext">יום הבא ›</button><button class="btn sm quiet" id="atttoday">היום</button></div>' +
-      '<p class="attsum"><b>יום ' + HEBDAY[wd] + ' · ' + new Date(k + "T12:00:00").toLocaleDateString("he-IL") + '</b> · נכחו <b>' + pres.length + '</b> מתוך ' + ids.length + ' תלמידים</p>';
+      '<p class="attsum"><b>יום ' + HEBDAY[wd] + ' · ' + new Date(k + "T12:00:00").toLocaleDateString("he-IL") + '</b> · נכחו <b>' + presS.length + '</b> מתוך ' + sch.length + ' תלמידים שלומדים ביום הזה' + (presX > 0 ? ' · עוד ' + presX + ' נכנסו ביום שאינו יום הלימוד שלהם' : '') + '</p>';
     if (!ids.length) h += '<p>עוד אין תלמידים בכיתה.</p>';
     else h += '<div class="tscroll"><table class="rgtable atttab"><thead><tr><th>שם</th><th>סולם</th><th>נוכחות</th><th>שעות כניסה</th><th>מה עשה באותו יום</th></tr></thead><tbody>' + ids.map(function (id) {
       var p = map[id], e = attDays(p, k), a = attActs(p, k), acts = [a.r ? a.r + " קריאות" : "", a.q ? a.q + " שאלות" : "", a.g ? a.g + " משחקים" : "", a.w ? a.w + " תרגילי כתיבה" : ""].filter(Boolean).join(" · ");
-      return '<tr class="' + (e.length ? "attin" : "attout") + '"><td>' + esc(p.name) + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + (e.length ? '<span class="attok">✓ נכח</span>' : '<span class="attno">לא נכנס</span>') + '</td><td dir="ltr" class="atttimes">' + (e.map(function (x) { return hm(x.t); }).join(", ") || "—") + '</td><td>' + (acts || "—") + '</td></tr>';
+      var sdk = sdIs(p, k);
+      return '<tr class="' + (e.length ? "attin" : (sdk ? "attout" : "attoffrow")) + '"><td>' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + (e.length ? '<span class="attok">✓ נכח</span>' + (sdk ? '' : '<br><span class="small">לא יום לימוד</span>') : (sdk ? '<span class="attno">לא נכנס</span>' : '<span class="attoff">לא יום לימוד</span>')) + '</td><td dir="ltr" class="atttimes">' + (e.map(function (x) { return hm(x.t); }).join(", ") || "—") + '</td><td>' + (acts || "—") + '</td></tr>';
     }).join("") + '</tbody></table></div>';
   } else {
     var m = ATT.month, y = +m.slice(0, 4), mo = +m.slice(5, 7), nd = new Date(y, mo, 0).getDate(), days = [];
@@ -12607,7 +12644,8 @@ function attRender(map, title, rerender, pre) {
     if (!ids.length) h += '<p>עוד אין תלמידים בכיתה.</p>';
     else h += '<div class="tscroll"><table class="rgtable attmon"><thead><tr><th class="attname">שם</th>' + days.map(function (d) { var wd2 = new Date(d + "T12:00:00").getDay(); return '<th class="' + (wd2 === 6 ? "attsh" : "") + '"><span>' + (+d.slice(8)) + '</span><small>' + HEBDAY[wd2] + '</small></th>'; }).join("") + '<th>ימים</th></tr></thead><tbody>' + ids.map(function (id) {
       var p = map[id], tot = 0;
-      return '<tr><td class="attname">' + esc(p.name) + '</td>' + days.map(function (d) { var e = attDays(p, d), wd2 = new Date(d + "T12:00:00").getDay(); if (e.length) tot++; return '<td class="' + (wd2 === 6 ? "attsh" : "") + (e.length ? " attc" : "") + '"' + (e.length ? ' title="' + e.map(function (x) { return hm(x.t); }).join(", ") + '"' : '') + '>' + (e.length ? "✓" : "") + '</td>'; }).join("") + '<td><b>' + tot + '</b></td></tr>';
+      var sch = 0, tdk = dKey(Date.now());
+      return '<tr><td class="attname">' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td>' + days.map(function (d) { var e = attDays(p, d), wd2 = new Date(d + "T12:00:00").getDay(), on = sdIs(p, d); if (on && d <= tdk) sch++; if (e.length && on) tot++; return '<td class="' + (wd2 === 6 ? "attsh" : "") + (e.length ? " attc" : "") + (on ? "" : " attoffd") + '"' + (e.length ? ' title="' + e.map(function (x) { return hm(x.t); }).join(", ") + (on ? "" : " (לא יום לימוד)") + '"' : (on ? '' : ' title="לא יום לימוד"')) + '>' + (e.length ? "✓" : "") + '</td>'; }).join("") + '<td><b>' + tot + '</b>' + (sdOf(p) ? '<span class="small"> / ' + sch + '</span>' : '') + '</td></tr>';
     }).join("") + '</tbody></table></div><p class="small">מעבירים את העכבר על סימן ✓ כדי לראות את שעות הכניסה.</p>';
   }
   $("admbody").innerHTML = h + '</section>';
@@ -12624,8 +12662,8 @@ function attRender(map, title, rerender, pre) {
     var m2 = ATT.month, y2 = +m2.slice(0, 4), mo2 = +m2.slice(5, 7), nd2 = new Date(y2, mo2, 0).getDate(), ds = [];
     for (var j = 1; j <= nd2; j++) ds.push(m2 + "-" + ("0" + j).slice(-2));
     function q(x) { x = String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
-    var rows = [["שם", "סולם"].concat(ds.map(function (d) { return +d.slice(8); })).concat(["ימי נוכחות"])];
-    ids.forEach(function (id) { var p = map[id], tot = 0; rows.push([p.name, p.sec === "write" ? "כתיבה" : "קריאה"].concat(ds.map(function (d) { var e = attDays(p, d); if (e.length) tot++; return e.map(function (x) { return hm(x.t); }).join(" "); })).concat([tot])); });
+    var rows = [["שם", "סולם", "ימי לימוד"].concat(ds.map(function (d) { return +d.slice(8); })).concat(["ימי נוכחות", "ימי לימוד בחודש"])], tdk2 = dKey(Date.now());
+    ids.forEach(function (id) { var p = map[id], tot = 0, sch = 0; rows.push([p.name, p.sec === "write" ? "כתיבה" : "קריאה", sdTxt(p) || "כל הימים"].concat(ds.map(function (d) { var e = attDays(p, d), on = sdIs(p, d); if (on && d <= tdk2) sch++; if (e.length && on) tot++; return e.map(function (x) { return hm(x.t); }).join(" ") || (on ? "" : "—"); })).concat([tot, sch])); });
     saveFile("יומן-נוכחות-" + (title ? title.replace(/\s+/g, "-") + "-" : "") + m2 + ".csv", "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n"));
   });
 }
@@ -14324,6 +14362,8 @@ function rptData(p, days) {
 function rptHTML(p, days, note, forMail) {
   var d = rptData(p, days), b = prHead("דוח התקדמות: " + p.name, "התקופה: " + days + " הימים האחרונים, עד " + fmtD(Date.now()) + " · סולמאות");
   b += '<h2>פעילות</h2><table><tr><th>ימי תרגול</th><th>סיפורים שנקראו</th><th>משחקים</th><th>תרגילי כתיבה</th><th>קריאה בקול</th><th>משימות שהושלמו</th></tr><tr><td>' + d.days + '</td><td>' + d.reads + '</td><td>' + d.games + '</td><td>' + d.writes + '</td><td>' + d.aloud + '</td><td>' + d.tasks + '</td></tr></table>';
+  var sda = sdAttend(p, days);
+  if (sda) b += '<h2>נוכחות</h2><p>ימי הלימוד הקבועים: ' + sdTxt(p) + '. ' + p.name + ' נכח ב־<b>' + sda.ok + '</b> מתוך ' + sda.tot + ' ימי לימוד בתקופה' + (sda.pc !== null ? ' (' + sda.pc + '%)' : '') + '.' + (sda.extra ? ' בנוסף נכנס ב־' + sda.extra + (sda.extra === 1 ? ' יום נוסף שאינו יום לימוד.' : ' ימים נוספים שאינם ימי לימוד.') : '') + '</p>';
   ["wcpm", "spell"].forEach(function (m) {
     var g = typeof apGoal === "function" ? apGoal(p, m) : null; if (!g) return;
     var pc = apPace(p, g);
@@ -14923,14 +14963,16 @@ function orgFields(px, v) {
     f("tch", "המורה בכיתה", "שם המורה", 'maxlength="60" list="' + px + '_dlt"') +
     f("tmail", "המייל של המורה בכיתה", "name@example.com", 'type="email" dir="ltr" maxlength="120"') +
     '</div>' + orgDL(px + "_dli", orgVals("inst")) + orgDL(px + "_dlc", orgVals("cls")) + orgDL(px + "_dlt", orgVals("tch")) +
-    (px === "tda" ? '<p class="small">הפרטים נשארים בטופס, כך שקל להוסיף כמה תלמידים מאותה כיתה ברצף.</p>' : '') + '</fieldset>';
+    (px === "tda" ? '<p class="small">הפרטים נשארים בטופס, כך שקל להוסיף כמה תלמידים מאותה כיתה ברצף.</p>' : '') + '</fieldset>' + sdField(px, v);
 }
 function orgRead(px) {
   var v = {}; ["inst", "cls", "tch", "tmail"].forEach(function (k) { var e = $(px + "_" + k); v[k] = e ? e.value.trim().replace(/\s+/g, " ").slice(0, k === "tmail" ? 120 : 60) : ""; });
+  v.days = sdRead(px);
   if (v.tmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.tmail)) return { err: "המייל של המורה בכיתה לא תקין. אפשר גם להשאיר אותו ריק.", v: v };
   return { v: v };
 }
 function orgBindFields(px) {
+  sdBind(px);
   var t = $(px + "_tch"), m = $(px + "_tmail"); if (!t || !m) return;
   t.addEventListener("change", function () { if (!m.value.trim()) { var k = orgTchMail(t.value.trim()); if (k) m.value = k; } });
 }
