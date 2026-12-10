@@ -2533,6 +2533,10 @@ input, select, textarea { border-radius: 12px; }
 .mtspick button.on { background: #f0d998; border-color: #8e6a22; }
 .mtspick button:focus-visible { outline: 3px solid #2b5bd7; outline-offset: 1px; }
 /* MT2CSS-END */
+/* INTRO2CSS-BEGIN */
+.istats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .istats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* INTRO2CSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -6706,19 +6710,38 @@ function copyText(t, note) {
   function fallback() { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); if (note) note.textContent = ok ? "הנוסח הועתק." : "לא הצלחתי להעתיק. אפשר לסמן את הטקסט ולהעתיק ידנית."; }
   try { navigator.clipboard.writeText(t).then(function () { if (note) note.textContent = "הנוסח הועתק."; }, fallback); } catch (e) { fallback(); }
 }
-var INTROFEAT = [
-  ["סולם לקריאה", "41 סיפורים בשלוש דרגות, הקראה בקול, קריאה עם משוב ושאלות הבנה שבונות חשיבה.", "#7a4dff"],
-  ["סולם לכתיבה", "העתקה, הכתבה וכתיבה חופשית, בדיקת כתיב וכללי כתיבה, ובדיקת כתב יד במחברת או בלוח כתיבה.", "#ff4f8b"],
-  ["13 משחקים", "מירוץ מכוניות, פיצרייה, מנוף משפטים, דייג, מטאורים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
-  ["מותאם לכל לומד", "מצב רגוע, בלי לחץ זמן, הוראות ברורות לפני כל משחק, ואפשרות לעצור בכל רגע.", "#12a46b"],
-  ["ניקוד ונוחות קריאה", "קריאה עם ניקוד או בלעדיו, וגודל אות, ריווח וצבע רקע שמתכווננים.", "#27a8ff"],
-  ["דוחות התקדמות", "דוח מסודר לכל לומד, להורים ולצוות, שמראה מה השתפר ומה כדאי לתרגל.", "#e0a100"]
-];
+/* what the home screen tells about the program: the numbers are counted from the content itself */
+function introNums() {
+  var g = 0, q = 0, ws = 0, lm = 0;
+  try { g = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid; }).length; } catch (e) {}
+  try { q = ST.reduce(function (a, x) { return a + (x.q ? x.q.length : 0); }, 0); } catch (e) {}
+  try { ws = Object.keys(WSC).length; } catch (e) {}
+  try { lm = LMAP.r.t.length + LMAP.w.t.length; } catch (e) {}
+  return { st: ST.length, g: g, q: q, ws: ws, lm: lm };
+}
+function introFeat() {
+  var n = introNums();
+  return [
+    ["סולם לקריאה", n.st + " סיפורים בשלוש דרגות, הקראה בקול, קריאה עם משוב ו־" + n.q + " שאלות הבנה שבונות חשיבה.", "#7a4dff"],
+    ["כלים לקריאה נוחה", "קריאה עם ניקוד או בלעדיו, הגדלת אות וריווח שורות, מרקר להדגשה, וצבע רקע שמתכוונן.", "#27a8ff"],
+    ["סולם לכתיבה", "העתקה, הכתבה וכתיבה חופשית, בדיקת כתיב וכללי כתיבה, סימנים למילים דומות, ובדיקת כתב יד.", "#ff4f8b"],
+    [n.g + " משחקים", "מירוץ מכוניות תלת־ממדי, פיצרייה, מנוף משפטים, משחקי פעלים, יחיד ורבים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
+    [n.ws + " סוגי דפי עבודה", "דפים מוכנים לכל רמה, מקריאה ועד פעלים ודקדוק, להדפסה או למילוי במחשב.", "#0f9d8a"],
+    ["מפת למידה", n.lm + " נושאים בסדר הלימוד, בקריאה ובכתיבה. המפה מתמלאת לבד ומציעה את הצעד הבא.", "#5b5bd6"],
+    ["עיצוב אותיות", "דף מעקב לפי שלבים: אותיות יורדות, אותיות עגולות ועוד, עם תרגול עקיבה.", "#c2410c"],
+    ["מעלות התורה", "פינת בית מדרש לשיעורי גמרא: מצגת, צורת הדף, ודפי עבודה שנראים בדיוק כמו המודפסים וממלאים אותם במחשב.", "#7b1e22"],
+    ["לוח אישי ללומד", "דמות אישית, נקודות, רצף ימי לימוד, תגים ומשימות יומיות שמעודדים להמשיך.", "#e0a100"],
+    ["מותאם לכל לומד", "מצב רגוע, בלי לחץ זמן, הוראות ברורות לפני כל משחק, ואפשרות לעצור בכל רגע.", "#12a46b"],
+    ["ימי לימוד ונוכחות", "בוחרים באילו ימים הלומד לומד, והנוכחות, הדוחות והיעדים מחושבים לפי הימים האלה.", "#0e7490"],
+    ["דוחות ותמונת מצב", "דוח מסודר לכל לומד, להורים ולצוות, ותמונת מצב למורה עם גרפים, חוזקות ומה לחזק.", "#b45309"]
+  ];
+}
+var INTROFEAT = [];
 var AUD = ["ילדים ובני נוער עם קשיי קריאה, הבנת הנקרא וכתיבה", "תלמידים עם לקויות למידה, כמו דיסלקציה ודיסגרפיה", "בני נוער על הרצף האוטיסטי בתפקוד בינוני־גבוה, בגילאי 12–18", "צוותי חינוך מיוחד: מורים, מורות שילוב וקלינאים", "הורים שרוצים לתרגל עם הילד בבית, בקצב שלו"];
 var STEPS = [
   ["בוחרים סולם", "סולם לקריאה או סולם לכתיבה, וכל לומד נכנס עם השם שלו."],
   ["קוראים וכותבים", "סיפור בדרגה המתאימה, הקראה בקול ומשוב, או תרגיל כתיבה עם בדיקת כתיב."],
-  ["משחקים ואוספים כוכבים", "13 משחקים עם שלבים. כל שלב שעוברים פותח את השלב הבא."],
+  ["משחקים ואוספים כוכבים", "משחקים עם שלבים. כל שלב שעוברים פותח את השלב הבא."],
   ["רואים התקדמות", "דוח אישי מראה מה השתפר ומה כדאי לתרגל, ללומד, להורים ולצוות."]
 ];
 /* rotating home-screen messages written by the admin */
@@ -6746,13 +6769,14 @@ function hmsgStart() {
 }
 function renderIntro() {
   var nLv = Object.keys(GAMES).filter(function (k) { return GAMES[k].lv; }).length * 5;
-  var stats = [[ST.length, "סיפורים לקריאה"], [Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid; }).length, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [2, "סולמות: קריאה וכתיבה"]];
+  var N = introNums(); INTROFEAT = introFeat();
+  var stats = [[N.st, "סיפורים לקריאה"], [N.q, "שאלות הבנה"], [N.g, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [N.ws, "סוגי דפי עבודה"], [N.lm, "נושאים במפת הלמידה"]];
   var h = '<div class="intro">' +
     '<section class="intro-hero">' + slmLogo("full") + '<h1>ברוכים הבאים לסולמאות</h1>' + homeMsgsHTML() + '<p class="intro-lead">תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב. סיפורים, תרגילי כתיבה ומשחקים שמותאמים לקצב של כל לומד.</p>' +
     '<div class="scrollcue" aria-hidden="true"><span>גוללים למטה ומגלים מה יש בסולמאות</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>' +
     '<section class="istats">' + stats.map(function (s, i) { return '<div class="istat rv rv-pop" style="--d:' + i * 110 + 'ms"><b class="cnt" data-n="' + s[0] + '">' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join("") + '</section>' +
     '<h2 class="isec rv">מה יש בסולמאות</h2>' +
-    '<section class="intro-feat" aria-label="מה יש בסולמאות">' + INTROFEAT.map(function (f, i) { return '<div class="ifeat rv" style="--fc:' + f[2] + ';--d:' + (i % 3) * 120 + 'ms"><span class="ifn">' + (i + 1) + '</span><h3>' + f[0] + '</h3><p>' + f[1] + '</p></div>'; }).join("") + '</section>' +
+    '<section class="intro-feat" aria-label="מה יש בסולמאות">' + INTROFEAT.map(function (f, i) { return '<div class="ifeat rv" style="--fc:' + f[2] + ';--d:' + (i % 3) * 120 + 'ms"><h3>' + f[0] + '</h3><p>' + f[1] + '</p></div>'; }).join("") + '</section>' +
     '<h2 class="isec rv">איך עולים בסולם</h2><p class="isub rv">ארבע מעלות, וכל אחת בונה על הקודמת.</p>' +
     '<section class="isteps"><span class="isteps-rail" aria-hidden="true"></span>' + STEPS.map(function (s, i) { return '<div class="istep rv" style="--d:' + i * 180 + 'ms"><span class="istep-n">' + (i + 1) + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'; }).join("") + '</section>' +
     '<section class="card intro-aud rv"><div class="iaud-l">' + ladderSvg("iaud-ldr", "#e0a100", "#ffd24a", 6) + '</div><div><h2>למי סולמאות מתאימה?</h2><ul class="iaud">' + AUD.map(function (a, i) { return '<li class="rv rv-side" style="--d:' + (200 + i * 120) + 'ms">' + a + '</li>'; }).join("") + '</ul></div></section>' +
