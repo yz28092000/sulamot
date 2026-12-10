@@ -1,5 +1,6 @@
 // mailer: emails and backups for Sulamot.
 //  - action "report": a signed-in user sends a progress report to a parent's address (daily cap).
+//      With kind "ws" and files [{ name, data }]: worksheets from a learner's folder, as PDF attachments.
 //  - action "mail_test": the admin gets a sample weekly email about their own learners.
 //  - action "backup_now" / "backup_list" / "backup_url": admin-only backups in the private "backups" bucket.
 //  - header x-cron-key (matching server_keys "cron", readable only by the server): the daily run. Sends the weekly email on the chosen day and
@@ -17,11 +18,11 @@ const esc = (t: unknown) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 
 function db() { return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } }); }
 
-async function send(to: string, name: string, subject: string, html: string, cc: string[] = [], replyTo = ""): Promise<boolean> {
+async function send(to: string, name: string, subject: string, html: string, cc: string[] = [], replyTo = "", att: { name: string; content: string }[] = []): Promise<boolean> {
   const key = Deno.env.get("BREVO_API_KEY"), sender = Deno.env.get("BREVO_SENDER");
   if (!key || !sender) { console.log("mailer: no mail service"); return false; }
   const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: to, name: name || to }], ...(cc.length ? { cc: cc.map((e) => ({ email: e })) } : {}), replyTo: { email: replyTo || ADMIN }, subject, htmlContent: html }) });
+    body: JSON.stringify({ sender: { name: "סולמאות", email: sender }, to: [{ email: to, name: name || to }], ...(cc.length ? { cc: cc.map((e) => ({ email: e })) } : {}), replyTo: { email: replyTo || ADMIN }, subject, htmlContent: html, ...(att.length ? { attachment: att } : {}) }) });
   if (!r.ok) console.log("mailer: brevo", r.status, (await r.text()).slice(0, 200));
   return r.ok;
 }
@@ -142,7 +143,18 @@ Deno.serve(async (req) => {
       const html = String(body.html || "").slice(0, 200000).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<\/?(script|iframe|object|embed|form|input|button|link|meta|base|svg|math)\b[^>]*>/gi, "").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/(href|src)\s*=\s*(["']?)\s*(javascript|data|vbscript):[^"'\s>]*\2/gi, "");
       const name = (u.user_metadata && u.user_metadata.full_name) || u.email;
       const re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, cc = (Array.isArray(body.cc) ? body.cc : []).map((x: Any) => String(x || "").trim()).filter((x: string) => re.test(x) && x.length <= 200 && x.toLowerCase() !== to.toLowerCase()).slice(0, 3);
-      const ok = await send(to, to, String(body.subject || "דוח התקדמות").slice(0, 120), wrap(`<p>${esc(name)} שלח/ה לך דוח התקדמות מסולמאות.</p>` + html), cc, String(u.email || ""));
+      /* worksheets from a learner's folder: PDF files attached (up to 10 files, about 9MB in all) */
+      const ws = body.kind === "ws", att: { name: string; content: string }[] = [];
+      if (ws && Array.isArray(body.files)) {
+        let tot = 0;
+        for (const f of body.files.slice(0, 10)) {
+          const data = String((f && f.data) || ""), nm = String((f && f.name) || "").replace(/[\\/:*?"<>|\r\n]/g, "").slice(0, 120);
+          if (!data || !/^[A-Za-z0-9+/=]+$/.test(data) || !/\.pdf$/i.test(nm)) return out({ error: "bad_file" });
+          tot += data.length; if (tot > 12_600_000) return out({ error: "too_big" });
+          att.push({ name: nm, content: data });
+        }
+      }
+      const ok = await send(to, to, String(body.subject || (ws ? "דפי עבודה" : "דוח התקדמות")).slice(0, 120), wrap(`<p>${esc(name)} שלח/ה לך ${ws ? "דפי עבודה" : "דוח התקדמות"} מסולמאות.</p>` + html), cc, String(u.email || ""), att);
       return out({ ok });
     }
     if (!isAdmin) return out({ error: "not_allowed" });

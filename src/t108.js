@@ -1,0 +1,33 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  const pg = await b.newPage({ viewport: { width: 1100, height: 900 } }); pg.on('pageerror', e => errs.push(e.message)); pg.on('dialog', d => d.accept());
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route('https://fonts.googleapis.com/**', r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.route(/youtube|officeapps|docs\.google/, r => r.fulfill({ body: '<html><body style="background:#222;color:#fff;font:30px sans-serif">viewer</body></html>', contentType: 'text/html' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(400);
+  await pg.click('#mtgo'); await pg.waitForTimeout(400); await pg.click('#mtedit'); await pg.waitForTimeout(200);
+  await pg.click('[data-mton="1"]'); await pg.click('#mtadd'); await pg.waitForTimeout(200);
+  await pg.fill('[data-mte="t"]', 'שיעור ראשון');
+  await pg.fill('[data-mtml="0"]', 'https://youtu.be/dQw4w9WgXcQ'); await pg.click('[data-mtmadd="0"]'); await pg.waitForTimeout(200);
+  await pg.setInputFiles('[data-mtmf="0"]', ['/tmp/shiur.pptx', '/tmp/sample.pdf']); await pg.waitForTimeout(1200);
+  console.log('mats', await pg.evaluate(() => JSON.stringify(MT.draft.items[0].mat.map(m => [m.k, mtMatKind(m), m.n]))), await pg.textContent('[data-mtmmsg="0"]'));
+  await pg.fill('[data-mtmn="0:0"]', 'סרטון על המשנה');
+  await pg.screenshot({ path: 'mm_edit.png', fullPage: true });
+  await pg.click('#mtsave'); await pg.waitForTimeout(500);
+  console.log('saved', await pg.evaluate(() => JSON.stringify(MT.cfg.items[0].mat.map(m => m.n))));
+  for (let k = 0; k < 3; k++) { await pg.click('[data-mtmat] >> nth=' + k); await pg.waitForTimeout(300); console.log(' view', k, await pg.evaluate(() => { const f = document.querySelector('.mtmatview iframe, .mtmatview img'); return f ? f.tagName + ' ' + (f.src || '').slice(0, 70) : 'none'; })); }
+  await pg.screenshot({ path: 'mm_view.png', fullPage: true });
+  const id = await pg.evaluate(() => Object.keys(P)[0]);
+  await pg.evaluate(() => go('tdash')); await pg.waitForTimeout(300); await pg.evaluate(id => stuScreen(id), id); await pg.waitForTimeout(400);
+  await pg.click('[data-mtnav]'); await pg.waitForTimeout(400);
+  await pg.click('.mtquick summary'); await pg.check('[name="mtqk"][value="mat"]'); await pg.waitForTimeout(300);
+  await pg.selectOption('#mtqto', { index: 1 }); await pg.fill('#mtqu', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'); await pg.click('#mtqgo'); await pg.waitForTimeout(600);
+  console.log('quick mat', await pg.evaluate(() => JSON.stringify({ n: MT.cfg.items.length, mats: MT.cfg.items[0].mat.length, open: MTM.open })));
+  await pg.screenshot({ path: 'mm_quick.png', fullPage: true });
+  console.log('ERRS', errs); await b.close();
+})();

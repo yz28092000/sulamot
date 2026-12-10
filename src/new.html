@@ -2328,11 +2328,47 @@ input, select, textarea { border-radius: 12px; }
 .mtspick button.x { color: #9b1c1c; } .mtspick button.del { grid-column: span 2; font-size: 14px; color: #5b3920; }
 .mtspick button.on { background: #f0d998; border-color: #8e6a22; }
 .mtspick button:focus-visible { outline: 3px solid #2b5bd7; outline-offset: 1px; }
+.mtmatb { max-width: 100%; }
+.mtmatfr { width: 100%; aspect-ratio: 16 / 10; border: 2px solid #c8ab6c; border-radius: 8px; background: #fff; }
+.mtmatfr.yt { aspect-ratio: 16 / 9; } .mtmatfr.pdf, .mtmatfr.doc { aspect-ratio: auto; height: min(78vh, 900px); }
+.mtmatimg { display: block; max-width: 100%; margin: 0 auto; border: 2px solid #c8ab6c; border-radius: 8px; background: #fff; }
+.mtmated { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #d2b97f; }
+.mtmatl { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
+.mtmatl li { display: flex; gap: 8px; align-items: center; } .mtmatl input { flex: 1; min-height: 40px; border: 1px solid #cdb27a; border-radius: 8px; padding: 4px 10px; font: inherit; background: #fffef9; }
+.mtqkind { display: flex; gap: 8px 18px; flex-wrap: wrap; font-family: Rubik, Arial, sans-serif; } .mtqkind label { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; cursor: pointer; }
 /* MT2CSS-END */
 /* INTRO2CSS-BEGIN */
 .istats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) { .istats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* INTRO2CSS-END */
+/* WSFCSS-BEGIN */
+.wsfbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; } .wsfall { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; }
+.wsflist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wsfit { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: 6px 12px; align-items: center; padding: 10px 12px; border: 1px solid #e3e0ef; border-radius: 14px; background: #fff; }
+.wsfit.open { border-color: #b9b1ee; box-shadow: 0 4px 14px rgba(55,48,163,.1); }
+.wsfck input { width: 22px; height: 22px; } .wsfic { font-size: 1.6rem; }
+.wsfm { display: flex; flex-direction: column; min-width: 0; } .wsfm b { font-size: 1.05rem; }
+.wsfsc { font-weight: 700; padding: 3px 10px; border-radius: 99px; font-size: .9rem; } .wsfsc.ok { background: #e3f6e8; color: #1e7b3a; } .wsfsc.mid { background: #fff4d6; color: #8a5a00; } .wsfsc.low { background: #fde8e8; color: #9b1c1c; }
+.wsfa { display: flex; gap: 6px; }
+.wsfprev { grid-column: 1 / -1; margin-top: 6px; }
+.wsfpv { background: #fff; border: 1px solid #ddd6f3; border-radius: 10px; padding: 14px 18px; direction: rtl; font-family: Arial, sans-serif; line-height: 1.55; }
+.wsfpv .pb { margin: 0 0 12px; } .wsfpv .pt { text-align: center; } .wsfpv .pt h1 { font-size: 1.4rem; margin: 0; } .wsfpv .meta { display: flex; justify-content: space-between; gap: 12px; }
+.wsfpv .sh { font-weight: 700; color: #5b2fd6; border-bottom: 2px solid #cdbfff; margin: 6px 0 4px; } .wsfpv .ins { color: #4a4466; font-size: .92rem; margin: 0 0 8px; }
+.wsfpv .story { border: 1.5px solid #b8b0d8; background: #f5f2ff; border-radius: 10px; padding: 10px 14px; }
+.wsfpv .it { display: flex; gap: 8px; } .wsfpv .num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #8a4dff; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.wsfpv .ib { flex: 1; min-width: 0; } .wsfpv .q { font-weight: 700; margin-bottom: 4px; } .wsfpv .ops { display: flex; flex-wrap: wrap; gap: 6px 18px; } .wsfpv .ops.col { flex-direction: column; gap: 4px; }
+.wsfpv .op { display: inline-flex; align-items: center; gap: 6px; } .wsfpv .bul { display: inline-block; width: 13px; height: 13px; border: 1.6px solid #555; border-radius: 50%; } .wsfpv .bul.sq { border-radius: 3px; }
+.wsfpv .op.u { color: #1b2f8a; font-weight: 700; } .wsfpv .op.u .bul { background: #1b2f8a; border-color: #1b2f8a; }
+.wsfpv .ua { color: #1b2f8a; font-weight: 700; white-space: pre-wrap; border-bottom: 1px solid #b8b0d8; padding: 2px 4px; min-height: 24px; }
+.wsfpv .box { display: inline-block; min-width: 26px; height: 22px; border: 1.3px solid #777; border-radius: 5px; text-align: center; margin-left: 6px; font-weight: 700; } .wsfpv .box.u { color: #1b2f8a; }
+.wsfpv .ord { display: flex; flex-direction: column; gap: 4px; } .wsfpv .ord.w { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+.wsfpv table { border-collapse: collapse; } .wsfpv td { border: 1px solid #b8b0d8; padding: 4px 10px; }
+.wsfpv .res { float: left; font-weight: 700; font-size: 1.1rem; } .wsfpv .res.ok { color: #1e7b3a; } .wsfpv .res.part { color: #b7791f; } .wsfpv .res.bad { color: #b42318; }
+.wsfpv .big { font-size: 1.6rem; } .wsfpv .rd { font-size: .9rem; color: #333; margin-top: 6px; }
+.wsfmt { padding: 12px; border-radius: 12px; }
+.wsfgo { margin-top: 10px; }
+@media (max-width: 640px) { .wsfit { grid-template-columns: auto auto minmax(0, 1fr) auto; } .wsfa { grid-column: 1 / -1; justify-content: flex-start; } }
+/* WSFCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -2560,6 +2596,7 @@ function norm(d) {
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
   ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
+  d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
   d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   planNorm(d);
   return d;
@@ -2975,7 +3012,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "lform" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -2997,6 +3034,7 @@ function render(keepScroll) {
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
   else if (v === "lform") renderLform();
+  else if (v === "wsfolder") renderWsf();
   else if (v === "rprobe") renderRProbe();
   else if (v === "wprobe") renderWProbe();
   else if (v === "wk") renderWk();
@@ -8374,7 +8412,7 @@ function renderPlan() {
   try { apRun(curId); } catch (e) {}
   var shared = SHARED[curId], es = errStats(p), now = Date.now();
   var games = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid && k !== "film" && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === (p.sec === "write" ? "write" : "read") || (p.sec !== "write" && !GDSEC[GAMES[k].dom])); });
-  var h = '<div class="crumb"><span class="sp"></span><button class="btn sm" data-lmgoto="' + (p.sec === "write" ? "w" : "r") + '">מפת הלמידה</button><button class="btn sm" data-lmlf="1">עיצוב אותיות</button><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
+  var h = '<div class="crumb"><span class="sp"></span><button class="btn sm" data-lmgoto="' + (p.sec === "write" ? "w" : "r") + '">מפת הלמידה</button><button class="btn sm" data-lmlf="1">עיצוב אותיות</button><button class="btn sm" data-wsfgo="1">📁 תיקיית דפי עבודה</button><button class="btn sm" id="plrep">הדוח המלא</button></div>' +
     '<section class="adm-head"><div><h1>התוכנית של ' + esc(p.name) + '</h1><p class="small">' + (p.sec === "write" ? "סולם הכתיבה" : "סולם הקריאה") + ', דרגה ' + p.level + (shared ? ' · משותף איתך על ידי ' + esc(shared.by || "מורה אחר") : '') + '</p></div></section>' + (PL.msg ? '<p class="adm-banner" role="status">' + esc(PL.msg) + '</p>' : '');
   var par = typeof isParent === "function" && isParent();
   if (typeof roleToolboxHTML === "function") h += roleToolboxHTML(p);
@@ -11698,7 +11736,7 @@ function wsCheck() {
   var rds = []; F.forEach(function (f, g) { var a = WS.ans[g]; if (f.it.t === "read" && a && a.mic) rds.push(a.mic); });
   var rec = { c: S.cat, lv: S.lv, no: S.no, t: Date.now(), sc: sc, n: F.length, ms: Date.now() - WS.t0 };
   if (rds.length) rec.rd = { acc: Math.round(avg(rds.map(function (x) { return x.acc; })) * 100), er: rds.reduce(function (s2, x) { return s2 + x.errs; }, 0), wpm: Math.round(avg(rds.map(function (x) { return x.wpm; }))), w: rds.reduce(function (s2, x) { var b = x.st.filter(function (t) { return t.k === "x" || t.k === "a"; }).map(function (t) { return t.w; }); return s2.concat(b); }, []).slice(0, 12) };
-  p.ws = p.ws || []; p.ws.push(rec); taskHook("ws", S.cat);
+  p.ws = p.ws || []; p.ws.push(rec); taskHook("ws", S.cat); wsfAdd(p, S, WS.ans, rec);
   if (p.ws.length > 300) p.ws.splice(0, p.ws.length - 300);
   p.wsn = p.wsn || {}; p.wsn[S.cat] = S.no; persist(curId); useTrack("ws:" + S.cat);
   var after = wsLevel(p, S.cat).lv;
@@ -11878,8 +11916,8 @@ function pdfBuild(pages) {
   obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
   obj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
   pages.forEach(function (pg, i) {
-    var po = 3 + i * 3, co = po + 1, io = po + 2, cs = "q " + PW + " 0 0 " + PH + " 0 0 cm /Im0 Do Q";
-    obj(po, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Resources << /XObject << /Im0 " + io + " 0 R >> >> /Contents " + co + " 0 R >>");
+    var pw = pg.pw || PW, ph = pg.ph || PH, po = 3 + i * 3, co = po + 1, io = po + 2, cs = "q " + pw + " 0 0 " + ph + " 0 0 cm /Im0 Do Q";
+    obj(po, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 " + io + " 0 R >> >> /Contents " + co + " 0 R >>");
     obj(co, "<< /Length " + cs.length + " >>", cs);
     obj(io, "<< /Type /XObject /Subtype /Image /Width " + pg.w + " /Height " + pg.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.d.length + " >>", pg.d);
   });
@@ -11888,7 +11926,8 @@ function pdfBuild(pages) {
   add(x + "trailer\n<< /Size " + tot + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
   var out = new Uint8Array(len), p = 0; parts.forEach(function (u) { out.set(u, p); p += u.length; }); return out;
 }
-var WSPDFCSS = '.wspdf-host{position:fixed;top:0;left:-12000px;z-index:-1;direction:rtl}.wspg{width:794px;height:1123px;box-sizing:border-box;padding:34px 50px 30px;background:#fff;color:#1d1a33;font-family:Arial,"Varela Round",sans-serif;font-size:16px;line-height:1.55;display:flex;flex-direction:column;direction:rtl;text-align:right;margin-bottom:20px}' +
+var WSPDFCSS = '.ua{color:#1b2f8a;font-weight:700;font-size:17px;white-space:pre-wrap;border-bottom:1.3px solid #9a94b0;padding:2px 4px;min-height:26px}.op.u{color:#1b2f8a;font-weight:700}.op.u .bul{background:#1b2f8a;border-color:#1b2f8a}.box.u{color:#1b2f8a}.res{float:left;font-weight:700;font-size:18px;margin-right:6px}.res.ok{color:#1e7b3a}.res.part{color:#b7791f}.res.bad{color:#b42318}' +
+  '.wspdf-host{position:fixed;top:0;left:-12000px;z-index:-1;direction:rtl}.wspg{width:794px;height:1123px;box-sizing:border-box;padding:34px 50px 30px;background:#fff;color:#1d1a33;font-family:Arial,"Varela Round",sans-serif;font-size:16px;line-height:1.55;display:flex;flex-direction:column;direction:rtl;text-align:right;margin-bottom:20px}' +
   '.wspg-h{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #8a4dff;padding-bottom:8px;margin-bottom:14px;flex:none}.wspg-h img{display:block}.wspg-b{flex:1;overflow:hidden}.wspg-f{flex:none;display:flex;justify-content:space-between;font-size:11px;color:#77708f;border-top:1px solid #ddd6f3;padding-top:6px}' +
   '.pb{margin:0 0 12px}.pt{text-align:center}.pt h1{font-family:"Secular One",Arial,sans-serif;font-weight:400;font-size:27px;margin:0;color:#2b2250}.pt .sub{color:#6b6585;font-size:13px}.meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:10px}' +
   '.sh{font-family:"Secular One",Arial,sans-serif;font-size:19px;color:#5b2fd6;border-bottom:2px solid #cdbfff;padding-bottom:2px;margin:6px 0 4px}.ins{color:#4a4466;font-size:14px;margin:0 0 8px}' +
@@ -11897,26 +11936,28 @@ var WSPDFCSS = '.wspdf-host{position:fixed;top:0;left:-12000px;z-index:-1;direct
   '.ops{display:flex;flex-wrap:wrap;gap:6px 18px}.ops.col{flex-direction:column;gap:4px}.op{display:inline-flex;align-items:center;gap:6px}.bul{display:inline-block;width:13px;height:13px;border:1.6px solid #555;border-radius:50%;flex:none}.bul.sq{border-radius:3px}.op.k{color:#1e7b3a;font-weight:700}.op.k .bul{background:#1e7b3a;border-color:#1e7b3a}.op.let{font-size:26px;font-family:"Secular One",Arial,sans-serif}' +
   '.ln{border-bottom:1.3px solid #9a94b0;height:30px}.ans{color:#1e7b3a;font-weight:700}.ord{display:flex;flex-direction:column;gap:4px}.ord.w{flex-direction:row;flex-wrap:wrap;gap:6px 16px}.box{display:inline-block;min-width:26px;height:22px;border:1.3px solid #777;border-radius:5px;text-align:center;margin-left:6px;font-weight:700;color:#1e7b3a;line-height:22px}' +
   'table.mt,table.gr{border-collapse:collapse;margin-top:4px}table.mt td{border:1px solid #b8b0d8;padding:5px 12px;font-size:16px}table.gr td{border:1px solid #b8b0d8;padding:6px 10px;font-size:19px;font-weight:700;text-align:center;min-width:92px}.rd{font-size:14px;color:#333;margin-top:6px}.x{color:#1e7b3a;font-size:13px;margin-top:3px}.plan{margin:0 0 4px;padding-right:18px;color:#555;font-size:13px}';
-function wsPdfBlocks(key) {
-  var p = cur(), S = WS.sheet, C = WSC[S.cat], gi = 0, AB = "אבגדהוזחטיכלמנסעפצקרשת", out = [];
-  out.push('<div class="pb pt"><h1>' + esc(C.n) + ': רמה ' + S.lv + ' · ' + WSLV[S.lv - 1] + (key ? ' · דף תשובות' : '') + '</h1><div class="sub">דף עבודה מספר ' + S.no + '</div><div class="meta"><span>שם: ' + (key ? esc(p.name) : '____________________') + '</span><span>כיתה: __________</span><span>תאריך: __________</span></div></div>');
+function wsPdfBlocks(key, S0, A0) {
+  var p = cur(), S = S0 || WS.sheet, C = WSC[S.cat], gi = 0, AB = "אבגדהוזחטיכלמנסעפצקרשת", out = [], F = !!A0;
+  out.push('<div class="pb pt"><h1>' + esc(C.n) + ': רמה ' + S.lv + ' · ' + WSLV[S.lv - 1] + (key ? ' · דף תשובות' : '') + '</h1><div class="sub">דף עבודה מספר ' + S.no + '</div><div class="meta"><span>שם: ' + (key || F ? esc(p.name) : '____________________') + '</span><span>כיתה: __________</span><span>תאריך: __________</span></div></div>');
   S.secs.forEach(function (s, si) {
     var head = '<div class="sh">תרגיל ' + (si + 1) + ': ' + esc(s.h) + '</div><p class="ins">' + esc(s.items[0] && s.items[0].t === "read" && s.items[0].grid ? "קוראים בקול את כל המילים בטבלה, מימין לשמאל. המבוגר מודד את הזמן ומסמן את הטעויות. היעד: " + s.items[0].tg + " מילים בדקה." : s.ins) + '</p>';
     if (s.pre) { var tmp = document.createElement("div"); tmp.innerHTML = s.pre; var tb = tmp.querySelector("b"); head += '<div class="story">' + (tb ? '<b>' + esc(tb.textContent) + '</b>' : '') + Array.prototype.map.call(tmp.querySelectorAll("p"), function (q) { return '<p>' + esc(q.textContent) + '</p>'; }).join("") + '</div>'; out.push('<div class="pb">' + head + '</div>'); head = ""; }
     s.items.forEach(function (it) {
-      gi++; var b = '<div class="it"><span class="num">' + gi + '</span><div class="ib">';
+      gi++; var ua = F ? A0[gi - 1] : undefined, gsc = F ? wsGrade(it, ua) : 0, b = '<div class="it"><span class="num">' + gi + '</span><div class="ib">' + (F && it.t !== "open" && it.t !== "read" ? '<span class="res ' + (gsc >= 0.99 ? "ok" : gsc > 0 ? "part" : "bad") + '">' + (gsc >= 0.99 ? "✓" : gsc > 0 ? "½" : "✗") + '</span>' : '');
       if (it.q) b += '<div class="q">' + String(it.q).replace(/class="wsbig"/g, 'class="big"').replace(/class="wsemo"/g, 'class="emo"').replace(/<button[\s\S]*?<\/button>/g, "") + '</div>';
       if (it.t === "mc" || it.t === "multi") {
         var col = !(it.row || it.letters || it.sent || it.t === "multi");
-        b += '<div class="ops' + (col ? " col" : "") + '">' + it.o.map(function (o, j) { var k = key && (it.t === "multi" ? it.a.indexOf(j) >= 0 : it.a === j); return '<span class="op' + (k ? " k" : "") + (it.letters ? " let" : "") + '"><i class="bul' + (it.t === "multi" ? " sq" : "") + '"></i>' + (col ? AB.charAt(j) + '. ' : '') + esc(o) + '</span>'; }).join("") + '</div>';
-      } else if (it.t === "fill") b += key ? '<div class="ans">' + esc(it.a[0]) + '</div>' : '<div class="ln" style="width:60%"></div>';
+        b += '<div class="ops' + (col ? " col" : "") + '">' + it.o.map(function (o, j) { var k = key && (it.t === "multi" ? it.a.indexOf(j) >= 0 : it.a === j), u = F && (it.t === "multi" ? (ua || []).indexOf(j) >= 0 : ua === j); return '<span class="op' + (k ? " k" : "") + (u ? " u" : "") + (it.letters ? " let" : "") + '"><i class="bul' + (it.t === "multi" ? " sq" : "") + '"></i>' + (col ? AB.charAt(j) + '. ' : '') + esc(o) + '</span>'; }).join("") + '</div>';
+      } else if (it.t === "fill") b += F ? '<div class="ua">' + (ua ? esc(ua) : '—') + '</div>' : key ? '<div class="ans">' + esc(it.a[0]) + '</div>' : '<div class="ln" style="width:60%"></div>';
+      else if (it.t === "order" && F) { b += '<div class="ord' + (it.words ? " w" : "") + '">' + it.o.map(function (x, i) { return '<span><span class="box u">' + ((ua || [])[i] || '') + '</span>' + esc(x) + '</span>'; }).join("") + '</div>'; }
       else if (it.t === "order") { var d = shuffle(it.o.map(function (x, i) { return i; })); b += '<div class="ord' + (it.words ? " w" : "") + '">' + d.map(function (i) { return '<span><span class="box">' + (key ? (i + 1) : '') + '</span>' + esc(it.o[i]) + '</span>'; }).join("") + '</div>'; }
-      else if (it.t === "match") b += '<div class="rd" style="margin:0 0 4px">כותבים בתיבה את האות של ההתאמה.</div><table class="mt">' + it.L.map(function (l, i) { return '<tr><td><b>' + esc(l) + '</b></td><td><span class="box">' + (key ? AB.charAt(it.a[i]) : '') + '</span></td><td>' + AB.charAt(i) + '. ' + esc(it.R[i]) + '</td></tr>'; }).join("") + '</table>';
+      else if (it.t === "match") b += '<div class="rd" style="margin:0 0 4px">כותבים בתיבה את האות של ההתאמה.</div><table class="mt">' + it.L.map(function (l, i) { return '<tr><td><b>' + esc(l) + '</b></td><td><span class="box' + (F ? " u" : "") + '">' + (F ? ((ua || [])[i] !== undefined && (ua || [])[i] !== null ? AB.charAt(ua[i]) : '') : key ? AB.charAt(it.a[i]) : '') + '</span></td><td>' + AB.charAt(i) + '. ' + esc(it.R[i]) + '</td></tr>'; }).join("") + '</table>';
+      else if (it.t === "open" && F) b += '<div class="ua">' + (ua && String(ua).trim() ? esc(ua).replace(/\n/g, "<br>") : '—') + '</div>';
       else if (it.t === "open") { if (it.plan) b += '<ol class="plan"><li>משפט פתיחה: על מה אכתוב?</li><li>שלושה פרטים או דוגמאות</li><li>משפט סיום</li></ol>'; b += key ? '<div class="ans">' + esc(it.model || "תשובה פתוחה, לפי שיקול המורה.") + '</div>' : Array(it.short ? 3 : 8).join('<div class="ln"></div>'); }
       else if (it.t === "read") {
         if (it.grid) { var rows = []; for (var r = 0; r < it.words.length; r += 6) rows.push('<tr>' + it.words.slice(r, r + 6).map(function (w) { return '<td>' + esc(w) + '</td>'; }).join("") + '</tr>'); b += '<table class="gr">' + rows.join("") + '</table>'; }
         else b += '<div class="story" style="font-size:19px;line-height:1.9">' + esc(it.text) + '</div>';
-        b += '<div class="rd">זמן הקריאה: ______ שניות &nbsp;&nbsp; מספר הטעויות: ______ &nbsp;&nbsp; היעד: ' + it.tg + ' מילים בדקה</div>';
+        b += F ? '<div class="rd ua">זמן הקריאה: ' + (ua && ua.ms ? Math.round(ua.ms / 1000) + ' שניות' : '—') + ' &nbsp;&nbsp; מספר הטעויות: ' + (ua && ua.e !== undefined ? ua.e : '—') + ' &nbsp;&nbsp; היעד: ' + it.tg + ' מילים בדקה</div>' : '<div class="rd">זמן הקריאה: ______ שניות &nbsp;&nbsp; מספר הטעויות: ______ &nbsp;&nbsp; היעד: ' + it.tg + ' מילים בדקה</div>';
       }
       if (key && it.x && it.t !== "fill") b += '<div class="x">' + esc(it.x) + '</div>';
       out.push('<div class="pb">' + head + b + '</div></div></div>'); head = "";
@@ -11924,12 +11965,11 @@ function wsPdfBlocks(key) {
   });
   return out;
 }
-function wsPdf(key) {
-  var note = $("copied"), S = WS.sheet, C = WSC[S.cat]; if (note) note.textContent = "מכין קובץ PDF…";
-  var btns = [$("wsprint"), $("wskey")]; btns.forEach(function (b) { if (b) b.disabled = true; });
-  function done() { btns.forEach(function (b) { if (b) b.disabled = false; }); }
+/* a sheet as a PDF (blank, answer key, or filled with a learner's answers A): resolves the PDF bytes */
+function wsPdfMake(key, S, A) {
+  var C = WSC[S.cat];
   var svg = slmLogo("full").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
-  Promise.all([wsLoadH2C(), wsPng("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), 960, 330).catch(function () { return null; }), Promise.resolve(null)]).then(function (r) {
+  return Promise.all([wsLoadH2C(), wsPng("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), 960, 330).catch(function () { return null; }), Promise.resolve(null)]).then(function (r) {
     var a = r[1], b = r[2];
     function u8url(im) { var s2 = ""; for (var i = 0; i < im.d.length; i += 8192) s2 += String.fromCharCode.apply(null, im.d.subarray(i, i + 8192)); return "data:image/png;base64," + btoa(s2); }
     var head = '<div class="wspg-h">' + (a ? '<img src="' + u8url(a) + '" style="height:64px" alt="">' : '<b>סולמאות</b>') + (b ? '<img src="' + u8url(b) + '" style="height:58px" alt="">' : '<b>סולם</b>') + '</div>';
@@ -11937,7 +11977,7 @@ function wsPdf(key) {
     var pages = [];
     function newPage() { var pg = document.createElement("div"); pg.className = "wspg"; pg.innerHTML = head + '<div class="wspg-b"></div><div class="wspg-f"><span>סולמאות · ' + esc(C.n) + ' · רמה ' + S.lv + '</span><span class="pgn"></span></div>'; host.appendChild(pg); pages.push(pg); return pg.querySelector(".wspg-b"); }
     var body = newPage();
-    wsPdfBlocks(key).forEach(function (h) {
+    wsPdfBlocks(key, S, A).forEach(function (h) {
       var t = document.createElement("div"); t.innerHTML = h; var el = t.firstChild; body.appendChild(el);
       if (body.scrollHeight > body.clientHeight + 1 && body.children.length > 1) { body.removeChild(el); body = newPage(); body.appendChild(el); }
     });
@@ -11950,10 +11990,16 @@ function wsPdf(key) {
     });
     return chain.then(function () {
       host.parentNode.removeChild(host);
-      var pdf = pdfBuild(imgs); WS.lastPdf = pdf; done();
-      saveFile((key ? "תשובות-" : "דף-עבודה-") + C.n.replace(/\s+/g, "-") + "-רמה-" + S.lv + "-דף-" + S.no + ".pdf", pdf);
+      return pdfBuild(imgs);
     }, function (e) { if (host.parentNode) host.parentNode.removeChild(host); throw e; });
-  }).then(null, function () { done(); if (note) note.textContent = "לא הצלחתי להכין את קובץ ה־PDF. בודקים את החיבור לאינטרנט ומנסים שוב."; });
+  });
+}
+function wsPdf(key) {
+  var note = $("copied"), S = WS.sheet, C = WSC[S.cat]; if (note) note.textContent = "מכין קובץ PDF…";
+  var btns = [$("wsprint"), $("wskey")]; btns.forEach(function (b) { if (b) b.disabled = true; });
+  function done() { btns.forEach(function (b) { if (b) b.disabled = false; }); }
+  wsPdfMake(key, S, null).then(function (pdf) { WS.lastPdf = pdf; done(); if (note) note.textContent = ""; saveFile((key ? "תשובות-" : "דף-עבודה-") + C.n.replace(/\s+/g, "-") + "-רמה-" + S.lv + "-דף-" + S.no + ".pdf", pdf); },
+    function () { done(); if (note) note.textContent = "לא הצלחתי להכין את קובץ ה־PDF. בודקים את החיבור לאינטרנט ומנסים שוב."; });
 }
 
 /* ---------- recording while reading a fluency worksheet ---------- */
@@ -14988,6 +15034,7 @@ function mtNorm(c) {
   return { on: !!c.on, folder: String(c.folder || "").slice(0, 400), items: (Array.isArray(c.items) ? c.items : []).slice(0, 200).map(function (x) {
     return { id: String(x.id || uid()).slice(0, 30), t: String(x.t || "").slice(0, 100), drive: String(x.drive || "").slice(0, 400), mas: String(x.mas || ""), daf: Math.max(0, Math.min(200, parseInt(x.daf, 10) || 0)), am: x.am === "b" ? "b" : "a", qs: String(x.qs || "").slice(0, 8000), wsrc: String(x.wsrc || "").slice(0, 400),
       pg: (Array.isArray(x.pg) ? x.pg : []).filter(function (g) { return g && /^(https:|blob:)/.test(String(g.u || "")); }).slice(0, 12).map(function (g) { return { u: String(g.u).slice(0, 500), w: Math.max(1, g.w | 0), h: Math.max(1, g.h | 0) }; }),
+      mat: typeof mtMatNorm === "function" ? mtMatNorm(x.mat) : [],
       bx: (Array.isArray(x.bx) ? x.bx : []).slice(0, 400).map(function (b) { var f = function (v) { return Math.max(0, Math.min(1, +v || 0)); }; var o = { id: String(b.id || uid()).slice(0, 12), p: Math.max(0, b.p | 0), x: f(b.x), y: f(b.y), w: f(b.w), h: f(b.h) }; if (b.k === "c") o.k = "c"; return o; }), n: Math.max(1, Math.min(30, parseInt(x.n, 10) || 8)) };
   }) };
 }
@@ -15029,12 +15076,14 @@ function renderMT() {
       '<div class="mtacts">' + (dv ? '<button class="mtbtn" data-mtshow="' + i + '" aria-expanded="' + sh + '">' + (sh ? "סגירת המצגת" : "פתיחת המצגת") + '</button>' : '') +
       (mtHbUrl(it) ? '<a class="mtbtn wine" href="' + esc(mtHbUrl(it)) + '" target="_blank" rel="noopener">צורת הדף</a>' : '') +
       (du ? '<a class="mtbtn" href="' + esc(du) + '" target="_blank" rel="noopener">הדף בספריא</a>' : '') +
+      mtMatButtons(it) +
       (it.pg && it.pg.length && mtBoss() ? '<button class="mtbtn ghost" data-mtsfix="' + i + '">מקומות הכתיבה</button>' : '') +
       (mtDrive(it.wsrc) ? '<button class="mtbtn" data-mtorig="' + i + '" aria-expanded="' + (MT.orig === it.id) + '">' + (MT.orig === it.id ? "סגירת הדף המקורי" : "הדף המקורי") + '</button>' : '') +
       (it.pg && it.pg.length ? '<button class="mtbtn gold" data-mtsheet="' + i + '" aria-expanded="' + (MT.sheet === it.id) + '">' + (MT.sheet === it.id ? "סגירת דף העבודה" : "דף העבודה") + (a && a.b && Object.keys(a.b).filter(function (k) { return (a.b[k] || "").trim(); }).length ? ' <span class="mtcnt">' + Object.keys(a.b).filter(function (k) { return (a.b[k] || "").trim(); }).length + '/' + it.bx.length + '</span>' : '') + '</button>' : '') +
       (it.pg && it.pg.length && !it.qs.trim() ? '' : '<button class="mtbtn gold" data-mtans="' + i + '" aria-expanded="' + op + '">' + (op ? "סגירת דף התשובות" : (it.pg && it.pg.length ? "תשובות בהקלדה" : "כתיבת תשובות")) + (a && filled ? ' <span class="mtcnt">' + filled + '/' + qn + '</span>' : '') + '</button>') + '</div>' +
       (sh && dv ? '<div class="mtview"><iframe src="' + esc(dv.embed) + '" title="' + esc(it.t) + '" allowfullscreen loading="lazy"></iframe><p class="mtnote"><a href="' + esc(dv.open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a> · אם המצגת לא נטענת, צריך לשתף אותה בדרייב כך שכל מי שיש לו את הקישור יכול לצפות.</p></div>' : '') +
       (MT.orig === it.id && mtDrive(it.wsrc) ? '<div class="mtorig"><iframe src="' + esc(mtDrive(it.wsrc).embed) + '" title="דף העבודה המקורי" loading="lazy"></iframe><p class="mtnote"><a href="' + esc(mtDrive(it.wsrc).open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a></p></div>' : '') +
+      mtMatOpenHTML(it) +
       (MT.sheet === it.id && it.pg && it.pg.length ? mtsSheet(p, it, i) : '') +
       (op ? mtPad(p, it, i) : '') + '</div></article>';
   }).join("") + '</div>';
@@ -15057,7 +15106,7 @@ function mtPad(p, it, i) {
 }
 function mtBind() {
   if ($("mtedit")) $("mtedit").addEventListener("click", function () { MT.edit = true; MT.draft = JSON.parse(JSON.stringify(MT.cfg)); MT.msg = ""; renderMT(); });
-  mtsQuickBind();
+  mtsQuickBind(); mtMatBind();
   each("[data-mtsheet]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtsheet")]; MT.sheet = MT.sheet === it.id ? null : it.id; renderMT(); var t = document.querySelector("[data-mtsb]"); if (t && MT.sheet) t.focus({ preventScroll: true }); }); });
   if (MT.sheet) { var sit = MT.cfg.items.filter(function (x) { return x.id === MT.sheet; })[0]; if (sit) mtsBind(sit); }
   each("[data-mtorig]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtorig")]; MT.orig = MT.orig === it.id ? null : it.id; renderMT(); }); });
@@ -15108,6 +15157,7 @@ function mtEditor() {
         '</div><div class="mtimp"><label class="field"><span>דף עבודה מהדרייב (Google Docs, ‏PDF או תמונה)</span><input data-mte="wsrc" data-i="' + i + '" dir="ltr" placeholder="https://docs.google.com/document/d/…" value="' + esc(it.wsrc || "") + '"></label><button class="mtbtn wine" type="button" data-mtimp="' + i + '">הפיכה לדף ממוחשב</button></div><p class="mtimpmsg" data-mtimpmsg="' + i + '" role="status"></p>' +
         '<div class="mtimp mtraw"><span class="mtrawl">הדף כמו שהוא, עם כל הגרפיקה:</span><button class="mtbtn" type="button" data-mtraw="' + i + '">מהקישור בדרייב</button><label class="mtbtn"><input type="file" accept="application/pdf,image/*" data-mtfile="' + i + '" hidden>מהמחשב</label>' +
         (it.pg && it.pg.length ? '<button class="mtbtn gold" type="button" data-mtbox="' + i + '">עריכת מקומות הכתיבה (' + (it.bx || []).length + ')</button><button class="mtbtn ghost" type="button" data-mtpgdel="' + i + '">הסרת הדף</button>' : '') + '</div>' +
+        mtMatEditHTML(it, i) +
         (it.pg && it.pg.length ? '<p class="mtnote">' + it.pg.length + ' עמודים · התלמיד יראה את הדף בדיוק כפי שהוא ויכתוב עליו.</p>' : '') + '<p class="mtimpmsg" data-mtrawmsg="' + i + '" role="status"></p>' +
         '<label class="field"><span>דף העבודה הממוחשב: שאלה בכל שורה. שורה שמתחילה ב־# היא כותרת, ושורה שמתחילה ב־&gt; היא קטע לקריאה (אם משאירים ריק, יופיעו שורות תשובה ממוספרות)</span><textarea data-mte="qs" data-i="' + i + '" rows="' + Math.min(14, Math.max(4, mtLines(it).length + 1)) + '" maxlength="8000">' + esc(it.qs) + '</textarea></label>' +
         '<div class="mtrowx"><label class="field mtn"><span>מספר שורות תשובה, כשאין שאלות</span><input data-mte="n" data-i="' + i + '" type="number" min="1" max="30" value="' + it.n + '"></label><span class="sp"></span><button class="mtbtn ghost" data-mtdel="' + i + '">הסרת השיעור</button></div></fieldset>';
@@ -15119,12 +15169,13 @@ function mtEditor() {
     each("[data-mte]", function (e) { var it = D.items[+e.getAttribute("data-i")], k = e.getAttribute("data-mte"); it[k] = (k === "daf" || k === "n") ? (parseInt(e.value, 10) || 0) : e.value; });
   }
   each("[data-mton]", function (b) { b.addEventListener("click", function () { grab(); D.on = b.getAttribute("data-mton") === "1"; mtEditor(); }); });
+  mtMatEditBind(D, grab);
   each("[data-mtraw]", function (b) { b.addEventListener("click", function () { grab(); var i = +b.getAttribute("data-mtraw"); mtsFromDrive(D, i, function (t, c) { mtsSay(i, t, c); }); }); });
   each("[data-mtfile]", function (f) { f.addEventListener("change", function () { grab(); var i = +f.getAttribute("data-mtfile"); mtsFromFile(D, i, f.files[0], function (t, c) { mtsSay(i, t, c); }); }); });
   each("[data-mtbox]", function (b) { b.addEventListener("click", function () { grab(); mtsEdit(D, +b.getAttribute("data-mtbox")); }); });
   each("[data-mtpgdel]", function (b) { b.addEventListener("click", function () { if (!confirm("להסיר את הדף המקורי מהשיעור? התשובות שהתלמידים כתבו עליו לא יוצגו יותר.")) return; grab(); var it = D.items[+b.getAttribute("data-mtpgdel")]; it.pg = []; it.bx = []; mtEditor(); }); });
   each("[data-mtimp]", function (b) { b.addEventListener("click", function () { grab(); mtImport(D, +b.getAttribute("data-mtimp")); }); });
-  $("mtadd").addEventListener("click", function () { grab(); D.items.push({ id: uid(), t: "", drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: "", pg: [], bx: [], n: 8 }); mtEditor(); var ins = document.querySelectorAll('[data-mte="t"]'); if (ins.length) ins[ins.length - 1].focus(); });
+  $("mtadd").addEventListener("click", function () { grab(); D.items.push({ id: uid(), t: "", drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: "", pg: [], bx: [], mat: [], n: 8 }); mtEditor(); var ins = document.querySelectorAll('[data-mte="t"]'); if (ins.length) ins[ins.length - 1].focus(); });
   each("[data-mtdel]", function (b) { b.addEventListener("click", function () { grab(); D.items.splice(+b.getAttribute("data-mtdel"), 1); mtEditor(); }); });
   $("mtcancel").addEventListener("click", function () { MT.edit = false; renderMT(); });
   $("mtsave").addEventListener("click", function () {
@@ -15192,7 +15243,7 @@ function mtEditor() {
 function mtsMk(v) { return v === "v" ? "✓" : v === "x" ? "✗" : /^\d{1,2}$/.test(v || "") ? v : ""; }
 function mtsMkName(v) { return v === "v" ? "וי" : v === "x" ? "איקס" : /^\d{1,2}$/.test(v || "") ? "מספר " + v : "ריק"; }
 function mtsId() { return Math.random().toString(36).slice(2, 10); }
-var MTS = { lib: null, drag: null, zoom: 1, qopen: false };
+var MTS = { lib: null, drag: null, zoom: 1, qopen: false, qk: "ws" };
 function mtsOn() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.cli); }
 function mtsPdf() {
   if (MTS.lib) return MTS.lib;
@@ -15510,16 +15561,34 @@ function mtsBind(it) {
 /* the admin adds a sheet right where the learner works: no trip to the lesson manager */
 function mtBoss() { if (typeof STUPV !== "undefined" && STUPV) return (window.SB_CFG && typeof SB !== "undefined" && SB.on) ? !!SB.admin : !!ISOWN; return mtAdmin(); }
 function mtsQuickHTML() {
-  return '<details class="mtquick"' + (MTS.qopen ? ' open' : '') + '><summary>הוספת דף עבודה, כמו שהוא</summary><div class="mtquickin">' +
-    '<label class="field"><span>שם הדף (לא חובה)</span><input id="mtqt" maxlength="100" placeholder="דף עבודה"></label>' +
-    '<div class="mtimp"><label class="field"><span>קישור מהדרייב</span><input id="mtqu" dir="ltr" placeholder="https://drive.google.com/file/d/…"></label><button class="mtbtn wine" type="button" id="mtqgo">העלאה מהקישור</button></div>' +
-    '<div class="mtimp"><label class="mtbtn gold"><input type="file" id="mtqf" accept="application/pdf,image/*" hidden>או בחירת קובץ מהמחשב</label></div>' +
-    '<p class="mtimpmsg" id="mtqmsg" role="status"></p><p class="mtnote">הדף יתווסף לשיעורים וייפתח מיד לכתיבה. מקומות הכתיבה מזוהים לבד, ואפשר לתקן אותם בכפתור "מקומות הכתיבה".</p></div></details>';
+  return '<details class="mtquick"' + (MTS.qopen ? ' open' : '') + '><summary>הוספת דף עבודה או חומר לימוד</summary><div class="mtquickin">' +
+    '<div class="mtqkind" role="radiogroup" aria-label="מה מוסיפים"><label><input type="radio" name="mtqk" value="ws"' + (MTS.qk !== "mat" ? " checked" : "") + '> דף עבודה למילוי</label><label><input type="radio" name="mtqk" value="mat"' + (MTS.qk === "mat" ? " checked" : "") + '> חומר לימוד לצפייה (מצגת, מסמך, סרטון…)</label></div>' +
+    '<label class="field"><span>שם (לא חובה)</span><input id="mtqt" maxlength="100" placeholder="דף עבודה"></label>' +
+    (MT.cfg.items.length ? '<label class="field mtqto"><span>להוסיף לשיעור</span><select id="mtqto"><option value="">שיעור חדש</option>' + MT.cfg.items.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.t || "שיעור") + '</option>'; }).join("") + '</select></label>' : '') +
+    '<div class="mtimp"><label class="field"><span>קישור מהדרייב' + (MTS.qk === "mat" ? ' או מיוטיוב' : '') + '</span><input id="mtqu" dir="ltr" placeholder="https://drive.google.com/file/d/…"></label><button class="mtbtn wine" type="button" id="mtqgo">הוספה מהקישור</button></div>' +
+    '<div class="mtimp"><label class="mtbtn gold"><input type="file" id="mtqf" accept="' + (MTS.qk === "mat" ? '.pdf,.ppt,.pptx,.doc,.docx,image/*' : 'application/pdf,image/*') + '" hidden>או בחירת קובץ מהמחשב</label></div>' +
+    '<p class="mtimpmsg" id="mtqmsg" role="status"></p><p class="mtnote">' + (MTS.qk === "mat" ? 'החומר יתווסף לשיעור וייפתח מיד: PowerPoint, ‏Word, ‏PDF, תמונה, קישור מהדרייב או מיוטיוב.' : 'הדף יתווסף לשיעורים וייפתח מיד לכתיבה. מקומות הכתיבה מזוהים לבד, ואפשר לתקן אותם בכפתור "מקומות הכתיבה".') + '</p></div></details>';
 }
 function mtsQuickBind() {
   var q = document.querySelector(".mtquick"); if (!q) return;
   q.addEventListener("toggle", function () { MTS.qopen = q.open; });
   var say = function (t, c) { var m = $("mtqmsg"); if (m) { m.textContent = t; m.className = "mtimpmsg" + (c ? " " + c : ""); } };
+  each('[name="mtqk"]', function (r) { r.addEventListener("change", function () { MTS.qk = r.value; MTS.qopen = true; renderMT(); }); });
+  if (MTS.qk === "mat") {
+    var put = function (getMat) {
+      var name = $("mtqt").value.trim(), to = $("mtqto") ? $("mtqto").value : "", c = JSON.parse(JSON.stringify(MT.cfg)), it = to ? c.items.filter(function (x) { return x.id === to; })[0] : null;
+      if (!it) { it = { id: uid(), t: name, drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: "", pg: [], bx: [], mat: [], n: 8 }; c.items.unshift(it); }
+      it.mat = it.mat || [];
+      getMat(it).then(function (m) {
+        if (name) m.n = name; it.mat.push(m); if (!it.t) it.t = mtMatName(m); c.on = true; c = mtNorm(c); say("שומר…");
+        return mtSave(c).then(function () { MT.cfg = c; MTM.open = it.id + ":" + m.id; MTS.qopen = false; try { renderHeader(); } catch (e) {} renderMT(); });
+      }).catch(function (e) { say(mtMatErr(e), "err"); });
+    };
+    $("mtqf").addEventListener("change", function () { var f = $("mtqf").files[0]; if (!f) return; say("מעלה את הקובץ…"); put(function (it) { return mtMatUpload(it, f); }); });
+    $("mtqgo").addEventListener("click", function () { var m = mtMatFromLink($("mtqu").value); if (!m) { say("מדביקים קישור מהדרייב או מיוטיוב.", "err"); return; } put(function () { return Promise.resolve(m); }); });
+    each("[data-mtsfix]", function (b) { b.addEventListener("click", function () { var D = JSON.parse(JSON.stringify(MT.cfg)), i = +b.getAttribute("data-mtsfix"); mtsEdit(D, i, function () { var c2 = mtNorm(D); mtSave(c2).then(function () { MT.cfg = c2; renderMT(); }); }); }); });
+    return;
+  }
   function add(get) {
     if (!mtsOn()) { say("העלאת דפים פועלת באתר.", "err"); return; }
     var name = $("mtqt").value.trim(), url = $("mtqu").value.trim();
@@ -15527,7 +15596,9 @@ function mtsQuickBind() {
     get(it).then(function (src) {
       if (!src) return; if (!it.t) it.t = (src.name || "דף עבודה").replace(/\.[a-z0-9]+$/i, "").slice(0, 100);
       return mtsBring(it, src.buf, src.mime, say).then(function () {
-        var c = JSON.parse(JSON.stringify(MT.cfg)); c.on = true; c.items.unshift(it); c = mtNorm(c); say("שומר…");
+        var c = JSON.parse(JSON.stringify(MT.cfg)), to = $("mtqto") ? $("mtqto").value : "", ex = to ? c.items.filter(function (x) { return x.id === to; })[0] : null;
+        if (ex && !(ex.pg && ex.pg.length)) { ex.pg = it.pg; ex.bx = it.bx; if (it.wsrc) ex.wsrc = it.wsrc; it = ex; } else c.items.unshift(it);
+        c.on = true; c = mtNorm(c); say("שומר…");
         return mtSave(c).then(function () { MT.cfg = c; MT.sheet = it.id; MTS.qopen = false; try { renderHeader(); } catch (e) {} renderMT(); var t = document.querySelector("[data-mtsb]"); if (t) t.focus(); });
       });
     }).catch(function () { say("לא הצלחתי להוסיף את הדף. נסו שוב.", "err"); });
@@ -15549,6 +15620,217 @@ function mtsQuickBind() {
   }); });
 }
 /* ===== MTSHEET-END ===== */
+/* ===== MTMAT-BEGIN =====
+   מעלות התורה: learning materials of every kind in a lesson – PowerPoint, Word, PDF, a picture
+   (uploaded to the "mtfiles" bucket), a Drive link or a YouTube link. it.mat = [{ id, k, u, n, m }] */
+var MTM = { open: null };
+function mtYt(u) { u = String(u || "").trim(); var m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ""; }
+function mtExt(n) { var m = String(n || "").toLowerCase().match(/\.([a-z0-9]{2,5})(?:$|\?)/); return m ? m[1] : ""; }
+function mtMatKind(m) {
+  if (m.k === "yt") return "yt"; if (m.k === "drive") return "drive";
+  var e = mtExt(m.n || m.u), t = m.m || "";
+  if (/pdf/.test(t) || e === "pdf") return "pdf"; if (/^image\//.test(t) || /^(png|jpe?g|webp|gif)$/.test(e)) return "img";
+  if (/presentation|powerpoint/.test(t) || /^pptx?$/.test(e)) return "ppt"; if (/word/.test(t) || /^docx?$/.test(e)) return "doc"; return "file";
+}
+var MTMK = { yt: ["▶", "סרטון"], drive: ["📁", "מהדרייב"], pdf: ["📄", "PDF"], img: ["🖼", "תמונה"], ppt: ["📊", "מצגת"], doc: ["📝", "מסמך"], file: ["📎", "קובץ"] };
+function mtMatView(m) {
+  var k = mtMatKind(m);
+  if (k === "yt") { var id = mtYt(m.u); return id ? { k: k, embed: "https://www.youtube-nocookie.com/embed/" + id + "?rel=0", open: "https://www.youtube.com/watch?v=" + id } : null; }
+  if (k === "drive") { var d = mtDrive(m.u); return d ? { k: k, embed: d.embed, open: d.open } : null; }
+  if (!/^(https:|blob:)/.test(m.u)) return null;
+  if (k === "img") return { k: k, img: m.u, open: m.u };
+  if (k === "pdf") return { k: k, embed: m.u, open: m.u };
+  if (k === "ppt" || k === "doc") return { k: k, embed: "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(m.u), open: "https://view.officeapps.live.com/op/view.aspx?src=" + encodeURIComponent(m.u), dl: m.u };
+  return { k: k, open: m.u };
+}
+function mtMatName(m) { var k = mtMatKind(m); return m.n || MTMK[k][1]; }
+function mtMatNorm(a) {
+  return (Array.isArray(a) ? a : []).slice(0, 12).map(function (m) { return { id: String(m.id || mtsId()).slice(0, 12), k: ["yt", "drive", "file"].indexOf(m.k) >= 0 ? m.k : "file", u: String(m.u || "").slice(0, 600), n: String(m.n || "").slice(0, 100), m: String(m.m || "").slice(0, 120) }; })
+    .filter(function (m) { return m.k === "yt" ? !!mtYt(m.u) : m.k === "drive" ? !!mtDrive(m.u) : /^(https:|blob:)/.test(m.u); });
+}
+/* a link → a material (Drive or YouTube); a file → upload */
+function mtMatFromLink(u) { u = String(u || "").trim(); if (mtYt(u)) return { id: mtsId(), k: "yt", u: u, n: "" }; if (mtDrive(u)) return { id: mtsId(), k: "drive", u: u, n: "" }; return null; }
+var MTMOK = /\.(pdf|pptx?|docx?|png|jpe?g|webp|gif)$/i;
+function mtMatUpload(it, f) {
+  var e = mtExt(f.name), mime = f.type || { pdf: "application/pdf", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" }[e] || "";
+  if (!MTMOK.test(f.name) || !mime) return Promise.reject(new Error("type"));
+  if (f.size > 30 * 1024 * 1024) return Promise.reject(new Error("size"));
+  if (!mtsOn()) return Promise.reject(new Error("site"));
+  var path = String(it.id).replace(/[^\w-]/g, "") + "/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6) + "." + e;
+  return SB.cli.storage.from("mtfiles").upload(path, f, { contentType: mime, cacheControl: "31536000", upsert: false }).then(function (r) {
+    if (r && r.error) throw r.error;
+    return { id: mtsId(), k: "file", u: SB.cli.storage.from("mtfiles").getPublicUrl(path).data.publicUrl, n: f.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 100), m: mime };
+  });
+}
+function mtMatErr(e) { var c = e && e.message; return c === "type" ? "אפשר להעלות PowerPoint, ‏Word, ‏PDF או תמונה." : c === "size" ? "הקובץ גדול מ־30MB." : c === "site" ? "העלאת קבצים פועלת באתר. כאן אפשר להוסיף קישור מהדרייב או מיוטיוב." : "ההעלאה לא הצליחה. נסו שוב."; }
+/* the learner's buttons and the open material */
+function mtMatButtons(it) {
+  return (it.mat || []).map(function (m) { var k = mtMatKind(m), on = MTM.open === it.id + ":" + m.id; return '<button class="mtbtn mtmatb" data-mtmat="' + esc(it.id + ":" + m.id) + '" aria-expanded="' + on + '"><span aria-hidden="true">' + MTMK[k][0] + '</span> ' + esc(mtMatName(m)) + '</button>'; }).join("");
+}
+function mtMatOpenHTML(it) {
+  if (!MTM.open || MTM.open.indexOf(it.id + ":") !== 0) return "";
+  var m = (it.mat || []).filter(function (x) { return it.id + ":" + x.id === MTM.open; })[0], v = m && mtMatView(m); if (!v) return "";
+  var body = v.img ? '<img class="mtmatimg" src="' + esc(v.img) + '" alt="' + esc(mtMatName(m)) + '">' : v.embed ? '<iframe class="mtmatfr ' + v.k + '" src="' + esc(v.embed) + '" title="' + esc(mtMatName(m)) + '" allowfullscreen loading="lazy"' + (v.k === "yt" ? ' allow="encrypted-media; picture-in-picture; fullscreen"' : '') + '></iframe>' : '<p class="mtnote">את הקובץ הזה פותחים בחלון חדש.</p>';
+  return '<div class="mtview mtmatview">' + body + '<p class="mtnote"><a href="' + esc(v.open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a>' + (v.dl ? ' · <a href="' + esc(v.dl) + '" target="_blank" rel="noopener" download>הורדת הקובץ</a>' : '') + (v.k === "drive" ? ' · אם הקובץ לא נטען, משתפים אותו בדרייב: "כל מי שיש לו את הקישור" יכול לצפות.' : '') + '</p></div>';
+}
+function mtMatBind() { each("[data-mtmat]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-mtmat"); MTM.open = MTM.open === k ? null : k; renderMT(); }); }); }
+/* the manager: list, add a link, upload a file */
+function mtMatEditHTML(it, i) {
+  var L = it.mat || [];
+  return '<div class="mtmated"><span class="mtrawl">חומרי לימוד (מצגת, מסמך, PDF, תמונה, דרייב או יוטיוב):</span>' +
+    (L.length ? '<ul class="mtmatl">' + L.map(function (m, j) { var k = mtMatKind(m); return '<li><span aria-hidden="true">' + MTMK[k][0] + '</span> <input data-mtmn="' + i + ':' + j + '" value="' + esc(m.n) + '" placeholder="' + MTMK[k][1] + '" maxlength="100" aria-label="שם החומר"><button type="button" class="mtbtn ghost" data-mtmdel="' + i + ':' + j + '" aria-label="הסרת ' + esc(mtMatName(m)) + '">הסרה</button></li>'; }).join("") + '</ul>' : '') +
+    '<div class="mtimp"><label class="field"><span>קישור מהדרייב או מיוטיוב</span><input data-mtml="' + i + '" dir="ltr" placeholder="https://www.youtube.com/watch?v=…"></label><button type="button" class="mtbtn" data-mtmadd="' + i + '">הוספת הקישור</button>' +
+    '<label class="mtbtn gold"><input type="file" data-mtmf="' + i + '" accept=".pdf,.ppt,.pptx,.doc,.docx,image/*" multiple hidden>העלאת קבצים</label></div><p class="mtimpmsg" data-mtmmsg="' + i + '" role="status"></p></div>';
+}
+function mtMatEditBind(D, grab) {
+  var say = function (i, t, c) { var m = document.querySelector('[data-mtmmsg="' + i + '"]'); if (m) { m.textContent = t; m.className = "mtimpmsg" + (c ? " " + c : ""); } };
+  each("[data-mtmn]", function (e) { e.addEventListener("input", function () { var ij = e.getAttribute("data-mtmn").split(":"), m = D.items[+ij[0]].mat[+ij[1]]; m.n = e.value; }); });
+  each("[data-mtmdel]", function (b) { b.addEventListener("click", function () { grab(); var ij = b.getAttribute("data-mtmdel").split(":"); D.items[+ij[0]].mat.splice(+ij[1], 1); mtEditor(); }); });
+  each("[data-mtmadd]", function (b) { b.addEventListener("click", function () {
+    var i = +b.getAttribute("data-mtmadd"), u = document.querySelector('[data-mtml="' + i + '"]').value, m = mtMatFromLink(u);
+    if (!m) { say(i, "מדביקים קישור מהדרייב או מיוטיוב.", "err"); return; }
+    grab(); var it = D.items[i]; it.mat = it.mat || []; it.mat.push(m); mtEditor(); say(i, "הקישור נוסף. לוחצים \"שמירה\" כדי לשמור.", "ok");
+  }); });
+  each("[data-mtmf]", function (f) { f.addEventListener("change", function () {
+    var i = +f.getAttribute("data-mtmf"), files = Array.prototype.slice.call(f.files || []); if (!files.length) return; grab(); var it = D.items[i]; it.mat = it.mat || [];
+    say(i, "מעלה " + files.length + (files.length > 1 ? " קבצים…" : " קובץ…"));
+    var errs = [], chain = Promise.resolve();
+    files.forEach(function (x) { chain = chain.then(function () { return mtMatUpload(it, x).then(function (m) { it.mat.push(m); }, function (e) { errs.push(x.name + ": " + mtMatErr(e)); }); }); });
+    chain.then(function () { mtEditor(); say(i, errs.length ? errs.join(" ") : "הועלה. לוחצים \"שמירה\" כדי לשמור.", errs.length ? "err" : "ok"); });
+  }); });
+}
+/* ===== MTMAT-END ===== */
+/* ===== WSF-BEGIN =====
+   A folder for every learner: each worksheet the learner checks is kept with the learner's answers
+   (p.wsf, the latest 30), next to the מעלות התורה sheets written on the page. From the folder a sheet
+   can be seen, downloaded as a PDF, or several sheets sent by email as PDF attachments. */
+var WSF = { sel: {}, open: null, to: "", cc: true, msg: "", busy: false };
+function wsfAdd(p, S, A, rec) {
+  try {
+    var ans = JSON.parse(JSON.stringify(A || {}));
+    Object.keys(ans).forEach(function (k) { var a = ans[k]; if (a && typeof a === "object" && !Array.isArray(a)) { delete a.mic; delete a.run; delete a.s; } });
+    p.wsf = Array.isArray(p.wsf) ? p.wsf : [];
+    p.wsf.push({ id: uid(), t: rec.t, c: rec.c, lv: rec.lv, no: rec.no, sc: rec.sc, S: JSON.parse(JSON.stringify(S)), A: ans });
+    if (p.wsf.length > 30) p.wsf.splice(0, p.wsf.length - 30);
+  } catch (e) {}
+}
+/* the folder: worksheets and מעלות התורה sheets, newest first */
+function wsfList(p) {
+  var L = (p.wsf || []).filter(function (x) { return x && x.S && WSC[x.c]; }).map(function (x) { return { k: "ws", id: x.id, t: x.t, n: WSC[x.c].n, sub: "רמה " + x.lv + " · דף " + x.no, sc: x.sc, ic: WSC[x.c].ic, x: x }; });
+  try {
+    (MT.cfg.items || []).forEach(function (it) {
+      var a = p.mt && p.mt[it.id]; if (!a) return;
+      var nb = a.b ? Object.keys(a.b).filter(function (k) { return String(a.b[k] || "").trim(); }).length : 0, na = (a.a || []).filter(function (x) { return x && String(x).trim(); }).length;
+      if (!nb && !na) return;
+      L.push({ k: "mt", id: "mt-" + it.id, t: a.t || 0, n: it.t || "מעלות התורה", sub: "מעלות התורה" + (mtDafTxt(it) ? " · " + mtDafTxt(it) : ""), ic: "📜", it: it, a: a });
+    });
+  } catch (e) {}
+  return L.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+}
+function wsfName(p, e) { return (e.n + "-" + p.name + "-" + new Date(e.t || Date.now()).toLocaleDateString("he-IL").replace(/\./g, "-")).replace(/[\\\/:*?"<>|]/g, "").replace(/\s+/g, "-") + ".pdf"; }
+/* a מעלות התורה sheet with the learner's writing, drawn into pictures and then a PDF */
+function mtsPdfMake(it, a) {
+  var PW = 595.28;
+  return Promise.all((it.pg || []).map(function (pg, pp) {
+    return new Promise(function (res, rej) {
+      var im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = function () {
+        var W = Math.min(1400, im.naturalWidth || pg.w), H = Math.round(W * (im.naturalHeight || pg.h) / (im.naturalWidth || pg.w)), c = document.createElement("canvas"); c.width = W; c.height = H;
+        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); g.direction = "rtl"; g.textBaseline = "top"; g.fillStyle = "#1b2f8a";
+        (it.bx || []).concat(a.fx || []).filter(function (b) { return b.p === pp && String((a.b || {})[b.id] || "").trim(); }).forEach(function (b) {
+          var v = String(a.b[b.id]), x1 = (b.x + b.w) * W, y = b.y * H, w = b.w * W;
+          if (b.k === "c") { var fs = Math.round(w * 0.9); g.font = "700 " + fs + "px Arial"; g.textAlign = "center"; g.fillStyle = v === "x" ? "#9b1c1c" : "#1b2f8a"; g.fillText(mtsMk(v), b.x * W + w / 2, y + (b.h * H - fs) / 2); g.fillStyle = "#1b2f8a"; return; }
+          var size = Math.round(mtsFont(it, b) * W / 100), lh = size * 1.3; g.font = size + "px Arial"; g.textAlign = "right";
+          var lines = []; v.split("\n").forEach(function (para) { var words = para.split(/\s+/), line = ""; words.forEach(function (wd) { var t = line ? line + " " + wd : wd; if (g.measureText(t).width > w - size * 0.5 && line) { lines.push(line); line = wd; } else line = t; }); lines.push(line); });
+          lines.forEach(function (ln, k) { g.fillText(ln, x1 - size * 0.3, y + size * 0.15 + k * lh); });
+        });
+        c.toBlob(function (bl) { if (!bl) { rej(); return; } bl.arrayBuffer().then(function (ab) { res({ d: new Uint8Array(ab), w: W, h: H, pw: PW, ph: Math.round(PW * H / W * 100) / 100 }); }, rej); }, "image/jpeg", 0.88);
+      };
+      im.onerror = rej; im.src = pg.u;
+    });
+  })).then(function (pages) { return pdfBuild(pages); });
+}
+/* answers typed on the lesson's own question list, as a small PDF page */
+function mtAnsPdfMake(p, it, a) {
+  var qs = mtQs(it), titled = mtTitled(it), host = document.createElement("div");
+  host.className = "wspdf-host"; host.setAttribute("aria-hidden", "true");
+  host.innerHTML = '<style>' + WSPDFCSS + '</style><div class="wspg"><div class="wspg-b"><div class="pb pt"><h1>' + esc(it.t || "מעלות התורה") + '</h1><div class="sub">' + esc(mtDafTxt(it)) + '</div><div class="meta"><span>שם: ' + esc(p.name) + '</span><span>' + fmtD(a.t || Date.now()) + '</span></div></div>' +
+    qs.map(function (q, k) { return '<div class="pb"><div class="it"><span class="num">' + (k + 1) + '</span><div class="ib">' + (titled ? '<div class="q">' + esc(q) + '</div>' : '') + '<div class="ua">' + ((a.a || [])[k] ? esc(a.a[k]).replace(/\n/g, "<br>") : "—") + '</div></div></div></div>'; }).join("") + '</div></div>';
+  document.body.appendChild(host);
+  return wsLoadH2C().then(function () { return window.html2canvas(host.querySelector(".wspg"), { scale: 2, backgroundColor: "#ffffff", logging: false }); }).then(function (cv) {
+    host.remove(); return new Promise(function (res, rej) { cv.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) { res(pdfBuild([{ d: new Uint8Array(ab), w: cv.width, h: cv.height }])); }, rej); }, "image/jpeg", 0.9); });
+  }, function (e) { host.remove(); throw e; });
+}
+function wsfPdf(p, e) {
+  if (e.k === "ws") return wsPdfMake(false, e.x.S, e.x.A);
+  if (e.it.pg && e.it.pg.length && e.a.b && Object.keys(e.a.b).length) return mtsPdfMake(e.it, e.a);
+  return mtAnsPdfMake(p, e.it, e.a);
+}
+function wsfB64(u8) { var s2 = ""; for (var i = 0; i < u8.length; i += 8192) s2 += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s2); }
+function wsfCanMail() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.on && SB.cli); }
+function renderWsf() {
+  var p = cur(); if (!p) { go(ROLE === "teacher" ? "tdash" : "home"); return; }
+  var L = wsfList(p), tch = ROLE !== "student", nSel = L.filter(function (e) { return WSF.sel[e.id]; }).length;
+  if (!WSF.to && typeof RPT !== "undefined" && RPT.to) WSF.to = RPT.to;
+  var h = '<div class="crumb"><button class="btn quiet sm" id="wsfback">' + (tch ? 'חזרה לתוכנית של ' + esc(p.name) : '‹ חזרה לדפי העבודה') + '</button></div>' +
+    '<section class="adm-head"><div><h1>📁 התיקייה של ' + esc(p.name) + '</h1><p class="small">כל דפי העבודה שנבדקו, עם התשובות. ' + L.length + ' דפים.</p></div></section>';
+  if (!L.length) h += '<section class="card"><p>עוד אין דפים בתיקייה. כל דף עבודה שבודקים נשמר כאן לבד, עם התשובות.</p></section>';
+  else {
+    h += '<section class="card wsfl"><div class="wsfbar"><label class="wsfall"><input type="checkbox" id="wsfall"' + (nSel === L.length ? " checked" : "") + '> בחירת הכול</label><span class="small">' + (nSel ? 'נבחרו ' + nSel : 'בוחרים דפים כדי לשלוח אותם במייל') + '</span></div><ul class="wsflist">' +
+      L.map(function (e) {
+        return '<li class="wsfit' + (WSF.open === e.id ? " open" : "") + '"><label class="wsfck"><input type="checkbox" data-wsfs="' + esc(e.id) + '"' + (WSF.sel[e.id] ? " checked" : "") + ' aria-label="בחירת ' + esc(e.n) + '"></label><span class="wsfic" aria-hidden="true">' + e.ic + '</span>' +
+          '<div class="wsfm"><b>' + esc(e.n) + '</b><span class="small">' + esc(e.sub) + ' · ' + (e.t ? fmtD(e.t) : '') + '</span></div>' + (typeof e.sc === "number" ? '<span class="wsfsc ' + (e.sc >= 85 ? "ok" : e.sc >= 50 ? "mid" : "low") + '">' + e.sc + '%</span>' : '<span></span>') +
+          '<div class="wsfa"><button class="btn sm" data-wsfv="' + esc(e.id) + '" aria-expanded="' + (WSF.open === e.id) + '">' + (WSF.open === e.id ? "סגירה" : "צפייה") + '</button><button class="btn sm" data-wsfd="' + esc(e.id) + '">PDF</button></div>' +
+          (WSF.open === e.id ? '<div class="wsfprev">' + wsfPrevHTML(p, e) + '</div>' : '') + '</li>';
+      }).join("") + '</ul></section>';
+    if (tch) h += '<section class="card"><h2>שליחה במייל</h2>' + (wsfCanMail() ?
+      '<p class="small">הדפים שנבחרו יישלחו כקובצי PDF מצורפים, בדיוק כמו בהדפסה.</p><div class="rptmail"><label class="field"><span>כתובת מייל</span><input id="wsfto" type="email" dir="ltr" placeholder="name@example.com" value="' + esc(WSF.to) + '"></label><button class="btn primary" id="wsfsend"' + (nSel && !WSF.busy ? "" : " disabled") + '>שליחת ' + (nSel || "") + ' דפים במייל</button></div>' +
+      (p.tmail ? '<label class="rptcc"><input type="checkbox" id="wsfcc"' + (WSF.cc ? " checked" : "") + '> לשלוח עותק גם למורה בכיתה: ' + esc(p.tch || "") + ' <span dir="ltr">' + esc(p.tmail) + '</span></label>' : '')
+      : '<p class="small">שליחה במייל פועלת באתר. כאן אפשר להוריד כל דף כ־PDF ולצרף אותו למייל.</p>') + '<p class="small" id="wsfmsg" role="status">' + esc(WSF.msg) + '</p></section>';
+  }
+  $("main").innerHTML = h; WSF.msg = "";
+  $("wsfback").addEventListener("click", function () { go(tch ? "plan" : "worksheets"); });
+  if ($("wsfall")) $("wsfall").addEventListener("change", function () { var on = $("wsfall").checked; WSF.sel = {}; if (on) L.forEach(function (e) { WSF.sel[e.id] = 1; }); renderWsf(); });
+  each("[data-wsfs]", function (c) { c.addEventListener("change", function () { var id = c.getAttribute("data-wsfs"); if (c.checked) WSF.sel[id] = 1; else delete WSF.sel[id]; renderWsf(); var x = document.querySelector('[data-wsfs="' + id + '"]'); if (x) x.focus(); }); });
+  each("[data-wsfv]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-wsfv"); WSF.open = WSF.open === id ? null : id; renderWsf(); }); });
+  each("[data-wsfd]", function (b) { b.addEventListener("click", function () {
+    var e = L.filter(function (x) { return x.id === b.getAttribute("data-wsfd"); })[0]; b.disabled = true; b.textContent = "מכין…";
+    wsfPdf(p, e).then(function (pdf) { b.disabled = false; b.textContent = "PDF"; saveFile(wsfName(p, e), pdf); }, function () { b.disabled = false; b.textContent = "PDF"; $("wsfmsg").textContent = "לא הצלחתי להכין את ה־PDF. נסו שוב."; });
+  }); });
+  if ($("wsfto")) $("wsfto").addEventListener("input", function () { WSF.to = $("wsfto").value.trim(); });
+  if ($("wsfcc")) $("wsfcc").addEventListener("change", function () { WSF.cc = $("wsfcc").checked; });
+  if ($("wsfsend")) $("wsfsend").addEventListener("click", function () {
+    var to = ($("wsfto").value || "").trim(), cc = WSF.cc && p.tmail ? [p.tmail] : [], picked = L.filter(function (e) { return WSF.sel[e.id]; });
+    if (!to && cc.length) { to = cc[0]; cc = []; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) { $("wsfmsg").textContent = "כותבים כתובת מייל תקינה."; return; }
+    WSF.to = to; WSF.busy = true; $("wsfsend").disabled = true; $("wsfmsg").textContent = "מכין " + picked.length + " קובצי PDF…";
+    var files = [], chain = Promise.resolve(), total = 0;
+    picked.forEach(function (e) { chain = chain.then(function () { return wsfPdf(p, e).then(function (pdf) { total += pdf.length; files.push({ name: wsfName(p, e), data: wsfB64(pdf) }); }); }); });
+    chain.then(function () {
+      if (total > 9 * 1024 * 1024) throw new Error("big");
+      $("wsfmsg").textContent = "שולח…";
+      var html = '<p>מצורפים ' + files.length + ' דפי עבודה של ' + esc(p.name) + ':</p><ul>' + picked.map(function (e) { return '<li>' + esc(e.n) + ' · ' + esc(e.sub) + (typeof e.sc === "number" ? ' · ' + e.sc + '%' : '') + ' · ' + (e.t ? fmtD(e.t) : '') + '</li>'; }).join("") + '</ul>';
+      return SB.cli.functions.invoke("mailer", { body: { action: "report", kind: "ws", to: to, cc: cc, subject: "דפי עבודה: " + p.name, html: html, files: files } });
+    }).then(function (r) {
+      var d = (r && r.data) || {}; WSF.busy = false;
+      WSF.msg = d.ok ? "נשלח אל " + [to].concat(cc).join(" ועותק אל ") + ": " + files.length + " דפים." : (d.error === "rate_limited" ? "הגעתם למספר המיילים היומי. נסו מחר." : "השליחה לא הצליחה. אפשר להוריד את הדפים כ־PDF ולשלוח אותם.");
+      if (d.ok) WSF.sel = {}; renderWsf();
+    }, function (e) { WSF.busy = false; WSF.msg = e && e.message === "big" ? "הקבצים גדולים מדי למייל אחד. בוחרים פחות דפים." : "לא הצלחתי להכין את הקבצים. נסו שוב."; renderWsf(); });
+  });
+}
+/* a quick look inside the folder */
+function wsfPrevHTML(p, e) {
+  if (e.k === "ws") return '<div class="wsfpv">' + wsPdfBlocks(false, e.x.S, e.x.A).join("") + '</div>';
+  if (e.it.pg && e.it.pg.length && e.a.b) return '<div class="mtpage wsfmt"><div class="mtspages" style="--z:.8">' + mtsPagesHTML(e.it, "write", e.a).replace(/<textarea /g, '<textarea readonly ').replace(/<button type="button" class="mtsck/g, '<button type="button" disabled class="mtsck') + '</div></div>';
+  var qs = mtQs(e.it), titled = mtTitled(e.it);
+  return '<ol class="wsfpv">' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + ((e.a.a || [])[k] ? esc(e.a.a[k]).replace(/\n/g, "<br>") : '—') + '</li>'; }).join("") + '</ol>';
+}
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-wsfgo]"); if (!b) return; WSF.open = null; WSF.sel = {}; go("wsfolder"); });
+/* the learner's worksheet bank: a button to the folder */
+(function () { if (typeof renderWSBank !== "function") return; var o = renderWSBank; renderWSBank = function () { var r = o.apply(this, arguments); try { var p = cur(), n = p ? wsfList(p).length : 0, hero = document.querySelector(".wshero"); if (hero && !document.querySelector(".wsfgo")) { var b = document.createElement("button"); b.className = "btn wsfgo"; b.setAttribute("data-wsfgo", "1"); b.innerHTML = "📁 התיקייה שלי" + (n ? " <span class=\"mtcnt\">" + n + "</span>" : ""); hero.appendChild(b); } } catch (er) {} return r; }; })();
+/* ===== WSF-END ===== */
+
+
 
 /* plan: the role's ready goals and one-tap tasks sit inside the goal and task forms */
 (function () {
