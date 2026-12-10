@@ -4,6 +4,7 @@
 //  - signed-in admin (Authorization: Bearer <user token>): { action: "test" | "daily_now" | "status" | "setkey" }.
 // Settings: app_config "wa" { on, signup, join, login, feedback, daily } (missing = on).
 // Key and phone: server_keys "wa_apikey" / "wa_phone" (readable only by the server), set by the admin from the site.
+// Discreet: messages carry no names, emails, phone numbers or message text; the details stay in the admin panel.
 // verify_jwt is off; callers are checked here.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -42,12 +43,12 @@ async function event(c: Any, b: Any): Promise<string | null> {
   if (t === "signup" && on(w, "signup")) {
     const r = await c.from("profiles").select("full_name,email,status,job,created_at").eq("id", b.id).maybeSingle(); if (!r.data) return null;
     const p = r.data; if (p.email === ADMIN) return null;
-    return "👤 נרשם משתמש חדש בסולמאות\n" + cut(p.full_name || "ללא שם", 60) + (p.email ? " · " + p.email : "") + (p.status === "pending" ? "\nממתין לאישור שלך בלוח הניהול." : "");
+    return "👤 נרשם משתמש חדש בסולמאות" + (p.status === "pending" ? " וממתין לאישור שלך." : ".") + "\nהפרטים בלוח הניהול.";
   }
   if ((t === "join" || t === "join_done") && on(w, "join")) {
-    const r = await c.from("join_requests").select("name,email,status").eq("id", b.id).maybeSingle(); if (!r.data) return null;
+    const r = await c.from("join_requests").select("status").eq("id", b.id).maybeSingle(); if (!r.data) return null;
     const j = r.data;
-    return t === "join" ? "📝 בקשת הצטרפות חדשה\n" + cut(j.name, 60) + (j.email ? " · " + j.email : "") + "\nאפשר לאשר אותה בלוח הניהול." : "✅ הצטרפות הושלמה\n" + cut(j.name, 60) + (j.email ? " · " + j.email : "") + " השלים/ה את ההרשמה.";
+    return t === "join" ? "📝 בקשת הצטרפות חדשה.\nהפרטים והאישור בלוח הניהול." : "✅ מישהו שאישרת השלים את ההרשמה לסולמאות.";
   }
   if (t === "login" && on(w, "login")) {
     const r = await c.from("usage_events").select("at,user_id,sid,role,dev").eq("id", b.id).maybeSingle(); if (!r.data) return null;
@@ -56,14 +57,13 @@ async function event(c: Any, b: Any): Promise<string | null> {
     const since = new Date(new Date(e.at).getTime() - 30 * 60000).toISOString();
     const prev = await c.from("usage_events").select("id", { count: "exact", head: true }).eq("user_id", e.user_id).eq("role", e.role).neq("sid", e.sid).gte("at", since).lt("at", e.at);
     if ((prev.count || 0) > 0) return null;
-    const who = prof.data ? (prof.data.full_name || prof.data.email) : "משתמש";
     const dev = ({ m: "טלפון", t: "טאבלט", d: "מחשב" } as Any)[e.dev] || "";
-    return e.role === "student" ? "📚 תלמיד נכנס ללמידה (בחשבון של " + cut(who, 50) + ") · " + hm(e.at) + (dev ? " · " + dev : "") : "🔑 " + ROLE[e.role] + " נכנס/ה: " + cut(who, 50) + " · " + hm(e.at) + (dev ? " · " + dev : "");
+    return (e.role === "student" ? "📚 תלמיד נכנס ללמידה" : "🔑 " + ROLE[e.role] + " נכנס/ה לאתר") + " · " + hm(e.at) + (dev ? " · " + dev : "");
   }
   if (t === "feedback" && on(w, "feedback")) {
-    const r = await c.from("feedback").select("name,role,email,phone,rating,body").eq("id", b.id).maybeSingle(); if (!r.data) return null;
+    const r = await c.from("feedback").select("rating").eq("id", b.id).maybeSingle(); if (!r.data) return null;
     const f = r.data;
-    return "💬 פנייה חדשה מהאתר\n" + cut(f.name || "ללא שם", 60) + (f.role ? " (" + cut(f.role, 30) + ")" : "") + (f.phone ? "\nטלפון: " + cut(f.phone, 20) : "") + (f.email ? "\nמייל: " + cut(f.email, 80) : "") + (f.rating ? "\nדירוג: " + f.rating + "/5" : "") + "\n\n" + cut(f.body, 600);
+    return "💬 פנייה חדשה מהאתר" + (f.rating ? " (דירוג " + f.rating + "/5)" : "") + ".\nלקריאה בלוח הניהול.";
   }
   if (t === "daily" && on(w, "daily")) return await daily(c);
   return null;
@@ -77,9 +77,6 @@ async function daily(c: Any): Promise<string> {
   const sess = (role: string) => new Set(E.filter((x) => x.role === role).map((x) => x.sid)).size;
   const users = (role: string) => new Set(E.filter((x) => x.role === role).map((x) => x.user_id)).size;
   const views = (v: string[]) => E.filter((x) => v.indexOf(x.view) >= 0).length;
-  const tIds = [...new Set(E.filter((x) => x.role === "teacher").map((x) => x.user_id))].filter(Boolean).slice(0, 12);
-  let tNames: string[] = [];
-  if (tIds.length) { const r = await c.from("profiles").select("full_name,email").in("id", tIds); tNames = (r.data || []).filter((p: Any) => p.email !== ADMIN).map((p: Any) => p.full_name || p.email); }
   const cnt = async (tbl: string, col: string) => { const r = await c.from(tbl).select("*", { count: "exact", head: true }).gte(col, start); return r.count || 0; };
   const signups = await cnt("profiles", "created_at"), joins = await cnt("join_requests", "created_at"), fb = await cnt("feedback", "created_at");
   const pend = await c.from("profiles").select("*", { count: "exact", head: true }).eq("status", "pending");
@@ -87,7 +84,7 @@ async function daily(c: Any): Promise<string> {
   const lines = [
     "📊 סיכום יומי בסולמאות · " + il.toLocaleDateString("he-IL"),
     "",
-    "מורים שנכנסו: " + users("teacher") + (tNames.length ? " (" + tNames.map((n) => cut(n, 30)).join(", ") + ")" : ""),
+    "מורים שנכנסו: " + users("teacher"),
     "כניסות של תלמידים: " + sess("student"),
     "קריאת סיפורים: " + views(["read"]) + " · משחקים: " + views(["gplay"]) + " · דפי עבודה: " + views(["wsdo"]) + " · כתיבה: " + views(["wdo"]),
     "",
