@@ -1,9 +1,9 @@
 // wa-notify: WhatsApp updates to the site owner through CallMeBot (free, personal use).
 //  - header x-cron-key (matching server_keys "cron", readable only by the server): events from database triggers and the daily summary.
 //      body { type: "signup" | "join" | "join_done" | "login" | "feedback", id } or { type: "daily" }
-//  - signed-in admin (Authorization: Bearer <user token>): { action: "test" } sends a test message.
+//  - signed-in admin (Authorization: Bearer <user token>): { action: "test" | "daily_now" | "status" | "setkey" }.
 // Settings: app_config "wa" { on, signup, join, login, feedback, daily } (missing = on).
-// Secrets: CALLMEBOT_APIKEY (from the CallMeBot bot), CALLMEBOT_PHONE (the owner's WhatsApp number, +972…).
+// Key and phone: server_keys "wa_apikey" / "wa_phone" (readable only by the server), set by the admin from the site.
 // verify_jwt is off; callers are checked here.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -17,8 +17,14 @@ function db() { return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get(
 function hm(t: string | number | Date) { return new Date(t).toLocaleTimeString("he-IL", { timeZone: "Asia/Jerusalem", hour: "2-digit", minute: "2-digit" }); }
 function cut(s: unknown, n: number) { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n) + "…" : t; }
 
+async function creds(c: Any) {
+  const r = await c.from("server_keys").select("k,v").in("k", ["wa_apikey", "wa_phone"]);
+  const m: Any = {}; (r.data || []).forEach((x: Any) => { m[x.k] = x.v; });
+  return { key: m.wa_apikey || Deno.env.get("CALLMEBOT_APIKEY") || "", phone: m.wa_phone || Deno.env.get("CALLMEBOT_PHONE") || "" };
+}
+
 async function send(text: string): Promise<{ ok: boolean; why?: string }> {
-  const key = Deno.env.get("CALLMEBOT_APIKEY"), phone = Deno.env.get("CALLMEBOT_PHONE");
+  const { key, phone } = await creds(db());
   if (!key || !phone) return { ok: false, why: "no_secret" };
   const url = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(phone) + "&apikey=" + encodeURIComponent(key) + "&text=" + encodeURIComponent(text.slice(0, 1500));
   try {
@@ -110,6 +116,14 @@ Deno.serve(async (req) => {
   if (!u.data || !u.data.user || u.data.user.email !== ADMIN) return out({ error: "forbidden" }, 403);
   if (b.action === "test") { const r = await send("✅ הודעת בדיקה מסולמאות. אם קיבלת אותה, ההתראות בוואטסאפ עובדות."); return out({ ok: r.ok, why: r.why }); }
   if (b.action === "daily_now") { const r = await send(await daily(c)); return out({ ok: r.ok, why: r.why }); }
-  if (b.action === "status") return out({ ok: true, ready: !!(Deno.env.get("CALLMEBOT_APIKEY") && Deno.env.get("CALLMEBOT_PHONE")) });
+  if (b.action === "status") { const k = await creds(c); return out({ ok: true, ready: !!(k.key && k.phone), phone: k.phone ? k.phone.slice(0, 4) + "…" + k.phone.slice(-3) : "" }); }
+  if (b.action === "setkey") {
+    const key = String(b.apikey || "").trim();
+    if (!/^[A-Za-z0-9_-]{3,40}$/.test(key)) return out({ error: "bad_key" }, 400);
+    await c.from("server_keys").upsert({ k: "wa_apikey", v: key }, { onConflict: "k" });
+    if (b.phone) { const ph = String(b.phone).replace(/[^\d+]/g, ""); if (/^\+\d{8,15}$/.test(ph)) await c.from("server_keys").upsert({ k: "wa_phone", v: ph }, { onConflict: "k" }); }
+    const r = await send("✅ ההתראות של סולמאות חוברו לוואטסאפ שלך.");
+    return out({ ok: r.ok, why: r.why });
+  }
   return out({ error: "bad_request" }, 400);
 });
