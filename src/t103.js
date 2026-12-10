@@ -1,0 +1,46 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  for (const [vw, tag] of [[1100, 'd'], [390, 'm']]) {
+  const pg = await b.newPage({ viewport: { width: vw, height: 900 } }); pg.on('pageerror', e => errs.push(e.message));
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route('https://fonts.googleapis.com/**', r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.route('https://docs.google.com/**', r => r.fulfill({ body: '<html><body style="background:#333;color:#fff;font:30px sans-serif">מצגת לדוגמה</body></html>', contentType: 'text/html' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(400);
+  console.log(tag, 'admin', await pg.evaluate(() => mtAdmin()), 'mtgo', await pg.locator('#mtgo').textContent().catch(() => 'none'));
+  await pg.click('#mtgo'); await pg.waitForTimeout(400);
+  await pg.screenshot({ path: 'nmt_empty_' + tag + '.png', fullPage: true });
+  await pg.click('#mtedit'); await pg.waitForTimeout(200);
+  await pg.click('[data-mton="1"]'); await pg.click('#mtadd'); await pg.waitForTimeout(200);
+  await pg.fill('[data-mte="t"]', 'המפקיד אצל חברו'); await pg.fill('[data-mte="drive"]', 'https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOpQrStUv/edit?usp=sharing');
+  await pg.selectOption('[data-mte="mas"]', 'בבא מציעא'); await pg.fill('[data-mte="daf"]', '42'); await pg.selectOption('[data-mte="am"]', 'a');
+  await pg.evaluate(() => { var o = SB.cli.functions.invoke; SB.cli.functions.invoke = function (fn, x) { if (fn === 'mt-import') { window.__imp = x.body; return Promise.resolve({ data: { ok: true, title: 'דף עבודה', lines: ['# דף עבודה – המפקיד', '> קראו את המשנה בדף ועינו בשאלות.', 'מה הדין במפקיד מעות אצל חברו?', 'מה ההבדל בין שומר חינם לשומר שכר?', '# סיכום', 'מה למדנו מהמשנה?'] } }); } return o.apply(this, arguments); }; });
+  await pg.fill('[data-mte="wsrc"]', 'https://docs.google.com/document/d/1ZyXwVuTsRqPoNmLkJiHg/edit'); await pg.click('[data-mtimp="0"]'); await pg.waitForTimeout(400);
+  console.log(' import msg', await pg.textContent('[data-mtimpmsg="0"]'), 'qs', JSON.stringify(await pg.inputValue('[data-mte="qs"]')).slice(0, 80));
+  await pg.screenshot({ path: 'nmt_edit_' + tag + '.png', fullPage: true });
+  await pg.click('#mtsave'); await pg.waitForTimeout(500);
+  console.log(' saved cfg', await pg.evaluate(() => JSON.stringify(MT.cfg).slice(0, 160)), 'msg', await pg.locator('#mtmsg').textContent().catch(() => '-'));
+  console.log(' daf link', await pg.getAttribute('a.mtbtn[href*="sefaria"]', 'href'), 'hb', await pg.getAttribute('a.mtbtn[href*="hebrewbooks"]', 'href'), 'daf text', await pg.textContent('.mtdaf'));
+  await pg.click('[data-mtshow="0"]'); await pg.waitForTimeout(500); console.log(' iframe', await pg.getAttribute('.mtview iframe', 'src'));
+  await pg.screenshot({ path: 'nmt_view_' + tag + '.png', fullPage: true });
+  await pg.evaluate(() => go('tdash')); await pg.waitForTimeout(300);
+  const id = await pg.evaluate(() => Object.keys(P)[0]);
+  await pg.evaluate(id => stuScreen(id), id); await pg.waitForTimeout(500);
+  console.log(' student nav btn', await pg.locator('[data-mtnav]').count());
+  await pg.click('[data-mtnav]'); await pg.waitForTimeout(400);
+  await pg.click('[data-mtorig="0"]'); await pg.waitForTimeout(300); console.log(' orig', await pg.getAttribute('.mtorig iframe', 'src')); await pg.click('[data-mtorig="0"]'); await pg.waitForTimeout(200);
+  await pg.click('[data-mtans="0"]'); await pg.waitForTimeout(300); console.log(' sheet h/p/q', await pg.locator('.mtsheet .mtsh').count(), await pg.locator('.mtsheet .mtsp').count(), await pg.locator('.mtsheet textarea').count());
+  await pg.keyboard.type('חייב באחריות'); await pg.keyboard.press('Enter'); await pg.keyboard.type('שומר שכר חייב בגניבה ואבידה'); await pg.waitForTimeout(900);
+  console.log(' answers', await pg.evaluate(id => JSON.stringify(P[id].mt), id));
+  await pg.screenshot({ path: 'nmt_pad_' + tag + '.png', fullPage: true });
+  await pg.click('#stupvout'); await pg.waitForTimeout(300);
+  await pg.evaluate(id => planGo(id), id); await pg.waitForTimeout(500);
+  console.log(' plan answers card', await pg.locator('.mtrev').count());
+  console.log(' overflow', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth));
+  await pg.close(); }
+  console.log('ERRS', errs); await b.close();
+})();
