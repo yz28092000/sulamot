@@ -1,5 +1,5 @@
 // mt-import: turns a worksheet shared from Google Drive into the text of a computerised worksheet for מעלות התורה.
-// Admin only. Body { url } – a Google Docs document, a PDF or an image on Drive, shared as "anyone with the link can view".
+// Admin only. Body { url } or { url, raw: true } (answers { ok, mime, data } – the file in base64) – a Google Docs document, a PDF or an image on Drive, shared as "anyone with the link can view".
 // Answers { ok, title, lines } – each line: "# heading", "> passage to read", or a question; or { error }.
 // A Google Doc is read as plain text; a PDF or an image is transcribed by Gemini (GEMINI_API_KEY), word for word.
 // verify_jwt is off; the session token is checked here.
@@ -83,6 +83,14 @@ Deno.serve(async (req) => {
     const b: Any = await req.json().catch(() => ({}));
     const f = parse(b.url);
     if (!f) return out({ error: "bad_type" });
+    /* raw: the file itself (a PDF or an image), so the page can show the sheet exactly as it was printed */
+    if (b.raw) {
+      const url = f.kind === "doc" ? "https://docs.google.com/document/d/" + f.id + "/export?format=pdf" : f.kind === "slides" ? "https://docs.google.com/presentation/d/" + f.id + "/export/pdf" : "https://drive.google.com/uc?export=download&id=" + f.id;
+      const g = await grab(url); if ("error" in g) return out({ error: g.error });
+      const mime = g.type === "application/pdf" || /^image\/(png|jpeg|webp|gif)$/.test(g.type) ? g.type : (g.buf[0] === 0x25 && g.buf[1] === 0x50 ? "application/pdf" : g.buf[0] === 0x89 && g.buf[1] === 0x50 ? "image/png" : g.buf[0] === 0xff && g.buf[1] === 0xd8 ? "image/jpeg" : "");
+      if (!mime) return out({ error: "bad_type" });
+      return out({ ok: true, mime, data: b64(g.buf) });
+    }
     const key = Deno.env.get("GEMINI_API_KEY") || "";
     let res: { title: string; lines: string[] } | null = null;
     if (f.kind === "doc" || f.kind === "slides") {

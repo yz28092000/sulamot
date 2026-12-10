@@ -2290,6 +2290,33 @@ input, select, textarea { border-radius: 12px; }
 .mtimpmsg { font-family: Rubik, Arial, sans-serif; font-size: .88rem; margin: 6px 0 0; color: #5b3920; }
 .mtimpmsg.ok { color: #2f6b2a; } .mtimpmsg.err { color: #9b1c1c; }
 @media (max-width: 640px) { .mthall::before, .mthall::after { display: none; } .mtspine { flex-basis: 18px; } .mtgrid { grid-template-columns: 1fr; } }
+/* the sheet as printed, with writing on it */
+.mtsheetwrap { margin-top: 16px; }
+.mtsbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.mtsbar .sp { flex: 1; }
+.mtsbar .mtbtn { min-height: 40px; padding: 6px 14px; }
+.mtspages { display: grid; gap: 18px; justify-items: center; }
+.mtspg { position: relative; width: min(100%, calc(900px * var(--z, 1))); background: #fff; box-shadow: 0 2px 0 #d8c18c, 0 10px 22px rgba(0,0,0,.28); container-type: inline-size; touch-action: pan-y; user-select: none; }
+.mtspg img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.mtsta { position: absolute; box-sizing: border-box; margin: 0; padding: .15em .35em; border: 0; border-radius: 4px; background: transparent; resize: none; overflow: hidden;
+  font-family: Arial, "Rubik", sans-serif; line-height: 1.3; color: #1b2f8a; outline: 1.5px dashed rgba(27,47,138,.28); outline-offset: -1px; user-select: text; }
+.mtsta:focus { outline: 2.5px solid #2b5bd7; background: rgba(255,255,255,.35); }
+.mtsta.fx { outline-color: rgba(110,21,25,.35); }
+.mtspages.free .mtspg { cursor: crosshair; outline: 3px dashed var(--wine); }
+.mtsov { position: fixed; inset: 0; z-index: 9999; overflow: auto; border-radius: 0; padding: 12px clamp(8px, 3vw, 30px) 40px; }
+.mtsov .mtsbar { position: sticky; top: 0; z-index: 2; background: rgba(42,23,12,.94); color: var(--gold2); padding: 10px 12px; border-radius: 10px; font-size: 1.1rem; }
+.mtsov .mtshelp { color: #f1e3bd; text-align: center; }
+.mtspages.edit .mtspg { cursor: crosshair; }
+.mtsbx { position: absolute; box-sizing: border-box; border: 2px dashed #2b5bd7; background: rgba(43,91,215,.12); border-radius: 4px; }
+.mtsbx.ghost { border-style: solid; background: rgba(43,91,215,.2); pointer-events: none; }
+.mtsx { position: absolute; top: -14px; left: -14px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #9b1c1c; color: #fff; font-size: 18px; line-height: 30px; padding: 0; cursor: pointer; }
+.mtraw { margin-top: 8px; } .mtrawl { font-family: Rubik, Arial, sans-serif; font-size: .92rem; color: #5b3920; }
+.mtrev .mtsrev { margin: 6px 0; padding-inline-start: 1.2em; }
+.mtquick { background: var(--parch); border: 1px solid #c8ab6c; border-radius: 12px; padding: 8px 16px; box-shadow: inset 0 0 0 3px #fbf4e0, inset 0 0 0 4px rgba(200,160,74,.6); }
+.mtquick summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; min-height: 44px; display: flex; align-items: center; color: var(--wine); }
+.mtquickin { padding: 4px 0 8px; display: grid; gap: 8px; }
+.mtquickin .field input { width: 100%; box-sizing: border-box; max-width: none; }
+.mtqshelf { padding-bottom: 0; }
 /* MT2CSS-END */
 </style>
 
@@ -14898,7 +14925,7 @@ function orgBind() {
    the daf, and type their answers quickly; the teacher sees them in
    the learner's plan.
    ===================================================================== */
-var MT = { cfg: { on: false, folder: "", items: [] }, ok: false, edit: false, open: null, show: null, orig: null, draft: null, msg: "", t: null };
+var MT = { cfg: { on: false, folder: "", items: [] }, ok: false, edit: false, open: null, show: null, orig: null, sheet: null, draft: null, msg: "", t: null };
 var MASK = [["ברכות", "Berakhot", 64], ["שבת", "Shabbat", 157], ["עירובין", "Eruvin", 105], ["פסחים", "Pesachim", 121], ["שקלים", "Shekalim", 22], ["יומא", "Yoma", 88], ["סוכה", "Sukkah", 56], ["ביצה", "Beitzah", 40], ["ראש השנה", "Rosh_Hashanah", 35], ["תענית", "Taanit", 31], ["מגילה", "Megillah", 32], ["מועד קטן", "Moed_Katan", 29], ["חגיגה", "Chagigah", 27], ["יבמות", "Yevamot", 122], ["כתובות", "Ketubot", 112], ["נדרים", "Nedarim", 91], ["נזיר", "Nazir", 66], ["סוטה", "Sotah", 49], ["גיטין", "Gittin", 90], ["קידושין", "Kiddushin", 82], ["בבא קמא", "Bava_Kamma", 119], ["בבא מציעא", "Bava_Metzia", 119], ["בבא בתרא", "Bava_Batra", 176], ["סנהדרין", "Sanhedrin", 113], ["מכות", "Makkot", 24], ["שבועות", "Shevuot", 49], ["עבודה זרה", "Avodah_Zarah", 76], ["הוריות", "Horayot", 14], ["זבחים", "Zevachim", 120], ["מנחות", "Menachot", 110], ["חולין", "Chullin", 142], ["בכורות", "Bekhorot", 61], ["ערכין", "Arakhin", 34], ["תמורה", "Temurah", 34], ["כריתות", "Keritot", 28], ["מעילה", "Meilah", 22], ["תמיד", "Tamid", 33], ["נדה", "Niddah", 73]];
 function mtMas(n) { return MASK.filter(function (m) { return m[0] === n; })[0] || null; }
 function mtHeNum(n) {
@@ -14924,7 +14951,9 @@ function mtAdmin() { if (ROLE === "student") return false; return (window.SB_CFG
 function mtNorm(c) {
   c = c && typeof c === "object" ? c : {};
   return { on: !!c.on, folder: String(c.folder || "").slice(0, 400), items: (Array.isArray(c.items) ? c.items : []).slice(0, 200).map(function (x) {
-    return { id: String(x.id || uid()).slice(0, 30), t: String(x.t || "").slice(0, 100), drive: String(x.drive || "").slice(0, 400), mas: String(x.mas || ""), daf: Math.max(0, Math.min(200, parseInt(x.daf, 10) || 0)), am: x.am === "b" ? "b" : "a", qs: String(x.qs || "").slice(0, 8000), wsrc: String(x.wsrc || "").slice(0, 400), n: Math.max(1, Math.min(30, parseInt(x.n, 10) || 8)) };
+    return { id: String(x.id || uid()).slice(0, 30), t: String(x.t || "").slice(0, 100), drive: String(x.drive || "").slice(0, 400), mas: String(x.mas || ""), daf: Math.max(0, Math.min(200, parseInt(x.daf, 10) || 0)), am: x.am === "b" ? "b" : "a", qs: String(x.qs || "").slice(0, 8000), wsrc: String(x.wsrc || "").slice(0, 400),
+      pg: (Array.isArray(x.pg) ? x.pg : []).filter(function (g) { return g && /^(https:|blob:)/.test(String(g.u || "")); }).slice(0, 12).map(function (g) { return { u: String(g.u).slice(0, 500), w: Math.max(1, g.w | 0), h: Math.max(1, g.h | 0) }; }),
+      bx: (Array.isArray(x.bx) ? x.bx : []).slice(0, 400).map(function (b) { var f = function (v) { return Math.max(0, Math.min(1, +v || 0)); }; return { id: String(b.id || uid()).slice(0, 12), p: Math.max(0, b.p | 0), x: f(b.x), y: f(b.y), w: f(b.w), h: f(b.h) }; }), n: Math.max(1, Math.min(30, parseInt(x.n, 10) || 8)) };
   }) };
 }
 function mtLoad(cb) {
@@ -14953,10 +14982,11 @@ function renderMT() {
   mtFont();
   var p = cur(), adm = mtAdmin(), C = MT.cfg, m = $("main");
   if (!MT.ok) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">טוען…</p></div></section>'; mtLoad(renderMT); return; }
-  if (!C.on && !adm) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">המדור סגור כרגע.</p></div></section>'; return; }
+  if (!C.on && !adm && !mtBoss()) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">המדור סגור כרגע.</p></div></section>'; return; }
   if (MT.edit && adm) { mtEditor(); return; }
   var fd = mtDrive(C.folder), h = '<section class="mtpage"><div class="mthall"><svg class="mtcrown" viewBox="0 0 92 60" aria-hidden="true"><defs><linearGradient id="mtcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#e3c271"/><stop offset="1" stop-color="#9a7428"/></linearGradient></defs><path d="M8 48 L4 16 L24 32 L34 8 L46 28 L58 8 L68 32 L88 16 L84 48 Z" fill="url(#mtcg)" stroke="#5a3e10" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="48" width="76" height="9" rx="2" fill="url(#mtcg)" stroke="#5a3e10" stroke-width="1.5"/><circle cx="4" cy="15" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="34" cy="7" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="58" cy="7" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="88" cy="15" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="46" cy="40" r="4.5" fill="#8c2228" stroke="#5a3e10"/><circle cx="26" cy="42" r="3" fill="#2f5d8a" stroke="#5a3e10"/><circle cx="66" cy="42" r="3" fill="#2f6b3a" stroke="#5a3e10"/></svg><h1 class="mttitle">מעלות התורה</h1><div class="mtrule" aria-hidden="true"><i></i></div><p class="mtsub">שיעורי גמרא: מצגת, הדף בצורתו, ודף עבודה ממוחשב, במקום אחד.</p>' +
     (adm ? '<div class="mtadm"><span class="mtst ' + (C.on ? "on" : "") + '">' + (C.on ? "המדור פתוח לתלמידים" : "המדור סגור לתלמידים") + '</span><button class="mtbtn ghost" id="mtedit">ניהול השיעורים</button></div>' : '') + '</div>';
+  if (mtBoss()) h += '<div class="mtshelf mtqshelf">' + mtsQuickHTML() + '</div>';
   if (!C.items.length) h += '<div class="mtshelf"><p class="mtempty">' + (adm ? 'עוד אין שיעורים. בוחרים "ניהול השיעורים" ומוסיפים שיעור ראשון.' : 'עוד אין שיעורים במדור.') + '</p></div>';
   else h += '<div class="mtshelf">' + C.items.map(function (it, i) {
     var dv = mtDrive(it.drive), dt = mtDafTxt(it), du = mtDafUrl(it), a = p ? mtAns(p, it) : null, qn = mtQs(it).length, filled = a ? a.a.filter(function (x) { return x && x.trim(); }).length : 0, op = MT.open === it.id, sh = MT.show === it.id;
@@ -14964,10 +14994,13 @@ function renderMT() {
       '<div class="mtacts">' + (dv ? '<button class="mtbtn" data-mtshow="' + i + '" aria-expanded="' + sh + '">' + (sh ? "סגירת המצגת" : "פתיחת המצגת") + '</button>' : '') +
       (mtHbUrl(it) ? '<a class="mtbtn wine" href="' + esc(mtHbUrl(it)) + '" target="_blank" rel="noopener">צורת הדף</a>' : '') +
       (du ? '<a class="mtbtn" href="' + esc(du) + '" target="_blank" rel="noopener">הדף בספריא</a>' : '') +
+      (it.pg && it.pg.length && mtBoss() ? '<button class="mtbtn ghost" data-mtsfix="' + i + '">מקומות הכתיבה</button>' : '') +
       (mtDrive(it.wsrc) ? '<button class="mtbtn" data-mtorig="' + i + '" aria-expanded="' + (MT.orig === it.id) + '">' + (MT.orig === it.id ? "סגירת הדף המקורי" : "הדף המקורי") + '</button>' : '') +
-      '<button class="mtbtn gold" data-mtans="' + i + '" aria-expanded="' + op + '">' + (op ? "סגירת דף התשובות" : "כתיבת תשובות") + (a && filled ? ' <span class="mtcnt">' + filled + '/' + qn + '</span>' : '') + '</button></div>' +
+      (it.pg && it.pg.length ? '<button class="mtbtn gold" data-mtsheet="' + i + '" aria-expanded="' + (MT.sheet === it.id) + '">' + (MT.sheet === it.id ? "סגירת דף העבודה" : "דף העבודה") + (a && a.b && Object.keys(a.b).filter(function (k) { return (a.b[k] || "").trim(); }).length ? ' <span class="mtcnt">' + Object.keys(a.b).filter(function (k) { return (a.b[k] || "").trim(); }).length + '/' + it.bx.length + '</span>' : '') + '</button>' : '') +
+      (it.pg && it.pg.length && !it.qs.trim() ? '' : '<button class="mtbtn gold" data-mtans="' + i + '" aria-expanded="' + op + '">' + (op ? "סגירת דף התשובות" : (it.pg && it.pg.length ? "תשובות בהקלדה" : "כתיבת תשובות")) + (a && filled ? ' <span class="mtcnt">' + filled + '/' + qn + '</span>' : '') + '</button>') + '</div>' +
       (sh && dv ? '<div class="mtview"><iframe src="' + esc(dv.embed) + '" title="' + esc(it.t) + '" allowfullscreen loading="lazy"></iframe><p class="mtnote"><a href="' + esc(dv.open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a> · אם המצגת לא נטענת, צריך לשתף אותה בדרייב כך שכל מי שיש לו את הקישור יכול לצפות.</p></div>' : '') +
       (MT.orig === it.id && mtDrive(it.wsrc) ? '<div class="mtorig"><iframe src="' + esc(mtDrive(it.wsrc).embed) + '" title="דף העבודה המקורי" loading="lazy"></iframe><p class="mtnote"><a href="' + esc(mtDrive(it.wsrc).open) + '" target="_blank" rel="noopener">פתיחה בחלון חדש</a></p></div>' : '') +
+      (MT.sheet === it.id && it.pg && it.pg.length ? mtsSheet(p, it, i) : '') +
       (op ? mtPad(p, it, i) : '') + '</div></article>';
   }).join("") + '</div>';
   if (fd && fd.kind === "folder") h += '<details class="mtfolder"' + (adm ? '' : '') + '><summary>כל המצגות בתיקייה</summary><iframe src="' + esc(fd.embed) + '" title="תיקיית המצגות" loading="lazy"></iframe><p class="mtnote"><a href="' + esc(fd.open) + '" target="_blank" rel="noopener">פתיחת התיקייה בדרייב</a></p></details>';
@@ -14989,6 +15022,9 @@ function mtPad(p, it, i) {
 }
 function mtBind() {
   if ($("mtedit")) $("mtedit").addEventListener("click", function () { MT.edit = true; MT.draft = JSON.parse(JSON.stringify(MT.cfg)); MT.msg = ""; renderMT(); });
+  mtsQuickBind();
+  each("[data-mtsheet]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtsheet")]; MT.sheet = MT.sheet === it.id ? null : it.id; MT.free = false; MTS.free = false; renderMT(); var t = document.querySelector("[data-mtsb]"); if (t && MT.sheet) t.focus({ preventScroll: true }); }); });
+  if (MT.sheet) { var sit = MT.cfg.items.filter(function (x) { return x.id === MT.sheet; })[0]; if (sit) mtsBind(sit); }
   each("[data-mtorig]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtorig")]; MT.orig = MT.orig === it.id ? null : it.id; renderMT(); }); });
   each("[data-mtshow]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtshow")]; MT.show = MT.show === it.id ? null : it.id; renderMT(); }); });
   each("[data-mtans]", function (b) { b.addEventListener("click", function () { var it = MT.cfg.items[+b.getAttribute("data-mtans")]; MT.open = MT.open === it.id ? null : it.id; renderMT(); var f = document.querySelector("[data-mta]"); if (f) f.focus(); }); });
@@ -15035,6 +15071,9 @@ function mtEditor() {
         '<label class="field"><span>מסכת</span><select data-mte="mas" data-i="' + i + '"><option value="">בלי דף</option>' + MASK.map(function (x) { return '<option' + (it.mas === x[0] ? ' selected' : '') + '>' + x[0] + '</option>'; }).join("") + '</select></label>' +
         '<div class="mtgrid2"><label class="field"><span>דף</span><input data-mte="daf" data-i="' + i + '" type="number" min="2" max="200" value="' + (it.daf || "") + '"></label><label class="field"><span>עמוד</span><select data-mte="am" data-i="' + i + '"><option value="a"' + (it.am !== "b" ? " selected" : "") + '>א</option><option value="b"' + (it.am === "b" ? " selected" : "") + '>ב</option></select></label></div>' +
         '</div><div class="mtimp"><label class="field"><span>דף עבודה מהדרייב (Google Docs, ‏PDF או תמונה)</span><input data-mte="wsrc" data-i="' + i + '" dir="ltr" placeholder="https://docs.google.com/document/d/…" value="' + esc(it.wsrc || "") + '"></label><button class="mtbtn wine" type="button" data-mtimp="' + i + '">הפיכה לדף ממוחשב</button></div><p class="mtimpmsg" data-mtimpmsg="' + i + '" role="status"></p>' +
+        '<div class="mtimp mtraw"><span class="mtrawl">הדף כמו שהוא, עם כל הגרפיקה:</span><button class="mtbtn" type="button" data-mtraw="' + i + '">מהקישור בדרייב</button><label class="mtbtn"><input type="file" accept="application/pdf,image/*" data-mtfile="' + i + '" hidden>מהמחשב</label>' +
+        (it.pg && it.pg.length ? '<button class="mtbtn gold" type="button" data-mtbox="' + i + '">עריכת מקומות הכתיבה (' + (it.bx || []).length + ')</button><button class="mtbtn ghost" type="button" data-mtpgdel="' + i + '">הסרת הדף</button>' : '') + '</div>' +
+        (it.pg && it.pg.length ? '<p class="mtnote">' + it.pg.length + ' עמודים · התלמיד יראה את הדף בדיוק כפי שהוא ויכתוב עליו.</p>' : '') + '<p class="mtimpmsg" data-mtrawmsg="' + i + '" role="status"></p>' +
         '<label class="field"><span>דף העבודה הממוחשב: שאלה בכל שורה. שורה שמתחילה ב־# היא כותרת, ושורה שמתחילה ב־&gt; היא קטע לקריאה (אם משאירים ריק, יופיעו שורות תשובה ממוספרות)</span><textarea data-mte="qs" data-i="' + i + '" rows="' + Math.min(14, Math.max(4, mtLines(it).length + 1)) + '" maxlength="8000">' + esc(it.qs) + '</textarea></label>' +
         '<div class="mtrowx"><label class="field mtn"><span>מספר שורות תשובה, כשאין שאלות</span><input data-mte="n" data-i="' + i + '" type="number" min="1" max="30" value="' + it.n + '"></label><span class="sp"></span><button class="mtbtn ghost" data-mtdel="' + i + '">הסרת השיעור</button></div></fieldset>';
     }).join("") +
@@ -15045,8 +15084,12 @@ function mtEditor() {
     each("[data-mte]", function (e) { var it = D.items[+e.getAttribute("data-i")], k = e.getAttribute("data-mte"); it[k] = (k === "daf" || k === "n") ? (parseInt(e.value, 10) || 0) : e.value; });
   }
   each("[data-mton]", function (b) { b.addEventListener("click", function () { grab(); D.on = b.getAttribute("data-mton") === "1"; mtEditor(); }); });
+  each("[data-mtraw]", function (b) { b.addEventListener("click", function () { grab(); var i = +b.getAttribute("data-mtraw"); mtsFromDrive(D, i, function (t, c) { mtsSay(i, t, c); }); }); });
+  each("[data-mtfile]", function (f) { f.addEventListener("change", function () { grab(); var i = +f.getAttribute("data-mtfile"); mtsFromFile(D, i, f.files[0], function (t, c) { mtsSay(i, t, c); }); }); });
+  each("[data-mtbox]", function (b) { b.addEventListener("click", function () { grab(); mtsEdit(D, +b.getAttribute("data-mtbox")); }); });
+  each("[data-mtpgdel]", function (b) { b.addEventListener("click", function () { if (!confirm("להסיר את הדף המקורי מהשיעור? התשובות שהתלמידים כתבו עליו לא יוצגו יותר.")) return; grab(); var it = D.items[+b.getAttribute("data-mtpgdel")]; it.pg = []; it.bx = []; mtEditor(); }); });
   each("[data-mtimp]", function (b) { b.addEventListener("click", function () { grab(); mtImport(D, +b.getAttribute("data-mtimp")); }); });
-  $("mtadd").addEventListener("click", function () { grab(); D.items.push({ id: uid(), t: "", drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: "", n: 8 }); mtEditor(); var ins = document.querySelectorAll('[data-mte="t"]'); if (ins.length) ins[ins.length - 1].focus(); });
+  $("mtadd").addEventListener("click", function () { grab(); D.items.push({ id: uid(), t: "", drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: "", pg: [], bx: [], n: 8 }); mtEditor(); var ins = document.querySelectorAll('[data-mte="t"]'); if (ins.length) ins[ins.length - 1].focus(); });
   each("[data-mtdel]", function (b) { b.addEventListener("click", function () { grab(); D.items.splice(+b.getAttribute("data-mtdel"), 1); mtEditor(); }); });
   $("mtcancel").addEventListener("click", function () { MT.edit = false; renderMT(); });
   $("mtsave").addEventListener("click", function () {
@@ -15066,7 +15109,7 @@ function mtEditor() {
     renderHeader = function () {
       oH.apply(this, arguments);
       try {
-        if (ROLE !== "student" || !cur() || !MT.cfg.on) return;
+        if (ROLE !== "student" || !cur() || !(MT.cfg.on || (typeof mtBoss === "function" && mtBoss()))) return;
         var nav = document.querySelector("header .nav, .nav"); if (!nav || nav.querySelector("[data-mtnav]")) return;
         var b = document.createElement("button"); b.setAttribute("data-mtnav", "1"); b.textContent = "📜 מעלות התורה"; if (V.view === "mt") b.setAttribute("aria-current", "page");
         var sw = nav.querySelector('[data-a="switch"]'); nav.insertBefore(b, sw || null);
@@ -15092,12 +15135,12 @@ function mtEditor() {
       var r = oP.apply(this, arguments);
       try {
         var p = cur(); if (!p || !p.mt) return r;
-        var rows = MT.cfg.items.filter(function (it) { var a = p.mt[it.id]; return a && a.a && a.a.some(function (x) { return x && x.trim(); }); });
+        var rows = MT.cfg.items.filter(function (it) { var a = p.mt[it.id]; return a && ((a.a && a.a.some(function (x) { return x && x.trim(); })) || (a.b && Object.keys(a.b).some(function (k) { return (a.b[k] || "").trim(); }))); });
         if (!rows.length) return r;
         var s = document.createElement("section"); s.className = "card";
         s.innerHTML = '<h2>מעלות התורה: התשובות של ' + esc(p.name) + '</h2>' + rows.map(function (it) {
           var a = p.mt[it.id], qs = mtQs(it), titled = mtTitled(it);
-          return '<details class="mtrev"><summary><b>' + esc(it.t) + '</b> <span class="small">' + (mtDafTxt(it) ? esc(mtDafTxt(it)) + ' · ' : '') + 'עודכן ' + fmtD(a.t) + '</span></summary><ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + (a.a[k] && a.a[k].trim() ? esc(a.a[k]).replace(/\n/g, "<br>") : '<span class="small">לא נכתבה תשובה</span>') + '</li>'; }).join("") + '</ol></details>';
+          return '<details class="mtrev"><summary><b>' + esc(it.t) + '</b> <span class="small">' + (mtDafTxt(it) ? esc(mtDafTxt(it)) + ' · ' : '') + 'עודכן ' + fmtD(a.t) + '</span></summary>' + ((a.a || []).some(function (x) { return x && x.trim(); }) ? '<ol>' + qs.map(function (q, k) { return '<li>' + (titled ? '<b>' + esc(q) + '</b><br>' : '') + (a.a[k] && a.a[k].trim() ? esc(a.a[k]).replace(/\n/g, "<br>") : '<span class="small">לא נכתבה תשובה</span>') + '</li>'; }).join("") + '</ol>' : '') + (a.b && it.pg && it.pg.length ? '<b>על הדף:</b><ol class="mtsrev">' + it.bx.concat(a.fx || []).filter(function (b) { return (a.b[b.id] || "").trim(); }).map(function (b) { return '<li>' + esc(a.b[b.id]).replace(/\n/g, "<br>") + '</li>'; }).join("") + '</ol>' : '') + '</details>';
         }).join("");
         var m = $("main"); m.appendChild(s);
       } catch (e) {}
@@ -15105,6 +15148,284 @@ function mtEditor() {
     };
   }
 })();
+
+/* ===== MTSHEET-BEGIN =====
+   מעלות התורה: the worksheet exactly as it was printed. The admin brings a sheet from Drive or from
+   the computer (PDF or picture); its pages become pictures in the "media" bucket, writing places are
+   found on the lines of the page (and can be moved, added or removed), and the learner types on the
+   page itself, as if writing on the printed sheet. Answers: p.mt[id].b = { boxId: text }. */
+function mtsId() { return Math.random().toString(36).slice(2, 10); }
+var MTS = { lib: null, drag: null, zoom: 1, free: false, qopen: false };
+function mtsOn() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.cli); }
+function mtsPdf() {
+  if (MTS.lib) return MTS.lib;
+  MTS.lib = new Promise(function (res, rej) {
+    if (window.pdfjsLib) return res(window.pdfjsLib);
+    var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+    s.onload = function () { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; res(window.pdfjsLib); } catch (e) { rej(e); } };
+    s.onerror = function () { MTS.lib = null; rej(new Error("pdf")); }; document.head.appendChild(s);
+  });
+  return MTS.lib;
+}
+/* a PDF or a picture → page canvases, 1400px wide */
+function mtsPages(buf, mime) {
+  var W = 1400;
+  if (/^image\//.test(mime)) return new Promise(function (res, rej) {
+    var url = URL.createObjectURL(new Blob([buf], { type: mime })), im = new Image();
+    im.onload = function () { var c = document.createElement("canvas"), s = W / im.naturalWidth; c.width = W; c.height = Math.round(im.naturalHeight * s); var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res([c]); };
+    im.onerror = function () { URL.revokeObjectURL(url); rej(new Error("img")); }; im.src = url;
+  });
+  return mtsPdf().then(function (lib) { return lib.getDocument({ data: buf }).promise; }).then(function (doc) {
+    var n = Math.min(doc.numPages, 12), out = [], i = 1;
+    return (function next() {
+      if (i > n) return out;
+      return doc.getPage(i++).then(function (pg) {
+        var v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: W / v0.width }), c = document.createElement("canvas"); c.width = Math.round(v.width); c.height = Math.round(v.height);
+        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+        return pg.render({ canvasContext: g, viewport: v }).promise.then(function () { out.push(c); return next(); });
+      });
+    })();
+  });
+}
+/* writing places on a page picture: (1) the empty part of each framed box, (2) above long dark answer lines */
+function mtsDetect(c, p) {
+  var W = c.width, H = c.height, d = c.getContext("2d").getImageData(0, 0, W, H).data, L = new Uint8Array(W * H);
+  for (var i = 0, j = 0; i < L.length; i++, j += 4) L[i] = (d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) | 0;
+  var minL = W * 0.1, out = [];
+  /* horizontal edges: a long run of pixels that differ from the pixels two rows above or below */
+  function edges(test) {
+    var segs = [];
+    for (var y = 2; y < H - 2; y++) {
+      var run = 0, x0 = 0, r = y * W;
+      for (var x = 0; x <= W; x++) {
+        var on = x < W && test(r + x, y);
+        if (on) { if (!run) x0 = x; run++; } else { if (run >= minL) segs.push({ y: y, x0: x0, x1: x - 1 }); run = 0; }
+      }
+    }
+    var ls = [];
+    segs.forEach(function (s) {
+      var l = ls.filter(function (l) { return s.y - l.y1 <= 3 && Math.abs(s.x0 - l.x0) < W * 0.02 && Math.abs(s.x1 - l.x1) < W * 0.02; })[0];
+      if (l) { l.y1 = s.y; l.x0 = Math.min(l.x0, s.x0); l.x1 = Math.max(l.x1, s.x1); } else ls.push({ y0: s.y, y1: s.y, x0: s.x0, x1: s.x1 });
+    });
+    return ls.filter(function (l) { return l.y1 - l.y0 <= 8; }).sort(function (a, b) { return a.y0 - b.y0; });
+  }
+  var E = edges(function (k) { return Math.abs(L[k - 2 * W] - L[k + 2 * W]) > 16 || Math.abs(L[k] - L[k - 2 * W]) > 16 && Math.abs(L[k] - L[k + 2 * W]) > 16; });
+  /* boxes: a top edge and a bottom edge with the same sides */
+  var used = {}, boxes = [];
+  E.forEach(function (t, ti) {
+    if (used[ti]) return;
+    for (var bi = ti + 1; bi < E.length; bi++) {
+      var b = E[bi], gap = b.y0 - t.y1;
+      if (gap < W * 0.03) continue; if (gap > W * 0.7) break;
+      var ov = Math.min(b.x1, t.x1) - Math.max(b.x0, t.x0), sameL = Math.abs(b.x0 - t.x0) < W * 0.025, sameR = Math.abs(b.x1 - t.x1) < W * 0.025;
+      if ((sameL && sameR) || ((sameL || sameR) && ov > 0.7 * Math.max(t.x1 - t.x0, b.x1 - b.x0))) { used[ti] = used[bi] = 1; boxes.push({ x0: Math.max(t.x0, b.x0), x1: Math.min(t.x1, b.x1), y0: t.y1, y1: b.y0 }); break; }
+    }
+  });
+  /* inside each box: the largest empty rectangle (no text, no picture) */
+  var G = 6;
+  boxes.forEach(function (bx) {
+    var m = Math.round(W * 0.012), X0 = bx.x0 + m, X1 = bx.x1 - m, Y0 = bx.y0 + m, Y1 = bx.y1 - m; if (X1 - X0 < 40 || Y1 - Y0 < 20) return;
+    var hist = [], cy = 0;
+    for (var y = Y0; y < Y1; y += 7) for (var x = X0; x < X1; x += 7) hist.push(L[y * W + x]);
+    hist.sort(function (a, b) { return a - b; }); var fill = hist[hist.length >> 1];
+    var cols = Math.floor((X1 - X0) / G), rows = Math.floor((Y1 - Y0) / G), ink = [];
+    for (var r = 0; r < rows; r++) { ink.push(new Uint8Array(cols)); for (var cc = 0; cc < cols; cc++) { var bad = 0; for (var yy = 0; yy < G && !bad; yy += 2) for (var xx = 0; xx < G; xx += 2) { if (Math.abs(L[(Y0 + r * G + yy) * W + X0 + cc * G + xx] - fill) > 34) { bad = 1; break; } } ink[r][cc] = bad; } }
+    /* grow every ink cell a little, so writing keeps away from the text */
+    var pad = 2, blk = ink.map(function (row) { return new Uint8Array(cols); });
+    for (r = 0; r < rows; r++) for (cc = 0; cc < cols; cc++) if (ink[r][cc]) for (var dr = -pad; dr <= pad; dr++) for (var dc = -pad; dc <= pad; dc++) { var R2 = r + dr, C2 = cc + dc; if (R2 >= 0 && R2 < rows && C2 >= 0 && C2 < cols) blk[R2][C2] = 1; }
+    var hgt = new Array(cols).fill(0), best = null;
+    for (r = 0; r < rows; r++) {
+      for (cc = 0; cc < cols; cc++) hgt[cc] = blk[r][cc] ? 0 : hgt[cc] + 1;
+      var st = [];
+      for (cc = 0; cc <= cols; cc++) {
+        var hh = cc < cols ? hgt[cc] : 0;
+        while (st.length && hgt[st[st.length - 1]] >= hh) {
+          var top = st.pop(), h2 = hgt[top], left = st.length ? st[st.length - 1] + 1 : 0, wd = cc - left, ar = wd * Math.min(h2, 14) * (h2 >= 4 ? 1 : 0);
+          if (ar > 0 && (!best || ar > best.a)) best = { a: ar, c0: left, c1: cc, r1: r, h: h2 };
+        }
+        st.push(cc);
+      }
+    }
+    if (!best || (best.c1 - best.c0) * G < W * 0.12) return;
+    var bx0 = X0 + best.c0 * G, bx1 = X0 + best.c1 * G, by1 = Y0 + (best.r1 + 1) * G, by0 = by1 - best.h * G;
+    out.push({ p: p, x: bx0 / W, y: by0 / H, w: (bx1 - bx0) / W, h: (by1 - by0) / H, _x0: bx0, _x1: bx1, _y: by1, _box: bx });
+  });
+  /* answer lines: long, thin, dark, and not part of a box */
+  var D = edges(function (k) { return L[k] < 150 && L[k - 3 * W] > L[k] + 30; });
+  D.forEach(function (l) {
+    if (boxes.some(function (b) { return l.y0 >= b.y0 - 6 && l.y0 <= b.y1 + 6 && l.x0 >= b.x0 - W * 0.03 && l.x1 <= b.x1 + W * 0.03; })) return;
+    if (l.x1 - l.x0 > W * 0.97) return;
+    var above = out.filter(function (b) { return !b._box && b._x0 < l.x1 && b._x1 > l.x0; }).map(function (b) { return b._y; }), top = above.length ? Math.max.apply(null, above) : -1e9, rh = Math.round(W * 0.034);
+    var h = Math.max(14, Math.min(rh, l.y0 - top - 4)); if (l.y0 - h < 0) return;
+    out.push({ p: p, x: l.x0 / W, y: (l.y0 - h) / H, w: (l.x1 - l.x0) / W, h: h / H, _x0: l.x0, _x1: l.x1, _y: l.y0 });
+  });
+  out.sort(function (a, b) { return a.y - b.y || b.x - a.x; });
+  return out.map(function (b) { return { id: mtsId(), p: b.p, x: +b.x.toFixed(4), y: +b.y.toFixed(4), w: +b.w.toFixed(4), h: +b.h.toFixed(4) }; });
+}
+function mtsB64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+/* bring a sheet (bytes + type) into the lesson: pictures to storage, places found */
+function mtsBring(it, buf, mime, say) {
+  say("מכין את העמודים…");
+  return mtsPages(buf, mime).then(function (cs) {
+    if (!cs.length) throw new Error("empty");
+    var boxes = [], stamp = Date.now().toString(36);
+    cs.forEach(function (c, p) { boxes = boxes.concat(mtsDetect(c, p)); });
+    say("שומר " + cs.length + " עמודים…");
+    return Promise.all(cs.map(function (c, p) {
+      return new Promise(function (res) { c.toBlob(res, "image/jpeg", 0.9); }).then(function (bl) {
+        var path = "mt/" + String(it.id).replace(/[^\w-]/g, "") + "/" + stamp + "-" + (p + 1) + ".jpg";
+        return SB.cli.storage.from("media").upload(path, bl, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false }).then(function (r) {
+          if (r && r.error) throw r.error; return { u: SB.cli.storage.from("media").getPublicUrl(path).data.publicUrl, w: c.width, h: c.height };
+        });
+      });
+    })).then(function (pg) { it.pg = pg; it.bx = boxes; return boxes.length; });
+  });
+}
+function mtsFromDrive(D, i, say) {
+  var it = D.items[i];
+  if (!mtDrive(it.wsrc) || mtDrive(it.wsrc).kind === "folder") { say("מדביקים קודם קישור לקובץ אחד בדרייב, בשדה \"דף עבודה מהדרייב\".", "err"); return; }
+  if (!mtsOn()) { say("העלאת הדף פועלת באתר.", "err"); return; }
+  say("מוריד את הקובץ מהדרייב…");
+  SB.cli.functions.invoke("mt-import", { body: { url: it.wsrc, raw: true } }).then(function (r) {
+    var d = (r && r.data) || {};
+    if (!d.ok) { say({ not_shared: "אין גישה לקובץ. משתפים אותו בדרייב: \"כל מי שיש לו את הקישור\" יכול לצפות.", too_big: "הקובץ גדול מדי.", bad_type: "סוג הקובץ לא נתמך. עובד עם PDF, תמונות ו־Google Docs." }[d.error] || "ההורדה לא הצליחה. נסו שוב.", "err"); return; }
+    return mtsBring(it, mtsB64(d.data), d.mime, say).then(function (n) { mtEditor(); mtsSay(i, "הדף הועלה כמו שהוא. נמצאו " + n + " מקומות כתיבה. לוחצים \"עריכת מקומות הכתיבה\" כדי לבדוק, ואז \"שמירה\".", "ok"); });
+  }).catch(function () { say("לא הצלחתי להכין את הדף. נסו שוב, או העלו אותו מהמחשב.", "err"); });
+}
+function mtsFromFile(D, i, f, say) {
+  if (!f) return; if (!mtsOn()) { say("העלאת הדף פועלת באתר.", "err"); return; }
+  var mime = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "");
+  if (!/^(application\/pdf|image\/(png|jpeg|webp|gif))$/.test(mime)) { say("בוחרים קובץ PDF או תמונה.", "err"); return; }
+  if (f.size > 15 * 1024 * 1024) { say("הקובץ גדול מדי.", "err"); return; }
+  f.arrayBuffer().then(function (buf) { return mtsBring(D.items[i], buf, mime, say); }).then(function (n) { mtEditor(); mtsSay(i, "הדף הועלה כמו שהוא. נמצאו " + n + " מקומות כתיבה. לוחצים \"עריכת מקומות הכתיבה\" כדי לבדוק, ואז \"שמירה\".", "ok"); })
+    .catch(function () { say("לא הצלחתי להכין את הדף. נסו שוב.", "err"); });
+}
+function mtsSay(i, t, c) { var m = document.querySelector('[data-mtrawmsg="' + i + '"]'); if (m) { m.textContent = t; m.className = "mtimpmsg" + (c ? " " + c : ""); } }
+
+/* the page with its places: for the admin (edit) or the learner (write) */
+function mtsFont(it, b) { var pg = it.pg[b.p]; if (!pg) return 2; var r = pg.h / pg.w, one = b.h * r * 100 * 0.62; return Math.max(1.1, Math.min(one, 2.5)); }
+function mtsPagesHTML(it, mode, a) {
+  var extra = mode === "write" && a && Array.isArray(a.fx) ? a.fx : [];
+  return it.pg.map(function (pg, p) {
+    var bs = it.bx.filter(function (b) { return b.p === p; }).concat(extra.filter(function (b) { return b.p === p; }));
+    return '<div class="mtspg" data-mtspg="' + p + '" style="aspect-ratio:' + pg.w + ' / ' + pg.h + '"><img src="' + esc(pg.u) + '" alt="עמוד ' + (p + 1) + ' של דף העבודה" draggable="false">' + bs.map(function (b, k) {
+      var pos = 'right:' + ((1 - b.x - b.w) * 100).toFixed(3) + '%;top:' + (b.y * 100).toFixed(3) + '%;width:' + (b.w * 100).toFixed(3) + '%;height:' + (b.h * 100).toFixed(3) + '%';
+      if (mode === "edit") return '<div class="mtsbx" data-mtsbx="' + esc(b.id) + '" style="' + pos + '"><button type="button" class="mtsx" data-mtsdel="' + esc(b.id) + '" aria-label="הסרת מקום כתיבה">×</button></div>';
+      return '<textarea class="mtsta' + (b.fx ? " fx" : "") + '" data-mtsb="' + esc(b.id) + '" dir="rtl" maxlength="1500" spellcheck="false" aria-label="מקום כתיבה ' + (k + 1) + ' בעמוד ' + (p + 1) + '" style="' + pos + ';font-size:' + mtsFont(it, b).toFixed(2) + 'cqw">' + esc((a && a.b && a.b[b.id]) || "") + '</textarea>';
+    }).join("") + '</div>';
+  }).join("");
+}
+/* the admin's place editor, over the whole screen */
+function mtsEdit(D, i, done) {
+  var it = D.items[i]; it.bx = it.bx || [];
+  var ov = document.getElementById("mtsov") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "mtsov" }));
+  ov.className = "mtsov mtpage"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "מקומות הכתיבה בדף");
+  ov.innerHTML = '<div class="mtsbar"><b>מקומות הכתיבה · ' + esc(it.t || "שיעור") + ' <span class="mtcnt">' + it.bx.length + '</span></b><span class="sp"></span><button class="mtbtn" id="mtsauto">זיהוי אוטומטי מחדש</button><button class="mtbtn ghost" id="mtsclr">הסרת כולם</button><button class="mtbtn gold" id="mtsdone">סיום</button></div>' +
+    '<p class="mtnote mtshelp">גוררים על הדף כדי לסמן מקום כתיבה חדש. לוחצים על × כדי להסיר מקום. שינוי נשמר בלחיצה על "שמירה" במסך הניהול.</p><div class="mtspages edit">' + mtsPagesHTML(it, "edit") + '</div>';
+  var close = function () { ov.remove(); document.removeEventListener("keydown", esc1); (done || mtEditor)(); };
+  function esc1(e) { if (e.key === "Escape") close(); }
+  document.addEventListener("keydown", esc1);
+  $("mtsdone").addEventListener("click", close); $("mtsdone").focus();
+  $("mtsclr").addEventListener("click", function () { if (confirm("להסיר את כל מקומות הכתיבה?")) { it.bx = []; mtsEdit(D, i, done); } });
+  $("mtsauto").addEventListener("click", function () {
+    var b = $("mtsauto"); b.disabled = true; b.textContent = "מזהה…";
+    Promise.all(it.pg.map(function (pg, p) { return new Promise(function (res) { var im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { var c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); try { res(mtsDetect(c, p)); } catch (e) { res([]); } }; im.onerror = function () { res([]); }; im.src = pg.u; }); }))
+      .then(function (r) { it.bx = [].concat.apply([], r); mtsEdit(D, i, done); });
+  });
+  ov.querySelectorAll("[data-mtsdel]").forEach(function (x) { x.addEventListener("click", function (e) { e.stopPropagation(); var id = x.getAttribute("data-mtsdel"); it.bx = it.bx.filter(function (b) { return b.id !== id; }); mtsEdit(D, i, done); }); });
+  ov.querySelectorAll("[data-mtspg]").forEach(function (pgEl) {
+    var p = +pgEl.getAttribute("data-mtspg"), st = null, ghost = null;
+    function pt(e) { var r = pgEl.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) }; }
+    pgEl.addEventListener("pointerdown", function (e) { if (e.target.closest(".mtsbx")) return; e.preventDefault(); st = pt(e); ghost = document.createElement("div"); ghost.className = "mtsbx ghost"; pgEl.appendChild(ghost); pgEl.setPointerCapture(e.pointerId); });
+    pgEl.addEventListener("pointermove", function (e) { if (!st) return; var q = pt(e), x = Math.min(st.x, q.x), y = Math.min(st.y, q.y); ghost.style.cssText = "right:" + ((1 - Math.max(st.x, q.x)) * 100) + "%;top:" + (y * 100) + "%;width:" + (Math.abs(q.x - st.x) * 100) + "%;height:" + (Math.abs(q.y - st.y) * 100) + "%"; });
+    pgEl.addEventListener("pointerup", function (e) {
+      if (!st) return; var q = pt(e), x = Math.min(st.x, q.x), y = Math.min(st.y, q.y), w = Math.abs(q.x - st.x), h = Math.abs(q.y - st.y); st = null;
+      if (w < 0.03 || h < 0.008) { var pg = it.pg[p]; w = 0.4; h = 0.034 * pg.w / pg.h; x = Math.min(1 - w, Math.max(0, q.x - w)); y = Math.max(0, q.y - h / 2); }
+      it.bx.push({ id: mtsId(), p: p, x: +x.toFixed(4), y: +y.toFixed(4), w: +w.toFixed(4), h: +h.toFixed(4) }); mtsEdit(D, i, done);
+    });
+  });
+}
+/* the learner: write on the page */
+function mtsSheet(p, it, i) {
+  var a = p ? mtAns(p, it) : null;
+  return '<div class="mtsheetwrap" data-mtsw="' + i + '"><div class="mtsbar in"><span class="mtnote">' + (p ? 'כותבים על הדף, במקומות המסומנים. הכול נשמר מעצמו.' : 'כך התלמיד יראה את הדף.') + '</span><span class="sp"></span>' +
+    (p ? '<button class="mtbtn" id="mtsfree" aria-pressed="' + MTS.free + '">' + (MTS.free ? "סיום הוספה" : "כתיבה במקום אחר") + '</button>' : '') +
+    '<button class="mtbtn" id="mtszo" aria-label="הקטנת הדף">−</button><button class="mtbtn" id="mtszi" aria-label="הגדלת הדף">+</button>' + (p ? '<button class="mtbtn ghost" id="mtsprint">הדפסה</button>' : '') + '<span class="mtsaved" id="mtssaved" role="status">' + (a && a.t ? "נשמר" : "") + '</span></div>' +
+    '<div class="mtspages' + (MTS.free ? " free" : "") + '" style="--z:' + MTS.zoom + '">' + mtsPagesHTML(it, "write", a) + '</div></div>';
+}
+function mtsBind(it) {
+  var w = document.querySelector("[data-mtsw]"); if (!w) return; var p = cur();
+  var zoom = function (d) { MTS.zoom = Math.max(0.6, Math.min(1.8, Math.round((MTS.zoom + d) * 10) / 10)); w.querySelector(".mtspages").style.setProperty("--z", MTS.zoom); };
+  $("mtszi").addEventListener("click", function () { zoom(0.2); }); $("mtszo").addEventListener("click", function () { zoom(-0.2); });
+  if (!p) { w.querySelectorAll("textarea").forEach(function (t) { t.readOnly = true; }); return; }
+  var a = mtAns(p, it); a.b = a.b && typeof a.b === "object" ? a.b : {};
+  function save() { a.t = Date.now(); $("mtssaved").textContent = "שומר…"; clearTimeout(MT.t); MT.t = setTimeout(function () { persist(curId); var s = $("mtssaved"); if (s) s.textContent = "נשמר"; }, 600); }
+  var tas = Array.prototype.slice.call(w.querySelectorAll("[data-mtsb]"));
+  tas.forEach(function (t, k) {
+    t.addEventListener("input", function () { a.b[t.getAttribute("data-mtsb")] = t.value; save(); });
+    t.addEventListener("keydown", function (e) { if (e.key === "Tab" && !e.shiftKey && k === tas.length - 1) return; if (e.key === "Enter" && !e.shiftKey && t.scrollHeight <= t.clientHeight + 2) { e.preventDefault(); var nx = tas[k + 1]; if (nx) nx.focus(); } });
+  });
+  if ($("mtsfree")) $("mtsfree").addEventListener("click", function () { MTS.free = !MTS.free; renderMT(); });
+  if (MTS.free) w.querySelectorAll("[data-mtspg]").forEach(function (pg) {
+    pg.addEventListener("click", function (e) {
+      if (e.target.tagName === "TEXTAREA") return; var r = pg.getBoundingClientRect(), pp = +pg.getAttribute("data-mtspg"), P = it.pg[pp];
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, bw = 0.36, bh = 0.034 * P.w / P.h;
+      a.fx = Array.isArray(a.fx) ? a.fx : []; var b = { id: "f" + mtsId(), p: pp, x: +Math.min(1 - bw, Math.max(0, x - bw)).toFixed(4), y: +Math.max(0, y - bh / 2).toFixed(4), w: bw, h: +bh.toFixed(4), fx: 1 };
+      a.fx.push(b); save(); MTS.free = false; renderMT(); var t = document.querySelector('[data-mtsb="' + b.id + '"]'); if (t) t.focus();
+    });
+  });
+  $("mtsprint").addEventListener("click", function () {
+    var W = 720, body = it.pg.map(function (pg, pp) {
+      var r = pg.h / pg.w, bs = it.bx.concat(a.fx || []).filter(function (b) { return b.p === pp && (a.b[b.id] || "").trim(); });
+      return '<div class="pg" style="width:' + W + 'px;height:' + Math.round(W * r) + 'px"><img src="' + esc(pg.u) + '">' + bs.map(function (b) {
+        return '<div class="t" style="right:' + ((1 - b.x - b.w) * 100) + '%;top:' + (b.y * 100) + '%;width:' + (b.w * 100) + '%;min-height:' + (b.h * 100) + '%;font-size:' + (mtsFont(it, b) * W / 100).toFixed(1) + 'px">' + esc(a.b[b.id]).replace(/\n/g, "<br>") + '</div>';
+      }).join("") + '</div>';
+    }).join("");
+    prPrint('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>' + esc(it.t) + '</title><style>@page{margin:10mm}body{margin:0}.pg{position:relative;margin:0 auto;page-break-after:always}.pg img{width:100%;height:100%;display:block}.t{position:absolute;color:#1b2f8a;font-family:Arial,sans-serif;line-height:1.25;white-space:pre-wrap;overflow:hidden}</style></head><body>' + body + '</body></html>', it.t || "דף עבודה");
+  });
+}
+/* the admin adds a sheet right where the learner works: no trip to the lesson manager */
+function mtBoss() { if (typeof STUPV !== "undefined" && STUPV) return (window.SB_CFG && typeof SB !== "undefined" && SB.on) ? !!SB.admin : !!ISOWN; return mtAdmin(); }
+function mtsQuickHTML() {
+  return '<details class="mtquick"' + (MTS.qopen ? ' open' : '') + '><summary>הוספת דף עבודה, כמו שהוא</summary><div class="mtquickin">' +
+    '<label class="field"><span>שם הדף (לא חובה)</span><input id="mtqt" maxlength="100" placeholder="דף עבודה"></label>' +
+    '<div class="mtimp"><label class="field"><span>קישור מהדרייב</span><input id="mtqu" dir="ltr" placeholder="https://drive.google.com/file/d/…"></label><button class="mtbtn wine" type="button" id="mtqgo">העלאה מהקישור</button></div>' +
+    '<div class="mtimp"><label class="mtbtn gold"><input type="file" id="mtqf" accept="application/pdf,image/*" hidden>או בחירת קובץ מהמחשב</label></div>' +
+    '<p class="mtimpmsg" id="mtqmsg" role="status"></p><p class="mtnote">הדף יתווסף לשיעורים וייפתח מיד לכתיבה. מקומות הכתיבה מזוהים לבד, ואפשר לתקן אותם בכפתור "מקומות הכתיבה".</p></div></details>';
+}
+function mtsQuickBind() {
+  var q = document.querySelector(".mtquick"); if (!q) return;
+  q.addEventListener("toggle", function () { MTS.qopen = q.open; });
+  var say = function (t, c) { var m = $("mtqmsg"); if (m) { m.textContent = t; m.className = "mtimpmsg" + (c ? " " + c : ""); } };
+  function add(get) {
+    if (!mtsOn()) { say("העלאת דפים פועלת באתר.", "err"); return; }
+    var name = $("mtqt").value.trim(), url = $("mtqu").value.trim();
+    var it = { id: uid(), t: name, drive: "", mas: "", daf: 0, am: "a", qs: "", wsrc: url, pg: [], bx: [], n: 8 };
+    get(it).then(function (src) {
+      if (!src) return; if (!it.t) it.t = (src.name || "דף עבודה").replace(/\.[a-z0-9]+$/i, "").slice(0, 100);
+      return mtsBring(it, src.buf, src.mime, say).then(function () {
+        var c = JSON.parse(JSON.stringify(MT.cfg)); c.on = true; c.items.unshift(it); c = mtNorm(c); say("שומר…");
+        return mtSave(c).then(function () { MT.cfg = c; MT.sheet = it.id; MTS.qopen = false; try { renderHeader(); } catch (e) {} renderMT(); var t = document.querySelector("[data-mtsb]"); if (t) t.focus(); });
+      });
+    }).catch(function () { say("לא הצלחתי להוסיף את הדף. נסו שוב.", "err"); });
+  }
+  $("mtqf").addEventListener("change", function () {
+    var f = $("mtqf").files[0]; if (!f) return; var mime = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "");
+    if (!/^(application\/pdf|image\/(png|jpeg|webp|gif))$/.test(mime)) { say("בוחרים קובץ PDF או תמונה.", "err"); return; }
+    add(function () { return f.arrayBuffer().then(function (buf) { return { buf: buf, mime: mime, name: f.name }; }); });
+  });
+  $("mtqgo").addEventListener("click", function () {
+    var u = $("mtqu").value.trim(); if (!mtDrive(u) || mtDrive(u).kind === "folder") { say("מדביקים קישור לקובץ אחד בדרייב.", "err"); return; }
+    add(function () { say("מוריד את הקובץ מהדרייב…"); return SB.cli.functions.invoke("mt-import", { body: { url: u, raw: true } }).then(function (r) {
+      var d = (r && r.data) || {}; if (!d.ok) { say({ not_shared: "אין גישה לקובץ. משתפים אותו בדרייב: \"כל מי שיש לו את הקישור\" יכול לצפות.", too_big: "הקובץ גדול מדי.", bad_type: "סוג הקובץ לא נתמך." }[d.error] || "ההורדה לא הצליחה.", "err"); return null; }
+      return { buf: mtsB64(d.data), mime: d.mime, name: "" }; }); });
+  });
+  each("[data-mtsfix]", function (b) { b.addEventListener("click", function () {
+    var D = JSON.parse(JSON.stringify(MT.cfg)), i = +b.getAttribute("data-mtsfix");
+    mtsEdit(D, i, function () { var c = mtNorm(D); mtSave(c).then(function () { MT.cfg = c; renderMT(); }, function () { alert("השמירה לא הצליחה."); renderMT(); }); });
+  }); });
+}
+/* ===== MTSHEET-END ===== */
 
 /* plan: the role's ready goals and one-tap tasks sit inside the goal and task forms */
 (function () {

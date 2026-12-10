@@ -1,0 +1,41 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  for (const [vw, tag] of [[1100, 'd'], [390, 'm']]) {
+  const pg = await b.newPage({ viewport: { width: vw, height: 900 } }); pg.on('pageerror', e => errs.push(e.message)); pg.on('dialog', d => d.accept());
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route('https://fonts.googleapis.com/**', r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.route('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', r => r.fulfill({ path: '/tmp/pdfj/node_modules/pdfjs-dist/build/pdf.min.js', contentType: 'application/javascript' }));
+  await pg.route('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js', r => r.fulfill({ path: '/tmp/pdfj/node_modules/pdfjs-dist/build/pdf.worker.min.js', contentType: 'application/javascript' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(400);
+  await pg.click('#mtgo'); await pg.waitForTimeout(400); await pg.click('#mtedit'); await pg.waitForTimeout(200);
+  await pg.click('[data-mton="1"]'); await pg.click('#mtadd'); await pg.waitForTimeout(200);
+  await pg.fill('[data-mte="t"]', 'בניין בית הכנסת');
+  await pg.setInputFiles('[data-mtfile="0"]', '/tmp/sample.pdf'); await pg.waitForTimeout(4000);
+  console.log(tag, 'msg', await pg.textContent('[data-mtrawmsg="0"]'), 'pg', await pg.evaluate(() => JSON.stringify(MT.draft.items[0].pg.map(x => [x.w, x.h])) + ' bx ' + MT.draft.items[0].bx.length));
+  await pg.click('[data-mtbox="0"]'); await pg.waitForTimeout(500);
+  const pb = await pg.locator('.mtsov [data-mtspg="0"]').boundingBox();
+  await pg.mouse.move(pb.x + pb.width * 0.5, pb.y + pb.height * 0.92); await pg.mouse.down(); await pg.mouse.move(pb.x + pb.width * 0.15, pb.y + pb.height * 0.97, { steps: 4 }); await pg.mouse.up(); await pg.waitForTimeout(300);
+  console.log(' boxes after draw', await pg.locator('.mtsov .mtsbx').count());
+  await pg.screenshot({ path: 'sh_edit_' + tag + '.png' });
+  await pg.click('#mtsdone'); await pg.waitForTimeout(300); await pg.click('#mtsave'); await pg.waitForTimeout(500);
+  console.log(' saved bx', await pg.evaluate(() => MT.cfg.items[0].bx.length));
+  await pg.evaluate(() => go('tdash')); await pg.waitForTimeout(300);
+  const id = await pg.evaluate(() => Object.keys(P)[0]);
+  await pg.evaluate(id => stuScreen(id), id); await pg.waitForTimeout(500);
+  await pg.click('[data-mtnav]'); await pg.waitForTimeout(400);
+  console.log(' typed-answers btn', await pg.locator('[data-mtans]').count());
+  await pg.click('[data-mtsheet="0"]'); await pg.waitForTimeout(800);
+  await pg.keyboard.type('כדי שלא יפסיד את הכסף'); await pg.keyboard.press('Enter'); await pg.keyboard.type('שאין מקום לאחסן'); await pg.waitForTimeout(900);
+  console.log(' answers', await pg.evaluate(id => JSON.stringify(P[id].mt), id).then(s => s.slice(0, 160)));
+  await pg.locator('.mtsheetwrap').screenshot({ path: 'sh_learn_' + tag + '.png' });
+  console.log(' overflow', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth));
+  await pg.click('#stupvout'); await pg.waitForTimeout(300); await pg.evaluate(id => planGo(id), id); await pg.waitForTimeout(500);
+  console.log(' plan sheet answers', await pg.locator('.mtsrev li').count());
+  await pg.close(); }
+  console.log('ERRS', errs); await b.close();
+})();
