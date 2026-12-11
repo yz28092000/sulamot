@@ -2369,6 +2369,13 @@ input, select, textarea { border-radius: 12px; }
 .wsfgo { margin-top: 10px; }
 @media (max-width: 640px) { .wsfit { grid-template-columns: auto auto minmax(0, 1fr) auto; } .wsfa { grid-column: 1 / -1; justify-content: flex-start; } }
 /* WSFCSS-END */
+/* PCODECSS-BEGIN */
+.pcin { font-size: 2rem; text-align: center; letter-spacing: .3em; max-width: 8em; }
+.pctag { display: inline-block; font-weight: 700; color: #3730a3; background: #eef0ff; border-radius: 8px; padding: 0 8px; font-size: .9rem; letter-spacing: .08em; }
+.pctab { width: 100%; border-collapse: collapse; } .pctab th, .pctab td { padding: 8px 10px; border-bottom: 1px solid #eceaf6; text-align: start; }
+.pcode { font-size: 1.35rem; letter-spacing: .12em; color: #3730a3; }
+.pcold { margin-top: 14px; } .pcold summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: #5b5675; }
+/* PCODECSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -2596,6 +2603,7 @@ function norm(d) {
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
   ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
+  d.pc = typeof d.pc === "string" && /^[א-ת][0-9]{2}$/.test(d.pc) ? d.pc : "";
   d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
   d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   planNorm(d);
@@ -12317,12 +12325,86 @@ function renderTLogin() {
     }).catch(function () { busyT = false; m.textContent = "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע."; });
   });
 }
-/* student entry: class code, then the student's name */
+/* ===== PCODE-BEGIN =====
+   A short personal code for every learner: a Hebrew letter and two digits (for example מ47).
+   The learners' own entry asks for the class code and then the personal code, so a learner cannot open
+   another learner's account. Entering from the teacher's screen stays by name, as before. p.pc */
+var PCL = "אבגדהוזחטיכלמנסעפצקרשת";
+function pcNorm(v) {
+  var map = { e: "ק", r: "ר", t: "א", y: "ט", u: "ו", i: "ן", o: "ם", p: "פ", a: "ש", s: "ד", d: "ג", f: "כ", g: "ע", h: "י", j: "ח", k: "ל", l: "ך", ";": "ף", z: "ז", x: "ס", c: "ב", v: "ה", b: "נ", n: "מ", m: "צ", ",": "ת", ".": "ץ" };
+  var fin = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  return String(v || "").toLowerCase().replace(/\s+/g, "").split("").map(function (ch) { ch = map[ch] || ch; return fin[ch] || ch; }).join("").replace(/[^א-ת0-9]/g, "");
+}
+function pcNew(used) { for (var i = 0; i < 500; i++) { var c = PCL.charAt(Math.floor(Math.random() * PCL.length)) + String(10 + Math.floor(Math.random() * 90)); if (!used[c]) return c; } return PCL.charAt(0) + String(Date.now() % 90 + 10); }
+function pcUsed() { var u = {}; Object.keys(P).forEach(function (id) { if (P[id].pc) u[P[id].pc] = 1; }); return u; }
+/* the teacher's own learners all get a code; only the changed ones are saved */
+function pcEnsure() {
+  if (typeof TEACH === "undefined" || !TEACH) return 0;
+  var used = pcUsed(), n = 0;
+  Object.keys(P).forEach(function (id) { if (FOREIGN[id] || P[id].pc) return; var c = pcNew(used); used[c] = 1; P[id].pc = c; persist(id); n++; });
+  return n;
+}
+/* every learner's code in every class: { code: { t: teacher, pid } } */
+function pcClass(tid) {
+  if (mode === "db" && DBX) return DBX.collection("classes/" + tid + "/p").get().then(function (s) { return s.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, pc: x.pc || "" }; }); }, function () { return []; });
+  var m = {}; try { m = JSON.parse(localStorage.getItem("kx-class-" + tid) || "{}") || {}; } catch (e) {}
+  return Promise.resolve(Object.keys(m).map(function (k) { return { id: k, pc: (m[k] && m[k].pc) || "" }; }));
+}
+function pcIndex() {
+  return teachersAll().then(function (ts) {
+    return Promise.all(ts.map(function (t) { return pcClass(t.id).then(function (L) { return L.map(function (x) { return { t: t, pid: x.id, pc: x.pc }; }); }); }));
+  }).then(function (r) { var idx = {}; r.forEach(function (L) { L.forEach(function (x) { if (x.pc && !idx[x.pc]) idx[x.pc] = x; }); }); return idx; });
+}
+/* the teacher's learners: a code for each one that has none, and a new one where the code is taken in another class */
+function pcEnsureAll() {
+  if (typeof TEACH === "undefined" || !TEACH) return Promise.resolve(0);
+  return pcIndex().then(function (idx) {
+    var used = {}, n = 0; Object.keys(idx).forEach(function (c) { used[c] = 1; });
+    Object.keys(P).forEach(function (id) {
+      if (FOREIGN[id]) return; var p = P[id], o = p.pc && idx[p.pc];
+      var clash = o && !(o.t.id === TEACH.id && o.pid === id);
+      if (p.pc && !clash) { used[p.pc] = 1; return; }
+      p.pc = pcNew(used); used[p.pc] = 1; persist(id); n++;
+    });
+    return n;
+  }, function () { return pcEnsure(); });
+}
+function pcFind(code) { var c = pcNorm(code); return Object.keys(P).filter(function (id) { return P[id].pc && P[id].pc === c; })[0] || null; }
+/* the teacher's list of codes: a table, a new code for one learner, and cards to print and cut */
+function pcCardHTML() {
+  pcEnsure();
+  var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
+  if (!ids.length) return '<section class="card"><h2>הקודים האישיים</h2><p class="small">כשמוסיפים תלמידים, כל אחד מקבל כאן קוד אישי.</p></section>';
+  return '<section class="card pccard"><div class="adm-tools"><h2 style="margin:0">הקודים האישיים של התלמידים</h2><button class="btn sm" id="pcprint">הדפסת כרטיסי קוד</button></div>' +
+    '<p class="small">כל תלמיד נכנס רק עם הקוד האישי שלו, וכך אי אפשר להיכנס לחשבון של תלמיד אחר. כשנכנסים מלוח המורה, בוחרים לפי השם כמו קודם.</p>' +
+    '<table class="pctab"><thead><tr><th>תלמיד</th><th>סולם</th><th>קוד אישי</th><th></th></tr></thead><tbody>' + ids.map(function (id) {
+      var p = P[id]; return '<tr><td>' + esc(p.name) + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td><b class="pcode">' + esc(p.pc) + '</b></td><td><button class="btn sm quiet" data-pcnew="' + esc(id) + '">קוד חדש</button></td></tr>';
+    }).join("") + '</tbody></table><p class="small" id="pcmsg" role="status"></p></section>';
+}
+function pcBind() {
+  each("[data-pcnew]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-pcnew"), p = P[id]; if (!p || !confirm("לתת ל" + p.name + " קוד חדש? הקוד הישן יפסיק לעבוד.")) return;
+    pcIndex().then(function (idx) { return idx; }, function () { return {}; }).then(function (idx) { var used = pcUsed(); Object.keys(idx).forEach(function (c) { used[c] = 1; }); p.pc = pcNew(used); persist(id); tCodeTab(); var m = $("pcmsg"); if (m) m.textContent = "הקוד החדש של " + p.name + ": " + p.pc + "."; });
+  }); });
+  if ($("pcprint")) $("pcprint").addEventListener("click", function () {
+    var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id] && P[id].pc; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
+    var body = '<div class="cards">' + ids.map(function (id) { var p = P[id]; return '<div class="c"><div class="lg">' + slmLogo("full") + '</div><div class="n">' + esc(p.name) + '</div><div class="row"><span>הקוד שלי לכניסה</span><b class="me">' + esc(p.pc) + '</b></div></div>'; }).join("") + '</div>';
+    prPrint('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>כרטיסי קוד</title><style>body{font-family:Arial,sans-serif;margin:10mm}.cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:2px dashed #8a4dff;border-radius:12px;padding:10px 14px;break-inside:avoid}.lg svg{height:38px;width:auto}.n{font-size:20px;font-weight:700;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:3px 0}.row b{font-size:22px;letter-spacing:2px}.me{color:#5b2fd6;font-size:30px}</style></head><body>' + body + '</body></html>', "כרטיסי קוד");
+  });
+}
+/* ===== PCODE-END ===== */
+/* student entry: class code, then the student's personal code */
 function renderSLogin() {
+  /* the learners' entry is by personal code only (the class code and the list of names are no longer shown) */
+  if (SL.step !== "pc") SL.step = "pc";
   var h = '<div class="crumb"><button class="btn quiet sm" id="slback">‹ חזרה</button></div><section class="card tlog"><span class="eyebrow">כניסת תלמידים</span>';
   if (SL.step === "code") {
     var ss = sSaved();
     h += '<h2>מה קוד הכיתה?</h2><p class="small">את הקוד מקבלים מהמורה. יש בו 6 אותיות ומספרים.</p><form id="slform" novalidate><label class="field"><span>קוד הכיתה</span><input id="slc" dir="ltr" class="slcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(ss ? ss.code || "" : "") + '"></label><p class="small" id="slmsg" role="status">' + esc(SL.msg) + '</p><div class="nav-row"><button class="btn primary" type="submit">המשך</button></div></form>';
+  } else if (SL.step === "pc") {
+    h += '<h2>מה הקוד האישי שלך?</h2><p class="small">הקוד הוא אות ושתי ספרות, למשל מ47. מקבלים אותו מהמורה.</p>' +
+      '<form id="pcform" novalidate><label class="field"><span>הקוד האישי</span><input id="pcin" class="slcode pcin" maxlength="4" autocomplete="off" spellcheck="false" dir="rtl" aria-describedby="pcmsg2"></label><p class="small" id="pcmsg2" role="status">' + esc(SL.msg || "") + '</p><button class="btn primary lg" type="submit">כניסה</button></form>';
+    SL.msg = "";
   } else if (SL.step === "sec") {
     var nr = Object.keys(P).filter(function (id) { return P[id].sec !== "write"; }).length, nw = Object.keys(P).length - nr;
     $("main").innerHTML = '<div class="crumb"><button class="btn quiet sm" id="slback">‹ חזרה</button><span class="eyebrow">הכיתה של ' + esc(SL.t.n) + '</span></div><h1 class="slh">לאיזה סולם עולים היום?</h1>' +
@@ -12343,6 +12425,21 @@ function renderSLogin() {
   }
   $("main").innerHTML = h + '</section>';
   $("slback").addEventListener("click", function () { if (SL.step === "names") { SL.step = "sec"; renderSLogin(); } else go("role"); });
+  if ($("pcform")) {
+    var pin = $("pcin"); pin.focus();
+    pin.addEventListener("input", function () { var v = pcNorm(pin.value); if (v !== pin.value) pin.value = v; });
+    $("pcform").addEventListener("submit", function (e) {
+      e.preventDefault(); var v = pcNorm(pin.value), m = $("pcmsg2");
+      if (!/^[א-ת][0-9]{2}$/.test(v)) { m.textContent = "הקוד הוא אות אחת ושתי ספרות, למשל מ47."; pin.focus(); return; }
+      if (SL.t && SL.t.id && pcFind(v)) { studentIn(SL.t, pcFind(v)); return; }
+      m.textContent = "מחפשים…";
+      pcIndex().then(function (idx) {
+        var x = idx[v]; if (!x) { m.textContent = "הקוד לא נכון. בודקים את הקוד עם המורה ומנסים שוב."; pin.select(); return; }
+        SL.t = { id: x.t.id, n: x.t.n, code: x.t.code }; ROLE = null; tSession(null);
+        classLoad(x.t.id, function () { if (P[x.pid]) studentIn(SL.t, x.pid); else { m.textContent = "לא הצלחנו לפתוח את החשבון. נסו שוב."; } });
+      }).catch(function () { m.textContent = "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע."; });
+    });
+  }
   if ($("slsec")) $("slsec").addEventListener("click", function () { SL.sec = SL.sec === "write" ? "read" : "write"; renderSLogin(); });
   if ($("slform")) $("slform").addEventListener("submit", function (e) {
     e.preventDefault(); var c = $("slc").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""), m = $("slmsg");
@@ -12351,7 +12448,7 @@ function renderSLogin() {
     teachersAll().then(function (all) {
       var t = all.filter(function (x) { return x.code === c; })[0];
       if (!t) { m.textContent = "לא מצאנו כיתה עם הקוד הזה. בודקים את הקוד עם המורה."; return; }
-      SL.t = { id: t.id, n: t.n, code: t.code }; SL.step = "sec"; SL.msg = ""; ROLE = null; tSession(null);
+      SL.t = { id: t.id, n: t.n, code: t.code }; SL.step = "pc"; SL.msg = ""; ROLE = null; tSession(null);
       classLoad(t.id, function () { renderSLogin(); });
     }).catch(function () { m.textContent = "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע."; });
   });
@@ -12367,7 +12464,7 @@ function studentIn(t, pid) {
 }
 function studentResume(ss) {
   SL.t = { id: ss.tid, n: ss.tn, code: ss.code };
-  classLoad(ss.tid, function () { if (P[ss.pid]) studentIn(SL.t, ss.pid); else { SL.step = "sec"; go("slogin"); } });
+  classLoad(ss.tid, function () { if (P[ss.pid]) studentIn(SL.t, ss.pid); else { SL.step = "pc"; go("slogin"); } });
 }
 /* teacher dashboard */
 function renderTDash() {
@@ -12375,7 +12472,7 @@ function renderTDash() {
   paRebuild();
   var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]];
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
-    '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">קוד הכיתה שלך: <b class="tcode">' + esc(TEACH.code) + '</b>' + (mode === "db" ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.") + '</p></div></section>' +
+    '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">' + (mode === "db" ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.").replace(/^ · /, "") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
   $("tdout").addEventListener("click", teacherOut);
   each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
@@ -12389,6 +12486,7 @@ function tStats(p) {
   return { ft: ft, wa: wa, ga: ga };
 }
 function tStu() {
+  try { pcEnsure(); if (!TD.pcok) { TD.pcok = 1; pcEnsureAll().then(function (n) { if (n && V.view === "tdash" && (TD.tab === "stu" || TD.tab === "code")) (TD.tab === "code" ? tCodeTab : tStu)(); }); } } catch (e) {}
   var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }), now = Date.now(), D = 86400000;
   ids.sort(function (a, b) { return lastAct(P[b]) - lastAct(P[a]); });
   var act = ids.filter(function (id) { return lastAct(P[id]) >= now - 30 * D; }).length, fts = [], was = [];
@@ -12404,7 +12502,7 @@ function tStu() {
   else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
     if (TD.edit === id) return orgEditRow(id);
-    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }) + '</tbody></table></div></section>';
@@ -12415,8 +12513,8 @@ function tStu() {
     e.preventDefault(); var n = $("tdn").value.trim().replace(/\s+/g, " ");
     if (!n) { $("tdmsg").textContent = "כותבים את שם התלמיד."; $("tdn").focus(); return; }
     var og = orgRead("tda"); if (og.err) { $("tdmsg").textContent = og.err; return; }
-    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); persist(id); paRebuild();
-    TD.msg = n + " נוסף לכיתה."; tStu(); var i = $("tdn"); if (i) i.focus();
+    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); P[id].pc = pcNew(pcUsed()); persist(id); paRebuild();
+    TD.msg = n + " נוסף לכיתה. הקוד האישי: " + P[id].pc + "."; tStu(); var i = $("tdn"); if (i) i.focus();
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
   each("[data-tdrep]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-tdrep"), p = P[id]; if (!p) return; SEC = p.sec === "write" ? "write" : "read"; curId = id; applySettings(); go(SEC === "write" ? "wstats" : "stats"); }); });
@@ -12440,9 +12538,9 @@ function tImport() {
   });
 }
 function tCodeTab() {
-  $("admbody").innerHTML = '<section class="card tcodecard"><h2>איך התלמידים נכנסים</h2><ol class="plain tsteps"><li>נכנסים לסולמאות ובוחרים <b>כניסת תלמידים</b>.</li><li>מקלידים את קוד הכיתה.</li><li>לוחצים על השם שלהם ברשימה.</li></ol><div class="tbig" dir="ltr">' + esc(TEACH.code) + '</div><div class="nav-row"><button class="btn" id="tccopy">' + IC.copy + 'העתקת הקוד</button></div><p class="small" id="tcmsg" role="status"></p>' +
-    '<p class="small">התלמידים רואים רק את הספרייה, המשחקים והפעילויות. הדוחות וההערכות מופיעים רק כאן, בלוח המורה.</p></section>';
-  $("tccopy").addEventListener("click", function () { var m = $("tcmsg"); try { navigator.clipboard.writeText(TEACH.code).then(function () { m.textContent = "הקוד הועתק."; }, function () { m.textContent = "אפשר לסמן את הקוד ולהעתיק."; }); } catch (e) { m.textContent = "אפשר לסמן את הקוד ולהעתיק."; } });
+  $("admbody").innerHTML = '<section class="card tcodecard"><h2>איך התלמידים נכנסים</h2><ol class="plain tsteps"><li>נכנסים לסולמאות ובוחרים <b>כניסת תלמידים</b>.</li><li>מקלידים את הקוד האישי: אות ושתי ספרות.</li><li>במכשיר אישי הכניסה נזכרת, ובפעם הבאה לא צריך להקליד שוב.</li></ol>' +
+    '<p class="small">התלמידים רואים רק את הספרייה, המשחקים והפעילויות. הדוחות וההערכות מופיעים רק כאן, בלוח המורה.</p></section>' + pcCardHTML();
+  pcBind();
 }
 function tAcc() {
   $("admbody").innerHTML = '<section class="card tlog"><h2>החלפת סיסמה</h2>' + (TD.msg ? '<p class="adm-banner">' + esc(TD.msg) + '</p>' : '') + '<form id="tpw" novalidate><label class="field"><span>הסיסמה הנוכחית</span><input id="tpo" type="password" autocomplete="current-password"></label><label class="field"><span>סיסמה חדשה</span><input id="tpn" type="password" autocomplete="new-password"></label><label class="field"><span>הסיסמה החדשה שוב</span><input id="tpn2" type="password" autocomplete="new-password"></label><p class="small" id="tpmsg" role="status"></p><div class="nav-row"><button class="btn primary" type="submit">שמירה</button></div></form></section>';
