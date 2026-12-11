@@ -60,3 +60,25 @@ function cttsUrl(text) {
   };
 })();
 (function () { var o = ttsMsg; ttsMsg = function () { var m = o.apply(this, arguments); if (cttsActive() && TTS.mode !== "playing" && TTS.mode !== "paused" && !TTS.err) return { t: "קול ההקראה: הקול האיכותי מהשרת" }; return m; }; })();
+
+/* ---------- admin tabs in groups: overview, people, learning, communication, system (nothing removed) ---------- */
+(function () {
+  if (typeof sbAdmTabs !== "function") return;
+  var o = sbAdmTabs, G = [["", ["ov"]], ["אנשים", ["acc", "inv", "subs"]], ["לימוד", ["lrn", "att", "asm"]], ["תקשורת", ["msg", "fb", "ann"]], ["מערכת", ["use", "bk", "demo"]]];
+  sbAdmTabs = function () {
+    var html = o.apply(this, arguments);
+    try {
+      var t = document.createElement("div"); t.innerHTML = html; var bar = t.firstElementChild; if (!bar) return html;
+      var btn = {}; Array.prototype.forEach.call(bar.querySelectorAll("[data-sbt]"), function (b) { btn[b.getAttribute("data-sbt")] = b; });
+      var used = {}, out = document.createDocumentFragment();
+      G.forEach(function (g) {
+        var L = g[1].filter(function (k) { return btn[k]; }); if (!L.length) return;
+        if (g[0]) { var s = document.createElement("span"); s.className = "admgl"; s.setAttribute("aria-hidden", "true"); s.textContent = g[0]; out.appendChild(s); }
+        L.forEach(function (k) { out.appendChild(btn[k]); used[k] = 1; });
+      });
+      Object.keys(btn).forEach(function (k) { if (!used[k]) out.appendChild(btn[k]); });
+      bar.innerHTML = ""; bar.appendChild(out); return t.innerHTML;
+    } catch (e) { return html; }
+  };
+  var st = document.createElement("style"); st.textContent = ".adm-tabs .admgl{align-self:center;font-size:.78rem;font-weight:700;color:#6b6585;padding:0 4px 0 2px;margin-inline-start:10px;border-inline-start:2px solid #e3e0ef;padding-inline-start:10px}"; document.head.appendChild(st);
+})();

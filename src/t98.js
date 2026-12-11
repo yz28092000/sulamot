@@ -8,7 +8,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
  await pg.goto('file://'+process.cwd()+'/supabase/_test.html');await pg.waitForTimeout(700);
  await mockUp(pg,'מורה','m3@t.com','secret1','teacher'); await pg.fill('#tdn','א'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
  const id=await pg.evaluate(()=>Object.keys(P)[0]); await pg.evaluate(id=>planGo(id), id); await pg.waitForTimeout(200);
- await pg.click('.crumb [data-lmlf]'); await pg.waitForTimeout(400);
+ await pg.locator('.pltools [data-pltool]', { hasText: 'עיצוב אותיות' }).click(); await pg.waitForTimeout(400);
  console.log('view', await pg.evaluate(()=>V.view), 'rows', await pg.locator('.lftab tbody tr:not(.lmstage)').count(), 'cells', await pg.locator('[data-lfl]').count());
  // master stage 1 (base: 3 cols x5) and stage 2 letters
  for (const l of ['|','—','○','◡','╱']) for (let i=0;i<3;i++){ await pg.click(`[data-lfl="${l}"][data-lfi="${i}"]`); await pg.click(`[data-lfl="${l}"][data-lfi="${i}"]`); }

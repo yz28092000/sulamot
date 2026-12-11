@@ -11,7 +11,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
  await pg.evaluate(id=>{ const p=P[id]; p.ws=p.ws||[]; p.games=p.games||[]; const t=Date.now(); p.games.push({g:'rhyme',t:t-5000,sc:90,n:10},{g:'rhyme',t:t-4000,sc:85,n:10},{g:'syl',t:t-3000,sc:60,n:10},{g:'detective',t:t-2000,sc:70,n:5}); p.ws.push({c:'pa',lv:1,t:t-1000,sc:95,n:6}); }, id);
  await pg.evaluate(id=>planGo(id), id); await pg.waitForTimeout(300);
  console.log('plan btn', await pg.locator('[data-lmgoto]').count());
- await pg.click('[data-lmgoto]'); await pg.waitForTimeout(300);
+ await pg.locator('.pltools [data-pltool]', { hasText: 'מפת הלמידה' }).click(); await pg.waitForTimeout(300);
  console.log('view', await pg.evaluate(()=>V.view), 'rows', await pg.locator('.lmtab tbody tr:not(.lmstage)').count());
  console.log('statuses', await pg.evaluate(()=>[...document.querySelectorAll('.lmst')].slice(0,6).map(x=>x.textContent).join(',')));
  console.log('next', await pg.evaluate(()=>document.querySelector('.lmnext h2').textContent));

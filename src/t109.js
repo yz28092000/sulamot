@@ -30,7 +30,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 30000 }).catch(() => null), pg.click('[data-wsfd] >> nth=0')]);
   console.log(' pdf', dl ? dl.suggestedFilename() : 'none', dl ? fs.statSync(await dl.path()).size : 0);
   await pg.click('#stupvout'); await pg.waitForTimeout(300); await pg.evaluate(id => planGo(id), id); await pg.waitForTimeout(400);
-  await pg.click('[data-wsfgo]'); await pg.waitForTimeout(400);
+  await pg.locator('.pltools [data-pltool]', { hasText: 'תיקיית דפי עבודה' }).click(); await pg.waitForTimeout(400);
   await pg.check('#wsfall'); await pg.waitForTimeout(200); await pg.fill('#wsfto', 'parent@example.com'); await pg.click('#wsfsend'); await pg.waitForTimeout(12000);
   console.log(' mail', await pg.evaluate(() => { const m = (window.__mailer || []).filter(x => x.kind === 'ws')[0]; return m ? m.to + ' files ' + m.files.length + ' ' + m.files.map(f => f.name + ':' + f.data.length).join(' ') : 'none'; }), await pg.textContent('#wsfmsg'));
   await pg.close(); }

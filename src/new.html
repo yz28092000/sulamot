@@ -2380,6 +2380,15 @@ input, select, textarea { border-radius: 12px; }
 .nmhint { margin: 0 0 8px; }
 @media (max-width: 640px) { .nmgrid { grid-template-columns: 1fr 1fr; } .nmfull { grid-column: 1 / -1; } }
 /* PCODECSS-END */
+/* PLORGCSS-BEGIN */
+.pltools { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 10px 14px; margin: 4px 0 14px; padding: 12px 14px; background: #fff; border: 1px solid #e3e0ef; border-radius: 16px; box-shadow: 0 2px 8px rgba(27,24,80,.05); }
+.plgrp { display: flex; flex-direction: column; gap: 6px; } .plgl { font-weight: 700; color: #3730a3; font-size: .95rem; }
+.plgb { display: flex; flex-wrap: wrap; gap: 6px; }
+.plcat { margin: 22px 2px 8px; font-size: 1.15rem; color: #3730a3; display: flex; align-items: center; gap: 10px; }
+.plcat::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #d9d6f3, transparent); }
+.garcl { margin: 4px 2px 8px; font-weight: 700; color: #5b5675; }
+.gdom .gcards.big + .gcards { margin-top: 14px; }
+/* PLORGCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -2538,7 +2547,7 @@ var IC = {
   play: '<svg class="ic fill" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>',
   pause: '<svg class="ic fill" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>',
   stop: '<svg class="ic fill" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>',
-  key: '<svg class="ic" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.5M21 12v2.5"/></svg>',
+  key: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 20h4.5v-4h4.5v-4h4.5V8H21"/></svg>',
   book: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>',
   chart: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   adjust: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
@@ -2929,12 +2938,12 @@ function renderHeader() {
     if (ROLE === "teacher") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '<button data-a="tdash">ללוח המורה</button>';
     else h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>';
     if (p && ROLE !== "teacher") {
-      if (SEC === "write") h += '<button data-a="wlib"' + (inW ? ' aria-current="page"' : "") + '>ספריית כתיבה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>משחקים ותרגילים</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button>' + (ROLE === "student" ? "" : '<button data-a="wstats"' + (v === "wstats" ? ' aria-current="page"' : "") + '>דוח כתיבה</button>');
-      else h += '<button data-a="lib"' + (inLib ? ' aria-current="page"' : "") + '>ספרייה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>משחקים</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button>' + (ROLE === "student" ? "" : '<button data-a="stats"' + (v === "stats" ? ' aria-current="page"' : "") + '>התקדמות ודוח</button>');
+      if (SEC === "write") h += '<button data-a="wlib"' + (inW ? ' aria-current="page"' : "") + '>✍️ ספריית כתיבה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>🎮 משחקים ותרגילים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button>' + (ROLE === "student" ? "" : '<button data-a="wstats"' + (v === "wstats" ? ' aria-current="page"' : "") + '>📊 דוח כתיבה</button>');
+      else h += '<button data-a="lib"' + (inLib ? ' aria-current="page"' : "") + '>📚 ספרייה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>🎮 משחקים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button>' + (ROLE === "student" ? "" : '<button data-a="stats"' + (v === "stats" ? ' aria-current="page"' : "") + '>📊 התקדמות ודוח</button>');
       h += '<button data-a="switch">' + (ROLE === "student" ? "יציאה" : "החלפת משתמש") + '</button>';
     }
     h += '</nav>';
-    if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' מפתחות') + '</span></span></div>';
+    if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' שלבים') + '</span></span></div>';
   }
   else if (v !== "intro" && v !== "load") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
   $("hdr").innerHTML = h;
@@ -3125,7 +3134,7 @@ function renderPicker() {
       if (V.confirm === id) {
         h += '<div class="prow"><span style="flex:1 1 12em">למחוק את <b>' + esc(p.name) + '</b> ואת כל הנתונים שלו?</span><button class="btn sm" data-del-yes="' + esc(id) + '">כן, למחוק</button><button class="btn sm" data-del-no="1">לא</button></div>';
       } else {
-        h += '<div class="prow"><button class="go" data-pick="' + esc(id) + '"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><b>' + esc(p.name) + '</b><br><span class="small">דרגה ' + p.level + ' · ' + (W_ ? (p.writes || []).length + ' תרגילים' : keyCount(p) + ' מפתחות') + '</span></span></button><button class="btn quiet sm" data-del="' + esc(id) + '" aria-label="מחיקת ' + esc(p.name) + '">מחיקה</button></div>';
+        h += '<div class="prow"><button class="go" data-pick="' + esc(id) + '"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><b>' + esc(p.name) + '</b><br><span class="small">דרגה ' + p.level + ' · ' + (W_ ? (p.writes || []).length + ' תרגילים' : keyCount(p) + ' שלבים') + '</span></span></button><button class="btn quiet sm" data-del="' + esc(id) + '" aria-label="מחיקת ' + esc(p.name) + '">מחיקה</button></div>';
       }
     });
     h += '</div>';
@@ -3167,7 +3176,7 @@ function renderLibrary() {
   var done = ST.filter(function (s) { return keysFor(p, s.id) >= s.q.length; }).length;
   var sc30 = wscore(attsIn(p, now - 30 * 864e5, now + 1));
   var h = h2HTML(p, false);
-  h += '<div class="tiles"><div class="tile"><span class="lab">מפתחות שנאספו</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
+  h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים שהושלמו</span><b>' + done + '</b><span class="sub">מתוך ' + ST.length + '</span></div>' +
     '<div class="tile"><span class="lab">ציון הבנה ב־30 יום</span><b>' + (sc30 !== null ? pct(sc30) : "—") + '</b><span class="sub">' + (sc30 !== null ? "ציון משוקלל" : "עוד אין נתונים") + '</span></div></div>';
   var rs = recommended(p), rk = keysFor(p, rs.id);
@@ -3175,7 +3184,7 @@ function renderLibrary() {
   h += '<section class="card soft"><div class="recommend"><div class="txt"><span class="eyebrow">ההמשך המומלץ</span><h2>' + esc(nq(rs.title, rs)) + '</h2>' +
     '<span class="small">דרגה ' + rs.lvl + ' · ' + rs.topic + ' · ' + rs.words + ' מילים · ' + rs.q.length + ' שאלות' + (rk ? ' · נענו ' + rk : "") + '</span></div>' +
     '<button class="btn primary" data-st="' + rs.id + '">' + (rk ? "להמשיך" : "להתחיל לקרוא") + '</button></div>';
-  if (p.atts.length === 0) h += '<p class="small">איך זה עובד: קוראים את הקטע בקצב אישי (אפשר גם להקשיב), עונים על השאלות, ומקבלים מפתח על כל תשובה נכונה.</p>';
+  if (p.atts.length === 0) h += '<p class="small">איך זה עובד: קוראים את הקטע בקצב אישי (אפשר גם להקשיב), עונים על השאלות, ועולים שלב על כל תשובה נכונה.</p>';
   if (r.dir === "up") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' הציון המשוקלל הוא ' + pct(r.sc) + '. אפשר לנסות דרגה ' + (p.level + 1) + '.</div>';
   else if (r.dir === "down") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' הציון המשוקלל הוא ' + pct(r.sc) + '. אפשר לחזור לדרגה ' + (p.level - 1) + ' ולהרגיש בטוחים יותר.</div>';
   h += '</section>';
@@ -3315,7 +3324,7 @@ function renderAsk(ev, state) {
   });
   var fb = $("fbk");
   if (state && state.right) {
-    fb.innerHTML = '<div class="fb good"><strong>נכון! קיבלת מפתח.</strong><br>' + esc(nq(q.x, st)) + '</div>';
+    fb.innerHTML = '<div class="fb good"><strong>נכון! עלית שלב.</strong><br>' + esc(nq(q.x, st)) + '</div>';
     nextBtn();
   } else if (state && state.tried && state.tried.length) {
     fb.innerHTML = '<div class="fb">כמעט. זה בסדר לטעות. המשפט המסומן בצהוב בקטע יכול לעזור. קרא אותו שוב ובחר תשובה אחרת.</div>';
@@ -3345,7 +3354,7 @@ function renderSort(state) {
   $("main").innerHTML = h;
   var fb = $("fbk");
   if (state.right) {
-    fb.innerHTML = '<div class="fb good"><strong>נכון! קיבלת מפתח.</strong><br>' + esc(nq(q.x, st)) + '</div>';
+    fb.innerHTML = '<div class="fb good"><strong>נכון! עלית שלב.</strong><br>' + esc(nq(q.x, st)) + '</div>';
     nextBtn();
   } else if (state.wrong.length) {
     fb.innerHTML = '<div class="fb">' + state.wrong.length + ' משפטים עוד לא מדויקים, והם מסומנים. שאל את עצמך: אם מורידים את המשפט, האם הקטע עדיין מובן? אם כן, הוא טפל.</div>';
@@ -3388,7 +3397,7 @@ function renderSum() {
   for (var i = 0; i < st.q.length; i++) rw += '<span class="' + (i < G.run.length ? "" : "off") + '">' + IC.key + '</span>';
   rw += '</div>';
   $("main").innerHTML = '<article class="card"><span class="eyebrow">סיום קטע</span><h1 style="font-size:1.9rem">' + esc(nq(st.title, st)) + '</h1>' + rw +
-    '<p>בקריאה הזאת אספת ' + G.run.length + ' מפתחות מתוך ' + st.q.length + ', ומהם ' + firstOk + ' בניסיון הראשון.</p>' +
+    '<p>בקריאה הזאת עלית ' + G.run.length + ' שלבים מתוך ' + st.q.length + ', ומהם ' + firstOk + ' בניסיון הראשון.</p>' +
     '<p class="small">התוצאה נשמרה ב' + (mode === "db" ? "שיתוף" : "מכשיר הזה") + ' ונכנסת לסטטיסטיקה של ' + esc(p.name) + '.</p>' +
     '<div class="nav-row"><button class="btn" id="again">לקרוא שוב</button><button class="btn" id="lib">לספרייה</button><span class="sp"></span><button class="btn primary" id="nx">לסיפור הבא: ' + esc(nq(nxt.title, nxt)) + '</button></div></article>';
   $("again").addEventListener("click", function () { startStory(st.id); });
@@ -4940,11 +4949,12 @@ function renderGames() {
   var gsec = SEC === "write" ? "write" : "read";
   var big = Object.keys(GAMES).filter(function (k) { return k !== "film" && GAMES[k].lv && !GAMES[k].arc && (GDSEC[GAMES[k].dom] === "both" || GDSEC[GAMES[k].dom] === gsec || (gsec === "read" && !GDSEC[GAMES[k].dom])); });
   h += '<section class="gdom gd-new"><h2 class="gribbon">' + LADDER_IC + 'סולם השלבים</h2><div class="gcards big">' + big.map(card).join("") + '</div></section>';
-  if (gsec === "read") [["comp", "gd-arc", "משחקי פעולה: הבנת הנקרא"], ["root", "gd-arc2", "משחקי פעולה: שורשים"]].forEach(function (a) { var ks = Object.keys(GAMES).filter(function (k) { return GAMES[k].arc && GAMES[k].dom === a[0]; }); if (ks.length) h += '<section class="gdom ' + a[1] + '"><h2 class="gribbon">' + a[2] + '</h2><div class="gcards big">' + ks.map(card).join("") + '</div></section>'; });
+  /* action games sit inside their own topic (first, as big cards), not in a group of their own */
   var gord = GDORD[gsec], gp = cur(); if (gsec === "read" && gp && gp.level >= 4) gord = ["comp", "root", "flu"].concat(gord.filter(function (d) { return ["comp", "root", "flu"].indexOf(d) < 0; }));
   gord.forEach(function (d) {
-    var ks = Object.keys(GAMES).filter(function (k) { return GAMES[k].dom === d && !GAMES[k].lv && !GAMES[k].arc; }); if (!ks.length) return;
-    h += '<section class="gdom gd-' + d + '"><h2 class="gribbon">' + GDOM[d] + '</h2><div class="gcards">' + ks.map(card).join("") + '</div></section>';
+    var ks = Object.keys(GAMES).filter(function (k) { return GAMES[k].dom === d && !GAMES[k].lv && !GAMES[k].arc; }), arc = gsec === "read" ? Object.keys(GAMES).filter(function (k) { return GAMES[k].arc && GAMES[k].dom === d; }) : [];
+    if (!ks.length && !arc.length) return;
+    h += '<section class="gdom gd-' + d + '"><h2 class="gribbon">' + GDOM[d] + '</h2>' + (arc.length ? '<p class="garcl">משחקי פעולה</p><div class="gcards big">' + arc.map(card).join("") + '</div>' : '') + (ks.length ? '<div class="gcards">' + ks.map(card).join("") + '</div>' : '') + '</section>';
   });
   $("main").innerHTML = h;
   each("[data-g]", function (b) { b.addEventListener("click", function () { gmOpen(b.getAttribute("data-g")); }); });
@@ -6075,7 +6085,7 @@ function postRun() {
 /* ---------- autism-friendly layer: calm mode, time pressure, pause, schedules, break ---------- */
 function calmOn() { var p = cur(); return !p || !p.set || p.set.calm !== "0"; }
 function tpOn() { var p = cur(); return !p || !p.set || p.set.tp !== "0"; }
-GDOM.spell = "כתיב ומשפטים";
+GDOM.spell = "משחקי כתיב ומשפטים";
 var GHELLO = {
   detective: "במשחק הזה מחפשים במשפטים את התשובה לשאלה.", order: "במשחק הזה מסדרים משפטים לפי הסדר שבו הדברים קרו.", lantern: "במשחק הזה קוראים בקול יחד עם הפנס.",
   flash: "במשחק הזה מילה מופיעה לזמן קצר, ואז בוחרים אותה.", root: "במשחק הזה מוצאים את השורש של כל מילה.", family: "במשחק הזה בוחרים את כל המילים מאותו שורש.",
@@ -7285,9 +7295,9 @@ function admReqBind() {
 }
 
 /* ---------- games and exercises by assessment domain (phonology, letters, decoding, comprehension, spelling, written expression) ---------- */
-GDOM.pa = "מודעות פונולוגית"; GDOM.al = "אותיות דומות"; GDOM.dec = "פענוח וזיהוי מילים"; GDOM.sp = "כתיב"; GDOM.wx = "הבעה בכתב";
+GDOM.pa = "מודעות פונולוגית"; GDOM.al = "אותיות דומות"; GDOM.dec = "פענוח וזיהוי מילים"; GDOM.sp = "כללי כתיב וכתיבת אותיות"; GDOM.wx = "הבעה בכתב";
 var GDSEC = { comp: "read", flu: "read", root: "read", pa: "read", al: "read", dec: "read", spell: "both", sp: "write", wx: "write" };
-var GDORD = { read: ["pa", "al", "dec", "flu", "comp", "root", "spell"], write: ["sp", "wx", "spell"] };
+var GDORD = { read: ["pa", "al", "dec", "flu", "comp", "root", "spell"], write: ["sp", "spell", "wx"] };
 GAMES.syl = { dom: "pa", n: "מחיאות ההברות", d: "שומעים וקוראים מילה, ובוחרים כמה הברות יש בה.", col: "#e0567a" };
 GAMES.sound = { dom: "pa", n: "הצליל הראשון והאחרון", d: "מזהים באיזה צליל המילה מתחילה או נגמרת.", col: "#c2477e" };
 GAMES.rhyme = { dom: "pa", n: "מכונת החרוזים", d: "מוצאים את המילה שמתחרזת עם מילת המטרה.", col: "#9c4bd6" };
@@ -9327,7 +9337,7 @@ function vbMake(kinds, n) { var out = []; for (var i = 0; i < n; i++) out.push(v
 /* ---------- games ---------- */
 GDOM.gr = "פעלים ודקדוק"; GDSEC.gr = "both";
 if (GDORD.read.indexOf("gr") < 0) GDORD.read.splice(GDORD.read.indexOf("spell"), 0, "gr");
-if (GDORD.write.indexOf("gr") < 0) GDORD.write.splice(1, 0, "gr");
+if (GDORD.write.indexOf("gr") < 0) GDORD.write.splice(2, 0, "gr");
 if (GAMES.gram) GAMES.gram.dom = "gr";
 function vbArt(a, b, big, sm) { return '<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="12" fill="' + a + '"/><text x="24" y="' + (sm ? 26 : 32) + '" text-anchor="middle" font-size="' + (sm ? 12 : 18) + '" font-weight="800" fill="#fff">' + big + '</text>' + (sm ? '<text x="24" y="40" text-anchor="middle" font-size="7" font-weight="700" fill="' + b + '" fill-opacity=".92">' + sm + '</text>' : '') + '</svg>'; }
 GAMES.vtime = { dom: "gr", n: "מכונת הזמן", d: "אתמול, עכשיו או מחר? בוחרים את צורת הפועל שמתאימה לזמן, ומשנים משפט מעבר לעתיד.", hello: "המילה ׳אתמול׳ או ׳מחר׳ מגלה לנו מתי!", how: "", col: "#7a3fd1" };
@@ -15950,6 +15960,71 @@ document.addEventListener("click", function (e) { var b = e.target && e.target.c
 /* the learner's worksheet bank: a button to the folder */
 (function () { if (typeof renderWSBank !== "function") return; var o = renderWSBank; renderWSBank = function () { var r = o.apply(this, arguments); try { var p = cur(), n = p ? wsfList(p).length : 0, hero = document.querySelector(".wshero"); if (hero && !document.querySelector(".wsfgo")) { var b = document.createElement("button"); b.className = "btn wsfgo"; b.setAttribute("data-wsfgo", "1"); b.innerHTML = "📁 התיקייה שלי" + (n ? " <span class=\"mtcnt\">" + n + "</span>" : ""); hero.appendChild(b); } } catch (er) {} return r; }; })();
 /* ===== WSF-END ===== */
+/* ===== PLORG-BEGIN =====
+   The learner's plan, in order: the tools in four groups at the top, and the sections under the same four titles.
+   Nothing is removed: the existing buttons and sections are moved into place (their handlers stay). */
+var PLCAT = [
+  ["track", "מעקב והערכה", ["תמונת מצב", "מבדק מיפוי", "מבדקים ומעקב", "מחברת הטעויות"]],
+  ["plan", "תוכנית ותרגול", ["השבוע של", "תוכנית לימודים", "מטרות", "משימות לבית", "יומן שיעורים"]],
+  ["docs", "מסמכים ודוחות", ["דוחות, דפי עבודה", "מעלות התורה", "דוח"]],
+  ["team", "צוות ושיתוף", ["הצוות של", "שיתוף"]]
+];
+function plOrganize() {
+  var m = $("main"); if (!m || V.view !== "plan" || m.querySelector(".pltools")) return;
+  var secs = Array.prototype.slice.call(m.children).filter(function (e) { return e.tagName === "SECTION" && !e.classList.contains("adm-head"); });
+  if (secs.length < 3) return;
+  var groups = { track: [], plan: [], docs: [], team: [], more: [] };
+  secs.forEach(function (e) {
+    var t = ((e.querySelector("h2") || {}).textContent || "").trim(), g = "more";
+    for (var i = 0; i < PLCAT.length && g === "more"; i++) if (PLCAT[i][2].some(function (k) { return t.indexOf(k) === 0 || (k.length > 4 && t.indexOf(k) >= 0); })) g = PLCAT[i][0];
+    groups[g].push(e); e.setAttribute("data-plsec", g);
+  });
+  /* the tools: each opens a tool or brings its section into view */
+  function jump(sel) { return function () { var e = m.querySelector(sel); if (!e) return; if (e.tagName === "DETAILS") e.open = true; if (e.classList.contains("cfclosed")) { var t = e.querySelector(".cftog, [data-cf]"); if (t) t.click(); } e.scrollIntoView({ behavior: "smooth", block: "start" }); var h = e.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }; }
+  function secBy(txt) { return secs.filter(function (e) { return ((e.querySelector("h2") || {}).textContent || "").indexOf(txt) >= 0; })[0]; }
+  function mark(e, k) { if (e) e.setAttribute("data-pljump", k); return e ? '[data-pljump="' + k + '"]' : null; }
+  var T = [
+    ["track", [["תמונת מצב", mark(secBy("תמונת מצב"), "snap")], ["מבדק מיפוי", mark(secBy("מבדק מיפוי"), "place")], ["מבדקים", mark(secBy("מבדקים ומעקב"), "probe")], ["מחברת הטעויות", mark(secBy("מחברת הטעויות"), "errs")], ["מפת הלמידה", "lmap"]]],
+    ["plan", [["השבוע", mark(secBy("השבוע של"), "week")], ["מטרות", mark(secBy("מטרות"), "goals")], ["משימות לבית", mark(secBy("משימות לבית"), "tasks")], ["יומן שיעורים", mark(secBy("יומן שיעורים"), "log")]]],
+    ["docs", [["הדוח המלא", "#plrep"], ["דוח להורים", "#xrpt"], ["📁 תיקיית דפי עבודה", "wsf"], ["דפי עבודה להדפסה", "#xwk"], ["תעודה", "#xcert"], ["עיצוב אותיות", "lf"]]],
+    ["team", [["הצוות", mark(secBy("הצוות של"), "team")]]]
+  ];
+  var crumb = m.querySelector(".crumb"), keep = crumb ? Array.prototype.slice.call(crumb.querySelectorAll("button")) : [];
+  var bar = document.createElement("nav"); bar.className = "pltools"; bar.setAttribute("aria-label", "הכלים של התוכנית");
+  bar.innerHTML = T.map(function (g, gi) {
+    var cat = PLCAT.filter(function (c) { return c[0] === g[0]; })[0];
+    return '<div class="plgrp"><span class="plgl">' + cat[1] + '</span><div class="plgb">' + g[1].filter(function (x) { return x[1]; }).map(function (x, k) { return '<button type="button" class="btn sm" data-pltool="' + gi + ':' + k + '">' + x[0] + '</button>'; }).join("") + '</div></div>';
+  }).join("");
+  var head0 = m.querySelector(".adm-head"); if (crumb) crumb.remove();
+  if (head0) head0.parentNode.insertBefore(bar, head0.nextSibling); else m.insertBefore(bar, m.firstChild);
+  var hidden = document.createElement("div"); hidden.hidden = true; keep.forEach(function (b) { hidden.appendChild(b); }); bar.appendChild(hidden);
+  bar.querySelectorAll("[data-pltool]").forEach(function (b) {
+    var ij = b.getAttribute("data-pltool").split(":"), x = T[+ij[0]][1].filter(function (y) { return y[1]; })[+ij[1]], to = x[1];
+    b.addEventListener("click", function () {
+      if (to === "lmap") { var l = bar.querySelector("[data-lmgoto]"); if (l) l.click(); return; }
+      if (to === "lf") { var f = bar.querySelector("[data-lmlf]"); if (f) f.click(); return; }
+      if (to === "wsf") { WSF.open = null; WSF.sel = {}; go("wsfolder"); return; }
+      var el = m.querySelector(to); if (!el) return;
+      if (el.tagName === "BUTTON") { el.click(); return; }
+      jump(to)();
+    });
+  });
+  /* the sections, grouped under the same titles */
+  var after = bar;
+  PLCAT.map(function (c) { return [c[0], c[1]]; }).concat([["more", "עוד"]]).forEach(function (c) {
+    var L = groups[c[0]]; if (!L.length) return;
+    var h = document.createElement("h2"); h.className = "plcat"; h.textContent = c[1]; h.setAttribute("data-plcat", c[0]);
+    after.parentNode.insertBefore(h, after.nextSibling); after = h;
+    L.forEach(function (e) { after.parentNode.insertBefore(e, after.nextSibling); after = e; });
+  });
+}
+(function () {
+  if (typeof renderPlan !== "function") return;
+  var o = renderPlan;
+  renderPlan = function () { var r = o.apply(this, arguments); Promise.resolve().then(function () { try { plOrganize(); } catch (e) {} }); return r; };
+})();
+/* ===== PLORG-END ===== */
+
 
 
 
