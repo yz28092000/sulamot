@@ -2579,6 +2579,10 @@ input, select, textarea { border-radius: 12px; }
 .pctab { width: 100%; border-collapse: collapse; } .pctab th, .pctab td { padding: 8px 10px; border-bottom: 1px solid #eceaf6; text-align: start; }
 .pcode { font-size: 1.35rem; letter-spacing: .12em; color: #3730a3; }
 .pcold { margin-top: 14px; } .pcold summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: #5b5675; }
+.nmgrid { align-items: end; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.6fr); gap: 4px 12px; }
+.nmgrid .field input { width: 100%; box-sizing: border-box; max-width: none; }
+.nmhint { margin: 0 0 8px; }
+@media (max-width: 640px) { .nmgrid { grid-template-columns: 1fr 1fr; } .nmfull { grid-column: 1 / -1; } }
 /* PCODECSS-END */
 </style>
 
@@ -2808,11 +2812,30 @@ function norm(d) {
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
   ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
+  d.full = typeof d.full === "string" ? d.full.slice(0, 60) : "";
   d.pc = typeof d.pc === "string" && /^[א-ת][0-9]{2}$/.test(d.pc) ? d.pc : "";
   d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
   d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   planNorm(d);
   return d;
+}
+/* names: p.name is the private one (first name and the first letter of the family name) used everywhere;
+   p.full, if given, is the full name, used only where the name is shown openly: certificates, code cards, worksheets */
+function pubName(p) { return (p && (p.full || p.name)) || ""; }
+function nmCompose(first, init, full) {
+  first = String(first || "").trim().replace(/\s+/g, " "); init = String(init || "").trim().replace(/[^א-תA-Za-z]/g, "").charAt(0); full = String(full || "").trim().replace(/\s+/g, " ");
+  if (!first && full) first = full.split(" ")[0];
+  if (!init && full && full.split(" ").length > 1 && first && full.indexOf(first + " ") === 0 && full.length > first.length + 1) init = full.split(" ").slice(-1)[0].charAt(0);
+  if (!first) return { name: "", full: full.slice(0, 60) };
+  var has = /\s\S\.?$/.test(first);
+  return { name: (init && !has ? first + " " + init + "." : first).slice(0, 40), full: full.slice(0, 60) };
+}
+function nmFields(px, p) {
+  p = p || {}; var parts = String(p.name || "").match(/^(.*?)(?:\s([א-תA-Za-z])\.?)?$/) || [], first = p.name ? parts[1] : "", init = p.name ? (parts[2] || "") : "";
+  return '<div class="nmgrid"><label class="field"><span>שם פרטי</span><input id="' + px + 'n" autocomplete="off" maxlength="30" placeholder="נועה" value="' + esc(first) + '"></label>' +
+    '<label class="field nmini"><span>אות ראשונה של שם המשפחה</span><input id="' + px + 'l" autocomplete="off" maxlength="2" placeholder="כ" value="' + esc(init) + '"></label>' +
+    '<label class="field nmfull"><span>שם מלא <small>(לא חובה: לתעודות, לכרטיסי קוד ולדפי עבודה)</small></span><input id="' + px + 'f" autocomplete="off" maxlength="60" placeholder="נועה כהן" value="' + esc(p.full || "") + '"></label></div>' +
+    '<p class="small nmhint">בכל מקום חסוי (דוחות, לוח המורה, הודעות ומיילים) מופיע רק השם הפרטי והאות הראשונה של שם המשפחה. השם המלא מופיע רק בתעודות, בכרטיסי הקוד ובדפי העבודה.</p>';
 }
 function newProfile(name, level) { return norm({ name: name, level: level, sec: SEC === "write" ? "write" : "read", created: Date.now(), set: Object.assign({}, (typeof CFG !== "undefined" && CFG.defs) || {}) }); }
 function cur() { return curId ? P[curId] : null; }
@@ -3337,7 +3360,7 @@ function renderPicker() {
   } else {
     h += '<p>עוד אין משתמשים בכניסה הזאת. אפשר ליצור את הראשון כאן.</p>';
   }
-  h += '</div><div class="card"><h2>משתמש חדש</h2><div class="field"><label for="nm">שם או כינוי <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה)</small></label><input id="nm" maxlength="24" autocomplete="off" placeholder="נועה כ."></div>' +
+  h += '</div><div class="card"><h2>משתמש חדש</h2>' + nmFields("nm", null) +
     '<div class="field"><span>דרגה להתחלה</span><div class="row">' + LEVELS.map(function (L) { return '<button class="chip" data-nl="' + L.n + '" aria-pressed="' + (V.newLvl === L.n) + '">' + L.n + ' · ' + L.name + '</button>'; }).join("") + '</div></div>' +
     '<p class="small">אפשר לשנות דרגה בכל שלב. אם לא בטוחים, מתחילים בדרגה 1.</p>' +
     '<div class="nav-row"><span class="sp"></span><button class="btn primary" id="mk">יצירת משתמש</button></div></div></div>';
@@ -3350,13 +3373,13 @@ function renderPicker() {
   Array.prototype.forEach.call($("main").querySelectorAll("[data-del-yes]"), function (b) { b.addEventListener("click", function () { removeProfile(b.getAttribute("data-del-yes")); V.confirm = null; renderPicker(); }); });
   Array.prototype.forEach.call($("main").querySelectorAll("[data-del-no]"), function (b) { b.addEventListener("click", function () { V.confirm = null; renderPicker(); }); });
   Array.prototype.forEach.call($("main").querySelectorAll("[data-nl]"), function (b) {
-    b.addEventListener("click", function () { V.newLvl = parseInt(b.getAttribute("data-nl"), 10); var keep = $("nm").value; renderPicker(); $("nm").value = keep; });
+    b.addEventListener("click", function () { V.newLvl = parseInt(b.getAttribute("data-nl"), 10); var keep = ["nmn", "nml", "nmf"].map(function (k) { return $(k).value; }); renderPicker(); ["nmn", "nml", "nmf"].forEach(function (k, i) { $(k).value = keep[i]; }); });
   });
   $("mk").addEventListener("click", function () {
-    var name = $("nm").value.trim();
-    if (!name) { $("nm").focus(); setBanner("כדי ליצור משתמש צריך להקליד שם או כינוי."); return; }
+    var nm = nmCompose($("nmn").value, $("nml").value, $("nmf").value), name = nm.name;
+    if (!name) { $("nmn").focus(); setBanner("כדי ליצור משתמש צריך להקליד שם פרטי."); return; }
     setBanner("");
-    var id = uid(); P[id] = newProfile(name, V.newLvl); curId = id; lsCur(id); persist(id);
+    var id = uid(); P[id] = newProfile(name, V.newLvl); P[id].full = nm.full; curId = id; lsCur(id); persist(id);
     go(W_ ? "wpick" : "library");
   });
 }
@@ -12174,7 +12197,7 @@ var WSPDFCSS = '.ua{color:#1b2f8a;font-weight:700;font-size:17px;white-space:pre
   'table.mt,table.gr{border-collapse:collapse;margin-top:4px}table.mt td{border:1px solid #b8b0d8;padding:5px 12px;font-size:16px}table.gr td{border:1px solid #b8b0d8;padding:6px 10px;font-size:19px;font-weight:700;text-align:center;min-width:92px}.rd{font-size:14px;color:#333;margin-top:6px}.x{color:#1e7b3a;font-size:13px;margin-top:3px}.plan{margin:0 0 4px;padding-right:18px;color:#555;font-size:13px}';
 function wsPdfBlocks(key, S0, A0) {
   var p = cur(), S = S0 || WS.sheet, C = WSC[S.cat], gi = 0, AB = "אבגדהוזחטיכלמנסעפצקרשת", out = [], F = !!A0;
-  out.push('<div class="pb pt"><h1>' + esc(C.n) + ': רמה ' + S.lv + ' · ' + WSLV[S.lv - 1] + (key ? ' · דף תשובות' : '') + '</h1><div class="sub">דף עבודה מספר ' + S.no + '</div><div class="meta"><span>שם: ' + (key || F ? esc(p.name) : '____________________') + '</span><span>כיתה: __________</span><span>תאריך: __________</span></div></div>');
+  out.push('<div class="pb pt"><h1>' + esc(C.n) + ': רמה ' + S.lv + ' · ' + WSLV[S.lv - 1] + (key ? ' · דף תשובות' : '') + '</h1><div class="sub">דף עבודה מספר ' + S.no + '</div><div class="meta"><span>שם: ' + (p ? esc(pubName(p)) : '____________________') + '</span><span>כיתה: __________</span><span>תאריך: __________</span></div></div>');
   S.secs.forEach(function (s, si) {
     var head = '<div class="sh">תרגיל ' + (si + 1) + ': ' + esc(s.h) + '</div><p class="ins">' + esc(s.items[0] && s.items[0].t === "read" && s.items[0].grid ? "קוראים בקול את כל המילים בטבלה, מימין לשמאל. המבוגר מודד את הזמן ומסמן את הטעויות. היעד: " + s.items[0].tg + " מילים בדקה." : s.ins) + '</p>';
     if (s.pre) { var tmp = document.createElement("div"); tmp.innerHTML = s.pre; var tb = tmp.querySelector("b"); head += '<div class="story">' + (tb ? '<b>' + esc(tb.textContent) + '</b>' : '') + Array.prototype.map.call(tmp.querySelectorAll("p"), function (q) { return '<p>' + esc(q.textContent) + '</p>'; }).join("") + '</div>'; out.push('<div class="pb">' + head + '</div>'); head = ""; }
@@ -12617,7 +12640,7 @@ function pcBind() {
   }); });
   if ($("pcprint")) $("pcprint").addEventListener("click", function () {
     var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id] && P[id].pc; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
-    var body = '<div class="cards">' + ids.map(function (id) { var p = P[id]; return '<div class="c"><div class="lg">' + slmLogo("full") + '</div><div class="n">' + esc(p.name) + '</div><div class="row"><span>הקוד שלי לכניסה</span><b class="me">' + esc(p.pc) + '</b></div></div>'; }).join("") + '</div>';
+    var body = '<div class="cards">' + ids.map(function (id) { var p = P[id]; return '<div class="c"><div class="lg">' + slmLogo("full") + '</div><div class="n">' + esc(pubName(p)) + '</div><div class="row"><span>הקוד שלי לכניסה</span><b class="me">' + esc(p.pc) + '</b></div></div>'; }).join("") + '</div>';
     prPrint('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>כרטיסי קוד</title><style>body{font-family:Arial,sans-serif;margin:10mm}.cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:2px dashed #8a4dff;border-radius:12px;padding:10px 14px;break-inside:avoid}.lg svg{height:38px;width:auto}.n{font-size:20px;font-weight:700;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:3px 0}.row b{font-size:22px;letter-spacing:2px}.me{color:#5b2fd6;font-size:30px}</style></head><body>' + body + '</body></html>', "כרטיסי קוד");
   });
 }
@@ -12723,7 +12746,7 @@ function tStu() {
   function av(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) + "%" : "—"; }
   var a = TD.add, h = '<section class="tiles tdtiles"><div class="tile"><span class="lab">תלמידים</span><b>' + ids.length + '</b><span class="sub">' + ids.filter(function (id) { return P[id].sec !== "write"; }).length + ' בקריאה · ' + ids.filter(function (id) { return P[id].sec === "write"; }).length + ' בכתיבה</span></div>' +
     '<div class="tile"><span class="lab">פעילים ב־30 יום</span><b>' + act + '</b><span class="sub">מתוך ' + ids.length + '</span></div><div class="tile"><span class="lab">הבנה בניסיון ראשון</span><b>' + av(fts) + '</b><span class="sub">ממוצע הכיתה</span></div><div class="tile"><span class="lab">דיוק בכתיבה</span><b>' + av(was) + '</b><span class="sub">ממוצע הכיתה</span></div></section>';
-  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate><label class="field"><span>שם התלמיד <small class="namehint">(רצוי: שם פרטי והאות הראשונה של שם המשפחה, למשל ״נועה כ.״)</small></span><input id="tdn" autocomplete="off" maxlength="40" placeholder="נועה כ."></label>' + orgFields("tda", a) +
+  h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate>' + nmFields("td", null) + orgFields("tda", a) +
     '<div class="row"><span>סולם</span><button type="button" class="chip" data-tds="read" aria-pressed="' + (a.sec === "read") + '">קריאה</button><button type="button" class="chip" data-tds="write" aria-pressed="' + (a.sec === "write") + '">כתיבה</button></div>' +
     '<div class="row"><span>דרגה</span>' + [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="chip" data-tdl="' + l + '" aria-pressed="' + (a.lv === l) + '">' + l + '</button>'; }).join("") + '</div>' +
     '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'הוספה</button></div><p class="small" id="tdmsg" role="status">' + esc(TD.msg) + '</p></form>' + (ISOWN ? '<p class="small">יש לך לומדים מגרסה קודמת של התוכנה? <button class="linkbtn" id="tdimp">ייבוא הלומדים לכיתה הזאת</button></p>' : '') + '</section>';
@@ -12739,10 +12762,10 @@ function tStu() {
   each("[data-tds]", function (b) { b.addEventListener("click", function () { TD.add.sec = b.getAttribute("data-tds"); each("[data-tds]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
   each("[data-tdl]", function (b) { b.addEventListener("click", function () { TD.add.lv = +b.getAttribute("data-tdl"); each("[data-tdl]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
   $("tdadd").addEventListener("submit", function (e) {
-    e.preventDefault(); var n = $("tdn").value.trim().replace(/\s+/g, " ");
-    if (!n) { $("tdmsg").textContent = "כותבים את שם התלמיד."; $("tdn").focus(); return; }
+    e.preventDefault(); var nm = nmCompose($("tdn").value, $("tdl").value, $("tdf").value), n = nm.name;
+    if (!n) { $("tdmsg").textContent = "כותבים את השם הפרטי של התלמיד."; $("tdn").focus(); return; }
     var og = orgRead("tda"); if (og.err) { $("tdmsg").textContent = og.err; return; }
-    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); P[id].pc = pcNew(pcUsed()); persist(id); paRebuild();
+    var id = uid(), keep = SEC; SEC = TD.add.sec; P[id] = newProfile(n, TD.add.lv); SEC = keep; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); P[id].full = nm.full; P[id].pc = pcNew(pcUsed()); persist(id); paRebuild();
     TD.msg = n + " נוסף לכיתה. הקוד האישי: " + P[id].pc + "."; tStu(); var i = $("tdn"); if (i) i.focus();
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
@@ -14676,7 +14699,7 @@ function wkRoute(p) {
 function certAdd(p, x) { p.certs = p.certs || []; p.certs.push({ id: uid(), t: Date.now(), x: x }); if (p.certs.length > 60) p.certs.splice(0, p.certs.length - 60); }
 function certHTML(p, c) {
   var b = '<div style="border:10px double #6E56F5;border-radius:24px;padding:40px 36px;text-align:center;min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:18px">' +
-    '<div>' + slmLogo("full") + '</div><h1 style="font-size:34pt;margin:0;color:#4a3fa0">תעודת הצטיינות</h1><p style="font-size:18pt;margin:0">מוענקת בשמחה ל</p><p style="font-size:30pt;font-weight:800;margin:0">' + esc(p.name) + '</p>' +
+    '<div>' + slmLogo("full") + '</div><h1 style="font-size:34pt;margin:0;color:#4a3fa0">תעודת הצטיינות</h1><p style="font-size:18pt;margin:0">מוענקת בשמחה ל</p><p style="font-size:30pt;font-weight:800;margin:0">' + esc(pubName(p)) + '</p>' +
     '<p style="font-size:18pt;margin:0">' + esc(c.x) + '</p><p style="font-size:14pt;margin:0">כל הכבוד על ההתמדה וההשקעה! ממשיכים לעלות בסולם.</p><p class="small">' + fmtD(c.t) + '</p></div>';
   return prDoc("תעודה " + p.name, b);
 }
@@ -15280,7 +15303,7 @@ function orgRows(ids, rowFn) {
 }
 function orgEditRow(id) {
   var p = P[id];
-  return '<tr class="orgedit"><td colspan="10"><form id="tde" class="tdadd" novalidate><label class="field"><span>שם התלמיד</span><input id="tde_n" maxlength="40" value="' + esc(p.name) + '"></label>' + orgFields("tde", p) +
+  return '<tr class="orgedit"><td colspan="10"><form id="tde" class="tdadd" novalidate>' + nmFields("tde_", p) + orgFields("tde", p) +
     '<div class="nav-row"><button class="btn primary" type="submit">שמירה</button><button class="btn quiet" type="button" id="tde_x">ביטול</button></div><p class="small" id="tde_m" role="status"></p></form></td></tr>';
 }
 function orgBind() {
@@ -15293,9 +15316,9 @@ function orgBind() {
   $("tde_x").addEventListener("click", function () { TD.edit = null; tStu(); });
   f.addEventListener("submit", function (e) {
     e.preventDefault(); var id = TD.edit, p = P[id]; if (!p) return;
-    var n = $("tde_n").value.trim().replace(/\s+/g, " "); if (!n) { $("tde_m").textContent = "כותבים את שם התלמיד."; return; }
+    var nm = nmCompose($("tde_n").value, $("tde_l").value, $("tde_f").value), n = nm.name; if (!n) { $("tde_m").textContent = "כותבים את השם הפרטי של התלמיד."; return; }
     var og = orgRead("tde"); if (og.err) { $("tde_m").textContent = og.err; return; }
-    p.name = n.slice(0, 40); Object.assign(p, og.v); persist(id); paRebuild(); TD.edit = null; TD.msg = "הפרטים של " + p.name + " נשמרו."; tStu();
+    p.name = n.slice(0, 40); p.full = nm.full; Object.assign(p, og.v); persist(id); paRebuild(); TD.edit = null; TD.msg = "הפרטים של " + p.name + " נשמרו."; tStu();
   });
 }
 
@@ -16081,7 +16104,7 @@ function mtsPdfMake(it, a) {
 function mtAnsPdfMake(p, it, a) {
   var qs = mtQs(it), titled = mtTitled(it), host = document.createElement("div");
   host.className = "wspdf-host"; host.setAttribute("aria-hidden", "true");
-  host.innerHTML = '<style>' + WSPDFCSS + '</style><div class="wspg"><div class="wspg-b"><div class="pb pt"><h1>' + esc(it.t || "מעלות התורה") + '</h1><div class="sub">' + esc(mtDafTxt(it)) + '</div><div class="meta"><span>שם: ' + esc(p.name) + '</span><span>' + fmtD(a.t || Date.now()) + '</span></div></div>' +
+  host.innerHTML = '<style>' + WSPDFCSS + '</style><div class="wspg"><div class="wspg-b"><div class="pb pt"><h1>' + esc(it.t || "מעלות התורה") + '</h1><div class="sub">' + esc(mtDafTxt(it)) + '</div><div class="meta"><span>שם: ' + esc(pubName(p)) + '</span><span>' + fmtD(a.t || Date.now()) + '</span></div></div>' +
     qs.map(function (q, k) { return '<div class="pb"><div class="it"><span class="num">' + (k + 1) + '</span><div class="ib">' + (titled ? '<div class="q">' + esc(q) + '</div>' : '') + '<div class="ua">' + ((a.a || [])[k] ? esc(a.a[k]).replace(/\n/g, "<br>") : "—") + '</div></div></div></div>'; }).join("") + '</div></div>';
   document.body.appendChild(host);
   return wsLoadH2C().then(function () { return window.html2canvas(host.querySelector(".wspg"), { scale: 2, backgroundColor: "#ffffff", logging: false }); }).then(function (cv) {
