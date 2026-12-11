@@ -2389,6 +2389,23 @@ input, select, textarea { border-radius: 12px; }
 .garcl { margin: 4px 2px 8px; font-weight: 700; color: #5b5675; }
 .gdom .gcards.big + .gcards { margin-top: 14px; }
 /* PLORGCSS-END */
+/* RDXCSS-BEGIN */
+#passage .karw.rdx-done { background: rgba(18,176,161,.13); border-radius: 4px; }
+#passage .karw.rdx-miss { text-decoration: underline wavy #d97706; text-underline-offset: 4px; }
+#passage .karw.rdx-cur { background: #ffe066; box-shadow: 0 0 0 3px #ffe066, 0 0 0 5px #b45309; border-radius: 5px; color: #1b1850; }
+.rdxcd { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(20,18,50,.55); backdrop-filter: blur(2px); }
+.rdxcdin { background: #fff; border-radius: 24px; padding: 26px 34px; text-align: center; max-width: min(92vw, 460px); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.rdxcdt { font-size: 1.15rem; margin: 0 0 8px; }
+.rdxnum { font: 800 clamp(5rem, 20vw, 8rem)/1.1 Rubik, Arial, sans-serif; color: #3730a3; min-height: 1.2em; }
+.rdxnum.go { color: #12a46b; font-size: clamp(3.4rem, 14vw, 5.5rem); }
+.rdxnum.pop { animation: rdxpop .9s ease-out; }
+@keyframes rdxpop { 0% { transform: scale(.55); opacity: .2; } 30% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rdxnum.pop { animation: none; } #passage .karw.rdx-cur { transition: none; } }
+.rdxcds { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rdxmanw { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #d9d6f3; }
+.rdxbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; position: sticky; bottom: 8px; background: #fff; padding: 8px; border-radius: 14px; box-shadow: 0 6px 18px rgba(27,24,80,.15); z-index: 5; }
+.rdxnext { min-width: 10em; } .rdxst { font-size: 1.05rem; }
+/* RDXCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -2616,6 +2633,7 @@ function norm(d) {
   d.custom.forEach(regCustom);
   d.set = Object.assign({}, DEF_SET, d.set || {});
   ["inst", "cls", "tch", "tmail"].forEach(function (k) { d[k] = typeof d[k] === "string" ? d[k].trim().slice(0, k === "tmail" ? 120 : 60) : ""; });
+  d.pace = Array.isArray(d.pace) ? d.pace.filter(function (x) { return x && x.wpm > 0; }).slice(-200) : [];
   d.full = typeof d.full === "string" ? d.full.slice(0, 60) : "";
   d.pc = typeof d.pc === "string" && /^[א-ת][0-9]{2}$/.test(d.pc) ? d.pc : "";
   d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
@@ -3659,27 +3677,32 @@ function micInit() {
   if (MIC_INIT || !DICT) return; MIC_INIT = true;
   DICT.onPartial(function (e) {
     if (WSM.on) { wsMicEv("p", e); return; }
-    if (RD.st === "listening" || RD.st === "finishing") { RD.partial = e.text || ""; if (!RD.tFirst && RD.partial.trim()) RD.tFirst = Date.now(); micLive(); liveStats(); }
+    if (RDX.cd) { RDX.pre = wtok(e.text || ""); return; }
+    if (RD.st === "listening" || RD.st === "finishing") { var pt = rdxDropPre(wtok(e.text || ""), false); RD.partial = pt.join(" "); if (!RD.tFirst && RD.partial.trim()) RD.tFirst = Date.now(); micLive(); liveStats(); rdxLive(); }
   });
   DICT.onFinal(function (e) {
     if (WSM.on) { wsMicEv("f", e); return; }
+    if (RDX.cd) { RDX.pre = null; return; }
     if (micActive()) {
-      var tx = (e.text || "").trim();
+      var tx = rdxDropPre(wtok((e.text || "").trim()), true).join(" ");
       if (tx) { RD.text += (RD.text ? " " : "") + tx; if (!RD.tFirst) RD.tFirst = Date.now(); RD.segs.push({ t: Date.now(), w: wtok(tx).length }); }
-      RD.partial = ""; micLive(); liveStats();
+      RD.partial = ""; micLive(); liveStats(); rdxLive();
     }
   });
   DICT.onState(function (e) {
     if (WSM.on) { wsMicEv("s", e); return; }
     if (e.state === "listening") {
-      if (RD.st === "starting" || RD.st === "listening") { RD.st = "listening"; if (!RD.t0) RD.t0 = Date.now(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }
+      if (RD.st === "starting") {
+        RD.st = "listening"; RDX.words = rdxWords(RD.scope); RDX.tW = {}; RDX.pre = null; rdxClear();
+        rdxCountdown(function () { RD.t0 = Date.now(); RD.text = ""; RD.partial = ""; RD.segs = []; RD.tFirst = 0; rdxPaint(0); micUi(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }, function () { micStop(); });
+      } else if (RD.st === "listening" && !RD.t0 && !RDX.cd) { RD.t0 = Date.now(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }
     } else if (e.state === "finishing") { if (micActive()) { RD.st = "finishing"; RD.t1 = RD.t1 || Date.now(); } }
     else if (e.state === "idle") { if (micActive()) micFinish(e.reason); }
     micUi();
   });
 }
 function micStart(scope) {
-  if (!DICT || micActive()) return;
+  if (!DICT || micActive() || RDX.man) return;
   stopSpeech(); micTickStop();
   RD = micBlank(); RD.st = "starting"; RD.scope = scope; RD.sid = G.sid;
   micUi();
@@ -3703,6 +3726,8 @@ function micFinish(reason) {
   var sents = RD.scope >= 0 ? [st.s[RD.scope]] : st.s;
   RD.res = analyzeReading(sents, heard, (RD.t1 - (RD.tFirst || RD.t0)) / 1000);
   var r = RD.res, p = cur();
+  try { var kk = r.st.map(function (t) { return t.k; }), pc = rdxPace(kk); if (pc) { r.wpm = pc.wpm; r.wcpm = pc.wcpm; r.exact = true; } } catch (e) {}
+  rdxCountStop(); RDX.words = null; rdxClear();
   r.sentN = sents.length; r.segs = RD.segs.slice(); r.prev = null;
   if (p) {
     var prevs = (p.aloud || []).filter(function (x) { return x.n >= 5; }).slice(-5);
@@ -3710,7 +3735,7 @@ function micFinish(reason) {
   }
   if (p && !r.empty && r.covered >= 3) {
     p.aloud = p.aloud || [];
-    p.aloud.push({ t: Date.now(), s: st.id, sc: RD.scope, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null });
+    p.aloud.push({ t: Date.now(), s: st.id, sc: RD.scope, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null, wc: r.wcpm || null });
     if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300);
     persist(curId);
   }
@@ -3720,6 +3745,7 @@ function micFinish(reason) {
 function paceNow() {
   var w = wtok((RD.text + " " + RD.partial).trim()).length;
   var secs = RD.tFirst ? (Date.now() - RD.tFirst) / 1000 : 0;
+  var px = RDX.tW && Object.keys(RDX.tW).length >= 5 ? rdxPace(null) : null; if (px) return { w: w, secs: px.secs, wpm: px.wpm, total: RD.t0 ? (Date.now() - RD.t0) / 1000 : 0 };
   return { w: w, secs: secs, wpm: (w >= 3 && secs >= 3) ? Math.round(w / (secs / 60)) : null, total: RD.t0 ? (Date.now() - RD.t0) / 1000 : 0 };
 }
 function fmtClock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
@@ -3880,7 +3906,7 @@ function micResultHTML(st) {
   if (r.empty) return '<div class="fb">לא נשמע מספיק כדי לתת משוב. כדאי לקרוא בקול ברור, קרוב למיקרופון, ובמקום שקט, ולנסות שוב.</div>';
   var as = assessReading(r);
   var h = '<div class="tiles"><div class="tile"><span class="lab">דיוק הקריאה</span><b>' + pct(r.acc) + '</b><span class="sub">' + r.g + ' מילים נכונות מתוך ' + r.covered + '</span></div>' +
-    '<div class="tile"><span class="lab">קצב (בקירוב)</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה</span></div>' +
+    '<div class="tile"><span class="lab">' + (r.exact ? 'קצב הקריאה' : 'קצב (בקירוב)') + '</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.wcpm ? ' · ' + r.wcpm + ' נכונות בדקה' : '') + '</span></div>' +
     '<div class="tile"><span class="lab">זמן הקלטה</span><b>' + r.secs + '</b><span class="sub">שניות</span></div></div>';
   h += '<div class="assess"><h3>חוות דעת כללית על הקריאה</h3><p>' + esc(as.overall) + '</p>' + (as.trend ? '<p class="small">' + esc(as.trend) + '</p>' : "") + '<div class="dims">' +
     as.dims.map(function (d) { return '<div class="dim"><b>' + esc(d.n) + '</b><span class="lvl lv-' + d.lv + '">' + LVT[d.lv] + '</span><span class="small">' + esc(d.t) + '</span></div>'; }).join("") + '</div></div>';
@@ -3913,7 +3939,8 @@ function micHTML() {
     '<p class="small" id="michelp">קוראים בקול את הקטע, או משפט אחד בלחיצה על "קרא אני" ליד המשפט, ומקבלים חוות דעת על דיוק, קצב, צורת הקריאה ומילים לחיזוק. כדאי לקרוא ברור ובקצב נוח, במקום שקט.</p>' +
     '<div class="nav-row"><button class="btn primary lg" id="micgo"></button><button class="btn lg" id="micstop" hidden>' + IC.stop + 'סיום וקבלת משוב</button><span class="small" id="micst" role="status"></span></div>' +
     '<div class="pace" id="micpacebox" hidden><div class="pacetop"><b class="paceval">…</b><span>מילים בדקה</span><span class="paceband" id="paceband"></span></div><div class="meter" aria-hidden="true"><i id="pacemeter"></i></div><span class="small" id="paceinfo"></span></div>' +
-    '<div class="live" id="miclive" hidden></div><div id="micres"></div></section>';
+    '<div class="live" id="miclive" hidden></div><div id="micres"></div>' +
+    '<div class="rdxmanw"><button class="btn" type="button" id="rdxmango">👆 קריאה עם הדגשה ידנית</button><span class="small"> מזיזים את ההדגשה מילה אחרי מילה, והקצב נמדד. בלי מיקרופון.</span><div id="rdxman"></div></div></section>';
 }
 function micDockHTML() {
   return '<div class="dockspace" id="dockspace" aria-hidden="true" hidden></div><div class="micdock" id="micdock" hidden><button class="dockbtn" id="dockgo"></button><span class="dockpace" id="dockpace" hidden><b class="paceval">…</b> מילים בדקה</span></div>';
@@ -3938,8 +3965,9 @@ function micUi() {
   var box = $("micpanel"); if (!box) return;
   dockUi();
   var go = $("micgo"), stp = $("micstop"), stt = $("micst"), live = $("miclive"), rb = $("micres"), sc = $("micscope"), pb = $("micpacebox");
-  var on = !!DICT;
-  each("[data-mic]", function (b) { b.hidden = !on; b.disabled = micActive(); });
+  var on = !!DICT, mb = $("rdxmango");
+  if (mb) mb.disabled = micActive() || !!RDX.man;
+  each("[data-mic]", function (b) { b.hidden = !on; b.disabled = micActive() || !!RDX.man; });
   if (!on) {
     go.disabled = true; go.innerHTML = IC.mic + "התחלת הקלטה"; stp.hidden = true; live.hidden = true; pb.hidden = true; rb.innerHTML = "";
     stt.textContent = "הקלטה אינה זמינה בתצוגה הזאת. היא פועלת בדפדפן כרום או אדג׳ במחשב, או באפליקציית שולחן העבודה, למי שיש לו הרשאה בדף.";
@@ -3954,7 +3982,8 @@ function micUi() {
   var rec = RD.st === "listening" || RD.st === "finishing";
   live.hidden = !rec; pb.hidden = !rec;
   if (rec) { micLive(); liveStats(); }
-  if (RD.st === "listening") stt.innerHTML = '<span class="rec"></span>מאזין. קרא בקול, ובסוף לחץ "סיום".';
+  if (RD.st === "listening" && (RDX.cd || !RD.t0)) stt.textContent = "מתכוננים… מתחילים לקרוא כשמופיע \"קראו!\".";
+  else if (RD.st === "listening") stt.innerHTML = '<span class="rec"></span>מאזין. קרא בקול, ובסוף לחץ "סיום". המילה שקוראים עכשיו מודגשת בקטע.';
   else if (RD.st === "finishing") stt.textContent = "מעבד את מה שנשמע…";
   else if (RD.err) stt.textContent = RD.err;
   else stt.textContent = "";
@@ -3969,12 +3998,173 @@ function micUi() {
 }
 function micBind() {
   if (!$("micgo")) return;
+  RDX.man = null; RDX.words = null; rdxCountStop();
+  if ($("rdxmango")) $("rdxmango").addEventListener("click", rdxManStart);
   $("micgo").addEventListener("click", function () { micStart(-1); });
   $("micstop").addEventListener("click", micStop);
   if ($("dockgo")) $("dockgo").addEventListener("click", function () { if (RD.st === "listening") micStop(); else micStart(-1); });
   each("[data-mic]", function (b) { b.addEventListener("click", function () { micStart(parseInt(b.getAttribute("data-mic"), 10)); }); });
   micUi();
 }
+
+/* ===== RDX-BEGIN =====
+   Reading aloud, made exact: a countdown before the recording (the reader knows when to start), the word being
+   read lit up live on the text, and the pace measured from the moment each word was heard. A manual mode moves
+   the highlight word by word (key, tap or button), for focus, and counts the pace as well. */
+var RDX = { cd: null, man: null, words: null, tW: {}, last: 0, cur: -1, pre: null };
+/* words said before "read!" are left out, but only when the recognizer repeats exactly those words */
+function rdxDropPre(t, fin) {
+  var P0 = RDX.pre; if (!P0 || !P0.length) return t;
+  var same = t.length >= P0.length && P0.every(function (w, i) { return nrm(w) === nrm(t[i]); });
+  if (fin || !same) RDX.pre = fin ? null : (same ? P0 : null);
+  return same ? t.slice(P0.length) : t;
+}
+/* the words of the passage as they appear on the page: one entry per word, with its place on the page */
+function rdxWords(scope) {
+  var st = STORY[RD.sid || G.sid]; if (st) karPrep(st);
+  var out = [];
+  each("#passage .s", function (s, si) {
+    if (scope >= 0 && si !== scope) return;
+    Array.prototype.forEach.call(s.querySelectorAll(".karw"), function (sp) { wtok(sp.textContent).forEach(function (w) { out.push({ w: w, n: nrm(w), el: sp, si: si }); }); });
+  });
+  return out;
+}
+function rdxClear() { each("#passage .karw", function (e) { e.classList.remove("rdx-cur", "rdx-done", "rdx-miss"); }); }
+function rdxPaint(pos, kinds) {
+  var W = RDX.words; if (!W) return;
+  var cur = W[pos] ? W[pos].el : null, prev = W[RDX.cur] ? W[RDX.cur].el : null;
+  W.forEach(function (x, i) { x.el.classList.toggle("rdx-done", i < pos); x.el.classList.toggle("rdx-miss", !!(i < pos && kinds && kinds[i] === "x")); x.el.classList.remove("rdx-cur"); });
+  if (cur) { cur.classList.add("rdx-cur"); cur.classList.remove("rdx-done", "rdx-miss"); if (cur !== prev) { try { cur.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } catch (e) {} } }
+  RDX.cur = pos;
+}
+/* follow the reader: align what was heard with the written words (the reader may still be in the middle) */
+function rdxAlign(H) {
+  var W = RDX.words, n = W.length, m = H.length, i, j; if (!n) return { pos: 0, k: [] };
+  var Hn = H.map(nrm), dp = [new Float32Array(m + 1)], bk = [new Uint8Array(m + 1)];
+  for (j = 1; j <= m; j++) { dp[0][j] = j * 0.6; bk[0][j] = 3; }
+  for (i = 1; i <= n; i++) {
+    dp.push(new Float32Array(m + 1)); bk.push(new Uint8Array(m + 1)); dp[i][0] = i; bk[i][0] = 2;
+    for (j = 1; j <= m; j++) {
+      var c1 = dp[i - 1][j - 1] + wcost(W[i - 1].n, Hn[j - 1]), c2 = dp[i - 1][j] + 1, c3 = dp[i][j - 1] + 0.6;
+      if (c1 <= c2 && c1 <= c3) { dp[i][j] = c1; bk[i][j] = 1; } else if (c2 <= c3) { dp[i][j] = c2; bk[i][j] = 2; } else { dp[i][j] = c3; bk[i][j] = 3; }
+    }
+  }
+  var bi = 0, bv = Infinity; for (i = 0; i <= n; i++) if (dp[i][m] < bv - 1e-6) { bv = dp[i][m]; bi = i; }
+  var k = new Array(bi); i = bi; j = m;
+  while (i > 0 || j > 0) { var b = bk[i][j]; if (b === 1) { var c = wcost(W[i - 1].n, Hn[j - 1]); k[i - 1] = c < 0.2 ? "g" : (c < 0.9 ? "a" : "x"); i--; j--; } else if (b === 2) { k[i - 1] = "x"; i--; } else j--; }
+  return { pos: bi, k: k };
+}
+function rdxHeard() {
+  var t = wtok((RD.text + " " + RD.partial).trim());
+  return t;
+}
+function rdxLive() {
+  if (!RDX.words || RD.st !== "listening" || RDX.cd) return;
+  var now = Date.now(); if (now - RDX.last < 120) { clearTimeout(RDX.lt); RDX.lt = setTimeout(rdxLive, 130); return; } RDX.last = now;
+  var a = rdxAlign(rdxHeard());
+  for (var i = 0; i < a.pos; i++) if ((a.k[i] === "g" || a.k[i] === "a") && !RDX.tW[i]) RDX.tW[i] = now;
+  rdxPaint(a.pos, a.k);
+}
+/* the pace from the moments the words were heard: from the first word heard to the last one */
+function rdxPace(kinds) {
+  var idx = Object.keys(RDX.tW).map(Number).filter(function (i) { return !kinds || kinds[i] === "g" || kinds[i] === "a"; }).sort(function (a, b) { return a - b; });
+  if (idx.length < 5) return null;
+  var a = idx[0], b = idx[idx.length - 1], t0 = RDX.tW[a], t1 = RDX.tW[b];
+  for (var q = 1; q < idx.length; q++) t1 = Math.max(t1, RDX.tW[idx[q]]);
+  var secs = (t1 - t0) / 1000; if (secs < 3 || b - a < 4) return null;
+  var span = b - a, ok = 0; for (var i = a; i <= b; i++) if (kinds && kinds[i] === "g") ok++;
+  return { wpm: Math.round(span / (secs / 60)), wcpm: kinds ? Math.round(ok * (span / (b - a + 1)) / (secs / 60)) : null, secs: secs + secs / span, words: b - a + 1 };
+}
+/* the countdown: 3, 2, 1, read! (with a soft tone; Escape stops) */
+function rdxTone(f, ms) { try { var A = RDX.ac || (RDX.ac = new (window.AudioContext || window.webkitAudioContext)()), o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; o.type = "sine"; g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.exponentialRampToValueAtTime(0.18, A.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + ms / 1000); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + ms / 1000 + 0.05); } catch (e) {} }
+function rdxCountdown(go, cancel) {
+  rdxCountStop();
+  var ov = document.createElement("div"); ov.className = "rdxcd"; ov.setAttribute("role", "alertdialog"); ov.setAttribute("aria-live", "assertive"); ov.setAttribute("aria-label", "ספירה לאחור לפני הקריאה");
+  ov.innerHTML = '<div class="rdxcdin"><p class="rdxcdt">מתכוננים לקרוא. מתחילים כשמופיע <b>קראו!</b></p><div class="rdxnum" aria-hidden="true"></div><p class="rdxcds" role="status"></p><button class="btn quiet" type="button">ביטול</button></div>';
+  document.body.appendChild(ov);
+  var num = ov.querySelector(".rdxnum"), say = ov.querySelector(".rdxcds"), n = 3;
+  RDX.cd = { ov: ov, t: null };
+  function stop(why) { rdxCountStop(); if (why && cancel) cancel(); }
+  ov.querySelector("button").addEventListener("click", function () { stop(true); });
+  RDX.cd.key = function (e) { if (e.key === "Escape") { e.preventDefault(); stop(true); } }; document.addEventListener("keydown", RDX.cd.key, true);
+  ov.querySelector("button").focus();
+  (function tick() {
+    if (!RDX.cd) return;
+    if (n > 0) { num.textContent = n; num.className = "rdxnum pop"; void num.offsetWidth; say.textContent = String(n); rdxTone(520, 160); n--; RDX.cd.t = setTimeout(tick, 1000); return; }
+    num.textContent = "קראו!"; num.className = "rdxnum go pop"; say.textContent = "קראו עכשיו"; rdxTone(880, 320);
+    RDX.cd.t = setTimeout(function () { rdxCountStop(); go(); }, 650);
+  })();
+}
+function rdxCountStop() { if (!RDX.cd) return; clearTimeout(RDX.cd.t); if (RDX.cd.key) document.removeEventListener("keydown", RDX.cd.key, true); if (RDX.cd.ov) RDX.cd.ov.remove(); RDX.cd = null; }
+
+/* ---- the manual mode: the reader moves the light word by word, and the pace is counted ---- */
+function rdxManStart() {
+  if (micActive() || RDX.man) return;
+  stopSpeech(); RD.res = null; RDX.words = rdxWords(-1); RDX.tW = {}; rdxClear();
+  if (!RDX.words.length) return;
+  RDX.man = { pos: 0, t0: 0, tl: 0, steps: 0, done: false };
+  rdxManUi();
+  rdxCountdown(function () {
+    RDX.man.t0 = Date.now(); rdxPaint(0); rdxManUi();
+    document.addEventListener("keydown", rdxManKey, true);
+    $("passage").addEventListener("click", rdxManClick, true);
+  }, function () { RDX.man = null; rdxClear(); rdxManUi(); });
+}
+function rdxManMove(to) {
+  var M = RDX.man; if (!M || !M.t0) return;
+  to = Math.max(0, Math.min(RDX.words.length, to));
+  if (to > M.pos) { M.tl = Date.now(); for (var i = M.pos; i < to; i++) RDX.tW[i] = M.tl; }
+  M.pos = to; rdxPaint(to); rdxManUi();
+  if (to >= RDX.words.length) rdxManEnd();
+}
+function rdxManKey(e) {
+  if (!RDX.man || !RDX.man.t0) return;
+  var t = e.target; if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+  if (e.key === " " || e.key === "ArrowLeft" || e.key === "Enter") { if (t && t.tagName === "BUTTON" && e.key !== "ArrowLeft") return; e.preventDefault(); rdxManMove(RDX.man.pos + 1); }
+  else if (e.key === "ArrowRight" || e.key === "Backspace") { e.preventDefault(); rdxManMove(RDX.man.pos - 1); }
+  else if (e.key === "Escape") { e.preventDefault(); rdxManEnd(); }
+}
+function rdxManClick(e) {
+  var sp = e.target.closest && e.target.closest(".karw"); if (!sp || !RDX.man) return;
+  e.preventDefault(); e.stopPropagation();
+  var i = -1; RDX.words.forEach(function (x, k) { if (i < 0 && x.el === sp) i = k; });
+  if (i >= 0) rdxManMove(i + 1);
+}
+function rdxManEnd() {
+  var M = RDX.man; if (!M) return;
+  document.removeEventListener("keydown", rdxManKey, true); var ps = $("passage"); if (ps) ps.removeEventListener("click", rdxManClick, true);
+  var words = M.pos, secs = M.t0 && M.tl ? (M.tl - M.t0) / 1000 : 0, p = cur();
+  M.done = true; M.res = { words: words, secs: Math.round(secs), wpm: words >= 5 && secs >= 3 ? Math.round(words / (secs / 60)) : null, n: RDX.words.length };
+  if (p && M.res.wpm) {
+    var prev = (p.pace || []).slice(-5).filter(function (x) { return x.wpm; });
+    M.res.prev = prev.length ? Math.round(prev.reduce(function (s, x) { return s + x.wpm; }, 0) / prev.length) : null;
+    p.pace = Array.isArray(p.pace) ? p.pace : []; p.pace.push({ t: Date.now(), s: G.sid, n: words, secs: M.res.secs, wpm: M.res.wpm }); if (p.pace.length > 200) p.pace.splice(0, p.pace.length - 200); persist(curId);
+  }
+  rdxManUi();
+}
+function rdxManUi() {
+  var box = $("rdxman"); if (!box) return;
+  var M = RDX.man, b = $("rdxmango");
+  if (!M) { box.innerHTML = ""; if (b) { b.hidden = false; b.disabled = micActive(); } return; }
+  if (b) b.hidden = true;
+  if (M.done) {
+    var r = M.res;
+    box.innerHTML = '<div class="tiles"><div class="tile"><span class="lab">קצב הקריאה</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.prev ? ' · קודם: ' + r.prev : '') + '</span></div><div class="tile"><span class="lab">מילים שנקראו</span><b>' + r.words + '</b><span class="sub">מתוך ' + r.n + '</span></div><div class="tile"><span class="lab">זמן</span><b>' + fmtClock(r.secs) + '</b><span class="sub">דקות</span></div></div>' +
+      (r.wpm ? '<p class="small">' + paceBand(r.wpm) + '. הקצב נמדד מהרגע שהופיע "קראו!" ועד המילה האחרונה שסומנה.</p>' : '<p class="small">קראו מעט מדי מילים כדי למדוד קצב.</p>') +
+      '<div class="nav-row"><button class="btn primary" type="button" id="rdxagain">קריאה חוזרת עם הדגשה</button><button class="btn quiet" type="button" id="rdxclose">סגירה</button></div>';
+    $("rdxagain").addEventListener("click", function () { RDX.man = null; rdxClear(); rdxManStart(); });
+    $("rdxclose").addEventListener("click", function () { RDX.man = null; rdxClear(); rdxManUi(); });
+    return;
+  }
+  var secs = M.t0 ? (Date.now() - M.t0) / 1000 : 0, wpm = M.pos >= 3 && M.tl ? Math.round(M.pos / ((M.tl - M.t0) / 60000)) : null;
+  box.innerHTML = '<div class="rdxbar"><button class="btn primary lg rdxnext" type="button" id="rdxnext"' + (M.t0 ? '' : ' disabled') + '>המילה הבאה ←</button><button class="btn" type="button" id="rdxback"' + (M.t0 ? '' : ' disabled') + '>→ חזרה</button><button class="btn" type="button" id="rdxend"' + (M.t0 ? '' : ' disabled') + '>' + IC.stop + 'סיום</button>' +
+    '<span class="rdxst" role="status">' + M.pos + ' / ' + RDX.words.length + ' מילים' + (wpm ? ' · <b>' + wpm + '</b> מילים בדקה' : '') + '</span></div>' +
+    '<p class="small">מעבירים את ההדגשה אחרי כל מילה: רווח, Enter או חץ שמאלה, לחיצה על "המילה הבאה" או לחיצה על המילה בקטע. חץ ימינה מחזיר מילה אחת.</p>';
+  $("rdxnext").addEventListener("click", function () { rdxManMove(M.pos + 1); var n = $("rdxnext"); if (n) n.focus(); });
+  $("rdxback").addEventListener("click", function () { rdxManMove(M.pos - 1); var n = $("rdxback"); if (n) n.focus(); });
+  $("rdxend").addEventListener("click", rdxManEnd);
+}
+/* ===== RDX-END ===== */
 
 /* ---------- statistics and report ---------- */
 function radarSVG(planes, pplanes) {
