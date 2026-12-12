@@ -2449,6 +2449,69 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 560px) { .tfzside { max-width: none; } .tfzbox { padding: 4px; } .tfzsvg { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); } }
 @media (prefers-reduced-motion: reduce) { .tfzc.hint { animation: none; background: #ffe36b; color: #222; } }
 /* TFZCSS-END */
+/* ERCSS-BEGIN */
+.er { padding: 0; overflow: hidden; gap: 0; background: #120c24; border: 0; }
+.erscene { display: block; width: 100%; height: auto; }
+.erscene.mini { max-height: min(240px, 34vh); margin-inline: auto; }
+.ercard.top { border-radius: 0 0 22px 22px; margin: 0 0 -4px; position: relative; z-index: 1; }
+.erobj.act { cursor: pointer; }
+.erobj.act:hover > *:nth-child(2), .erobj.act:focus > *:nth-child(2) { filter: brightness(1.2) drop-shadow(0 0 6px #fff8c8); }
+.erobj.act:focus { outline: none; } .erobj.act:focus-visible rect:first-child { stroke: #fff; stroke-width: 3; stroke-dasharray: 4 3; }
+.erobj.shake { animation: ershk .35s; }
+@keyframes ershk { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.erobj { transform-box: fill-box; }
+.erlock .ersh { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.erlock.open .ersh { transform: translate(8px, -8px) rotate(25deg); }
+.erlock.now { animation: erpulse 1.6s ease-in-out infinite; }
+@keyframes erpulse { 50% { filter: drop-shadow(0 0 8px #ffd86b); } }
+.erdoor { transform-origin: 308px 200px; transition: transform 1.4s cubic-bezier(.5, 0, .3, 1); }
+.erdoor.open { transform: perspective(600px) scaleX(.18) skewY(-14deg); }
+.erflame { transform-origin: center bottom; transform-box: fill-box; animation: erfl 1.2s ease-in-out infinite alternate; }
+@keyframes erfl { to { transform: scale(.85, 1.15) rotate(4deg); } }
+.erglow { animation: erglw 2s ease-in-out infinite alternate; } @keyframes erglw { to { opacity: .08; } }
+.erbub { animation: erbb 2.2s ease-in infinite; } .erbub.b2 { animation-delay: .7s; } .erbub.b3 { animation-delay: 1.3s; }
+@keyframes erbb { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-50px); opacity: 0; } }
+.erwave { animation: erwv 3s ease-in-out infinite alternate; } @keyframes erwv { to { transform: translate(-12px, 6px); } }
+.ertw { animation: ertwk 1.8s ease-in-out infinite alternate; } .ertw.t1 { animation-delay: .6s; } .ertw.t2 { animation-delay: 1.2s; } @keyframes ertwk { to { opacity: .2; } }
+.erinv { display: flex; gap: 8px; justify-content: center; padding: 10px; background: linear-gradient(180deg, #1d1438, #120c24); }
+.erinvc { display: grid; place-items: center; min-width: 4.2em; padding: 4px 8px; border-radius: 12px; border: 2px dashed #5a4a8a; color: #b8aee0; }
+.erinvc small { font-size: .75rem; } .erinvc b { font-size: 1.5rem; font-family: var(--font-head); }
+.erinvc.ok { border-style: solid; border-color: #22c06a; background: #12341f; color: #c8ffd8; animation: erpop .5s; }
+@keyframes erpop { 50% { transform: scale(1.15); } }
+.ercard { background: var(--surface); color: var(--ink); padding: 18px; display: grid; gap: 12px; border-radius: 22px 22px 0 0; margin-top: -4px; }
+.erhead { display: flex; gap: 10px; align-items: center; } .erhead b { font-size: 1.25rem; font-family: var(--font-head); }
+.ertag { padding: 2px 10px; border-radius: 99px; background: #efe9ff; color: #4a2fb0; font-size: .9rem; font-weight: 700; }
+.erstory h3 { margin: 0; font-size: 1.5rem; } .erstory p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.ernote { background: #fff6d8; color: #3a2a10; border-radius: 6px; padding: 16px 20px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); transform: rotate(-.8deg); border-top: 14px solid #f2dfa0; font-size: 1.3rem; line-height: 1.7; }
+.ernote p { margin: 0; }
+.ersign { background: linear-gradient(180deg, #3a2a10, #2a1d0a); color: #ffe9b0; border: 4px solid #c8963e; border-radius: 12px; padding: 14px 18px; font-size: 1.45rem; line-height: 1.8; text-align: center; font-family: var(--font-head); }
+.erw { padding: 0 2px; border-radius: 6px; transition: background .2s, color .2s; } .erw.hit { background: #22c06a; color: #fff; }
+.erscroll { background: linear-gradient(90deg, #e8d3a0, #fbefcf 8%, #fbefcf 92%, #e8d3a0); color: #3a2a10; padding: 16px 22px; border-radius: 10px; font-size: 1.2rem; line-height: 1.8; }
+.erscroll h4 { margin: 0 0 4px; }
+.eropts { display: grid; gap: 8px; } .eropt { justify-content: flex-start; text-align: start; font-size: 1.15rem; min-height: 48px; }
+.eropt.ok { background: #dcf8ea; border-color: #0f9d63; color: #0b4d31; } .eropt.no { opacity: .55; text-decoration: line-through; }
+.ercryp { display: flex; gap: 10px; justify-content: center; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, #6b4a1e, #3e2a10); box-shadow: inset 0 4px 12px rgba(0, 0, 0, .5); }
+.erwh { display: grid; justify-items: center; gap: 4px; }
+.erwh button { width: 48px; height: 36px; border: 0; border-radius: 10px; background: #c8963e; color: #2a1a00; font-size: 1rem; cursor: pointer; box-shadow: 0 3px 0 #7a5420; }
+.erwh button:active { transform: translateY(2px); box-shadow: none; }
+.erlet { width: 56px; height: 64px; display: grid; place-items: center; background: linear-gradient(180deg, #ddd, #fff 40%, #fff 60%, #ccc); color: #2a1a00; border-radius: 8px; font-size: 2.2rem; font-family: var(--font-head); font-weight: 800; box-shadow: inset 0 0 0 3px #a8783e; }
+.erwh.ok .erlet { box-shadow: inset 0 0 0 3px #22c06a; color: #0b4d31; }
+.erpad { display: grid; gap: 10px; justify-items: center; }
+.erscreen { display: flex; gap: 6px; padding: 10px 14px; background: #0d1a12; border-radius: 12px; box-shadow: inset 0 3px 8px rgba(0, 0, 0, .6); direction: ltr; }
+.erscreen span { width: 40px; height: 52px; display: grid; place-items: center; background: #13281b; color: #5dff9a; font-size: 2rem; font-family: ui-monospace, monospace; border-radius: 6px; }
+.erkeys { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; direction: ltr; }
+.erkey { height: 56px; border-radius: 14px; border: 0; background: linear-gradient(180deg, #4a4f5e, #30343f); color: #fff; font-size: 1.5rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #15171d; }
+.erkey:active { transform: translateY(3px); box-shadow: 0 1px 0 #15171d; } .erkey.sm { font-size: 1rem; } .erkey.ok { background: linear-gradient(180deg, #22c06a, #138a4a); box-shadow: 0 4px 0 #0b5a2e; }
+.erkey:focus-visible, .erwh button:focus-visible { outline: 3px solid #ffd86b; outline-offset: 2px; }
+.ermap { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 10px; width: 100%; }
+.ermapc { position: relative; display: grid; gap: 4px; justify-items: start; text-align: start; padding: 14px; min-height: 96px; border-radius: 18px; border: 3px solid transparent; background: linear-gradient(160deg, var(--w1), var(--w2)); color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0, 0, 0, .3); font: inherit; }
+.ermapc b { font-size: 1.1rem; } .ermapc[aria-pressed="true"] { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc), 0 5px 0 rgba(0, 0, 0, .3); }
+.ermapc:disabled { filter: grayscale(.8) brightness(.7); cursor: not-allowed; }
+.ermapn { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #2a1a00; font-weight: 800; }
+.erstars { color: #ffd86b; letter-spacing: 2px; } .erstars i { color: rgba(255, 255, 255, .3); font-style: normal; }
+@media (max-width: 560px) { .ercard { padding: 14px; } .ersign { font-size: 1.2rem; } .erlet { width: 44px; height: 54px; font-size: 1.8rem; } .erwh button { width: 40px; } .ercryp { gap: 6px; padding: 10px; } .erkeys { grid-template-columns: repeat(3, 58px); } }
+@media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
+/* ERCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -5224,7 +5287,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { if (GM.id === "rq") rqEnd(); else gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, tfz: gmTfz, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, tfz: gmTfz, eroom: gmEroom, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -5244,6 +5307,7 @@ function gmIntro() {
   if (GM.id === "rq") opts += rqOptsHTML();
   if (GM.id === "sim") opts += simOptsHTML();
   if (GM.id === "tfz") opts += tfzOptsHTML();
+  if (GM.id === "eroom") opts += erOptsHTML();
   if (GM.id === "vtab") opts += vbTabOpts();
   if (g.act && !g.lv) opts += '<div class="row gspdrow"><span>מהירות המשחק</span>' + GSPD.map(function (x, k) { return '<button class="chip" data-gsp="' + k + '" aria-pressed="' + (gmSpdK() === k) + '">' + x[1] + '</button>'; }).join("") + '</div>';
   $("main").innerHTML = gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + g.col + '"><div class="hud"><div class="hmas" aria-hidden="true">' + owlSvg("cheer") + '</div><div class="hbub">' + esc(g.hello) + '</div></div><div class="gpanel gintro"><div class="gintroart" aria-hidden="true">' + (GART[GM.id] || "") + '</div><h2>' + g.n + '</h2><p>' + g.d + '</p>' + gmSchedHTML(GM.id) + opts + '<div class="nav-row"><button class="btn primary lg" id="gstart">' + IC.play + (g.lv ? "לשלב " + (GM.ex.lv + 1) : "יוצאים לדרך!") + '</button></div></div></section>';
@@ -5251,6 +5315,7 @@ function gmIntro() {
   if (GM.id === "rq") rqOptsBind();
   if (GM.id === "sim") simOptsBind();
   if (GM.id === "tfz") tfzOptsBind();
+  if (GM.id === "eroom") erOptsBind();
   if (GM.id === "vtab") vbTabBind();
   each("[data-wpm]", function (b) { b.addEventListener("click", function () { GM.ex.wpm = parseInt(b.getAttribute("data-wpm"), 10); gmIntro(); }); });
   each("[data-sp]", function (b) { b.addEventListener("click", function () { GM.ex.sp = parseFloat(b.getAttribute("data-sp")); gmIntro(); }); });
@@ -16562,6 +16627,327 @@ GART.tfz = (function () {
   return '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5tfz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fc1c9"/><stop offset="1" stop-color="#1d5f8a"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5tfz)"/><rect x="100" y="38" width="138" height="30" rx="15" fill="#ffe36b" opacity=".55"/><line x1="60" y1="20" x2="250" y2="140" stroke="#ff8a1f" stroke-width="22" stroke-linecap="round" opacity=".35"/>' + h + '</svg>';
 })();
 /* ===== TFZ-END ===== */
+/* ===== EROOM-BEGIN ===== escape room: open every lock by reading correctly */
+var ERR = [
+  { id: "lib", n: "הספרייה העתיקה", w1: "#6b3f22", w2: "#3a2012", fl1: "#7a4a26", fl2: "#4a2a14", sh: "#8a5a2e", acc: "#f2c230", story: "נכנסתם לספרייה עתיקה, והדלת נסגרה מאחוריכם בחריקה! על הדלת תלויים ארבעה מנעולים. כדי לצאת צריך לקרוא בעיון את כל מה שכתוב בחדר." },
+  { id: "lab", n: "המעבדה של הממציא", w1: "#1f5f6e", w2: "#0f2f3a", fl1: "#3d5560", fl2: "#1d2f36", sh: "#8aa0aa", acc: "#3fe0c0", story: "נכנסתם למעבדה של ממציא, ופתאום הדלת ננעלה! הממציא השאיר פתקים והוראות. מי שקורא אותם נכון יפתח את כל המנעולים." },
+  { id: "ship", n: "תא הקפטן", w1: "#2a3f6e", w2: "#14213f", fl1: "#6e4a2a", fl2: "#3f2a16", sh: "#a8783e", acc: "#e8b04a", story: "עליתם לספינה ישנה ונכנסתם לתא הקפטן. הגלים מטלטלים, והדלת נטרקה! הקפטן השאיר הודעות בכל פינה." },
+  { id: "obs", n: "מצפה הכוכבים", w1: "#3a2a7a", w2: "#140f3a", fl1: "#3a3560", fl2: "#1a1636", sh: "#6a5fb0", acc: "#ffd86b", story: "עליתם למצפה הכוכבים בראש ההר. הכיפה נסגרה מעליכם, והדלת ננעלה. הכוכבים יעזרו רק למי שקורא בעיון." },
+  { id: "cave", n: "מערת האוצר", w1: "#4a4640", w2: "#22201c", fl1: "#5a5045", fl2: "#2a251f", sh: "#7a6a55", acc: "#ffcf3a", story: "נכנסתם למערה עמוקה וגיליתם תיבת אוצר. אבן גדולה חסמה את היציאה! כדי להזיז אותה צריך לפתוח ארבעה מנעולים." }
+];
+var ERLV = [["קל", "פתקים קצרים, מילים קצרות ומשפטים קצרים."], ["בינוני", "פתקים עם כמה פרטים, מילים ארוכות יותר ומשפטים ארוכים."], ["מאתגר", "פתקים עם רמזים מסובכים, אותיות דומות ומשפטים ארוכים."]];
+var ERC = [["אדום", "אדומה", "#e0453a"], ["כחול", "כחולה", "#2f6fd1"], ["ירוק", "ירוקה", "#22a05a"], ["צהוב", "צהובה", "#f2c230"], ["סגול", "סגולה", "#8a4fd0"]];
+var ERO = [["ספר", 0], ["שעון", 0], ["קופסה", 1], ["צנצנת", 1]];
+var ERNUM = ["אפס", "אחת", "שתיים", "שלוש", "ארבע", "חמש", "שש", "שבע", "שמונה", "תשע"];
+var ERPL = { "ספר": "ספרים", "שעון": "שעונים", "קופסה": "קופסאות", "צנצנת": "צנצנות" };
+function erCPl(C, f) { return f ? C[1].replace(/ה$/, "ות") : C[0] + "ים"; }
+var ERTY = { note: "הפתק הנסתר", word: "מנעול האותיות", voice: "השלט המדבר", num: "לוח המספרים", quest: "המגילה", door: "הדלת" };
+function erCfg() { var p = cur(); p.set = p.set || {}; var c = p.set.er = p.set.er || {}; if (c.lv === undefined) c.lv = 0; if (c.r === undefined) c.r = 0; c.st = c.st || {}; return c; }
+function erStars(c, r) { var b = 0; for (var l = 0; l < 3; l++) b = Math.max(b, (c.st[l + ":" + r] || 0)); return b; }
+function erOpen(c, r) { return r === 0 || erStars(c, r - 1) > 0; }
+function erOptsHTML() {
+  var c = erCfg(); if (!erOpen(c, c.r)) c.r = 0;
+  var h = '<h3 class="lvh">בוחרים חדר</h3><div class="ermap">' + ERR.map(function (R, i) {
+    var op = erOpen(c, i), s = c.st[c.lv + ":" + i] || 0;
+    return '<button class="ermapc" data-err="' + i + '" aria-pressed="' + (c.r === i) + '"' + (op ? "" : " disabled") + ' style="--w1:' + R.w1 + ';--w2:' + R.w2 + ';--acc:' + R.acc + '"><span class="ermapn">' + (i + 1) + '</span><b>' + R.n + '</b><span class="erstars" aria-label="' + s + ' כוכבים">' + "★★★".slice(0, s) + '<i>' + "★★★".slice(s) + '</i></span>' + (op ? "" : '<span class="small">נפתח אחרי החדר הקודם</span>') + '</button>';
+  }).join("") + '</div>';
+  h += '<div class="row"><span>רמה</span>' + ERLV.map(function (x, k) { return '<button class="chip" data-erl="' + k + '" aria-pressed="' + (c.lv === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + ERLV[c.lv][1] + '</p>';
+  return h;
+}
+function erOptsBind() {
+  var c = erCfg();
+  each("[data-err]", function (b) { b.addEventListener("click", function () { c.r = +b.getAttribute("data-err"); persist(curId); snd("tick"); gmIntro(); }); });
+  each("[data-erl]", function (b) { b.addEventListener("click", function () { c.lv = +b.getAttribute("data-erl"); persist(curId); snd("tick"); gmIntro(); }); });
+}
+/* ---------- puzzle builders ---------- */
+function erNote(lv) {
+  for (var tries = 0; tries < 200; tries++) {
+    var o = [], i;
+    for (i = 0; i < 8; i++) o.push({ t: Math.floor(Math.random() * 4), c: Math.floor(Math.random() * 5), sh: i < 4 ? 0 : 1, x: i % 4 });
+    var T = Math.floor(Math.random() * 8), t = o[T], O = ERO[t.t], C = ERC[t.c], f = O[1], adj = C[f], txt = "", same;
+    if (lv === 0) {
+      same = o.filter(function (x) { return x.t === t.t && x.c === t.c; }).length;
+      if (same !== 1) continue;
+      txt = "הקוד מסתתר ב" + O[0] + " ה" + adj + ".";
+    } else if (lv === 1) {
+      same = o.filter(function (x) { return x.t === t.t && x.c === t.c; });
+      if (same.length !== 2 || same[0].sh === same[1].sh) continue;
+      txt = "יש בחדר " + (f ? "שתי " : "שני ") + ERPL[O[0]] + " " + erCPl(C, f) + ". הקוד מסתתר ב" + O[0] + " ה" + adj + " שעל המדף ה" + (t.sh ? "תחתון" : "עליון") + ".";
+    } else {
+      if (Math.random() < 0.5) {
+        if (t.x === 0) continue; var N = o[T - 1], NO = ERO[N.t], NC = ERC[N.c];
+        var ok = o.filter(function (x, k) { return x.t === t.t && x.x > 0 && o[k - 1].t === N.t && o[k - 1].c === N.c; }).length === 1 && o.filter(function (x) { return x.t === N.t && x.c === N.c; }).length === 1;
+        if (!ok) continue;
+        txt = "אל תפתחו את ה" + NO[0] + " ה" + NC[NO[1]] + ". הקוד מסתתר ב" + O[0] + " ש" + (f ? "עומדת" : "עומד") + " משמאל ל" + NO[0] + " ה" + NC[NO[1]] + ".";
+      } else {
+        var ofT = o.filter(function (x) { return x.t === t.t; });
+        var notC = ofT.filter(function (x) { return x.c !== t.c; });
+        if (ofT.length !== 3 || o.filter(function (x) { return x.t === t.t && x.c === t.c; }).length !== 1) continue;
+        var cs = notC.map(function (x) { return x.c; }); if (cs[0] !== cs[1]) continue;
+        txt = "על המדפים יש " + (f ? "שלוש " : "שלושה ") + ERPL[O[0]] + ". הקוד לא מסתתר ב" + ERPL[O[0]] + " ה" + erCPl(ERC[cs[0]], f) + ", אלא ב" + O[0] + " " + (f ? "שהצבע שלה" : "שהצבע שלו") + " שונה.";
+      }
+    }
+    return { k: "note", o: o, a: T, txt: txt };
+  }
+  return { k: "note", o: [{ t: 2, c: 0, sh: 0, x: 0 }, { t: 0, c: 1, sh: 0, x: 1 }, { t: 3, c: 2, sh: 0, x: 2 }, { t: 1, c: 3, sh: 0, x: 3 }, { t: 0, c: 4, sh: 1, x: 0 }, { t: 2, c: 1, sh: 1, x: 1 }, { t: 3, c: 0, sh: 1, x: 2 }, { t: 1, c: 2, sh: 1, x: 3 }], a: 0, txt: "הקוד מסתתר בקופסה האדומה." };
+}
+function erWord(lv, used) {
+  var all = []; Object.keys(TFZT).forEach(function (k) { all = all.concat(TFZT[k][1]); });
+  var rng = [[3, 4], [4, 5], [5, 7]][lv], pool = shuffle(all.filter(function (x) { return x[0].length >= rng[0] && x[0].length <= rng[1] && used.indexOf(x[0]) < 0; }));
+  var x = pool[0] || all[0]; used.push(x[0]);
+  var w = x[0], LET = "אבגדהוזחטיכלמנסעפצקרשת", SIM = { "א": "ע", "ע": "א", "ט": "ת", "ת": "ט", "כ": "קח", "ק": "כ", "ח": "כה", "ס": "ש", "ש": "ס", "ב": "כו", "ו": "זב", "ד": "ר", "ר": "ד", "ה": "חת", "ם": "ס", "ן": "ו", "ך": "ר", "ף": "פ", "ץ": "צ", "צ": "ץ", "פ": "ף", "ג": "נ", "נ": "ג", "י": "ו", "ז": "ו", "ל": "ך", "מ": "ם" };
+  var wheels = w.split("").map(function (ch) {
+    var opts = [ch], cand = (lv ? (SIM[ch] || "") : "") + LET;
+    for (var i = 0; opts.length < 4 && i < 60; i++) { var d = lv && i < (SIM[ch] || "").length ? (SIM[ch] || "").charAt(i) : cand.charAt(Math.floor(Math.random() * cand.length)); if (opts.indexOf(d) < 0) opts.push(d); }
+    opts = shuffle(opts); var p = Math.floor(Math.random() * 4); if (opts[p] === ch) p = (p + 1) % 4;
+    return { o: opts, p: p };
+  });
+  return { k: "word", w: w, clue: x[1], wh: wheels };
+}
+function erVoice(lv, used) {
+  var rng = [[3, 6], [6, 9], [9, 14]][lv], cand = [];
+  ST.forEach(function (s) { if (Math.abs(s.lvl - 1 - lv) > 1) return; s.s.forEach(function (t) { var n = wtok(t).length; if (n >= rng[0] && n <= rng[1] && used.indexOf(t) < 0) cand.push(t); }); });
+  var t = shuffle(cand)[0] || ST[0].s[0]; used.push(t);
+  return { k: "voice", t: t, w: wtok(t), got: [], tries: 0 };
+}
+function erVoiceAlt(it) {
+  var w = hPlain(it.t), opts = [w], SW = { "א": "ע", "ע": "א", "ט": "ת", "ת": "ט", "כ": "ק", "ק": "כ", "ס": "ש", "ש": "ס", "ב": "ו", "ו": "ב", "ד": "ר", "ר": "ד", "ה": "ח", "ח": "ה" };
+  for (var g = 0; opts.length < 3 && g < 200; g++) {
+    var ks = []; for (var i = 0; i < w.length; i++) if (SW[w.charAt(i)]) ks.push(i);
+    var k = ks[Math.floor(Math.random() * ks.length)], s = w.slice(0, k) + SW[w.charAt(k)] + w.slice(k + 1);
+    if (opts.indexOf(s) < 0) opts.push(s);
+  }
+  opts = shuffle(opts); it.alt = { o: opts, a: opts.indexOf(w), bad: [] };
+}
+function erNum(lv) {
+  var n = lv === 0 ? 3 : 4, d = [], parts = [];
+  for (var i = 0; i < n; i++) d.push(1 + Math.floor(Math.random() * 9));
+  if (lv === 0) parts = d.map(function (x) { return ERNUM[x]; });
+  else if (lv === 1) parts = d.map(function (x, i) { return (i === 0 ? "לוחצים קודם על " : i === n - 1 ? "ובסוף על " : "אחר כך על ") + ERNUM[x]; });
+  else parts = d.map(function (x) {
+    var r = Math.random();
+    if (x <= 8 && r < 0.3) return "המספר שבא אחרי " + ERNUM[x - 1];
+    if (x >= 1 && x <= 8 && r < 0.6) return "המספר שבא לפני " + ERNUM[x + 1];
+    if (x >= 2 && x <= 8 && r < 0.85) return "המספר שבין " + ERNUM[x - 1] + " ל" + ERNUM[x + 1];
+    return ERNUM[x];
+  });
+  var txt = lv === 0 ? "הקוד הוא: " + parts.join(", ") + "." : lv === 1 ? parts.join(", ") + "." : "הספרה הראשונה: " + parts[0] + ". הספרה השנייה: " + parts[1] + ". הספרה השלישית: " + parts[2] + ". הספרה הרביעית: " + parts[3] + ".";
+  return { k: "num", d: d.join(""), txt: txt, val: "" };
+}
+function erQuest(lv, used) {
+  var ss = shuffle(ST.filter(function (s) { return s.lvl === lv + 1 && used.indexOf(s.id) < 0; }));
+  for (var i = 0; i < ss.length; i++) {
+    var qs = ss[i].q.filter(function (q) { return Array.isArray(q.o) && typeof q.a === "number" && q.o.length >= 2 && q.o.length <= 4; });
+    if (qs.length) { var q = shuffle(qs)[0]; used.push(ss[i].id); return { k: "quest", st: ss[i], q: q, bad: [] }; }
+  }
+  var x = shuffle(INF.slice())[0], r = g5opts(x[2], x.slice(3, 6));
+  return { k: "quest", st: { title: "", s: [x[0]] }, q: { q: x[1], o: r.opts, a: r.a, x: x[6] }, bad: [] };
+}
+function erDoor(lv) {
+  var v = lv === 0 ? 0 : lv === 1 ? 1 : 2 + Math.floor(Math.random() * 2);
+  var txt = ["מקלידים את ארבע הספרות שמצאתם, לפי הסדר: מהמנעול הראשון ועד האחרון.", "מקלידים את ארבע הספרות שמצאתם בסדר הפוך: מהמנעול האחרון ועד הראשון.", "מקלידים קודם את הספרה של המנעול השלישי, ואחריה את שאר הספרות לפי הסדר.", "מקלידים קודם את הספרות של המנעול השני והרביעי, ואחריהן את של הראשון והשלישי."][v];
+  return { k: "door", v: v, txt: txt, val: "" };
+}
+function erDoorCode(it) { var d = GM.ex.erD.slice(); return [d, d.slice().reverse(), [d[2], d[0], d[1], d[3]], [d[1], d[3], d[0], d[2]]][it.v].join(""); }
+G5INIT.eroom = function () {
+  var c = erCfg(), lv = c.lv, used = [], ks = ["note", "voice"].concat(shuffle(["word", "num", "quest"]).slice(0, 2));
+  ks = shuffle(ks);
+  GM.items = ks.map(function (k) { return k === "note" ? erNote(lv) : k === "word" ? erWord(lv, used) : k === "voice" ? erVoice(lv, used) : k === "num" ? erNum(lv) : erQuest(lv, used); });
+  GM.items.forEach(function (it) { it.mis = 0; it.hint = 0; });
+  GM.items.push(erDoor(lv)); GM.items[4].mis = 0; GM.items[4].hint = 0;
+  GM.n = GM.items.length; GM.ex.erR = c.r; GM.ex.erL = lv; GM.ex.erD = []; GM.ex.erOpen = 1;
+  for (var i = 0; i < 4; i++) GM.ex.erD.push(1 + Math.floor(Math.random() * 9));
+};
+/* ---------- the scene ---------- */
+function erObj(o, i, x, y, act) {
+  var col = ERC[o.c][2], s = "", lab = ERO[o.t][0] + " " + ERC[o.c][ERO[o.t][1]] + ", מדף " + (o.sh ? "תחתון" : "עליון");
+  if (o.t === 0) s = '<rect x="-15" y="-46" width="30" height="46" rx="3" fill="' + col + '"/><rect x="-15" y="-40" width="30" height="5" fill="#000" opacity=".18"/><rect x="-15" y="-12" width="30" height="5" fill="#000" opacity=".18"/><rect x="-6" y="-30" width="12" height="10" rx="2" fill="#fff" opacity=".5"/>';
+  else if (o.t === 1) s = '<circle cx="0" cy="-24" r="22" fill="' + col + '"/><circle cx="0" cy="-24" r="16" fill="#fffbea"/><path d="M0 -24 v-11 M0 -24 l8 5" stroke="#333" stroke-width="3" stroke-linecap="round"/><rect x="-14" y="-4" width="28" height="4" rx="2" fill="' + col + '"/>';
+  else if (o.t === 2) s = '<rect x="-24" y="-34" width="48" height="34" rx="4" fill="' + col + '"/><rect x="-27" y="-40" width="54" height="10" rx="3" fill="' + col + '"/><rect x="-27" y="-40" width="54" height="10" rx="3" fill="#fff" opacity=".22"/><rect x="-5" y="-32" width="10" height="8" rx="2" fill="#ffd86b"/>';
+  else s = '<path d="M-16 -38 h32 v4 q6 6 6 14 v16 q0 4 -4 4 h-36 q-4 0 -4 -4 v-16 q0 -8 6 -14z" fill="' + col + '" opacity=".88"/><rect x="-18" y="-46" width="36" height="9" rx="3" fill="#8a6a4a"/><path d="M-12 -26 q4 -6 8 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>';
+  return '<g class="erobj' + (act ? " act" : "") + '" transform="translate(' + x + ' ' + y + ')"' + (act ? ' data-eo="' + i + '" tabindex="0" role="button" aria-label="' + lab + '"' : "") + '><rect x="-28" y="-52" width="56" height="56" fill="transparent"/>' + s + '</g>';
+}
+function erDeco(R) {
+  var a = R.acc;
+  if (R.id === "lib") return '<path d="M70 70 q60 -60 120 0 v140 h-120z" fill="#1a2a5a"/><circle cx="150" cy="95" r="16" fill="#fff6c8"/><path d="M70 70 q60 -60 120 0 v140 h-120z M130 30 v180 M70 140 h120" stroke="#3a2012" stroke-width="7" fill="none"/>' +
+    '<rect x="40" y="262" width="150" height="10" rx="3" fill="#5a3418"/><rect x="60" y="272" width="10" height="40" fill="#4a2a14"/><rect x="160" y="272" width="10" height="40" fill="#4a2a14"/><rect x="95" y="236" width="8" height="26" fill="#fff6dc"/><path class="erflame" d="M99 222 q8 8 0 15 q-8 -7 0 -15z" fill="' + a + '"/><circle class="erglow" cx="99" cy="230" r="40" fill="' + a + '" opacity=".18"/>' +
+    '<rect x="130" y="244" width="40" height="8" fill="#2f6fd1"/><rect x="134" y="236" width="34" height="8" fill="#e0453a"/><rect x="128" y="252" width="44" height="10" fill="#22a05a"/>';
+  if (R.id === "lab") return '<rect x="40" y="60" width="200" height="12" rx="6" fill="#8aa0aa"/><rect x="60" y="72" width="12" height="80" fill="#6d828b"/><circle cx="200" cy="110" r="28" fill="#0f2f3a" stroke="#8aa0aa" stroke-width="6"/><path d="M200 110 l14 -12" stroke="' + a + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="30" y="250" width="200" height="12" rx="3" fill="#8aa0aa"/><rect x="45" y="262" width="10" height="50" fill="#6d828b"/><rect x="205" y="262" width="10" height="50" fill="#6d828b"/>' +
+    '<path d="M70 250 v-34 h-10 v-8 h32 v8 h-10 v34z" fill="#bfeee6" opacity=".7"/><path d="M60 250 h32 l-4 -22 h-24z" fill="' + a + '" opacity=".75"/><circle class="erbub" cx="74" cy="214" r="4" fill="' + a + '"/><circle class="erbub b2" cx="80" cy="220" r="3" fill="' + a + '"/>' +
+    '<path d="M150 250 q-26 0 -26 -24 q0 -20 20 -24 v-20 h12 v20 q20 4 20 24 q0 24 -26 24z" fill="#ff8ac8" opacity=".8"/><circle class="erbub b3" cx="150" cy="190" r="4" fill="#ff8ac8"/>';
+  if (R.id === "ship") return '<circle cx="130" cy="110" r="58" fill="#5ec8f0" stroke="' + a + '" stroke-width="12"/><path class="erwave" d="M72 125 q15 -10 30 0 t30 0 t30 0 t30 0 v40 h-120z" fill="#1c6fb0"/><circle cx="130" cy="110" r="58" fill="none" stroke="#7a5420" stroke-width="3"/>' +
+    '<g transform="translate(130 260)"><circle r="40" fill="none" stroke="#7a5420" stroke-width="8"/><circle r="10" fill="#7a5420"/>' + [0, 45, 90, 135].map(function (d) { return '<rect x="-56" y="-4" width="112" height="8" rx="4" fill="#7a5420" transform="rotate(' + d + ')"/>'; }).join("") + '</g><path d="M230 40 v60" stroke="#c8a060" stroke-width="3"/><rect x="220" y="100" width="20" height="28" rx="4" fill="' + a + '"/><circle class="erglow" cx="230" cy="114" r="30" fill="' + a + '" opacity=".2"/>';
+  if (R.id === "obs") return '<path d="M30 150 q100 -150 220 0z" fill="#0b0a24" stroke="#6a5fb0" stroke-width="8"/>' + [[70, 110], [110, 70], [150, 95], [190, 70], [210, 120], [130, 125]].map(function (s, i) { return '<circle class="ertw t' + (i % 3) + '" cx="' + s[0] + '" cy="' + s[1] + '" r="' + (2 + i % 2) + '" fill="#fff"/>'; }).join("") + '<circle cx="160" cy="118" r="12" fill="' + a + '"/>' +
+    '<g transform="translate(130 280)"><path d="M-30 30 l30 -60 l30 60 M0 -30 v60" stroke="#c8c0f0" stroke-width="6" fill="none"/><rect x="-70" y="-68" width="120" height="26" rx="12" fill="#9a8fe0" transform="rotate(-24 0 -50)"/><rect x="40" y="-86" width="22" height="32" rx="6" fill="#c8c0f0" transform="rotate(-24 0 -50)"/></g>';
+  return '<path d="M0 0 h300 v40 q-40 30 -80 10 q-50 30 -110 0 q-40 20 -110 0z" fill="#1a1814"/><path d="M20 300 l30 -40 l20 40z M200 305 l20 -30 l25 30z" fill="#3a352e"/>' +
+    '<polygon points="80,240 100,214 120,240 100,262" fill="#3fd0ff" opacity=".9"/><polygon points="140,250 156,230 172,250 156,266" fill="#ff5ab0" opacity=".9"/><circle class="erglow" cx="100" cy="240" r="34" fill="#3fd0ff" opacity=".2"/>' +
+    '<rect x="196" y="230" width="80" height="46" rx="6" fill="#8a5a20"/><path d="M196 236 q40 -36 80 0" fill="#a06a28"/><rect x="230" y="236" width="12" height="16" rx="2" fill="' + a + '"/><path d="M30 80 v60" stroke="#6a5a45" stroke-width="8"/><path class="erflame" d="M30 64 q12 10 0 22 q-12 -12 0 -22z" fill="#ff9a2a"/><circle class="erglow" cx="30" cy="76" r="40" fill="#ff9a2a" opacity=".22"/>';
+}
+function erScene(it, act) {
+  var R = ERR[GM.ex.erR], open = GM.i, door = it && it.k === "door" && it.ok, h = "";
+  h += '<svg class="erscene" viewBox="0 0 800 380" role="img" aria-label="' + R.n + '"><defs><linearGradient id="erw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + R.w1 + '"/><stop offset="1" stop-color="' + R.w2 + '"/></linearGradient><linearGradient id="erf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + R.fl1 + '"/><stop offset="1" stop-color="' + R.fl2 + '"/></linearGradient><radialGradient id="erl" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><linearGradient id="erlight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c8"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs>';
+  h += '<rect width="800" height="320" fill="url(#erw)"/><path d="M0 320 h800 v60 h-800z" fill="url(#erf)"/><path d="M0 320 h800" stroke="#000" stroke-opacity=".3" stroke-width="4"/>' + erDeco(R);
+  /* door */
+  h += '<g class="erdoorg"><rect x="300" y="70" width="180" height="252" rx="8" fill="#1a120a" opacity=".55"/>' + (door ? '<rect x="308" y="78" width="164" height="244" fill="url(#erlight)"/>' : "") +
+    '<g class="erdoor' + (door ? " open" : "") + '"><rect x="308" y="78" width="164" height="244" rx="4" fill="' + R.sh + '"/><rect x="322" y="94" width="136" height="96" rx="4" fill="#000" opacity=".14"/><rect x="322" y="206" width="136" height="100" rx="4" fill="#000" opacity=".14"/><circle cx="452" cy="210" r="7" fill="' + R.acc + '"/>';
+  for (var k = 0; k < 4; k++) {
+    var y = 112 + k * 48, ok = k < open || door, lx = 370;
+    h += '<g class="erlock' + (ok ? " open" : "") + (k === open && !door && it && it.k !== "door" ? " now" : "") + '" transform="translate(' + lx + ' ' + y + ')"><path class="ersh" d="M-10 0 v-10 a10 10 0 0 1 20 0 v10" stroke="#cfd4da" stroke-width="5" fill="none"/><rect x="-15" y="-2" width="30" height="24" rx="5" fill="' + (ok ? "#22c06a" : R.acc) + '"/><text x="0" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#2a1a00">' + (ok ? GM.ex.erD[k] : k + 1) + '</text></g>';
+  }
+  h += '</g></g>';
+  /* shelves */
+  h += '<g class="ershelf"><rect x="520" y="60" width="260" height="262" rx="6" fill="#000" opacity=".25"/>' + [160, 270].map(function (y) { return '<rect x="514" y="' + y + '" width="272" height="12" rx="3" fill="' + R.sh + '"/><rect x="514" y="' + (y + 12) + '" width="272" height="4" fill="#000" opacity=".3"/>'; }).join("");
+  var objs = it && it.k === "note" ? it.o : (GM.ex.erDecoObj = GM.ex.erDecoObj || erNote(0).o);
+  objs.forEach(function (o, i) { h += erObj(o, i, 745 - o.x * 62, o.sh ? 270 : 160, act && it && it.k === "note" && !it.ok); });
+  h += '</g><rect width="800" height="380" fill="url(#erl)" pointer-events="none"/></svg>';
+  return h;
+}
+function erInv() {
+  return '<div class="erinv" aria-label="הספרות שמצאתם">' + [0, 1, 2, 3].map(function (k) { var ok = k < GM.i; return '<span class="erinvc' + (ok ? " ok" : "") + '"><small>מנעול ' + (k + 1) + '</small><b>' + (ok ? GM.ex.erD[k] : "?") + '</b></span>'; }).join("") + '</div>';
+}
+/* ---------- play ---------- */
+function gmEroom() {
+  var R = ERR[GM.ex.erR], it = GM.items[GM.i], h = "";
+  if (GM.ex.erOpen) {
+    h = '<div class="gpanel er er-' + R.id + '">' + erScene(null, false) + '<div class="ercard erstory"><h3>' + R.n + '</h3><p>' + R.story + '</p><p class="small">' + "כל מנעול שנפתח נותן ספרה. בסוף מקלידים את הספרות על הדלת ויוצאים." + '</p><div class="nav-row">' + (TTS.ok ? '<button class="btn quiet" id="ersay">' + IC.speaker + 'הקראה</button>' : "") + '<button class="btn primary lg" id="ergo">נכנסים לחדר</button></div></div></div>';
+    $("main").innerHTML = gmFrame(h, true); gmBind();
+    $("ergo").addEventListener("click", function () { GM.ex.erOpen = 0; snd("tick"); renderGPlay(); });
+    if ($("ersay")) $("ersay").addEventListener("click", function () { gmRead(R.story); });
+    return;
+  }
+  var body = erBody(it);
+  var card = '<div class="ercard' + (it.k === "note" ? " top" : "") + '"><div class="erhead"><span class="ertag">' + (it.k === "door" ? "הדלת" : "מנעול " + (GM.i + 1) + " מתוך 4") + '</span><b>' + ERTY[it.k] + '</b></div>' + body + '</div>';
+  h = '<div class="gpanel er er-' + R.id + '">' + (it.k === "note" ? card + erScene(it, true) + erInv() : erScene(it, true).replace('class="erscene"', 'class="erscene mini"') + erInv() + card) + '</div>';
+  $("main").innerHTML = gmFrame(h); gmBind();
+  erBind(it);
+}
+function erFb(it) { return it.msg ? '<div class="fb' + (it.good ? " good" : "") + '" role="status">' + it.msg + '</div>' : ""; }
+function erDone(it) {
+  return erFb(it) + '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (it.k === "door" ? "לסיום" : "למנעול הבא") + '</button></div>';
+}
+function erPad(val, n) {
+  return '<div class="erpad"><div class="erscreen" aria-live="polite">' + [0, 1, 2, 3].slice(0, n).map(function (k) { return '<span>' + (val.charAt(k) || "") + '</span>'; }).join("") + '</div><div class="erkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button class="erkey" data-ek="' + d + '">' + d + '</button>'; }).join("") + '<button class="erkey sm" data-ek="del" aria-label="מחיקה">⌫</button><button class="erkey" data-ek="0">0</button><button class="erkey sm ok" data-ek="ok">פתיחה</button></div></div>';
+}
+function erBody(it) {
+  var h = "", sayB = TTS.ok ? '<button class="btn sm quiet" id="ersay">' + IC.speaker + 'הקראה</button>' : "";
+  if (it.k === "note") {
+    h = '<div class="ernote"><p>' + it.txt + '</p></div>' + (it.ok ? erDone(it) : '<p class="small">קוראים את הפתק, ולוחצים על החפץ הנכון במדפים שבציור.</p>' + erFb(it) + '<div class="nav-row">' + sayB + erHintBtn(it) + '</div>');
+  } else if (it.k === "word") {
+    h = '<p class="gqq">חידה: ' + esc(it.clue) + '</p><p class="small">מסובבים את הגלגלים עד שנוצרת התשובה, ולוחצים על ׳פתיחה׳.</p><div class="ercryp" dir="rtl">' + it.wh.map(function (w, i) { return '<div class="erwh' + (it.ok ? " ok" : "") + '"><button class="erup" data-ewu="' + i + '" aria-label="אות קודמת"' + (it.ok ? " disabled" : "") + '>▲</button><span class="erlet" aria-live="polite">' + w.o[w.p] + '</span><button class="erdn" data-ewd="' + i + '" aria-label="אות הבאה"' + (it.ok ? " disabled" : "") + '>▼</button></div>'; }).join("") + '</div>' +
+      (it.ok ? erDone(it) : erFb(it) + '<div class="nav-row">' + (TTS.ok ? '<button class="btn sm quiet" id="ersay">' + IC.speaker + 'הקראת החידה</button>' : "") + erHintBtn(it) + '<button class="btn primary lg" id="erwchk">פתיחה</button></div>');
+  } else if (it.k === "voice") {
+    if (it.alt) {
+      h = '<p class="gqq">על השלט כתוב:</p><div class="ersign">' + esc(it.t) + '</div><p class="gqq">איזה משפט כתוב בדיוק כמו בשלט? קוראים כל מילה, אות אחר אות.</p><div class="eropts">' + it.alt.o.map(function (o, i) { var cl = it.ok && i === it.alt.a ? " ok" : it.alt.bad.indexOf(i) >= 0 ? " no" : ""; return '<button class="btn eropt' + cl + '" data-eal="' + i + '"' + (it.ok || it.alt.bad.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(o) + '</button>'; }).join("") + '</div>' + (it.ok ? erDone(it) : erFb(it));
+    } else {
+      var hasRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+      h = '<p class="gqq">השלט נפתח רק למי שקורא אותו בקול, נכון ובבירור.</p><div class="ersign" id="ersign">' + it.w.map(function (w, i) { return '<span class="erw' + (it.got[i] ? " hit" : "") + '">' + esc(w) + '</span>'; }).join(" ") + '</div>' +
+        (it.ok ? erDone(it) : '<p class="small" id="erst">' + (it.listen ? "מקשיבים… קוראים את השלט." : hasRec ? "לוחצים על המיקרופון ומתחילים לקרוא." : "אין כאן מיקרופון שמזהה דיבור. פותרים את המנעול בדרך אחרת.") + '</p>' + erFb(it) + '<div class="nav-row">' +
+          (hasRec ? '<button class="btn primary lg" id="ermic">' + (it.listen ? "סיימתי לקרוא" : "🎤 מתחילים לקרוא") + '</button>' : "") + '<button class="btn quiet" id="eralt">' + (hasRec ? "אין לי מיקרופון" : "לפתור בלי מיקרופון") + '</button></div>');
+    }
+  } else if (it.k === "num") {
+    h = '<div class="ernote"><p>' + it.txt + '</p></div><p class="small">קוראים את המילים, ומקלידים את הספרות בלוח.</p>' + erPad(it.val, it.d.length) + (it.ok ? erDone(it) : erFb(it) + '<div class="nav-row">' + sayB + erHintBtn(it) + '</div>');
+  } else if (it.k === "quest") {
+    h = '<div class="erscroll">' + (it.st.title ? '<h4>' + esc(it.st.title) + '</h4>' : "") + it.st.s.map(function (s) { return esc(s); }).join(" ") + '</div><p class="gqq">' + esc(it.q.q) + '</p><div class="eropts">' + it.q.o.map(function (o, i) { var cl = it.ok && i === it.q.a ? " ok" : it.bad.indexOf(i) >= 0 ? " no" : ""; return '<button class="btn eropt' + cl + '" data-eq="' + i + '"' + (it.ok || it.bad.indexOf(i) >= 0 ? " disabled" : "") + '>' + esc(o) + '</button>'; }).join("") + '</div>' + (it.ok ? erDone(it) : erFb(it) + '<div class="nav-row">' + sayB + '</div>');
+  } else {
+    h = '<p class="gqq">על הדלת יש שלט:</p><div class="ersign">' + it.txt + '</div>' + (it.ok ? "" : erPad(it.val, 4)) + (it.ok ? erDone(it) : erFb(it) + '<div class="nav-row">' + sayB + '</div>');
+  }
+  return h;
+}
+function erHintBtn(it) { return it.hint ? "" : '<button class="btn sm quiet" id="erhint">רמז</button>'; }
+function erWin(it, msg) {
+  it.ok = 1; it.good = true; it.msg = msg; it.sc = it.mis + it.hint === 0 ? 1 : it.mis + it.hint <= 2 ? 0.5 : 0.25;
+  gmCredit(it.sc); snd("good"); if (it.k === "door") { confetti(40); } else confetti(12);
+  renderGPlay();
+}
+function erMiss(it, msg) { it.mis++; it.good = false; it.msg = msg; snd("bad"); GM.mood = "sad"; renderGPlay(); }
+function erBind(it) {
+  var dig = it.k === "door" ? "" : (GM.ex.erD[GM.i] || "");
+  var openMsg = it.k === "door" ? "" : "המנעול נפתח! בפנים מצאתם את הספרה <b>" + dig + "</b>.";
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+  if ($("ersay")) $("ersay").addEventListener("click", function () { gmRead(it.k === "word" ? it.clue : it.k === "quest" ? it.st.s.join(" ") + " " + it.q.q : it.txt); });
+  if ($("erhint")) $("erhint").addEventListener("click", function () {
+    it.hint = 1; it.good = false;
+    if (it.k === "note") it.msg = "רמז: החפץ נמצא על המדף ה" + (it.o[it.a].sh ? "תחתון" : "עליון") + ".";
+    else if (it.k === "word") { it.msg = "רמז: האות הראשונה היא <b>" + it.w.charAt(0) + "</b>."; var w0 = it.wh[0]; w0.p = w0.o.indexOf(it.w.charAt(0)); }
+    else if (it.k === "num") it.msg = "רמז: הספרה הראשונה היא <b>" + it.d.charAt(0) + "</b>.";
+    snd("tick"); renderGPlay();
+  });
+  if (it.ok) { var b = $("gnext"); if (b) b.focus(); return; }
+  if (it.k === "note") each(".erobj.act", function (g) {
+    function pick() { var i = +g.getAttribute("data-eo"); if (i === it.a) erWin(it, openMsg); else { g.classList.add("shake"); erMiss(it, "זה לא החפץ שכתוב בפתק. קוראים שוב את הפתק, מילה אחרי מילה."); } }
+    g.addEventListener("click", pick); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+  if (it.k === "word") {
+    each("[data-ewu]", function (b) { b.addEventListener("click", function () { var w = it.wh[+b.getAttribute("data-ewu")]; w.p = (w.p + 3) % 4; snd("tick"); b.nextElementSibling.textContent = w.o[w.p]; }); });
+    each("[data-ewd]", function (b) { b.addEventListener("click", function () { var w = it.wh[+b.getAttribute("data-ewd")]; w.p = (w.p + 1) % 4; snd("tick"); b.previousElementSibling.textContent = w.o[w.p]; }); });
+    $("erwchk").addEventListener("click", function () { var s = it.wh.map(function (w) { return w.o[w.p]; }).join(""); if (s === it.w) erWin(it, "נכון, <b>" + it.w + "</b>. " + openMsg); else { errLog(it.w, false); erMiss(it, "יצא <b>" + esc(s) + "</b>, וזו לא התשובה. בודקים כל אות, ומסובבים שוב."); } });
+  }
+  if (it.k === "num" || it.k === "door") each("[data-ek]", function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-ek"), n = it.k === "door" ? 4 : it.d.length;
+      if (k === "del") it.val = it.val.slice(0, -1); else if (k === "ok") {
+        var want = it.k === "door" ? erDoorCode(it) : it.d;
+        if (it.val.length < n) { it.msg = "חסרות ספרות. צריך " + n + " ספרות."; it.good = false; renderGPlay(); return; }
+        if (it.val === want) { if (it.k === "door") erEscape(it); else erWin(it, "הקוד נכון! " + openMsg); return; }
+        it.val = ""; erMiss(it, it.k === "door" ? "הדלת לא נפתחה. קוראים שוב את השלט: באיזה סדר צריך להקליד?" : "הקוד לא נכון. קוראים שוב כל מילה של מספר."); return;
+      } else if (it.val.length < n) it.val += k;
+      snd("tick"); renderGPlay();
+    });
+  });
+  if (it.k === "quest") each("[data-eq]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-eq"); if (i === it.q.a) erWin(it, "נכון! " + (it.q.x ? esc(it.q.x) + " " : "") + openMsg); else { it.bad.push(i); erMiss(it, "זו לא התשובה. מחפשים במגילה את המשפט שעונה על השאלה."); } }); });
+  if (it.k === "voice") {
+    if ($("eralt")) $("eralt").addEventListener("click", function () { erRecStop(); erVoiceAlt(it); it.msg = ""; renderGPlay(); });
+    each("[data-eal]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-eal"); if (i === it.alt.a) erWin(it, "נכון, זה המשפט שכתוב בשלט. " + openMsg); else { it.alt.bad.push(i); erMiss(it, "יש במשפט הזה אות אחת אחרת. משווים אות אחר אות."); } }); });
+    if ($("ermic")) $("ermic").addEventListener("click", function () { if (it.listen) { erRecStop(); erVoiceEnd(it); } else erRecStart(it); });
+  }
+}
+/* reading aloud: words light up as they are read; the lock opens when enough are read right */
+var ERREC = null;
+function erRecStop() { if (ERREC) { var r = ERREC; ERREC = null; try { r.onend = null; r.stop(); } catch (e) {} } }
+function erSim(a, b) { if (a === b) return true; if (Math.min(a.length, b.length) < 3) return false; var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length] <= 1; }
+function erMatch(it, said) {
+  var w = it.w.map(function (x) { return hPlain(x); }), s = wtok(said).map(function (x) { return hPlain(x); }), n = w.length, m = s.length, D = [], i, j;
+  for (i = 0; i <= n; i++) { D[i] = []; for (j = 0; j <= m; j++) D[i][j] = !i || !j ? 0 : (erSim(w[i - 1], s[j - 1]) ? D[i - 1][j - 1] + 1 : Math.max(D[i - 1][j], D[i][j - 1])); }
+  var got = []; i = n; j = m; while (i && j) { if (erSim(w[i - 1], s[j - 1]) && D[i][j] === D[i - 1][j - 1] + 1) { got[i - 1] = 1; i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
+  return got;
+}
+function erRecStart(it) {
+  var C = window.SpeechRecognition || window.webkitSpeechRecognition; if (!C) return;
+  erRecStop(); var r = new C(); ERREC = r; r.lang = "he-IL"; r.interimResults = true; r.continuous = true; it.listen = 1; it.said = ""; it.got = []; it.msg = "";
+  var fin = "";
+  function live() { if (V.view !== "gplay" || GM.id !== "eroom" || GM.items[GM.i] !== it) { erRecStop(); return false; } return true; }
+  r.onresult = function (e) {
+    if (!live()) return;
+    var tmp = ""; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += " " + e.results[k][0].transcript; else tmp += " " + e.results[k][0].transcript; }
+    it.said = fin + " " + tmp; var got = erMatch(it, it.said); it.got = got;
+    each("#ersign .erw", function (el, i) { el.classList.toggle("hit", !!got[i]); });
+    if (it.w.every(function (_, i) { return got[i]; })) { erRecStop(); erVoiceEnd(it); }
+  };
+  r.onerror = function (e) { if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) { erRecStop(); it.listen = 0; it.msg = "אין הרשאה למיקרופון. אפשר לפתור בלי מיקרופון."; renderGPlay(); } };
+  r.onend = function () { if (ERREC === r) { ERREC = null; if (live()) erVoiceEnd(it); } };
+  try { r.start(); } catch (e) { it.listen = 0; }
+  renderGPlay();
+}
+function erVoiceEnd(it) {
+  if (!it.listen) return; it.listen = 0; it.tries++;
+  var n = it.w.length, k = it.w.filter(function (_, i) { return it.got[i]; }).length, need = [0.75, 0.85, 0.9][GM.ex.erL];
+  if (k / n >= need) { erWin(it, "קראת נכון ובבירור! " + "המנעול נפתח! בפנים מצאתם את הספרה <b>" + GM.ex.erD[GM.i] + "</b>."); return; }
+  it.mis++; it.good = false; snd("bad");
+  it.msg = (k ? "זוהו " + k + " מתוך " + n + " מילים. המילים שלא נשמעו נשארו בלי צבע. קוראים שוב, לאט וברור." : "לא שמעתי קריאה. מתקרבים למיקרופון וקוראים בקול.") + (it.tries >= 2 ? " אפשר גם לפתור בלי מיקרופון." : "");
+  renderGPlay();
+}
+function erEscape(it) {
+  var c = erCfg(), tot = 0; GM.items.forEach(function (x) { tot += x === it ? (it.mis ? 0.5 : 1) : (x.sc || 0); });
+  var pc = tot / GM.n, st = pc >= 0.9 ? 3 : pc >= 0.6 ? 2 : 1, key = GM.ex.erL + ":" + GM.ex.erR;
+  c.st[key] = Math.max(c.st[key] || 0, st); persist(curId);
+  erWin(it, "הדלת נפתחה! יצאתם מ" + ERR[GM.ex.erR].n + " וקיבלתם " + (st === 3 ? "שלושה כוכבים" : st === 2 ? "שני כוכבים" : "כוכב אחד") + "." + (GM.ex.erR < ERR.length - 1 ? " החדר הבא פתוח." : ""));
+}
+GAMES.eroom = { dom: "comp", n: "חדר בריחה", d: "ננעלתם בחדר! פותחים ארבעה מנעולים בעזרת קריאה נכונה: פתקים, חידות, שלט שקוראים בקול, מספרים ומגילה. חמישה חדרים ושלוש רמות.", hello: "הדלת ננעלה! רק מי שקורא נכון יוכל לצאת.", how: "", col: "#5a3ac8" };
+GSCHED.eroom = [["בוחרים חדר ורמה.", "בכל מנעול קוראים בעיון ופותרים: פתק, חידה, שלט בקול, מספרים או מגילה. כל מנעול נותן ספרה.", "בסוף קוראים את השלט שעל הדלת ומקלידים את הקוד."], "4 מנעולים ודלת", "8–12 דקות", 0];
+GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4dff"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient><linearGradient id="g5erl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c8"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5er)"/><rect x="118" y="20" width="84" height="130" rx="4" fill="url(#g5erl)"/><path d="M118 20 l-30 10 v122 l30 -2z" fill="#8a5a2e"/><circle cx="100" cy="92" r="4" fill="#ffd86b"/>' +
+  [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
+/* ===== EROOM-END ===== */
 
 
 
