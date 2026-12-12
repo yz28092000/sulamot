@@ -2610,6 +2610,49 @@ input, select, textarea { border-radius: 12px; }
 .rdxbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; position: sticky; bottom: 8px; background: #fff; padding: 8px; border-radius: 14px; box-shadow: 0 6px 18px rgba(27,24,80,.15); z-index: 5; }
 .rdxnext { min-width: 10em; } .rdxst { font-size: 1.05rem; }
 /* RDXCSS-END */
+/* TFZCSS-BEGIN */
+.tfz { --tb: var(--surface); --tc: var(--ink); --tl: var(--line); gap: 12px; }
+.tfzhow { margin: 0; }
+.tfzbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tfzcnt { font-size: 1.05rem; } .tfzclk { font-variant-numeric: tabular-nums; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); }
+.tfzwrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: center; }
+.tfzbox { position: relative; width: min(100%, 34rem); aspect-ratio: 1; border-radius: 18px; padding: 8px; background: var(--tb); border: 3px solid var(--tl); box-shadow: 0 6px 0 var(--edge, var(--tl)); box-sizing: border-box; }
+.tfzg { display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-template-rows: repeat(var(--n), 1fr); width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tfzc { border: 0; background: none; color: var(--tc); font-family: var(--font-head); font-weight: 700; font-size: clamp(1rem, calc(26rem / var(--n) / 1.9), 2.1rem); line-height: 1; cursor: pointer; border-radius: 50%; padding: 0; position: relative; z-index: 2; }
+.tfzc:focus-visible { outline: 3px solid var(--gc, var(--accent)); outline-offset: -3px; }
+.tfzc.anc { background: var(--gc, var(--accent)); color: #fff; }
+.tfzc.hint { animation: tfzh .5s ease-in-out 5 alternate; }
+@keyframes tfzh { to { background: #ffe36b; color: #222; transform: scale(1.18); } }
+.tfzc.sl { background: #ffe36b; color: #3a2a00; box-shadow: 0 0 0 2px #e0a100 inset; }
+.tfzsvg { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; z-index: 1; }
+.tfzsvg line { stroke-width: .74; stroke-linecap: round; opacity: .42; vector-effect: none; }
+.tfzsvg line.rv { opacity: .3; stroke-dasharray: .1 .25; stroke-width: .5; }
+.tfzsvg line.cur { opacity: .3; }
+.tfzside { flex: 1 1 13rem; max-width: 22rem; display: grid; gap: 10px; }
+.tfzl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tfzl li { padding: 6px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); font-size: 1.15rem; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.tfz:not(.x) .tfzl li { flex: 1 1 9rem; }
+.tfzl li.f { border-color: var(--fc); background: color-mix(in srgb, var(--fc) 16%, var(--surface)); }
+.tfzl li.f > b, .tfzl li.f:not(:has(b)) { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--fc); }
+.tfzl li.rv { border-style: dashed; }
+.tfzl li .small { font-size: .9rem; }
+.tfzpic { font-size: 2rem; line-height: 1; }
+.tfzq { letter-spacing: .1em; color: var(--muted, #777); }
+.tfzroot { display: grid; gap: 2px; text-align: center; padding: 8px; border-radius: 14px; background: var(--accent-soft); }
+.tfzroot b { font-size: 1.8rem; font-family: var(--font-head); }
+.tfzsec .row { gap: 8px; } .tfzsec .lcin { max-width: 12rem; }
+.tfzmine { display: grid; gap: 4px; } .tfzmine textarea { font: inherit; padding: 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+.tfz.sk-wood { --tb: linear-gradient(135deg, #c98d4f, #9a6230); --tc: #fff8e8; --tl: #6e4320; }
+.tfz.sk-wood .tfzbox { background: repeating-linear-gradient(8deg, #b97b3f 0 14px, #c88a4b 14px 22px, #ad7036 22px 34px); }
+.tfz.sk-sea .tfzbox { background: radial-gradient(circle at 30% 20%, #7fd6f0, #1c7fb6 60%, #0d4f7c); border-color: #0d4f7c; } .tfz.sk-sea { --tc: #fff; }
+.tfz.sk-night .tfzbox { background: radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 70% 80%, #fff 50%, transparent), radial-gradient(1px 1px at 85% 15%, #fff 50%, transparent), linear-gradient(160deg, #1a1f5c, #0b0d2a); border-color: #2c2f7a; } .tfz.sk-night { --tc: #ffe9a8; }
+.tfz.sk-garden .tfzbox { background: linear-gradient(180deg, #dff5d0, #b6e39a); border-color: #5a9a2c; } .tfz.sk-garden { --tc: #1e4a10; }
+.tfz.sk-paper .tfzbox { background: repeating-linear-gradient(0deg, transparent 0 calc(100% / var(--n, 9) - 1px), #c9d8f0 0 calc(100% / var(--n, 9))), #fffdf6; border-color: #c9d8f0; } .tfz.sk-paper { --tc: #1d2a5a; }
+.tfz.sk-sea .tfzsvg line, .tfz.sk-night .tfzsvg line, .tfz.sk-wood .tfzsvg line { opacity: .6; }
+.tfzopt .tfzmodes .chip { font-weight: 700; }
+@media (max-width: 560px) { .tfzside { max-width: none; } .tfzbox { padding: 4px; } .tfzsvg { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); } }
+@media (prefers-reduced-motion: reduce) { .tfzc.hint { animation: none; background: #ffe36b; color: #222; } }
+/* TFZCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -5409,7 +5452,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { if (GM.id === "rq") rqEnd(); else gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, tfz: gmTfz, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmQ, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -5428,12 +5471,14 @@ function gmIntro() {
   }
   if (GM.id === "rq") opts += rqOptsHTML();
   if (GM.id === "sim") opts += simOptsHTML();
+  if (GM.id === "tfz") opts += tfzOptsHTML();
   if (GM.id === "vtab") opts += vbTabOpts();
   if (g.act && !g.lv) opts += '<div class="row gspdrow"><span>מהירות המשחק</span>' + GSPD.map(function (x, k) { return '<button class="chip" data-gsp="' + k + '" aria-pressed="' + (gmSpdK() === k) + '">' + x[1] + '</button>'; }).join("") + '</div>';
   $("main").innerHTML = gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + g.col + '"><div class="hud"><div class="hmas" aria-hidden="true">' + owlSvg("cheer") + '</div><div class="hbub">' + esc(g.hello) + '</div></div><div class="gpanel gintro"><div class="gintroart" aria-hidden="true">' + (GART[GM.id] || "") + '</div><h2>' + g.n + '</h2><p>' + g.d + '</p>' + gmSchedHTML(GM.id) + opts + '<div class="nav-row"><button class="btn primary lg" id="gstart">' + IC.play + (g.lv ? "לשלב " + (GM.ex.lv + 1) : "יוצאים לדרך!") + '</button></div></div></section>';
   gmBind();
   if (GM.id === "rq") rqOptsBind();
   if (GM.id === "sim") simOptsBind();
+  if (GM.id === "tfz") tfzOptsBind();
   if (GM.id === "vtab") vbTabBind();
   each("[data-wpm]", function (b) { b.addEventListener("click", function () { GM.ex.wpm = parseInt(b.getAttribute("data-wpm"), 10); gmIntro(); }); });
   each("[data-sp]", function (b) { b.addEventListener("click", function () { GM.ex.sp = parseFloat(b.getAttribute("data-sp")); gmIntro(); }); });
@@ -16465,6 +16510,287 @@ function plOrganize() {
   renderPlan = function () { var r = o.apply(this, arguments); Promise.resolve().then(function () { try { plOrganize(); } catch (e) {} }); return r; };
 })();
 /* ===== PLORG-END ===== */
+/* ===== TFZ-BEGIN ===== word search puzzles (תפזורות) in many styles */
+var TFZT = {
+  animals: ["בעלי חיים", [["חתול", "חיה קטנה שאומרת מיאו"], ["כלב", "שומר על הבית ונובח"], ["סוס", "רוכבים עליו, ויש לו רעמה"], ["פרה", "נותנת לנו חלב"], ["ארנב", "יש לו אוזניים ארוכות, והוא אוהב גזר"], ["דג", "שוחה במים ויש לו סנפירים"], ["ציפור", "עפה בשמיים ובונה קן"], ["נמלה", "חרק קטן וחרוץ"], ["אריה", "מלך החיות"], ["פיל", "חיה ענקית עם חדק"], ["גמל", "יש לו דבשת, והוא מסתדר במדבר"], ["דבורה", "עושה דבש"], ["צב", "הולך לאט ונושא את הבית על הגב"], ["כבשה", "נותנת לנו צמר"], ["תרנגול", "קורא קוקוריקו בבוקר"], ["ינשוף", "ער בלילה ורואה בחושך"]]],
+  home: ["בבית", [["שולחן", "אוכלים עליו"], ["כיסא", "יושבים עליו"], ["מיטה", "ישנים בה"], ["חלון", "מסתכלים דרכו החוצה"], ["דלת", "נכנסים ויוצאים דרכה"], ["מנורה", "נותנת אור"], ["מטבח", "מבשלים בו"], ["כרית", "מניחים עליה את הראש בשינה"], ["שמיכה", "מתכסים בה בלילה"], ["מפתח", "פותחים בו את המנעול"], ["ארון", "שומרים בו בגדים"], ["מראה", "רואים בה את עצמנו"], ["מקרר", "שומר על האוכל קר"], ["כוס", "שותים ממנה"], ["צלחת", "שמים עליה אוכל"], ["סבון", "רוחצים בו ידיים"]]],
+  food: ["אוכל", [["לחם", "אוכלים אותו עם חמאה או גבינה, ומברכים עליו המוציא"], ["תפוח", "פרי עגול, אדום או ירוק"], ["בננה", "פרי צהוב וארוך"], ["ענבים", "פירות קטנים שגדלים באשכול"], ["גבינה", "עושים אותה מחלב"], ["אורז", "גרגרים לבנים שמבשלים במים"], ["מרק", "אוכלים אותו חם בכף"], ["ביצה", "התרנגולת מטילה אותה"], ["עגבנייה", "ירק אדום שעושים ממנו רוטב"], ["מלפפון", "ירק ירוק וארוך"], ["תפוז", "פרי כתום שסוחטים ממנו מיץ"], ["דבש", "מתוק, והדבורים עושות אותו"], ["חלב", "לבן, ושותים אותו בכוס"], ["גזר", "ירק כתום שהארנב אוהב"], ["אבטיח", "פרי גדול, ירוק מבחוץ ואדום מבפנים"], ["עוגה", "מכינים אותה בתנור לשמחה"]]],
+  school: ["בכיתה", [["מחברת", "כותבים בה שיעורים"], ["עיפרון", "כותבים בו ואפשר למחוק"], ["מחק", "מוחקים בו טעות"], ["ספר", "קוראים בו"], ["תיק", "נושאים בו את הספרים על הגב"], ["לוח", "המלמד כותב עליו לכל הכיתה"], ["סרגל", "מותחים בו קו ישר"], ["מספריים", "גוזרים בהם נייר"], ["דבק", "מדביקים בו"], ["כיתה", "החדר שבו לומדים"], ["תלמיד", "מי שלומד"], ["הפסקה", "זמן לנוח בין השיעורים"], ["צלצול", "שומעים אותו כשהשיעור נגמר"], ["שיעור", "הזמן שבו לומדים נושא אחד"], ["מחשב", "יש לו מסך ומקלדת"], ["קלמר", "שומרים בו עפרונות"]]],
+  nature: ["טבע", [["שמש", "מאירה ביום"], ["ירח", "מאיר בלילה"], ["כוכב", "נוצץ בשמיים בלילה"], ["ענן", "לבן או אפור, ויורד ממנו גשם"], ["גשם", "טיפות שיורדות מהשמיים"], ["שלג", "לבן וקר, ויורד בחורף"], ["רוח", "מזיזה את העלים ואת העננים"], ["הר", "גבוה מאוד, ומטפסים עליו"], ["נהר", "מים שזורמים בין גדות"], ["ים", "מים רבים ומלוחים עם גלים"], ["עץ", "יש לו גזע, ענפים ועלים"], ["פרח", "צבעוני ויש לו ריח טוב"], ["עלה", "ירוק, וגדל על הענף"], ["אבן", "קשה, ומוצאים אותה באדמה"], ["חול", "יש ממנו הרבה בחוף ובמדבר"], ["קשת", "רואים אותה בענן אחרי הגשם"]]],
+  holy: ["שבת וחגים", [["נרות", "מדליקים לכבוד שבת"], ["חלה", "לחם קלוע לשבת"], ["קידוש", "אומרים על כוס יין בליל שבת"], ["יין", "שותים ממנו בקידוש"], ["סוכה", "יושבים בה בחג הסוכות"], ["לולב", "נוטלים אותו בסוכות יחד עם האתרוג"], ["אתרוג", "פרי ריחני של סוכות"], ["שופר", "תוקעים בו בראש השנה"], ["מצה", "אוכלים אותה בפסח"], ["חנוכייה", "מדליקים בה נרות בחנוכה"], ["סביבון", "מסובבים אותו בחנוכה"], ["מגילה", "קוראים אותה בפורים"], ["רעשן", "מרעישים בו כשקוראים בשם המן"], ["הבדלה", "עושים במוצאי שבת"], ["תפילה", "מדברים בה אל הבורא"], ["ברכה", "אומרים אותה לפני שאוכלים"]]]
+};
+var TFZM = [
+  ["classic", "רגילה", "מוצאים בלוח את המילים מהרשימה."],
+  ["riddle", "חידות", "פותרים חידה, ומחפשים את התשובה בלוח."],
+  ["pic", "תמונות", "רואים תמונה, ומחפשים את המילה שלה."],
+  ["listen", "שמיעה", "לוחצים על הרמקול, שומעים מילה ומחפשים אותה."],
+  ["spell", "כתיב", "בכל מילה חסרה אות. בלוח יש גם מילים בכתיב לא נכון, ומחפשים רק את הנכונות."],
+  ["root", "שורשים", "מוצאים את כל המילים מהשורש. בלוח יש גם מילים משורשים אחרים."],
+  ["secret", "מילה סודית", "מוצאים את כל המילים, והאותיות שנשארות בלוח יוצרות מילה סודית."]
+];
+var TFZS = [["קטן", 7, 5, 0], ["בינוני", 9, 7, 1], ["גדול", 11, 9, 2]];
+var TFZD = [[[0, 1], [1, 0]], [[0, 1], [1, 0], [1, 1], [1, -1]], [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1], [-1, 1]]];
+var TFZK = [["paper", "מחברת"], ["wood", "לוח עץ"], ["sea", "ים"], ["night", "שמי לילה"], ["garden", "גינה"]];
+var TFZCOL = ["#ff8a1f", "#1b8cff", "#12a46b", "#e63e8b", "#7a4dff", "#e0a100", "#0f8a9e", "#d1452e", "#5aa02c", "#b43fb5", "#2f6fd1"];
+var TFZFILL = "אבגדהוזחטיכלמנסעפצקרשתאבדהוילמנרשתםןך";
+var TFZSW = { "א": "ע", "ע": "א", "ט": "ת", "ת": "ט", "כ": "ח", "ח": "כ", "ק": "כ", "ס": "ש", "ש": "ס" };
+function tfzCfg() {
+  var p = cur(); p.set = p.set || {}; var c = p.set.tfz = p.set.tfz || {};
+  if (!c.m) c.m = "classic"; if (!c.th) c.th = "animals"; if (c.sz === undefined) c.sz = 0; if (!c.sk) c.sk = "paper"; if (!c.w) c.w = "";
+  if (c.m === "listen" && !TTS.ok) c.m = "classic";
+  return c;
+}
+function tfzMine(c) { return (c.w || "").split(/[\s,،;\n]+/).map(function (w) { return hPlain(w).replace(/[^א-ת]/g, ""); }).filter(function (w, i, a) { return w.length >= 2 && a.indexOf(w) === i; }); }
+function tfzErrWords() { var p = cur(); return p && p.errs ? Object.keys(p.errs).filter(function (w) { return !p.errs[w].m && /^[א-ת]{2,}$/.test(w); }) : []; }
+function tfzPool(c) {
+  if (c.th === "mine") return tfzMine(c).map(function (w) { return [w, ""]; });
+  if (c.th === "errs") return tfzErrWords().map(function (w) { return [w, ""]; });
+  if (c.th === "mix") { var a = []; Object.keys(TFZT).forEach(function (k) { a = a.concat(TFZT[k][1]); }); return a; }
+  return (TFZT[c.th] || TFZT.animals)[1].slice();
+}
+function tfzOptsHTML() {
+  var c = tfzCfg(), m = TFZM.filter(function (x) { return x[0] !== "listen" || TTS.ok; });
+  var cur0 = TFZM.filter(function (x) { return x[0] === c.m; })[0] || TFZM[0];
+  var th = Object.keys(TFZT).map(function (k) { return [k, TFZT[k][0]]; }).concat([["mix", "הכול מעורב"], ["mine", "המילים שלי"]]);
+  if (tfzErrWords().length >= 4) th.push(["errs", "מחברת הטעויות שלי"]);
+  var h = '<div class="tfzopt"><h3 class="lvh">איזה סוג תפזורת?</h3><div class="row tfzmodes">' + m.map(function (x) { return '<button class="chip" data-tfm="' + x[0] + '" aria-pressed="' + (c.m === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div><p class="small">' + cur0[2] + '</p>';
+  if (c.m !== "root") {
+    h += '<div class="row"><span>נושא</span>' + th.map(function (x) { return '<button class="chip" data-tft="' + x[0] + '" aria-pressed="' + (c.th === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>';
+    if (c.th === "mine") h += '<label class="tfzmine"><span class="small">כותבים מילים, מופרדות ברווח או בפסיק. המילים נשמרות אצל התלמיד.</span><textarea id="tfzw" dir="rtl" rows="2">' + esc(c.w) + '</textarea></label>' + (c.m === "riddle" ? '<p class="small">בחידות עם מילים משלי מופיעה המילה עצמה במקום חידה.</p>' : "");
+  }
+  h += '<div class="row"><span>גודל הלוח</span>' + TFZS.map(function (x, k) { return '<button class="chip" data-tfs="' + k + '" aria-pressed="' + (c.sz === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + ["המילים כתובות רק משמאל לימין בכיוון הקריאה, או מלמעלה למטה.", "המילים כתובות גם באלכסון.", "המילים כתובות בכל הכיוונים, גם הפוך."][c.sz] + '</p>';
+  h += '<div class="row"><span>עיצוב</span>' + TFZK.map(function (x) { return '<button class="chip" data-tfk="' + x[0] + '" aria-pressed="' + (c.sk === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>';
+  h += '<div class="row"><span>שעון</span><button class="chip" data-tfc="1" aria-pressed="' + !!c.clk + '">' + (c.clk ? "מופעל" : "כבוי") + '</button></div></div>';
+  return h;
+}
+function tfzOptsBind() {
+  var c = tfzCfg();
+  function up() { persist(curId); snd("tick"); gmIntro(); }
+  each("[data-tfm]", function (b) { b.addEventListener("click", function () { c.m = b.getAttribute("data-tfm"); up(); }); });
+  each("[data-tft]", function (b) { b.addEventListener("click", function () { c.th = b.getAttribute("data-tft"); up(); }); });
+  each("[data-tfs]", function (b) { b.addEventListener("click", function () { c.sz = +b.getAttribute("data-tfs"); up(); }); });
+  each("[data-tfk]", function (b) { b.addEventListener("click", function () { c.sk = b.getAttribute("data-tfk"); up(); }); });
+  each("[data-tfc]", function (b) { b.addEventListener("click", function () { c.clk = !c.clk; up(); }); });
+  var t = $("tfzw"); if (t) t.addEventListener("input", function () { c.w = t.value.slice(0, 600); persist(curId); });
+}
+/* place words in an N×N grid; returns null if fewer than min words fit */
+function tfzPlace(N, dirs, words, decoys) {
+  var g = [], pl = [], i;
+  for (i = 0; i < N * N; i++) g.push("");
+  function put(w, kind) {
+    for (var t = 0; t < 250; t++) {
+      var d = dirs[Math.floor(Math.random() * dirs.length)], r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N), er = r + d[0] * (w.length - 1), ec = c + d[1] * (w.length - 1), cells = [], ok = true;
+      if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+      for (var k = 0; k < w.length; k++) { var ix = (r + d[0] * k) * N + c + d[1] * k; if (g[ix] && g[ix] !== w.charAt(k)) { ok = false; break; } cells.push(ix); }
+      if (!ok) continue;
+      if (kind && cells.every(function (ix, k) { return g[ix] === w.charAt(k); })) continue;
+      cells.forEach(function (ix, k) { g[ix] = w.charAt(k); });
+      return cells;
+    }
+    return null;
+  }
+  words.forEach(function (x) { if (x.w.length > N) return; var cl = put(x.w); if (cl) { x.cells = cl; pl.push(x); } });
+  (decoys || []).forEach(function (x) { if (x.w.length > N) return; var cl = put(x.w, 1); if (cl) x.cells = cl; });
+  return { g: g, pl: pl, dec: (decoys || []).filter(function (x) { return x.cells; }) };
+}
+function tfzFill(g) { for (var i = 0; i < g.length; i++) if (!g[i]) g[i] = TFZFILL.charAt(Math.floor(Math.random() * TFZFILL.length)); }
+function tfzBoard(c, used) {
+  var S = TFZS[c.sz], N = S[1], want = S[2], dirs = TFZD[S[3]], m = c.m, pool, words = [], dec = [], b, extra = {};
+  function fresh(list) { var a = shuffle(list.filter(function (x) { return used.indexOf(x[0]) < 0; })); return a.length >= 3 ? a : shuffle(list.slice()); }
+  if (m === "root") {
+    var rs = shuffle(gmRoots().filter(function (r) { return r.w.filter(function (w) { return w.length <= N; }).length >= 4 && used.indexOf(r.r) < 0; }));
+    var R = rs[0] || shuffle(ROOTS.slice())[0]; extra.root = R; used.push(R.r);
+    words = shuffle(R.w.filter(function (w) { return w.length <= N; })).slice(0, Math.min(want, 6)).map(function (w) { return { w: w }; });
+    shuffle(ROOTS.filter(function (x) { return x !== R; })).slice(0, S[3] + 2).forEach(function (x) { var w = x.w[Math.floor(Math.random() * x.w.length)]; if (R.w.indexOf(w) < 0) dec.push({ w: w, why: "המילה " + w + " היא מהשורש " + x.r + "." }); });
+    b = tfzPlace(N, dirs, words, dec);
+  } else if (m === "secret") {
+    var NN = [6, 7, 8][c.sz], all = [];
+    Object.keys(TFZT).forEach(function (k) { all = all.concat(TFZT[k][1].map(function (x) { return x[0]; })); });
+    all = all.concat(LCW);
+    pool = fresh(tfzPool(c));
+    for (var tr = 0; tr < 80 && !b; tr++) {
+      var src = shuffle(pool.slice()), ws = [], g0 = null, res = null;
+      for (var j = 0; j < src.length; j++) {
+        ws.push({ w: src[j][0], clue: src[j][1] });
+        res = tfzPlace(NN, TFZD[Math.min(S[3], 1)], ws.map(function (x) { return { w: x.w, clue: x.clue }; }));
+        var left = res.g.filter(function (x) { return !x; }).length;
+        if (left <= 9) break;
+      }
+      if (!res) continue;
+      var L = res.g.filter(function (x) { return !x; }).length, names = res.pl.map(function (x) { return x.w; });
+      if (L < 3) continue;
+      var cand = shuffle(all.filter(function (w) { return w.length === L && names.indexOf(w) < 0; }));
+      if (!cand.length) continue;
+      extra.secret = cand[0]; var k2 = 0;
+      for (var ix = 0; ix < res.g.length; ix++) if (!res.g[ix]) { res.g[ix] = cand[0].charAt(k2++); }
+      extra.N = NN; b = res;
+    }
+    if (!b) { c = Object.assign({}, c, { m: "classic" }); return tfzBoard(c, used); }
+    N = extra.N;
+  } else {
+    pool = fresh(tfzPool(c));
+    if (m === "pic") { var pp = pool.filter(function (x) { return picOf(x[0]); }); if (pp.length < 4) { var al = []; Object.keys(TFZT).forEach(function (k) { al = al.concat(TFZT[k][1]); }); pp = shuffle(al.filter(function (x) { return picOf(x[0]) && used.indexOf(x[0]) < 0; })); } pool = pp; }
+    if (m === "spell") pool = pool.filter(function (x) { return /[אעטתכחקסש]/.test(x[0]); });
+    words = pool.slice(0, want).map(function (x) { return { w: x[0], clue: x[1] }; });
+    if (m === "spell") words.forEach(function (x) {
+      var ks = []; for (var i = 0; i < x.w.length; i++) if (TFZSW[x.w.charAt(i)]) ks.push(i);
+      var k = ks[Math.floor(Math.random() * ks.length)]; x.k = k;
+      var bad = x.w.slice(0, k) + TFZSW[x.w.charAt(k)] + x.w.slice(k + 1);
+      if (Math.random() < 0.7) dec.push({ w: bad, why: "<b>" + bad + "</b> כתובה לא נכון. הכתיב הנכון הוא <b>" + x.w + "</b>.", of: x.w });
+    });
+    b = tfzPlace(N, dirs, words, dec);
+  }
+  tfzFill(b.g);
+  b.pl.forEach(function (x, i) { x.col = TFZCOL[i % TFZCOL.length]; used.push(x.w); });
+  return { N: N, g: b.g, pl: b.pl, dec: b.dec, m: c.m === "secret" && !extra.secret ? "classic" : c.m, root: extra.root, secret: extra.secret, found: 0, hints: 0, done: false, anc: -1, t0: Date.now(), msg: "", sv: "", st: 0 };
+}
+G5INIT.tfz = function () {
+  var c = tfzCfg(), used = [], n = c.sz === 2 ? 2 : 3;
+  if ((c.th === "mine" || c.th === "errs") && tfzPool(c).length < 3) { c.th = "animals"; }
+  GM.items = []; for (var i = 0; i < n; i++) GM.items.push(tfzBoard(c, used));
+  GM.n = GM.items.length;
+};
+function tfzListHTML(it) {
+  if (it.m === "root") return '<div class="tfzroot"><span class="small">השורש</span><b>' + it.root.r + '</b><span class="small">' + esc(it.root.m) + '</span></div><ul class="tfzl">' + it.pl.map(function (x, i) { return '<li class="' + (x.f ? "f" : "") + (x.rv ? " rv" : "") + '" style="--fc:' + x.col + '">' + (x.f || x.rv ? esc(x.w) : '<span class="tfzq">' + "_ ".repeat(x.w.length).trim() + '</span>') + '</li>'; }).join("") + '</ul>';
+  return '<ul class="tfzl">' + it.pl.map(function (x, i) {
+    var txt, cls = (x.f ? "f" : "") + (x.rv ? " rv" : ""), shown = x.f || x.rv;
+    if (it.m === "riddle") txt = shown ? '<b>' + esc(x.w) + '</b><span class="small">' + esc(x.clue || "") + '</span>' : (x.clue ? esc(x.clue) : esc(x.w));
+    else if (it.m === "pic") txt = '<span class="tfzpic" aria-hidden="true">' + (picOf(x.w) || "") + '</span>' + (shown ? '<b>' + esc(x.w) + '</b>' : '<span class="vh">תמונה ' + (i + 1) + '</span>');
+    else if (it.m === "listen") txt = '<button class="btn sm quiet tfzsay" data-tfsay="' + i + '">' + IC.speaker + (shown ? esc(x.w) : "מילה " + (i + 1)) + '</button>';
+    else if (it.m === "spell" && !shown) txt = esc(x.w.slice(0, x.k)) + '<u class="gblank">?</u>' + esc(x.w.slice(x.k + 1));
+    else txt = esc(x.w);
+    return '<li class="' + cls + '" style="--fc:' + x.col + '"' + (it.m !== "listen" && TTS.ok && shown ? ' data-tfsay="' + i + '"' : "") + '>' + txt + '</li>';
+  }).join("") + '</ul>';
+}
+function tfzCenter(N, ix) { var r = Math.floor(ix / N), c = ix % N; return [(N - c - 0.5), r + 0.5]; }
+function tfzLine(N, a, b, col, cls) { var p = tfzCenter(N, a), q = tfzCenter(N, b); return '<line class="' + (cls || "") + '" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="' + col + '"/>'; }
+function tfzSvg(it) {
+  var h = it.pl.filter(function (x) { return x.f || x.rv; }).map(function (x) { return tfzLine(it.N, x.cells[0], x.cells[x.cells.length - 1], x.col, x.rv ? "rv" : ""); }).join("");
+  return '<svg class="tfzsvg" viewBox="0 0 ' + it.N + ' ' + it.N + '" preserveAspectRatio="none" aria-hidden="true"><g class="tfzdone">' + h + '</g><g id="tfzsel"></g></svg>';
+}
+function tfzLeft(it) { var on = {}; it.pl.forEach(function (x) { x.cells.forEach(function (ix) { on[ix] = 1; }); }); return it.g.map(function (_, i) { return i; }).filter(function (i) { return !on[i]; }); }
+function gmTfz() {
+  var it = GM.items[GM.i], c = tfzCfg(), N = it.N, total = it.pl.length, left = it.m === "secret" && it.done ? tfzLeft(it) : [];
+  var cells = it.g.map(function (ch, i) { var cl = "tfzc" + (left.indexOf(i) >= 0 ? " sl" : "") + (i === it.anc ? " anc" : ""); return '<button class="' + cl + '" data-ti="' + i + '" tabindex="' + (i === (it.foc || 0) ? 0 : -1) + '" aria-label="' + ch + ', שורה ' + (Math.floor(i / N) + 1) + ', טור ' + (i % N + 1) + '">' + ch + '</button>'; }).join("");
+  var bar = '<div class="tfzbar"><span class="tfzcnt"><b>' + it.found + '</b> מתוך ' + total + '</span>' + (c.clk ? '<span class="tfzclk" id="tfzclk">' + tfzTime(it) + '</span>' : "") +
+    (!it.done ? '<button class="btn sm quiet" id="tfzhint">רמז</button><button class="btn sm quiet" id="tfzgive">להראות את התשובות</button>' : "") + '</div>';
+  var tail = "";
+  if (it.done && it.m === "secret" && it.st < 3) {
+    tail = '<div class="tfzsec"><p class="gqq">האותיות שנשארו מסומנות בלוח. קוראים אותן לפי הסדר, שורה אחרי שורה, מימין לשמאל. מה המילה הסודית?</p><div class="row"><label class="vh" for="tfzsin">המילה הסודית</label><input id="tfzsin" class="lcin" dir="rtl" autocomplete="off" spellcheck="false" value="' + esc(it.sv) + '"><button class="btn primary" id="tfzschk">בדיקה</button></div>' + (it.msg ? gmFb(false, it.msg) : "") + '</div>';
+  } else if (it.done) {
+    tail = gmFb(it.sc === 1, it.endMsg || "") + '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (GM.i + 1 >= GM.n ? "לסיום" : "ללוח הבא") + '</button></div>';
+  } else if (it.msg) tail = '<div class="fb' + (it.good ? " good" : "") + '" role="status">' + it.msg + '</div>';
+  var h = '<div class="gpanel tfz sk-' + c.sk + '"><p class="gqq tfzhow">' + ({ classic: "מחפשים את המילים. גוררים מהאות הראשונה עד האחרונה, או לוחצים על האות הראשונה ואז על האחרונה.", riddle: "פותרים כל חידה ומחפשים את התשובה בלוח.", pic: "מחפשים בלוח את המילה של כל תמונה.", listen: "לוחצים על רמקול, שומעים את המילה ומחפשים אותה בלוח.", spell: "משלימים בראש את האות החסרה, ומחפשים את המילה בכתיב הנכון. בלוח מסתתרות גם מילים בכתיב לא נכון.", root: "מחפשים בלוח מילים מהשורש. יש בלוח גם מילים משורשים אחרים.", secret: "מוצאים את כל המילים. האותיות שיישארו יוצרות מילה סודית." })[it.m] + '</p>' + bar +
+    '<div class="tfzwrap"><div class="tfzbox" style="--n:' + N + '"><div class="tfzg" id="tfzg" style="--n:' + N + '" role="group" aria-label="לוח התפזורת">' + cells + '</div>' + tfzSvg(it) + '</div><div class="tfzside">' + tfzListHTML(it) + '</div></div>' + tail + '</div>';
+  $("main").innerHTML = gmFrame(h); gmBind();
+  tfzBind(it);
+  tfzClock();
+}
+function tfzTime(it) { var s = Math.round(((it.t1 || Date.now()) - it.t0) / 1000); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+function tfzClock() { clearInterval(GM.ex.tfzT); GM.ex.tfzT = setInterval(function () { var e = $("tfzclk"); if (!e || V.view !== "gplay" || GM.id !== "tfz") { clearInterval(GM.ex.tfzT); return; } e.textContent = tfzTime(GM.items[GM.i]); }, 1000); }
+function tfzBind(it) {
+  var grid = $("tfzg"), N = it.N, sel = $("tfzsel"), drag = null;
+  each("[data-tfsay]", function (b) { b.addEventListener("click", function () { gmRead(it.pl[+b.getAttribute("data-tfsay")].w); }); });
+  if ($("tfzhint")) $("tfzhint").addEventListener("click", function () {
+    var w = it.pl.filter(function (x) { return !x.f; })[0]; if (!w) return;
+    it.hints++; var e = grid.querySelector('[data-ti="' + w.cells[0] + '"]'); if (e) { e.classList.add("hint"); setTimeout(function () { e.classList.remove("hint"); }, 2600); }
+    it.msg = "האות המהבהבת היא האות הראשונה של אחת המילים."; it.good = false; var f = document.querySelector(".tfz .fb"); if (f) f.innerHTML = it.msg;
+    else { var d = document.createElement("div"); d.className = "fb"; d.setAttribute("role", "status"); d.innerHTML = it.msg; document.querySelector(".tfz").appendChild(d); }
+    snd("tick");
+  });
+  if ($("tfzgive")) $("tfzgive").addEventListener("click", function () { it.pl.forEach(function (x) { if (!x.f) x.rv = 1; }); tfzEnd(it); });
+  if ($("tfzschk")) {
+    var inp = $("tfzsin");
+    var go2 = function () { it.sv = inp.value.trim(); if (!it.sv) return; it.st++; var ok = hPlain(it.sv).replace(/\s+/g, "") === it.secret;
+      if (ok) { it.secOk = 1; it.st = 3; tfzScore(it); gmCredit(it.sc); confetti(18); it.endMsg = "המילה הסודית היא <b>" + it.secret + "</b>. " + it.endMsg; }
+      else if (it.st >= 3) { it.endMsg = "המילה הסודית היא <b>" + it.secret + "</b>. " + it.endMsg; gmCredit(it.sc); }
+      else { it.msg = "זו לא המילה. קוראים שוב את האותיות המסומנות, שורה אחרי שורה."; snd("bad"); }
+      renderGPlay(); };
+    $("tfzschk").addEventListener("click", go2); inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go2(); } }); inp.focus();
+  }
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+  if (it.done) return;
+  function rc(ix) { return [Math.floor(ix / N), ix % N]; }
+  function snap(a, b) {
+    var p = rc(a), q = rc(b), dr = q[0] - p[0], dc = q[1] - p[1], ar = Math.abs(dr), ac = Math.abs(dc);
+    if (!ar && !ac) return [a];
+    if (ar * 2 < ac) dr = 0; else if (ac * 2 < ar) dc = 0; else { var m = Math.max(ar, ac); dr = Math.sign(dr) * m; dc = Math.sign(dc) * m; }
+    var L = Math.max(Math.abs(dr), Math.abs(dc)), sr = Math.sign(dr), sc = Math.sign(dc), out = [];
+    for (var k = 0; k <= L; k++) { var r = p[0] + sr * k, c = p[1] + sc * k; if (r < 0 || r >= N || c < 0 || c >= N) break; out.push(r * N + c); }
+    return out;
+  }
+  function show(cl) { sel.innerHTML = cl.length ? tfzLine(N, cl[0], cl[cl.length - 1], "var(--gc)", "cur") : ""; }
+  function cellAt(x, y) { var e = document.elementFromPoint(x, y); e = e && e.closest ? e.closest("[data-ti]") : null; return e && grid.contains(e) ? +e.getAttribute("data-ti") : -1; }
+  grid.addEventListener("pointerdown", function (e) {
+    var ix = cellAt(e.clientX, e.clientY); if (ix < 0) return; e.preventDefault();
+    drag = { a: ix, b: ix, moved: false }; try { grid.setPointerCapture(e.pointerId); } catch (er) {} show([ix]);
+  });
+  grid.addEventListener("pointermove", function (e) {
+    if (!drag) return; var ix = cellAt(e.clientX, e.clientY); if (ix < 0 || ix === drag.b) return;
+    drag.b = ix; drag.moved = true; show(snap(drag.a, ix));
+  });
+  function up() {
+    if (!drag) return; var d = drag; drag = null;
+    if (!d.moved || d.a === d.b) { tap(d.a); return; }
+    show([]); tfzTry(it, snap(d.a, d.b));
+  }
+  grid.addEventListener("pointerup", up); grid.addEventListener("pointercancel", function () { drag = null; show([]); });
+  function tap(ix) {
+    if (it.anc < 0) { it.anc = ix; each(".tfzc.anc", function (b) { b.classList.remove("anc"); }); var b = grid.querySelector('[data-ti="' + ix + '"]'); if (b) b.classList.add("anc"); show([ix]); snd("tick"); return; }
+    var a = it.anc; it.anc = -1; if (a === ix) { show([]); each(".tfzc.anc", function (b) { b.classList.remove("anc"); }); return; }
+    tfzTry(it, snap(a, ix));
+  }
+  grid.addEventListener("click", function (e) { if (e.detail) return; var b = e.target.closest("[data-ti]"); if (b) tap(+b.getAttribute("data-ti")); });
+  grid.addEventListener("keydown", function (e) {
+    var b = e.target.closest("[data-ti]"); if (!b) return; var ix = +b.getAttribute("data-ti"), r = Math.floor(ix / N), c = ix % N;
+    var mv = { ArrowRight: [0, -1], ArrowLeft: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!mv) return; e.preventDefault();
+    r = Math.max(0, Math.min(N - 1, r + mv[0])); c = Math.max(0, Math.min(N - 1, c + mv[1])); var n = r * N + c, nb = grid.querySelector('[data-ti="' + n + '"]');
+    b.tabIndex = -1; nb.tabIndex = 0; nb.focus(); it.foc = n;
+  });
+}
+function tfzTry(it, cl) {
+  var s = cl.map(function (ix) { return it.g[ix]; }).join(""), rs = s.split("").reverse().join("");
+  function same(a) { return a.length === cl.length && (a.every(function (v, k) { return v === cl[k]; }) || a.every(function (v, k) { return v === cl[cl.length - 1 - k]; })); }
+  var hit = it.pl.filter(function (x) { return !x.f && (same(x.cells) || x.w === s || x.w === rs); })[0];
+  it.foc = cl[0];
+  if (hit) {
+    if (!same(hit.cells)) hit.cells = s === hit.w ? cl : cl.slice().reverse();
+    hit.f = 1; it.found++; it.good = true;
+    it.msg = (it.m === "spell" ? "נכון, <b>" + hit.w + "</b> בכתיב הנכון." : it.m === "riddle" && hit.clue ? "<b>" + hit.w + "</b>: " + esc(hit.clue) + "." : "מצאת את <b>" + hit.w + "</b>.");
+    snd("good"); if (TTS.ok && it.m !== "listen") gmRead(hit.w);
+    if (it.found >= it.pl.length) { tfzEnd(it); return; }
+  } else {
+    var dc = (it.dec || []).filter(function (x) { return x.w === s || x.w === rs; })[0], done = it.pl.filter(function (x) { return x.f && (x.w === s || x.w === rs); })[0];
+    it.good = false;
+    if (dc) { it.msg = dc.why; it.miss = (it.miss || 0) + 1; if (it.m === "spell" && dc.of) errLog(dc.of, false); snd("bad"); }
+    else if (done) { it.msg = "את <b>" + done.w + "</b> כבר מצאת."; snd("tick"); }
+    else if (cl.length < 2) { it.msg = ""; }
+    else { it.msg = "<b>" + esc(s) + "</b> היא לא אחת המילים. מנסים שוב."; snd("bad"); }
+  }
+  renderGPlay();
+}
+function tfzScore(it) {
+  var tot = it.pl.length, f = it.pl.filter(function (x) { return x.f; }).length, sc = Math.max(0, (f - it.hints * 0.5 - (it.miss || 0) * 0.5) / tot);
+  if (it.m === "secret") sc = sc * 0.8 + (it.secOk ? 0.2 : 0);
+  it.sc = sc >= 0.999 ? 1 : Math.round(sc * 4) / 4;
+}
+function tfzEnd(it) {
+  it.done = true; it.t1 = Date.now(); it.msg = ""; tfzScore(it);
+  var f = it.pl.filter(function (x) { return x.f; }).length, tot = it.pl.length, tm = tfzCfg().clk ? " הזמן: " + tfzTime(it) + "." : "";
+  it.endMsg = (f === tot ? "מצאת את כל " + tot + " המילים." : "מצאת " + f + " מתוך " + tot + " מילים. המילים שלא נמצאו מסומנות בקו מקווקו.") + (it.hints ? " השתמשת ב" + (it.hints === 1 ? "רמז אחד" : "־" + it.hints + " רמזים") + "." : "") + tm;
+  if (it.m === "secret" && f < tot) it.st = 3;
+  if (it.m !== "secret" || it.st >= 3) { gmCredit(it.sc); if (it.sc === 1) confetti(16); }
+  if (it.m === "secret" && f < tot) it.endMsg = "המילה הסודית הייתה <b>" + it.secret + "</b>. " + it.endMsg;
+  renderGPlay();
+}
+GAMES.tfz = { dom: "dec", n: "תפזורות", d: "מחפשים מילים שמסתתרות בלוח האותיות. יש הרבה סוגים: רגילה, חידות, תמונות, שמיעה, כתיב, שורשים ומילה סודית, בשלושה גדלים ובכמה עיצובים.", hello: "מוכנים לחפש? המילים מסתתרות בין האותיות.", how: "", col: "#2a8f9e" };
+GSCHED.tfz = [["בוחרים סוג תפזורת, נושא וגודל.", "מחפשים מילה בלוח, וגוררים מהאות הראשונה שלה עד האחרונה. אפשר גם ללחוץ על האות הראשונה ואז על האחרונה.", "אחרי שמוצאים את כל המילים עוברים ללוח הבא."], "2–3 לוחות", "5–10 דקות", 0];
+GART.tfz = (function () {
+  var L = "שמשירחכוכבענןגשםאבןהרים", h = "", k = 0;
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 9; c++) { var x = 296 - c * 32, y = 22 + r * 32; h += '<text x="' + x + '" y="' + (y + 13) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" opacity="' + (r === 1 && c > 1 && c < 6 ? 1 : .55) + '" style="font-family:var(--font-head),sans-serif">' + L.charAt(k++ % L.length) + '</text>'; }
+  return '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5tfz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fc1c9"/><stop offset="1" stop-color="#1d5f8a"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5tfz)"/><rect x="100" y="38" width="138" height="30" rx="15" fill="#ffe36b" opacity=".55"/><line x1="60" y1="20" x2="250" y2="140" stroke="#ff8a1f" stroke-width="22" stroke-linecap="round" opacity=".35"/>' + h + '</svg>';
+})();
+/* ===== TFZ-END ===== */
 
 
 
