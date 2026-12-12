@@ -2753,6 +2753,7 @@ function markSpeaking(i) {
   });
 }
 function speakList(items, startAt, onItem, onDone) {
+  if (V.view === "read") T.rx = 1;
   if (!TTS.ok) { updateTtsUi(); return; }
   var my = ++TTS.token;
   try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -2847,10 +2848,25 @@ function planeScores(list) {
   PLANE_ORDER.forEach(function (k) { out[k] = g[k] ? { sc: wscore(g[k]), n: g[k].length } : null; });
   return out;
 }
+/* the reading pace, from the most exact measure there is in the period:
+   1. recorded reading aloud (the time from the first word heard to the last),
+   2. reading with the manual highlight (from "read!" to the last word marked),
+   3. otherwise, silent reading: only readings without listening, recording or long breaks, as an estimate.
+   The middle value (median) is used, so one long break does not pull the pace down. */
+function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : 0; }
+function fluencyBest(p, from, to, reads) {
+  var inR = function (x) { return x && x.t >= from && x.t < to; };
+  var rec = (p.aloud || []).filter(function (x) { return inR(x) && x.wpm && x.n >= 10 && x.wpm >= 8 && x.wpm <= 300; });
+  if (rec.length) return { wpm: Math.round(median(rec.map(function (x) { return x.wpm; }))), n: rec.length, src: "rec", wc: rec.filter(function (x) { return x.wc; }).length ? Math.round(median(rec.filter(function (x) { return x.wc; }).map(function (x) { return x.wc; }))) : null };
+  var man = (p.pace || []).filter(function (x) { return inR(x) && x.wpm && x.n >= 10 && x.wpm <= 300; });
+  if (man.length) return { wpm: Math.round(median(man.map(function (x) { return x.wpm; }))), n: man.length, src: "man" };
+  var f = fluency(reads); return f ? { wpm: f.wpm, n: f.n, src: "silent" } : null;
+}
+var FLSRC = { rec: "לפי הקלטות קריאה", man: "לפי קריאה עם הדגשה", silent: "הערכה לפי זמן הקריאה" };
 function fluency(reads) {
   var ws = [];
-  reads.forEach(function (r) { if (r.ms >= 1000) { var w = r.w / (r.ms / 60000); if (w <= 400) ws.push(w); } });
-  return ws.length ? { wpm: Math.round(avg(ws)), n: ws.length } : null;
+  reads.forEach(function (r) { if (r.v && r.ms >= 3000 && !r.x && r.w >= 15) { var w = r.w / (r.ms / 60000); if (w >= 12 && w <= 300) ws.push(w); } });
+  return ws.length ? { wpm: Math.round(median(ws)), n: ws.length } : null;
 }
 function keysFor(p, sid) { var seen = {}; p.atts.forEach(function (a) { if (a.s === sid) seen[a.q] = 1; }); return Object.keys(seen).length; }
 function keyCount(p) { var n = 0; ST.forEach(function (s) { n += keysFor(p, s.id); }); return n; }
@@ -2918,9 +2934,10 @@ function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
     if (ups.length) out.push("שיפור משמעותי לעומת התקופה הקודמת במישורים: " + ups.join(", ") + ".");
     if (downs.length) out.push("ירידה לעומת התקופה הקודמת במישורים: " + downs.join(", ") + ". ירידה קטנה יכולה לנבוע גם מקטעים קשים יותר.");
   }
-  var fl = fluency(R), pfl = PR ? fluency(PR) : null;
+  var fl = fluencyBest(p, rng.from, rng.to, R), pfl = PR ? fluencyBest(p, rng.pf, rng.pt, PR) : null;
+  if (pfl && fl && pfl.src !== fl.src) pfl = null;
   if (fl) {
-    var ft = "קצב הקריאה הממוצע הוא " + fl.wpm + " מילים בדקה (מתוך " + fl.n + " קריאות).";
+    var ft = "קצב הקריאה הוא " + fl.wpm + " מילים בדקה (" + FLSRC[fl.src] + ", " + fl.n + " מדידות)." + (fl.wc ? " מילים נכונות בדקה: " + fl.wc + "." : "") + (fl.src === "silent" ? " למדידה מדויקת כדאי להקליט קריאה בקול או לקרוא עם הדגשה." : "");
     if (pfl && pfl.n >= 2 && fl.n >= 2) {
       var ch = Math.round(100 * (fl.wpm - pfl.wpm) / pfl.wpm);
       ft += " בתקופה הקודמת: " + pfl.wpm + ".";
@@ -3236,7 +3253,7 @@ function renderLibrary() {
 function startStory(sid) {
   G = { sid: sid, qi: 0, fi: 0, run: [], st: null, ev: null, perm: null };
   micReset();
-  T.rs = Date.now(); T.rh = T.hid;
+  T.rs = Date.now(); T.rh = T.hid; T.rx = 0;
   go("read");
 }
 
@@ -3288,7 +3305,7 @@ function renderRead() {
   $("tolib").addEventListener("click", function () { go("library"); });
   $("toq").addEventListener("click", function () {
     var p = cur();
-    p.reads.push({ t: Date.now(), s: st.id, ms: elapsed(T.rs, T.rh), w: st.words });
+    var rr = { t: Date.now(), s: st.id, ms: elapsed(T.rs, T.rh), w: st.words, v: 1 }; if (T.rx) rr.x = 1; p.reads.push(rr);
     taskHook("read", st.id);
     if (p.reads.length > 500) p.reads.splice(0, p.reads.length - 500);
     persist(curId);
@@ -3399,7 +3416,7 @@ function renderSum() {
   var st = STORY[G.sid], p = cur();
   if (!st.q.length) {
     var last = null; p.reads.forEach(function (r) { if (r.s === st.id) last = r; });
-    var wpm = last ? Math.round(last.w / (last.ms / 60000)) : 0;
+    var wpm = last && last.v && !last.x ? Math.round(last.w / (last.ms / 60000)) : 0;
     $("main").innerHTML = '<article class="card"><span class="eyebrow">סיום קטע</span><h1 style="font-size:1.9rem">' + esc(nq(st.title, st)) + '</h1>' +
       '<p>' + (last ? "הקטע נקרא ב" + fmt(last.ms) + (wpm > 0 && wpm <= 400 ? ", בקצב של בערך " + wpm + " מילים בדקה" : "") + "." : "הקטע נקרא.") + '</p>' +
       '<p class="small">זהו קטע לקריאה בלבד, ולכן אין בו שאלות. אפשר לחזור אליו ולבדוק קריאה בקול' + (st.custom ? ", או ליצור לו שאלות בעמוד הניהול" : "") + '.</p>' +
@@ -3703,6 +3720,7 @@ function micInit() {
 }
 function micStart(scope) {
   if (!DICT || micActive() || RDX.man) return;
+  T.rx = 1;
   stopSpeech(); micTickStop();
   RD = micBlank(); RD.st = "starting"; RD.scope = scope; RD.sid = G.sid;
   micUi();
@@ -4100,6 +4118,7 @@ function rdxCountStop() { if (!RDX.cd) return; clearTimeout(RDX.cd.t); if (RDX.c
 /* ---- the manual mode: the reader moves the light word by word, and the pace is counted ---- */
 function rdxManStart() {
   if (micActive() || RDX.man) return;
+  T.rx = 1;
   stopSpeech(); RD.res = null; RDX.words = rdxWords(-1); RDX.tW = {}; rdxClear();
   if (!RDX.words.length) return;
   RDX.man = { pos: 0, t0: 0, tl: 0, steps: 0, done: false };
@@ -4242,7 +4261,8 @@ function renderStats() {
   var A = attsIn(p, rng.from, rng.to), R = readsIn(p, rng.from, rng.to);
   var PA = rng.pf === null ? null : attsIn(p, rng.pf, rng.pt), PR = rng.pf === null ? null : readsIn(p, rng.pf, rng.pt);
   var planes = planeScores(A), pplanes = PA ? planeScores(PA) : null;
-  var sc = wscore(A), psc = PA ? wscore(PA) : null, fl = fluency(R), pfl = PR ? fluency(PR) : null;
+  var sc = wscore(A), psc = PA ? wscore(PA) : null, fl = fluencyBest(p, rng.from, rng.to, R), pfl = PR ? fluencyBest(p, rng.pf, rng.pt, PR) : null;
+  if (pfl && fl && pfl.src !== fl.src) pfl = null;
   var firstOk = A.filter(function (a) { return a.n === 0; }).length;
   var AL = (p.aloud || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to && x.n >= 5; }), alTile = '<div class="tile"><span class="lab">קריאה בקול</span><b>' + (AL.length ? pct(avg(AL.map(function (x) { return x.acc; }))) : "—") + '</b><span class="sub">' + (AL.length ? "דיוק ממוצע ב־" + AL.length + " קריאות" : "עוד אין קריאות בקול") + '</span></div>';
   var stories = {}; A.forEach(function (a) { stories[a.s] = 1; }); R.forEach(function (r) { stories[r.s] = 1; });
@@ -4253,7 +4273,7 @@ function renderStats() {
   var dOverall = deltaWords(sc, psc, A.length, PA ? PA.length : 0);
   h += '<div class="tiles">' +
     '<div class="tile"><span class="lab">ציון הבנה משוקלל</span><b>' + (sc !== null ? pct(sc) : "—") + '</b><span class="sub">' + (dOverall ? '<span class="dl ' + dOverall.cls + '">' + dOverall.t + '</span>' : (rng.k === "a" ? "כל הנתונים" : "אין מספיק נתונים להשוואה")) + '</span></div>' +
-    '<div class="tile"><span class="lab">קצב קריאה</span><b>' + (fl ? fl.wpm : "—") + '</b><span class="sub">מילים בדקה' + (fl && pfl ? " · קודם: " + pfl.wpm : "") + '</span></div>' +
+    '<div class="tile"><span class="lab">קצב קריאה</span><b>' + (fl ? fl.wpm : "—") + '</b><span class="sub">' + (fl ? 'מילים בדקה' + (fl.src === "silent" ? ' (בקירוב)' : '') + (pfl ? " · קודם: " + pfl.wpm : "") + '<br>' + FLSRC[fl.src] : 'אין עדיין מדידה. מקליטים קריאה בקול או קוראים עם הדגשה') + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים</span><b>' + Object.keys(stories).length + '</b><span class="sub">נקראו בתקופה</span></div>' +
     '<div class="tile"><span class="lab">נכון בניסיון ראשון</span><b>' + (A.length ? pct(firstOk / A.length) : "—") + '</b><span class="sub">' + firstOk + ' מתוך ' + A.length + ' שאלות</span></div>' + alTile + '</div>';
   h += '<section class="card"><h2>מישורי הבנה</h2><div class="two" style="align-items:center">' + '<div>' + radarSVG(planes, pplanes) + '<div class="legend"><span>התקופה הנוכחית</span>' + (pplanes ? '<span class="p">התקופה הקודמת</span>' : "") + '</div></div><div style="display:grid;gap:14px">';
@@ -4280,7 +4300,9 @@ function renderStats() {
   var rows = Object.keys(stories).map(function (sid) {
     var sa = A.filter(function (a) { return a.s === sid; }), sr = R.filter(function (r) { return r.s === sid; });
     var last = sr.length ? sr[sr.length - 1] : null;
-    return { st: STORY[sid], times: sr.length, last: last, wpm: last ? Math.round(last.w / (last.ms / 60000)) : null, sc: sa.length ? wscore(sa) : null };
+    var ex = (p.aloud || []).concat(p.pace || []).filter(function (x) { return x.s === sid && x.wpm && x.n >= 10 && x.t >= rng.from && x.t < rng.to; }).sort(function (a, b) { return b.t - a.t; })[0];
+    var sw = last && last.v && !last.x ? Math.round(last.w / (last.ms / 60000)) : null;
+    return { st: STORY[sid], times: sr.length, last: last, wpm: ex ? ex.wpm : (sw && sw >= 12 && sw <= 300 ? "~" + sw : null), sc: sa.length ? wscore(sa) : null };
   }).sort(function (a, b) { return a.st.lvl - b.st.lvl; });
   if (rows.length) {
     h += '<section class="card"><h2>לפי סיפורים</h2><div class="tbl"><table><thead><tr><th>סיפור</th><th>דרגה</th><th>פעמים</th><th>זמן קריאה אחרון</th><th>מילים בדקה</th><th>ציון הבנה</th></tr></thead><tbody>';

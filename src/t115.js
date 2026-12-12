@@ -1,0 +1,25 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => { const b = await chromium.launch(); const errs = [];
+  const pg = await b.newPage({ viewport: { width: 420, height: 900 } }); pg.on('pageerror', e => errs.push(e.message));
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
+  const id = await pg.evaluate(() => Object.keys(P)[0]);
+  const tile = async () => { await pg.evaluate(id => { curId = id; V.period = 'm'; go('stats'); }, id); await pg.waitForTimeout(300); return (await pg.locator('.tile', { hasText: 'קצב קריאה' }).innerText()).replace(/\s+/g, ' '); };
+  const now = Date.now(), s0 = await pg.evaluate(() => ST[0].id);
+  /* like the screenshot: two stories with long screen time (listening and questions) */
+  await pg.evaluate(([id, now, s0]) => { P[id].reads = [{ t: now - 5e5, s: s0, ms: 240000, w: 80 }, { t: now - 4e5, s: s0, ms: 180000, w: 60 }, { t: now - 3.5e5, s: s0, ms: 60000, w: 70, v: 1 }]; }, [id, now, s0]);
+  console.log('old data only:', await tile());
+  await pg.evaluate(([id, now, s0]) => { P[id].reads.push({ t: now - 3e5, s: s0, ms: 200000, w: 80, x: 1 }); }, [id, now, s0]);
+  console.log('+ a reading with listening (left out):', await tile());
+  await pg.evaluate(([id, now, s0]) => { P[id].pace = [{ t: now - 2e5, s: s0, n: 40, secs: 30, wpm: 80 }]; }, [id, now, s0]);
+  console.log('+ manual highlight 80:', await tile());
+  await pg.evaluate(([id, now, s0]) => { P[id].aloud = [{ t: now - 1e5, s: s0, sc: -1, acc: 0.95, n: 60, wpm: 92, wc: 87 }, { t: now - 9e4, s: s0, sc: -1, acc: 0.9, n: 50, wpm: 100, wc: 90 }, { t: now - 8e4, s: s0, sc: -1, acc: 0.9, n: 50, wpm: 20, wc: 18 }]; }, [id, now, s0]);
+  console.log('+ recordings 92, 100, 20:', await tile());
+  console.log('summary:', await pg.evaluate(() => [...document.querySelectorAll('#main li')].map(x => x.innerText).filter(t => /קצב/.test(t)).join(' / ')));
+  await pg.locator('.tile', { hasText: 'קצב קריאה' }).screenshot({ path: '/tmp/flt.png' });
+  console.log('ERRS', errs); await b.close(); })();
