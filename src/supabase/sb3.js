@@ -282,7 +282,7 @@ function sbAdmOv(A) {
 function sbCsv(rows) { var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }; return "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"); }
 function sbLrnRow(x, em) {
   var u = em[x.owner] || {}, p = x.p, ws = p.ws || [], rd = (p.reads || []).filter(function (r) { return typeof r.sc === "number"; });
-  return { acc: u.full_name || u.email || "", mail: u.email || "", name: p.name, sec: p.sec === "write" ? "כתיבה" : "קריאה", lvl: p.level, last: x.last, reads: (p.reads || []).length, games: (p.games || []).length, writes: (p.writes || []).length, ws: ws.length, wsAvg: ws.length ? Math.round(avg(ws.map(function (w) { return w.sc; }))) : null, rdAvg: rd.length ? Math.round(avg(rd.map(function (r) { return r.sc; }))) : null, aloud: (p.aloud || []).length };
+  return { acc: u.full_name || u.email || "", mail: u.email || "", name: p.name, sec: secLabel(p), lvl: p.level, last: x.last, reads: (p.reads || []).length, games: (p.games || []).length, writes: (p.writes || []).length, ws: ws.length, wsAvg: ws.length ? Math.round(avg(ws.map(function (w) { return w.sc; }))) : null, rdAvg: rd.length ? Math.round(avg(rd.map(function (r) { return r.sc; }))) : null, aloud: (p.aloud || []).length };
 }
 function sbMakeRep(A, kind) {
   var date = new Date().toISOString().slice(0, 10), em = {}; A.users.forEach(function (u) { em[u.id] = u; });
@@ -315,7 +315,7 @@ function sbAdmLrn(A) {
   var host = $("sbtab"); if (!host) return;
   var em = {}; A.users.forEach(function (u) { em[u.id] = u; });
   var q = SBL.q.trim().toLowerCase();
-  var L = A.learners.filter(function (x) { var u = em[x.owner] || {}; return (SBL.sec === "all" || (SBL.sec === "write" ? x.p.sec === "write" : x.p.sec !== "write")) && (!q || (x.p.name + " " + (u.full_name || "") + " " + (u.email || "")).toLowerCase().indexOf(q) >= 0); });
+  var L = A.learners.filter(function (x) { var u = em[x.owner] || {}; return (SBL.sec === "all" || secHas(x.p, SBL.sec)) && (!q || (x.p.name + " " + (u.full_name || "") + " " + (u.email || "")).toLowerCase().indexOf(q) >= 0); });
   L.sort(function (a, b) { return SBL.sort === "name" ? a.p.name.localeCompare(b.p.name, "he") : (SBL.sort === "lvl" ? (b.p.level - a.p.level) : (b.last - a.last)); });
   var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">כל הלומדים</h2><p class="small">' + A.learners.length + ' לומדים בכל החשבונות. לוחצים ׳דוח מלא׳ כדי לראות את כל ההתקדמות של לומד.</p></div></div>' +
     '<div class="sbfilters"><label class="field"><span class="vh">חיפוש</span><input id="lrq" placeholder="חיפוש לפי שם לומד או חשבון" value="' + esc(SBL.q) + '"></label>' +

@@ -252,12 +252,12 @@ function sbLearnersHTML(L) {
   L = L.slice().sort(function (a, b) { return b.last - a.last; });
   return '<div class="tscroll"><table class="rgtable sbinner"><thead><tr><th>תלמיד</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>דפי עבודה</th><th></th></tr></thead><tbody>' + L.map(function (x) {
     var p = x.p, ws = p.ws || [];
-    return '<tr><td>' + esc(p.name) + '</td><td>' + (p.sec === "write" ? "כתיבה" : "קריאה") + '</td><td>' + p.level + '</td><td>' + (x.last ? new Date(x.last).toLocaleDateString("he-IL") : "—") + '</td><td>' + (p.reads || []).length + '</td><td>' + (p.games || []).length + '</td><td>' + ws.length + (ws.length ? ' · ' + Math.round(avg(ws.map(function (w) { return w.sc; }))) + '%' : '') + '</td><td><button class="btn sm primary" data-sbv="' + esc(x.k) + '" data-sbo="' + esc(x.owner) + '">' + IC.chart + 'דוח מלא</button></td></tr>';
+    return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td>' + p.level + '</td><td>' + (x.last ? new Date(x.last).toLocaleDateString("he-IL") : "—") + '</td><td>' + (p.reads || []).length + '</td><td>' + (p.games || []).length + '</td><td>' + ws.length + (ws.length ? ' · ' + Math.round(avg(ws.map(function (w) { return w.sc; }))) + '%' : '') + '</td><td><button class="btn sm primary" data-sbv="' + esc(x.k) + '" data-sbo="' + esc(x.owner) + '">' + IC.chart + 'דוח מלא</button></td></tr>';
   }).join("") + '</tbody></table></div>';
 }
 function sbView(x) {
   SB.prev = { P: P, PA: PA, curId: curId, SEC: SEC, ROLE: ROLE, TEACH: TEACH, LSKEY: LSKEY, sel: SB.adm && SB.adm.sel };
-  SB.ro = true; LSKEY = "sbro-view"; P = {}; P["sbro"] = norm(JSON.parse(JSON.stringify(x.p))); PA = P; curId = "sbro"; SEC = P.sbro.sec === "write" ? "write" : "read"; ROLE = null; TEACH = null;
+  SB.ro = true; LSKEY = "sbro-view"; P = {}; P["sbro"] = norm(JSON.parse(JSON.stringify(x.p))); PA = P; curId = "sbro"; SEC = secOf(P.sbro); ROLE = null; TEACH = null;
   var u = (SB.adm.users.filter(function (y) { return y.id === x.owner; })[0] || {}); SB.roWho = P.sbro.name + " · " + (u.full_name || u.email || "");
   applySettings(); go(SEC === "write" ? "wstats" : "stats"); window.scrollTo(0, 0);
 }
