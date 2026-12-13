@@ -1,0 +1,31 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => { const b = await chromium.launch(); const errs = [];
+  const pg = await b.newPage({ viewport: { width: 1000, height: 900 } }); pg.on('pageerror', e => errs.push(e.message));
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
+  const id = await pg.evaluate(() => Object.keys(P)[0]);
+  const lvGame = await pg.evaluate(() => Object.keys(GAMES).filter(k => GAMES[k].lv && GLV[k])[0]);
+  for (const L of [1, 3, 5]) {
+    await pg.evaluate(([id, L, g]) => { const p = P[id]; p.level = L; planNorm(p); p.tasks = [{ id: 'a', k: 'game', ref: g, t: Date.now() }, { id: 'b', k: 'read', t: Date.now() }, { id: 'c', k: 'ws', ref: Object.keys(WSC)[0], t: Date.now() }, { id: 'd', k: 'game', ref: 'eroom', t: Date.now() }, { id: 'e', k: 'game', ref: 'tfz', t: Date.now() }]; P[id].glv = {}; ROLE = 'student'; curId = id; go('games'); }, [id, L, lvGame]);
+    await pg.waitForTimeout(300);
+    const labels = await pg.locator('.tsitem').allInnerTexts();
+    console.log('level', L, labels.map(x => x.replace(/\s+/g, ' ')).join(' | '));
+    if (L === 3) await pg.locator('.tstrip').screenshot({ path: '/tmp/tasks.png' });
+    await pg.click('[data-tsk="a"]'); await pg.waitForTimeout(200);
+    console.log('  game', lvGame, 'lv', await pg.evaluate(() => GM.ex.lv), 'note', await pg.locator('.tlvnote').count(), 'open nodes', await pg.locator('.lvnode:not([disabled])').count());
+    if (L === 3) await pg.screenshot({ path: '/tmp/task_game.png' });
+    await pg.evaluate(() => go('games')); await pg.click('[data-tsk="b"]'); await pg.waitForTimeout(200);
+    console.log('  read view', await pg.evaluate(() => V.view), 'story lvl', await pg.evaluate(() => STORY[G.sid].lvl));
+    await pg.evaluate(() => go('games')); await pg.click('[data-tsk="c"]'); await pg.waitForTimeout(200);
+    console.log('  ws view', await pg.evaluate(() => V.view), 'lv', await pg.evaluate(() => WS.lv));
+    await pg.evaluate(() => go('games')); await pg.click('[data-tsk="d"]'); await pg.waitForTimeout(200);
+    console.log('  eroom lv', await pg.evaluate(() => erCfg().lv), (await pg.locator('.chip[aria-pressed=true][data-erl]').innerText()));
+    await pg.evaluate(() => go('games')); await pg.click('[data-tsk="e"]'); await pg.waitForTimeout(200);
+    console.log('  tfz size', await pg.evaluate(() => tfzCfg().sz));
+  }
+  console.log('ERRS', errs); await b.close(); })();

@@ -2512,6 +2512,9 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 560px) { .ercard { padding: 14px; } .ersign { font-size: 1.2rem; } .erlet { width: 44px; height: 54px; font-size: 1.8rem; } .erwh button { width: 40px; } .ercryp { gap: 6px; padding: 10px; } .erkeys { grid-template-columns: repeat(3, 58px); } }
 @media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
 /* ERCSS-END */
+.lmstage.lmme th { background: #efe9ff; color: #3a1fa0; } .lmmetag { font-size: .85rem; background: #5a3ac8; color: #fff; border-radius: 99px; padding: 1px 10px; margin-inline-start: 6px; }
+.tsitem .tslv { font-size: .85rem; font-weight: 700; color: #4a2fb0; background: #efe9ff; border-radius: 99px; padding: 1px 8px; justify-self: start; }
+.tlvnote { margin: 0; color: #4a2fb0; font-weight: 700; }
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -5302,7 +5305,7 @@ function gmIntro() {
   if (g.lv) {
     if (GM.ex.lv === undefined || !glvOpen(p, GM.id, GM.ex.lv)) GM.ex.lv = glvTop(p, GM.id);
     if (g.act) opts += '<div class="row gspdrow"><span>מהירות המשחק</span>' + GSPD.map(function (x, k) { return '<button class="chip" data-gsp="' + k + '" aria-pressed="' + (gmSpdK() === k) + '">' + x[1] + '</button>'; }).join("") + '</div>';
-    opts += '<h3 class="lvh">בוחרים שלב בסולם</h3>' + glvMapHTML(GM.id) + '<p class="small lvnow"><b>שלב ' + (GM.ex.lv + 1) + ': ' + GLV[GM.id][GM.ex.lv] + '.</b> ' + GLVD[GM.id][GM.ex.lv] + '</p>';
+    opts += '<h3 class="lvh">בוחרים שלב בסולם</h3>' + (GM.ex.tlv ? '<p class="small tlvnote">השלב נבחר לפי הרמה שלך.</p>' : "") + glvMapHTML(GM.id) + '<p class="small lvnow"><b>שלב ' + (GM.ex.lv + 1) + ': ' + GLV[GM.id][GM.ex.lv] + '.</b> ' + GLVD[GM.id][GM.ex.lv] + '</p>';
   }
   if (GM.id === "rq") opts += rqOptsHTML();
   if (GM.id === "sim") opts += simOptsHTML();
@@ -5716,7 +5719,7 @@ var GLVD = {
 };
 var LOCKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function glvGet(p, id) { p.glv = p.glv || {}; var a = p.glv[id]; if (!a || a.length !== 5) a = p.glv[id] = [0, 0, 0, 0, 0]; return a; }
-function glvOpen(p, id, k) { return k === 0 || glvGet(p, id)[k - 1] >= 1; }
+function glvOpen(p, id, k) { return k === 0 || glvGet(p, id)[k - 1] >= 1 || k <= Math.min(4, (p.level || 1) - 1); }
 function glvTop(p, id) { var k = 0; while (k < 4 && glvOpen(p, id, k + 1)) k++; return k; }
 function glvMapHTML(id) {
   var p = cur(), a = glvGet(p, id), h = '<ol class="lvmap">';
@@ -8676,9 +8679,41 @@ function taskHook(kind, ref) {
   });
   if (hit) persist(curId);
 }
+/* tasks open at the learner's level: game step, worksheet level and story level follow p.level and the learner's progress */
+var TLVMAP = { eroom: [0, 0, 1, 2, 2], tfz: [0, 0, 1, 1, 2] };
+function taskStory(p) {
+  var L = taskStoryLv(p), cnt = {};
+  (p.reads || []).forEach(function (r) { cnt[r.s] = (cnt[r.s] || 0) + 1; });
+  for (var d = 0; d < 3; d++) {
+    var c = ST.filter(function (s) { return Math.abs(s.lvl - L) === d && (d === 0 || s.lvl < L || !ST.some(function (x) { return x.lvl === L; })); });
+    if (!c.length) continue;
+    var fresh = c.filter(function (s) { return !cnt[s.id]; });
+    if (fresh.length) return shuffle(fresh)[0];
+    if (d === 0) return c.slice().sort(function (a, b) { return cnt[a.id] - cnt[b.id]; })[0];
+  }
+  return ST[0];
+}
+function taskStoryLv(p) { var mx = 1; ST.forEach(function (s) { if (s.lvl > mx) mx = s.lvl; }); return Math.min(mx, Math.max(1, p.level || 1)); }
+function taskLvLabel(t) {
+  var p = cur(); if (!p) return "";
+  if (t.k === "game" && GAMES[t.ref] && GAMES[t.ref].lv && GLV[t.ref]) return "שלב " + (glvTop(p, t.ref) + 1) + ": " + GLV[t.ref][glvTop(p, t.ref)];
+  if (t.k === "game" && TLVMAP[t.ref]) return t.ref === "eroom" ? "רמה: " + ERLV[TLVMAP.eroom[(p.level || 1) - 1]][0] : "לוח " + TFZS[TLVMAP.tfz[(p.level || 1) - 1]][0];
+  if (t.k === "ws" && WSC[t.ref]) { var l = wsLevel(p, t.ref).lv; return "רמה " + l + " · " + WSLV[l - 1]; }
+  if (t.k === "read") return "דרגה " + taskStoryLv(p);
+  return "";
+}
 function taskOpen(t) {
+  var p = cur(), L = (p && p.level) || 1;
+  if (t.k === "game" && GAMES[t.ref]) {
+    gmOpen(t.ref); GM.ex.tlv = 1;
+    if (GAMES[t.ref].lv && GLV[t.ref]) GM.ex.lv = glvTop(p, t.ref);
+    if (t.ref === "eroom") erCfg().lv = TLVMAP.eroom[L - 1];
+    if (t.ref === "tfz") tfzCfg().sz = TLVMAP.tfz[L - 1];
+    persist(curId); gmIntro(); return;
+  }
   if (t.k === "game" || t.k === "errs" || t.k === "place" || t.k === "trace") { gmOpen(t.k === "game" ? t.ref : t.k); return; }
-  if (t.k === "ws") { go("worksheets"); return; }
+  if (t.k === "ws") { if (WSC[t.ref]) wsOpen(t.ref); else go("worksheets"); return; }
+  if (t.k === "read") { startStory(taskStory(p).id); return; }
   go("library");
 }
 function taskStripHTML() {
@@ -8689,7 +8724,8 @@ function taskStripHTML() {
   var now = Date.now(), h = '<section class="tstrip" aria-labelledby="tsh"><h2 id="tsh">המשימות שלי</h2><div class="tslist">';
   open.slice(0, 6).forEach(function (t) {
     var late = t.due && t.due < now - PD / 2;
-    h += '<button class="tsitem" data-tsk="' + esc(t.id) + '"><b>' + esc(taskTitle(t)) + '</b><span class="small' + (late ? " tslate" : "") + '">' + (t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך יעד") + '</span></button>';
+    var tl = taskLvLabel(t);
+    h += '<button class="tsitem" data-tsk="' + esc(t.id) + '"><b>' + esc(taskTitle(t)) + '</b>' + (tl ? '<span class="tslv">' + esc(tl) + '</span>' : "") + '<span class="small' + (late ? " tslate" : "") + '">' + (t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך יעד") + '</span></button>';
   });
   if (es.due.length) h += '<button class="tsitem tserr" data-tskerr="1"><b>מחברת הטעויות</b><span class="small">' + es.due.length + (es.due.length === 1 ? " מילה מחכה לחזרה" : " מילים מחכות לחזרה") + '</span></button>';
   return h + '</div></section>';
@@ -11530,10 +11566,15 @@ function lmEval(p, t) {
   var st = m === 1 ? "done" : (m === 0 ? (rs.length ? "prog" : "none") : (auto ? "done" : (rs.length ? "prog" : "none")));
   return { n: rs.length, av: av, st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0, lf: lf };
 }
+/* topics are grouped by the learner's levels 1–5 (not by school grade); the next step starts at the learner's own level */
+var LMGRLV = { "גן": 1, "גן חובה": 1, "גן–א": 1, "א": 1, "א–ב": 2, "א–ג": 2, "ב": 2, "ב–ג": 3, "ב–ד": 3, "ג": 3, "ג–ד": 4, "ג–ה": 4, "ה–ו ומעלה": 5 };
+function lmLv(t) { return t.L || LMGRLV[t.gr] || 3; }
+function lmSorted(k) { return LMAP[k].t.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return lmLv(a.t) - lmLv(b.t) || a.i - b.i; }); }
 function lmNext(p, k, skip) {
-  var L = LMAP[k], out = [];
-  for (var i = 0; i < L.t.length; i++) { var t = L.t[i]; if (t.lv && (p.level || 1) < t.lv - 1) continue; if (lmEval(p, t).st !== "done") out.push(t); if (out.length > (skip || 0)) break; }
-  return out[skip || 0] || null;
+  var me = Math.max(1, Math.min(5, p.level || 1)), all = lmSorted(k), open = all.filter(function (x) { return lmEval(p, x.t).st !== "done"; });
+  var up = open.filter(function (x) { return lmLv(x.t) >= me; }), down = open.filter(function (x) { return lmLv(x.t) < me; });
+  var out = up.concat(down);
+  return out[skip || 0] ? out[skip || 0].t : null;
 }
 function lmCanMark() { return ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv); }
 function lmActs(t, p, big) {
@@ -11551,19 +11592,19 @@ function renderLmap() {
   var nx = lmNext(p, k), nx2 = lmNext(p, k, 1);
   var who = can ? "של " + esc(p.name) : "שלי";
   var h = '<div class="crumb"><button class="btn sm" id="lmback">‹ ' + (ROLE === "teacher" ? "לתוכנית של " + esc(p.name) : "חזרה") + '</button><span class="sp"></span><button class="btn sm" id="lmprint">הדפסה</button></div>' +
-    '<section class="adm-head"><div><h1>מפת הלמידה ' + who + '</h1><p class="small">כל הנושאים לפי סדר הלימוד המומלץ. מה שכבר נעשה בתוכנה מתמלא לבד' + (can ? ', ואפשר גם לסמן ידנית מה כבר נלמד.' : '.') + '</p></div></section>' +
+    '<section class="adm-head"><div><h1>מפת הלמידה ' + who + '</h1><p class="small">כל הנושאים מחולקים לפי רמות 1 עד 5. השלב הבא מתחיל ברמה של התלמיד. מה שכבר נעשה בתוכנה מתמלא לבד' + (can ? ', ואפשר גם לסמן ידנית מה כבר נלמד.' : '.') + '</p></div></section>' +
     '<div class="lmtabs" role="tablist">' + ["r", "w"].map(function (x) { return '<button role="tab" class="chip" data-lmk="' + x + '" aria-selected="' + (x === k) + '" aria-pressed="' + (x === k) + '">' + LMAP[x].n + '</button>'; }).join("") + '</div>' +
     (k === "w" ? '<p><button class="btn" data-lmlf="1">דף מעקב עיצוב אותיות</button></p>' : '') +
     '<div class="lmbar" aria-label="התקדמות"><div style="width:' + Math.round(done / L.t.length * 100) + '%"></div><span>' + done + ' מתוך ' + L.t.length + ' נושאים נלמדו</span></div>';
-  if (nx) h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>' + esc(nx.n) + '</h2><p>' + esc(nx.d) + ' <span class="small">(' + L.st[nx.s] + ' · ' + nx.gr + ')</span></p><div class="lmacts">' + lmActs(nx, p, true) + '</div>' + (nx2 ? '<p class="small lmafter">ואחר כך: <b>' + esc(nx2.n) + '</b></p>' : '') + '</section>';
+  if (nx) h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>' + esc(nx.n) + '</h2><p>' + esc(nx.d) + ' <span class="small">(רמה ' + lmLv(nx) + ' · ' + L.st[nx.s] + ')</span></p><div class="lmacts">' + lmActs(nx, p, true) + '</div>' + (nx2 ? '<p class="small lmafter">ואחר כך: <b>' + esc(nx2.n) + '</b></p>' : '') + '</section>';
   else h += '<section class="card lmnext lmall"><h2>כל הנושאים בסולם נלמדו!</h2><p>אפשר לחזור לכל נושא מהטבלה ולתרגל שוב.</p></section>';
-  h += '<section class="card"><div class="lmtwrap"><table class="lmtab"><thead><tr><th>#</th><th>נושא</th><th>כיתה</th><th>מה כבר נעשה</th><th>מצב</th>' + (can ? '<th>נלמד</th>' : '') + '<th>לתרגול</th></tr></thead><tbody>';
-  var lastS = -1;
-  L.t.forEach(function (t, i) {
-    var e = ev[i];
-    if (t.s !== lastS) { lastS = t.s; h += '<tr class="lmstage"><th colspan="' + (can ? 7 : 6) + '">שלב ' + (t.s + 1) + ': ' + L.st[t.s] + '</th></tr>'; }
+  h += '<section class="card"><div class="lmtwrap"><table class="lmtab"><thead><tr><th>#</th><th>נושא</th><th>תחום</th><th>מה כבר נעשה</th><th>מצב</th>' + (can ? '<th>נלמד</th>' : '') + '<th>לתרגול</th></tr></thead><tbody>';
+  var lastL = -1, me = Math.max(1, Math.min(5, p.level || 1));
+  lmSorted(k).forEach(function (x) {
+    var t = x.t, i = x.i, e = ev[i], lv = lmLv(t);
+    if (lv !== lastL) { lastL = lv; h += '<tr class="lmstage' + (lv === me ? " lmme" : "") + '"><th colspan="' + (can ? 7 : 6) + '">רמה ' + lv + ': ' + LEVELS[lv - 1].name + (lv === me ? ' <span class="lmmetag">הרמה ' + (can ? "של " + esc(p.name) : "שלי") + '</span>' : (lv < me ? ' <span class="small">מתחת לרמה: לחזרה לפי הצורך</span>' : "")) + '</th></tr>'; }
     var stl = { done: "נלמד", prog: "בתהליך", none: "עוד לא" }[e.st], isNx = nx && nx.id === t.id;
-    h += '<tr class="lm-' + e.st + (isNx ? ' lmcur' : '') + '"><td>' + (i + 1) + '</td><td><b>' + esc(t.n) + '</b><br><span class="small">' + esc(t.d) + '</span></td><td>' + t.gr + '</td>' +
+    h += '<tr class="lm-' + e.st + (isNx ? ' lmcur' : '') + '"><td>' + (i + 1) + '</td><td><b>' + esc(t.n) + '</b><br><span class="small">' + esc(t.d) + '</span></td><td><span class="small">' + esc(L.st[t.s]) + '</span></td>' +
       '<td>' + (e.lf ? 'דף מעקב: ' + e.lf.m + '/' + e.lf.all + ' שולטים<br>' : '') + (e.n && !(e.lf && e.n === 1) ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.av + '%' : '') : (e.lf ? '' : '<span class="small">עוד לא תרגל</span>')) + '</td>' +
       '<td><span class="lmst lmst-' + e.st + '">' + (e.st === "done" ? "✓ " : "") + stl + '</span>' + (e.manual ? '<br><span class="small">סומן ידנית</span>' : (e.auto ? '<br><span class="small">לפי התוצאות</span>' : '')) + '</td>' +
       (can ? '<td><label class="lmchk"><input type="checkbox" data-lmm="' + t.id + '"' + (e.st === "done" ? " checked" : "") + ' aria-label="' + esc(t.n) + ' נלמד"></label>' + (e.manual ? '<button class="linkbtn small" data-lmr="' + t.id + '">אוטומטי</button>' : '') + '</td>' : '') +
@@ -11782,7 +11823,7 @@ function h2Bind(p, w) {
   each("[data-h2t]", function (b) {
     b.addEventListener("click", function () {
       var a = b.getAttribute("data-h2t"); snd("tick");
-      if (a === "story") { var s = recommended(p); if (s) startStory(s.id); }
+      if (a === "story") { var s = taskStory(p) || recommended(p); if (s) startStory(s.id); }
       else if (a.indexOf("g:") === 0) gmOpen(a.slice(2));
       else go(a);
     });
@@ -16394,7 +16435,7 @@ function tfzOptsHTML() {
     h += '<div class="row"><span>נושא</span>' + th.map(function (x) { return '<button class="chip" data-tft="' + x[0] + '" aria-pressed="' + (c.th === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>';
     if (c.th === "mine") h += '<label class="tfzmine"><span class="small">כותבים מילים, מופרדות ברווח או בפסיק. המילים נשמרות אצל התלמיד.</span><textarea id="tfzw" dir="rtl" rows="2">' + esc(c.w) + '</textarea></label>' + (c.m === "riddle" ? '<p class="small">בחידות עם מילים משלי מופיעה המילה עצמה במקום חידה.</p>' : "");
   }
-  h += '<div class="row"><span>גודל הלוח</span>' + TFZS.map(function (x, k) { return '<button class="chip" data-tfs="' + k + '" aria-pressed="' + (c.sz === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + ["המילים כתובות רק משמאל לימין בכיוון הקריאה, או מלמעלה למטה.", "המילים כתובות גם באלכסון.", "המילים כתובות בכל הכיוונים, גם הפוך."][c.sz] + '</p>';
+  h += '<div class="row"><span>גודל הלוח</span>' + TFZS.map(function (x, k) { return '<button class="chip" data-tfs="' + k + '" aria-pressed="' + (c.sz === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + (GM.ex.tlv ? '<b class="tlvnote">הגודל נבחר לפי הרמה שלך. </b>' : "") + ["המילים כתובות רק משמאל לימין בכיוון הקריאה, או מלמעלה למטה.", "המילים כתובות גם באלכסון.", "המילים כתובות בכל הכיוונים, גם הפוך."][c.sz] + '</p>';
   h += '<div class="row"><span>עיצוב</span>' + TFZK.map(function (x) { return '<button class="chip" data-tfk="' + x[0] + '" aria-pressed="' + (c.sk === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>';
   h += '<div class="row"><span>שעון</span><button class="chip" data-tfc="1" aria-pressed="' + !!c.clk + '">' + (c.clk ? "מופעל" : "כבוי") + '</button></div></div>';
   return h;
@@ -16651,7 +16692,7 @@ function erOptsHTML() {
     var op = erOpen(c, i), s = c.st[c.lv + ":" + i] || 0;
     return '<button class="ermapc" data-err="' + i + '" aria-pressed="' + (c.r === i) + '"' + (op ? "" : " disabled") + ' style="--w1:' + R.w1 + ';--w2:' + R.w2 + ';--acc:' + R.acc + '"><span class="ermapn">' + (i + 1) + '</span><b>' + R.n + '</b><span class="erstars" aria-label="' + s + ' כוכבים">' + "★★★".slice(0, s) + '<i>' + "★★★".slice(s) + '</i></span>' + (op ? "" : '<span class="small">נפתח אחרי החדר הקודם</span>') + '</button>';
   }).join("") + '</div>';
-  h += '<div class="row"><span>רמה</span>' + ERLV.map(function (x, k) { return '<button class="chip" data-erl="' + k + '" aria-pressed="' + (c.lv === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + ERLV[c.lv][1] + '</p>';
+  h += '<div class="row"><span>רמה</span>' + ERLV.map(function (x, k) { return '<button class="chip" data-erl="' + k + '" aria-pressed="' + (c.lv === k) + '">' + x[0] + '</button>'; }).join("") + '</div><p class="small">' + (GM.ex.tlv ? '<b class="tlvnote">הרמה נבחרה לפי הרמה שלך. </b>' : "") + ERLV[c.lv][1] + '</p>';
   return h;
 }
 function erOptsBind() {
