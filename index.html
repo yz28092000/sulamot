@@ -2716,6 +2716,72 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 560px) { .ercard { padding: 14px; } .ersign { font-size: 1.2rem; } .erlet { width: 44px; height: 54px; font-size: 1.8rem; } .erwh button { width: 40px; } .ercryp { gap: 6px; padding: 10px; } .erkeys { grid-template-columns: repeat(3, 58px); } }
 @media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
 /* ERCSS-END */
+/* STCSS-BEGIN */
+.stpromo { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(135deg, #2b1f6e, #5a3ac8); color: #fff; border: 0; }
+.stpromo h2 { color: #fff; margin: 0 0 4px; } .stpromo p { margin: 0; max-width: 46rem; opacity: .92; }
+.sthero { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px; border-radius: 24px; background: radial-gradient(circle at 80% 20%, #6a4ad8, #1d1446 70%); color: #fff; margin-bottom: 16px; }
+.sthero h1 { color: #fff; margin: 4px 0; } .sthero p { max-width: 40rem; margin: 0; opacity: .92; } .sthero .eyebrow { color: #ffd86b; }
+.sthero-art { display: flex; align-items: flex-end; gap: 4px; height: 130px; } .sthero-art svg { height: 120px; width: auto; } .sthero-art .shb { height: 90px; } .sthero-art .shc { height: 60px; }
+.stmine { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 12px; }
+.stmv { display: grid; gap: 6px; } .stmvb { display: grid; gap: 4px; text-align: start; padding: 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
+.stmvb b, .stmvb .small { padding: 0 10px; } .stmvb .small { padding-bottom: 8px; } .stmvt svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.ststories { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 8px; }
+.ststory { display: grid; gap: 4px; justify-items: start; text-align: start; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
+.ststory:hover, .stmvb:hover { border-color: #5a3ac8; }
+.stedit { display: grid; gap: 10px; }
+.sttop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .sttop .sp { flex: 1; }
+.stname { font: inherit; font-size: 1.25rem; font-weight: 800; border: 2px solid transparent; border-radius: 10px; padding: 4px 10px; background: transparent; color: var(--ink); min-width: 10rem; }
+.stname:hover, .stname:focus { border-color: var(--line); background: var(--surface); }
+.stmain { display: grid; grid-template-columns: minmax(15rem, 20rem) 1fr; gap: 12px; align-items: start; }
+.stlib { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; max-height: calc(100vh - 120px); overflow: auto; position: sticky; top: 8px; }
+.stq { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg, #fff); color: var(--ink); }
+.stcats { display: flex; flex-wrap: wrap; gap: 4px; } .stcats .chip { font-size: .85rem; padding: 4px 10px; }
+.stgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: 6px; }
+.stas { display: grid; gap: 2px; justify-items: center; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: grab; font: inherit; font-size: .72rem; color: #333; }
+.stas svg { width: 100%; height: 64px; } .stas:hover, .stas:focus-visible { border-color: #5a3ac8; box-shadow: 0 0 0 2px #e4dcff; }
+.stbgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 6px; }
+.stbgb { display: grid; gap: 2px; padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; font: inherit; font-size: .78rem; color: #333; }
+.stbgb.on { border-color: #5a3ac8; box-shadow: 0 0 0 2px #e4dcff; } .stbgb svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; } .stbgb b { padding: 2px 4px 4px; }
+.stcenter { display: grid; gap: 8px; min-width: 0; }
+.stwrap { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .45); background: #000; touch-action: none; }
+.ststage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; user-select: none; -webkit-user-select: none; }
+.stit { cursor: move; } .stit.sel .stin { filter: drop-shadow(0 0 3px rgba(90, 58, 200, .7)); }
+.sth { cursor: nwse-resize; } .sth-r { cursor: grab; }
+.sttools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-radius: 14px; background: #f1ecff; color: #2b1f6e; }
+.sttn { margin-inline-end: 6px; } .stsel, .sttxt { display: inline-flex; gap: 4px; align-items: center; font-size: .85rem; }
+.stsel select, .sttxt input { font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid #c8bdf0; background: #fff; }
+.sttxt input { min-width: 12rem; }
+.sthint { margin: 0; }
+.stcap { display: grid; gap: 6px; } .stcap label { display: grid; gap: 4px; } .stcap textarea { font: inherit; font-size: 1.05rem; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); resize: vertical; }
+.sttl { overflow-x: auto; padding: 6px 2px 10px; } .sttl ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; align-items: flex-start; }
+.sttl li { flex: 0 0 auto; display: grid; gap: 4px; justify-items: center; }
+.sttlb { position: relative; width: 120px; padding: 0; border: 3px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: #000; }
+.sttl li.on .sttlb { border-color: #5a3ac8; } .sttlb svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.sttln { position: absolute; top: 4px; inset-inline-start: 4px; background: rgba(0, 0, 0, .65); color: #fff; font-size: .75rem; font-weight: 800; border-radius: 99px; padding: 0 7px; }
+.sttla { display: flex; gap: 2px; } .sttla button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; width: 28px; height: 26px; cursor: pointer; }
+.sttla button:disabled { opacity: .35; cursor: default; }
+.sttladd { width: 120px; aspect-ratio: 16 / 10; display: grid; place-items: center; gap: 0; border: 2px dashed #a99be0; border-radius: 10px; background: #f7f4ff; color: #4a2fb0; cursor: pointer; font: inherit; font-weight: 700; }
+.stthumbsvg { display: block; }
+.stplay { position: fixed; inset: 0; z-index: 10000; background: #0b0816; display: grid; grid-template-rows: 1fr auto auto; gap: 10px; padding: 14px; color: #fff; }
+.stpl-screen { display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.stpl-sc { width: min(100%, calc((100vh - 170px) * 1.6)); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.stpl-sc.tr-fade { animation: stfade .7s ease both; } .stpl-sc.tr-slide { animation: stslide .7s cubic-bezier(.2, .8, .2, 1) both; } .stpl-sc.tr-zoom { animation: stzoom .9s ease both; }
+@keyframes stfade { from { opacity: 0; } } @keyframes stslide { from { transform: translateX(-60px); opacity: 0; } } @keyframes stzoom { from { transform: scale(1.12); opacity: 0; } }
+.stpl-cap { justify-self: center; max-width: 60rem; text-align: center; font-size: clamp(1.1rem, 2.4vw, 1.7rem); line-height: 1.6; background: rgba(255, 255, 255, .08); padding: 10px 20px; border-radius: 14px; font-family: var(--font-head); }
+.stpl-ctl { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; } .stpl-n { opacity: .8; } .stplsay { display: inline-flex; gap: 6px; align-items: center; }
+.stpl-ctl .btn:not(.primary) { background: rgba(255, 255, 255, .12); color: #fff; border-color: transparent; }
+.ststage.playing .stit { transform-box: fill-box; }
+.ststage.playing .an-fade > .stin { animation: stfade .9s ease .2s both; }
+.ststage.playing .an-pop > .stin { animation: stpop .6s cubic-bezier(.3, 1.6, .5, 1) .3s both; transform-box: fill-box; transform-origin: center bottom; }
+.ststage.playing .an-left > .stin { animation: stinr 1.1s cubic-bezier(.2, .8, .2, 1) .2s both; }
+.ststage.playing .an-right > .stin { animation: stinl 1.1s cubic-bezier(.2, .8, .2, 1) .2s both; }
+.ststage.playing .an-drop > .stin { animation: stdrop .8s cubic-bezier(.3, 1.4, .5, 1) .2s both; }
+@keyframes stpop { from { opacity: 0; scale: .2; } } @keyframes stinr { from { translate: 300px 0; } } @keyframes stinl { from { translate: -300px 0; } } @keyframes stdrop { from { translate: 0 -260px; } }
+@media (max-width: 820px) { .stmain { grid-template-columns: 1fr; } .stlib { position: static; max-height: 46vh; order: 2; } .stcenter { order: 1; } }
+@media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
+body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
+/* STCSS-END */
+
 .h2sec { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(255, 255, 255, .22); margin-inline-start: 8px; vertical-align: middle; }
 .h2sec button { border: 0; border-radius: 99px; padding: 6px 14px; font: inherit; font-weight: 700; background: transparent; color: inherit; cursor: pointer; }
 .h2sec button[aria-pressed="true"] { background: #fff; color: #3a1fa0; }
@@ -2950,6 +3016,7 @@ function norm(d) {
   d.writes = Array.isArray(d.writes) ? d.writes : [];
   d.sec = d.sec === "both" ? "both" : (d.sec === "write" ? "write" : "read");
   d.games = Array.isArray(d.games) ? d.games : [];
+  d.mvs = Array.isArray(d.mvs) ? d.mvs.filter(function (m) { return m && m.id && Array.isArray(m.sc); }).slice(-20) : [];
   d.att = Array.isArray(d.att) ? d.att : [];
   d.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.id === "string"; }) : [];
   d.custom.forEach(regCustom);
@@ -3369,7 +3436,7 @@ function renderHeader() {
   var h = '<div class="brand"><span class="slm-badge">' + slmLogo("h") + '</span><span><span class="brand-sub">' + (SEC === "write" ? "סולם לכתיבה" : (SEC === "read" ? "סולם לקריאה" : "עולים שלב אחר שלב בקריאה ובכתיבה")) + '</span></span></div>';
   if (SEC) {
     var inW = v === "wpick" || v === "wdo" || v === "wsum";
-    var inF = v === "films" || (v === "gplay" && GM.id === "film"), inWS = v === "worksheets" || v === "wsdo";
+    var inF = v === "films" || v === "studio" || v === "stedit" || (v === "gplay" && GM.id === "film"), inWS = v === "worksheets" || v === "wsdo";
     var inG = v === "games" || (v === "gplay" && GM.id !== "film");
     var inLib = v === "library" || v === "read" || v === "ask" || v === "sum" || v === "add" || v === "cm";
     if (ROLE === "teacher") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '<button data-a="tdash">ללוח המורה</button>';
@@ -3505,7 +3572,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -3526,6 +3593,8 @@ function render(keepScroll) {
   else if (v === "tdash") renderTDash();
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
+  else if (v === "studio") renderStudio();
+  else if (v === "stedit") renderStEdit();
   else if (v === "lform") renderLform();
   else if (v === "wsfolder") renderWsf();
   else if (v === "rprobe") renderRProbe();
@@ -13796,11 +13865,13 @@ GART.film = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><de
 function renderFilms() {
   var p = cur(), st = glvGet(p, "film"), tot = st.reduce(function (a, b) { return a + b; }, 0);
   var h = '<section class="flhero"><div class="flh-t"><span class="eyebrow">חדר הסרטים</span><h1>🎬 במאי הסרט</h1><p>צופים בסרט מצויר, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום. בסוף יש הקרנת בכורה עם הכתוביות שלכם.</p><span class="gtot">★ ' + tot + ' כוכבים מתוך 15</span></div><div class="flh-art" aria-hidden="true">' + GART.film + '</div></section>';
+  h += '<section class="card stpromo"><div><h2>🎥 סטודיו: יוצרים סרט משלכם</h2><p>בוחרים סיפור מהספרייה, ובונים סרט סצנה אחרי סצנה: דמויות, בעלי חיים, חפצים, מבנים, חנויות ורקעים. בסוף מקרינים, ואפשר גם להוריד וידאו.</p></div><button class="btn primary lg" id="gostudio">לסטודיו</button></section>';
   h += '<section class="flgrid">' + FILMS.map(function (F, i) {
     var open = glvOpen(p, "film", i), L = FLV[i];
     return '<button class="flcard' + (open ? "" : " locked") + '" data-flm="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="flc-img" aria-hidden="true">' + SCN.h.wrap(F.s[0].v) + '<span class="flc-n">שלב ' + (i + 1) + '</span>' + (open ? "" : '<span class="flc-lock">🔒</span>') + '</span><span class="flc-b"><b>' + esc(F.t) + '</b><small>' + GLV.film[i] + ' · ' + L.sc.length + ' סצנות</small><span class="flc-st">' + gmStarHTML(st[i]) + '</span><span class="flc-go">' + (open ? (st[i] ? "צפייה שוב" : "לסרט") : "נפתח אחרי השלב הקודם") + '</span></span></button>';
   }).join("") + '</section>';
   $("main").innerHTML = h;
+  $("gostudio").addEventListener("click", function () { go("studio"); });
   each("[data-flm]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-flm"); if (!glvOpen(cur(), "film", i)) { snd("bad"); return; } gmOpen("film"); GM.ex.lv = i; gmIntro(); }); });
 }
 /* ---------- reading and writing assessment (didactic, structured; not a formal diagnosis) ---------- */
@@ -17309,7 +17380,7 @@ GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><d
   [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
 /* ===== EROOM-END ===== */
 /* ===== FS-BEGIN: full screen during games and tasks; two clicks on the corner button bring the normal screen back ===== */
-var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1 };
+var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1, stedit: 1 };
 var FS = { off: false, arm: 0, tm: null, mine: false };
 function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function fsCan() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false; }
@@ -17346,6 +17417,509 @@ function fsSync(view) {
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { if (!fsEl()) { FS.mine = false; if (FSV[V.view]) FS.off = true; } FS.arm = 0; fsBtn(); }); });
 })();
 /* ===== FS-END ===== */
+/* ===== STUDIO-BEGIN: the film studio — build a film scene by scene from a library story =====
+   Characters are drawn here (men and boys only, in Haredi dress, many trades); animals, objects and food are emoji;
+   backgrounds, buildings and shops are drawn with the scene helpers. Projects are saved on the learner (p.mvs). */
+var STU2 = { pid: null, sc: 0, sel: null, cat: "ch", q: "", msg: "", play: null, undo: [] };
+var STW = 400, STH = 250;
+function stId() { return Math.random().toString(36).slice(2, 9); }
+var STPERSON = /[\u{1F466}-\u{1F487}\u{1F46A}-\u{1F46D}\u{1F470}-\u{1F478}\u{1F481}-\u{1F487}\u{1F574}\u{1F575}\u{1F57A}\u{1F645}-\u{1F64F}\u{1F6A3}\u{1F6B4}-\u{1F6B6}\u{1F926}\u{1F930}-\u{1F93E}\u{1F9B8}\u{1F9B9}\u{1F9CD}-\u{1F9CF}\u{1F9D1}-\u{1F9DF}\u{1F3C3}-\u{1F3CC}\u{1F3C4}\u{1F483}\u{1F485}\u{1F486}]/u;
+/* ---------- people ---------- */
+var STSK = ["#f2c9a0", "#e8b98d", "#d9a377", "#f6d6b8", "#c98e62"];
+function stFace(o, hy) {
+  var ex = o.ex || "smile", m = { smile: '<path d="M-4 ' + (hy + 6) + ' q4 3 8 0" stroke="#7a3b22" stroke-width="1.6" fill="none" stroke-linecap="round"/>', happy: '<path d="M-5 ' + (hy + 5) + ' q5 6 10 0z" fill="#7a2b1a"/>', sad: '<path d="M-4 ' + (hy + 8) + ' q4 -3 8 0" stroke="#7a3b22" stroke-width="1.6" fill="none" stroke-linecap="round"/>', wow: '<ellipse cx="0" cy="' + (hy + 7) + '" rx="2.6" ry="3.4" fill="#7a2b1a"/>', think: '<path d="M-3 ' + (hy + 7) + ' h6" stroke="#7a3b22" stroke-width="1.6" stroke-linecap="round"/>' }[ex] || "";
+  var brow = ex === "sad" ? '<path d="M-8 ' + (hy - 6) + ' l5 -1.5 M8 ' + (hy - 6) + ' l-5 -1.5" stroke="#3b2a1c" stroke-width="1.4"/>' : ex === "wow" ? '<path d="M-8 ' + (hy - 8) + ' q3 -2 5 0 M3 ' + (hy - 8) + ' q3 -2 5 0" stroke="#3b2a1c" stroke-width="1.4" fill="none"/>' : "";
+  return '<circle cx="-4.5" cy="' + (hy - 2) + '" r="1.8" fill="#222"/><circle cx="4.5" cy="' + (hy - 2) + '" r="1.8" fill="#222"/>' + brow + (o.glasses ? '<circle cx="-4.5" cy="' + (hy - 2) + '" r="4" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="4.5" cy="' + (hy - 2) + '" r="4" fill="none" stroke="#333" stroke-width="1.2"/><path d="M-.5 ' + (hy - 2) + ' h1" stroke="#333" stroke-width="1.2"/>' : "") + m;
+}
+function stHat(k, hy, c) {
+  var t = hy - 13;
+  switch (k) {
+    case "shtreimel": return '<ellipse cx="0" cy="' + (t + 2) + '" rx="19" ry="7" fill="#6b4226"/><path d="M-17 ' + (t + 1) + ' q4 -6 8 0 q4 -7 9 0 q4 -7 9 0 q4 -6 8 0" fill="#7d5030"/><ellipse cx="0" cy="' + (t - 3) + '" rx="10" ry="4" fill="#111"/>';
+    case "fedora": return '<ellipse cx="0" cy="' + (t + 3) + '" rx="20" ry="4.5" fill="#111"/><path d="M-11 ' + (t + 3) + ' L-10 ' + (t - 10) + ' Q0 ' + (t - 6) + ' 10 ' + (t - 10) + ' L11 ' + (t + 3) + 'Z" fill="#161616"/><path d="M-11 ' + (t) + ' H11" stroke="#333" stroke-width="2"/>';
+    case "round": return '<ellipse cx="0" cy="' + (t + 3) + '" rx="18" ry="4.5" fill="#111"/><path d="M-11 ' + (t + 3) + ' Q-12 ' + (t - 12) + ' 0 ' + (t - 12) + ' Q12 ' + (t - 12) + ' 11 ' + (t + 3) + 'Z" fill="#161616"/>';
+    case "kippah": return '<path d="M-8 ' + (t + 3) + ' Q0 ' + (t - 4) + ' 8 ' + (t + 3) + 'Z" fill="' + (c || "#111") + '"/>';
+    case "knit": return '<path d="M-8 ' + (t + 3) + ' Q0 ' + (t - 4) + ' 8 ' + (t + 3) + 'Z" fill="#2f6fd1"/><path d="M-6 ' + (t + 1) + ' H6" stroke="#fff" stroke-width="1"/>';
+    case "cap": return '<path d="M-12 ' + (t + 4) + ' Q-12 ' + (t - 7) + ' 0 ' + (t - 7) + ' Q12 ' + (t - 7) + ' 12 ' + (t + 4) + 'Z" fill="' + (c || "#1d2a5a") + '"/><path d="M-13 ' + (t + 4) + ' h-8 q2 3 8 3z" fill="#111"/>';
+    case "police": return '<path d="M-13 ' + (t + 4) + ' Q-13 ' + (t - 9) + ' 0 ' + (t - 9) + ' Q13 ' + (t - 9) + ' 13 ' + (t + 4) + 'Z" fill="#1d2f6a"/><rect x="-14" y="' + (t + 2) + '" width="28" height="4" fill="#111"/><circle cx="0" cy="' + (t - 3) + '" r="2.5" fill="#ffd23f"/><path d="M-14 ' + (t + 6) + ' h28 l-4 3 h-20z" fill="#111"/>';
+    case "chef": return '<rect x="-10" y="' + (t - 2) + '" width="20" height="7" fill="#fff" stroke="#ddd"/><circle cx="-7" cy="' + (t - 7) + '" r="7" fill="#fff"/><circle cx="0" cy="' + (t - 10) + '" r="8" fill="#fff"/><circle cx="7" cy="' + (t - 7) + '" r="7" fill="#fff"/>';
+    case "hard": return '<path d="M-13 ' + (t + 4) + ' Q-13 ' + (t - 10) + ' 0 ' + (t - 10) + ' Q13 ' + (t - 10) + ' 13 ' + (t + 4) + 'Z" fill="#ffc21a"/><rect x="-16" y="' + (t + 2) + '" width="32" height="4" rx="2" fill="#e6a800"/>';
+    case "fire": return '<path d="M-14 ' + (t + 4) + ' Q-14 ' + (t - 11) + ' 0 ' + (t - 11) + ' Q14 ' + (t - 11) + ' 14 ' + (t + 4) + 'Z" fill="#d1301f"/><path d="M-20 ' + (t + 4) + ' h40 l-3 4 h-34z" fill="#a8210f"/><rect x="-4" y="' + (t - 6) + '" width="8" height="8" rx="2" fill="#ffd23f"/>';
+    case "straw": return '<ellipse cx="0" cy="' + (t + 3) + '" rx="22" ry="5" fill="#e2bf6a"/><path d="M-10 ' + (t + 3) + ' Q-10 ' + (t - 9) + ' 0 ' + (t - 9) + ' Q10 ' + (t - 9) + ' 10 ' + (t + 3) + 'Z" fill="#edcf7f"/><path d="M-10 ' + (t + 1) + ' H10" stroke="#a5682f" stroke-width="2"/>';
+    case "pilot": return '<path d="M-13 ' + (t + 4) + ' Q-13 ' + (t - 8) + ' 0 ' + (t - 8) + ' Q13 ' + (t - 8) + ' 13 ' + (t + 4) + 'Z" fill="#fff"/><rect x="-14" y="' + (t + 1) + '" width="28" height="4" fill="#1d2f6a"/><path d="M-14 ' + (t + 5) + ' h28 l-4 3 h-20z" fill="#111"/>';
+    case "flat": return '<path d="M-12 ' + (t + 4) + ' Q-10 ' + (t - 6) + ' 4 ' + (t - 6) + ' Q16 ' + (t - 4) + ' 14 ' + (t + 4) + 'Z" fill="#6b6b73"/>';
+    case "sailor": return '<path d="M-12 ' + (t + 4) + ' Q0 ' + (t - 6) + ' 12 ' + (t + 4) + 'Z" fill="#fff"/><rect x="-12" y="' + (t + 2) + '" width="24" height="3" fill="#1d2f6a"/>';
+  }
+  return "";
+}
+/* o: hat, hc, beard (none|short|full|long), bc, peyot (long|short|none), coat (bekishe|suit|white|apron|vest|uniform|overall|sweater|shirt|tallit), cc, pants, kid, old, glasses, gartel, hold, pose, ex, acc */
+function stMan(o) {
+  o = o || {}; var kid = o.kid, sk = o.sk || STSK[0], H = kid ? 0.72 : 1, pose = o.pose || "stand";
+  var legY = kid ? -34 : -46, top = kid ? -72 : -100, hy = kid ? -90 : -120, hr = kid ? 12 : 13;
+  var cc = o.cc || ({ bekishe: "#15151c", suit: "#1f1f2a", white: "#fbfbfb", apron: "#2b2b36", vest: "#2b2b36", uniform: "#1d2f6a", overall: "#2f6fd1", sweater: "#1d2a5a", shirt: "#fff", tallit: "#1f1f2a" })[o.coat || "suit"];
+  var pants = o.pants || "#1d1d24", s = "";
+  /* legs */
+  var lx = pose === "walk" ? [-12, 6] : [-11, 3];
+  s += '<g>' + (pose === "walk" ? '<path d="M-6 ' + legY + ' L-14 0" stroke="' + pants + '" stroke-width="' + (kid ? 8 : 9) + '"/><path d="M4 ' + legY + ' L12 0" stroke="' + pants + '" stroke-width="' + (kid ? 8 : 9) + '"/><ellipse cx="-15" cy="0" rx="8" ry="3.5" fill="#111"/><ellipse cx="14" cy="0" rx="8" ry="3.5" fill="#111"/>'
+    : '<rect x="' + lx[0] + '" y="' + legY + '" width="' + (kid ? 8 : 9) + '" height="' + (-legY) + '" fill="' + pants + '"/><rect x="' + lx[1] + '" y="' + legY + '" width="' + (kid ? 8 : 9) + '" height="' + (-legY) + '" fill="' + pants + '"/><ellipse cx="-7" cy="0" rx="8" ry="3.5" fill="#111"/><ellipse cx="8" cy="0" rx="8" ry="3.5" fill="#111"/>') + '</g>';
+  /* body */
+  var w = kid ? 15 : 20, bottom = o.coat === "bekishe" || o.coat === "white" ? (kid ? -14 : -20) : (kid ? -32 : -40);
+  s += '<path d="M' + (-w) + ' ' + top + ' Q0 ' + (top - 7) + ' ' + w + ' ' + top + ' L' + (w + 4) + ' ' + bottom + ' H' + (-w - 4) + 'Z" fill="' + cc + '"' + (o.coat === "white" || o.coat === "shirt" ? ' stroke="#d9dde5" stroke-width="1.5"' : "") + '/>';
+  if (o.coat === "shirt" || kid && !o.coat) s += '<path d="M-12 ' + (bottom) + ' v10 M-9 ' + bottom + ' v12 M9 ' + bottom + ' v12 M12 ' + bottom + ' v10" stroke="#fff" stroke-width="1.6"/>';
+  if (o.coat !== "shirt" && o.coat !== "sweater" && o.coat !== "overall") s += '<path d="M-6 ' + top + ' L0 ' + (top + 18) + ' L6 ' + top + 'Z" fill="#fff"/>';
+  if (o.coat === "suit" || o.coat === "bekishe" || o.coat === "tallit") s += '<path d="M0 ' + (top + 18) + ' V' + (bottom) + '" stroke="#000" stroke-opacity=".35" stroke-width="1.2"/>';
+  if (o.coat === "apron") s += '<path d="M-14 ' + (top + 8) + ' H14 L16 ' + (bottom + 4) + ' H-16Z" fill="' + (o.ac || "#fbfbf7") + '"/>';
+  if (o.coat === "vest") s += '<path d="M-' + (w - 2) + ' ' + (top + 2) + ' L-6 ' + (top + 2) + ' L-4 ' + bottom + ' H-' + (w + 2) + 'Z M' + (w - 2) + ' ' + (top + 2) + ' L6 ' + (top + 2) + ' L4 ' + bottom + ' H' + (w + 2) + 'Z" fill="' + (o.vc || "#ff7a1a") + '"/><path d="M-' + (w + 1) + ' ' + (top + 30) + ' H-5 M5 ' + (top + 30) + ' H' + (w + 1) + '" stroke="#e8f0ff" stroke-width="3"/>';
+  if (o.coat === "overall") s += '<path d="M-8 ' + top + ' V' + (top + 18) + ' M8 ' + top + ' V' + (top + 18) + '" stroke="#fff" stroke-width="2"/><rect x="-10" y="' + (top + 20) + '" width="20" height="12" rx="2" fill="#2560bd"/>';
+  if (o.coat === "uniform") s += '<rect x="-14" y="' + (top + 14) + '" width="7" height="5" rx="1" fill="#ffd23f"/><path d="M-' + (w + 3) + ' ' + (bottom + 6) + ' H' + (w + 3) + '" stroke="#111" stroke-width="3"/>';
+  if (o.coat === "sweater") s += '<path d="M-' + (w + 3) + ' ' + (bottom + 4) + ' H' + (w + 3) + '" stroke="#000" stroke-opacity=".3" stroke-width="3"/><path d="M-5 ' + top + ' Q0 ' + (top + 8) + ' 5 ' + top + '" fill="#fff"/>';
+  if (o.gartel) s += '<path d="M-' + (w + 2) + ' ' + (top + 40 * H) + ' H' + (w + 2) + '" stroke="#000" stroke-width="3.5"/>';
+  if (o.coat === "tallit") s += '<path d="M-' + (w + 2) + ' ' + (top - 2) + ' Q0 ' + (top + 6) + ' ' + (w + 2) + ' ' + (top - 2) + ' L' + (w + 6) + ' ' + (top + 44) + ' H-' + (w + 6) + 'Z" fill="#f8f8f4"/><path d="M-' + (w + 5) + ' ' + (top + 34) + ' H' + (w + 5) + ' M-' + (w + 5) + ' ' + (top + 39) + ' H' + (w + 5) + '" stroke="#1a1a1a" stroke-width="2.2"/><rect x="-10" y="' + (top - 3) + '" width="20" height="5" fill="#e8d08a"/>';
+  if (o.acc === "steth") s += '<path d="M-7 ' + (top + 1) + ' Q-10 ' + (top + 26) + ' 0 ' + (top + 28) + ' Q10 ' + (top + 26) + ' 7 ' + (top + 1) + '" stroke="#333" stroke-width="2" fill="none"/><circle cx="0" cy="' + (top + 30) + '" r="3.5" fill="#888"/>';
+  if (o.acc === "bag") s += '<path d="M-' + w + ' ' + top + ' L' + (w - 2) + ' ' + (top + 34) + '" stroke="#6b3e1e" stroke-width="3"/><rect x="' + (w - 10) + '" y="' + (top + 30) + '" width="20" height="16" rx="3" fill="#8a4d22"/>';
+  if (o.acc === "redx") s += '<circle cx="9" cy="' + (top + 14) + '" r="4" fill="#fff"/><path d="M9 ' + (top + 11) + ' v6 M6 ' + (top + 14) + ' h6" stroke="#d1301f" stroke-width="2"/>';
+  /* arms */
+  var ac = o.coat === "shirt" || (kid && !o.coat) ? "#fff" : cc, aw = kid ? 7 : 9, sy = top + 2, hand = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (kid ? 3.6 : 4.5) + '" fill="' + sk + '"/>'; };
+  var L = [-(w), sy, -(w + 8), sy + 26 * H, -(w + 2), bottom + 2 - (kid ? 0 : 8)], Rr = [w, sy, w + 8, sy + 26 * H, w + 2, bottom + 2 - (kid ? 0 : 8)];
+  if (pose === "wave") Rr = [w, sy, w + 14, sy - 6, w + 12, sy - 30 * H];
+  if (pose === "point" || pose === "hold") Rr = [w, sy, w + 18, sy + 6, w + 26, sy + 2];
+  if (pose === "hold") L = [-w, sy, -w + 2, sy + 18 * H, w - 2, sy + 18 * H];
+  if (pose === "pray") { L = [-w, sy, -w + 4, sy + 20 * H, -2, sy + 22 * H]; Rr = [w, sy, w - 4, sy + 20 * H, 2, sy + 22 * H]; }
+  [L, Rr].forEach(function (A) { s += '<path d="M' + A[0] + ' ' + A[1] + ' Q' + A[2] + ' ' + A[3] + ' ' + A[4] + ' ' + A[5] + '" stroke="' + ac + '" stroke-width="' + aw + '" fill="none" stroke-linecap="round"' + (ac === "#fff" || ac === "#fbfbfb" ? ' style="filter:drop-shadow(0 0 .6px #9aa)"' : "") + '/>' + hand(A[4], A[5]); });
+  if (o.acc === "cane") s += '<path d="M' + (Rr[4] + 1) + ' ' + (Rr[5] - 2) + ' V0" stroke="#6b3e1e" stroke-width="3"/><path d="M' + (Rr[4] + 1) + ' ' + (Rr[5] - 2) + ' q0 -6 -6 -6" stroke="#6b3e1e" stroke-width="3" fill="none"/>';
+  /* head */
+  s += '<rect x="-4" y="' + (hy + hr - 2) + '" width="8" height="' + (top - hy - hr + 4) + '" fill="' + sk + '"/><circle cx="0" cy="' + hy + '" r="' + hr + '" fill="' + sk + '"/>';
+  var bc = o.bc || (o.old ? "#e6e6e6" : "#3b2a1c");
+  if (o.beard === "full") s += '<path d="M-12 ' + (hy + 2) + ' Q-13 ' + (hy + 24) + ' 0 ' + (hy + 26) + ' Q13 ' + (hy + 24) + ' 12 ' + (hy + 2) + ' Q6 ' + (hy + 12) + ' 0 ' + (hy + 10) + ' Q-6 ' + (hy + 12) + ' -12 ' + (hy + 2) + 'Z" fill="' + bc + '"/>';
+  if (o.beard === "long") s += '<path d="M-12 ' + (hy + 1) + ' Q-14 ' + (hy + 34) + ' 0 ' + (hy + 40) + ' Q14 ' + (hy + 34) + ' 12 ' + (hy + 1) + ' Q6 ' + (hy + 12) + ' 0 ' + (hy + 10) + ' Q-6 ' + (hy + 12) + ' -12 ' + (hy + 1) + 'Z" fill="' + bc + '"/>';
+  if (o.beard === "short") s += '<path d="M-12 ' + (hy + 2) + ' Q-11 ' + (hy + 15) + ' 0 ' + (hy + 16) + ' Q11 ' + (hy + 15) + ' 12 ' + (hy + 2) + ' Q6 ' + (hy + 11) + ' 0 ' + (hy + 10) + ' Q-6 ' + (hy + 11) + ' -12 ' + (hy + 2) + 'Z" fill="' + bc + '"/>';
+  var pc = o.pc || (o.old ? "#e6e6e6" : (kid ? "#5a3b22" : bc));
+  if (o.peyot === "long") s += '<path d="M-' + (hr) + ' ' + (hy - 4) + ' q-4 6 0 11 q4 5 0 10 q-4 5 0 9" stroke="' + pc + '" stroke-width="2.6" fill="none"/><path d="M' + hr + ' ' + (hy - 4) + ' q4 6 0 11 q-4 5 0 10 q4 5 0 9" stroke="' + pc + '" stroke-width="2.6" fill="none"/>';
+  else if (o.peyot !== "none") s += '<path d="M-' + (hr) + ' ' + (hy - 4) + ' q-3 7 0 12" stroke="' + pc + '" stroke-width="2.4" fill="none"/><path d="M' + hr + ' ' + (hy - 4) + ' q3 7 0 12" stroke="' + pc + '" stroke-width="2.4" fill="none"/>';
+  if (!o.hat || o.hat === "kippah" || o.hat === "knit") s += '<path d="M-' + (hr - 1) + ' ' + (hy - 5) + ' Q0 ' + (hy - hr - 6) + ' ' + (hr - 1) + ' ' + (hy - 5) + ' Q6 ' + (hy - 10) + ' 0 ' + (hy - 10) + ' Q-6 ' + (hy - 10) + ' -' + (hr - 1) + ' ' + (hy - 5) + 'Z" fill="' + (o.hair || (o.old ? "#ddd" : "#4a3120")) + '"/>';
+  s += stFace(o, hy) + stHat(o.hat || "kippah", hy, o.hc);
+  if (o.hold) { var hx = pose === "hold" || pose === "point" ? Rr[4] + 6 : Rr[4] + 2, hyy = pose === "wave" ? Rr[5] - 10 : Rr[5]; s += '<text x="' + hx + '" y="' + (hyy + 6) + '" font-size="' + (kid ? 16 : 20) + '" text-anchor="middle" style="font-family:' + STEF + '">' + o.hold + '</text>'; }
+  return s;
+}
+var STEF = "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+var STCH = [
+  ["chas1", "חסיד צעיר", { hat: "round", beard: "full", peyot: "long", coat: "bekishe", gartel: 1 }],
+  ["chas2", "חסיד בשטריימל", { hat: "shtreimel", beard: "long", peyot: "long", coat: "bekishe", gartel: 1 }],
+  ["chas3", "חסיד מבוגר", { hat: "shtreimel", beard: "long", peyot: "long", coat: "bekishe", gartel: 1, old: 1, glasses: 1 }],
+  ["lit1", "אברך ליטאי", { hat: "fedora", beard: "full", peyot: "short", coat: "suit" }],
+  ["lit2", "ראש ישיבה", { hat: "fedora", beard: "long", peyot: "short", coat: "suit", old: 1, glasses: 1 }],
+  ["lit3", "בחור ישיבה", { hat: "fedora", beard: "none", peyot: "short", coat: "suit" }],
+  ["sfr1", "רב ספרדי", { hat: "fedora", beard: "short", peyot: "none", coat: "suit", bc: "#2a1a10", sk: STSK[2] }],
+  ["abba", "אבא", { hat: "kippah", beard: "short", peyot: "short", coat: "shirt", pants: "#2b2b36" }],
+  ["saba", "סבא", { hat: "fedora", beard: "full", peyot: "short", coat: "suit", old: 1, acc: "cane", glasses: 1 }],
+  ["rav", "הרב", { hat: "round", beard: "long", peyot: "short", coat: "bekishe", glasses: 1, hold: "📖" }],
+  ["mel", "מלמד", { hat: "kippah", beard: "full", peyot: "short", coat: "suit", hold: "📖" }],
+  ["chaz", "חזן", { hat: "kippah", beard: "full", peyot: "short", coat: "tallit" }],
+  ["shm", "שמש בבית הכנסת", { hat: "kippah", beard: "short", coat: "sweater", cc: "#3a2a1a", hold: "🕯️" }],
+  ["boy1", "ילד", { kid: 1, hat: "kippah", peyot: "short" }],
+  ["boy2", "ילד חסידי", { kid: 1, hat: "cap", hc: "#111", peyot: "long" }],
+  ["boy3", "ילד עם סוודר", { kid: 1, hat: "kippah", peyot: "short", coat: "sweater" }],
+  ["boy4", "ילד עם תיק", { kid: 1, hat: "kippah", peyot: "short", acc: "bag" }],
+  ["boy5", "ילד ספרדי", { kid: 1, hat: "knit", peyot: "none", sk: STSK[2] }],
+  ["bach", "בר מצווה", { kid: 1, hat: "fedora", peyot: "short", coat: "suit" }],
+  ["bake", "אופה", { hat: "chef", beard: "short", coat: "apron", hold: "🥖" }],
+  ["chef", "טבח", { hat: "chef", beard: "none", coat: "white", hold: "🍲" }],
+  ["doc", "רופא", { hat: "kippah", beard: "short", coat: "white", acc: "steth", glasses: 1 }],
+  ["nurse", "חובש", { hat: "kippah", beard: "none", coat: "white", acc: "redx", hold: "🩹" }],
+  ["fire", "כבאי", { hat: "fire", beard: "short", coat: "uniform", cc: "#3a3a3a", vc: "#ffd23f", hold: "🧯" }],
+  ["pol", "שוטר", { hat: "police", beard: "none", coat: "uniform" }],
+  ["build", "בנאי", { hat: "hard", beard: "short", coat: "vest", hold: "🔨" }],
+  ["carp", "נגר", { hat: "kippah", beard: "full", coat: "apron", ac: "#b07a45", hold: "🪚" }],
+  ["farm", "חקלאי", { hat: "straw", beard: "full", coat: "overall", hold: "🌾" }],
+  ["shep", "רועה צאן", { hat: "straw", beard: "long", coat: "bekishe", cc: "#7a5a3a", acc: "cane" }],
+  ["post", "דוור", { hat: "cap", hc: "#c8102e", beard: "short", coat: "uniform", cc: "#c8102e", acc: "bag", hold: "✉️" }],
+  ["drv", "נהג", { hat: "cap", hc: "#1d2a5a", beard: "short", coat: "shirt", pants: "#1d2a5a" }],
+  ["pilot", "טייס", { hat: "pilot", beard: "none", coat: "uniform" }],
+  ["sofer", "סופר סת״ם", { hat: "kippah", beard: "long", peyot: "long", coat: "bekishe", glasses: 1, hold: "🪶" }],
+  ["grocer", "מוכר במכולת", { hat: "kippah", beard: "full", coat: "apron", ac: "#2f9a5a", hold: "🧺" }],
+  ["veg", "ירקן", { hat: "flat", beard: "short", coat: "apron", ac: "#3c9d3c", hold: "🍅" }],
+  ["barb", "ספר", { hat: "kippah", beard: "short", coat: "white", hold: "✂️" }],
+  ["paint", "צבע", { hat: "cap", hc: "#fff", beard: "short", coat: "overall", cc: "#e8e8e8", hold: "🖌️" }],
+  ["plumb", "שרברב", { hat: "cap", hc: "#d1301f", beard: "short", coat: "overall", hold: "🔧" }],
+  ["elec", "חשמלאי", { hat: "hard", hc: "#fff", beard: "none", coat: "vest", vc: "#ffd23f", hold: "💡" }],
+  ["fish", "דייג", { hat: "flat", beard: "full", coat: "sweater", cc: "#2f6a8a", hold: "🎣" }],
+  ["sail", "מלח", { hat: "sailor", beard: "short", coat: "sweater", cc: "#1d2f6a" }],
+  ["guard", "שומר", { hat: "cap", hc: "#2b2b36", beard: "short", coat: "uniform", cc: "#2b2b36", hold: "🔦" }],
+  ["garden", "גנן", { hat: "straw", beard: "short", coat: "overall", cc: "#3c8a3c", hold: "🌱" }],
+  ["mech", "מכונאי", { hat: "cap", hc: "#2b2b36", beard: "short", coat: "overall", cc: "#2b4a6a", hold: "🔧" }],
+  ["clean", "מנקה", { hat: "kippah", beard: "short", coat: "apron", ac: "#7ab8e8", hold: "🧹" }],
+  ["watch", "שען", { hat: "kippah", beard: "full", coat: "suit", glasses: 1, hold: "⌚" }],
+  ["shoe", "סנדלר", { hat: "flat", beard: "long", coat: "apron", ac: "#6b3e1e", hold: "👞" }],
+  ["mohel", "תוקע בשופר", { hat: "kippah", beard: "long", peyot: "long", coat: "tallit", hold: "📯" }]
+];
+/* ---------- emoji libraries (people are never included) ---------- */
+var STEMO = {
+  an: "🐕 🐈 🐄 🐎 🐑 🐐 🐓 🐔 🐤 🦆 🐇 🐁 🐢 🐸 🐟 🐠 🐬 🐳 🐙 🦀 🐌 🦋 🐝 🐞 🐜 🦉 🦅 🐦 🕊️ 🦜 🐧 🦚 🦁 🐅 🐆 🐘 🦒 🦓 🐪 🐫 🦌 🦊 🐻 🐼 🐨 🐒 🦍 🐊 🦎 🐍 🦔 🦫 🐿️ 🦇 🐺 🐗 🦏 🦛 🐂 🐃 🦙 🦘 🦢 🦩 🐋 🦈 🦭",
+  ob: "📚 📖 📕 📜 ✏️ 🖊️ 📏 ✂️ 🎒 🧸 ⚽ 🏀 🪀 🪁 🎈 🎁 🧩 🪑 🛏️ 🛋️ 🚪 🪟 🕰️ ⏰ 💡 🕯️ 🔦 🧯 🔑 🗝️ 🔨 🪚 🔧 🪛 🧰 🪜 🧹 🧺 🪣 🧽 🧴 🧼 🪥 🛁 🚿 ☂️ 🌂 💼 👜 🧳 📦 ✉️ 📮 📞 💻 🖨️ ⌚ 👓 🎩 👞 🧦 🧤 🧣 🪙 💰 🏆 🎖️ 🔔 🎺 🎻 🥁 🪘 🎹 🧭 🗺️ 🔭 🔬 🧲 ⚖️ 🛒 🪴 🖼️ 🪞 🧵 🪡",
+  fd: "🍞 🥖 🥨 🥯 🧀 🥚 🍳 🥞 🧇 🍕 🍝 🍲 🥗 🍚 🍛 🥘 🫕 🥣 🍪 🍩 🍰 🎂 🧁 🍫 🍬 🍭 🍯 🥛 🧃 🍵 ☕ 🍎 🍏 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🧄 🧅 🥔 🍠 🥜 🌰 🫘",
+  vh: "🚗 🚕 🚙 🚌 🚎 🚑 🚒 🚓 🚚 🚛 🚜 🛻 🏍️ 🛵 🚲 🛴 🚂 🚆 🚇 🚊 ✈️ 🚁 🚀 🛸 ⛵ 🚤 🛳️ ⛴️ 🚢 🛶 ⚓ 🚦 🚧 ⛽ 🎡 🎠",
+  na: "🌳 🌲 🌴 🌵 🌾 🌿 ☘️ 🍀 🍁 🍂 🍃 🌷 🌹 🌻 🌼 🌸 💐 🍄 🪨 🪵 🌊 🔥 💧 ❄️ ⛄ ☀️ 🌤️ ⛅ 🌧️ ⛈️ 🌩️ 🌈 🌙 ⭐ 🌟 ✨ ☁️ 🌪️ 🌋 🏔️ 🗻 🏝️"
+};
+/* ---------- drawn objects for Jewish life ---------- */
+var STJ = [
+  ["sefer", "ספר קודש", function () { return '<rect x="-16" y="-34" width="32" height="34" rx="2" fill="#5a1f1f"/><rect x="-16" y="-34" width="5" height="34" fill="#3e1010"/><text x="3" y="-14" font-size="9" fill="#e8c86a" text-anchor="middle" font-weight="700">ספר</text>'; }],
+  ["torah", "ספר תורה", function () { return '<rect x="-20" y="-58" width="40" height="52" rx="6" fill="#2a3f8a"/><path d="M-20 -40 H20" stroke="#e8c86a" stroke-width="2"/><path d="M-6 -30 l6 -10 l6 10z M-6 -34 l6 10 l6 -10z" fill="none" stroke="#e8c86a" stroke-width="1.6"/><rect x="-14" y="-6" width="6" height="8" fill="#a8743f"/><rect x="8" y="-6" width="6" height="8" fill="#a8743f"/><circle cx="-11" cy="-62" r="5" fill="#e8c86a"/><circle cx="11" cy="-62" r="5" fill="#e8c86a"/>'; }],
+  ["shofar", "שופר", function () { return '<path d="M-26 -8 Q-10 -6 6 -18 Q16 -28 22 -40 L28 -36 Q22 -20 10 -8 Q-6 4 -26 2Z" fill="#e2c28a" stroke="#a5824a" stroke-width="1.5"/>'; }],
+  ["cup", "גביע קידוש", function () { return '<path d="M-12 -40 H12 Q12 -22 2 -20 V-6 H10 V0 H-10 V-6 H-2 V-20 Q-12 -22 -12 -40Z" fill="#c8ccd6" stroke="#8a90a0"/><path d="M-10 -36 H10 Q9 -26 0 -24 Q-9 -26 -10 -36Z" fill="#8a1c3a"/>'; }],
+  ["challah", "חלה", function () { return '<path d="M-30 -2 Q-34 -14 -22 -18 Q-14 -26 -4 -20 Q4 -28 14 -20 Q26 -24 30 -12 Q34 -2 24 0Z" fill="#d88a3a"/><path d="M-20 -14 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" stroke="#a5591e" stroke-width="2" fill="none"/>'; }],
+  ["candles", "נרות שבת", function () { return '<rect x="-16" y="-34" width="7" height="26" fill="#fff" stroke="#ccc"/><rect x="9" y="-34" width="7" height="26" fill="#fff" stroke="#ccc"/><path d="M-12.5 -44 q5 5 0 9 q-5 -4 0 -9z M12.5 -44 q5 5 0 9 q-5 -4 0 -9z" fill="#ffb020"/><rect x="-19" y="-8" width="13" height="8" fill="#c8ccd6"/><rect x="6" y="-8" width="13" height="8" fill="#c8ccd6"/>'; }],
+  ["menorah", "חנוכייה", function () { var s = '<rect x="-3" y="-30" width="6" height="26" fill="#d9a400"/><rect x="-16" y="-4" width="32" height="4" fill="#d9a400"/>'; for (var i = -4; i <= 4; i++) { var x = i * 7; s += '<rect x="' + (x - 1.5) + '" y="' + (i ? -36 : -44) + '" width="3" height="8" fill="#4aa7e0"/><path d="M' + x + ' ' + (i ? -42 : -50) + ' q3 3 0 6 q-3 -3 0 -6z" fill="#ffb020"/>'; if (i) s += '<path d="M' + x + ' -28 Q' + x + ' -16 0 -16" stroke="#d9a400" stroke-width="2.4" fill="none"/>'; } return s; }],
+  ["dreidel", "סביבון", function () { return '<path d="M-14 -34 H14 V-14 L0 0 L-14 -14Z" fill="#2f6fd1"/><rect x="-3" y="-44" width="6" height="10" fill="#1d4a9a"/><text x="0" y="-18" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">נ</text>'; }],
+  ["matzah", "מצה", function () { var s = '<rect x="-24" y="-30" width="48" height="30" rx="3" fill="#ecd29a"/>'; for (var y = -24; y < 0; y += 7) for (var x = -20; x < 22; x += 7) s += '<circle cx="' + x + '" cy="' + y + '" r="1" fill="#a5824a"/>'; return s; }],
+  ["lulav", "לולב ואתרוג", function () { return '<path d="M-6 0 V-70" stroke="#4c8a2c" stroke-width="6"/><path d="M-6 -70 l-3 -10 M-6 -70 l3 -10" stroke="#4c8a2c" stroke-width="3"/><path d="M-11 -20 q-6 -14 0 -26 M-1 -20 q6 -14 0 -26" stroke="#2f6a2a" stroke-width="3" fill="none"/><ellipse cx="14" cy="-10" rx="10" ry="8" fill="#e6d43a"/><path d="M22 -12 l4 -3" stroke="#7a5a2a" stroke-width="2"/>'; }],
+  ["megillah", "מגילה", function () { return '<rect x="-22" y="-20" width="44" height="16" fill="#f6ecd0"/><rect x="-26" y="-24" width="8" height="24" rx="3" fill="#a8743f"/><rect x="18" y="-24" width="8" height="24" rx="3" fill="#a8743f"/><path d="M-14 -15 h28 M-14 -11 h22 M-14 -7 h26" stroke="#555" stroke-width="1"/>'; }],
+  ["tefillin", "תפילין", function () { return '<rect x="-10" y="-22" width="20" height="18" rx="2" fill="#111"/><path d="M-10 -8 Q-24 0 -20 10 M10 -8 Q24 0 20 10" stroke="#111" stroke-width="3" fill="none"/>'; }],
+  ["siddur", "סידור", function () { return '<rect x="-14" y="-26" width="28" height="26" rx="2" fill="#1d2a5a"/><rect x="-14" y="-26" width="4" height="26" fill="#11194a"/><text x="2" y="-9" font-size="8" fill="#e8c86a" text-anchor="middle" font-weight="700">סידור</text>'; }],
+  ["aron", "ארון קודש", function () { return '<rect x="-36" y="-110" width="72" height="110" rx="4" fill="#6b3e1e"/><rect x="-30" y="-100" width="60" height="94" fill="#8a1c3a"/><path d="M0 -100 V-6" stroke="#e8c86a" stroke-width="2"/><path d="M-10 -70 l10 -16 l10 16z M-10 -78 l10 16 l10 -16z" fill="none" stroke="#e8c86a" stroke-width="2"/><path d="M-40 -110 Q0 -136 40 -110Z" fill="#6b3e1e"/>'; }],
+  ["bimah", "בימה", function () { return '<rect x="-50" y="-36" width="100" height="36" fill="#8a5a2e"/><rect x="-44" y="-56" width="88" height="10" rx="2" fill="#a8743f" transform="rotate(-6)"/><rect x="-40" y="-46" width="80" height="8" fill="#8a1c3a"/>'; }],
+  ["shelf", "ארון ספרים", function () { var s = '<rect x="-46" y="-110" width="92" height="110" fill="#7a4a26"/>', c = ["#5a1f1f", "#1d2a5a", "#2f5a2a", "#6b3e1e", "#3a2a5a"]; for (var r = 0; r < 4; r++) { s += '<rect x="-42" y="' + (-104 + r * 26) + '" width="84" height="22" fill="#4a2a14"/>'; for (var i = 0; i < 9; i++) s += '<rect x="' + (-40 + i * 9) + '" y="' + (-102 + r * 26) + '" width="7" height="20" fill="' + c[(i + r) % 5] + '"/>'; } return s; }],
+  ["table", "שולחן", function () { return '<rect x="-50" y="-40" width="100" height="8" rx="2" fill="#8a5a2e"/><rect x="-44" y="-32" width="6" height="32" fill="#6b3e1e"/><rect x="38" y="-32" width="6" height="32" fill="#6b3e1e"/>'; }],
+  ["stable", "שולחן שבת", function () { return '<rect x="-56" y="-40" width="112" height="8" fill="#fff"/><path d="M-56 -32 h112 l-4 14 h-104z" fill="#f4f4ee"/><rect x="-46" y="-18" width="6" height="18" fill="#6b3e1e"/><rect x="40" y="-18" width="6" height="18" fill="#6b3e1e"/><rect x="-30" y="-60" width="5" height="20" fill="#fff" stroke="#ccc"/><rect x="-20" y="-60" width="5" height="20" fill="#fff" stroke="#ccc"/><path d="M-27.5 -68 q4 4 0 7 q-4 -3 0 -7z M-17.5 -68 q4 4 0 7 q-4 -3 0 -7z" fill="#ffb020"/><path d="M0 -40 Q-2 -50 8 -52 Q18 -56 26 -50 Q34 -46 30 -40Z" fill="#d88a3a"/><path d="M36 -56 H46 Q46 -46 41 -45 V-40 H36Z" fill="#c8ccd6"/>'; }],
+  ["desk", "שולחן לימוד", function () { return '<rect x="-34" y="-46" width="68" height="6" fill="#a8743f" transform="rotate(-8)"/><rect x="-30" y="-40" width="6" height="40" fill="#7a4a26"/><rect x="24" y="-40" width="6" height="40" fill="#7a4a26"/><rect x="-14" y="-58" width="26" height="10" fill="#f6ecd0" transform="rotate(-8)"/>'; }],
+  ["board", "לוח כיתה", function () { return '<rect x="-70" y="-110" width="140" height="80" rx="3" fill="#7a4a26"/><rect x="-64" y="-104" width="128" height="68" fill="#2a5a3a"/><text x="0" y="-66" font-size="16" fill="#fff" text-anchor="middle">א ב ג</text>'; }],
+  ["sukkah", "סוכה", function () { return SCN.h.sukkah(-60, 0, 120, 90, 1); }],
+  ["tent", "אוהל", function () { return '<path d="M-60 0 L0 -80 L60 0Z" fill="#c8a060"/><path d="M0 -80 L-14 0 H14Z" fill="#7a5a30"/><path d="M0 -80 V-92" stroke="#6b3e1e" stroke-width="3"/>'; }],
+  ["well", "באר", function () { return '<rect x="-28" y="-30" width="56" height="30" fill="#9a8a7a"/><path d="M-28 -24 h56 M-28 -14 h56" stroke="#7a6a5a"/><path d="M-24 -30 V-70 M24 -30 V-70" stroke="#6b3e1e" stroke-width="5"/><path d="M-32 -70 L0 -86 L32 -70Z" fill="#8a1c3a"/><rect x="-6" y="-56" width="12" height="12" fill="#6b3e1e"/>'; }],
+  ["busst", "תחנת אוטובוס", function () { return '<rect x="-50" y="-70" width="100" height="6" fill="#2f6fd1"/><rect x="-46" y="-64" width="4" height="64" fill="#888"/><rect x="42" y="-64" width="4" height="64" fill="#888"/><rect x="-40" y="-60" width="80" height="40" fill="#cfe8ff" opacity=".6"/><rect x="-36" y="-20" width="72" height="5" fill="#a8743f"/><rect x="54" y="-90" width="4" height="90" fill="#888"/><circle cx="56" cy="-94" r="9" fill="#2f6fd1"/><text x="56" y="-90" font-size="10" fill="#fff" text-anchor="middle">🚌</text>'; }]
+];
+/* ---------- buildings and shops ---------- */
+var STSHOPS = [["groc", "מכולת", "#2f9a5a", "🥛🍞🧀"], ["bakery", "מאפייה", "#d88a3a", "🥖🥨🥯"], ["veg", "ירקן", "#3c9d3c", "🍅🥒🍎"], ["pizza", "פיצרייה", "#d1301f", "🍕🍕🥤"], ["books", "חנות ספרים", "#5a3a9a", "📚📖📕"], ["judaica", "תשמישי קדושה", "#1d4a9a", "🕯️📜🕎"], ["toys", "חנות צעצועים", "#ff7a1a", "🧸⚽🪁"], ["shoes", "חנות נעליים", "#6b3e1e", "👞👟🥾"], ["clothes", "חנות בגדים", "#3a6aa8", "👔🧥🎩"], ["barber", "מספרה", "#c8102e", "✂️💈🪒"], ["pharm", "בית מרקחת", "#12a46b", "💊🩹🧴"], ["flowers", "חנות פרחים", "#e63e8b", "🌷🌻🌹"], ["sweets", "חנות ממתקים", "#d44fd0", "🍭🍬🍫"], ["elec", "חנות חשמל", "#2f3f6e", "💡🔌📻"], ["cake", "קונדיטוריה", "#f08ab0", "🎂🍰🧁"], ["fishs", "חנות דגים", "#1c7fb6", "🐟🦐🐠"], ["icecr", "גלידרייה", "#5ac8e8", "🍦🍨🍧"], ["bikes", "חנות אופניים", "#3a8a3a", "🚲🛴🪖"], ["glasses", "אופטיקה", "#4a4f5e", "👓🕶️👓"], ["hard", "חנות כלי עבודה", "#c88a1a", "🔨🔧🪚"], ["post", "סניף דואר", "#c8102e", "✉️📮📦"], ["meat", "אטליז", "#8a1c3a", "🍗🥩🍖"]];
+function stShop(x) { return function () { var w = 120, h = 110, s = SCN.h.shop(-w / 2, 0, w, h, x[2], x[1], "#fff"); s += '<text x="-22" y="-26" font-size="16" text-anchor="middle" style="font-family:' + STEF + '">' + Array.from(x[3]).join("") + '</text>'; return s; }; }
+var STBLD = [
+  ["shul", "בית כנסת", function () { return '<rect x="-70" y="-120" width="140" height="120" fill="#e8dcc0"/><path d="M-78 -120 L0 -160 L78 -120Z" fill="#a8743f"/><path d="M-8 -142 l8 -13 l8 13z M-8 -146 l8 13 l8 -13z" fill="none" stroke="#2f6fd1" stroke-width="2.4"/><path d="M-50 -60 v-30 a10 10 0 0 1 20 0 v30z M30 -60 v-30 a10 10 0 0 1 20 0 v30z" fill="#8fc0e8"/><path d="M-16 0 v-46 a16 16 0 0 1 32 0 v46z" fill="#6b3e1e"/><text x="0" y="-102" font-size="12" text-anchor="middle" font-weight="700" fill="#5a3418">בית הכנסת</text>'; }],
+  ["school", "תלמוד תורה", function () { return SCN.h.building(-70, 0, 140, 110, "#f0d9a8") + '<rect x="-46" y="-104" width="92" height="18" rx="4" fill="#2f6fd1"/><text x="0" y="-91" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">תלמוד תורה</text><rect x="-14" y="-34" width="28" height="34" fill="#6b3e1e"/>'; }],
+  ["yeshiva", "ישיבה", function () { return SCN.h.building(-80, 0, 160, 130, "#d9cbb0") + '<rect x="-46" y="-124" width="92" height="18" rx="4" fill="#5a1f1f"/><text x="0" y="-111" font-size="11" text-anchor="middle" fill="#e8c86a" font-weight="700">ישיבה</text><rect x="-16" y="-36" width="32" height="36" fill="#4a2a14"/>'; }],
+  ["house1", "בית קטן", function () { return SCN.h.house(-55, 0, 110, 80, "#f4d9a6"); }],
+  ["house2", "בית עם גינה", function () { return SCN.h.house(-50, 0, 100, 76, "#cfe3f4") + SCN.h.fence(-90, -56, 0) + SCN.h.fence(56, 90, 0) + SCN.h.tree(-80, -4, .5) ; }],
+  ["apts", "בניין דירות", function () { return SCN.h.building(-55, 0, 110, 170, "#d6c6a8"); }],
+  ["tower", "מגדל משרדים", function () { var s = '<rect x="-40" y="-220" width="80" height="220" fill="#8aa3c0"/>'; for (var r = 0; r < 14; r++) for (var c = 0; c < 4; c++) s += '<rect x="' + (-34 + c * 18) + '" y="' + (-212 + r * 15) + '" width="12" height="9" fill="#cfe8ff"/>'; return s; }],
+  ["hosp", "בית חולים", function () { return SCN.h.building(-80, 0, 160, 130, "#f4f4f4") + '<rect x="-20" y="-128" width="40" height="22" fill="#fff"/><path d="M-6 -117 h12 M0 -123 v12" stroke="#d1301f" stroke-width="5"/><text x="0" y="-136" font-size="11" text-anchor="middle" font-weight="700" fill="#d1301f">בית חולים</text><rect x="-18" y="-34" width="36" height="34" fill="#8fc0e8"/>'; }],
+  ["firest", "תחנת כבאות", function () { return '<rect x="-80" y="-100" width="160" height="100" fill="#c8402e"/><rect x="-66" y="-60" width="56" height="60" fill="#ddd"/><rect x="10" y="-60" width="56" height="60" fill="#ddd"/><path d="M-66 -48 h56 M-66 -36 h56 M-66 -24 h56 M10 -48 h56 M10 -36 h56 M10 -24 h56" stroke="#aaa"/><rect x="-50" y="-94" width="100" height="18" rx="3" fill="#fff"/><text x="0" y="-81" font-size="11" text-anchor="middle" font-weight="700" fill="#c8402e">תחנת כבאות</text>'; }],
+  ["polst", "תחנת משטרה", function () { return SCN.h.building(-70, 0, 140, 100, "#e8eef8") + '<rect x="-50" y="-96" width="100" height="18" rx="3" fill="#1d2f6a"/><text x="0" y="-83" font-size="11" text-anchor="middle" font-weight="700" fill="#fff">משטרה</text><rect x="-14" y="-34" width="28" height="34" fill="#1d2f6a"/>'; }],
+  ["library", "ספרייה", function () { return '<rect x="-80" y="-100" width="160" height="100" fill="#e8dcc0"/><path d="M-88 -100 L0 -130 L88 -100Z" fill="#c8b890"/>' + [-60, -30, 0, 30, 60].map(function (x) { return '<rect x="' + (x - 5) + '" y="-96" width="10" height="96" fill="#f6efe0"/>'; }).join("") + '<text x="0" y="-108" font-size="11" text-anchor="middle" font-weight="700" fill="#5a3418">ספרייה</text>'; }],
+  ["bank", "בנק", function () { return '<rect x="-70" y="-100" width="140" height="100" fill="#ece6d6"/><path d="M-78 -100 L0 -126 L78 -100Z" fill="#b8ad90"/>' + [-50, -20, 10, 40].map(function (x) { return '<rect x="' + x + '" y="-96" width="10" height="96" fill="#fff"/>'; }).join("") + '<text x="0" y="-106" font-size="12" text-anchor="middle">🪙</text>'; }],
+  ["barn", "אסם", function () { return '<rect x="-60" y="-80" width="120" height="80" fill="#b8342a"/><path d="M-68 -80 L0 -120 L68 -80Z" fill="#8a2a20"/><rect x="-22" y="-50" width="44" height="50" fill="#fff"/><path d="M-22 -50 L22 0 M22 -50 L-22 0" stroke="#b8342a" stroke-width="4"/>'; }],
+  ["mill", "טחנת רוח", function () { return '<path d="M-24 0 L-16 -110 H16 L24 0Z" fill="#e8dcc0"/><path d="M-20 -110 L0 -130 L20 -110Z" fill="#8a5a2e"/><g transform="translate(0 -110)">' + [0, 90, 180, 270].map(function (d) { return '<rect x="-4" y="-70" width="8" height="70" fill="#a8743f" transform="rotate(' + (d + 20) + ')"/><rect x="-14" y="-66" width="10" height="50" fill="#f6efe0" transform="rotate(' + (d + 20) + ')"/>'; }).join("") + '<circle r="6" fill="#6b3e1e"/></g>'; }],
+  ["light", "מגדלור", function () { return '<path d="M-20 0 L-12 -130 H12 L20 0Z" fill="#fff"/><path d="M-18 -30 H18 M-16 -60 H16 M-14 -90 H14" stroke="#d1301f" stroke-width="12"/><rect x="-14" y="-150" width="28" height="20" fill="#ffd86b"/><path d="M-18 -150 L0 -164 L18 -150Z" fill="#d1301f"/>'; }],
+  ["mall", "מרכז קניות", function () { return '<rect x="-110" y="-90" width="220" height="90" fill="#e4e8f0"/><rect x="-104" y="-50" width="208" height="44" fill="#9fd0f0"/><rect x="-60" y="-84" width="120" height="22" rx="4" fill="#ff7a1a"/><text x="0" y="-69" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">מרכז קניות</text>'; }],
+  ["garage", "מוסך", function () { return '<rect x="-70" y="-80" width="140" height="80" fill="#cfcfcf"/><rect x="-54" y="-56" width="108" height="56" fill="#888"/><path d="M-54 -44 h108 M-54 -32 h108 M-54 -20 h108" stroke="#666"/><rect x="-40" y="-78" width="80" height="16" rx="3" fill="#2f3f6e"/><text x="0" y="-66" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">מוסך</text>'; }],
+  ["station", "תחנת רכבת", function () { return SCN.h.building(-90, 0, 180, 90, "#e8d8b8") + '<rect x="-30" y="-108" width="60" height="22" fill="#6b3e1e"/><circle cx="0" cy="-97" r="8" fill="#fff"/><path d="M0 -97 V-102 M0 -97 h4" stroke="#222" stroke-width="1.4"/><text x="0" y="-74" font-size="10" text-anchor="middle" font-weight="700" fill="#5a3418">רכבת</text>'; }]
+].concat(STSHOPS.map(function (x) { return [x[0], x[1], stShop(x)]; }));
+/* ---------- backgrounds ---------- */
+var STTOD = { morning: "בוקר", day: "צהריים", evening: "ערב", night: "לילה" };
+function stOut(fn, def) { return { out: 1, f: function (tod) { return SCN.h.sky(tod || def || "day") + fn(tod); } }; }
+var STBG = {
+  street: ["רחוב בעיר", stOut(function () { return SCN.h.skyline(200) + SCN.h.ground("street"); })],
+  hood: ["שכונה", stOut(function () { return SCN.h.house(20, 200, 90, 70, "#f4d9a6") + SCN.h.house(140, 200, 100, 80, "#cfe3f4") + SCN.h.house(280, 200, 90, 66, "#f4cfa6") + SCN.h.tree(250, 204, .7) + SCN.h.ground("street"); })],
+  market: ["שוק", stOut(function () { return SCN.h.skyline(200) + SCN.h.stall(20, 200, 100, "#e8453a", ["🍅", "🍆", "🥒"]) + SCN.h.stall(150, 200, 100, "#2f9a5a", ["🍎", "🍊", "🍇"]) + SCN.h.stall(280, 200, 100, "#2f6fd1", ["🥖", "🧀", "🥚"]) + SCN.h.ground("street"); })],
+  shops: ["רחוב חנויות", stOut(function () { return SCN.h.shop(0, 200, 130, 120, "#e8453a", "מכולת", "#ffd23f") + SCN.h.shop(135, 200, 130, 120, "#2f6fd1", "ספרים", "#fff") + SCN.h.shop(270, 200, 130, 120, "#2f9a5a", "מאפייה", "#ffd23f") + SCN.h.ground("street"); })],
+  park: ["גן ציבורי", stOut(function () { return SCN.h.tree(60, 204, 1) + SCN.h.tree(330, 204, .9) + SCN.h.bench(200, 214) + SCN.h.ground("grass"); })],
+  forest: ["יער", stOut(function () { var s = ""; for (var i = 0; i < 8; i++) s += SCN.h.tree(20 + i * 52, 206 - (i % 2) * 8, .8 + (i % 3) * .15); return s + SCN.h.ground("grass"); })],
+  field: ["שדה", stOut(function () { return SCN.h.mountains(180) + SCN.h.ground("field") + SCN.h.scarecrow(320, 210); })],
+  farm: ["חווה", stOut(function () { return SCN.h.mountains(186) + '<rect x="250" y="130" width="110" height="70" fill="#b8342a"/><path d="M242 130 L305 96 L368 130Z" fill="#8a2a20"/>' + SCN.h.fence(0, 220, 210) + SCN.h.ground("grass"); })],
+  beach: ["חוף ים", stOut(function () { return SCN.h.ground("sea", 190) + SCN.h.ground("sand", 214) + SCN.h.boat(320, 150, .6); })],
+  sea: ["בלב הים", stOut(function () { return SCN.h.ground("sea", 160) + SCN.h.boat(200, 132, 1.4) + SCN.h.cloud(60, 40, 1) + SCN.h.flock(250, 50, 4); })],
+  desert: ["מדבר", stOut(function () { return '<path d="M0 190 Q100 150 200 186 T400 170 V260 H0Z" fill="#e2c27a"/>' + SCN.h.ground("sand", 214) + '<text x="320" y="200" font-size="40" style="font-family:' + STEF + '">🌵</text>'; })],
+  mount: ["הרים", stOut(function () { return SCN.h.mountains(200, "#7a93a8", "#8ea6ba") + SCN.h.ground("grass", 214); })],
+  river: ["נהר", stOut(function () { return SCN.h.tree(40, 170, .8) + SCN.h.tree(350, 170, .8) + SCN.h.ground("grass", 176) + SCN.h.river(196, 30); })],
+  snow: ["שלג", stOut(function () { var s = '<rect y="196" width="400" height="70" fill="#f4f8fc"/>'; for (var i = 0; i < 40; i++) s += '<circle cx="' + ((i * 97) % 400) + '" cy="' + ((i * 53) % 190) + '" r="2" fill="#fff"/>'; return SCN.h.mountains(200, "#dfe8f2", "#eef3f8") + s; }, "cloudy")],
+  rain: ["גשם", stOut(function () { return SCN.h.skyline(200) + SCN.h.ground("street") + SCN.h.rainLines(50); }, "rain")],
+  city: ["עיר בלילה", stOut(function () { return SCN.h.skyline(200) + SCN.h.ground("street"); }, "night")],
+  space: ["חלל", { f: function () { var s = '<rect width="400" height="260" fill="#0b0d2a"/>'; for (var i = 0; i < 60; i++) s += '<circle cx="' + ((i * 137) % 400) + '" cy="' + ((i * 71) % 250) + '" r="' + (i % 3 ? 1 : 1.8) + '" fill="#fff"/>'; return s + '<circle cx="320" cy="60" r="30" fill="#f2a85a"/><circle cx="80" cy="200" r="60" fill="#5a8ad9"/>'; } }],
+  living: ["סלון", { f: function () { return SCN.h.wall("#f3e6cf") + SCN.h.win(150, 50, 100, 80, "day") + SCN.h.ground("floor", 200) + '<rect x="280" y="150" width="100" height="50" rx="8" fill="#6a8ad0"/><rect x="280" y="130" width="100" height="26" rx="8" fill="#5a7ac0"/>'; } }],
+  kitchen: ["מטבח", { f: function () { return SCN.h.wall("#e8f4f0") + '<rect x="0" y="150" width="400" height="50" fill="#c8d8e0"/><rect x="0" y="142" width="400" height="8" fill="#888"/><rect x="40" y="40" width="120" height="60" fill="#fff" stroke="#ccc"/><rect x="280" y="90" width="80" height="60" fill="#333"/>' + SCN.h.ground("floor", 200); } }],
+  bedroom: ["חדר שינה", { f: function () { return SCN.h.wall("#e8e4f8") + SCN.h.win(40, 50, 80, 70, "night") + SCN.h.ground("floor", 200) + '<rect x="230" y="150" width="150" height="40" rx="6" fill="#7a8ad0"/><rect x="230" y="130" width="20" height="60" fill="#6b3e1e"/><rect x="250" y="140" width="40" height="16" rx="6" fill="#fff"/>'; } }],
+  class: ["כיתה", { f: function () { return SCN.h.wall("#f4ecd8") + '<rect x="110" y="40" width="180" height="90" rx="3" fill="#7a4a26"/><rect x="116" y="46" width="168" height="78" fill="#2a5a3a"/><text x="200" y="92" font-size="22" fill="#fff" text-anchor="middle">א ב ג ד</text>' + SCN.h.ground("floor", 200); } }],
+  midrash: ["בית מדרש", { f: function () { var s = SCN.h.wall("#efe2c4"), c = ["#5a1f1f", "#1d2a5a", "#2f5a2a", "#6b3e1e"]; [20, 300].forEach(function (x) { s += '<rect x="' + x + '" y="30" width="80" height="170" fill="#7a4a26"/>'; for (var r = 0; r < 6; r++) { s += '<rect x="' + (x + 4) + '" y="' + (34 + r * 27) + '" width="72" height="23" fill="#4a2a14"/>'; for (var i = 0; i < 8; i++) s += '<rect x="' + (x + 6 + i * 9) + '" y="' + (36 + r * 27) + '" width="7" height="19" fill="' + c[(i + r) % 4] + '"/>'; } }); return s + SCN.h.win(160, 40, 80, 70, "day") + SCN.h.ground("floor", 200); } }],
+  shul: ["בית כנסת מבפנים", { f: function () { return SCN.h.wall("#f3ead6") + '<rect x="160" y="60" width="80" height="140" fill="#6b3e1e"/><rect x="168" y="70" width="64" height="122" fill="#8a1c3a"/><path d="M200 70 V192" stroke="#e8c86a" stroke-width="2"/><path d="M190 110 l10 -16 l10 16z M190 102 l10 16 l10 -16z" fill="none" stroke="#e8c86a" stroke-width="2"/><path d="M152 60 Q200 30 248 60Z" fill="#6b3e1e"/>' + SCN.h.win(40, 50, 60, 90, "day") + SCN.h.win(300, 50, 60, 90, "day") + SCN.h.ground("floor", 200); } }],
+  shabbat: ["שולחן שבת", { f: function () { return SCN.h.wall("#f6ead2") + SCN.h.win(150, 30, 100, 70, "evening") + '<rect x="40" y="150" width="320" height="10" fill="#fff"/><path d="M40 160 h320 l-6 30 h-308z" fill="#f4f4ee"/><rect x="170" y="118" width="7" height="32" fill="#fff" stroke="#ccc"/><rect x="223" y="118" width="7" height="32" fill="#fff" stroke="#ccc"/><path d="M173.5 106 q5 5 0 10 q-5 -5 0 -10z M226.5 106 q5 5 0 10 q-5 -5 0 -10z" fill="#ffb020"/>' + SCN.h.ground("floor", 200); } }],
+  sukkah: ["בתוך הסוכה", { f: function () { var s = '<rect width="400" height="260" fill="#f4ead2"/>', cols = ["#ff5a5a", "#ffc83a", "#3ab0ff", "#3ac47a", "#b45aff"]; for (var i = 0; i < 16; i++) s += '<path d="M' + (i * 26) + ' 0 l14 20" stroke="#4fa548" stroke-width="6" stroke-linecap="round"/>'; s += '<path d="M10 40 Q200 90 390 40" stroke="#ccc" fill="none"/>'; for (var k = 0; k < 9; k++) s += '<circle cx="' + (30 + k * 42) + '" cy="' + (48 + Math.sin(k) * 8 + 10) + '" r="7" fill="' + cols[k % 5] + '"/>'; return s + SCN.h.ground("floor", 200); } }],
+  store: ["בתוך חנות", { f: function () { return SCN.h.wall("#eef4ec") + SCN.h.shelf(20, 70, 160, 9) + SCN.h.shelf(20, 120, 160, 9) + SCN.h.shelf(220, 70, 160, 9) + SCN.h.shelf(220, 120, 160, 9) + '<rect x="120" y="150" width="160" height="50" fill="#a8743f"/>' + SCN.h.ground("floor", 200); } }],
+  lib: ["ספרייה מבפנים", { f: function () { return SCN.h.wall("#f2ead8") + SCN.h.shelf(20, 50, 360, 30) + SCN.h.shelf(20, 100, 360, 30) + SCN.h.shelf(20, 150, 360, 30) + SCN.h.ground("floor", 200); } }],
+  hospital: ["חדר בבית חולים", { f: function () { return SCN.h.wall("#eef6fa") + SCN.h.win(260, 40, 100, 80, "day") + '<rect x="40" y="150" width="170" height="30" rx="4" fill="#fff" stroke="#ccd"/><rect x="40" y="128" width="40" height="22" rx="6" fill="#dfe8f2"/>' + SCN.h.ground("floor", 200); } }],
+  plain: ["רקע חלק", { f: function (tod) { return '<rect width="400" height="260" fill="' + ({ morning: "#fff1d6", day: "#e3f5ff", evening: "#ffd9a0", night: "#2c4380" })[tod || "day"] + '"/>'; } }]
+};
+/* the library story's own illustration can also be the background */
+function stBgSvg(sc, uid0) {
+  if (sc.bg && sc.bg.indexOf("story:") === 0) { var st = STORY[sc.bg.slice(6)]; if (st && SCN.has(st)) return SCN.svg(st).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, ""); }
+  var b = STBG[sc.bg] || STBG.street; return b[1].f(sc.tod);
+}
+/* ---------- the asset registry ---------- */
+var STA = {}, STCAT = [["ch", "דמויות"], ["an", "בעלי חיים"], ["ob", "חפצים"], ["je", "יהדות ובית"], ["fd", "אוכל"], ["bd", "מבנים"], ["sh", "חנויות"], ["vh", "כלי רכב"], ["na", "טבע ומזג אוויר"], ["tx", "דיבור וכותרות"]];
+STCH.forEach(function (c) { STA["c:" + c[0]] = { n: c[1], cat: "ch", o: c[2], box: [-40, -150, 80, 154], ch: 1 }; });
+Object.keys(STEMO).forEach(function (k) { STEMO[k].split(" ").forEach(function (e) { if (e && !STPERSON.test(e)) STA["e:" + e] = { n: e, cat: k, e: e, box: [-24, -46, 48, 50] }; }); });
+STJ.forEach(function (x) { STA["j:" + x[0]] = { n: x[1], cat: "je", f: x[2] }; });
+STBLD.forEach(function (x, i) { STA["b:" + x[0]] = { n: x[1], cat: i < STBLD.length - STSHOPS.length ? "bd" : "sh", f: x[2] }; });
+[["say", "בועת דיבור"], ["think", "בועת מחשבה"], ["title", "כותרת"], ["sign", "שלט"], ["note", "פתק"]].forEach(function (x) { STA["t:" + x[0]] = { n: x[1], cat: "tx", t: x[0], box: [-60, -60, 120, 64] }; });
+function stWrap(t, n) { var w = String(t || "").split(/\s+/), L = [], cur0 = ""; w.forEach(function (x) { if ((cur0 + " " + x).trim().length > n && cur0) { L.push(cur0); cur0 = x; } else cur0 = (cur0 + " " + x).trim(); }); if (cur0) L.push(cur0); return L.slice(0, 5); }
+function stText(k, t) {
+  var L = stWrap(t || "...", k === "title" ? 22 : 16), lh = k === "title" ? 18 : 13, fs = k === "title" ? 16 : 11.5, w = Math.max(50, Math.max.apply(null, L.map(function (x) { return x.length; })) * fs * 0.56 + 22), h = L.length * lh + 14, y0 = -h - (k === "say" || k === "think" ? 12 : 0), s = "";
+  if (k === "say") s = '<rect x="' + (-w / 2) + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="12" fill="#fff" stroke="#2b2250" stroke-width="2"/><path d="M-8 ' + (y0 + h - 1) + ' l-6 13 l18 -13z" fill="#fff" stroke="#2b2250" stroke-width="2" stroke-linejoin="round"/><path d="M-9 ' + (y0 + h - 1) + ' h14" stroke="#fff" stroke-width="3"/>';
+  else if (k === "think") s = '<rect x="' + (-w / 2) + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="' + Math.min(h / 2, 22) + '" fill="#fff" stroke="#2b2250" stroke-width="2" stroke-dasharray="1 0"/><circle cx="-10" cy="' + (y0 + h + 6) + '" r="4" fill="#fff" stroke="#2b2250" stroke-width="1.6"/><circle cx="-16" cy="' + (y0 + h + 14) + '" r="2.4" fill="#fff" stroke="#2b2250" stroke-width="1.4"/>';
+  else if (k === "title") s = '<rect x="' + (-w / 2) + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="8" fill="#2b2250" opacity=".85"/>';
+  else if (k === "sign") s = '<rect x="-3" y="' + y0 + '" width="6" height="' + (-y0) + '" fill="#8a5a2e"/><rect x="' + (-w / 2) + '" y="' + (y0 - 4) + '" width="' + w + '" height="' + h + '" rx="4" fill="#e8c88a" stroke="#8a5a2e" stroke-width="2"/>';
+  else s = '<rect x="' + (-w / 2) + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="#fff6a8" transform="rotate(-2)"/>';
+  var ty = y0 + (k === "sign" ? 3 : 7) + lh - 3;
+  L.forEach(function (x, i) { s += '<text x="0" y="' + (ty + i * lh) + '" font-size="' + fs + '" text-anchor="middle" font-weight="700" fill="' + (k === "title" ? "#fff" : "#2b2250") + '" style="font-family:var(--font-head),sans-serif">' + esc(x) + '</text>'; });
+  return s;
+}
+function stAsset(it) {
+  var A = STA[it.a]; if (!A) return "";
+  if (A.ch) return stMan(Object.assign({}, A.o, { pose: it.pose || A.o.pose, ex: it.ex || A.o.ex }));
+  if (A.e) return '<text x="0" y="-4" font-size="40" text-anchor="middle" style="font-family:' + STEF + '">' + A.e + '</text>';
+  if (A.t) return stText(A.t, it.txt);
+  return A.f();
+}
+function stThumb(key) {
+  var A = STA[key], b = A.box, inner = stAsset({ a: key, txt: A.t ? A.n : "" });
+  if (!b) { var w = A.cat === "bd" || A.cat === "sh" ? 230 : 130; b = [-w / 2, A.cat === "bd" ? -230 : -140, w, A.cat === "bd" ? 236 : 146]; if (A.cat === "je") b = [-70, -140, 140, 146]; }
+  return '<svg viewBox="' + b.join(" ") + '" aria-hidden="true">' + inner + '</svg>';
+}
+/* ---------- projects ---------- */
+function stProj() { var p = cur(); return p && (p.mvs || []).filter(function (m) { return m.id === STU2.pid; })[0]; }
+function stScene() { var m = stProj(); return m ? m.sc[Math.min(STU2.sc, m.sc.length - 1)] : null; }
+function stNewScene(bg) { return { id: stId(), bg: bg || "street", tod: "day", cap: "", dur: 5, tr: "fade", it: [] }; }
+function stSave() { var m = stProj(); if (m) { m.up = Date.now(); persist(curId); } }
+function stPush() { var m = stProj(); if (!m) return; STU2.undo.push(JSON.stringify(m.sc)); if (STU2.undo.length > 40) STU2.undo.shift(); }
+var STKW = [[/בית הספר|בית ספר|כית|תלמוד תורה|המורה|המלמד/, "class"], [/בית הכנסת|בית כנסת|תפיל|ארון הקודש/, "shul"], [/בית המדרש|ישיבה|גמרא|לומד/, "midrash"], [/שבת|קידוש|חלות|נרות/, "shabbat"], [/סוכה|סוכות/, "sukkah"], [/מטבח|בישל|עוגה|אפה|תנור/, "kitchen"], [/מיטה|ישן|נרדם|לילה טוב|חלום/, "bedroom"], [/חנות|מכולת|קנה|קונה|מוכר/, "store"], [/שוק/, "market"], [/ספרייה/, "lib"], [/רופא|בית חולים|חולה/, "hospital"], [/ים|חוף|גלים/, "beach"], [/יער|עצים/, "forest"], [/גן|גינה|נדנד|ספסל/, "park"], [/שדה|חיטה|קציר|חקלא/, "field"], [/פרה|תרנגול|חווה|כבש/, "farm"], [/מדבר|גמל/, "desert"], [/הר|טיפס/, "mount"], [/נהר|נחל|גשר/, "river"], [/שלג|קר מאוד/, "snow"], [/גשם|מטרי/, "rain"], [/בית|חדר|סלון|הביתה/, "living"], [/רחוב|כביש|אוטובוס|מכונית/, "street"]];
+var STKC = [[/סבא/, "saba"], [/אבא/, "abba"], [/הרב|הרבי|ראש הישיבה/, "rav"], [/המורה|המלמד/, "mel"], [/אופה|מאפייה/, "bake"], [/רופא/, "doc"], [/כבאי|שריפה/, "fire"], [/שוטר/, "pol"], [/דוור|מכתב/, "post"], [/נהג/, "drv"], [/חקלאי|איכר/, "farm"], [/רועה/, "shep"], [/דייג/, "fish"], [/בנאי|בנה/, "build"], [/מוכר/, "grocer"], [/שומר/, "guard"], [/חזן/, "chaz"], [/גנן/, "garden"], [/סופר סת/, "sofer"]];
+var STMALE = /(^|\s)(יוסי|משה|דוד|אהרן|אהרון|שמואל|יעקב|אברהם|נתן|דני|אבי|מנחם|חיים|שלמה|בנימין|אליהו|ישראל|מאיר|יהודה|נח|יצחק|אריה|רון|איתן|אורי|נועם|יונתן|שמעון|לוי|ראובן|אשר|זאב|צבי|עמית|גיל|אלון|דניאל|מיכאל|רפאל|אליעזר|שמחה|ברוך|יוסף|בני|מוטי|שמוליק|דובי|ארי|עזרא|נחום|פנחס|מרדכי|יחזקאל|ישעיהו|גדליה)(\s|[.,!?]|$)/;
+function stFromStory(st) {
+  var S = st.s.slice(), groups = [];
+  if (S.length > 14) { for (var i = 0; i < S.length; i += 2) groups.push(S.slice(i, i + 2).join(" ")); } else groups = S;
+  var all = st.s.join(" "), hero = STMALE.test(all) ? (/סבא/.test(st.title) ? "c:saba" : "c:boy" + (1 + Math.floor(Math.random() * 3))) : null, prev = "street";
+  var bgAll = (STKW.filter(function (k) { return k[0].test(all); })[0] || [0, "street"])[1];
+  var scenes = groups.map(function (t, i) {
+    var bg = (STKW.filter(function (k) { return k[0].test(t); })[0] || [0, i ? prev : bgAll])[1]; prev = bg;
+    var sc = stNewScene(bg); sc.cap = hPlain ? t : t; sc.dur = Math.max(4, Math.min(10, Math.round(wtok(t).length * 0.55 + 2)));
+    if (/לילה|חושך|ירח/.test(t)) sc.tod = "night"; else if (/בוקר|קם|השכם/.test(t)) sc.tod = "morning"; else if (/ערב|שקיעה/.test(t)) sc.tod = "evening";
+    if (hero) sc.it.push({ id: stId(), a: hero, x: 120, y: 222, s: .95, r: 0, f: 0, an: i ? "" : "left" });
+    var used = {}; STKC.forEach(function (k) { if (k[0].test(t) && !used[k[1]] && Object.keys(used).length < 2) { used[k[1]] = 1; sc.it.push({ id: stId(), a: "c:" + k[1], x: 260 + Object.keys(used).length * 50, y: 222, s: .9, r: 0, f: 1, an: "fade" }); } });
+    if (typeof picCards === "function") picCards(t).filter(function (c) { return !STPERSON.test(c.e) && !/[\u{1F3E0}-\u{1F3F0}]/u.test(c.e); }).slice(0, 2).forEach(function (c, j) { sc.it.push({ id: stId(), a: STA["e:" + c.e] ? "e:" + c.e : "e:" + c.e, x: 200 + j * 46, y: 226, s: .9, r: 0, f: 0, an: "pop" }); if (!STA["e:" + c.e]) STA["e:" + c.e] = { n: c.w, cat: "ob", e: c.e, box: [-24, -46, 48, 50] }; });
+    return sc;
+  });
+  scenes.unshift((function () { var t = stNewScene(bgAll); t.cap = ""; t.dur = 4; t.it.push({ id: stId(), a: "t:title", x: 200, y: 62, s: 1.3, r: 0, f: 0, txt: st.title, an: "pop" }); if (SCN.has(st)) t.bg = "story:" + st.id; return t; })());
+  return scenes;
+}
+function stCreate(st) {
+  var p = cur(); p.mvs = p.mvs || [];
+  var m = { id: stId() + stId(), t: st ? st.title : "הסרט שלי", sid: st ? st.id : "", sc: st ? stFromStory(st) : [stNewScene("street")], up: Date.now() };
+  p.mvs.push(m); if (p.mvs.length > 20) p.mvs.shift(); persist(curId);
+  STU2.pid = m.id; STU2.sc = 0; STU2.sel = null; STU2.undo = []; go("stedit");
+}
+/* ---------- the studio home ---------- */
+function renderStudio() {
+  var p = cur(); if (!p) { go("films"); return; } p.mvs = p.mvs || [];
+  var lv = Math.max(1, Math.min(5, p.level || 1)), sts = ST.filter(function (s) { return Math.abs((s.lvl || 1) - lv) <= 1; }).slice(0, 40);
+  var h = '<div class="crumb"><button class="btn sm" id="stback">‹ לחדר הסרטים</button></div><section class="sthero"><div><span class="eyebrow">סטודיו הסרטים</span><h1>🎥 יוצרים סרט</h1><p>בוחרים סיפור מהספרייה, והסטודיו מכין סצנה לכל חלק בסיפור. מוסיפים דמויות, חפצים, מבנים ורקעים, גוררים אותם למקום, ובסוף מקרינים את הסרט.</p></div><div class="sthero-art" aria-hidden="true">' + stThumb("c:chas1").replace("<svg", '<svg class="sha"') + stThumb("c:boy1").replace("<svg", '<svg class="shb"') + stThumb("e:🐕").replace("<svg", '<svg class="shc"') + '</div></section>';
+  if (p.mvs.length) h += '<section class="card"><h2>הסרטים שלי</h2><div class="stmine">' + p.mvs.slice().reverse().map(function (m) { var sc = m.sc[Math.min(1, m.sc.length - 1)]; return '<div class="stmv"><button class="stmvb" data-stopen="' + m.id + '"><span class="stmvt">' + stSceneSvg(sc, true) + '</span><b>' + esc(m.t) + '</b><span class="small">' + m.sc.length + ' סצנות</span></button><div class="row"><button class="btn sm" data-stplay="' + m.id + '">▶ הקרנה</button><button class="btn sm quiet" data-stdel="' + m.id + '">מחיקה</button></div></div>'; }).join("") + '</div></section>';
+  h += '<section class="card"><h2>סרט חדש מסיפור בספרייה</h2><p class="small">הסיפורים מתאימים לרמה שלך. כל משפט בסיפור הופך לסצנה, עם הכתובית שלו.</p><div class="ststories">' + sts.map(function (s) { return '<button class="ststory" data-stnew="' + esc(s.id) + '"><span class="lv lv' + s.lvl + '">דרגה ' + s.lvl + '</span><b>' + esc(s.title) + '</b><span class="small">' + s.s.length + ' משפטים</span></button>'; }).join("") + '</div><div class="nav-row"><button class="btn" id="stblank">' + IC.plus + 'סרט ריק, בלי סיפור</button></div></section>';
+  $("main").innerHTML = h;
+  $("stback").addEventListener("click", function () { go("films"); });
+  $("stblank").addEventListener("click", function () { stCreate(null); });
+  each("[data-stnew]", function (b) { b.addEventListener("click", function () { stCreate(STORY[b.getAttribute("data-stnew")]); }); });
+  each("[data-stopen]", function (b) { b.addEventListener("click", function () { STU2.pid = b.getAttribute("data-stopen"); STU2.sc = 0; STU2.sel = null; STU2.undo = []; go("stedit"); }); });
+  each("[data-stplay]", function (b) { b.addEventListener("click", function () { STU2.pid = b.getAttribute("data-stplay"); stPlay(0); }); });
+  each("[data-stdel]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-stdel"); if (b.getAttribute("data-sure")) { p.mvs = p.mvs.filter(function (m) { return m.id !== id; }); persist(curId); renderStudio(); } else { b.setAttribute("data-sure", "1"); b.textContent = "בטוח? לחיצה נוספת מוחקת"; } }); });
+}
+/* ---------- drawing a scene ---------- */
+function stItemSvg(it, sel, thumb) {
+  var A = STA[it.a]; if (!A) return "";
+  var sx = (it.f ? -1 : 1) * it.s, inner = stAsset(it);
+  return '<g class="stit' + (sel ? " sel" : "") + (it.an ? " an-" + it.an : "") + '"' + (thumb ? "" : ' data-sti="' + it.id + '"') + ' transform="translate(' + it.x + ' ' + it.y + ') rotate(' + (it.r || 0) + ')"><g class="stin" transform="scale(' + sx + ' ' + it.s + ')">' + inner + '</g></g>';
+}
+function stSceneSvg(sc, thumb, selId) {
+  return '<svg class="' + (thumb ? "stthumbsvg" : "ststage") + '" viewBox="0 0 ' + STW + ' ' + STH + '" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g class="stbg">' + stBgSvg(sc) + '</g><g class="stitems">' + sc.it.map(function (it) { return stItemSvg(it, !thumb && it.id === selId, thumb); }).join("") + '</g>' + (thumb ? "" : '<g id="stsel"></g>') + '</svg>';
+}
+/* ---------- the editor ---------- */
+function renderStEdit() {
+  var p = cur(), m = stProj(); if (!p || !m) { go("studio"); return; }
+  if (STU2.sc >= m.sc.length) STU2.sc = m.sc.length - 1;
+  var sc = m.sc[STU2.sc], cats = STCAT.map(function (c) { return '<button role="tab" class="chip" data-stcat="' + c[0] + '" aria-selected="' + (STU2.cat === c[0]) + '" aria-pressed="' + (STU2.cat === c[0]) + '">' + c[1] + '</button>'; }).join("");
+  var q = STU2.q.trim(), assets = Object.keys(STA).filter(function (k) { var A = STA[k]; return q ? (A.n.indexOf(q) >= 0) : A.cat === STU2.cat; });
+  if (STU2.cat === "bg" && !q) assets = [];
+  var bgs = Object.keys(STBG).map(function (k) { return '<button class="stbgb' + (sc.bg === k ? " on" : "") + '" data-stbg="' + k + '" title="' + STBG[k][0] + '"><span>' + stSceneSvg({ bg: k, tod: sc.tod, it: [] }, true) + '</span><b>' + STBG[k][0] + '</b></button>'; }).join("");
+  if (m.sid && STORY[m.sid] && SCN.has(STORY[m.sid])) bgs = '<button class="stbgb' + (sc.bg === "story:" + m.sid ? " on" : "") + '" data-stbg="story:' + m.sid + '"><span>' + stSceneSvg({ bg: "story:" + m.sid, tod: sc.tod, it: [] }, true) + '</span><b>ציור הסיפור</b></button>' + bgs;
+  var sel = sc.it.filter(function (x) { return x.id === STU2.sel; })[0], SA = sel && STA[sel.a];
+  var tools = sel ? '<div class="sttools" role="toolbar" aria-label="פעולות על הפריט">' +
+    '<b class="sttn">' + esc(SA.t ? SA.n : SA.n) + '</b>' +
+    '<button class="btn sm" data-stt="big" title="הגדלה">➕</button><button class="btn sm" data-stt="small" title="הקטנה">➖</button><button class="btn sm" data-stt="rotl" title="סיבוב">↺</button><button class="btn sm" data-stt="rotr" title="סיבוב">↻</button><button class="btn sm" data-stt="flip" title="היפוך">⇆</button><button class="btn sm" data-stt="front" title="קדימה">⬆ קדימה</button><button class="btn sm" data-stt="back" title="אחורה">⬇ אחורה</button><button class="btn sm" data-stt="dup" title="שכפול">⧉ שכפול</button><button class="btn sm quiet" data-stt="del" title="מחיקה">🗑 מחיקה</button>' +
+    (SA.ch ? '<label class="stsel"><span>תנוחה</span><select data-stp="pose">' + [["stand", "עומד"], ["walk", "הולך"], ["wave", "מנופף"], ["point", "מצביע"], ["hold", "מושיט"], ["pray", "מתפלל"]].map(function (x) { return '<option value="' + x[0] + '"' + ((sel.pose || "stand") === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></label><label class="stsel"><span>הבעה</span><select data-stp="ex">' + [["smile", "מחייך"], ["happy", "שמח"], ["sad", "עצוב"], ["wow", "מופתע"], ["think", "חושב"]].map(function (x) { return '<option value="' + x[0] + '"' + ((sel.ex || "smile") === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></label>' : "") +
+    (SA.t ? '<label class="sttxt"><span>הטקסט</span><input id="sttxt" dir="rtl" maxlength="80" value="' + esc(sel.txt || "") + '"></label>' : "") +
+    '<label class="stsel"><span>כניסה</span><select data-stp="an">' + [["", "בלי"], ["fade", "הופעה"], ["left", "נכנס מימין"], ["right", "נכנס משמאל"], ["pop", "קופץ"], ["drop", "נופל מלמעלה"]].map(function (x) { return '<option value="' + x[0] + '"' + ((sel.an || "") === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></label></div>' : '<p class="small sthint">לוחצים על פריט מהמאגר כדי להוסיף אותו, או גוררים אותו אל הבמה. לוחצים על פריט בבמה כדי להזיז, להגדיל, לסובב ולשנות.</p>';
+  var h = '<div class="stedit"><div class="sttop"><button class="btn sm" id="stx">‹ לסרטים שלי</button><input id="stname" class="stname" dir="rtl" maxlength="60" value="' + esc(m.t) + '" aria-label="שם הסרט"><span class="sp"></span><button class="btn sm" id="stundo"' + (STU2.undo.length ? "" : " disabled") + '>↶ ביטול</button><button class="btn sm" id="stvid">⬇ הורדת וידאו</button><button class="btn primary" id="stplay">▶ הקרנת הסרט</button></div>' +
+    '<div class="stmain"><aside class="stlib" aria-label="מאגר"><input id="stq" class="stq" type="search" dir="rtl" placeholder="חיפוש: כלב, אופה, מאפייה…" value="' + esc(STU2.q) + '"><div class="stcats" role="tablist">' + cats + '<button role="tab" class="chip" data-stcat="bg" aria-pressed="' + (STU2.cat === "bg") + '">רקעים</button></div>' +
+    (STU2.cat === "bg" && !q ? '<div class="stbgs">' + bgs + '</div><div class="row sttod"><span>זמן ביום</span>' + Object.keys(STTOD).map(function (k) { return '<button class="chip" data-sttod="' + k + '" aria-pressed="' + (sc.tod === k) + '">' + STTOD[k] + '</button>'; }).join("") + '</div>'
+      : '<div class="stgrid">' + (assets.length ? assets.map(function (k) { return '<button class="stas" draggable="true" data-sta="' + esc(k) + '" title="' + esc(STA[k].n) + '">' + stThumb(k) + '<span>' + esc(STA[k].e ? "" : STA[k].n) + '</span></button>'; }).join("") : '<p class="small">לא נמצא. מנסים מילה אחרת.</p>') + '</div>') + '</aside>' +
+    '<section class="stcenter"><div class="stwrap" id="stwrap">' + stSceneSvg(sc, false, STU2.sel) + '</div>' + tools +
+    '<div class="stcap"><label><span>הכתובית של הסצנה</span><textarea id="stcap" dir="rtl" rows="2" maxlength="300" placeholder="מה קורה בסצנה? הכתובית מופיעה מתחת לתמונה ומוקראת.">' + esc(sc.cap) + '</textarea></label><div class="row"><label class="stsel"><span>אורך</span><select id="stdur">' + [3, 4, 5, 6, 8, 10, 12, 15].map(function (d) { return '<option value="' + d + '"' + (sc.dur === d ? " selected" : "") + '>' + d + ' שניות</option>'; }).join("") + '</select></label><label class="stsel"><span>מעבר</span><select id="sttr">' + [["fade", "דהייה"], ["slide", "החלקה"], ["zoom", "התקרבות"], ["cut", "חיתוך"]].map(function (x) { return '<option value="' + x[0] + '"' + (sc.tr === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></label>' + (TTS.ok ? '<button class="btn sm quiet" id="stsay">' + IC.speaker + 'השמעת הכתובית</button>' : "") + '</div></div></section></div>' +
+    '<div class="sttl" aria-label="הסצנות לפי סדר הסיפור"><ol>' + m.sc.map(function (s, i) { return '<li class="' + (i === STU2.sc ? "on" : "") + '"><button class="sttlb" data-stsc="' + i + '" aria-label="סצנה ' + (i + 1) + '">' + stSceneSvg(s, true) + '<span class="sttln">' + (i + 1) + '</span></button>' + (i === STU2.sc ? '<div class="sttla"><button data-stmv="-1" aria-label="להזיז קודם"' + (i ? "" : " disabled") + '>→</button><button data-stmv="1" aria-label="להזיז אחר כך"' + (i < m.sc.length - 1 ? "" : " disabled") + '>←</button><button data-stscd="1" aria-label="שכפול הסצנה">⧉</button><button data-stscx="1" aria-label="מחיקת הסצנה"' + (m.sc.length > 1 ? "" : " disabled") + '>✕</button></div>' : "") + '</li>'; }).join("") + '<li><button class="sttladd" id="stadd">' + IC.plus + '<span>סצנה חדשה</span></button></li></ol></div>' +
+    '<p class="small" id="copied" role="status">' + esc(STU2.msg) + '</p></div>';
+  $("main").innerHTML = h; STU2.msg = "";
+  stBind(m, sc);
+}
+function stBind(m, sc) {
+  var svg = document.querySelector("#stwrap svg");
+  function pt(e) { var P0 = svg.createSVGPoint(); P0.x = e.clientX; P0.y = e.clientY; var c = svg.getScreenCTM(); return c ? P0.matrixTransform(c.inverse()) : { x: 0, y: 0 }; }
+  function addAt(key, x, y) {
+    stPush(); var A = STA[key], big = A.cat === "bd" || A.cat === "sh" || key === "j:aron" || key === "j:shelf" || key === "j:sukkah";
+    var it = { id: stId(), a: key, x: Math.round(x), y: Math.round(y), s: A.ch ? .9 : big ? .7 : A.t ? 1 : .9, r: 0, f: 0, an: "fade" };
+    if (A.t) it.txt = A.t === "title" ? m.t : "";
+    if (big) sc.it.unshift(it); else sc.it.push(it); STU2.sel = it.id; stSave(); snd("tick"); renderStEdit();
+    if (A.t) { var t = $("sttxt"); if (t) t.focus(); }
+  }
+  $("stx").addEventListener("click", function () { go("studio"); });
+  $("stname").addEventListener("change", function () { m.t = $("stname").value.trim() || "הסרט שלי"; stSave(); });
+  $("stundo").addEventListener("click", function () { var u = STU2.undo.pop(); if (u) { m.sc = JSON.parse(u); STU2.sel = null; stSave(); renderStEdit(); } });
+  $("stplay").addEventListener("click", function () { stPlay(0); });
+  $("stvid").addEventListener("click", function () { stVideo(m); });
+  var qi = $("stq"); qi.addEventListener("input", function () { STU2.q = qi.value; var pos = qi.selectionStart; renderStEdit(); var n = $("stq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+  each("[data-stcat]", function (b) { b.addEventListener("click", function () { STU2.cat = b.getAttribute("data-stcat"); STU2.q = ""; renderStEdit(); }); });
+  each("[data-stbg]", function (b) { b.addEventListener("click", function () { stPush(); sc.bg = b.getAttribute("data-stbg"); stSave(); renderStEdit(); }); });
+  each("[data-sttod]", function (b) { b.addEventListener("click", function () { stPush(); sc.tod = b.getAttribute("data-sttod"); stSave(); renderStEdit(); }); });
+  each("[data-sta]", function (b) {
+    b.addEventListener("click", function () { var k = b.getAttribute("data-sta"), A = STA[k]; addAt(k, 200 + (Math.random() * 60 - 30), A.t ? 120 : 222); });
+    b.addEventListener("dragstart", function (e) { try { e.dataTransfer.setData("text/plain", b.getAttribute("data-sta")); } catch (x) {} });
+  });
+  var wrap = $("stwrap");
+  wrap.addEventListener("dragover", function (e) { e.preventDefault(); });
+  wrap.addEventListener("drop", function (e) { e.preventDefault(); var k = ""; try { k = e.dataTransfer.getData("text/plain"); } catch (x) {} if (STA[k]) { var p0 = pt(e); addAt(k, p0.x, Math.max(30, p0.y)); } });
+  /* select and drag on the stage */
+  var drag = null;
+  function selBox() {
+    var g = $("stsel"); if (!g) return; g.innerHTML = "";
+    var it = sc.it.filter(function (x) { return x.id === STU2.sel; })[0], el = it && svg.querySelector('[data-sti="' + it.id + '"] .stin'); if (!el) return;
+    var bb; try { bb = el.getBBox(); } catch (e) { return; }
+    var sx = it.s, w = bb.width * sx, hh = bb.height * sx, x0 = (it.f ? -(bb.x + bb.width) : bb.x) * sx, y0 = bb.y * sx;
+    g.setAttribute("transform", "translate(" + it.x + " " + it.y + ") rotate(" + (it.r || 0) + ")");
+    g.innerHTML = '<rect x="' + (x0 - 3) + '" y="' + (y0 - 3) + '" width="' + (w + 6) + '" height="' + (hh + 6) + '" fill="none" stroke="#5a3ac8" stroke-width="1.4" stroke-dasharray="4 3" pointer-events="none"/>' +
+      '<circle class="sth sth-s" cx="' + (x0 + w + 3) + '" cy="' + (y0 + hh + 3) + '" r="6" fill="#fff" stroke="#5a3ac8" stroke-width="2"/><path d="M' + (x0 + w / 2) + ' ' + (y0 - 3) + ' V' + (y0 - 16) + '" stroke="#5a3ac8" stroke-width="1.4" pointer-events="none"/><circle class="sth sth-r" cx="' + (x0 + w / 2) + '" cy="' + (y0 - 20) + '" r="6" fill="#5a3ac8" stroke="#fff" stroke-width="2"/>';
+  }
+  selBox();
+  svg.addEventListener("pointerdown", function (e) {
+    var h0 = e.target.closest && e.target.closest(".sth"), g = e.target.closest && e.target.closest("[data-sti]"), p0 = pt(e);
+    var it = h0 ? sc.it.filter(function (x) { return x.id === STU2.sel; })[0] : g ? sc.it.filter(function (x) { return x.id === g.getAttribute("data-sti"); })[0] : null;
+    if (!it) { if (STU2.sel) { STU2.sel = null; renderStEdit(); } return; }
+    e.preventDefault(); stPush(); document.body.classList.add("stdrag"); try { window.getSelection().removeAllRanges(); } catch (x) {}
+    var kind = h0 ? (h0.classList.contains("sth-s") ? "s" : "r") : "m";
+    drag = { it: it, kind: kind, x: p0.x, y: p0.y, ox: it.x, oy: it.y, os: it.s, d0: Math.hypot(p0.x - it.x, p0.y - it.y) || 1, a0: Math.atan2(p0.y - it.y, p0.x - it.x), or: it.r || 0, moved: false };
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+    if (STU2.sel !== it.id) { STU2.sel = it.id; svg.querySelectorAll(".stit.sel").forEach(function (x) { x.classList.remove("sel"); }); var ge = svg.querySelector('[data-sti="' + it.id + '"]'); if (ge) ge.classList.add("sel"); selBox(); drag.reselect = true; }
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!drag) return; var p0 = pt(e), it = drag.it, ge = svg.querySelector('[data-sti="' + it.id + '"]'); drag.moved = true;
+    if (drag.kind === "m") { it.x = Math.round(Math.max(-40, Math.min(STW + 40, drag.ox + p0.x - drag.x))); it.y = Math.round(Math.max(0, Math.min(STH + 60, drag.oy + p0.y - drag.y))); }
+    else if (drag.kind === "s") { it.s = Math.max(.15, Math.min(4, +(drag.os * Math.hypot(p0.x - it.x, p0.y - it.y) / drag.d0).toFixed(2))); ge.querySelector(".stin").setAttribute("transform", "scale(" + ((it.f ? -1 : 1) * it.s) + " " + it.s + ")"); }
+    else { var a = Math.atan2(p0.y - it.y, p0.x - it.x); it.r = Math.round(drag.or + (a - drag.a0) * 180 / Math.PI); if (Math.abs(it.r % 360) < 4) it.r = 0; }
+    ge.setAttribute("transform", "translate(" + it.x + " " + it.y + ") rotate(" + (it.r || 0) + ")"); selBox();
+  });
+  function up() { document.body.classList.remove("stdrag"); if (!drag) return; var d = drag; drag = null; if (!d.moved) { STU2.undo.pop(); if (d.reselect) renderStEdit(); return; } stSave(); renderStEdit(); }
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  /* the tool bar */
+  var sel = sc.it.filter(function (x) { return x.id === STU2.sel; })[0];
+  each("[data-stt]", function (b) { b.addEventListener("click", function () {
+    if (!sel) return; stPush(); var k = b.getAttribute("data-stt"), i = sc.it.indexOf(sel);
+    if (k === "big") sel.s = Math.min(4, +(sel.s * 1.15).toFixed(2)); if (k === "small") sel.s = Math.max(.15, +(sel.s / 1.15).toFixed(2));
+    if (k === "rotl") sel.r = (sel.r || 0) - 15; if (k === "rotr") sel.r = (sel.r || 0) + 15; if (k === "flip") sel.f = sel.f ? 0 : 1;
+    if (k === "front" && i < sc.it.length - 1) { sc.it.splice(i, 1); sc.it.splice(i + 1, 0, sel); }
+    if (k === "back" && i > 0) { sc.it.splice(i, 1); sc.it.splice(i - 1, 0, sel); }
+    if (k === "dup") { var c = JSON.parse(JSON.stringify(sel)); c.id = stId(); c.x += 24; sc.it.push(c); STU2.sel = c.id; }
+    if (k === "del") { sc.it.splice(i, 1); STU2.sel = null; }
+    stSave(); renderStEdit();
+  }); });
+  each("[data-stp]", function (s) { s.addEventListener("change", function () { if (!sel) return; stPush(); sel[s.getAttribute("data-stp")] = s.value; stSave(); renderStEdit(); }); });
+  if ($("sttxt")) { var tt = $("sttxt"); tt.addEventListener("input", function () { sel.txt = tt.value; var g = svg.querySelector('[data-sti="' + sel.id + '"] .stin'); if (g) g.innerHTML = stAsset(sel); selBox(); }); tt.addEventListener("change", function () { stSave(); }); }
+  document.onkeydown = function (e) {
+    if (V.view !== "stedit" || !sel || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+    var mv = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+    if (mv) { e.preventDefault(); sel.x += mv[0]; sel.y += mv[1]; stSave(); renderStEdit(); }
+    if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); stPush(); sc.it.splice(sc.it.indexOf(sel), 1); STU2.sel = null; stSave(); renderStEdit(); }
+  };
+  /* the caption and timing */
+  $("stcap").addEventListener("change", function () { stPush(); sc.cap = $("stcap").value.trim(); stSave(); var li = document.querySelector(".sttl li.on"); });
+  $("stdur").addEventListener("change", function () { sc.dur = +$("stdur").value; stSave(); });
+  $("sttr").addEventListener("change", function () { sc.tr = $("sttr").value; stSave(); });
+  if ($("stsay")) $("stsay").addEventListener("click", function () { gmRead($("stcap").value); });
+  /* the timeline */
+  each("[data-stsc]", function (b) { b.addEventListener("click", function () { var c = $("stcap"); if (c && c.value.trim() !== sc.cap) { sc.cap = c.value.trim(); stSave(); } STU2.sc = +b.getAttribute("data-stsc"); STU2.sel = null; renderStEdit(); }); });
+  each("[data-stmv]", function (b) { b.addEventListener("click", function () { stPush(); var d = +b.getAttribute("data-stmv"), i = STU2.sc, j = i + d; if (j < 0 || j >= m.sc.length) return; var t = m.sc[i]; m.sc[i] = m.sc[j]; m.sc[j] = t; STU2.sc = j; stSave(); renderStEdit(); }); });
+  each("[data-stscd]", function (b) { b.addEventListener("click", function () { stPush(); var c = JSON.parse(JSON.stringify(sc)); c.id = stId(); c.it.forEach(function (x) { x.id = stId(); }); m.sc.splice(STU2.sc + 1, 0, c); STU2.sc++; STU2.sel = null; stSave(); renderStEdit(); }); });
+  each("[data-stscx]", function (b) { b.addEventListener("click", function () { if (m.sc.length < 2) return; stPush(); m.sc.splice(STU2.sc, 1); STU2.sc = Math.max(0, STU2.sc - 1); STU2.sel = null; stSave(); renderStEdit(); }); });
+  $("stadd").addEventListener("click", function () { stPush(); var n = stNewScene(sc.bg); n.tod = sc.tod; m.sc.splice(STU2.sc + 1, 0, n); STU2.sc++; STU2.sel = null; stSave(); renderStEdit(); });
+}
+/* ---------- the screening ---------- */
+function stPlay(i) {
+  var m = stProj(); if (!m) return;
+  stPlayEnd(); var P0 = STU2.play = { i: i || 0, on: true, tok: 0, say: TTS.ok, tm: null };
+  var ov = document.createElement("div"); ov.className = "stplay"; ov.id = "stplay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "הקרנת הסרט: " + m.t);
+  ov.innerHTML = '<div class="stpl-screen" id="stplscr"></div><div class="stpl-cap" id="stplcap" aria-live="polite"></div><div class="stpl-ctl"><button class="btn" id="stplprev" aria-label="הסצנה הקודמת">⏮</button><button class="btn primary" id="stplpp">⏸ עצירה</button><button class="btn" id="stplnext" aria-label="הסצנה הבאה">⏭</button>' + (TTS.ok ? '<label class="stplsay"><input type="checkbox" id="stplsay" checked> הקראת הכתוביות</label>' : "") + '<span class="stpl-n" id="stpln"></span><button class="btn quiet" id="stplx">✕ סגירה</button></div>';
+  document.body.appendChild(ov);
+  function show() {
+    var sc = m.sc[P0.i]; if (!sc) { end(); return; }
+    var my = ++P0.tok, scr = $("stplscr"); clearTimeout(P0.tm);
+    scr.innerHTML = '<div class="stpl-sc tr-' + (sc.tr || "fade") + '">' + stSceneSvg(sc, false).replace('class="ststage"', 'class="ststage playing"') + '</div>';
+    $("stplcap").textContent = sc.cap || ""; $("stplcap").hidden = !sc.cap; $("stpln").textContent = (P0.i + 1) + " / " + m.sc.length;
+    var spoke = !(P0.say && sc.cap), timed = false;
+    function next() { if (my !== P0.tok || !spoke || !timed || !P0.on) return; if (P0.i < m.sc.length - 1) { P0.i++; show(); } else end(); }
+    P0.tm = setTimeout(function () { timed = true; next(); }, (sc.dur || 5) * 1000);
+    if (P0.say && sc.cap) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(sc.cap); u.lang = "he-IL"; u.rate = ttsRate(cur() && cur().set && cur().set.rate); u.onend = u.onerror = function () { spoke = true; next(); }; speechSynthesis.speak(u); } catch (e) { spoke = true; } }
+    P0.next = next;
+  }
+  function end() { P0.on = false; $("stplpp").textContent = "▶ מההתחלה"; P0.ended = true; try { speechSynthesis.cancel(); } catch (e) {} }
+  $("stplpp").addEventListener("click", function () {
+    if (P0.ended) { P0.ended = false; P0.i = 0; P0.on = true; $("stplpp").textContent = "⏸ עצירה"; show(); return; }
+    P0.on = !P0.on; $("stplpp").textContent = P0.on ? "⏸ עצירה" : "▶ המשך"; if (P0.on) show(); else { clearTimeout(P0.tm); try { speechSynthesis.cancel(); } catch (e) {} }
+  });
+  $("stplprev").addEventListener("click", function () { P0.i = Math.max(0, P0.i - 1); P0.ended = false; show(); });
+  $("stplnext").addEventListener("click", function () { if (P0.i < m.sc.length - 1) { P0.i++; P0.ended = false; show(); } });
+  $("stplx").addEventListener("click", stPlayEnd);
+  if ($("stplsay")) $("stplsay").addEventListener("change", function () { P0.say = $("stplsay").checked; if (!P0.say) try { speechSynthesis.cancel(); } catch (e) {} });
+  ov.addEventListener("keydown", function (e) { if (e.key === "Escape") stPlayEnd(); });
+  $("stplpp").focus();
+  try { if (!fsEl() && fsCan()) ov.requestFullscreen().catch(function () {}); } catch (e) {}
+  show();
+}
+function stPlayEnd() {
+  var P0 = STU2.play; if (P0) { P0.on = false; P0.tok++; clearTimeout(P0.tm); }
+  STU2.play = null; try { speechSynthesis.cancel(); } catch (e) {}
+  var ov = $("stplay"); if (ov) { if (document.fullscreenElement === ov) { try { document.exitFullscreen(); } catch (e) {} } ov.remove(); }
+}
+/* ---------- a video file of the film ---------- */
+function stVideo(m) {
+  var note = $("copied");
+  if (!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream)) { if (note) note.textContent = "הדפדפן הזה לא יכול לשמור וידאו. אפשר להקרין את הסרט מכאן."; return; }
+  var W = 1280, H = 860, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
+  var imgs = [], left = m.sc.length;
+  if (note) note.textContent = "מכינים את הווידאו…";
+  m.sc.forEach(function (sc, i) {
+    var s = stSceneSvg(sc, true).replace('class="stthumbsvg"', 'width="1280" height="800"').replace(/var\(--font-head\),sans-serif/g, "sans-serif").replace(/"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif/g, "'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif");
+    var im = new Image(); im.onload = im.onerror = function () { imgs[i] = im; if (--left === 0) rec(); };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  });
+  function rec() {
+    var chunks = [], st = cv.captureStream(30), r;
+    try { r = new MediaRecorder(st, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm" }); } catch (e) { if (note) note.textContent = "שמירת הווידאו לא הצליחה כאן."; return; }
+    r.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    r.onstop = function () { var b = new Blob(chunks, { type: "video/webm" }); saveFile((m.t || "סרט").replace(/[\\/:*?"<>|]/g, "") + ".webm", b); };
+    r.start(200);
+    var i = 0, t0 = performance.now();
+    (function frame() {
+      var sc = m.sc[i], el = (performance.now() - t0) / 1000, dur = sc.dur || 5;
+      c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.globalAlpha = Math.min(1, el / 0.6);
+      try { c.drawImage(imgs[i], 0, 0, W, 800); } catch (e) {}
+      c.globalAlpha = 1;
+      if (sc.cap) { c.fillStyle = "rgba(0,0,0,.72)"; c.fillRect(0, 720, W, 140); c.fillStyle = "#fff"; c.font = "bold 34px sans-serif"; c.textAlign = "center"; c.direction = "rtl"; stWrap(sc.cap, 60).slice(0, 3).forEach(function (l, k) { c.fillText(l, W / 2, 770 + k * 40); }); }
+      if (note) note.textContent = "מקליטים את הסרט: סצנה " + (i + 1) + " מתוך " + m.sc.length + "…";
+      if (el >= dur) { i++; t0 = performance.now(); if (i >= m.sc.length) { r.stop(); if (note) note.textContent = "הווידאו מוכן ויורד למחשב."; return; } }
+      requestAnimationFrame(frame);
+    })();
+  }
+}
+/* ===== STUDIO-END ===== */
 
 
 
