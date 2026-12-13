@@ -10,6 +10,36 @@ function sbJoinWa(r, phone) {
   var t = "שלום " + (r.name || "") + ",\nבקשת ההצטרפות שלך לסולמאות אושרה.\nלהשלמת ההרשמה נכנסים לקישור האישי, בוחרים תפקיד וסיסמה, ומתחילים:\n" + sbJoinLink(r.token) + "\n\nהקישור אישי ומתאים לכתובת המייל " + r.email + " בלבד. הוא בתוקף 30 יום.\nבברכה, צוות סולמאות";
   return "https://wa.me/" + (phone || "") + "?text=" + encodeURIComponent(t);
 }
+/* a general WhatsApp panel: pick a contact or type a number, then open WhatsApp with the text ready. o: { title, text, onSent } */
+function sbWaPanel(host, o) {
+  if (!host) return; var can = sbHasContacts();
+  var url = function (n) { return "https://wa.me/" + (n || "") + "?text=" + encodeURIComponent(o.text); };
+  host.innerHTML = '<div class="sbwap" role="group" aria-label="שליחה בוואטסאפ"><h3>' + IC_WA + esc(o.title) + '</h3>' +
+    (can ? '<button class="btn primary" type="button" data-w="pick">בחירה מאנשי הקשר</button><p class="small">או מקלידים מספר:</p>' : '<p class="small">בטלפון אנדרואיד אפשר לבחור ישר מאנשי הקשר. כאן מקלידים את מספר הטלפון:</p>') +
+    '<div class="plrow"><label class="field"><span>מספר טלפון</span><input data-w="ph" type="tel" dir="ltr" autocomplete="tel" placeholder="050-1234567"></label></div>' +
+    '<p class="small" data-w="who" role="status"></p>' +
+    '<div class="nav-row"><a class="btn primary off" data-w="go" target="_blank" rel="noopener" aria-disabled="true">פתיחה בוואטסאפ</a>' +
+    '<a class="btn quiet" data-w="no" target="_blank" rel="noopener" href="' + esc(url("")) + '">בלי מספר (בוחרים בוואטסאפ)</a><button class="btn quiet" type="button" data-w="x">סגירה</button></div></div><style>.sbwap{margin:14px 0;padding:14px 16px;border:2px solid #25d36655;border-radius:14px;background:#f2fcf5;color:#1d2433}.sbwap h3{margin:0 0 10px;color:#1d2433}.sbwap .small{color:#3b4456}.sbwap .field{max-width:280px}.sbwap .off{opacity:.45;cursor:not-allowed}</style>';
+  var q = function (k) { return host.querySelector('[data-w="' + k + '"]'); };
+  var ph = q("ph"), go = q("go"), who = q("who");
+  function upd(name) {
+    var n = sbWaPhone(ph.value);
+    if (n) { go.href = url(n); go.removeAttribute("aria-disabled"); go.classList.remove("off"); who.innerHTML = (name ? esc(name) + " · " : "") + '<span dir="ltr">+' + n + '</span>'; }
+    else { go.removeAttribute("href"); go.setAttribute("aria-disabled", "true"); go.classList.add("off"); who.textContent = ph.value.trim() ? "המספר לא נראה תקין." : ""; }
+  }
+  upd(); ph.addEventListener("input", function () { upd(); });
+  go.addEventListener("click", function (e) { if (!go.getAttribute("href")) { e.preventDefault(); ph.focus(); return; } if (o.onSent) o.onSent(); });
+  q("no").addEventListener("click", function () { if (o.onSent) o.onSent(); });
+  q("x").addEventListener("click", function () { host.innerHTML = ""; });
+  if (q("pick")) q("pick").addEventListener("click", function () {
+    navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (L) {
+      var c = L && L[0]; if (!c) return; var tels = (c.tel || []).filter(Boolean), nm = (c.name || [])[0] || "";
+      if (!tels.length) { who.textContent = "לאיש הקשר הזה אין מספר טלפון."; return; }
+      ph.value = tels[0]; upd(nm); if (sbWaPhone(tels[0])) go.focus();
+    }, function () { who.textContent = "לא הצלחנו לפתוח את אנשי הקשר. אפשר להקליד מספר."; });
+  });
+  host.scrollIntoView({ block: "center" }); if (!can) ph.focus();
+}
 function sbJoinMsg(r) { var f = function (t) { return t.replace(/\{שם\}/g, r.name || "").replace(/\{קישור\}/g, sbJoinLink(r.token)); }; return { su: f(SBJOIN.su), body: f(SBJOIN.body) }; }
 
 /* the personal link's form */

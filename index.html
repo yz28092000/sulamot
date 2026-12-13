@@ -18621,13 +18621,13 @@ function sbAdmInv(A) {
     return;
   }
   var t = sbInvTpl(), notSent = I.rows.filter(function (r) { return !r.sent_at; });
-  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הזמנות</h2><p class="small">מוסיפים כתובות מייל, ולכל כתובת מקבלים נוסח מוכן עם הקישור לאתר. הכפתור ׳פתיחה ב־Gmail׳ פותח הודעה מוכנה, ואתם רק לוחצים שליחה.</p></div><div class="nav-row"><button class="btn sm" id="sbivt">' + (I.edit ? "סגירת הנוסח" : "עריכת הנוסח") + '</button></div></div>';
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הזמנות</h2><p class="small">מוסיפים כתובות מייל, ולכל כתובת מקבלים נוסח מוכן עם הקישור לאתר. ׳פתיחה ב־Gmail׳ או ׳וואטסאפ׳ פותחים הודעה מוכנה, ואתם רק לוחצים שליחה. אפשר גם לשלוח הזמנה בוואטסאפ למי שאין לו כתובת ברשימה.</p></div><div class="nav-row"><button class="btn sm sbwa" id="sbivwa">' + IC_WA + 'הזמנה בוואטסאפ</button><button class="btn sm" id="sbivt">' + (I.edit ? "סגירת הנוסח" : "עריכת הנוסח") + '</button></div></div>';
   if (I.edit) h += '<div class="sbmform"><label class="field"><span>נושא</span><input id="sbivsu" value="' + esc(t.su) + '"></label><label class="field"><span>הנוסח. ׳{שם}׳ יוחלף בשם, ׳{קישור}׳ בקישור לאתר</span><textarea id="sbivbd" rows="9" class="wta">' + esc(t.body) + '</textarea></label><div class="nav-row"><button class="btn primary sm" id="sbivsv">שמירת הנוסח</button><button class="btn sm quiet" id="sbivrs">חזרה לנוסח המקורי</button></div></div>';
-  h += '<form id="sbinvf" class="sbmform"><label class="field"><span>כתובות להוספה (אחת בכל שורה, אפשר לכתוב שם לפני הכתובת)</span><textarea id="sbinvtx" rows="3" placeholder="רחל כהן rachel@example.com"></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbinvgo">הוספה לרשימה</button><span class="small" id="sbinvn" role="status">' + esc(I.note || "") + '</span></div></form></section>';
+  h += '<form id="sbinvf" class="sbmform"><label class="field"><span>כתובות להוספה (אחת בכל שורה, אפשר לכתוב שם לפני הכתובת)</span><textarea id="sbinvtx" rows="3" placeholder="רחל כהן rachel@example.com"></textarea></label><div class="nav-row"><button class="btn primary" type="submit" id="sbinvgo">הוספה לרשימה</button><span class="small" id="sbinvn" role="status">' + esc(I.note || "") + '</span></div></form><div id="sbivwap"></div></section>';
   h += '<section class="card"><div class="adm-tools"><b>' + I.rows.length + ' כתובות · ' + notSent.length + ' עוד לא נשלח</b><div class="nav-row"><button class="btn sm" id="sbinvcp"' + (notSent.length ? "" : " disabled") + '>העתקת כתובות שלא נשלחו</button><span class="small" id="sbcp" role="status"></span></div></div>';
   h += I.rows.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>מצב</th><th></th></tr></thead><tbody>' + I.rows.map(function (r) {
     var m = sbInvMsg(r);
-    return '<tr><td>' + esc(r.name || "—") + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + (r.sent_at ? 'נשלח ' + esc(new Date(r.sent_at).toLocaleDateString("he-IL")) : 'לא נשלח') + '</td><td><a class="btn sm' + (r.sent_at ? " quiet" : " primary") + '" target="_blank" rel="noopener" data-sbivs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, m.su, m.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "פתיחה ב־Gmail") + '</a> <button class="btn sm quiet" data-sbivc="' + esc(r.id) + '">העתקת נוסח</button> <button class="btn sm quiet" data-sbivt="' + esc(r.id) + '">' + (r.sent_at ? "סימון כלא נשלח" : "סימון כנשלח") + '</button> <button class="btn sm quiet" data-sbivd="' + esc(r.id) + '">מחיקה</button></td></tr>';
+    return '<tr><td>' + esc(r.name || "—") + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + (r.sent_at ? 'נשלח ' + esc(new Date(r.sent_at).toLocaleDateString("he-IL")) : 'לא נשלח') + '</td><td><a class="btn sm' + (r.sent_at ? " quiet" : " primary") + '" target="_blank" rel="noopener" data-sbivs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, m.su, m.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "פתיחה ב־Gmail") + '</a> <button class="btn sm quiet sbwa" data-sbivw="' + esc(r.id) + '">' + IC_WA + 'וואטסאפ</button> <button class="btn sm quiet" data-sbivc="' + esc(r.id) + '">העתקת נוסח</button> <button class="btn sm quiet" data-sbivt="' + esc(r.id) + '">' + (r.sent_at ? "סימון כלא נשלח" : "סימון כנשלח") + '</button> <button class="btn sm quiet" data-sbivd="' + esc(r.id) + '">מחיקה</button></td></tr>';
   }).join("") + '</tbody></table></div>' : '<p class="small">עוד לא נוספו כתובות.</p>';
   h += '</section>';
   host.innerHTML = h;
@@ -18652,6 +18652,11 @@ function sbAdmInv(A) {
   });
   $("sbinvcp").addEventListener("click", function () { copyText(notSent.map(function (r) { return r.email; }).join(", "), $("sbcp")); var c = $("sbcp"); if (c) c.textContent = "הכתובות הועתקו."; });
   each("[data-sbivs]", function (a) { a.addEventListener("click", function () { var id = a.getAttribute("data-sbivs"), r = byId(id); if (r && !r.sent_at) setTimeout(function () { upd(id, { sent_at: new Date().toISOString() }).then(function () { if (SB.admTab === "inv") sbAdmInv(A); }, function () {}); }, 600); }); });
+  $("sbivwa").addEventListener("click", function () { sbWaPanel($("sbivwap"), { title: "הזמנה לסולמאות בוואטסאפ", text: sbInvMsg({ name: "" }).body }); });
+  each("[data-sbivw]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-sbivw"), r = byId(id); if (!r) return;
+    sbWaPanel($("sbivwap"), { title: "הזמנה בוואטסאפ ל־" + (r.name || r.email), text: sbInvMsg(r).body, onSent: function () { if (!r.sent_at) setTimeout(function () { upd(id, { sent_at: new Date().toISOString() }).then(function () { if (SB.admTab === "inv") sbAdmInv(A); }, function () {}); }, 1200); } });
+  }); });
   each("[data-sbivc]", function (b) { b.addEventListener("click", function () { var r = byId(b.getAttribute("data-sbivc")); if (r) { var m = sbInvMsg(r); copyText(m.body, $("sbcp")); var c = $("sbcp"); if (c) c.textContent = "הנוסח הועתק."; } }); });
   each("[data-sbivt]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivt"), r = byId(id); if (!r) return; upd(id, { sent_at: r.sent_at ? null : new Date().toISOString() }).then(function () { sbAdmInv(A); }, function () {}); }); });
   each("[data-sbivd]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-sbivd"); SB.cli.from("invites").delete().eq("id", id).then(function (r) { if (r && r.error) return; I.rows = I.rows.filter(function (x) { return x.id !== id; }); sbAdmInv(A); }); }); });
@@ -19565,6 +19570,36 @@ function sbHasContacts() { return !!(navigator.contacts && navigator.contacts.se
 function sbJoinWa(r, phone) {
   var t = "שלום " + (r.name || "") + ",\nבקשת ההצטרפות שלך לסולמאות אושרה.\nלהשלמת ההרשמה נכנסים לקישור האישי, בוחרים תפקיד וסיסמה, ומתחילים:\n" + sbJoinLink(r.token) + "\n\nהקישור אישי ומתאים לכתובת המייל " + r.email + " בלבד. הוא בתוקף 30 יום.\nבברכה, צוות סולמאות";
   return "https://wa.me/" + (phone || "") + "?text=" + encodeURIComponent(t);
+}
+/* a general WhatsApp panel: pick a contact or type a number, then open WhatsApp with the text ready. o: { title, text, onSent } */
+function sbWaPanel(host, o) {
+  if (!host) return; var can = sbHasContacts();
+  var url = function (n) { return "https://wa.me/" + (n || "") + "?text=" + encodeURIComponent(o.text); };
+  host.innerHTML = '<div class="sbwap" role="group" aria-label="שליחה בוואטסאפ"><h3>' + IC_WA + esc(o.title) + '</h3>' +
+    (can ? '<button class="btn primary" type="button" data-w="pick">בחירה מאנשי הקשר</button><p class="small">או מקלידים מספר:</p>' : '<p class="small">בטלפון אנדרואיד אפשר לבחור ישר מאנשי הקשר. כאן מקלידים את מספר הטלפון:</p>') +
+    '<div class="plrow"><label class="field"><span>מספר טלפון</span><input data-w="ph" type="tel" dir="ltr" autocomplete="tel" placeholder="050-1234567"></label></div>' +
+    '<p class="small" data-w="who" role="status"></p>' +
+    '<div class="nav-row"><a class="btn primary off" data-w="go" target="_blank" rel="noopener" aria-disabled="true">פתיחה בוואטסאפ</a>' +
+    '<a class="btn quiet" data-w="no" target="_blank" rel="noopener" href="' + esc(url("")) + '">בלי מספר (בוחרים בוואטסאפ)</a><button class="btn quiet" type="button" data-w="x">סגירה</button></div></div><style>.sbwap{margin:14px 0;padding:14px 16px;border:2px solid #25d36655;border-radius:14px;background:#f2fcf5;color:#1d2433}.sbwap h3{margin:0 0 10px;color:#1d2433}.sbwap .small{color:#3b4456}.sbwap .field{max-width:280px}.sbwap .off{opacity:.45;cursor:not-allowed}</style>';
+  var q = function (k) { return host.querySelector('[data-w="' + k + '"]'); };
+  var ph = q("ph"), go = q("go"), who = q("who");
+  function upd(name) {
+    var n = sbWaPhone(ph.value);
+    if (n) { go.href = url(n); go.removeAttribute("aria-disabled"); go.classList.remove("off"); who.innerHTML = (name ? esc(name) + " · " : "") + '<span dir="ltr">+' + n + '</span>'; }
+    else { go.removeAttribute("href"); go.setAttribute("aria-disabled", "true"); go.classList.add("off"); who.textContent = ph.value.trim() ? "המספר לא נראה תקין." : ""; }
+  }
+  upd(); ph.addEventListener("input", function () { upd(); });
+  go.addEventListener("click", function (e) { if (!go.getAttribute("href")) { e.preventDefault(); ph.focus(); return; } if (o.onSent) o.onSent(); });
+  q("no").addEventListener("click", function () { if (o.onSent) o.onSent(); });
+  q("x").addEventListener("click", function () { host.innerHTML = ""; });
+  if (q("pick")) q("pick").addEventListener("click", function () {
+    navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (L) {
+      var c = L && L[0]; if (!c) return; var tels = (c.tel || []).filter(Boolean), nm = (c.name || [])[0] || "";
+      if (!tels.length) { who.textContent = "לאיש הקשר הזה אין מספר טלפון."; return; }
+      ph.value = tels[0]; upd(nm); if (sbWaPhone(tels[0])) go.focus();
+    }, function () { who.textContent = "לא הצלחנו לפתוח את אנשי הקשר. אפשר להקליד מספר."; });
+  });
+  host.scrollIntoView({ block: "center" }); if (!can) ph.focus();
 }
 function sbJoinMsg(r) { var f = function (t) { return t.replace(/\{שם\}/g, r.name || "").replace(/\{קישור\}/g, sbJoinLink(r.token)); }; return { su: f(SBJOIN.su), body: f(SBJOIN.body) }; }
 
