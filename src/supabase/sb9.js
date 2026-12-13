@@ -16,31 +16,63 @@ function cttsUrl(text) {
   CTTS.cache[k] = p; p.then(null, function () { delete CTTS.cache[k]; });
   return p;
 }
+/* the server voice plays only sentences that are already prepared (found straight in the public cache, no waiting);
+   any other sentence is read at once by the device voice, and is prepared on the server for next time */
+var CTTSX = { miss: {}, warm: 0, limited: false, el: null };
+function cttsNorm(t) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, 700); }
+function cttsHash(t) {
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject("nohash");
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode("v2|" + CTTS.voice + "|" + cttsNorm(t))).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+}
+function cttsEl() {
+  if (!CTTSX.el) { CTTSX.el = new Audio(); CTTSX.el.preload = "auto"; }
+  return CTTSX.el;
+}
+/* iPhone: unlock one audio element on the first tap, and reuse it for every sentence */
+(function () {
+  function wake() { document.removeEventListener("pointerdown", wake, true); try { var a = cttsEl(); a.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  document.addEventListener("pointerdown", wake, true);
+})();
+function cttsWarm(t) {
+  if (CTTSX.limited || CTTSX.warm >= 1 || !SB.cli) return;
+  CTTSX.warm++;
+  cttsUrl(t).then(function () { CTTSX.warm--; cttsHash(t).then(function (h) { delete CTTSX.miss[h]; }, function () {}); }, function (e) { CTTSX.warm--; if (String(e) === "rate_limited") CTTSX.limited = true; });
+}
 (function () {
   var ss = window.speechSynthesis; if (!ss) return;
   var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss), oPause = ss.pause.bind(ss), oResume = ss.resume.bind(ss), tok = 0;
+  function stopEl() { var a = CTTSX.el; if (a) { a.onplay = a.onended = a.onerror = null; try { a.pause(); } catch (e) {} } CTTS.audio = null; }
   ss.speak = function (u) {
     if (!cttsActive() || !u || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
-    var my = ++tok, done = false;
-    function fallback() { if (my !== tok || done) return; done = true; CTTS.audio = null; oSpeak(u); }
-    cttsUrl(u.text).then(function (url) {
+    var my = ++tok, done = false, text = cttsNorm(u.text);
+    function fallback() { if (my !== tok || done) return; done = true; stopEl(); oSpeak(u); }
+    var direct = CTTSX.direct; CTTSX.direct = false;
+    if (direct) { cttsUrl(text).then(function (url) { if (my === tok) play(url, "", 15000); }, fallback); return; }
+    cttsHash(text).then(function (h) {
       if (my !== tok) return;
-      var a = new Audio(url); CTTS.audio = a;
-      try { a.preservesPitch = true; a.playbackRate = Math.max(0.6, Math.min(1.4, (+u.rate || 1) / 0.9)); } catch (e) {}
-      a.onplay = function () { if (u.onstart) try { u.onstart({}); } catch (e) {} };
-      a.onended = function () { if (my !== tok) return; done = true; if (CTTS.audio === a) CTTS.audio = null; if (u.onend) try { u.onend({}); } catch (e) {} };
-      a.onerror = fallback;
-      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      if (CTTSX.miss[h]) { fallback(); cttsWarm(text); return; }
+      play(SB_CFG.url + "/storage/v1/object/public/tts/" + h.slice(0, 2) + "/" + h + ".wav", h, 1800);
     }, fallback);
+    function play(src, h, wait) {
+      var a = cttsEl(), playing = false; stopEl(); CTTS.audio = a;
+      var guard = setTimeout(function () { if (!playing) { if (h) CTTSX.miss[h] = 1; fallback(); } }, wait);
+      try { a.preservesPitch = true; } catch (e) {}
+      a.onplay = function () { if (my !== tok) return; playing = true; clearTimeout(guard); if (u.onstart) try { u.onstart({}); } catch (e) {} };
+      a.onended = function () { if (my !== tok) return; done = true; CTTS.audio = null; if (u.onend) try { u.onend({}); } catch (e) {} };
+      a.onerror = function () { clearTimeout(guard); if (my !== tok) return; if (h) { CTTSX.miss[h] = 1; cttsWarm(text); } fallback(); };
+      a.src = src;
+      try { a.playbackRate = Math.max(0.6, Math.min(1.4, (+u.rate || 0.9) / 0.9)); } catch (e) {}
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function () { clearTimeout(guard); fallback(); });
+    }
   };
-  ss.cancel = function () { tok++; if (CTTS.audio) { try { CTTS.audio.pause(); } catch (e) {} CTTS.audio = null; } oCancel(); };
+  ss.cancel = function () { tok++; stopEl(); oCancel(); };
   ss.pause = function () { if (CTTS.audio) { try { CTTS.audio.pause(); } catch (e) {} return; } oPause(); };
   ss.resume = function () { if (CTTS.audio) { try { CTTS.audio.play(); } catch (e) {} return; } oResume(); };
 })();
 /* get the next sentences ready while the first one plays */
 (function () {
   var o = speakList;
-  speakList = function (items) { try { if (cttsActive() && Array.isArray(items)) items.slice(0, 16).forEach(function (t) { if (/[א-ת]/.test(t)) cttsUrl(ttsFix(t)); }); } catch (e) {} return o.apply(this, arguments); };
+  speakList = function (items) { return o.apply(this, arguments); };
 })();
 /* the server voice in the voice panel */
 (function () {
@@ -55,8 +87,8 @@ function cttsUrl(text) {
       '<p class="small">הקולות של המכשיר למטה משמשים רק אם הקול האיכותי כבוי או לא זמין.</p>';
     var head = box.querySelector(".ttshead"); head.parentNode.insertBefore(sec, head.nextSibling);
     $("ctton").addEventListener("change", function () { CTTS.on = $("ctton").checked; try { localStorage.setItem("slm_tts_cloud", CTTS.on ? "1" : "0"); } catch (e) {} ttsPanel(); });
-    each('input[name="cttsv"]', function (r) { r.addEventListener("change", function () { CTTS.voice = r.value; try { localStorage.setItem("slm_tts_cv", r.value); } catch (e) {} ttsPanel(); ttsSample(TTS.voice); }); });
-    each("[data-cttsp]", function (b) { b.addEventListener("click", function () { var keep = CTTS.voice; CTTS.voice = b.getAttribute("data-cttsp"); ttsSample(TTS.voice); CTTS.voice = keep; }); });
+    each('input[name="cttsv"]', function (r) { r.addEventListener("change", function () { CTTS.voice = r.value; try { localStorage.setItem("slm_tts_cv", r.value); } catch (e) {} ttsPanel(); CTTSX.direct = true; ttsSample(TTS.voice); }); });
+    each("[data-cttsp]", function (b) { b.addEventListener("click", function () { var keep = CTTS.voice; CTTS.voice = b.getAttribute("data-cttsp"); CTTSX.direct = true; ttsSample(TTS.voice); CTTS.voice = keep; }); });
   };
 })();
 (function () { var o = ttsMsg; ttsMsg = function () { var m = o.apply(this, arguments); if (cttsActive() && TTS.mode !== "playing" && TTS.mode !== "paused" && !TTS.err) return { t: "קול ההקראה: הקול האיכותי מהשרת" }; return m; }; })();

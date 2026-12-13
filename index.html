@@ -1,5 +1,5 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'self' blob: data: https://docs.google.com https://drive.google.com https://*.supabase.co https://view.officeapps.live.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.cgbox:has(.chov) { position: relative; }
-.chov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; padding: 12px; background: rgba(10, 20, 50, .35); border-radius: inherit; overflow: auto; }
+.chov { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; padding: 12px; background: rgba(10, 20, 50, .35); border-radius: inherit; overflow: auto; }
 .chov .chticket { width: min(100%, 440px); margin: auto 0 0; }
 .chov .nav-row { margin-bottom: auto; }
 @media (max-width: 560px) { .chov { justify-content: flex-start; } .chov .chticket { font-size: .9em; padding: 8px 12px; } }
@@ -2716,6 +2716,10 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 560px) { .ercard { padding: 14px; } .ersign { font-size: 1.2rem; } .erlet { width: 44px; height: 54px; font-size: 1.8rem; } .erwh button { width: 40px; } .ercryp { gap: 6px; padding: 10px; } .erkeys { grid-template-columns: repeat(3, 58px); } }
 @media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
 /* ERCSS-END */
+.fsx { position: fixed; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); z-index: 9999; border: 0; border-radius: 99px; padding: 8px 14px; font: inherit; font-size: .9rem; font-weight: 700; background: rgba(20, 16, 40, .72); color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); backdrop-filter: blur(4px); }
+.fsx:hover { background: rgba(20, 16, 40, .9); } .fsx.arm { background: #e0453a; }
+.fsx:focus-visible { outline: 3px solid #ffd86b; outline-offset: 2px; }
+@media print { .fsx { display: none; } }
 .lmstage.lmme th { background: #efe9ff; color: #3a1fa0; } .lmmetag { font-size: .85rem; background: #5a3ac8; color: #fff; border-radius: 99px; padding: 1px 10px; margin-inline-start: 6px; }
 .tsitem .tslv { font-size: .85rem; font-weight: 700; color: #4a2fb0; background: #efe9ff; border-radius: 99px; padding: 1px 8px; justify-self: start; }
 .tlvnote { margin: 0; color: #4a2fb0; font-weight: 700; }
@@ -3040,6 +3044,74 @@ function ttsInit() {
   try { window.speechSynthesis.addEventListener("voiceschanged", loadVoices); } catch (e) { try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e2) {} }
   var n = 0, iv = setInterval(function () { loadVoices(); if (TTS.voice || ++n > 12) clearInterval(iv); }, 500);
 }
+/* ===== TTSFIX-BEGIN: steady speech on every device =====
+   Fixes the usual browser faults: a speak right after cancel is dropped, long text stops after ~15 seconds,
+   finished sentences never report their end (the reading stalls), a paused engine stays silent,
+   and on iPhone the first speech must come from a tap. */
+var TTSK = { keep: [], lastCancel: 0, tok: 0, NU: window.SpeechSynthesisUtterance };
+function ttsRate(r) { r = +r; return isFinite(r) && r >= 0.3 && r <= 2.5 ? r : 0.9; }
+function ttsSplit(t) {
+  var bits = String(t).match(/[^.!?:;\n]+[.!?:;\n]*\s*/g) || [String(t)], out = [], cur0 = "";
+  bits.forEach(function (b) {
+    while (b.length > 200) { var k = b.lastIndexOf(",", 200); if (k < 60) k = b.lastIndexOf(" ", 200); if (k < 60) k = 200; if (cur0) { out.push(cur0); cur0 = ""; } out.push(b.slice(0, k + 1)); b = b.slice(k + 1); }
+    if ((cur0 + b).length > 200) { out.push(cur0); cur0 = b; } else cur0 += b;
+  });
+  if (cur0.trim()) out.push(cur0);
+  return out.filter(function (x) { return x.trim(); });
+}
+(function () {
+  var ss = window.speechSynthesis; if (!ss || !TTSK.NU || ss.__slmfix) return; ss.__slmfix = true;
+  var nSpeak = ss.speak.bind(ss), nCancel = ss.cancel.bind(ss);
+  ss.cancel = function () { TTSK.tok++; TTSK.lastCancel = Date.now(); TTSK.keep = []; try { nCancel(); } catch (e) {} };
+  function fire(u, k, e) { if (typeof u[k] === "function") { try { u[k].call(u, e || { utterance: u }); } catch (x) {} } }
+  function one(u, my) {
+    if (my !== TTSK.tok) return;
+    TTSK.keep.push(u); if (TTSK.keep.length > 60) TTSK.keep.shift();
+    try { u.rate = ttsRate(u.rate); } catch (e) {}
+    try { if (!u.voice && TTS.voice) u.voice = TTS.voice; if (!u.lang) u.lang = "he-IL"; } catch (e) {}
+    var oe = u.onend, ended = false, started = false, retried = false;
+    u.onend = function (e) { if (ended) return; ended = true; if (oe) oe.call(u, e); };
+    u.addEventListener("start", function () { started = true; });
+    function watch() {
+      var est = 2500 + String(u.text || "").length * 110 / u.rate;
+      setTimeout(function () {
+        if (my !== TTSK.tok || ended) return;
+        if (!started && !retried && !ss.speaking) { retried = true; try { nCancel(); } catch (e) {} setTimeout(function () { if (my === TTSK.tok && !ended) { try { nSpeak(u); } catch (e) {} watch(); } }, 120); return; }
+        if (!ss.speaking && !ss.pending) u.onend({ utterance: u, slm: 1 });
+        else watch();
+      }, started ? est : 3000);
+    }
+    try { if (ss.paused) ss.resume(); } catch (e) {}
+    try { nSpeak(u); } catch (e) { fire(u, "onerror", { error: "synthesis-failed" }); return; }
+    watch();
+  }
+  ss.speak = function (u) {
+    if (!u) return; var my = TTSK.tok, text = String(u.text || "");
+    var parts = !u.onboundary && text.length > 220 ? ttsSplit(text) : null;
+    function go() {
+      if (my !== TTSK.tok) return;
+      if (!parts || parts.length < 2) { one(u, my); return; }
+      var i = 0;
+      (function next() {
+        if (my !== TTSK.tok) return;
+        var c = new TTSK.NU(parts[i]);
+        try { c.lang = u.lang || "he-IL"; if (u.voice) c.voice = u.voice; c.rate = ttsRate(u.rate); c.pitch = u.pitch; c.volume = u.volume; } catch (e) {}
+        if (i === 0) c.onstart = function (e) { fire(u, "onstart", e); };
+        c.onend = function (e) { i++; if (i >= parts.length) fire(u, "onend", e); else next(); };
+        c.onerror = function (e) { var er = e && e.error; if (er === "interrupted" || er === "canceled") return; fire(u, "onerror", e); };
+        one(c, my);
+      })();
+    }
+    if (Date.now() - TTSK.lastCancel < 150 || ss.speaking || ss.pending) setTimeout(go, 160); else go();
+  };
+  /* iPhone and iPad: wake the speech engine on the first tap */
+  function wake() {
+    document.removeEventListener("pointerdown", wake, true); document.removeEventListener("keydown", wake, true);
+    try { var w = new TTSK.NU(" "); w.volume = 0; w.lang = "he-IL"; nSpeak(w); } catch (e) {}
+  }
+  document.addEventListener("pointerdown", wake, true); document.addEventListener("keydown", wake, true);
+})();
+/* ===== TTSFIX-END ===== */
 function ttsMsg() {
   if (!TTS.ok) return { t: "ההקראה אינה נתמכת בדפדפן הזה.", err: true };
   if (TTS.err) return { t: TTS.err, err: true };
@@ -3083,7 +3155,7 @@ function speakList(items, startAt, onItem, onDone) {
     if (onItem) onItem(i);
     var u = new SpeechSynthesisUtterance(items[i]);
     u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice;
-    u.rate = cur() ? cur().set.rate : 0.9;
+    u.rate = ttsRate(cur() && cur().set && cur().set.rate);
     u.onstart = function () { started = true; clearTimeout(TTS.timer); if (TTS.warn) { TTS.warn = ""; updateTtsUi(); } };
     u.onend = function () { if (my !== TTS.token) return; TTS.idx = i + 1; step(); };
     u.onerror = function (e) {
@@ -5963,8 +6035,8 @@ function gmSayNow(t, mood) {
   var hm = document.querySelector(".hmas"); if (hm) hm.innerHTML = owlSvg(GM.mood);
 }
 function gmRead(t) {
-  if (!TTS.ok) return;
-  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = cur() ? cur().set.rate : 0.9; window.speechSynthesis.speak(u); } catch (e) {}
+  if (!TTS.ok || !t) return;
+  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = ttsRate(cur() && cur().set && cur().set.rate); window.speechSynthesis.speak(u); } catch (e) {}
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function srand(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -9309,7 +9381,7 @@ function karRun(st, onDone) {
     var el = sents[i], words = [].slice.call(el.querySelectorAll(".karw")), text = el.querySelector(".t").textContent, gotB = false, wi = -1;
     try { el.scrollIntoView({ block: "nearest" }); } catch (e) {}
     function light(k) { words.forEach(function (w, j) { w.classList.toggle("on", j === k); }); wi = k; }
-    var u = new SpeechSynthesisUtterance(text); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = cur() ? Math.min(cur().set.rate || 0.9, 0.9) * 0.9 : 0.8;
+    var u = new SpeechSynthesisUtterance(text); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice; u.rate = Math.min(ttsRate(cur() && cur().set && cur().set.rate), 0.9) * 0.9;
     u.onboundary = function (e) { if (my !== KAR.tok || e.name === "sentence") return; gotB = true; var c = e.charIndex, k = 0; words.forEach(function (w, j) { if (+w.getAttribute("data-o") <= c) k = j; }); light(k); };
     u.onstart = function () {
       light(0);
@@ -14130,7 +14202,7 @@ function wSpeak(text) {
   try {
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text); u.lang = "he-IL"; if (TTS.voice) u.voice = TTS.voice;
-    u.rate = W.slow ? 0.7 : (cur() ? cur().set.rate : 0.9);
+    u.rate = W.slow ? 0.7 : ttsRate(cur() && cur().set && cur().set.rate);
     u.onerror = function (e) { var er = e && e.error; if (er !== "interrupted" && er !== "canceled") wNote("ההקראה נכשלה. בדוק שהקול של המכשיר פועל ושמותקן קול עברי."); };
     window.speechSynthesis.speak(u);
   } catch (e2) { wNote("ההקראה נכשלה."); }
@@ -15311,7 +15383,7 @@ function ttsFix(t) {
   };
 })();
 function ttsSample(v, txt) {
-  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt || "שָׁלוֹם! זֶה הַקּוֹל שֶׁל הַהַקְרָאָה בְּסֻלָּמוֹת. הַיֶּלֶד קָרָא סֵפֶר יָפֶה."); u.lang = "he-IL"; if (v) u.voice = v; u.rate = cur() && cur().set ? cur().set.rate || 0.9 : 0.9; window.speechSynthesis.speak(u); } catch (e) {}
+  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt || "שָׁלוֹם! זֶה הַקּוֹל שֶׁל הַהַקְרָאָה בְּסֻלָּמוֹת. הַיֶּלֶד קָרָא סֵפֶר יָפֶה."); u.lang = "he-IL"; if (v) u.voice = v; u.rate = ttsRate(cur() && cur().set && cur().set.rate); window.speechSynthesis.speak(u); } catch (e) {}
 }
 function ttsCanEdit() { return !!(window.SB_CFG && typeof SB !== "undefined" && SB.on && SB.admin); }
 function ttsPanel() {
@@ -17218,6 +17290,44 @@ GSCHED.eroom = [["בוחרים חדר ורמה.", "בכל מנעול קוראי�
 GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4dff"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient><linearGradient id="g5erl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c8"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5er)"/><rect x="118" y="20" width="84" height="130" rx="4" fill="url(#g5erl)"/><path d="M118 20 l-30 10 v122 l30 -2z" fill="#8a5a2e"/><circle cx="100" cy="92" r="4" fill="#ffd86b"/>' +
   [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
 /* ===== EROOM-END ===== */
+/* ===== FS-BEGIN: full screen during games and tasks; two clicks on the corner button bring the normal screen back ===== */
+var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1 };
+var FS = { off: false, arm: 0, tm: null, mine: false };
+function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function fsCan() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false; }
+function fsEnter() {
+  if (fsEl() || !fsCan() || FS.off) return;
+  var d = document.documentElement, p;
+  try { p = d.requestFullscreen ? d.requestFullscreen({ navigationUI: "hide" }) : d.webkitRequestFullscreen(); } catch (e) { return; }
+  FS.mine = true;
+  if (p && p.catch) p.catch(function () { FS.mine = false; });
+}
+function fsExit() { try { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) {} }
+function fsBtn() {
+  var b = $("fsx");
+  if (!fsEl()) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement("button"); b.id = "fsx"; b.type = "button"; b.className = "fsx";
+    b.addEventListener("click", function () {
+      if (FS.arm) { clearTimeout(FS.tm); FS.arm = 0; FS.off = true; fsExit(); return; }
+      FS.arm = 1; fsBtn(); clearTimeout(FS.tm); FS.tm = setTimeout(function () { FS.arm = 0; fsBtn(); }, 3000);
+    });
+    document.body.appendChild(b);
+  }
+  b.classList.toggle("arm", !!FS.arm);
+  b.innerHTML = FS.arm ? "לחיצה נוספת ליציאה ממסך מלא" : '<span aria-hidden="true">⤡</span> מסך רגיל';
+  b.setAttribute("aria-label", FS.arm ? "לחיצה נוספת ליציאה ממסך מלא" : "יציאה ממסך מלא: לוחצים פעמיים");
+}
+function fsSync(view) {
+  if (FSV[view]) fsEnter();
+  else { FS.off = false; if (fsEl() && FS.mine) fsExit(); FS.mine = false; }
+}
+(function () {
+  var o = go;
+  go = function (view) { var r = o.apply(this, arguments); try { fsSync(view); } catch (e) {} return r; };
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { if (!fsEl()) { FS.mine = false; if (FSV[V.view]) FS.off = true; } FS.arm = 0; fsBtn(); }); });
+})();
+/* ===== FS-END ===== */
 
 
 
@@ -19525,31 +19635,63 @@ function cttsUrl(text) {
   CTTS.cache[k] = p; p.then(null, function () { delete CTTS.cache[k]; });
   return p;
 }
+/* the server voice plays only sentences that are already prepared (found straight in the public cache, no waiting);
+   any other sentence is read at once by the device voice, and is prepared on the server for next time */
+var CTTSX = { miss: {}, warm: 0, limited: false, el: null };
+function cttsNorm(t) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, 700); }
+function cttsHash(t) {
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject("nohash");
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode("v2|" + CTTS.voice + "|" + cttsNorm(t))).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); });
+}
+function cttsEl() {
+  if (!CTTSX.el) { CTTSX.el = new Audio(); CTTSX.el.preload = "auto"; }
+  return CTTSX.el;
+}
+/* iPhone: unlock one audio element on the first tap, and reuse it for every sentence */
+(function () {
+  function wake() { document.removeEventListener("pointerdown", wake, true); try { var a = cttsEl(); a.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  document.addEventListener("pointerdown", wake, true);
+})();
+function cttsWarm(t) {
+  if (CTTSX.limited || CTTSX.warm >= 1 || !SB.cli) return;
+  CTTSX.warm++;
+  cttsUrl(t).then(function () { CTTSX.warm--; cttsHash(t).then(function (h) { delete CTTSX.miss[h]; }, function () {}); }, function (e) { CTTSX.warm--; if (String(e) === "rate_limited") CTTSX.limited = true; });
+}
 (function () {
   var ss = window.speechSynthesis; if (!ss) return;
   var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss), oPause = ss.pause.bind(ss), oResume = ss.resume.bind(ss), tok = 0;
+  function stopEl() { var a = CTTSX.el; if (a) { a.onplay = a.onended = a.onerror = null; try { a.pause(); } catch (e) {} } CTTS.audio = null; }
   ss.speak = function (u) {
     if (!cttsActive() || !u || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
-    var my = ++tok, done = false;
-    function fallback() { if (my !== tok || done) return; done = true; CTTS.audio = null; oSpeak(u); }
-    cttsUrl(u.text).then(function (url) {
+    var my = ++tok, done = false, text = cttsNorm(u.text);
+    function fallback() { if (my !== tok || done) return; done = true; stopEl(); oSpeak(u); }
+    var direct = CTTSX.direct; CTTSX.direct = false;
+    if (direct) { cttsUrl(text).then(function (url) { if (my === tok) play(url, "", 15000); }, fallback); return; }
+    cttsHash(text).then(function (h) {
       if (my !== tok) return;
-      var a = new Audio(url); CTTS.audio = a;
-      try { a.preservesPitch = true; a.playbackRate = Math.max(0.6, Math.min(1.4, (+u.rate || 1) / 0.9)); } catch (e) {}
-      a.onplay = function () { if (u.onstart) try { u.onstart({}); } catch (e) {} };
-      a.onended = function () { if (my !== tok) return; done = true; if (CTTS.audio === a) CTTS.audio = null; if (u.onend) try { u.onend({}); } catch (e) {} };
-      a.onerror = fallback;
-      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      if (CTTSX.miss[h]) { fallback(); cttsWarm(text); return; }
+      play(SB_CFG.url + "/storage/v1/object/public/tts/" + h.slice(0, 2) + "/" + h + ".wav", h, 1800);
     }, fallback);
+    function play(src, h, wait) {
+      var a = cttsEl(), playing = false; stopEl(); CTTS.audio = a;
+      var guard = setTimeout(function () { if (!playing) { if (h) CTTSX.miss[h] = 1; fallback(); } }, wait);
+      try { a.preservesPitch = true; } catch (e) {}
+      a.onplay = function () { if (my !== tok) return; playing = true; clearTimeout(guard); if (u.onstart) try { u.onstart({}); } catch (e) {} };
+      a.onended = function () { if (my !== tok) return; done = true; CTTS.audio = null; if (u.onend) try { u.onend({}); } catch (e) {} };
+      a.onerror = function () { clearTimeout(guard); if (my !== tok) return; if (h) { CTTSX.miss[h] = 1; cttsWarm(text); } fallback(); };
+      a.src = src;
+      try { a.playbackRate = Math.max(0.6, Math.min(1.4, (+u.rate || 0.9) / 0.9)); } catch (e) {}
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function () { clearTimeout(guard); fallback(); });
+    }
   };
-  ss.cancel = function () { tok++; if (CTTS.audio) { try { CTTS.audio.pause(); } catch (e) {} CTTS.audio = null; } oCancel(); };
+  ss.cancel = function () { tok++; stopEl(); oCancel(); };
   ss.pause = function () { if (CTTS.audio) { try { CTTS.audio.pause(); } catch (e) {} return; } oPause(); };
   ss.resume = function () { if (CTTS.audio) { try { CTTS.audio.play(); } catch (e) {} return; } oResume(); };
 })();
 /* get the next sentences ready while the first one plays */
 (function () {
   var o = speakList;
-  speakList = function (items) { try { if (cttsActive() && Array.isArray(items)) items.slice(0, 16).forEach(function (t) { if (/[א-ת]/.test(t)) cttsUrl(ttsFix(t)); }); } catch (e) {} return o.apply(this, arguments); };
+  speakList = function (items) { return o.apply(this, arguments); };
 })();
 /* the server voice in the voice panel */
 (function () {
@@ -19564,8 +19706,8 @@ function cttsUrl(text) {
       '<p class="small">הקולות של המכשיר למטה משמשים רק אם הקול האיכותי כבוי או לא זמין.</p>';
     var head = box.querySelector(".ttshead"); head.parentNode.insertBefore(sec, head.nextSibling);
     $("ctton").addEventListener("change", function () { CTTS.on = $("ctton").checked; try { localStorage.setItem("slm_tts_cloud", CTTS.on ? "1" : "0"); } catch (e) {} ttsPanel(); });
-    each('input[name="cttsv"]', function (r) { r.addEventListener("change", function () { CTTS.voice = r.value; try { localStorage.setItem("slm_tts_cv", r.value); } catch (e) {} ttsPanel(); ttsSample(TTS.voice); }); });
-    each("[data-cttsp]", function (b) { b.addEventListener("click", function () { var keep = CTTS.voice; CTTS.voice = b.getAttribute("data-cttsp"); ttsSample(TTS.voice); CTTS.voice = keep; }); });
+    each('input[name="cttsv"]', function (r) { r.addEventListener("change", function () { CTTS.voice = r.value; try { localStorage.setItem("slm_tts_cv", r.value); } catch (e) {} ttsPanel(); CTTSX.direct = true; ttsSample(TTS.voice); }); });
+    each("[data-cttsp]", function (b) { b.addEventListener("click", function () { var keep = CTTS.voice; CTTS.voice = b.getAttribute("data-cttsp"); CTTSX.direct = true; ttsSample(TTS.voice); CTTS.voice = keep; }); });
   };
 })();
 (function () { var o = ttsMsg; ttsMsg = function () { var m = o.apply(this, arguments); if (cttsActive() && TTS.mode !== "playing" && TTS.mode !== "paused" && !TTS.err) return { t: "קול ההקראה: הקול האיכותי מהשרת" }; return m; }; })();
