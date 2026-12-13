@@ -18,7 +18,7 @@ window.SB_CFG = {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 '''
 rep('<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>\n', cfg)
-sb=open('supabase/sb.js').read()+'\n'+open('supabase/sb2.js').read()+'\n'+open('supabase/sb3.js').read()+'\n'+open('supabase/sb4.js').read()+'\n'+open('supabase/sb5.js').read()+'\n'+open('supabase/sb6.js').read()+'\n'+open('supabase/sb7.js').read()+'\n'+open('supabase/sb8.js').read()+'\n'+open('supabase/sb9.js').read()
+sb=open('supabase/sb.js').read()+'\n'+open('supabase/sb2.js').read()+'\n'+open('supabase/sb3.js').read()+'\n'+open('supabase/sb4.js').read()+'\n'+open('supabase/sb5.js').read()+'\n'+open('supabase/sb6.js').read()+'\n'+open('supabase/sb7.js').read()+'\n'+open('supabase/sb8.js').read()+'\n'+open('supabase/sb10.js').read()+'\n'+open('supabase/sb9.js').read()
 rep('\nstart();\n</script>', '\n'+sb+'\nif (window.SB_CFG) sbStart(); else start();\n</script>')
 # routing
 rep('function render(keepScroll) {\n', '''function render(keepScroll) {

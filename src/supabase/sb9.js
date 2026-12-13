@@ -96,7 +96,7 @@ function cttsWarm(t) {
 /* ---------- admin tabs in groups: overview, people, learning, communication, system (nothing removed) ---------- */
 (function () {
   if (typeof sbAdmTabs !== "function") return;
-  var o = sbAdmTabs, G = [["", ["ov"]], ["אנשים", ["acc", "inv", "subs"]], ["לימוד", ["lrn", "att", "asm"]], ["תקשורת", ["msg", "fb", "ann"]], ["מערכת", ["use", "bk", "demo"]]];
+  var o = sbAdmTabs, G = [["", ["ov"]], ["אנשים", ["acc", "inv", "subs"]], ["לימוד", ["lrn", "att", "asm", "mt"]], ["תקשורת", ["msg", "fb", "ann"]], ["מערכת", ["use", "bk", "demo"]]];
   sbAdmTabs = function () {
     var html = o.apply(this, arguments);
     try {

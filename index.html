@@ -15890,7 +15890,7 @@ function orgBind() {
    the daf, and type their answers quickly; the teacher sees them in
    the learner's plan.
    ===================================================================== */
-var MT = { cfg: { on: false, folder: "", items: [] }, ok: false, edit: false, open: null, show: null, orig: null, sheet: null, draft: null, msg: "", t: null };
+var MT = { cfg: { on: false, acc: [], lrn: [], folder: "", items: [] }, ok: false, edit: false, open: null, show: null, orig: null, sheet: null, draft: null, msg: "", t: null };
 var MASK = [["ברכות", "Berakhot", 64], ["שבת", "Shabbat", 157], ["עירובין", "Eruvin", 105], ["פסחים", "Pesachim", 121], ["שקלים", "Shekalim", 22], ["יומא", "Yoma", 88], ["סוכה", "Sukkah", 56], ["ביצה", "Beitzah", 40], ["ראש השנה", "Rosh_Hashanah", 35], ["תענית", "Taanit", 31], ["מגילה", "Megillah", 32], ["מועד קטן", "Moed_Katan", 29], ["חגיגה", "Chagigah", 27], ["יבמות", "Yevamot", 122], ["כתובות", "Ketubot", 112], ["נדרים", "Nedarim", 91], ["נזיר", "Nazir", 66], ["סוטה", "Sotah", 49], ["גיטין", "Gittin", 90], ["קידושין", "Kiddushin", 82], ["בבא קמא", "Bava_Kamma", 119], ["בבא מציעא", "Bava_Metzia", 119], ["בבא בתרא", "Bava_Batra", 176], ["סנהדרין", "Sanhedrin", 113], ["מכות", "Makkot", 24], ["שבועות", "Shevuot", 49], ["עבודה זרה", "Avodah_Zarah", 76], ["הוריות", "Horayot", 14], ["זבחים", "Zevachim", 120], ["מנחות", "Menachot", 110], ["חולין", "Chullin", 142], ["בכורות", "Bekhorot", 61], ["ערכין", "Arakhin", 34], ["תמורה", "Temurah", 34], ["כריתות", "Keritot", 28], ["מעילה", "Meilah", 22], ["תמיד", "Tamid", 33], ["נדה", "Niddah", 73]];
 function mtMas(n) { return MASK.filter(function (m) { return m[0] === n; })[0] || null; }
 function mtHeNum(n) {
@@ -15913,9 +15913,20 @@ function mtDrive(u) {
   return null;
 }
 function mtAdmin() { if (ROLE === "student") return false; return (window.SB_CFG && typeof SB !== "undefined" && SB.on) ? !!SB.admin : !!ISOWN; }
+/* who may see מעלות התורה: on the site, the admin always; a teacher only when the admin allowed the account,
+   a learner only when the admin allowed that learner (and the corner is on). Elsewhere: as before. */
+function mtCan() {
+  var C = MT.cfg;
+  if (!(window.SB_CFG && typeof SB !== "undefined" && SB.on)) return !!(C.on || mtAdmin() || (typeof mtBoss === "function" && mtBoss()));
+  if (SB.admin) return true;
+  if (!C.on || !SB.user) return false;
+  if (ROLE === "student") { var pid = (STU && STU.pid) || curId; return !!pid && C.lrn.indexOf(SB.user.id + ":" + pid) >= 0; }
+  return C.acc.indexOf(SB.user.id) >= 0;
+}
 function mtNorm(c) {
   c = c && typeof c === "object" ? c : {};
-  return { on: !!c.on, folder: String(c.folder || "").slice(0, 400), items: (Array.isArray(c.items) ? c.items : []).slice(0, 200).map(function (x) {
+  var ids = function (a, re) { return (Array.isArray(a) ? a : []).map(String).filter(function (x, i, A) { return re.test(x) && A.indexOf(x) === i; }).slice(0, 5000); };
+  return { on: !!c.on, acc: ids(c.acc, /^[\w-]{1,64}$/), lrn: ids(c.lrn, /^[\w-]{1,64}:[\w-]{1,60}$/), folder: String(c.folder || "").slice(0, 400), items: (Array.isArray(c.items) ? c.items : []).slice(0, 200).map(function (x) {
     return { id: String(x.id || uid()).slice(0, 30), t: String(x.t || "").slice(0, 100), drive: String(x.drive || "").slice(0, 400), mas: String(x.mas || ""), daf: Math.max(0, Math.min(200, parseInt(x.daf, 10) || 0)), am: x.am === "b" ? "b" : "a", qs: String(x.qs || "").slice(0, 8000), wsrc: String(x.wsrc || "").slice(0, 400),
       pg: (Array.isArray(x.pg) ? x.pg : []).filter(function (g) { return g && /^(https:|blob:)/.test(String(g.u || "")); }).slice(0, 12).map(function (g) { return { u: String(g.u).slice(0, 500), w: Math.max(1, g.w | 0), h: Math.max(1, g.h | 0) }; }),
       mat: typeof mtMatNorm === "function" ? mtMatNorm(x.mat) : [],
@@ -15948,7 +15959,7 @@ function renderMT() {
   mtFont();
   var p = cur(), adm = mtAdmin(), C = MT.cfg, m = $("main");
   if (!MT.ok) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">טוען…</p></div></section>'; mtLoad(renderMT); return; }
-  if (!C.on && !adm && !mtBoss()) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">המדור סגור כרגע.</p></div></section>'; return; }
+  if (!mtCan()) { m.innerHTML = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">מעלות התורה</h1><p class="mtsub">' + (C.on ? "אין הרשאה למדור הזה." : "המדור סגור כרגע.") + '</p></div></section>'; return; }
   if (MT.edit && adm) { mtEditor(); return; }
   var fd = mtDrive(C.folder), h = '<section class="mtpage"><div class="mthall"><svg class="mtcrown" viewBox="0 0 92 60" aria-hidden="true"><defs><linearGradient id="mtcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#e3c271"/><stop offset="1" stop-color="#9a7428"/></linearGradient></defs><path d="M8 48 L4 16 L24 32 L34 8 L46 28 L58 8 L68 32 L88 16 L84 48 Z" fill="url(#mtcg)" stroke="#5a3e10" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="48" width="76" height="9" rx="2" fill="url(#mtcg)" stroke="#5a3e10" stroke-width="1.5"/><circle cx="4" cy="15" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="34" cy="7" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="58" cy="7" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="88" cy="15" r="3.4" fill="#fff4c9" stroke="#5a3e10"/><circle cx="46" cy="40" r="4.5" fill="#8c2228" stroke="#5a3e10"/><circle cx="26" cy="42" r="3" fill="#2f5d8a" stroke="#5a3e10"/><circle cx="66" cy="42" r="3" fill="#2f6b3a" stroke="#5a3e10"/></svg><h1 class="mttitle">מעלות התורה</h1><div class="mtrule" aria-hidden="true"><i></i></div><p class="mtsub">שיעורי גמרא: מצגת, הדף בצורתו, ודף עבודה ממוחשב, במקום אחד.</p>' +
     (adm ? '<div class="mtadm"><span class="mtst ' + (C.on ? "on" : "") + '">' + (C.on ? "המדור פתוח לתלמידים" : "המדור סגור לתלמידים") + '</span><button class="mtbtn ghost" id="mtedit">ניהול השיעורים</button></div>' : '') + '</div>';
@@ -16029,7 +16040,7 @@ function mtImport(D, i) {
 function mtEditor() {
   var D = MT.draft, m = $("main");
   var h = '<section class="mtpage"><div class="mthall"><h1 class="mttitle">ניהול מעלות התורה</h1><p class="mtsub">רק המנהל רואה את המסך הזה.</p></div><div class="mtshelf mted">' +
-    '<div class="mtrowx"><span>מוצג לתלמידים</span><button class="chip" data-mton="1" aria-pressed="' + D.on + '">פועל</button><button class="chip" data-mton="0" aria-pressed="' + !D.on + '">כבוי</button></div>' +
+    '<div class="mtrowx"><span>מוצג ' + (window.SB_CFG ? 'למורשים בלבד (ההרשאות בלוח הניהול)' : 'לתלמידים') + '</span><button class="chip" data-mton="1" aria-pressed="' + D.on + '">פועל</button><button class="chip" data-mton="0" aria-pressed="' + !D.on + '">כבוי</button></div>' +
     '<label class="field"><span>קישור לתיקיית המצגות בדרייב (לא חובה)</span><input id="mtfold" dir="ltr" placeholder="https://drive.google.com/drive/folders/…" value="' + esc(D.folder) + '"></label>' +
     '<p class="mtnote">כדי שהתלמידים יוכלו לצפות, משתפים בדרייב את התיקייה ואת המצגות במצב "כל מי שיש לו את הקישור יכול לצפות".</p>' +
     D.items.map(function (it, i) {
@@ -16067,7 +16078,7 @@ function mtEditor() {
     if (D.folder && !mtDrive(D.folder)) bad.push("קישור התיקייה אינו קישור של גוגל דרייב.");
     D.items.forEach(function (it, i) { if (!it.t.trim()) bad.push("לשיעור " + (i + 1) + " חסרה כותרת."); if (it.wsrc && !mtDrive(it.wsrc)) bad.push("הקישור לדף העבודה בשיעור " + (i + 1) + " אינו קישור של גוגל דרייב."); if (it.drive && !mtDrive(it.drive)) bad.push("הקישור בשיעור " + (i + 1) + " אינו קישור של גוגל דרייב."); if (it.mas && !(it.daf >= 2)) bad.push("בשיעור " + (i + 1) + " חסר מספר דף."); });
     if (bad.length) { $("mtmsg").textContent = bad[0]; return; }
-    var c = mtNorm(D); $("mtmsg").textContent = "שומר…";
+    var c = mtNorm(D); c.acc = MT.cfg.acc || []; c.lrn = MT.cfg.lrn || []; $("mtmsg").textContent = "שומר…";
     mtSave(c).then(function () { MT.cfg = c; MT.edit = false; MT.msg = ""; try { renderHeader(); } catch (e) {} renderMT(); }, function () { $("mtmsg").textContent = "השמירה לא הצליחה. נסו שוב."; });
   });
 }
@@ -16079,7 +16090,7 @@ function mtEditor() {
     renderHeader = function () {
       oH.apply(this, arguments);
       try {
-        if (ROLE !== "student" || !cur() || !(MT.cfg.on || (typeof mtBoss === "function" && mtBoss()))) return;
+        if (ROLE !== "student" || !cur() || !mtCan()) return;
         var nav = document.querySelector("header .nav, .nav"); if (!nav || nav.querySelector("[data-mtnav]")) return;
         var b = document.createElement("button"); b.setAttribute("data-mtnav", "1"); b.textContent = "📜 מעלות התורה"; if (V.view === "mt") b.setAttribute("aria-current", "page");
         var sw = nav.querySelector('[data-a="switch"]'); nav.insertBefore(b, sw || null);
@@ -16092,7 +16103,7 @@ function mtEditor() {
     tStu = function () {
       oS.apply(this, arguments);
       try {
-        if (!(MT.cfg.on || mtAdmin())) return;
+        if (!mtCan()) return;
         var jrow = document.querySelector("#admbody section.jbox .nav-row"); if (!jrow || $("mtgo")) return;
         var b = document.createElement("button"); b.className = "btn"; b.id = "mtgo"; b.textContent = "מעלות התורה" + (MT.cfg.on ? "" : " (סגור לתלמידים)"); jrow.appendChild(b);
         b.addEventListener("click", function () { curId = null; MT.edit = false; go("mt"); });
@@ -20209,6 +20220,73 @@ function sbAdmBk(A) {
   each("[data-bkg]", function (b) { b.addEventListener("click", function () { call({ action: "backup_url", name: b.getAttribute("data-bkg") }).then(function (d) { if (d.url) { var a = document.createElement("a"); a.href = d.url; a.download = b.getAttribute("data-bkg"); document.body.appendChild(a); a.click(); a.remove(); } else $("bkmsg").textContent = "ההורדה לא הצליחה."; }); }); });
 }
 
+/* ---------- admin tab: who may use מעלות התורה (teachers by account, learners one by one) ---------- */
+var SBMT = { q: "", open: {}, msg: "" };
+(function () {
+  var oT = sbAdmTabs;
+  sbAdmTabs = function () { return oT().replace(/<\/div>\s*$/, '<button class="adm-tab" role="tab" aria-selected="' + (SB.admTab === "mt") + '" data-sbt="mt">מעלות התורה</button></div>'); };
+  var oR = renderSbAdmin;
+  renderSbAdmin = function () {
+    if (SB.admTab === "mt" && SB.adm && !SB.adm.loading && !SB.adm.err) {
+      SB.admTab = "__x"; oR.apply(this, arguments); SB.admTab = "mt";
+      var m = $("main"), tabs = m.querySelector(".adm-tabs"); if (!tabs) return;
+      tabs.outerHTML = sbAdmTabs();
+      each("[data-sbt]", function (b) { b.addEventListener("click", function () { SB.admTab = b.getAttribute("data-sbt"); renderSbAdmin(); }); });
+      var after = m.querySelector(".adm-tabs"); while (after.nextSibling) after.nextSibling.remove();
+      after.insertAdjacentHTML("afterend", '<div id="sbtab"></div>');
+      if (!MT.ok) { $("sbtab").innerHTML = '<section class="card"><p>טוען…</p></section>'; mtLoad(function () { if (SB.admTab === "mt") renderSbAdmin(); }); return; }
+      sbAdmMT(SB.adm);
+      return;
+    }
+    oR.apply(this, arguments);
+  };
+})();
+
+function sbAdmMT(A) {
+  var host = $("sbtab"); if (!host) return;
+  var C = MT.cfg, adm = String(SB_CFG.admin).toLowerCase(), q = SBMT.q.trim().toLowerCase();
+  var byU = {}; A.learners.forEach(function (x) { (byU[x.owner] = byU[x.owner] || []).push(x); });
+  var us = A.users.filter(function (u) { return String(u.email).toLowerCase() !== adm && u.status !== "blocked"; })
+    .filter(function (u) { return !q || ((u.email || "") + " " + (u.full_name || "")).toLowerCase().indexOf(q) >= 0 || (byU[u.id] || []).some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }); })
+    .sort(function (a, b) { return (a.full_name || a.email || "").localeCompare(b.full_name || b.email || "", "he"); });
+  var nAcc = C.acc.length, nLrn = C.lrn.length;
+  var h = '<section class="card"><div class="adm-tools"><div><h2 style="margin:0">הרשאות למעלות התורה</h2><p class="small">רק מי שמסומן כאן רואה את מעלות התורה. מורה מקבל הרשאה לפי החשבון, ותלמיד מקבל הרשאה אישית. מי שאין לו הרשאה לא רואה את הכפתור ולא את המדור.</p></div></div>' +
+    '<p>' + (C.on ? '<span class="sbst2 a">המדור פועל</span>' : '<span class="sbst2 p">המדור כבוי</span> <span class="small">גם מי שיש לו הרשאה לא יראה אותו עד שמפעילים אותו במסך ניהול מעלות התורה.</span>') + '</p>' +
+    '<p class="small">' + nAcc + ' חשבונות מורים ו־' + nLrn + ' תלמידים עם הרשאה.</p>' +
+    '<label class="field adm-q"><span class="vh">חיפוש</span><input id="mtq" placeholder="חיפוש לפי שם, מייל או שם תלמיד" value="' + esc(SBMT.q) + '"></label>' +
+    '<p class="small" id="mtam" role="status">' + esc(SBMT.msg) + '</p></section>';
+  h += '<section class="card">' + (us.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>חשבון</th><th>אימייל</th><th>הרשאה למורה</th><th>תלמידים עם הרשאה</th><th></th></tr></thead><tbody>' + us.map(function (u) {
+    var L = (byU[u.id] || []).slice().sort(function (a, b) { return a.p.name.localeCompare(b.p.name, "he"); }), ok = C.acc.indexOf(u.id) >= 0;
+    var nOk = L.filter(function (x) { return C.lrn.indexOf(u.id + ":" + x.id) >= 0; }).length, open = !!SBMT.open[u.id] || (!!q && L.some(function (x) { return x.p.name.toLowerCase().indexOf(q) >= 0; }));
+    return '<tr><td>' + esc(u.full_name || "—") + ' ' + jobTag(u.job) + '</td><td dir="ltr">' + esc(u.email) + '</td>' +
+      '<td><label class="mtck"><input type="checkbox" data-mtacc="' + esc(u.id) + '"' + (ok ? ' checked' : '') + '> ' + (ok ? 'יש הרשאה' : 'אין הרשאה') + '</label></td>' +
+      '<td>' + nOk + ' מתוך ' + L.length + '</td><td>' + (L.length ? '<button class="btn sm' + (open ? ' primary' : '') + '" data-mtopen="' + esc(u.id) + '">' + (open ? 'סגירה' : 'התלמידים') + '</button>' : '<span class="small">אין תלמידים</span>') + '</td></tr>' +
+      (open && L.length ? '<tr><td colspan="5"><div class="nav-row" style="margin:4px 0 8px"><button class="btn sm" data-mtall="' + esc(u.id) + '" data-v="1">הרשאה לכל התלמידים</button><button class="btn sm quiet" data-mtall="' + esc(u.id) + '" data-v="0">ביטול לכולם</button></div><div class="mtlrn">' +
+        L.map(function (x) { var k = u.id + ":" + x.id; return '<label class="mtck"><input type="checkbox" data-mtlrn="' + esc(k) + '"' + (C.lrn.indexOf(k) >= 0 ? ' checked' : '') + '> ' + esc(x.p.name) + '</label>'; }).join("") + '</div></td></tr>' : '');
+  }).join("") + '</tbody></table></div>' : '<p class="small">אין חשבונות שמתאימים לחיפוש.</p>') + '</section>';
+  host.innerHTML = h + '<style>.mtck{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}.mtck input{width:20px;height:20px}.mtlrn{display:flex;flex-wrap:wrap;gap:10px 22px;padding:4px 2px}</style>';
+
+  var qi = $("mtq"); qi.addEventListener("input", function () { SBMT.q = qi.value; var pos = qi.selectionStart; sbAdmMT(A); var n = $("mtq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+  each("[data-mtopen]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-mtopen"); SBMT.open[id] = !SBMT.open[id]; sbAdmMT(A); }); });
+  /* every change re-reads the newest settings first, so lessons edited elsewhere are kept */
+  function change(fn) {
+    each("[data-mtacc],[data-mtlrn],[data-mtall]", function (e) { e.disabled = true; });
+    SBMT.msg = "שומר…"; var st = $("mtam"); if (st) st.textContent = SBMT.msg;
+    mtLoad(function () {
+      var c = mtNorm(JSON.parse(JSON.stringify(MT.cfg))); fn(c); c = mtNorm(c);
+      mtSave(c).then(function () { MT.cfg = c; SBMT.msg = "נשמר."; sbAdmMT(A); }, function () { SBMT.msg = "השמירה לא הצליחה. נסו שוב."; sbAdmMT(A); });
+    });
+  }
+  function setIn(arr, k, on) { var i = arr.indexOf(k); if (on && i < 0) arr.push(k); if (!on && i >= 0) arr.splice(i, 1); }
+  each("[data-mtacc]", function (e) { e.addEventListener("change", function () { var id = e.getAttribute("data-mtacc"), on = e.checked; change(function (c) { setIn(c.acc, id, on); }); }); });
+  each("[data-mtlrn]", function (e) { e.addEventListener("change", function () { var k = e.getAttribute("data-mtlrn"), on = e.checked; change(function (c) { setIn(c.lrn, k, on); }); }); });
+  each("[data-mtall]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-mtall"), on = b.getAttribute("data-v") === "1";
+    var ks = A.learners.filter(function (x) { return x.owner === id; }).map(function (x) { return id + ":" + x.id; });
+    change(function (c) { ks.forEach(function (k) { setIn(c.lrn, k, on); }); });
+  }); });
+}
+
 /* ---------- a high-quality reading voice from the server (Gemini), kept per sentence ---------- */
 var CTTS = { on: true, ready: false, voice: "Puck", cache: {}, audio: null, err: "" };
 var CTTSV = [["Kore", "קול נשי, רגוע"], ["Aoede", "קול נשי, חם"], ["Leda", "קול נשי, צעיר"], ["Zephyr", "קול נשי, בהיר"], ["Puck", "קול גברי, עליז"], ["Charon", "קול גברי, רציני"], ["Orus", "קול גברי, יציב"], ["Fenrir", "קול גברי, נמרץ"]];
@@ -20307,7 +20385,7 @@ function cttsWarm(t) {
 /* ---------- admin tabs in groups: overview, people, learning, communication, system (nothing removed) ---------- */
 (function () {
   if (typeof sbAdmTabs !== "function") return;
-  var o = sbAdmTabs, G = [["", ["ov"]], ["אנשים", ["acc", "inv", "subs"]], ["לימוד", ["lrn", "att", "asm"]], ["תקשורת", ["msg", "fb", "ann"]], ["מערכת", ["use", "bk", "demo"]]];
+  var o = sbAdmTabs, G = [["", ["ov"]], ["אנשים", ["acc", "inv", "subs"]], ["לימוד", ["lrn", "att", "asm", "mt"]], ["תקשורת", ["msg", "fb", "ann"]], ["מערכת", ["use", "bk", "demo"]]];
   sbAdmTabs = function () {
     var html = o.apply(this, arguments);
     try {
