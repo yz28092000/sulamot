@@ -1,6 +1,12 @@
 /* ---------- join requests: name and email only; after approval, a personal link finishes the sign-up ---------- */
 var SBJOIN = { su: "בקשת ההצטרפות שלך לסולמאות אושרה", body: "שלום {שם},\n\nבקשת ההצטרפות שלך לסולמאות אושרה.\nכדי להשלים את ההרשמה נכנסים לקישור האישי הזה, בוחרים תפקיד וסיסמה, ומתחילים:\n{קישור}\n\nהקישור אישי ומתאים לכתובת המייל הזאת בלבד. הוא בתוקף 30 יום.\n\nבברכה,\nצוות סולמאות" };
 function sbJoinLink(tok) { return location.origin + location.pathname + "?join=" + tok; }
+/* WhatsApp: opens WhatsApp with the message ready; the admin picks the contact */
+var IC_WA = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5s-1.4 1.3-1.9 1.3c-.5.1-1.1.2-3.5-.8-2.9-1.2-4.8-4.2-4.9-4.4-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.3z"/></svg>';
+function sbJoinWa(r) {
+  var t = "שלום " + (r.name || "") + ",\nבקשת ההצטרפות שלך לסולמאות אושרה.\nלהשלמת ההרשמה נכנסים לקישור האישי, בוחרים תפקיד וסיסמה, ומתחילים:\n" + sbJoinLink(r.token) + "\n\nהקישור אישי ומתאים לכתובת המייל " + r.email + " בלבד. הוא בתוקף 30 יום.\nבברכה, צוות סולמאות";
+  return "https://wa.me/?text=" + encodeURIComponent(t);
+}
 function sbJoinMsg(r) { var f = function (t) { return t.replace(/\{שם\}/g, r.name || "").replace(/\{קישור\}/g, sbJoinLink(r.token)); }; return { su: f(SBJOIN.su), body: f(SBJOIN.body) }; }
 
 /* the personal link's form */
@@ -67,7 +73,7 @@ function sbJoinHTML(A) {
   h += '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>אימייל</th><th>נשלחה</th><th>מצב</th><th></th></tr></thead><tbody>' + pend.concat(appr).map(function (r) {
     var act;
     if (r.status === "pending") act = '<button class="btn sm primary" data-sbja="' + esc(r.id) + '">אישור ושליחת קישור</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">דחייה</button>';
-    else { var mm = sbJoinMsg(r); act = (SB.mailOff ? '' : '<button class="btn sm' + (r.sent_at ? '' : ' primary') + '" data-sbjauto="' + esc(r.id) + '">' + (r.sent_at ? "שליחה אוטומטית שוב" : "שליחה אוטומטית") + '</button> ') + '<a class="btn sm' + (r.sent_at || !SB.mailOff ? ' quiet' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
+    else { var mm = sbJoinMsg(r); act = (SB.mailOff ? '' : '<button class="btn sm' + (r.sent_at ? '' : ' primary') + '" data-sbjauto="' + esc(r.id) + '">' + (r.sent_at ? "שליחה אוטומטית שוב" : "שליחה אוטומטית") + '</button> ') + '<a class="btn sm' + (r.sent_at || !SB.mailOff ? ' quiet' : ' primary') + '" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(gmailUrl(r.email, mm.su, mm.body, SB_CFG.admin)) + '">' + (r.sent_at ? "שליחה שוב ב־Gmail" : "שליחת הקישור ב־Gmail") + '</a> <a class="btn sm quiet sbwa" target="_blank" rel="noopener" data-sbjs="' + esc(r.id) + '" href="' + esc(sbJoinWa(r)) + '">' + IC_WA + 'שליחה בוואטסאפ</a> <button class="btn sm quiet" data-sbjc="' + esc(r.id) + '">העתקת המייל</button> <button class="btn sm quiet" data-sbjr="' + esc(r.id) + '">ביטול</button>'; }
     var st = r.status === "pending" ? "ממתינה לאישור" : (r.sent_at ? "אושרה, הקישור נשלח " + new Date(r.sent_at).toLocaleDateString("he-IL") : "אושרה, הקישור עוד לא נשלח");
     return '<tr' + (A.joinHi === r.id ? ' class="sbsel"' : '') + '><td>' + esc(r.name) + ((A.joinsPast || {})[String(r.email).toLowerCase()] ? ' <span class="small">(' + (A.joinsPast[String(r.email).toLowerCase()] === "done" ? "היה רשום בעבר" : "בקשה קודמת בוטלה") + ')</span>' : '') + '</td><td dir="ltr">' + esc(r.email) + '</td><td>' + esc(sbWhen(r.created_at)) + '</td><td>' + st + '</td><td>' + act + '</td></tr>';
   }).join("") + '</tbody></table></div><p class="small" id="sbjnote" role="status">' + esc(A.joinNote || "") + '</p></section>';
@@ -81,7 +87,7 @@ function sbJoinBind(A) {
     return SB.cli.rpc("approve_join", { p_id: id }).then(function (x) {
       if (x.error || !x.data) { if (b) b.disabled = false; note("האישור נכשל: " + ((x.error && x.error.message) || "")); return; }
       r.status = "approved"; r.token = x.data; r.approved_at = r.approved_at || new Date().toISOString(); A.joinHi = id;
-      A.joinNote = "הבקשה של " + r.name + " אושרה. עכשיו לוחצים ׳שליחת הקישור ב־Gmail׳ ושולחים את ההודעה שנפתחת.";
+      A.joinNote = "הבקשה של " + r.name + " אושרה. עכשיו לוחצים ׳שליחת הקישור ב־Gmail׳ או ׳שליחה בוואטסאפ׳ ושולחים את ההודעה שנפתחת.";
       sbMsgPoll(); renderSbAdmin(); var s = document.querySelector('[data-sbjs="' + id + '"]'); if (s) { s.scrollIntoView({ block: "center" }); try { s.focus(); } catch (e) {} }
     }, function () { if (b) b.disabled = false; note("האישור נכשל."); });
   }
@@ -92,7 +98,7 @@ function sbJoinBind(A) {
       if (!d.ok) return viaRpc(id, r, b);
       r.status = "approved"; r.token = d.token; r.approved_at = r.approved_at || new Date().toISOString(); A.joinHi = id;
       if (d.sent) { r.sent_at = new Date().toISOString(); A.joinNote = "הבקשה של " + r.name + " אושרה, והקישור נשלח אוטומטית ל־" + r.email + "."; }
-      else { if (d.reason === "no_mail_service") SB.mailOff = true; A.joinNote = "הבקשה של " + r.name + " אושרה, אבל השליחה האוטומטית " + (d.reason === "no_mail_service" ? "עוד לא הוגדרה" : "נכשלה") + ". לוחצים ׳שליחת הקישור ב־Gmail׳ ושולחים את ההודעה שנפתחת."; }
+      else { if (d.reason === "no_mail_service") SB.mailOff = true; A.joinNote = "הבקשה של " + r.name + " אושרה, אבל השליחה האוטומטית " + (d.reason === "no_mail_service" ? "עוד לא הוגדרה" : "נכשלה") + ". לוחצים ׳שליחת הקישור ב־Gmail׳ או ׳שליחה בוואטסאפ׳ ושולחים את ההודעה שנפתחת."; }
       sbMsgPoll(); renderSbAdmin();
     }, function () { viaRpc(id, r, b); });
   }

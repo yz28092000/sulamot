@@ -1,0 +1,11 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const errs = [];
+  const pg = await b.newPage({ viewport: { width: 1280, height: 700 } }); pg.on('pageerror', e => errs.push(e.message));
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  const r = await pg.evaluate(() => { var A = { joins: [{ id: 'j1', name: 'צבי', email: 'a@b.com', status: 'approved', token: 'TOK123', created_at: new Date().toISOString() }] };
+    $("main").innerHTML = sbJoinHTML(A); var a = document.querySelector('.sbwa'); return { href: a.href, text: decodeURIComponent(a.href.split('text=')[1]) }; });
+  console.log(r.href.slice(0, 40)); console.log(r.text);
+  await pg.screenshot({ path: '/tmp/wa.png' });
+  console.log('ERRS', errs); await b.close(); })();
