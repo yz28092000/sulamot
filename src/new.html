@@ -2370,6 +2370,8 @@ input, select, textarea { border-radius: 12px; }
 @media (max-width: 640px) { .wsfit { grid-template-columns: auto auto minmax(0, 1fr) auto; } .wsfa { grid-column: 1 / -1; justify-content: flex-start; } }
 /* WSFCSS-END */
 /* PCODECSS-BEGIN */
+.gstbox { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #d9d4ec; }
+.gstbox h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .pcin { font-size: 2rem; text-align: center; letter-spacing: .3em; max-width: 8em; }
 .pctag { display: inline-block; font-weight: 700; color: #3730a3; background: #eef0ff; border-radius: 8px; padding: 0 8px; font-size: .9rem; letter-spacing: .08em; }
 .pctab { width: 100%; border-collapse: collapse; } .pctab th, .pctab td { padding: 8px 10px; border-bottom: 1px solid #eceaf6; text-align: start; }
@@ -2791,7 +2793,7 @@ function admLoadAll() {
 }
 var LS = "kx-profiles-v2", LSKEY = LS;
 function lsRead() { try { var r = localStorage.getItem(LSKEY); return r ? JSON.parse(r) : {}; } catch (e) { return {}; } }
-function lsWrite() { try { var o = P; if (typeof SHARED === "object" && Object.keys(SHARED).length) { o = {}; Object.keys(P).forEach(function (k) { if (!SHARED[k]) o[k] = P[k]; }); } localStorage.setItem(LSKEY, JSON.stringify(o)); } catch (e) {} }
+function lsWrite() { try { if (Object.keys(P).some(isGuest)) return; /* a guest visit writes nothing */ var o = P; if (typeof SHARED === "object" && Object.keys(SHARED).length) { o = {}; Object.keys(P).forEach(function (k) { if (!SHARED[k]) o[k] = P[k]; }); } localStorage.setItem(LSKEY, JSON.stringify(o)); } catch (e) {} }
 function lsCur(v) {
   var key = SEC === "write" ? "kx-cur-w" : "kx-cur";
   try {
@@ -2854,7 +2856,8 @@ document.addEventListener("click", function (e) { var b = e.target && e.target.c
 function newProfile(name, level) { return norm({ name: name, level: level, sec: SEC === "write" ? "write" : "read", created: Date.now(), set: Object.assign({}, (typeof CFG !== "undefined" && CFG.defs) || {}) }); }
 function cur() { return curId ? P[curId] : null; }
 function setBanner(msg) { var b = $("banner"); b.textContent = msg || ""; b.hidden = !msg; }
-function persist(id) { if (mode === "db") { queueDb(id); } else { lsWrite(); } }
+function isGuest(id) { return /^gst/.test(String(id || "")); }
+function persist(id) { if (isGuest(id)) return; if (mode === "db") { queueDb(id); } else { lsWrite(); } }
 function queueDb(id) { clearTimeout(timers[id]); timers[id] = setTimeout(function () { flush(id, 0); }, 500); }
 function flush(id, attempt) {
   if (busy[id]) { timers[id] = setTimeout(function () { flush(id, attempt); }, 300); return; }
@@ -3343,6 +3346,7 @@ function goBack() {
   } catch (e) {}
 })();
 function render(keepScroll) {
+  if (ROLE !== "student" || !isGuest(curId)) Object.keys(P).forEach(function (k) { if (isGuest(k)) { delete P[k]; if (typeof PA === "object") delete PA[k]; } });
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
   var NOCUR = { load: 1, mt: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
@@ -12956,7 +12960,8 @@ function renderSLogin() {
     h += '<h2>מה קוד הכיתה?</h2><p class="small">את הקוד מקבלים מהמורה. יש בו 6 אותיות ומספרים.</p><form id="slform" novalidate><label class="field"><span>קוד הכיתה</span><input id="slc" dir="ltr" class="slcode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(ss ? ss.code || "" : "") + '"></label><p class="small" id="slmsg" role="status">' + esc(SL.msg) + '</p><div class="nav-row"><button class="btn primary" type="submit">המשך</button></div></form>';
   } else if (SL.step === "pc") {
     h += '<h2>מה הקוד האישי שלך?</h2><p class="small">הקוד הוא אות ושתי ספרות, למשל מ47. מקבלים אותו מהמורה.</p>' +
-      '<form id="pcform" novalidate><label class="field"><span>הקוד האישי</span><input id="pcin" class="slcode pcin" maxlength="4" autocomplete="off" spellcheck="false" dir="rtl" aria-describedby="pcmsg2"></label><p class="small" id="pcmsg2" role="status">' + esc(SL.msg || "") + '</p><button class="btn primary lg" type="submit">כניסה</button></form>';
+      '<form id="pcform" novalidate><label class="field"><span>הקוד האישי</span><input id="pcin" class="slcode pcin" maxlength="4" autocomplete="off" spellcheck="false" dir="rtl" aria-describedby="pcmsg2"></label><p class="small" id="pcmsg2" role="status">' + esc(SL.msg || "") + '</p><button class="btn primary lg" type="submit">כניסה</button></form>' +
+      '<div class="gstbox"><h3>אין קוד? כניסה כאורח</h3><p class="small">אפשר ללמוד ולשחק בלי קוד. מה שעושים כאורח לא נשמר: ביציאה הכול נמחק.</p><div class="nav-row"><button class="btn" type="button" data-gst="read">' + IC.play + 'אורח בסולם הקריאה</button><button class="btn" type="button" data-gst="write">' + IC.play + 'אורח בסולם הכתיבה</button></div></div>';
     SL.msg = "";
   } else if (SL.step === "sec") {
     var nr = Object.keys(P).filter(function (id) { return secHas(P[id], "read"); }).length, nw = Object.keys(P).filter(function (id) { return secHas(P[id], "write"); }).length;
@@ -12993,6 +12998,7 @@ function renderSLogin() {
       }).catch(function () { m.textContent = "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע."; });
     });
   }
+  each("[data-gst]", function (b) { b.addEventListener("click", function () { guestIn(b.getAttribute("data-gst")); }); });
   if ($("slsec")) $("slsec").addEventListener("click", function () { SL.sec = SL.sec === "write" ? "read" : "write"; renderSLogin(); });
   if ($("slform")) $("slform").addEventListener("submit", function (e) {
     e.preventDefault(); var c = $("slc").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""), m = $("slmsg");
@@ -13011,9 +13017,16 @@ function renderSLogin() {
 function studentIn(t, pid) {
   var p = P[pid]; if (!p) return;
   ROLE = "student"; STU = { tid: t.id, code: t.code, tn: t.n, pid: pid, n: p.name };
-  lsSet("slm_stu", JSON.stringify(STU));
+  if (!isGuest(pid)) lsSet("slm_stu", JSON.stringify(STU));
   SEC = secOf(p); curId = pid; applySettings(); attMark(pid);
   go(SEC === "write" ? "wpick" : "library");
+}
+/* a guest learner: a fresh profile that lives only in memory, for this visit only */
+function guestIn(sec) {
+  Object.keys(P).forEach(function (k) { if (isGuest(k)) delete P[k]; });
+  var id = "gst" + Date.now().toString(36), keep = SEC; SEC = sec === "write" ? "write" : "read";
+  var p = newProfile("אורח", 1); p.sec = SEC; SEC = keep; P[id] = p; if (typeof PA === "object" && PA !== P) PA[id] = p;
+  studentIn(SL.t || { id: "", n: "", code: "" }, id);
 }
 function studentResume(ss) {
   SL.t = { id: ss.tid, n: ss.tn, code: ss.code };
