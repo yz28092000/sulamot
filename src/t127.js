@@ -1,0 +1,23 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => { const b = await chromium.launch(); const errs = [];
+  const pg = await b.newPage({ viewport: { width: 1280, height: 900 } }); pg.on('pageerror', e => errs.push(e.message));
+  await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' }));
+  await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
+  await mockUp(pg, 'משה כהן', 'moshe@x.com', 'pass12', 'teacher'); await pg.waitForTimeout(800);
+  for (const n of ['אבי לוי', 'בני']) { await pg.fill('#tdn', n); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300); }
+  await pg.evaluate(() => sbFlush && sbFlush()); await pg.waitForTimeout(800);
+  await pg.evaluate(() => SB.cli.auth.signOut()); await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(500);
+  await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  await pg.evaluate(() => { SB.admTab = 'mt'; go('sbadmin'); }); await pg.waitForTimeout(1200);
+  await pg.fill('#mtnm', 'משה כהן, אבי לוי'); await pg.waitForTimeout(300);
+  await pg.screenshot({ path: '/tmp/mt_nm.png', fullPage: true });
+  await pg.click('#mtnmall'); await pg.waitForTimeout(800);
+  console.log('cfg', await pg.evaluate(() => JSON.stringify({ acc: MT.cfg.acc.length, lrn: MT.cfg.lrn })));
+  await pg.fill('#mtnm', 'בני'); await pg.waitForTimeout(300); await pg.click('[data-mtnmt="lrn"]'); await pg.waitForTimeout(800);
+  console.log('cfg2', await pg.evaluate(() => MT.cfg.lrn.length), await pg.inputValue('#mtnm'));
+  await pg.screenshot({ path: '/tmp/mt_nm2.png', fullPage: true });
+  console.log('ERRS', errs); await b.close();
+})();
