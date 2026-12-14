@@ -27,7 +27,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
       console.log(tag, 'lv', lv, 'sentence', info.w.join(' '), info.x ? '(extra ' + info.x + ')' : '', '| score', await pg.locator('#socsb').innerText(), '| fb', (await pg.locator('#arfb').innerText()).replace(/\s+/g, ' ').slice(0, 80));
       if (lv === 0 && s === 0 && tag === 'd') await pg.screenshot({ path: '/tmp/ss_goal.png' });
       if (tag === 'm' && s === 0) await pg.screenshot({ path: '/tmp/ss_m.png' });
-      await pg.locator('#arfb button').first().click(); await pg.waitForTimeout(500);
+      await pg.waitForTimeout(2700);
     }
     console.log(tag, 'lv', lv, 'sc so far', await pg.evaluate(() => GM.sc + '/' + GM.i));
   }
