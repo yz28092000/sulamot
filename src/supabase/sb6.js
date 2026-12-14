@@ -64,21 +64,26 @@ function renderSbJoin() {
     '<form id="sbjf" novalidate><label class="field"><span>שם מלא</span><input id="sbjn" autocomplete="name" maxlength="80" required value="' + esc(J.name || "") + '"></label>' +
     '<label class="field"><span>אימייל</span><input id="sbje" type="email" dir="ltr" autocomplete="username" readonly value="' + esc(J.email || "") + '"></label>' +
     '<label class="field"><span>התפקיד שלי</span><select id="sbjj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '"' + (J.job === j ? ' selected' : '') + '>' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>' +
+    '<div id="sbjinst">' + instFieldsHTML(J.job === "principal", J.insts || [""]) + '</div>' +
     '<label class="field"><span>סיסמה</span><input id="sbjp" type="password" autocomplete="new-password" minlength="8" required></label><p class="small">לפחות 8 תווים, עם אותיות וספרות.</p><label class="field"><span>הסיסמה שוב</span><input id="sbjp2" type="password" autocomplete="new-password" required></label>' +
     '<label class="sbagree"><input type="checkbox" id="sbjagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>' +
     '<p class="sbmsg" id="sbjmsg" role="status"></p><div class="nav-row"><button class="btn primary lg" type="submit" id="sbjgo">יצירת החשבון וכניסה</button></div></form></section>';
   try { $("sbjj").focus(); } catch (e) {}
+  instFieldsBind($("sbjinst"), function () { return $("sbjj").value === "principal"; });
+  $("sbjj").addEventListener("change", function () { J.insts = instFieldsRead($("sbjinst")); J.job = $("sbjj").value; $("sbjinst").innerHTML = instFieldsHTML(J.job === "principal", J.insts.length ? J.insts : [""]); instFieldsBind($("sbjinst"), function () { return $("sbjj").value === "principal"; }); });
   $("sbjf").addEventListener("submit", function (e) {
     e.preventDefault();
     var nm = $("sbjn").value.trim(), jb = $("sbjj").value, pw = $("sbjp").value, m = $("sbjmsg");
     function bad(t) { m.innerHTML = '<span class="sberr">' + esc(t) + '</span>'; }
     if (!nm) return bad("כותבים שם מלא.");
     if (!JOBS[jb]) return bad("בוחרים תפקיד.");
+    var insts = instFieldsRead($("sbjinst")); J.insts = insts;
+    if (jb === "principal" && !insts.length) return bad("מנהל/ת מוסד כותב/ת את שם המוסד.");
     if (sbPwBad(pw)) return bad(sbPwBad(pw));
     if (pw !== $("sbjp2").value) return bad("שתי הסיסמאות לא זהות.");
     if (!$("sbjagr").checked) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
     var btn = $("sbjgo"); btn.disabled = true; m.textContent = "יוצר את החשבון…"; J.name = nm; J.job = jb;
-    SB.cli.functions.invoke("join-complete", { body: { token: SB.joinTok, name: nm, job: jb, password: pw } }).then(function (r) {
+    SB.cli.functions.invoke("join-complete", { body: { token: SB.joinTok, name: nm, job: jb, password: pw, insts: insts } }).then(function (r) {
       var d = (r && r.data) || {};
       if (typeof d === "string") try { d = JSON.parse(d); } catch (x) { d = {}; }
       if (!d.ok) {

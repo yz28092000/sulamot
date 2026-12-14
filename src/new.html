@@ -9318,7 +9318,10 @@ var JOBS = {
   parent: { n: "הורה", tip: "כאן רואים מה הילד תרגל ואת המשימות שהצוות שלח לבית. אחרי תרגול בבית כותבים דיווח קצר, והצוות רואה אותו.",
     areas: ["קריאה משותפת", "משימות לבית", "מצב רוח ומוטיבציה"], presets: [], games: [], team: ["teacher", "sped", "slp", "ot"] }
 };
-var JOBORD = ["teacher", "sped", "slp", "ot", "parent"];
+JOBS.principal = { n: "מנהל/ת מוסד", tip: "כאן רואים את כל המוסד: המורים, התלמידים, יומן הנוכחות והדוחות. בלשונית ׳המוסד שלי׳ בלוח המורה.",
+  areas: ["קריאה", "כתיבה", "נוכחות", "התקדמות לפי כיתות"], presets: [{ t: "קריאה שוטפת בקול", m: "wcpm" }, { t: "הבנת הנקרא", m: "comp" }, { t: "דיוק בכתיבה", m: "spell" }],
+  games: ["lantern", "race", "title", "detective"], team: ["teacher", "sped", "parent"] };
+var JOBORD = ["teacher", "sped", "slp", "ot", "parent", "principal"];
 var RL = { bulk: false, pick: false, f: "" };
 function myJob() {
   if (typeof SB !== "undefined" && SB && SB.on) return JOBS[SB.job] ? SB.job : "";
@@ -13224,12 +13227,14 @@ function renderTDash() {
   if (!TEACH) { go("tlogin"); return; }
   paRebuild();
   var tabs = [["stu", "התלמידים שלי"], ["grp", "שיעור קבוצתי"], ["att", "יומן נוכחות"], ["msg", "הודעות"], ["asm", "הערכות"], ["code", "כניסת תלמידים"], ["acc", "החשבון שלי"]];
+  var TDXF = {}; (window.TDX || []).forEach(function (x) { if (x.show()) { tabs.splice(x.at || 0, 0, [x.id, x.n]); TDXF[x.id] = x.fn; } });
+  if (!tabs.some(function (t) { return t[0] === TD.tab; })) TD.tab = "stu";
   $("main").innerHTML = '<div class="crumb"><b>לוח המורה</b><span class="sp"></span><button class="btn quiet sm" id="tdout">יציאה</button></div>' +
     '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">' + (mode === "db" ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.").replace(/^ · /, "") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
   $("tdout").addEventListener("click", teacherOut);
   each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
-  ({ stu: tStu, grp: tGrp, att: tAtt, msg: tMsg, asm: admAsm, code: tCodeTab, acc: tAcc })[TD.tab]();
+  (Object.assign({ stu: tStu, grp: tGrp, att: tAtt, msg: tMsg, asm: admAsm, code: tCodeTab, acc: tAcc }, TDXF))[TD.tab]();
   tMsgBadge(); var mi = $("tdmsgic"); if (mi) mi.addEventListener("click", function () { TD.tab = "msg"; renderTDash(); });
 }
 function tStats(p) {
