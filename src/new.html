@@ -2584,6 +2584,24 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+/* LMTCSS-BEGIN */
+.lmtlist { list-style: none; padding: 0; margin: 10px 0 0; }
+.lmtlv { font-weight: 800; color: var(--brand, #4338ca); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #e5e1f7; }
+.lmtrow { border: 1.5px solid #e6e3f3; border-radius: 14px; margin: 6px 0; background: #fff; }
+.lmtrow.open { border-color: #a5b4fc; box-shadow: 0 4px 14px rgba(67,56,202,.10); }
+.lmthead { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; padding: 10px 14px; font: inherit; text-align: start; cursor: pointer; min-height: 54px; }
+.lmtn { width: 30px; height: 30px; border-radius: 50%; background: #eef2ff; display: grid; place-items: center; font-weight: 800; flex: none; }
+.lmtt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.lmtgo { color: var(--brand, #4338ca); font-weight: 700; white-space: nowrap; }
+.lmtbody { padding: 0 16px 14px; }
+.lmtitems { margin: 4px 0 10px; padding-inline-start: 22px; }
+.lmtstu { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 8px 0; }
+.lmtchk { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; background: #f8f7fd; min-height: 40px; }
+.lmtchk input { width: 20px; height: 20px; }
+.lmtpick .row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.lmtdue { max-width: 220px; margin: 0; }
+.lmtmsg { background: #ecfdf5; border: 1.5px solid #a7f3d0; color: #065f46; border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+/* LMTCSS-END */
 /* THINKCSS-BEGIN */
 .thbox { margin: 18px 0 6px; padding: 14px 16px; border-radius: 16px; background: #f0fdf4; border: 2px solid #bbf7d0; }
 .thbox h2 { margin: 0 0 4px; font-size: 1.25rem; }
@@ -5189,7 +5207,7 @@ function wNbFinish() {
     }
     Promise.all(jobs).then(function () {
       var p = cur(); p.writes = p.writes || [];
-      p.writes.push({
+      taskHook("write"); p.writes.push({
         t: res.t, sid: res.sid, ti: res.title, m: res.mode, nb: WN.board ? 2 : 1, n: res.srcN, w: res.typN, ms: res.ms,
         acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
         rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
@@ -9002,6 +9020,8 @@ G5INIT.errs = function () {
 /* ---------- 2. home tasks ---------- */
 var TASKK = { game: "משחק", read: "סיפור בספרייה", ws: "דף עבודה", errs: "מחברת הטעויות", place: "מבדק מיפוי", trace: "כתיבת אותיות" };
 function taskTitle(t) {
+  var tp = t.lm && typeof lmtTopic === "function" ? lmtTopic(t.lm) : null;
+  if (tp) { var o = t.lm; delete t.lm; var b0 = taskTitle(t); t.lm = o; return b0 + " · נושא: " + tp.n; }
   if (t.k === "game") return GAMES[t.ref] ? "משחק: " + GAMES[t.ref].n : "משחק";
   if (t.k === "ws") return "דף עבודה: " + ((WSC[t.ref] || {}).n || "");
   if (t.k === "read") return "לקרוא סיפור בספרייה ולענות על השאלות";
@@ -9054,6 +9074,7 @@ function taskOpen(t) {
   if (t.k === "game" || t.k === "errs" || t.k === "place" || t.k === "trace") { gmOpen(t.k === "game" ? t.ref : t.k); return; }
   if (t.k === "ws") { if (WSC[t.ref]) wsOpen(t.ref); else go("worksheets"); return; }
   if (t.k === "read") { startStory(taskStory(p).id); return; }
+  if (t.k === "write") { SEC = "write"; go("wpick"); return; }
   go("library");
 }
 function taskStripHTML() {
@@ -10556,7 +10577,7 @@ function renderWiz() {
   if ($("wizsay")) $("wizsay").addEventListener("click", function () { gmRead(z.text); });
   if ($("wizsend")) $("wizsend").addEventListener("click", function () {
     var A3 = wizAuto(z); p.writes = p.writes || [];
-    p.writes.push({ t: Date.now(), sid: null, ti: "כותבים בשלבים: " + wizTopic(z), m: "free", nb: 0, n: A3.words, w: null, ms: Math.max(1000, Date.now() - (z.t0 || Date.now())), acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: String(z.text).slice(0, 4000),
+    taskHook("write"); p.writes.push({ t: Date.now(), sid: null, ti: "כותבים בשלבים: " + wizTopic(z), m: "free", nb: 0, n: A3.words, w: null, ms: Math.max(1000, Date.now() - (z.t0 || Date.now())), acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: String(z.text).slice(0, 4000),
       wiz: { topic: wizTopic(z), plan: z.plan, goals: z.goals, chk: z.chk, auto: { words: A3.words, sents: A3.sents, s5: A3.s5, conn: A3.conn, feel: A3.feel, dot: A3.dot } } });
     if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
     z.st = 5; persist(curId); snd("good"); try { confetti(18); } catch (e) {} renderWiz();
@@ -12705,6 +12726,76 @@ document.addEventListener("click", function (e) {
   else { V.lmk = b.getAttribute("data-lmopen") || b.getAttribute("data-lmgoto"); snd("tick"); go("lmap"); }
 });
 /* ===== LMAP-END ===== */
+/* ===== LMT-BEGIN: learning map in the teacher dashboard — every topic in order; the teacher sends a whole topic
+   (its games, worksheets and reading/writing practice) to learners' "המשימות שלי", by each learner's ladder ===== */
+TASKK.write = "כתיבה מתוך קטע";
+var LMT = { k: "r", open: null, sel: {}, due: "", msg: "" };
+function lmtItems(t) {
+  var out = [];
+  lmGames(t).forEach(function (g) { out.push({ k: "game", ref: g, n: "משחק: " + GAMES[g].n }); });
+  (t.ws || []).forEach(function (c) { if (WSC[c]) out.push({ k: "ws", ref: c, n: "דף עבודה: " + WSC[c].n }); });
+  if (t.lf) out.push({ k: "trace", n: "כתיבת אותיות" });
+  if (t.rd) out.push({ k: "read", n: "קריאת סיפור ברמה של התלמיד" });
+  if (t.wr) out.push({ k: "write", n: "כתיבה מתוך קטע" });
+  return out;
+}
+function lmtLearners(k) { return Object.keys(P).filter(function (id) { return !(FOREIGN && FOREIGN[id]) && secHas(P[id], k === "w" ? "write" : "read"); }).sort(function (a, b) { return String(P[a].name).localeCompare(String(P[b].name), "he"); }); }
+function lmtSend(k, t, ids, due) {
+  var items = lmtItems(t), now = Date.now(), n = 0;
+  ids.forEach(function (id) {
+    var p = P[id]; if (!p) return; planNorm(p); var add = 0;
+    items.forEach(function (it) {
+      if (p.tasks.some(function (x) { return !x.done && x.k === it.k && (x.ref || "") === (it.ref || ""); })) return;
+      var task = { id: uid() + Math.random().toString(36).slice(2, 6), k: it.k, t: now, due: due || now + 7 * PD, lm: t.id }; if (it.ref) task.ref = it.ref;
+      p.tasks.push(task); add++;
+    });
+    if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200);
+    if (add) { persist(id); n++; }
+  });
+  return n;
+}
+function lmtTopic(id) { var r = null; ["r", "w"].forEach(function (k) { LMAP[k].t.forEach(function (t) { if (t.id === id) r = t; }); }); return r; }
+function tLmap() {
+  var host = $("admbody"); if (!host) return;
+  var k = LMT.k, L = LMAP[k], ids = lmtLearners(k), lastL = -1;
+  var h = '<section class="card lmtcard"><h2>מפת הלמידה</h2><p class="small">כל הנושאים לפי הסדר, מרמה 1 עד 5. לוחצים על נושא, בוחרים תלמידים ושולחים. כל החומר של הנושא (משחקים, תרגילים ודף עבודה) נכנס ל״המשימות שלי״ של התלמיד, ונפתח ברמה שלו.</p>' +
+    '<div class="lmtabs" role="tablist">' + ["r", "w"].map(function (x) { return '<button role="tab" class="chip" data-lmtk="' + x + '" aria-selected="' + (x === k) + '" aria-pressed="' + (x === k) + '">' + LMAP[x].n + ' (' + lmtLearners(x).length + ' תלמידים)</button>'; }).join("") + '</div>' +
+    (LMT.msg ? '<p class="lmtmsg" role="status">' + esc(LMT.msg) + '</p>' : '') + '<ol class="lmtlist">';
+  lmSorted(k).forEach(function (x, n) {
+    var t = x.t, lv = lmLv(t), items = lmtItems(t), open = LMT.open === t.id;
+    if (lv !== lastL) { lastL = lv; h += '<li class="lmtlv">רמה ' + lv + ': ' + esc(LEVELS[lv - 1].name) + '</li>'; }
+    var doneN = ids.filter(function (id) { return lmEval(P[id], t).st === "done"; }).length;
+    h += '<li class="lmtrow' + (open ? " open" : "") + '"><button class="lmthead" data-lmto="' + t.id + '" aria-expanded="' + open + '"><span class="lmtn">' + (n + 1) + '</span><span class="lmtt"><b>' + esc(t.n) + '</b><span class="small">' + esc(L.st[t.s]) + ' · ' + items.length + ' פריטים' + (ids.length ? ' · נלמד אצל ' + doneN + ' מתוך ' + ids.length : '') + '</span></span><span class="lmtgo">' + (open ? "סגירה" : "לשליחה") + '</span></button>';
+    if (open) {
+      h += '<div class="lmtbody"><p>' + esc(t.d) + '</p><p class="small"><b>מה נשלח:</b></p><ul class="lmtitems">' + items.map(function (it) { return '<li>' + esc(it.n) + '</li>'; }).join("") + '</ul>';
+      if (!ids.length) h += '<p class="small">אין תלמידים ב' + (k === "w" ? "סולם הכתיבה" : "סולם הקריאה") + '. אפשר לשנות מסלול בכרטיס התלמיד.</p>';
+      else {
+        h += '<div class="lmtpick"><div class="row"><b>למי לשלוח?</b><button class="linkbtn" data-lmtall="1">כולם</button><button class="linkbtn" data-lmtnone="1">אף אחד</button></div><div class="lmtstu">' +
+          ids.map(function (id) { var e = lmEval(P[id], t), has = (P[id].tasks || []).some(function (x) { return !x.done && x.lm === t.id; }); return '<label class="lmtchk"><input type="checkbox" data-lmts="' + esc(id) + '"' + (LMT.sel[id] ? " checked" : "") + '> ' + esc(P[id].name) + ' <span class="lmst lmst-' + e.st + '">' + ({ done: "נלמד", prog: "בתהליך", none: "עוד לא" })[e.st] + '</span>' + (has ? ' <span class="small">· כבר במשימות</span>' : '') + '</label>'; }).join("") + '</div>' +
+          '<div class="row"><label class="field lmtdue"><span>עד תאריך (לא חובה)</span><input type="date" id="lmtdue" value="' + esc(LMT.due) + '"></label><button class="btn primary" data-lmtsend="' + t.id + '">שליחה למשימות</button></div></div>';
+      }
+      h += '</div>';
+    }
+    h += '</li>';
+  });
+  host.innerHTML = h + '</ol></section>';
+  each("[data-lmtk]", function (b) { b.addEventListener("click", function () { LMT.k = b.getAttribute("data-lmtk"); LMT.open = null; LMT.msg = ""; tLmap(); }); });
+  each("[data-lmto]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-lmto"); LMT.open = LMT.open === id ? null : id; LMT.msg = ""; tLmap(); var r = document.querySelector(".lmtrow.open"); if (r) try { r.scrollIntoView({ block: "nearest" }); } catch (e) {} }); });
+  each("[data-lmts]", function (c) { c.addEventListener("change", function () { LMT.sel[c.getAttribute("data-lmts")] = c.checked; }); });
+  each("[data-lmtall]", function (b) { b.addEventListener("click", function () { ids.forEach(function (id) { LMT.sel[id] = true; }); tLmap(); }); });
+  each("[data-lmtnone]", function (b) { b.addEventListener("click", function () { LMT.sel = {}; tLmap(); }); });
+  if ($("lmtdue")) $("lmtdue").addEventListener("change", function () { LMT.due = this.value; });
+  each("[data-lmtsend]", function (b) { b.addEventListener("click", function () {
+    var t = lmtTopic(b.getAttribute("data-lmtsend")), sel = ids.filter(function (id) { return LMT.sel[id]; });
+    if (!sel.length) { LMT.msg = "בוחרים לפחות תלמיד אחד."; tLmap(); return; }
+    var n = lmtSend(k, t, sel, ymdOut(LMT.due) || null);
+    LMT.msg = n ? "הנושא \"" + t.n + "\" נשלח ל־" + n + " תלמידים. החומר מחכה להם ב״המשימות שלי״." : "לא נוסף כלום: החומר של הנושא כבר מחכה במשימות של התלמידים שנבחרו.";
+    LMT.sel = {}; LMT.open = null; snd("good"); tLmap();
+  }); });
+}
+window.TDX = window.TDX || [];
+window.TDX.push({ id: "lmt", n: "🗺️ מפת למידה", at: 2, show: function () { return true; }, fn: tLmap });
+/* ===== LMT-END ===== */
 /* ===== LFORM-BEGIN: דף מעקב עיצוב אותיות (manual letter-formation tracking) ===== */
 /* letters grouped by movement, easy first; the house/roof/cellar model: inside the line, rising above it, going below it */
 var LFG = {
@@ -18145,7 +18236,7 @@ function wNbManual() {
   try { clearInterval(WN.ft); WN.ft = null; wCamStop(); } catch (e) {}
   var p = cur(); if (!p) return; p.writes = p.writes || [];
   var ms = Math.max(1000, Date.now() - W.t0 - (T.hid - W.hid0)), seg = W.mode !== "free" ? (W.seg || []).join(" ") : "";
-  p.writes.push({ t: Date.now(), sid: W.sid, ti: W.title, m: W.mode, nb: 1, n: seg ? wWords(seg).length : 0, w: null, ms: ms, acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: seg.slice(0, 2000) });
+  taskHook("write"); p.writes.push({ t: Date.now(), sid: W.sid, ti: W.title, m: W.mode, nb: 1, n: seg ? wWords(seg).length : 0, w: null, ms: ms, acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: seg.slice(0, 2000) });
   if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
   persist(curId);
   WN.frames = []; WN.pages.forEach(function (x) { try { URL.revokeObjectURL(x.u); } catch (e) {} }); WN.pages = []; WN.board = null;
