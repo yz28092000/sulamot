@@ -7119,11 +7119,9 @@ var STEPS = [
 ];
 /* rotating home-screen messages written by the admin */
 /* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
-   To announce something new: add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
+   Only new exercises or games are announced (not other changes): add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
 var WNEW = [
-  { at: "2026-12-14T23:40:00+02:00", t: "חדש במסך הראשי: הודעה על כל מה שנוסף לאתר, למשך יום אחד." },
-  { at: "2026-12-14T13:32:00+02:00", t: "משחק חדש: שדה הקרב. יורים במילים עם שגיאת כתיב, ובכל שלב כלי אחר: חייל, ג׳יפ, טנק, מטוס קרב ומסוק." },
-  { at: "2026-12-14T12:52:00+02:00", t: "המסך הראשי עודכן: כל החידושים והמספרים המעודכנים של סיפורים, משחקים ודפי עבודה." }
+  { at: "2026-12-14T13:32:00+02:00", t: "משחק חדש: שדה הקרב. יורים במילים עם שגיאת כתיב, ובכל שלב כלי אחר: חייל, ג׳יפ, טנק, מטוס קרב ומסוק." }
 ];
 var WNEWMS = 24 * 3600 * 1000;
 function wnewList() { var now = Date.now(); return WNEW.filter(function (x) { var d = now - Date.parse(x.at); return d >= 0 && d < WNEWMS; }); }
