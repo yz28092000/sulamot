@@ -2579,6 +2579,15 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+.wrevcard { border: 2px solid #f2c230; background: #fffaea; }
+.wrevlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.wrevlist li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid #f0e2b0; } .wrevlist li span { flex: 1; color: var(--muted, #666); }
+.wrevgrid { display: grid; gap: 8px; } .wrevrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.wrevrow > span { font-weight: 700; min-width: 11rem; }
+.wrevc.str[aria-pressed="true"] { background: #dcf8ea; border-color: #0f9d63; color: #0b4d31; } .wrevc.ok[aria-pressed="true"] { background: #eef1f6; border-color: #8a90a0; } .wrevc.work[aria-pressed="true"] { background: #fff1dc; border-color: #e08a1a; color: #7a4300; }
+.wrevnums { gap: 14px; } .wrevnums input { max-width: 8rem; }
+.wrevnotes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; } .wrevnotes li { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); } .wrevnotes p { margin: 4px 0; }
+.wmandone h1 { margin: 6px 0; }
 
 .h2sec { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(255, 255, 255, .22); margin-inline-start: 8px; vertical-align: middle; }
 .h2sec button { border: 0; border-radius: 99px; padding: 6px 14px; font: inherit; font-weight: 700; background: transparent; color: inherit; cursor: pointer; }
@@ -3353,7 +3362,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -3380,6 +3389,7 @@ function render(keepScroll) {
   else if (v === "wsfolder") renderWsf();
   else if (v === "rprobe") renderRProbe();
   else if (v === "wprobe") renderWProbe();
+  else if (v === "wrev") renderWRev();
   else if (v === "wk") renderWk();
   else if (v === "rpt") renderRpt();
   else if (v === "wsprint") renderWSPrint();
@@ -4916,7 +4926,7 @@ function wNbCtl() {
   var acc = WLIM && WLIM.mediaTypes ? WLIM.mediaTypes.join(",") : "image/*";
   return '<section class="card"><h2>כותבים במחברת</h2><p class="small" id="wnbcnt" role="status"></p><div class="wthumbs" id="wnbthumbs"></div>' +
     '<div class="nav-row"><button class="btn" id="wnbshot">צילום הדף מהמצלמה</button><label class="btn" for="wnbfile">העלאת תמונה של הדף</label><input type="file" id="wnbfile" accept="' + esc(acc) + '" multiple class="vh"></div>' +
-    '<div class="nav-row"><button class="btn primary" id="wnbfin">' + IC.save + 'סיום ובדיקה</button></div><p class="small" id="wnote" role="status"></p></section>';
+    '<div class="nav-row"><button class="btn primary" id="wnbfin">' + IC.save + 'סיום ובדיקה</button><button class="btn" id="wnbman">✋ סיימתי, המורה יבדוק</button></div><p class="small">בלי מצלמה ובלי צילום: לוחצים ׳סיימתי׳, והמורה בודק את המחברת ומסמן חוזקות ונקודות לחיזוק.</p><p class="small" id="wnote" role="status"></p></section>';
 }
 function wNbThumbs() {
   var t = $("wnbthumbs"), c = $("wnbcnt"); if (!t || !c) return;
@@ -4942,6 +4952,7 @@ function wNbBind() {
     $("wnbfile").value = "";
   });
   $("wnbfin").addEventListener("click", wNbFinish);
+  if ($("wnbman")) $("wnbman").addEventListener("click", wNbManual);
   clearInterval(WN.ft);
   WN.ft = setInterval(function () {
     if (WN.frames.length >= 8 || !WC.on) return;
@@ -14260,6 +14271,12 @@ function wFreeHTML(r) {
 function renderWSum() {
   var r = W.res;
   if (!r) { go("wpick"); return; }
+  if (r.manual) {
+    $("main").innerHTML = '<section class="card wmandone"><span class="eyebrow">כתיבה במחברת</span><h1>כל הכבוד, סיימת! ✍️</h1><p>סימנת שסיימת לכתוב את <b>' + esc(r.title) + '</b>. המורה יבדוק את המחברת, ואחרי הבדיקה יופיעו כאן החוזקות והנקודות לחיזוק.</p><div class="nav-row"><button class="btn primary" id="wmnext">לתרגיל הבא</button><button class="btn" id="wmhome">למסך הבית</button></div></section>';
+    $("wmnext").addEventListener("click", function () { go("wpick"); });
+    $("wmhome").addEventListener("click", function () { go(ROLE === "student" || STU ? "wpick" : "home"); });
+    return;
+  }
   var okR = r.rules.filter(function (x) { return x.n === 0; }).length;
   var h = '<section class="card doc-head"><span class="eyebrow">דוח כתיבה</span><h1 style="font-size:1.8rem">' + esc(r.title) + '</h1><dl><div><dt>סוג תרגיל</dt><dd>' + WM[r.mode].n + '</dd></div><div><dt>תאריך</dt><dd>' + new Date(r.t).toLocaleDateString("he-IL") + '</dd></div><div><dt>משתמש</dt><dd>' + esc(cur().name) + '</dd></div></dl></section>';
   h += '<section class="card soft"><h2>מה הלך טוב</h2><ul class="plain">' + wPositives(r).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></section>';
@@ -14358,12 +14375,17 @@ function renderWStats() {
     if (tr.length >= 2) { var d = tr[tr.length - 1].acc - tr[0].acc; items.push(d > 3 ? "הדיוק עלה מ־" + tr[0].acc + "% ל־" + tr[tr.length - 1].acc + "%." : (d < -3 ? "הדיוק ירד מ־" + tr[0].acc + "% ל־" + tr[tr.length - 1].acc + "%." : "הדיוק יציב, בסביבות " + tr[tr.length - 1].acc + "%.")); }
     if (ck.length) items.push("בלבולי אותיות נפוצים: " + ck.slice(0, 3).map(function (k) { return k + " (" + cf[k] + ")"; }).join(", ") + ".");
     if (wk.length) items.push("מילים שכדאי לתרגל: " + wk.slice(0, 6).join(", ") + ".");
+    var hwk = {}; list.forEach(function (x) { (x.hw || []).forEach(function (k) { hwk[k] = (hwk[k] || 0) + 1; }); });
+    var hk = Object.keys(hwk).sort(function (a, b) { return hwk[b] - hwk[a]; });
+    if (hk.length) items.push("בכתיבה ביד: " + hk.slice(0, 3).map(function (k) { return (HWL[k] || k) + " (" + hwk[k] + ")"; }).join(", ") + ".");
     if (rk.length) items.push("כללי כתיבה לחיזוק: " + rk.slice(0, 3).map(function (k) { return (WRL[k] || k) + " (" + rc[k] + " תרגילים)"; }).join(", ") + ".");
     if (!items.length) items.push("אין כרגע נקודות לחיזוק. אפשר להמשיך לקטע הבא.");
     h += '<section class="card"><h2>מה כדאי לתרגל</h2><ul class="plain">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></section>';
   }
+  h += wrevStatsHTML(p, list);
   h += gmStatsHTML(p, rng, "write") + wsStatsHTML(p, rng, "write");
   $("main").innerHTML = h;
+  each("[data-wrevgo]", function (b) { b.addEventListener("click", function () { wrevOpen(curId, +b.getAttribute("data-wrevgo")); }); });
   if ($("ggo")) $("ggo").addEventListener("click", function () { go("games"); });
   each("[data-per]", function (b) { b.addEventListener("click", function () { V.period = b.getAttribute("data-per"); render(true); }); });
   bindWStats(p, rng);
@@ -14374,14 +14396,14 @@ function wStatsHTML(p, rng) {
   var list = (p.writes || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to; });
   if (!list.length) return '<section class="card"><h2>התקדמות בכתיבה</h2><p class="small">לא נכתבו קטעים בתקופה הזאת.</p><div class="nav-row"><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button></div></section>';
   var accs = list.filter(function (x) { return x.acc !== null; }).map(function (x) { return x.acc; }), kp = list.filter(function (x) { return x.kpm; }).map(function (x) { return x.kpm; });
-  var okAvg = avg(list.map(function (x) { return (x.rn - x.rl.length) / Math.max(1, x.rn); }));
+  var okAvg = avg(list.filter(function (x) { return x.rn > 0; }).map(function (x) { return (x.rn - x.rl.length) / Math.max(1, x.rn); }));
   var h = '<section class="card"><h2>התקדמות בכתיבה</h2><div class="tiles">' +
     '<div class="tile"><span class="lab">תרגילים</span><b>' + list.length + '</b><span class="sub">בתקופה</span></div>' +
     '<div class="tile"><span class="lab">דיוק בכתיב</span><b>' + (accs.length ? Math.round(avg(accs)) + "%" : "—") + '</b><span class="sub">העתקה והכתבה</span></div>' +
     '<div class="tile"><span class="lab">כללי כתיבה</span><b>' + pct(okAvg) + '</b><span class="sub">נשמרו בממוצע</span></div>' +
     '<div class="tile"><span class="lab">קצב הקלדה</span><b>' + (kp.length ? Math.round(avg(kp)) : "—") + '</b><span class="sub">תווים בדקה</span></div></div>' +
     '<div class="tbl"><table><thead><tr><th>תאריך</th><th>קטע</th><th>סוג</th><th>דיוק</th><th>מילים</th><th>כללים שנשמרו</th></tr></thead><tbody>' +
-    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + (WM[x.m] ? WM[x.m].n : "") + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + '</td><td>' + (x.acc !== null ? x.acc + "%" : "-") + '</td><td>' + x.w + '</td><td>' + (x.rn - x.rl.length) + '/' + x.rn + '</td></tr>'; }).join("") +
+    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + (WM[x.m] ? WM[x.m].n : "") + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
     '</tbody></table></div><div class="nav-row"><button class="btn" id="wsc">' + IC.copy + 'העתקת דוח הכתיבה</button><button class="btn" id="wsh">' + IC.save + 'שמירת דוח הכתיבה</button><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button><span class="small" id="copied" role="status"></span></div></section>';
   return h;
 }
@@ -17212,6 +17234,114 @@ function fsSync(view) {
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { if (!fsEl()) { FS.mine = false; if (FSV[V.view]) FS.off = true; } FS.arm = 0; fsBtn(); }); });
 })();
 /* ===== FS-END ===== */
+/* ===== WREV-BEGIN: notebook writing without a camera — the learner marks "done", the teacher checks it,
+   marks strengths and points to work on, and the result counts in every report and in the plan ===== */
+var WRVL = Object.assign({}, HWL, { content: "תוכן ורעיונות", effort: "השקעה והתמדה" });
+function wNbManual() {
+  if (WN.busy || W.busy) return;
+  try { clearInterval(WN.ft); WN.ft = null; wCamStop(); } catch (e) {}
+  var p = cur(); if (!p) return; p.writes = p.writes || [];
+  var ms = Math.max(1000, Date.now() - W.t0 - (T.hid - W.hid0)), seg = W.mode !== "free" ? (W.seg || []).join(" ") : "";
+  p.writes.push({ t: Date.now(), sid: W.sid, ti: W.title, m: W.mode, nb: 1, n: seg ? wWords(seg).length : 0, w: null, ms: ms, acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: seg.slice(0, 2000) });
+  if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
+  persist(curId);
+  WN.frames = []; WN.pages.forEach(function (x) { try { URL.revokeObjectURL(x.u); } catch (e) {} }); WN.pages = []; WN.board = null;
+  W.res = { manual: true, title: W.title, t: Date.now() };
+  snd("good"); go("wsum");
+}
+function wrevWaiting() {
+  var out = [];
+  Object.keys(P).forEach(function (id) { if (FOREIGN && FOREIGN[id]) return; (P[id].writes || []).forEach(function (w) { if (w.man === "wait") out.push({ id: id, t: w.t, w: w }); }); });
+  return out.sort(function (a, b) { return a.t - b.t; });
+}
+function wrevCardHTML() {
+  var L = wrevWaiting(); if (!L.length) return "";
+  return '<section class="card wrevcard"><h2>✍️ כתיבה במחברת שמחכה לבדיקה <span class="mbadge">' + L.length + '</span></h2><p class="small">התלמידים סימנו שסיימו לכתוב. בודקים את המחברת, מסמנים חוזקות ונקודות לחיזוק, והנתונים נכנסים לדוחות ולתוכנית האישית.</p><ul class="wrevlist">' +
+    L.slice(0, 12).map(function (x) { return '<li><b>' + esc(P[x.id].name) + '</b><span>' + esc(x.w.ti || "") + ' · ' + (WM[x.w.m] ? WM[x.w.m].n : "") + ' · ' + new Date(x.t).toLocaleDateString("he-IL") + '</span><button class="btn sm primary" data-wrevopen="' + esc(x.id) + '" data-wrevt="' + x.t + '">בדיקה</button></li>'; }).join("") + '</ul></section>';
+}
+(function () {
+  var o = tStu;
+  tStu = function () {
+    o.apply(this, arguments);
+    var host = $("admbody"), h = wrevCardHTML(); if (!host || !h) return;
+    var d = document.createElement("div"); d.innerHTML = h; host.insertBefore(d.firstChild, host.firstChild);
+    each("[data-wrevopen]", function (b) { b.addEventListener("click", function () { wrevOpen(b.getAttribute("data-wrevopen"), +b.getAttribute("data-wrevt")); }); });
+  };
+})();
+var WREV = null;
+function wrevOpen(id, t) {
+  var p = P[id], w = p && (p.writes || []).filter(function (x) { return x.t === t; })[0]; if (!w) return;
+  var src = w.seg ? wWords(w.seg) : [];
+  WREV = { id: id, t: t, back: V.view, ops: w.rv && w.rv.ops ? w.rv.ops : src.map(function (s) { return { t: "ok", s: s }; }), lv: Object.assign({}, (w.rv && w.rv.lv) || {}), st: (w.rv && w.rv.st) || "", wk: (w.rv && w.rv.wk) || "", nw: w.rv && w.rv.nw || "", ns: w.rv && w.rv.ns !== undefined ? w.rv.ns : "" };
+  curId = id; go("wrev");
+}
+function wrevRes() {
+  var R0 = WREV, c = { ok: 0, sp: 0, mi: 0 }, ec = [];
+  R0.ops.forEach(function (o) { c[o.t] = (c[o.t] || 0) + 1; if (o.t !== "ok") ec.push(o.s); });
+  var n = R0.ops.length, acc = null, words = null, sp = c.sp, mi = c.mi;
+  if (n) { acc = Math.round(c.ok / n * 100); words = n - mi; }
+  else { var nw = parseInt(R0.nw, 10), ns = parseInt(R0.ns, 10); if (nw > 0) { words = nw; sp = isFinite(ns) ? Math.max(0, Math.min(nw, ns)) : 0; acc = Math.round((nw - sp) / nw * 100); } }
+  return { n: n, acc: acc, words: words, sp: sp, mi: mi, ec: ec };
+}
+function renderWRev() {
+  var R0 = WREV, p = R0 && P[R0.id], w = p && (p.writes || []).filter(function (x) { return x.t === R0.t; })[0];
+  if (!w) { go(TEACH ? "tdash" : "home"); return; }
+  var r = wrevRes(), mk = function (k, v, lab) { return '<button type="button" class="chip wrevc ' + v + '" data-wrk="' + k + '" data-wrv="' + v + '" aria-pressed="' + (R0.lv[k] === v) + '">' + lab + '</button>'; };
+  var h = '<div class="crumb"><button class="btn quiet sm" id="wrevback">‹ חזרה</button></div><section class="card doc-head"><span class="eyebrow">בדיקת מורה · כתיבה במחברת</span><h1 style="font-size:1.7rem">' + esc(p.name) + ': ' + esc(w.ti || "") + '</h1><dl><div><dt>סוג</dt><dd>' + (WM[w.m] ? WM[w.m].n : "") + '</dd></div><div><dt>תאריך</dt><dd>' + new Date(w.t).toLocaleDateString("he-IL") + '</dd></div><div><dt>זמן כתיבה</dt><dd>' + fmt(w.ms || 0) + '</dd></div></dl></section>';
+  if (R0.ops.length) h += '<section class="card"><h2>1. הכתיב, מילה אחרי מילה</h2><p class="small">משווים למחברת. לוחצים על מילה שנכתבה לא נכון. לחיצה נוספת מסמנת שהמילה חסרה, ולחיצה שלישית מחזירה לנכון.</p><div class="prbtext prbwr" lang="he">' + R0.ops.map(function (o, i) { return '<button type="button" class="prbw ' + o.t + '" data-wro="' + i + '">' + esc(o.s) + '</button>'; }).join(" ") + '</div><p class="small prbkey"><span class="prbw ok">נכון</span> <span class="prbw sp">שגיאת כתיב</span> <span class="prbw mi">חסרה</span></p></section>';
+  else h += '<section class="card"><h2>1. הכתיב</h2><p class="small">בכתיבה חופשית סופרים במחברת:</p><div class="row wrevnums"><label class="field"><span>כמה מילים נכתבו</span><input id="wrnw" type="number" min="0" max="999" inputmode="numeric" value="' + esc(R0.nw) + '"></label><label class="field"><span>כמה מהן עם שגיאת כתיב</span><input id="wrns" type="number" min="0" max="999" inputmode="numeric" value="' + esc(R0.ns) + '"></label></div></section>';
+  h += '<section class="card"><h2>2. כתיבה ביד</h2><p class="small">לכל נושא בוחרים: חוזקה, בסדר, או לחיזוק. אפשר לדלג על נושא.</p><div class="wrevgrid">' + Object.keys(WRVL).map(function (k) { return '<div class="wrevrow"><span>' + WRVL[k] + '</span><div class="row">' + mk(k, "str", "💪 חוזקה") + mk(k, "ok", "בסדר") + mk(k, "work", "🎯 לחיזוק") + '</div></div>'; }).join("") + '</div></section>';
+  h += '<section class="card"><h2>3. במילים שלך</h2><label class="field"><span>חוזקות</span><textarea id="wrst" rows="2" dir="rtl" maxlength="400" placeholder="מה הלך טוב? למשל: אותיות ברורות, כתב מסודר, התמיד עד הסוף">' + esc(R0.st) + '</textarea></label><label class="field"><span>נקודות לחיזוק</span><textarea id="wrwk" rows="2" dir="rtl" maxlength="400" placeholder="על מה כדאי לעבוד? למשל: רווחים בין מילים, ההבדל בין ט ל־ת">' + esc(R0.wk) + '</textarea></label></section>';
+  h += '<section class="card"><div class="apnums prbres"><span><b>' + (r.acc === null ? "—" : r.acc + "%") + '</b>דיוק בכתיב</span><span><b>' + r.sp + '</b>שגיאות כתיב</span><span><b>' + r.mi + '</b>מילים חסרות</span><span><b>' + Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "str"; }).length + '</b>חוזקות</span><span><b>' + Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "work"; }).length + '</b>לחיזוק</span></div>' +
+    '<div class="nav-row"><button class="btn primary" id="wrsave">' + IC.save + 'שמירת הבדיקה ועדכון התוכנית</button></div><p class="small" id="wrnote" role="status"></p></section>';
+  $("main").innerHTML = h;
+  $("wrevback").addEventListener("click", function () { var b = R0.back; WREV = null; go(b === "wrev" ? (TEACH ? "tdash" : "home") : b); });
+  function keep() { if ($("wrst")) R0.st = $("wrst").value; if ($("wrwk")) R0.wk = $("wrwk").value; if ($("wrnw")) R0.nw = $("wrnw").value; if ($("wrns")) R0.ns = $("wrns").value; }
+  each("[data-wro]", function (b) { b.addEventListener("click", function () { keep(); var o = R0.ops[+b.getAttribute("data-wro")]; o.t = o.t === "ok" ? "sp" : (o.t === "sp" ? "mi" : "ok"); var y = window.scrollY; renderWRev(); window.scrollTo(0, y); var nb = document.querySelector('[data-wro="' + b.getAttribute("data-wro") + '"]'); if (nb) nb.focus(); }); });
+  each("[data-wrk]", function (b) { b.addEventListener("click", function () { keep(); var k = b.getAttribute("data-wrk"), v = b.getAttribute("data-wrv"); R0.lv[k] = R0.lv[k] === v ? "" : v; var y = window.scrollY; renderWRev(); window.scrollTo(0, y); }); });
+  ["wrnw", "wrns"].forEach(function (i) { if ($(i)) $(i).addEventListener("change", function () { keep(); var y = window.scrollY; renderWRev(); window.scrollTo(0, y); }); });
+  $("wrsave").addEventListener("click", function () {
+    keep(); var r2 = wrevRes();
+    if (r2.acc === null && !Object.keys(R0.lv).some(function (k) { return R0.lv[k]; }) && !R0.st.trim() && !R0.wk.trim()) { $("wrnote").textContent = "כדי לשמור, ממלאים לפחות דבר אחד: כתיב, נושא בכתיבה ביד, או חוזקות ונקודות לחיזוק."; return; }
+    var hwk = Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "work"; }), hs = Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "str"; });
+    var first = w.man === "wait";
+    Object.assign(w, { man: "done", acc: r2.acc, sp: r2.sp, mi: r2.mi, w: r2.words, ec: r2.ec.slice(0, 6), hw: hwk.filter(function (k) { return HWL[k]; }), hs: hs, ts: R0.st.trim().slice(0, 400), tw: R0.wk.trim().slice(0, 400), by: TEACH ? TEACH.n : "", rt: Date.now(),
+      rv: { ops: R0.ops, lv: R0.lv, st: R0.st, wk: R0.wk, nw: R0.nw, ns: R0.ns } });
+    if (first) r2.ec.forEach(function (x) { try { var keepId = curId; curId = R0.id; errLog(x, false); curId = keepId; } catch (e) {} });
+    persist(R0.id); try { apRun(R0.id); } catch (e) {}
+    var back = R0.back; WREV = null; snd("good");
+    if (typeof PL === "object" && PL) PL.msg = "הבדיקה של " + p.name + " נשמרה" + (r2.acc !== null ? ": דיוק " + r2.acc + "%" : "") + ". התוכנית עודכנה.";
+    go(back && back !== "wrev" ? back : (TEACH ? "tdash" : "home"));
+  });
+}
+/* the teacher's notes in the writing report */
+function wrevStatsHTML(p, list) {
+  var wait = list.filter(function (x) { return x.man === "wait"; }), done = list.filter(function (x) { return x.man === "done"; });
+  if (!wait.length && !done.length) return "";
+  var can = !!(TEACH || ROLE === "teacher" || (STU && STU.pv)), cnt = { str: {}, work: {} };
+  done.forEach(function (x) { (x.hs || []).forEach(function (k) { cnt.str[k] = (cnt.str[k] || 0) + 1; }); Object.keys((x.rv && x.rv.lv) || {}).forEach(function (k) { if (x.rv.lv[k] === "work") cnt.work[k] = (cnt.work[k] || 0) + 1; }); });
+  var top = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, 4).map(function (k) { return WRVL[k] + (o[k] > 1 ? " (" + o[k] + ")" : ""); }).join(", "); };
+  var h = '<section class="card wrevrep"><h2>מה המורה כתב</h2>';
+  if (wait.length) h += '<p class="small">' + (wait.length === 1 ? "תרגיל אחד במחברת מחכה" : wait.length + " תרגילים במחברת מחכים") + ' לבדיקת המורה.</p>' + (can ? '<div class="nav-row">' + wait.map(function (x) { return '<button class="btn sm primary" data-wrevgo="' + x.t + '">בדיקה: ' + esc(x.ti || "") + '</button>'; }).join("") + '</div>' : "");
+  if (done.length) {
+    if (Object.keys(cnt.str).length) h += '<p><b>💪 חוזקות:</b> ' + esc(top(cnt.str)) + '</p>';
+    if (Object.keys(cnt.work).length) h += '<p><b>🎯 לחיזוק:</b> ' + esc(top(cnt.work)) + '</p>';
+    h += '<ul class="wrevnotes">' + done.slice().reverse().slice(0, 6).map(function (x) { return '<li><span class="small">' + new Date(x.rt || x.t).toLocaleDateString("he-IL") + ' · ' + esc(x.ti || "") + (x.acc !== null && x.acc !== undefined ? ' · דיוק ' + x.acc + '%' : "") + '</span>' + (x.ts ? '<p>💪 ' + esc(x.ts) + '</p>' : "") + (x.tw ? '<p>🎯 ' + esc(x.tw) + '</p>' : "") + (can ? '<button class="btn sm quiet" data-wrevgo="' + x.t + '">עריכת הבדיקה</button>' : "") + '</li>'; }).join("") + '</ul>';
+  }
+  return h + '</section>';
+}
+/* the learner sees the teacher's last notes on the writing screen */
+(function () {
+  var o = h2HTML;
+  h2HTML = function (p, w) {
+    var h = o.apply(this, arguments);
+    if (!w || !p) return h;
+    var d = (p.writes || []).filter(function (x) { return x.man === "done" && (x.ts || x.tw || (x.hs || []).length) && Date.now() - (x.rt || x.t) < 21 * 864e5; }).pop(), wait = (p.writes || []).filter(function (x) { return x.man === "wait"; }).length;
+    if (!d && !wait) return h;
+    return h + '<section class="card wrevme"><h2>' + (d ? "✍️ מה המורה כתב לך" : "✍️ המחברת אצל המורה") + '</h2>' + (d ? '<p class="small">' + esc(d.ti || "") + ' · ' + new Date(d.rt || d.t).toLocaleDateString("he-IL") + (d.acc !== null && d.acc !== undefined ? ' · דיוק ' + d.acc + '%' : "") + '</p>' + ((d.hs || []).length ? '<p><b>💪 חוזקות:</b> ' + esc(d.hs.map(function (k) { return WRVL[k] || k; }).join(", ")) + '</p>' : "") + (d.ts ? '<p>💪 ' + esc(d.ts) + '</p>' : "") + ((d.hw || []).length ? '<p><b>🎯 לחיזוק:</b> ' + esc(d.hw.map(function (k) { return WRVL[k] || k; }).join(", ")) + '</p>' : "") + (d.tw ? '<p>🎯 ' + esc(d.tw) + '</p>' : "") : "") + (wait ? '<p class="small">' + (wait === 1 ? "תרגיל אחד מחכה" : wait + " תרגילים מחכים") + ' לבדיקת המורה.</p>' : "") + '</section>';
+  };
+})();
+/* ===== WREV-END ===== */
 /* ===== STUDIO-BEGIN: the film studio — build a film scene by scene from a library story =====
    Characters are drawn here (men and boys only, in Haredi dress, many trades); animals, objects and food are emoji;
    backgrounds, buildings and shops are drawn with the scene helpers. Projects are saved on the learner (p.mvs). */
