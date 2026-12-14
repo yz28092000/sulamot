@@ -2579,6 +2579,10 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+.ssbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; padding: 8px 10px; margin: 6px 0; border-radius: 14px; background: #123d1f; min-height: 46px; }
+.ssw { min-width: 3.2em; padding: 4px 10px; border-radius: 10px; border: 2px dashed rgba(255,255,255,.35); color: #fff; font-family: var(--font-head); font-size: 1.15rem; text-align: center; }
+.ssw.on { border-style: solid; border-color: #0f9d63; background: #0f9d63; animation: erpop .4s; } .ssw.now { border-color: #ffe066; box-shadow: 0 0 0 3px rgba(255,224,102,.35); }
+.ssend { color: #fff; font-size: 1.3rem; font-weight: 800; }
 .wrevcard { border: 2px solid #f2c230; background: #fffaea; }
 .wrevlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .wrevlist li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: #fff; border: 1px solid #f0e2b0; } .wrevlist li span { flex: 1; color: var(--muted, #666); }
@@ -9759,6 +9763,178 @@ GART.soccer = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><
   '<g><rect x="134" y="50" width="26" height="22" rx="7" fill="#1d5fc0"/><circle cx="147" cy="46" r="7" fill="#f2c9a0"/><rect x="215" y="124" width="26" height="22" rx="7" fill="#1d5fc0"/><circle cx="228" cy="120" r="7" fill="#f2c9a0"/></g>' +
   '<circle cx="60" cy="74" r="9" fill="#fff" stroke="#222" stroke-width="1.5"/><path d="M60 70l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="#222"/><path d="M70 72 Q110 40 140 60" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" fill="none" opacity=".8"/></svg>';
 
+/* ===== SSENT-BEGIN: sentence soccer — every player wears a word; pass in the sentence's order to score ===== */
+GAMES.ssent = { dom: "spell", n: "כדורגל המשפטים", d: "על החולצה של כל שחקן כתובה מילה. מוסרים את הכדור לפי סדר המשפט, מהמילה הראשונה עד האחרונה. משפט שלם ונכון הוא גול! מסירה לא נכונה נחטפת, והיריבים מבקיעים.", hello: "מוסרים לפי סדר המשפט, ומבקיעים גול!", how: "", col: "#1f8a3b", lv: 1, act: 1 };
+GLV.ssent = ["משפט קצר", "ארבע מילים", "משפט ארוך", "מילה מיותרת", "משחק הגמר"];
+GLVD.ssent = ["משפטים של 3 מילים.", "משפטים של 4 מילים.", "משפטים של 5–6 מילים.", "5–6 מילים, ואחד השחקנים עם מילה שלא שייכת למשפט.", "6–8 מילים, מילה מיותרת ושעון."];
+GSCHED.ssent = [["קוראים את המילים שעל החולצות.", "מחפשים את המילה הראשונה במשפט, ומוסרים לשחקן שלה.", "ממשיכים למסור לפי הסדר עד סוף המשפט, ומבקיעים גול.", "מסירה לא לפי הסדר נחטפת, והיריבים מבקיעים. אחר כך ממשיכים מאותו מקום."], "5–6 משפטים", "5–8 דקות", 0];
+var SSCF = [{ n: 5, a: 3, b: 3, x: 0, clock: 0 }, { n: 5, a: 4, b: 4, x: 0, clock: 0 }, { n: 6, a: 5, b: 6, x: 0, clock: 0 }, { n: 6, a: 5, b: 6, x: 1, clock: 0 }, { n: 6, a: 6, b: 8, x: 1, clock: 40 }];
+function ssWords(s) { return String(s).replace(/[֑-ׇ]/g, "").replace(/["״׳'()\[\]]/g, "").split(/\s+/).map(function (w) { return w.replace(/[.,!?:;]+$/, ""); }).filter(Boolean); }
+var SSBANK = ["דני אוכל תפוח.", "הכלב רץ מהר.", "אבא קורא ספר.", "הילד שותה מים.", "השמש זורחת בבוקר.", "הציפור שרה יפה.", "יוסי בונה מגדל.", "החתול ישן בשקט.", "משה כותב מכתב.", "הגשם יורד בחוץ.", "התינוק צוחק הרבה.", "סבא מספר סיפור.", "הדג שוחה במים.", "אני אוהב לקרוא.", "הפרח גדל בגינה.", "אנחנו הולכים הביתה.", "המלמד מסביר יפה.", "הרכבת נוסעת מהר.", "דוד מדליק נר.", "הסוס אוכל חציר.", "האופה אופה לחם.", "אהרן משחק בכדור.", "הכבשה נותנת צמר.", "הדבורה עושה דבש.", "הילדים לומדים תורה.",
+  "דני הולך לבית הספר.", "אבא קנה לחם טרי.", "הכלב שלי אוהב עצמות.", "בבוקר אני מתפלל שחרית.", "סבא נתן לי סוכריה.", "השמש שוקעת בערב מוקדם.", "אנחנו אוכלים ארוחת ערב.", "יוסי שתל עץ בגינה.", "הציפורים עפות אל הקן.", "בשבת מדליקים נרות יפים.", "משה עזר לאחיו הקטן.", "הרופא בדק את הילד.", "החתול רודף אחרי העכבר.", "אני לובש מעיל חם.", "בחורף יורד הרבה גשם.", "הדוור הביא מכתב חדש.", "הילדים משחקים בחצר הגדולה.", "אהרן קרא ספר מעניין.", "המלמד סיפר על אברהם.", "ביום שישי מכינים חלות.", "האיכר קוצר את החיטה.", "דני שם את הספר בתיק.", "בערב סבא סיפר לנו סיפור.", "הכבאי כיבה את האש מהר.", "אחרי התפילה הלכנו הביתה יחד."];
+function ssPool(a, b) {
+  var out = [];
+  SSBANK.forEach(function (s) { var w = ssWords(s); if (w.length >= a && w.length <= b) out.push({ s: s, w: w, end: (/[?!]$/.exec(s) || ["."])[0], st: "" }); });
+  var me = (cur() && cur().level) || 1;
+  ST.forEach(function (st) { if ((st.lvl || 1) > me + 1) return; st.s.forEach(function (s) {
+    if (/[–—\-:;]/.test(s)) return;
+    var w = ssWords(s); if (w.length < a || w.length > b) return;
+    if (w.some(function (x) { return !/^[א-ת]+$/.test(x) || x.length > 9; })) return;
+    var seen = {}; if (w.some(function (x) { if (seen[x]) return true; seen[x] = 1; return false; })) return;
+    out.push({ s: s, w: w, end: (/[?!]$/.exec(s.trim()) || ["."])[0], st: st.id });
+  }); });
+  return out;
+}
+ARI.ssent = function () {
+  var cf = SSCF[GM.ex.lv], pool = shuffle(ssPool(cf.a, cf.b)), all = ssPool(2, 9), items = [];
+  if (pool.length < cf.n) pool = pool.concat(shuffle(ssPool(Math.max(3, cf.a - 1), cf.b + 1)));
+  var used = {};
+  for (var i = 0; i < pool.length && items.length < cf.n; i++) {
+    if (used[pool[i].s]) continue; used[pool[i].s] = 1;
+    var it = { s: pool[i].s, w: pool[i].w, end: pool[i].end, x: null };
+    if (cf.x) { var tr = 0, d; do { var o = all[Math.floor(Math.random() * all.length)]; d = o.w[Math.floor(Math.random() * o.w.length)]; } while ((it.w.indexOf(d) >= 0 || d.length < 2) && tr++ < 50); it.x = d; }
+    items.push(it);
+  }
+  GM.ex.cf = cf; GM.ex.us = 0; GM.ex.them = 0; GM.items = items; GM.n = items.length;
+};
+ARR.ssent = function () {
+  var it = GM.items[GM.i];
+  $("main").innerHTML = gmFrame('<div class="cgtask soctask sstask"><span class="arqtag">משפט ' + (GM.i + 1) + ' מתוך ' + GM.n + '</span><span>מוסרים לפי <b>סדר המשפט</b>: מהמילה הראשונה ועד האחרונה.</span><span class="socsb" id="socsb"></span></div><div class="ssbar" id="ssbar" aria-live="polite"></div>' + cgHTML() + '<div id="arfb"></div>');
+  gmBind(); ssRun(it); socCrowd(true); if (GM.i === 0) setTimeout(function () { socWhistle("start"); }, 250);
+};
+function ssRun(it) {
+  var G = cgInit(0.62, 340, 600), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, alive = function () { return false; };
+  var t = 0, lock = false, parts = [], floats = [], shake = 0, banner = null, clock = cf.clock && tpOn() ? cf.clock : 0, left = clock;
+  var top = 26, bot = H - 26, mid = (top + bot) / 2, gL = 18, gR = W - 18, gh = Math.min(140, (bot - top) * 0.42), PR = Math.max(15, Math.min(22, W / 36));
+  var words = it.w.map(function (w, i) { return { s: w, k: i }; }); if (it.x) words.push({ s: it.x, k: -1 });
+  words = shuffle(words);
+  /* spread the players over the field, away from the goals */
+  var cols = words.length > 6 ? 4 : 3, rows = Math.ceil(words.length / cols), cells = [];
+  for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++) cells.push([q, r]);
+  cells = shuffle(cells).slice(0, words.length);
+  var mates = words.map(function (o, i) {
+    var cx = W * (0.2 + 0.58 * (cells[i][0] + 0.5) / cols) + (cells[i][1] % 2 ? W * 0.04 : -W * 0.02), cy = top + (bot - top) * (cells[i][1] + 0.5) / rows;
+    return { o: o, bx: cx, by: cy, x: cx, y: cy, ph: i * 1.7, st: "", n: i + 1 };
+  });
+  var carrier = { x: W * 0.9, y: mid, num: 10 }, at = carrier, next = 0, miss = 0, done = [];
+  var foes = mates.slice(0, Math.min(4, mates.length)).map(function (m, i) { return { x: m.x + (i % 2 ? 30 : -30), y: m.y + 26, bx: m.x + (i % 2 ? 30 : -30), by: m.y + 26, ph: i * 2.1 }; });
+  var keeper = { x: gL + 22, y: mid, ty: mid }, myKeeper = { x: gR - 22, y: mid, ty: mid };
+  var ball = { x: carrier.x - PR - 6, y: carrier.y + PR * 0.6, anim: null, spin: 0 };
+  function sb() { var e = $("socsb"); if (e) e.innerHTML = '<b>אנחנו ' + GM.ex.us + '</b> : ' + GM.ex.them + ' יריבים'; }
+  function bar() { var e = $("ssbar"); if (!e) return; e.innerHTML = it.w.map(function (w, i) { return '<span class="ssw' + (i < next ? " on" : (i === next && !lock ? " now" : "")) + '">' + (i < next ? esc(w) : "&nbsp;") + '</span>'; }).join("") + '<span class="ssend">' + esc(it.end) + '</span>'; }
+  sb(); bar();
+  var L = cgLayer(G), b = L.c, i;
+  for (i = 0; i < 10; i++) { b.fillStyle = i % 2 ? "#2f9a47" : "#35a54e"; b.fillRect(W * i / 10, 0, W / 10 + 1, H); }
+  b.strokeStyle = "rgba(255,255,255,.85)"; b.lineWidth = 3; b.strokeRect(10, top - 10, W - 20, bot - top + 20);
+  b.beginPath(); b.moveTo(W / 2, top - 10); b.lineTo(W / 2, bot + 10); b.stroke(); b.beginPath(); b.arc(W / 2, mid, Math.min(60, H * 0.16), 0, 7); b.stroke();
+  [[10, 1], [W - 10, -1]].forEach(function (s) { b.strokeRect(s[1] > 0 ? s[0] : s[0] - W * 0.13, mid - gh * 1.1, W * 0.13, gh * 2.2); });
+  function goal(x, dir, col) { c.save(); c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(dir > 0 ? x - 14 : x, mid - gh / 2, 14, gh); c.strokeStyle = col; c.lineWidth = 6; c.beginPath(); c.moveTo(x, mid - gh / 2); c.lineTo(x, mid + gh / 2); c.stroke(); c.restore(); }
+  function player(x, y, col, num, alpha) {
+    c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
+    c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(x, y + PR * 1.05, PR * 0.9, PR * 0.3, 0, 0, 7); c.fill();
+    c.fillStyle = col; rr(c, x - PR * 0.85, y - PR * 0.55, PR * 1.7, PR * 1.5, PR * 0.45); c.fill();
+    c.fillStyle = "#f2c9a0"; c.beginPath(); c.arc(x, y - PR * 0.95, PR * 0.48, 0, 7); c.fill();
+    c.fillStyle = "#3b2a1e"; c.beginPath(); c.arc(x, y - PR * 1.08, PR * 0.48, Math.PI, 0); c.fill();
+    if (num) cgText(c, String(num), x, y + PR * 0.2, Math.round(PR * 0.75), "#fff");
+    c.restore();
+  }
+  function mate(m) {
+    var fs = Math.max(15, Math.min(22, W / 34)); c.font = "bold " + fs + "px " + CGF;
+    var sw = Math.max(PR * 2, c.measureText(m.o.s).width + 20), sh = fs * 2, x = m.x, y = m.y;
+    var col = m.st === "no" ? "#8a95a8" : (m.st === "got" ? "#0f9d63" : "#1d5fc0"), glow = m.st === "show" ? "#ffe066" : (m === at && m !== carrier ? "#7dffb0" : null);
+    c.save();
+    c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(x, y + sh * 0.62, sw * 0.5, PR * 0.32, 0, 0, 7); c.fill();
+    c.fillStyle = "#f2c9a0"; c.beginPath(); c.arc(x, y - sh * 0.5 - PR * 0.42, PR * 0.5, 0, 7); c.fill();
+    c.fillStyle = "#3b2a1e"; c.beginPath(); c.arc(x, y - sh * 0.5 - PR * 0.55, PR * 0.5, Math.PI, 0); c.fill();
+    if (glow) { c.shadowColor = glow; c.shadowBlur = 22 + 6 * Math.sin(t * 6); }
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x - sw / 2 + 10, y - sh / 2); c.lineTo(x + sw / 2 - 10, y - sh / 2); c.lineTo(x + sw / 2 + 8, y - sh / 2 + 10); c.lineTo(x + sw / 2, y - sh / 2 + 18);
+    c.lineTo(x + sw / 2 - 4, y + sh / 2); c.lineTo(x - sw / 2 + 4, y + sh / 2); c.lineTo(x - sw / 2, y - sh / 2 + 18); c.lineTo(x - sw / 2 - 8, y - sh / 2 + 10); c.closePath(); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = m.st === "no" ? "#d64545" : "#fff"; c.lineWidth = m.st === "no" ? 3 : 2; c.stroke();
+    c.fillStyle = "#fff"; c.font = "bold " + fs + "px " + CGF; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(m.o.s, x, y + 2);
+    c.restore();
+    if (m.st !== "got") cgText(c, String(m.n), x - sw / 2 - 2, y - sh / 2 - 2, 13, "#fff", "rgba(0,0,0,.6)");
+    m.hw = sw / 2; m.hh = sh / 2 + PR;
+  }
+  function drawBall() {
+    c.save(); c.translate(ball.x, ball.y); var r = Math.max(8, PR * 0.42);
+    c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(2, r * 0.9 + (ball.h || 0), r, r * 0.35, 0, 0, 7); c.fill();
+    c.translate(0, -(ball.h || 0)); c.rotate(ball.spin);
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = "#222"; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = "#222"; c.beginPath(); for (var k = 0; k < 5; k++) { var a = k / 5 * Math.PI * 2 - Math.PI / 2; c[k ? "lineTo" : "moveTo"](Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42); } c.fill();
+    c.restore();
+  }
+  function fly(x1, y1, dur, arc, then) { ball.anim = { x0: ball.x, y0: ball.y, x1: x1, y1: y1, p: 0, d: dur, arc: arc, then: then }; socKick(); }
+  function pick(m) {
+    if (lock || GM.paused || !m || m.st === "got") return;
+    if (m.o.k === next) {
+      lock = true;
+      fly(m.x - PR, m.y + PR * 0.5, 0.45, 24, function () {
+        m.st = "got"; at = m; next++; done.push(m.o.s); floats.push({ x: m.x, y: m.y - PR * 3, t: "מסירה!", c: "#fff7a8", l: 1 }); lock = false; bar();
+        if (next >= it.w.length) { lock = true; bar(); setTimeout(function () { if (!alive()) return; keeper.ty = mid + (Math.random() < 0.5 ? -1 : 1) * gh * 0.45; fly(gL + 4, mid + (keeper.ty > mid ? -1 : 1) * gh * 0.25, 0.55, 22, function () { scored(); }); }, 250); }
+      });
+    } else {
+      lock = true; miss++;
+      var f = foes[Math.floor(Math.random() * foes.length)], ix = (ball.x + m.x) / 2, iy = (ball.y + m.y) / 2; f.tx = ix; f.ty = iy;
+      fly(ix, iy, 0.4, 18, function () {
+        var right = mates.filter(function (x) { return x.o.k === next; })[0]; if (right) right.st = "show";
+        if (m.o.k < 0) m.st = "no";
+        floats.push({ x: ix, y: iy - 30, t: "נחטף!", c: "#ffd6cf", l: 1.1 });
+        setTimeout(function () { if (!alive()) return; myKeeper.ty = mid + gh * 0.45; fly(gR - 4, mid - gh * 0.2, 0.6, 24, function () { against(m, right); }); }, 300);
+      });
+    }
+  }
+  function against(m, right) {
+    shake = calmOn() ? 0 : 0.3; cgBurst(parts, ball.x, ball.y, ["#ff8a80", "#fff"], 18, 140);
+    GM.ex.them++; banner = { t: "גול ליריבים", c: "#ff8a80", l: 1.4 }; socRoar(false); socGoalCall(false); setTimeout(function () { socWhistle("short"); }, 800); sb();
+    gmSayNow(m.o.k < 0 ? "׳" + m.o.s + "׳ לא שייכת למשפט." : "עוד לא. המילה הבאה במשפט היא ׳" + (right ? right.o.s : "") + "׳.", "sad");
+    setTimeout(function () { if (!alive()) return; mates.forEach(function (x) { if (x.st === "show") x.st = ""; }); ball.anim = null; ball.x = at.x - PR; ball.y = at.y + PR * 0.5; ball.h = 0; lock = false; bar(); }, 1300);
+  }
+  function scored() {
+    shake = calmOn() ? 0 : 0.3; cgBurst(parts, ball.x, ball.y, ["#ffd23f", "#fff", "#4dd0ff", "#7dffb0"], 40, 240);
+    var sc = miss === 0 ? 1 : (miss === 1 ? 0.5 : 0);
+    GM.ex.us++; banner = { t: "גוֹל!", c: "#ffd23f", l: 1.6 }; GM.ex.sc = sc; gmCredit(sc); if (!calmOn()) confetti(22);
+    socRoar(true); socGoalCall(true); if (GM.i + 1 >= GM.n) setTimeout(function () { socWhistle("end"); }, 2200);
+    sb(); gmHudUpdate(); gmSayNow("גול! " + it.w.join(" ") + it.end, "cheer");
+    arFeedback(miss === 0, (miss === 0 ? "משפט שלם ומדויק! " : "המשפט הושלם, אחרי " + (miss === 1 ? "טעות אחת" : miss + " טעויות") + ". ") + "<b>" + esc(it.w.join(" ") + it.end) + "</b>", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למשפט הבא", function () { gmNext(sc); });
+  }
+  function timeout() {
+    if (lock) return; lock = true; GM.ex.them++; sb(); socRoar(false); socWhistle("long"); banner = { t: "הזמן נגמר", c: "#ff8a80", l: 1.6 }; gmCredit(0);
+    arFeedback(false, "הזמן נגמר. המשפט: <b>" + esc(it.w.join(" ") + it.end) + "</b>", GM.i + 1 >= GM.n ? "לסיום המשחק" : "למשפט הבא", function () { gmNext(0); });
+  }
+  function hit(p) { var best = null, bd = 1e9; mates.forEach(function (m) { var hw = (m.hw || PR) + 12, hh = (m.hh || PR * 2) + 10, d = Math.hypot(p.x - m.x, p.y - m.y); if (Math.abs(p.x - m.x) <= hw && Math.abs(p.y - m.y) <= hh && d < bd) { bd = d; best = m; } }); return best; }
+  G.cv.addEventListener("pointerdown", function (e) { pick(hit(cgPt(G.cv, e))); });
+  G.cv.setAttribute("aria-label", "מגרש. המילים על החולצות: " + mates.map(function (m) { return m.n + ": " + m.o.s; }).join(", ") + ". מקישים את המספר של השחקן כדי למסור לו.");
+  cgKeys(function (e) { var k = parseInt(e.key, 10); if (k >= 1 && k <= mates.length) { e.preventDefault(); pick(mates[k - 1]); } });
+  cgLoop("ssent", function (dt) {
+    t += dt;
+    if (clock && !lock) { left -= dt; if (left <= 0) { left = 0; timeout(); } }
+    foes.forEach(function (f) { if (f.tx != null && lock) { f.x += (f.tx - f.x) * Math.min(1, dt * 6); f.y += (f.ty - f.y) * Math.min(1, dt * 6); } else { f.tx = null; f.x += (f.bx + Math.sin(t * 1.3 + f.ph) * 10 - f.x) * Math.min(1, dt * 3); f.y += (f.by + Math.cos(t * 1.1 + f.ph) * 10 - f.y) * Math.min(1, dt * 3); } });
+    keeper.y += (keeper.ty - keeper.y) * Math.min(1, dt * 5); myKeeper.y += (myKeeper.ty - myKeeper.y) * Math.min(1, dt * 5);
+    if (!lock) { keeper.ty = mid + Math.sin(t * 1.4) * gh * 0.2; myKeeper.ty = mid + Math.sin(t * 1.2 + 1) * gh * 0.15; }
+    if (ball.anim) { var a = ball.anim; a.p = Math.min(1, a.p + dt / a.d); var e = 1 - Math.pow(1 - a.p, 2); ball.x = a.x0 + (a.x1 - a.x0) * e; ball.y = a.y0 + (a.y1 - a.y0) * e; ball.h = Math.sin(a.p * Math.PI) * a.arc; ball.spin += dt * 14; if (a.p >= 1) { ball.anim = null; ball.h = 0; if (a.then) a.then(); } }
+    var sx = shake > 0 ? (Math.random() - 0.5) * 8 : 0; shake = Math.max(0, shake - dt);
+    c.save(); c.translate(sx, 0); c.drawImage(L.el, 0, 0, W, H);
+    goal(gL, 1, "#e63946"); goal(gR, -1, "#1d5fc0");
+    cgText(c, "השער של היריבים", gL + 60, top - 2, 13, "#fff", "rgba(0,0,0,.5)"); cgText(c, "השער שלנו", gR - 44, top - 2, 13, "#fff", "rgba(0,0,0,.5)");
+    /* the passing line so far */
+    if (done.length) { c.save(); c.strokeStyle = "rgba(255,255,255,.55)"; c.setLineDash([5, 6]); c.lineWidth = 2; c.beginPath(); c.moveTo(carrier.x, carrier.y); mates.filter(function (m) { return m.st === "got"; }).sort(function (a, b) { return a.o.k - b.o.k; }).forEach(function (m) { c.lineTo(m.x, m.y); }); c.stroke(); c.restore(); }
+    player(keeper.x, keeper.y, "#e8a000", 1); player(myKeeper.x, myKeeper.y, "#7a3cff", 1);
+    foes.forEach(function (f) { player(f.x, f.y, "#d63b3b", 0, 0.92); });
+    player(carrier.x, carrier.y, "#1d5fc0", carrier.num);
+    mates.forEach(mate); drawBall();
+    if (clock) { var pc = left / clock; c.fillStyle = "rgba(0,0,0,.35)"; rr(c, W / 2 - 80, H - 20, 160, 12, 6); c.fill(); c.fillStyle = pc > 0.35 ? "#ffd23f" : "#ff6b6b"; rr(c, W / 2 - 80, H - 20, 160 * pc, 12, 6); c.fill(); }
+    cgParts(c, parts, dt, 60); arFloats(c, floats, dt);
+    if (banner) { banner.l -= dt; if (banner.l > 0) { var s = 1 + Math.max(0, banner.l - 1.1) * 1.5; c.globalAlpha = Math.min(1, banner.l * 1.5); cgText(c, banner.t, W / 2, mid, Math.round(Math.min(72, W / 9) * s), banner.c, "rgba(0,0,0,.65)"); c.globalAlpha = 1; } else banner = null; }
+    c.restore();
+  });
+  alive = arTok();
+}
+GART.ssent = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#2f9a47"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { return '<rect x="' + k * 40 + '" width="20" height="150" fill="#35a54e"/>'; }).join("") +
+  '<g stroke="#fff" stroke-width="3" fill="none" opacity=".9"><rect x="8" y="10" width="304" height="130"/><path d="M160 10V140"/><circle cx="160" cy="75" r="26"/></g><path d="M8 55V95" stroke="#e63946" stroke-width="6"/>' +
+  [[262, 40, "דני"], [196, 104, "שיחק"], [120, 46, "בכדור"]].map(function (p) { return '<g><rect x="' + (p[0] - 30) + '" y="' + (p[1] - 13) + '" width="60" height="26" rx="8" fill="#1d5fc0" stroke="#fff" stroke-width="2"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" font-size="15" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">' + p[2] + '</text><circle cx="' + p[0] + '" cy="' + (p[1] - 22) + '" r="8" fill="#f2c9a0"/></g>'; }).join("") +
+  '<path d="M262 50 L196 92 L120 56 L20 75" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/><circle cx="34" cy="75" r="8" fill="#fff" stroke="#222" stroke-width="1.5"/></svg>';
+/* ===== SSENT-END ===== */
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 
 
