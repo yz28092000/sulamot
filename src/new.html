@@ -1588,6 +1588,10 @@ a.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .istat:nth-child(2) { background: linear-gradient(140deg, #ff4f8b, #ff8a1f); }
 .istat:nth-child(3) { background: linear-gradient(140deg, #12a46b, #27a8ff); }
 .istat:nth-child(4) { background: linear-gradient(140deg, #e0a100, #ff7a1a); }
+.istat:nth-child(6) { background: linear-gradient(140deg, #0f9d8a, #12a46b); }
+.istat:nth-child(7) { background: linear-gradient(140deg, #5a3ac8, #b45ad8); }
+.istat:nth-child(8) { background: linear-gradient(140deg, #1c7fb6, #3fc1c9); }
+.istat:nth-child(9) { background: linear-gradient(140deg, #c2410c, #e0a100); }
 .istat b { font-family: var(--font-head); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1.05; }
 .istat span { font-weight: 700; opacity: .95; }
 .isec { text-align: center; font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin-top: 10px; }
@@ -2339,7 +2343,7 @@ input, select, textarea { border-radius: 12px; }
 /* MT2CSS-END */
 /* INTRO2CSS-BEGIN */
 .istats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 640px) { .istats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .istats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .istats .istat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* INTRO2CSS-END */
 /* WSFCSS-BEGIN */
 .wsfbar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; } .wsfall { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-weight: 600; }
@@ -7062,36 +7066,41 @@ function copyText(t, note) {
 }
 /* what the home screen tells about the program: the numbers are counted from the content itself */
 function introNums() {
-  var g = 0, q = 0, ws = 0, lm = 0;
+  var g = 0, q = 0, ws = 0, lm = 0, lv = 3, sa = 0, sb = 0;
   try { g = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid; }).length; } catch (e) {}
   try { q = ST.reduce(function (a, x) { return a + (x.q ? x.q.length : 0); }, 0); } catch (e) {}
   try { ws = Object.keys(WSC).length; } catch (e) {}
   try { lm = LMAP.r.t.length + LMAP.w.t.length; } catch (e) {}
-  return { st: ST.length, g: g, q: q, ws: ws, lm: lm };
+  try { lv = ST.reduce(function (a, x) { return Math.max(a, x.lvl || 1); }, 1); } catch (e) {}
+  try { sa = Object.keys(STA).length; sb = Object.keys(STBG).length; } catch (e) {}
+  return { st: ST.length, g: g, q: q, ws: ws, lm: lm, lv: lv, sa: sa, sb: sb };
 }
 function introFeat() {
   var n = introNums();
   return [
-    ["סולם לקריאה", n.st + " סיפורים בשלוש דרגות, הקראה בקול, קריאה עם משוב ו־" + n.q + " שאלות הבנה שבונות חשיבה.", "#7a4dff"],
-    ["כלים לקריאה נוחה", "קריאה עם ניקוד או בלעדיו, הגדלת אות וריווח שורות, מרקר להדגשה, וצבע רקע שמתכוונן.", "#27a8ff"],
-    ["סולם לכתיבה", "העתקה, הכתבה וכתיבה חופשית, בדיקת כתיב וכללי כתיבה, סימנים למילים דומות, ובדיקת כתב יד.", "#ff4f8b"],
-    [n.g + " משחקים", "מירוץ מכוניות תלת־ממדי, פיצרייה, מנוף משפטים, משחקי פעלים, יחיד ורבים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
-    [n.ws + " סוגי דפי עבודה", "דפים מוכנים לכל רמה, מקריאה ועד פעלים ודקדוק, להדפסה או למילוי במחשב.", "#0f9d8a"],
-    ["מפת למידה", n.lm + " נושאים בסדר הלימוד, בקריאה ובכתיבה. המפה מתמלאת לבד ומציעה את הצעד הבא.", "#5b5bd6"],
+    ["סולם לקריאה", n.st + " סיפורים ב־" + n.lv + " דרגות, ו־" + n.q + " שאלות הבנה שבונות חשיבה. כל לומד מתחיל בדרגה שלו.", "#7a4dff"],
+    ["קריאה בקול עם משוב", "ספירה לאחור לפני ההקלטה, הדגשה של כל מילה שנקראת, קצב קריאה מדויק, ואפשרות להזיז את ההדגשה ידנית.", "#27a8ff"],
+    ["כלים לקריאה נוחה", "קריאה עם ניקוד או בלעדיו, הגדלת אות וריווח שורות, מרקר להדגשה, צבע רקע שמתכוונן והקראה קולית.", "#0891b2"],
+    ["סולם לכתיבה", "העתקה, הכתבה וכתיבה חופשית, בדיקת כתיב וכללי כתיבה, וכתיבה במחברת עם בדיקת המורה: חוזקות ונקודות לחיזוק.", "#ff4f8b"],
+    [n.g + " משחקים", "חדר בריחה, כדורגל המשפטים, תפזורות בשבעה סוגים, מירוץ תלת־ממדי, פיצרייה, מנוף משפטים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
+    ["סטודיו סרטים", "בונים סרט מסיפור בספרייה: " + n.sa + " דמויות, בעלי חיים, חפצים, מבנים וחנויות, " + n.sb + " רקעים, כתוביות מוקראות והורדת וידאו.", "#5a3ac8"],
+    [n.ws + " סוגי דפי עבודה", "דפים מוכנים לכל רמה, מקריאה ועד פעלים ודקדוק, להדפסה או למילוי במחשב, ותיקייה אישית לכל לומד.", "#0f9d8a"],
+    ["מפת למידה ומשימות לפי רמה", n.lm + " נושאים ברמות 1 עד 5. המשימות נפתחות ישר ברמה של הלומד, והמפה מציעה את הצעד הבא.", "#5b5bd6"],
     ["עיצוב אותיות", "דף מעקב לפי שלבים: אותיות יורדות, אותיות עגולות ועוד, עם תרגול עקיבה.", "#c2410c"],
     ["מעלות התורה", "פינת בית מדרש לשיעורי גמרא: מצגת, צורת הדף, ודפי עבודה שנראים בדיוק כמו המודפסים וממלאים אותם במחשב.", "#7b1e22"],
-    ["לוח אישי ללומד", "דמות אישית, נקודות, רצף ימי לימוד, תגים ומשימות יומיות שמעודדים להמשיך.", "#e0a100"],
-    ["מותאם לכל לומד", "מצב רגוע, בלי לחץ זמן, הוראות ברורות לפני כל משחק, ואפשרות לעצור בכל רגע.", "#12a46b"],
+    ["לוח אישי ללומד", "כניסה בקוד אישי קצר, דמות אישית, נקודות, רצף ימי לימוד, תגים ומשימות יומיות. לומד יכול להיות בקריאה, בכתיבה או בשניהם.", "#e0a100"],
+    ["מותאם לכל לומד", "מצב רגוע, בלי לחץ זמן, הוראות ברורות לפני כל משחק, מסך מלא בזמן הלמידה, ואפשרות לעצור בכל רגע.", "#12a46b"],
     ["ימי לימוד ונוכחות", "בוחרים באילו ימים הלומד לומד, והנוכחות, הדוחות והיעדים מחושבים לפי הימים האלה.", "#0e7490"],
-    ["דוחות ותמונת מצב", "דוח מסודר לכל לומד, להורים ולצוות, ותמונת מצב למורה עם גרפים, חוזקות ומה לחזק.", "#b45309"]
+    ["דוחות ותמונת מצב", "דוח מסודר לכל לומד, להורים ולצוות, ותמונת מצב למורה עם גרפים, חוזקות ומה לחזק.", "#b45309"],
+    ["ניהול מוסד", "מנהל/ת מוסד רואה את כל המורים והתלמידים של המוסד: סקירה לפי כיתות, יומן נוכחות ודוחות להורדה.", "#1d4a9a"]
   ];
 }
 var INTROFEAT = [];
 var AUD = ["ילדים ובני נוער עם קשיי קריאה, הבנת הנקרא וכתיבה", "תלמידים עם לקויות למידה, כמו דיסלקציה ודיסגרפיה", "בני נוער על הרצף האוטיסטי בתפקוד בינוני־גבוה, בגילאי 12–18", "צוותי חינוך מיוחד: מורים, מורות שילוב וקלינאים", "הורים שרוצים לתרגל עם הילד בבית, בקצב שלו"];
 var STEPS = [
-  ["בוחרים סולם", "סולם לקריאה או סולם לכתיבה, וכל לומד נכנס עם השם שלו."],
+  ["בוחרים סולם", "קריאה, כתיבה או שניהם, וכל לומד נכנס עם קוד אישי קצר."],
   ["קוראים וכותבים", "סיפור בדרגה המתאימה, הקראה בקול ומשוב, או תרגיל כתיבה עם בדיקת כתיב."],
-  ["משחקים ואוספים כוכבים", "משחקים עם שלבים. כל שלב שעוברים פותח את השלב הבא."],
+  ["משחקים, יוצרים ואוספים כוכבים", "משחקים עם שלבים, חדר בריחה וסטודיו לסרטים. כל שלב שעוברים פותח את השלב הבא."],
   ["רואים התקדמות", "דוח אישי מראה מה השתפר ומה כדאי לתרגל, ללומד, להורים ולצוות."]
 ];
 /* rotating home-screen messages written by the admin */
@@ -7120,7 +7129,7 @@ function hmsgStart() {
 function renderIntro() {
   var nLv = Object.keys(GAMES).filter(function (k) { return GAMES[k].lv; }).length * 5;
   var N = introNums(); INTROFEAT = introFeat();
-  var stats = [[N.st, "סיפורים לקריאה"], [N.q, "שאלות הבנה"], [N.g, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [N.ws, "סוגי דפי עבודה"], [N.lm, "נושאים במפת הלמידה"]];
+  var stats = [[N.st, "סיפורים לקריאה"], [N.q, "שאלות הבנה"], [N.g, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [N.ws, "סוגי דפי עבודה"], [N.lm, "נושאים במפת הלמידה"], [N.sa, "דמויות ופריטים בסטודיו הסרטים"], [N.sb, "רקעים לסרטים"], [N.lv, "דרגות קריאה"]];
   var h = '<div class="intro">' +
     '<section class="intro-hero">' + slmLogo("full") + '<h1>ברוכים הבאים לסולמאות</h1>' + homeMsgsHTML() + '<p class="intro-lead">תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב. סיפורים, תרגילי כתיבה ומשחקים שמותאמים לקצב של כל לומד.</p>' +
     '<div class="scrollcue" aria-hidden="true"><span>גוללים למטה ומגלים מה יש בסולמאות</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>' +
