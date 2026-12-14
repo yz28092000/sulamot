@@ -2788,6 +2788,59 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+/* THINKCSS-BEGIN */
+.thbox { margin: 18px 0 6px; padding: 14px 16px; border-radius: 16px; background: #f0fdf4; border: 2px solid #bbf7d0; }
+.thbox h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.thtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.thtab { display: flex; align-items: center; gap: 6px; border: 2px solid #bbf7d0; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.thtab span { width: 22px; height: 22px; border-radius: 50%; background: #dcfce7; display: grid; place-items: center; font-size: .8rem; }
+.thtab.on { background: #15803d; color: #fff; border-color: #15803d; } .thtab.on span { color: #15803d; background: #fff; }
+.thtab.done:not(.on) span { background: #15803d; color: #fff; }
+.thq { font-size: 1.1rem; font-weight: 700; margin: 6px 0; }
+.thbody textarea { width: 100%; font-size: 1.1rem; line-height: 1.7; border-radius: 12px; padding: 10px; }
+.thstart { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.thfb { background: #fff; border-radius: 12px; padding: 8px 12px; margin-top: 8px; }
+.thk { display: inline-block; background: #fef3c7; border-radius: 8px; padding: 2px 8px; margin: 2px; font-weight: 700; }
+.thk.ok { background: #dcfce7; }
+/* THINKCSS-END */
+/* RRGCSS-BEGIN */
+.rrbox { margin: 18px 0 6px; padding: 14px 16px; border-radius: 16px; background: #f6f4ff; border: 2px solid #ddd6fe; }
+.rrbox h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.rrsvg { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px auto; }
+.rrmsg { font-weight: 700; font-size: 1.1rem; } .rrmsg.ok { color: #15803d; }
+.rrempty { font-weight: 700; }
+/* RRGCSS-END */
+/* WIZCSS-BEGIN */
+.wizbar { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 12px 0 0; }
+.wizbar li { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2, #f1f0f7); color: var(--ink-2, #555); font-weight: 700; }
+.wizbar li span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; font-size: .85rem; }
+.wizbar li.on { background: #b45309; color: #fff; } .wizbar li.on span { color: #b45309; }
+.wizbar li.done { background: #fde7c8; color: #7c3a06; }
+.wizt { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.wizorg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.wizcol { border-radius: 16px; padding: 10px 12px; border: 2px solid; }
+.wizcol h3 { margin: 0 0 6px; }
+.wiz-start { background: #eef6ff; border-color: #9cc7f0; } .wiz-mid { background: #fff7e6; border-color: #f3c77a; } .wiz-end { background: #effaf1; border-color: #9ed7a9; }
+.wizcol textarea { width: 100%; }
+.wizgoals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.wizgoal { text-align: start; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line, #ddd); background: #fff; font: inherit; font-weight: 700; cursor: pointer; min-height: 56px; }
+.wizgoal[aria-pressed="true"] { border-color: #b45309; background: #fff3e0; }
+.wizwrite { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 14px; align-items: start; }
+.wizplan { background: #fffaf0; border: 2px dashed #f0c27a; border-radius: 14px; padding: 10px 12px; font-size: .95rem; position: sticky; top: 10px; }
+.wizplan h3 { margin: 4px 0; font-size: 1rem; } .wizplan p { margin: 2px 0 6px; }
+.wizgl { padding-inline-start: 4px; list-style: none; margin: 0; } .wizgl li.ok { color: #1f7a4a; font-weight: 700; }
+.wizta textarea { width: 100%; min-height: 300px; font-size: 1.2rem; line-height: 1.8; padding: 12px; border-radius: 14px; }
+.wizchk { list-style: none; padding: 0; } .wizchk li { padding: 8px 0; font-size: 1.1rem; } .wizchk input { width: 22px; height: 22px; vertical-align: middle; }
+.wizok { color: #1f7a4a; font-weight: 700; font-size: .9rem; } .wizno { color: #b45309; font-weight: 700; font-size: .9rem; }
+.wizdone { text-align: center; padding: 20px 0; }
+.wizorg.sm { font-size: .95rem; } .wizfull { background: #fafafa; border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+@media (max-width: 760px) { .wizorg, .wizgoals, .wizwrite { grid-template-columns: 1fr; } .wizplan { position: static; } }
+/* WIZCSS-END */
+/* SCOMBCSS-BEGIN */
+.scpair { display: flex; flex-direction: column; gap: 6px; align-items: center; margin: 0 auto 12px; }
+.scpair span { background: #e6fffa; border: 2px solid #99e2d4; border-radius: 12px; padding: 6px 14px; font-size: 1.25rem; font-weight: 700; color: #134e4a; }
+.scfill { display: inline-block; margin-top: 10px; font-size: 1.3rem; font-weight: 700; }
+/* SCOMBCSS-END */
 /* GFITCSS-BEGIN: compact game card for the race, so the task, track and buttons fit on one screen */
 .st-race .hmas { width: 44px; height: 46px; }
 .st-race .hbub { font-size: .95rem; padding: 6px 12px; }
@@ -3060,6 +3113,8 @@ function norm(d) {
   d.created = d.created || Date.now();
   d.atts = Array.isArray(d.atts) ? d.atts : [];
   d.reads = Array.isArray(d.reads) ? d.reads : [];
+  d.wiz = d.wiz && typeof d.wiz === "object" && !Array.isArray(d.wiz) ? d.wiz : null;
+  d.think = d.think && typeof d.think === "object" && !Array.isArray(d.think) ? d.think : {};
   d.aloud = Array.isArray(d.aloud) ? d.aloud : [];
   d.writes = Array.isArray(d.writes) ? d.writes : [];
   d.sec = d.sec === "both" ? "both" : (d.sec === "write" ? "write" : "read");
@@ -3645,6 +3700,7 @@ function render(keepScroll) {
   else if (v === "lmap") renderLmap();
   else if (v === "studio") renderStudio();
   else if (v === "stedit") renderStEdit();
+  else if (v === "wiz") renderWiz();
   else if (v === "lform") renderLform();
   else if (v === "wsfolder") renderWsf();
   else if (v === "rprobe") renderRProbe();
@@ -3841,8 +3897,9 @@ function renderRead() {
   $("main").innerHTML = '<div class="crumb"><button class="btn quiet sm" id="tolib">חזרה לספרייה</button></div>' +
     '<article class="card"><div><span class="lv lv' + st.lvl + '">דרגה ' + st.lvl + ' · ' + LEVELS[st.lvl - 1].name + '</span> <span class="topic">' + esc(st.topic) + ' · ' + st.words + ' מילים</span></div><h1 style="font-size:1.9rem">' + esc(nq(st.title, st)) + '</h1>' + RSP.b +
     '<p class="small">קרא בקצב שלך. אפשר להקשיב לקטע, למשפט אחד בכל פעם, ולקרוא בקול ולקבל משוב. כשסיימת, ' + (hasQ ? "עוברים לשאלות." : "לוחצים על הכפתור למטה.") + '</p><div class="stgrid" data-picw="1"><div class="stmain">' + ttsBarHTML() + passageHTML(st, null, true) + focusNav() + micHTML() + '</div>' + RSP.p + '</div>' +
+    '<section class="thbox" id="thbox"></section><section class="rrbox" id="rrbox" aria-live="polite"></section>' +
     '<div class="nav-row"><span class="sp"></span><button class="btn primary" id="toq">' + (hasQ ? "סיימתי לקרוא, לשאלות" : "סיימתי לקרוא") + '</button></div></article>';
-  bindPassage(st); bindFocusNav(st);
+  bindPassage(st); bindFocusNav(st); rrPaint(); thPaint();
   $("main").insertAdjacentHTML("beforeend", micDockHTML());
   micBind();
   $("tolib").addEventListener("click", function () { go("library"); });
@@ -4300,6 +4357,7 @@ function micFinish(reason) {
     if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300);
     persist(curId);
   }
+  try { rrPaint(); } catch (e) {}
 }
 
 /* live pace while recording */
@@ -4702,6 +4760,7 @@ function rdxManEnd() {
     M.res.prev = prev.length ? Math.round(prev.reduce(function (s, x) { return s + x.wpm; }, 0) / prev.length) : null;
     p.pace = Array.isArray(p.pace) ? p.pace : []; p.pace.push({ t: Date.now(), s: G.sid, n: words, secs: M.res.secs, wpm: M.res.wpm }); if (p.pace.length > 200) p.pace.splice(0, p.pace.length - 200); persist(curId);
   }
+  try { rrPaint(); } catch (e) {}
   rdxManUi();
 }
 function rdxManUi() {
@@ -7376,6 +7435,9 @@ var STEPS = [
 /* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
    Only new exercises or games are announced (not other changes): add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
 var WNEW = [
+  { at: "2026-12-15T00:50:00+02:00", t: "משחק חדש: מחברים משפטים. הופכים שני משפטים קצרים למשפט אחד, עם ו, אבל, כי, לכן או ש." },
+  { at: "2026-12-15T00:50:00+02:00", t: "חדש בסולם לכתיבה: כותבים בשלבים. מתכננים, בוחרים יעד, כותבים, בודקים ושולחים למורה." },
+  { at: "2026-12-15T00:50:00+02:00", t: "חדש בכל סיפור: קוראים וחושבים (לנחש, לשאול ולסכם), וקריאה חוזרת עד היעד עם גרף." },
   { at: "2026-12-14T13:32:00+02:00", t: "משחק חדש: שדה הקרב. יורים במילים עם שגיאת כתיב, ובכל שלב כלי אחר: חייל, ג׳יפ, טנק, מטוס קרב ומסוק." }
 ];
 var WNEWMS = 24 * 3600 * 1000;
@@ -10571,6 +10633,261 @@ GART.battle = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><
   '<g transform="translate(160 128)"><rect x="-44" y="-2" width="88" height="16" rx="8" fill="#242424"/><path d="M-42-2-34-16H34L42-2Z" fill="#56703a"/><ellipse cx="0" cy="-20" rx="22" ry="10" fill="#4a6232"/><rect x="8" y="-26" width="42" height="7" fill="#3b4f28" transform="rotate(-40 0 -22)"/></g>' +
   '<path d="M175 100 L110 80" stroke="#ffcc66" stroke-width="3" stroke-dasharray="6 6"/></svg>';
 /* ===== BATTLE-END ===== */
+/* ===== SCOMB-BEGIN: sentence combining (Writing Next, Graham & Perin 2007: ES 0.50) — two short sentences become one, with the connector that fits the meaning ===== */
+GAMES.scomb = { dom: "wx", n: "מחברים משפטים", d: "שני משפטים קצרים הופכים למשפט אחד ארוך ויפה, עם מילת הקישור שמתאימה: ו, אבל, כי, לכן, ש.", hello: "שני משפטים, משפט אחד!", how: "", col: "#0f766e", lv: 1 };
+GLV.scomb = ["ו או אבל", "אבל או כי", "כי או לכן", "ש: משפט עם פרט", "הכול מעורבב"];
+GLVD.scomb = ["מחברים שני דברים שקרו יחד (ו), או שני דברים הפוכים (אבל).", "דבר הפוך (אבל) או סיבה (כי).", "סיבה (כי) או תוצאה (לכן). כאן צריך לחשוב מה קרה קודם.", "מחברים פרט על מישהו או משהו בעזרת ש: ראיתי ציפור שעפה גבוה.", "כל מילות הקישור יחד."];
+GSCHED.scomb = [["קוראים את שני המשפטים הקצרים.", "חושבים מה הקשר ביניהם: עוד דבר, דבר הפוך, סיבה, תוצאה או פרט.", "בוחרים את המשפט המחובר, או את מילת הקישור שמתאימה."], "10 שאלות", "4–6 דקות"];
+GART.wiz = vbArt("#b45309", "#fff", "1·2·3", "כותבים בשלבים");
+GART.scomb = vbArt("#0f766e", "#fff", "א+ב", "מחברים משפטים");
+var SCW = { and: "ו", but: "אבל", because: "כי", so: "לכן" };
+var SCEX = { and: "שני דברים שקרו יחד או אחד אחרי השני מחברים ב־<b>ו</b>.", but: "החלק השני הפוך ממה שציפינו, לכן מחברים ב־<b>אבל</b>.", because: "החלק השני הוא <b>הסיבה</b> לחלק הראשון, לכן מחברים ב־<b>כי</b>.", so: "החלק השני הוא <b>התוצאה</b> של החלק הראשון, לכן מחברים ב־<b>לכן</b>.", rel: "המשפט השני מוסיף <b>פרט</b> על מה שהוזכר, לכן מחברים ב־<b>ש</b>, בלי לחזור על המילה." };
+var SCBANK = [
+  { k: "and", a: "יוסי קם בבוקר.", b: "יוסי התפלל שחרית.", L: "יוסי קם בבוקר", R: "התפלל שחרית" },
+  { k: "and", a: "משה פתח את הספר.", b: "משה התחיל ללמוד.", L: "משה פתח את הספר", R: "התחיל ללמוד" },
+  { k: "and", a: "אמא אפתה עוגה.", b: "אמא הכינה מרק.", L: "אמא אפתה עוגה", R: "הכינה מרק" },
+  { k: "and", a: "הרכבת עצרה בתחנה.", b: "הנוסעים ירדו ממנה.", L: "הרכבת עצרה בתחנה", R: "הנוסעים ירדו ממנה" },
+  { k: "and", a: "דני סידר את החדר.", b: "דני ניקה את השולחן.", L: "דני סידר את החדר", R: "ניקה את השולחן" },
+  { k: "and", a: "הילדים שיחקו בחצר.", b: "הילדים צחקו הרבה.", L: "הילדים שיחקו בחצר", R: "צחקו הרבה" },
+  { k: "but", a: "רציתי לצאת לטייל.", b: "ירד גשם חזק.", L: "רציתי לצאת לטייל", R: "ירד גשם חזק" },
+  { k: "but", a: "הספר עבה מאוד.", b: "הספר מעניין.", L: "הספר עבה מאוד", R: "הוא מעניין" },
+  { k: "but", a: "אחי קטן.", b: "אחי כבר יודע לקרוא.", L: "אחי קטן", R: "הוא כבר יודע לקרוא" },
+  { k: "but", a: "המבחן היה קשה.", b: "הצלחתי במבחן.", L: "המבחן היה קשה", R: "הצלחתי בו" },
+  { k: "but", a: "חיפשתי את המפתח.", b: "לא מצאתי את המפתח.", L: "חיפשתי את המפתח", R: "לא מצאתי אותו" },
+  { k: "but", a: "הכלב נבח בקול.", b: "הכלב לא נשך.", L: "הכלב נבח בקול", R: "הוא לא נשך" },
+  { k: "because", a: "לקחתי מטרייה.", b: "ירד גשם.", L: "לקחתי מטרייה", R: "ירד גשם" },
+  { k: "because", a: "הלכתי לישון מוקדם.", b: "הייתי עייף.", L: "הלכתי לישון מוקדם", R: "הייתי עייף" },
+  { k: "because", a: "שמואל שמח מאוד.", b: "שמואל קיבל מתנה.", L: "שמואל שמח מאוד", R: "הוא קיבל מתנה" },
+  { k: "because", a: "שתיתי הרבה מים.", b: "היה לי צמא.", L: "שתיתי הרבה מים", R: "היה לי צמא" },
+  { k: "because", a: "סגרנו את החלון.", b: "היה קר בחוץ.", L: "סגרנו את החלון", R: "היה קר בחוץ" },
+  { k: "because", a: "הילד בכה.", b: "הילד נפל ונפצע.", L: "הילד בכה", R: "הוא נפל ונפצע" },
+  { k: "so", a: "ירד גשם.", b: "לקחתי מטרייה.", L: "ירד גשם", R: "לקחתי מטרייה" },
+  { k: "so", a: "הייתי רעב.", b: "אכלתי כריך.", L: "הייתי רעב", R: "אכלתי כריך" },
+  { k: "so", a: "השעון המעורר צלצל.", b: "קמתי מהמיטה.", L: "השעון המעורר צלצל", R: "קמתי מהמיטה" },
+  { k: "so", a: "האוטובוס איחר.", b: "הגענו מאוחר.", L: "האוטובוס איחר", R: "הגענו מאוחר" },
+  { k: "so", a: "החנות הייתה סגורה.", b: "חזרנו הביתה.", L: "החנות הייתה סגורה", R: "חזרנו הביתה" },
+  { k: "so", a: "התאמנתי הרבה בקריאה.", b: "אני קורא מהר יותר.", L: "התאמנתי הרבה בקריאה", R: "אני קורא מהר יותר" },
+  { k: "rel", a: "ראיתי ציפור.", b: "הציפור עפה גבוה.", c: "ראיתי ציפור שעפה גבוה.", w: ["ראיתי ציפור, כי עפה גבוה.", "ראיתי ציפור, לכן עפה גבוה."] },
+  { k: "rel", a: "קניתי ספר.", b: "הספר מספר על ארץ ישראל.", c: "קניתי ספר שמספר על ארץ ישראל.", w: ["קניתי ספר, אבל מספר על ארץ ישראל.", "קניתי ספר, לכן הספר מספר על ארץ ישראל."] },
+  { k: "rel", a: "יש לי חבר.", b: "החבר גר בירושלים.", c: "יש לי חבר שגר בירושלים.", w: ["יש לי חבר, כי גר בירושלים.", "יש לי חבר, אבל החבר גר בירושלים."] },
+  { k: "rel", a: "אכלנו עוגה.", b: "סבתא אפתה את העוגה.", c: "אכלנו עוגה שסבתא אפתה.", w: ["אכלנו עוגה, לכן סבתא אפתה.", "אכלנו עוגה, כי סבתא אפתה את העוגה."] },
+  { k: "rel", a: "הרב סיפר סיפור.", b: "הסיפור ריגש את כולם.", c: "הרב סיפר סיפור שריגש את כולם.", w: ["הרב סיפר סיפור, אבל ריגש את כולם.", "הרב סיפר סיפור, כי הסיפור ריגש את כולם."] },
+  { k: "rel", a: "ראיתי משאית.", b: "המשאית הובילה חול.", c: "ראיתי משאית שהובילה חול.", w: ["ראיתי משאית, לכן הובילה חול.", "ראיתי משאית, אבל המשאית הובילה חול."] },
+  { k: "rel", a: "מצאתי עט.", b: "העט היה מתחת לשולחן.", c: "מצאתי עט שהיה מתחת לשולחן.", w: ["מצאתי עט, כי היה מתחת לשולחן.", "מצאתי עט, לכן העט היה מתחת לשולחן."] }
+];
+var SCLV = [["and", "but"], ["but", "because"], ["because", "so"], ["rel"], ["and", "but", "because", "so", "rel"]];
+function scJoin(x, k) { return k === "and" ? x.L + " ו" + x.R + "." : x.L + ", " + SCW[k] + " " + x.R + "."; }
+function scItem(x, lv) {
+  var two = x.a + " " + x.b, opts, ok, q, preT = '<span class="scpair"><span>' + esc(x.a) + '</span><span>' + esc(x.b) + '</span></span>';
+  var fill = x.k !== "and" && x.k !== "rel" && (lv >= 2 ? Math.random() < 0.6 : Math.random() < 0.35);
+  if (x.k === "rel") { ok = x.c; opts = shuffle([x.c].concat(x.w)); q = "איזה משפט מחבר את שני המשפטים נכון?"; }
+  else if (fill) {
+    var cs = ["אבל", "כי", "לכן"]; ok = SCW[x.k]; opts = cs.slice(); q = "איזו מילת קישור מתאימה?<br><span class=\"scfill\">" + esc(x.L) + ", <u class=\"gblank\">____</u> " + esc(x.R) + ".</span>";
+  } else {
+    var pool = (SCLV[lv] || SCLV[4]).filter(function (k) { return k !== x.k && k !== "rel"; });
+    ["and", "but", "because", "so"].forEach(function (k) { if (k !== x.k && pool.indexOf(k) < 0) pool.push(k); });
+    var wr = pool.slice(0, 2); ok = scJoin(x, x.k); opts = shuffle([ok].concat(wr.map(function (k) { return scJoin(x, k); }))); q = "איזה משפט מחבר את שני המשפטים נכון?";
+  }
+  var a = opts.indexOf(ok);
+  return { q: (fill ? "" : preT) + q, opts: opts.map(esc), a: a, long: fill ? 0 : 1, say: two, ex: SCEX[x.k] + (x.k === "rel" ? "" : " המשפט המחובר: <b>" + esc(scJoin(x, x.k)) + "</b>"), hint: fill ? "שואלים: האם החלק השני הוא סיבה, תוצאה או דבר הפוך?" : "" };
+}
+G5INIT.scomb = function () {
+  var lv = Math.max(0, Math.min(4, GM.ex.lv || 0)), ks = SCLV[lv], pool = shuffle(SCBANK.filter(function (x) { return ks.indexOf(x.k) >= 0; })), out = [];
+  for (var i = 0; i < 10 && pool.length; i++) out.push(scItem(pool[i % pool.length], lv));
+  GM.items = out; GM.n = out.length;
+};
+ARR.scomb = gmQ;
+/* ===== SCOMB-END ===== */
+/* ===== WIZ-BEGIN: writing in stages (SRSD — Harris & Graham; Writing Next 2007: strategy instruction ES 0.82, product goals ES 0.70).
+   choose a topic → plan in an organizer → pick goals → write with the plan beside → self-check → sent to the teacher for review ===== */
+var WIZT = ["יום מיוחד שהיה לי", "טיול שהייתי בו", "שבת אצל סבא וסבתא", "מקרה מצחיק שקרה לי", "פעם שעזרתי למישהו", "החבר הכי טוב שלי", "חג שאני אוהב, ומה עושים בו", "משהו חדש שלמדתי לעשות", "בעל חיים שראיתי", "מה הייתי רוצה להיות כשאגדל, ולמה"];
+var WIZP = [
+  ["start", "פתיחה", [["who", "מי בסיפור?", "אני, אבא, החבר שלי…"], ["where", "איפה זה קרה?", "בבית, בחצר, בטיול…"], ["when", "מתי?", "ביום שישי, בבוקר…"]]],
+  ["mid", "אמצע", [["what", "מה קרה?", "מה עשו? מה היה הדבר המיוחד?"], ["prob", "האם הייתה בעיה או הפתעה?", "מה קרה פתאום?"]]],
+  ["end", "סוף", [["how", "איך זה נגמר?", "מה קרה בסוף?"], ["feel", "מה הרגשתי או מה למדתי?", "שמחתי כי…, הבנתי ש…"]]]
+];
+var WIZG = [
+  ["s5", "לכתוב לפחות 5 משפטים"],
+  ["conn", "להשתמש במילת קישור: אבל, כי או לכן"],
+  ["feel", "לכתוב מה הרגישו"],
+  ["desc", "לתאר מקום או אדם (איך הוא נראה, איך הרגיש שם)"],
+  ["dot", "לשים נקודה בסוף כל משפט"],
+  ["open", "פתיחה שמושכת את הקורא"]
+];
+var WIZFEEL = ["שמח", "שמחתי", "שמחה", "עצוב", "עצבני", "פחד", "פחדתי", "התרגש", "התרגשתי", "הופתע", "הופתעתי", "נבהל", "נבהלתי", "כעס", "כעסתי", "גאה", "התביישתי", "נהניתי", "נהנה", "הרגשתי", "הרגיש", "דאגתי", "שמחנו", "צחקנו"];
+function wizNew() { return { st: 0, topic: "", own: "", plan: {}, goals: [], text: "", chk: {}, t0: Date.now() }; }
+function wizCur() { var p = cur(); if (!p) return wizNew(); if (!p.wiz || typeof p.wiz !== "object") p.wiz = wizNew(); return p.wiz; }
+function wizSents(t) { return String(t || "").split(/[.!?]+/).map(function (x) { return x.trim(); }).filter(function (x) { return x.split(/\s+/).length >= 2; }); }
+function wizAuto(z) {
+  var t = z.text || "", ws = t.trim() ? t.trim().split(/\s+/) : [], sn = wizSents(t).length, plain = t.replace(/[֑-ׇ]/g, "");
+  return {
+    words: ws.length, sents: sn,
+    s5: sn >= 5,
+    conn: /(^|\s)(אבל|כי|לכן)(\s|,)/.test(plain),
+    feel: WIZFEEL.some(function (w) { return plain.indexOf(w) >= 0; }),
+    dot: sn > 0 && /[.!?]\s*$/.test(t.trim()) && (t.match(/[.!?]/g) || []).length >= Math.max(1, sn - 1)
+  };
+}
+function wizTopic(z) { return z.topic === "*" ? (z.own || "").trim() : z.topic; }
+function renderWiz() {
+  var p = cur(); if (!p) { go("home"); return; }
+  var z = wizCur(), st = z.st, steps = ["נושא", "תכנון", "יעדים", "כתיבה", "בדיקה"];
+  var bar = '<ol class="wizbar" aria-label="השלבים">' + steps.map(function (s, i) { return '<li class="' + (i < st ? "done" : (i === st ? "on" : "")) + '"' + (i === st ? ' aria-current="step"' : '') + '><span>' + (i + 1) + '</span>' + s + '</li>'; }).join("") + '</ol>';
+  var h = '<div class="crumb"><button class="btn quiet sm" id="wizback">‹ לסולם לכתיבה</button></div><section class="card wizhead"><h1>כותבים בשלבים</h1><p class="small">כותבים טוב יותר כשמתכננים קודם, מציבים יעד, ובסוף בודקים. כל מה שכותבים נשמר.</p>' + bar + '</section><section class="card wizbody">';
+  var A = wizAuto(z), topic = wizTopic(z);
+  if (st === 0) {
+    h += '<h2>1. על מה כותבים?</h2><div class="wizt" role="group" aria-label="נושאים">' + WIZT.map(function (t) { return '<button class="chip" data-wizt="' + esc(t) + '" aria-pressed="' + (z.topic === t) + '">' + esc(t) + '</button>'; }).join("") + '<button class="chip" data-wizt="*" aria-pressed="' + (z.topic === "*") + '">נושא משלי</button></div>' +
+      (z.topic === "*" ? '<label class="field"><span>הנושא שלי</span><input id="wizown" maxlength="80" dir="rtl" value="' + esc(z.own || "") + '"></label>' : '') +
+      '<div class="nav-row"><span class="sp"></span><button class="btn primary" id="wiznext"' + (topic ? '' : ' disabled') + '>לתכנון</button></div>';
+  } else if (st === 1) {
+    h += '<h2>2. מתכננים: ' + esc(topic) + '</h2><p class="small">כותבים כמה מילים לכל שאלה, לא משפטים שלמים. זה הלוח שעוזר לכתוב.</p><div class="wizorg">' +
+      WIZP.map(function (g) { return '<div class="wizcol wiz-' + g[0] + '"><h3>' + g[1] + '</h3>' + g[2].map(function (f) { return '<label class="field"><span>' + f[1] + '</span><textarea rows="2" dir="rtl" maxlength="200" data-wizp="' + f[0] + '" placeholder="' + esc(f[2]) + '">' + esc(z.plan[f[0]] || "") + '</textarea></label>'; }).join("") + '</div>'; }).join("") + '</div>' +
+      '<div class="nav-row"><button class="btn" id="wizprev">חזרה</button><span class="sp"></span><span class="small" id="wizpn"></span><button class="btn primary" id="wiznext">ליעדים</button></div>';
+  } else if (st === 2) {
+    h += '<h2>3. מה היעד שלי בכתיבה הזאת?</h2><p class="small">בוחרים יעד אחד או שניים. בסוף בודקים אם עמדנו בהם.</p><div class="wizgoals">' +
+      WIZG.map(function (g) { var on = z.goals.indexOf(g[0]) >= 0; return '<button class="wizgoal" data-wizg="' + g[0] + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + g[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="nav-row"><button class="btn" id="wizprev">חזרה</button><span class="sp"></span><button class="btn primary" id="wiznext"' + (z.goals.length ? '' : ' disabled') + '>לכתיבה</button></div>';
+  } else if (st === 3) {
+    h += '<h2>4. כותבים: ' + esc(topic) + '</h2><div class="wizwrite"><aside class="wizplan" aria-label="התכנון שלי"><h3>התכנון שלי</h3>' +
+      WIZP.map(function (g) { return '<div><b>' + g[1] + '</b>' + g[2].map(function (f) { return z.plan[f[0]] ? '<p>' + esc(z.plan[f[0]]) + '</p>' : ''; }).join("") + '</div>'; }).join("") +
+      '<h3>היעדים שלי</h3><ul class="wizgl" id="wizgl"></ul></aside><div class="wizta"><textarea id="wiztext" rows="12" dir="rtl" maxlength="4000" placeholder="מתחילים מהפתיחה: מי, איפה ומתי…">' + esc(z.text) + '</textarea><p class="small" id="wizcnt" aria-live="polite"></p>' +
+      (TTS.ok ? '<button class="btn sm quiet" id="wizsay">' + IC.speaker + 'להקשיב למה שכתבתי</button>' : '') + '</div></div>' +
+      '<div class="nav-row"><button class="btn" id="wizprev">לתכנון</button><span class="sp"></span><button class="btn primary" id="wiznext"' + (A.words >= 5 ? '' : ' disabled') + '>סיימתי, לבדיקה</button></div>';
+  } else if (st === 4) {
+    var CH = [["start", "יש פתיחה: מי, איפה ומתי"], ["mid", "יש אמצע: מה קרה"], ["end", "יש סוף: איך זה נגמר"], ["reread", "קראתי שוב את כל מה שכתבתי"], ["spell", "תיקנתי מילים שלא הייתי בטוח איך כותבים"]];
+    h += '<h2>5. בודקים את הכתיבה</h2><p class="small">קוראים שוב ומסמנים כל דבר שבדקתם. אפשר לחזור לכתיבה ולתקן.</p><ul class="wizchk">' +
+      CH.map(function (c) { return '<li><label><input type="checkbox" data-wizc="' + c[0] + '"' + (z.chk[c[0]] ? " checked" : "") + '> ' + c[1] + '</label></li>'; }).join("") + '</ul><h3>היעדים שלי</h3><ul class="wizchk">' +
+      z.goals.map(function (g) { var lab = (WIZG.filter(function (x) { return x[0] === g; })[0] || [g, g])[1], auto = A[g]; return '<li><label><input type="checkbox" data-wizc="g_' + g + '"' + (z.chk["g_" + g] ? " checked" : "") + '> ' + lab + '</label>' + (auto === true ? ' <span class="wizok">נראה שעמדתי בזה</span>' : (auto === false ? ' <span class="wizno">כדאי לבדוק שוב</span>' : '')) + '</li>'; }).join("") + '</ul>' +
+      '<div class="apnums"><span><b>' + A.words + '</b>מילים</span><span><b>' + A.sents + '</b>משפטים</span></div>' +
+      '<div class="nav-row"><button class="btn" id="wizprev">חזרה לכתיבה</button><span class="sp"></span><button class="btn primary" id="wizsend">' + IC.save + 'שליחה למורה</button></div><p class="small" id="wiznote" role="status"></p>';
+  } else {
+    h += '<div class="wizdone"><h2>כל הכבוד! הכתיבה נשלחה למורה</h2><p>תכננת, כתבת ובדקת. המורה יקרא ויכתוב לך מה טוב ומה לחזק.</p><div class="nav-row"><button class="btn primary" id="wizagain">כתיבה חדשה</button><button class="btn" id="wizhome">לסולם לכתיבה</button></div></div>';
+  }
+  $("main").innerHTML = h + '</section>';
+  function save() { persist(curId); }
+  $("wizback").addEventListener("click", function () { save(); go("wpick"); });
+  if ($("wizprev")) $("wizprev").addEventListener("click", function () { z.st = Math.max(0, z.st - 1); save(); renderWiz(); });
+  if ($("wiznext")) $("wiznext").addEventListener("click", function () { z.st++; save(); snd("tick"); renderWiz(); window.scrollTo(0, 0); });
+  each("[data-wizt]", function (b) { b.addEventListener("click", function () { z.topic = b.getAttribute("data-wizt"); save(); renderWiz(); if ($("wizown")) $("wizown").focus(); }); });
+  if ($("wizown")) $("wizown").addEventListener("input", function () { z.own = this.value; $("wiznext").disabled = !z.own.trim(); });
+  if ($("wizown")) $("wizown").addEventListener("change", save);
+  each("[data-wizp]", function (t) { t.addEventListener("input", function () { z.plan[t.getAttribute("data-wizp")] = t.value; }); t.addEventListener("change", save); });
+  each("[data-wizg]", function (b) { b.addEventListener("click", function () { var g = b.getAttribute("data-wizg"), i = z.goals.indexOf(g); if (i >= 0) z.goals.splice(i, 1); else if (z.goals.length < 2) z.goals.push(g); else { z.goals.shift(); z.goals.push(g); } save(); renderWiz(); }); });
+  each("[data-wizc]", function (c) { c.addEventListener("change", function () { z.chk[c.getAttribute("data-wizc")] = c.checked; save(); }); });
+  var ta = $("wiztext");
+  function live() {
+    var A2 = wizAuto(z), c = $("wizcnt"); if (c) c.textContent = A2.words + " מילים · " + A2.sents + " משפטים";
+    var gl = $("wizgl"); if (gl) gl.innerHTML = z.goals.map(function (g) { var lab = (WIZG.filter(function (x) { return x[0] === g; })[0] || [g, g])[1]; return '<li class="' + (A2[g] === true ? "ok" : "") + '">' + (A2[g] === true ? "✓ " : "◯ ") + lab + '</li>'; }).join("");
+    var n = $("wiznext"); if (n && z.st === 3) n.disabled = A2.words < 5;
+  }
+  if (ta) { live(); var tm = null; ta.addEventListener("input", function () { z.text = ta.value; live(); clearTimeout(tm); tm = setTimeout(save, 1500); }); ta.addEventListener("blur", save); }
+  if ($("wizsay")) $("wizsay").addEventListener("click", function () { gmRead(z.text); });
+  if ($("wizsend")) $("wizsend").addEventListener("click", function () {
+    var A3 = wizAuto(z); p.writes = p.writes || [];
+    p.writes.push({ t: Date.now(), sid: null, ti: "כותבים בשלבים: " + wizTopic(z), m: "free", nb: 0, n: A3.words, w: null, ms: Math.max(1000, Date.now() - (z.t0 || Date.now())), acc: null, sp: 0, va: 0, mi: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: [], man: "wait", seg: String(z.text).slice(0, 4000),
+      wiz: { topic: wizTopic(z), plan: z.plan, goals: z.goals, chk: z.chk, auto: { words: A3.words, sents: A3.sents, s5: A3.s5, conn: A3.conn, feel: A3.feel, dot: A3.dot } } });
+    if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
+    z.st = 5; persist(curId); snd("good"); try { confetti(18); } catch (e) {} renderWiz();
+  });
+  if ($("wizagain")) $("wizagain").addEventListener("click", function () { p.wiz = wizNew(); persist(curId); renderWiz(); });
+  if ($("wizhome")) $("wizhome").addEventListener("click", function () { p.wiz = wizNew(); persist(curId); go("wpick"); });
+}
+function wizRevHTML(w) {
+  var z = w.wiz || {}, A = z.auto || {};
+  return '<section class="card wizrev"><h2>כותבים בשלבים: מה התלמיד תכנן ובדק</h2>' +
+    '<div class="wizorg sm">' + WIZP.map(function (g) { return '<div class="wizcol wiz-' + g[0] + '"><h3>' + g[1] + '</h3>' + g[2].map(function (f) { return (z.plan || {})[f[0]] ? '<p><b>' + f[1] + '</b> ' + esc(z.plan[f[0]]) + '</p>' : ''; }).join("") + '</div>'; }).join("") + '</div>' +
+    '<p><b>היעדים:</b> ' + (z.goals || []).map(function (g) { var lab = (WIZG.filter(function (x) { return x[0] === g; })[0] || [g, g])[1]; return esc(lab) + ((z.chk || {})["g_" + g] ? " (התלמיד סימן שעמד)" : " (לא סומן)") + (A[g] === true ? " · נמצא בטקסט" : (A[g] === false ? " · לא נמצא בטקסט" : "")); }).join(" · ") + '</p>' +
+    '<p class="small">' + (A.words || 0) + ' מילים · ' + (A.sents || 0) + ' משפטים</p>' +
+    '<div class="wizfull"><b>הטקסט המלא</b><p>' + esc(w.seg || "").replace(/\n/g, "<br>") + '</p></div></section>';
+}
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-wizgo]"); if (b) { snd("tick"); go("wiz"); } });
+/* ===== WIZ-END ===== */
+/* ===== RRG-BEGIN: repeated reading to a goal (Therrien 2004: fluency ES .75, comprehension ES .73 for learners with LD).
+   every timed reading of the same story is a bar; the goal is a quarter faster than the first reading ===== */
+function rrList(p, sid) {
+  return (p.aloud || []).concat(p.pace || []).filter(function (x) { return x.s === sid && x.wpm && x.n >= 10 && x.wpm <= 300; }).sort(function (a, b) { return a.t - b.t; });
+}
+function rrGoal(first) { return Math.min(170, Math.max(first + 10, Math.round(first * 1.25))); }
+function rrHTML(p, sid) {
+  var L = rrList(p, sid);
+  var head = '<h2>קריאה חוזרת עד היעד</h2><p class="small">קוראים את אותו סיפור כמה פעמים. כל קריאה נמדדת, והקצב עולה. מודדים בהקלטה או בקריאה עם הדגשה ידנית.</p>';
+  if (!L.length) return head + '<p class="rrempty">עוד לא נמדדה קריאה של הסיפור הזה. מתחילים בקריאה ראשונה, והיא תקבע את היעד.</p><div class="nav-row"><button class="btn primary" type="button" data-rrgo="1">👆 למדוד קריאה ראשונה</button></div>';
+  var first = L[0].wpm, goal = rrGoal(first), shown = L.length > 8 ? [L[0]].concat(L.slice(-7)) : L, last = L[L.length - 1].wpm, best = Math.max.apply(null, L.map(function (x) { return x.wpm; }));
+  var mx = Math.max(goal, best) * 1.15, W = Math.max(300, Math.min(560, shown.length * 72 + 90)), H = 170, bw = Math.min(56, (W - 40) / shown.length - 12), gy = H - 24 - (goal / mx) * (H - 44);
+  var svg = '<svg class="rrsvg" direction="ltr" style="direction:ltr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('קצב בכל קריאה: ' + shown.map(function (x) { return x.wpm; }).join(', ') + '. היעד: ' + goal + ' מילים בדקה.') + '">' +
+    '<line x1="0" x2="' + W + '" y1="' + (H - 24) + '" y2="' + (H - 24) + '" stroke="#d6d3e6" stroke-width="1"/>' +
+    shown.map(function (x, i) {
+      var h2 = (x.wpm / mx) * (H - 44), cx = W - 30 - i * (bw + 12) - bw / 2, y = H - 24 - h2, ok = x.wpm >= goal;
+      return '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h2 + '" rx="4" fill="' + (ok ? "#16a34a" : "#6d5bd0") + '"/>' +
+        '<text x="' + cx + '" y="' + (y - 6) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2250">' + x.wpm + '</text>' +
+        '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="#6b6785">' + (i === 0 ? "ראשונה" : (L.indexOf(x) + 1)) + '</text>';
+    }).join("") +
+    '<line x1="0" x2="' + W + '" y1="' + gy + '" y2="' + gy + '" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="' + (gy - 5) + '" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">יעד ' + goal + '</text></svg>';
+  var msg = last >= goal ? '<p class="rrmsg ok">הגעת ליעד! ' + last + ' מילים בדקה, לעומת ' + first + ' בקריאה הראשונה. אפשר לעבור לסיפור חדש.</p>'
+    : '<p class="rrmsg">עוד ' + (goal - last) + ' מילים בדקה עד היעד. קריאה נוספת תעזור.' + (L.length >= 2 && last > first ? ' כבר עלית מ־' + first + ' ל־' + last + '.' : '') + '</p>';
+  return head + svg + msg + (last >= goal ? '' : '<div class="nav-row"><button class="btn primary" type="button" data-rrgo="1">👆 לקרוא שוב ולמדוד</button></div>');
+}
+function rrPaint() { var b = $("rrbox"), p = cur(); if (!b || !p || !G || !G.sid) return; b.innerHTML = rrHTML(p, G.sid); }
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-rrgo]"); if (!b) return;
+  var m = $("rdxmango"); if (m && !m.hidden && !m.disabled) { try { $("passage").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (x) {} m.click(); }
+});
+/* ===== RRG-END ===== */
+/* ===== THINK-BEGIN: reading with thinking stops (reciprocal teaching — Palincsar & Brown 1984; Rosenshine & Meister 1994)
+   predict → clarify → ask → summarize (summarization — Graham & Perin 2007; Graham & Hebert 2010). Saved per story in p.think. ===== */
+var THSTOP = ["את", "של", "על", "עם", "הוא", "היא", "הם", "הן", "אני", "אתה", "זה", "זאת", "כל", "לא", "גם", "אבל", "כי", "לכן", "אחר", "כך", "היה", "הייתה", "היו", "אמר", "אמרה", "מאוד", "יותר", "עוד", "אחד", "אחת", "שלו", "שלה", "שלהם", "אותו", "אותה", "אותם", "לו", "לה", "להם", "פתאום", "כמו", "רק", "אז", "מה", "מי", "איך", "למה", "כאשר", "אשר", "יש", "אין", "שם", "פה", "כאן", "בבית", "ביום", "היום"];
+function thBase(w) { w = hPlain(w).replace(/[^א-ת]/g, ""); var x = w.replace(/^(ו|ה|ב|ל|ש|מ|כ)(?=[א-ת]{3,})/, ""); x = x.replace(/^(ה|ב|ל)(?=[א-ת]{3,})/, ""); return x; }
+function thKeys(st) {
+  var cnt = {}, first = {}, title = hPlain(st.title || "").split(/\s+/).map(thBase).filter(function (w) { return w.length >= 3; });
+  st.s.join(" ").split(/\s+/).forEach(function (raw, i) {
+    var w = thBase(raw); if (w.length < 3 || THSTOP.indexOf(w) >= 0 || THSTOP.indexOf(hPlain(raw).replace(/[^א-ת]/g, "")) >= 0) return;
+    cnt[w] = (cnt[w] || 0) + 1; if (!(w in first)) first[w] = hPlain(raw).replace(/[^א-ת]/g, "");
+  });
+  var ks = Object.keys(cnt).filter(function (w) { return cnt[w] >= 2 || title.indexOf(w) >= 0; }).sort(function (a, b) { return cnt[b] - cnt[a]; });
+  title.forEach(function (w) { if (ks.indexOf(w) < 0 && THSTOP.indexOf(w) < 0) ks.unshift(w); });
+  return ks.slice(0, 5).map(function (w) { return { b: w, show: first[w] || w }; });
+}
+function thCheck(st, text) {
+  var have = hPlain(text).split(/\s+/).map(thBase), keys = thKeys(st);
+  var hit = keys.filter(function (k) { return have.some(function (h) { return h === k.b || (k.b.length >= 4 && h.indexOf(k.b) >= 0); }); });
+  return { keys: keys, hit: hit, miss: keys.filter(function (k) { return hit.indexOf(k) < 0; }) };
+}
+function thRec(p, sid) { p.think = p.think && typeof p.think === "object" && !Array.isArray(p.think) ? p.think : {}; if (!p.think[sid]) p.think[sid] = { st: 0 }; return p.think[sid]; }
+var THS = [["pr", "לפני הקריאה: מנחשים"], ["cl", "תוך כדי: מה לא היה ברור?"], ["q", "שואלים שאלה"], ["sum", "בסוף: מסכמים"]];
+function thHTML(p, st) {
+  var r = thRec(p, st.id), i = Math.min(3, r.st || 0);
+  var tabs = '<div class="thtabs" role="tablist">' + THS.map(function (t, k) { return '<button role="tab" class="thtab' + (k === i ? " on" : "") + ((r[t[0]] || "").trim() ? " done" : "") + '" aria-selected="' + (k === i) + '" data-tht="' + k + '"><span>' + (k + 1) + '</span>' + t[1] + '</button>'; }).join("") + '</div>';
+  var body = "";
+  if (i === 0) body = '<p class="thq">לפי שם הסיפור' + (storyPic && storyPic(st) ? ' והתמונה' : '') + ': על מה לדעתך יהיה הסיפור? מה יקרה בו?</p><textarea id="thin" rows="2" dir="rtl" maxlength="300" placeholder="אני חושב שהסיפור יהיה על…">' + esc(r.pr || "") + '</textarea><div class="nav-row"><span class="sp"></span><button class="btn primary sm" data-thsave="1">שמרתי, מתחילים לקרוא</button></div>';
+  else if (i === 1) body = '<p class="thq">עוצרים באמצע. האם הייתה מילה או משפט שלא הבנת? כותבים אותם, ואפשר לשאול את המורה או לשמוע את המשפט שוב.</p><textarea id="thin" rows="2" dir="rtl" maxlength="300" placeholder="המילה שלא הבנתי: …  (אם הכול ברור, כותבים: הכול ברור)">' + esc(r.cl || "") + '</textarea><div class="nav-row"><span class="sp"></span><button class="btn primary sm" data-thsave="1">שמירה וממשיכים לקרוא</button></div>';
+  else if (i === 2) body = '<p class="thq">איזו שאלה היית שואל חבר על הסיפור? שאלה טובה מתחילה ב:</p><div class="thstart">' + ["מי", "למה", "איך", "מה קרה כש", "מה היה קורה אם"].map(function (w) { return '<button class="chip" data-thw="' + w + '">' + w + '…</button>'; }).join("") + '</div><textarea id="thin" rows="2" dir="rtl" maxlength="300" placeholder="למה…?">' + esc(r.q || "") + '</textarea><div class="nav-row"><span class="sp"></span><button class="btn primary sm" data-thsave="1">שמירה</button></div>';
+  else {
+    var C = r.sum ? thCheck(st, r.sum) : null;
+    body = '<p class="thq">מסכמים את כל הסיפור <b>במשפט אחד או שניים</b>: מי היה בסיפור, מה קרה, ואיך זה נגמר.</p><textarea id="thin" rows="3" dir="rtl" maxlength="400" placeholder="הסיפור מספר על… ש… ובסוף…">' + esc(r.sum || "") + '</textarea>' +
+      '<div class="nav-row"><span class="sp"></span><button class="btn primary sm" data-thsave="1">בדיקת הסיכום</button></div>' +
+      (C ? '<div class="thfb" role="status">' + (C.hit.length ? '<p><b>הזכרת דברים חשובים:</b> ' + C.hit.map(function (k) { return '<span class="thk ok">' + esc(k.show) + '</span>'; }).join(" ") + '</p>' : '') +
+        (C.miss.length ? '<p><b>אולי כדאי להזכיר גם:</b> ' + C.miss.slice(0, 3).map(function (k) { return '<span class="thk">' + esc(k.show) + '</span>'; }).join(" ") + '</p>' : '<p><b>סיכום מצוין!</b> הזכרת את כל הדברים החשובים.</p>') +
+        (r.pr ? '<p><b>הניחוש שלך לפני הקריאה:</b> ' + esc(r.pr) + '</p><p>האם הוא התאים? ' + [["yes", "כן"], ["part", "בחלק"], ["no", "לא"]].map(function (x) { return '<button class="chip" data-thok="' + x[0] + '" aria-pressed="' + (r.ok === x[0]) + '">' + x[1] + '</button>'; }).join(" ") + '</p>' : '') + '</div>' : '');
+  }
+  return '<h2>קוראים וחושבים</h2><p class="small">ארבע עצירות קצרות שעוזרות להבין את הסיפור: לנחש, לעצור על מה שלא ברור, לשאול ולסכם.</p>' + tabs + '<div class="thbody">' + body + '</div>';
+}
+function thPaint() { var b = $("thbox"), p = cur(); if (!b || !p || !G || !G.sid || !STORY[G.sid]) return; b.innerHTML = thHTML(p, STORY[G.sid]); }
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest; if (!t) return;
+  var box = e.target.closest("#thbox"); if (!box) return;
+  var p = cur(); if (!p || !G || !G.sid) return; var r = thRec(p, G.sid), inp = $("thin");
+  var tb = e.target.closest("[data-tht]"), sv = e.target.closest("[data-thsave]"), sw = e.target.closest("[data-thw]"), ok = e.target.closest("[data-thok]");
+  if (tb) { if (inp) r[THS[Math.min(3, r.st || 0)][0]] = inp.value; r.st = +tb.getAttribute("data-tht"); persist(curId); thPaint(); return; }
+  if (sw && inp) { inp.value = sw.getAttribute("data-thw") + " "; inp.focus(); return; }
+  if (ok) { r.ok = ok.getAttribute("data-thok"); persist(curId); thPaint(); return; }
+  if (sv && inp) {
+    var k = THS[Math.min(3, r.st || 0)][0]; r[k] = inp.value.trim().slice(0, 400); r.t = Date.now();
+    if (k !== "sum") r.st = Math.min(3, (r.st || 0) + 1); else snd("good");
+    var ks = Object.keys(p.think); if (ks.length > 80) { ks.sort(function (a, b) { return (p.think[a].t || 0) - (p.think[b].t || 0); }); ks.slice(0, ks.length - 80).forEach(function (x) { delete p.think[x]; }); }
+    persist(curId); thPaint();
+  }
+});
+/* ===== THINK-END ===== */
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 
 
@@ -14844,7 +15161,7 @@ function renderWPick() {
   var mine = (p.custom || []).filter(function (c) { return c.s && c.s.length; });
   var list = V.wl === "mine" ? mine : ST.filter(function (s) { return V.wl === 0 || s.lvl === V.wl; });
   var h = h2HTML(p, true) +
-    lmCardHTML(cur(), "w") + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' +
+    lmCardHTML(cur(), "w") + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' + '<section class="card simlink wizlink"><span class="simlic" aria-hidden="true">' + GART.wiz + '</span><div><h2>כותבים בשלבים</h2><p class="small">כותבים סיפור משלך: מתכננים פתיחה, אמצע וסוף, בוחרים יעד, כותבים, ובסוף בודקים. המורה מקבל ובודק.</p></div><button class="btn primary" data-wizgo="1">' + (cur() && cur().wiz && cur().wiz.st > 0 && cur().wiz.st < 5 ? "להמשיך לכתוב" : "להתחיל לכתוב") + '</button></section>' +
     '<section class="card"><h2>1. בוחרים קטע</h2><div class="row" role="group" aria-label="סינון קטעים">' +
     [[1, "דרגה 1"], [2, "דרגה 2"], [3, "דרגה 3"], [4, "דרגה 4"], [5, "דרגה 5"], [0, "הכול"]].map(function (x) { return '<button class="chip" data-wl="' + x[0] + '" aria-pressed="' + (V.wl === x[0]) + '">' + x[1] + '</button>'; }).join("") +
     (mine.length ? '<button class="chip" data-wl="mine" aria-pressed="' + (V.wl === "mine") + '">' + MYT + '</button>' : "") + '</div>' +
@@ -18012,7 +18329,7 @@ GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><d
   [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
 /* ===== EROOM-END ===== */
 /* ===== FS-BEGIN: full screen during games and tasks; two clicks on the corner button bring the normal screen back ===== */
-var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1, stedit: 1 };
+var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1, stedit: 1, wiz: 1 };
 var FS = { off: false, arm: 0, tm: null, mine: false };
 function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function fsCan() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false; }
@@ -18109,6 +18426,8 @@ function renderWRev() {
   h += '<section class="card"><h2>3. במילים שלך</h2><label class="field"><span>חוזקות</span><textarea id="wrst" rows="2" dir="rtl" maxlength="400" placeholder="מה הלך טוב? למשל: אותיות ברורות, כתב מסודר, התמיד עד הסוף">' + esc(R0.st) + '</textarea></label><label class="field"><span>נקודות לחיזוק</span><textarea id="wrwk" rows="2" dir="rtl" maxlength="400" placeholder="על מה כדאי לעבוד? למשל: רווחים בין מילים, ההבדל בין ט ל־ת">' + esc(R0.wk) + '</textarea></label></section>';
   h += '<section class="card"><div class="apnums prbres"><span><b>' + (r.acc === null ? "—" : r.acc + "%") + '</b>דיוק בכתיב</span><span><b>' + r.sp + '</b>שגיאות כתיב</span><span><b>' + r.mi + '</b>מילים חסרות</span><span><b>' + Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "str"; }).length + '</b>חוזקות</span><span><b>' + Object.keys(R0.lv).filter(function (k) { return R0.lv[k] === "work"; }).length + '</b>לחיזוק</span></div>' +
     '<div class="nav-row"><button class="btn primary" id="wrsave">' + IC.save + 'שמירת הבדיקה ועדכון התוכנית</button></div><p class="small" id="wrnote" role="status"></p></section>';
+  if (w.wiz) h = h.replace('<section class="card"><h2>2. כתיבה ביד', wizRevHTML(w) + '<section class="card"><h2>2. כתיבה ביד');
+  if (w.wiz) h = h.replace('בדיקת מורה · כתיבה במחברת', 'בדיקת מורה · כותבים בשלבים (הוקלד במחשב)').replace('<b>כתיבה על הקטע</b>', '<b>חיבור אישי</b>');
   $("main").innerHTML = h;
   $("wrevback").addEventListener("click", function () { var b = R0.back; WREV = null; go(b === "wrev" ? (TEACH ? "tdash" : "home") : b); });
   function keep() { if ($("wrst")) R0.st = $("wrst").value; if ($("wrwk")) R0.wk = $("wrwk").value; if ($("wrnw")) R0.nw = $("wrnw").value; if ($("wrns")) R0.ns = $("wrns").value; }
