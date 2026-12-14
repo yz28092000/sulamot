@@ -1295,7 +1295,7 @@ body { background-image: radial-gradient(1100px 420px at 90% -120px, rgba(124, 7
 .cgbox { position: relative; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .45), 0 12px 28px -12px rgba(0, 0, 0, .55); }
 .cgcv { display: block; width: 100%; touch-action: manipulation; cursor: pointer; }
 .cgcv:focus-visible { outline: 4px solid #ffd000; outline-offset: -4px; }
-.socsb { font-weight: 800; background: #fff; color: #111; border-radius: 999px; padding: 2px 14px; white-space: nowrap; } .soctask { flex-wrap: wrap; } .st-soccer .cgcv { background: #2f9a47; }
+.socsb { font-weight: 800; background: #fff; color: #111; border-radius: 999px; padding: 2px 14px; white-space: nowrap; } .soctask { flex-wrap: wrap; } .bttask { flex-wrap: wrap; } .btveh { font-weight: 800; background: #5a6b2f; color: #fff; border-radius: 999px; padding: 2px 12px; white-space: nowrap; } .st-battle .cgcv { background: #9cbf5e; } .st-soccer .cgcv { background: #2f9a47; }
 .namehint { font-weight: 400; font-size: .8rem; color: var(--muted, #5b6781); }
 .mailpanel h2 { margin-top: 0; }
 .mailpanel .btn svg { width: 20px; height: 20px; }
@@ -7082,7 +7082,7 @@ function introFeat() {
     ["קריאה בקול עם משוב", "ספירה לאחור לפני ההקלטה, הדגשה של כל מילה שנקראת, קצב קריאה מדויק, ואפשרות להזיז את ההדגשה ידנית.", "#27a8ff"],
     ["כלים לקריאה נוחה", "קריאה עם ניקוד או בלעדיו, הגדלת אות וריווח שורות, מרקר להדגשה, צבע רקע שמתכוונן והקראה קולית.", "#0891b2"],
     ["סולם לכתיבה", "העתקה, הכתבה וכתיבה חופשית, בדיקת כתיב וכללי כתיבה, וכתיבה במחברת עם בדיקת המורה: חוזקות ונקודות לחיזוק.", "#ff4f8b"],
-    [n.g + " משחקים", "חדר בריחה, כדורגל המשפטים, תפזורות בשבעה סוגים, מירוץ תלת־ממדי, פיצרייה, מנוף משפטים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
+    [n.g + " משחקים", "שדה הקרב, חדר בריחה, כדורגל המשפטים, תפזורות בשבעה סוגים, מירוץ תלת־ממדי, פיצרייה, מנוף משפטים ועוד, עם שלבים וכוכבים.", "#ff8a1f"],
     ["סטודיו סרטים", "בונים סרט מסיפור בספרייה: " + n.sa + " דמויות, בעלי חיים, חפצים, מבנים וחנויות, " + n.sb + " רקעים, כתוביות מוקראות והורדת וידאו.", "#5a3ac8"],
     [n.ws + " סוגי דפי עבודה", "דפים מוכנים לכל רמה, מקריאה ועד פעלים ודקדוק, להדפסה או למילוי במחשב, ותיקייה אישית לכל לומד.", "#0f9d8a"],
     ["מפת למידה ומשימות לפי רמה", n.lm + " נושאים ברמות 1 עד 5. המשימות נפתחות ישר ברמה של הלומד, והמפה מציעה את הצעד הבא.", "#5b5bd6"],
@@ -9947,6 +9947,307 @@ GART.ssent = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><r
   [[262, 40, "דני"], [196, 104, "שיחק"], [120, 46, "בכדור"]].map(function (p) { return '<g><rect x="' + (p[0] - 30) + '" y="' + (p[1] - 13) + '" width="60" height="26" rx="8" fill="#1d5fc0" stroke="#fff" stroke-width="2"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" font-size="15" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">' + p[2] + '</text><circle cx="' + p[0] + '" cy="' + (p[1] - 22) + '" r="8" fill="#f2c9a0"/></g>'; }).join("") +
   '<path d="M262 50 L196 92 L120 56 L20 75" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 6" fill="none"/><circle cx="34" cy="75" r="8" fill="#fff" stroke="#222" stroke-width="1.5"/></svg>';
 /* ===== SSENT-END ===== */
+/* ===== BATTLE-BEGIN: word battlefield — the weapon grows with the stage; shoot only the misspelled words ===== */
+GAMES.battle = { dom: "spell", n: "שדה הקרב", d: "על כל כלי של האויב כתובה מילה. יורים רק במילים עם שגיאת כתיב, ומפוצצים אותן! ירייה במילה שכתובה נכון פוגעת במגן ומורידה ניקוד. בכל שלב כלי חדש: חייל, ג׳יפ, טנק, מטוס קרב ומסוק קרב.", hello: "מפוצצים את המילים עם השגיאות!", how: "", col: "#5a6b2f", lv: 1, act: 1 };
+GLV.battle = ["חייל עם רובה", "ג׳יפ עם מקלע", "טנק", "מטוס קרב", "מסוק קרב"];
+GLVD.battle = ["חייל עם רובה מול מטרות ורחפנים. 3 מילים בכל גל, ואחת עם שגיאה.", "ג׳יפ עם מקלע מול ג׳יפים ומשאיות. 4 מילים, 2 עם שגיאה.", "טנק מול טנקים של האויב. 4 מילים, 2 עם שגיאה, קצת יותר מהר.", "מטוס קרב מול מטוסים וכדורים פורחים. 5 מילים, 2 עם שגיאה.", "מסוק קרב מול כל הכלים. 6 מילים, 3 עם שגיאה, הכי מהר."];
+GSCHED.battle = [["קוראים את המילים שעל הכלים של האויב.", "לוחצים על כלי שעליו מילה עם שגיאת כתיב, והכלי שלכם יורה ומפוצץ אותו.", "מילה שכתובה נכון לא יורים בה: היא מוגנת, והניקוד יורד.", "כלי עם שגיאה שבורח חוזר עוד פעם. אחרי שתי בריחות הוא מסומן בצהוב."], "5–6 גלים", "4–6 דקות", 1];
+var BTCF = [
+  { n: 5, k: 3, bad: 1, same: 1, v: 0.06, kinds: ["tgt", "drone"] },
+  { n: 6, k: 4, bad: 2, same: 0, v: 0.066, kinds: ["jeep", "truck", "drone"] },
+  { n: 6, k: 4, bad: 2, same: 0, v: 0.074, kinds: ["tank", "tank", "jeep", "truck"] },
+  { n: 6, k: 5, bad: 2, same: 0, v: 0.08, kinds: ["plane", "plane", "blimp", "tank"] },
+  { n: 6, k: 6, bad: 3, same: 0, v: 0.088, kinds: ["heli", "plane", "tank", "jeep", "blimp"] }
+];
+var BTVEH = ["sold", "jeep", "tank", "jet", "heli"];
+var BTAIR = { drone: 1, plane: 1, blimp: 1, heli: 1 };
+ARI.battle = function () {
+  var lv = GM.ex.lv, cf = BTCF[lv], items = [], used = {};
+  var pool = Object.keys(SOCMISS).filter(function (w) { return lv < 2 ? w.length <= 5 : (lv > 3 ? w.length >= 3 : true); }).filter(function (w) { return socMiss(w, 1).length; });
+  function fresh() { var tr = 0, w; do { w = gpick(pool); } while (used[w] && tr++ < 80); used[w] = 1; return w; }
+  for (var i = 0; i < cf.n; i++) {
+    var e = [], b;
+    for (b = 0; b < cf.bad; b++) { var w = fresh(); e.push({ s: socMiss(w, 1)[0], ok: false, w: w }); }
+    if (cf.same) e.push({ s: e[0].w, ok: true, w: e[0].w });
+    while (e.length < cf.k) { var g = fresh(); e.push({ s: g, ok: true, w: g }); }
+    items.push({ e: shuffle(e) });
+  }
+  GM.ex.cf = cf; GM.ex.bs = 0; GM.items = items; GM.n = items.length;
+};
+ARR.battle = function () {
+  var lv = GM.ex.lv;
+  $("main").innerHTML = gmFrame('<div class="cgtask bttask"><span class="arqtag">גל ' + (GM.i + 1) + ' מתוך ' + GM.n + '</span><span>יורים רק במילים עם <b>שגיאת כתיב</b>. מילה נכונה מוגנת!</span><span class="btveh">' + esc(GLV.battle[lv]) + '</span><span class="socsb" id="btsc" aria-live="polite"></span></div>' + cgHTML() + '<p class="small cghelp">לוחצים על הכלי או על השלט שלו. במקלדת: מקישים את המספר שליד המילה.</p><div id="arfb"></div>');
+  gmBind(); btRun(GM.items[GM.i]);
+};
+/* sounds, made in the browser */
+function btShot(k) {
+  var c = socAC(); if (!c) return;
+  try {
+    var t = c.currentTime, big = k === "tank", s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = socNoiseBuf(c); f.type = big ? "lowpass" : "bandpass"; f.frequency.value = big ? 900 : (k === "jet" || k === "heli" ? 1400 : 2200);
+    var d = big ? 0.5 : (k === "jet" || k === "heli" ? 0.45 : 0.09);
+    g.gain.setValueAtTime(socVol(big ? 0.7 : 0.35), t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t, Math.random()); s.stop(t + d + 0.02);
+    if (big) { var o = c.createOscillator(), og = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(35, t + 0.35); og.gain.setValueAtTime(socVol(0.6), t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.42); }
+  } catch (e) {}
+}
+function btBoom(big) {
+  var c = socAC(); if (!c) return;
+  try {
+    var t = c.currentTime, dur = big ? 2.2 : 1.3, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = socNoiseBuf(c); s.loop = true; f.type = "lowpass"; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(120, t + dur);
+    g.gain.setValueAtTime(socVol(0.9), t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+    var o = c.createOscillator(), og = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(28, t + 0.7);
+    og.gain.setValueAtTime(socVol(0.8), t); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.8); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.85);
+  } catch (e) {}
+}
+function btClang() {
+  var c = socAC(); if (!c) return;
+  try { var t = c.currentTime; [1180, 1770, 2630].forEach(function (fq, i) { var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = fq; g.gain.setValueAtTime(socVol(0.16 / (i + 1)), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.62); }); } catch (e) {}
+}
+function btRun(it) {
+  var G = cgInit(0.6, 340, 580), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, lv = GM.ex.lv, veh = BTVEH[lv], alive = function () { return false; };
+  var calm = calmOn(), slow = (calm ? 0.8 : 1) * (tpOn() ? 1 : 0.75), t = 0, shake = 0, flash = 0, ended = false;
+  var sparks = [], debris = [], floats = [], booms = [], smoke = [], scorch = [], shots = [], wrecks = [];
+  var gy = H * 0.6, laneG = [H * 0.66, H * 0.79], laneA = [H * 0.21, H * 0.34, H * 0.47], air = veh === "jet" || veh === "heli";
+  var me = { x: W * 0.5, tx: W * 0.5, y: air ? H - 58 : H - 26, aim: -Math.PI / 2, cd: 0, recoil: 0 };
+  var kills = 0, friendly = 0, missed = 0, nBad = it.e.filter(function (o) { return !o.ok; }).length, fs = Math.max(16, Math.min(22, W / 36));
+  var gi = 0, ai = 0, laneN = {};
+  var foes = it.e.map(function (o, i) {
+    var kind = cf.kinds[i % cf.kinds.length], isAir = !!BTAIR[kind], ln = isAir ? ai++ % laneA.length : gi++ % laneG.length, key = (isAir ? "a" : "g") + ln, k = laneN[key] = (laneN[key] || 0) + 1;
+    var dir = (ln + (isAir ? 1 : 0)) % 2 ? -1 : 1, gap = Math.max(W * 0.55, 260);
+    return { o: o, n: i + 1, kind: kind, air: isAir, y: isAir ? laneA[ln] : laneG[ln], dir: dir, x: dir > 0 ? -70 - (k - 1) * gap - Math.random() * 60 : W + 70 + (k - 1) * gap + Math.random() * 60, v: cf.v * W * slow * (isAir ? 1.2 : 1) * (0.9 + Math.random() * 0.2), esc: 0, ph: Math.random() * 6, st: "", shield: 0, dead: false, pend: false };
+  });
+  function sc() { var e = $("btsc"); if (e) e.innerHTML = 'ניקוד: <b>' + GM.ex.bs + '</b> · פוצצתם ' + kills + ' מתוך ' + nBad; }
+  sc();
+  /* the landscape, drawn once */
+  var L = cgLayer(G), b = L.c, rnd = srand(41 + lv * 7), i;
+  var SKY = [["#9fd4ff", "#e9f6ff"], ["#7cc2f2", "#d9efff"], ["#e6b46c", "#f7dca6"], ["#3b86d6", "#bfe3ff"], ["#47306b", "#f29a5e"]][lv];
+  var sg = b.createLinearGradient(0, 0, 0, gy); sg.addColorStop(0, SKY[0]); sg.addColorStop(1, SKY[1]); b.fillStyle = sg; b.fillRect(0, 0, W, gy + 2);
+  var sunx = W * (0.15 + rnd() * 0.2), suny = gy * (lv === 4 ? 0.8 : 0.25), su = b.createRadialGradient(sunx, suny, 4, sunx, suny, 70); su.addColorStop(0, lv === 4 ? "#ffd27a" : "#fffbe0"); su.addColorStop(0.3, lv === 4 ? "rgba(255,170,90,.7)" : "rgba(255,250,210,.6)"); su.addColorStop(1, "rgba(255,255,255,0)"); b.fillStyle = su; b.fillRect(sunx - 70, suny - 70, 140, 140);
+  for (i = 0; i < 6; i++) arCloud(b, rnd() * W, gy * (0.1 + rnd() * 0.5), 0.6 + rnd() * 0.8, lv === 4 ? 0.35 : 0.75);
+  b.globalAlpha = 1;
+  [["rgba(110,120,140,.55)", 0.62, 70], ["rgba(90,100,90,.8)", 0.8, 40]].forEach(function (m) { b.fillStyle = lv === 4 ? "rgba(60,40,70," + (m[1] - 0.1) + ")" : m[0]; b.beginPath(); b.moveTo(0, gy); for (var x = 0; x <= W + 40; x += 40) b.lineTo(x, gy - m[2] * (0.3 + rnd() * 0.7)); b.lineTo(W, gy); b.closePath(); b.fill(); });
+  var GR = [["#d8c08a", "#b99a5f"], ["#9cbf5e", "#6f9442"], ["#d2a865", "#a97f42"], ["#8fb85a", "#5d8a3a"], ["#7a6a5a", "#4a3e36"]][lv];
+  var gg = b.createLinearGradient(0, gy, 0, H); gg.addColorStop(0, GR[0]); gg.addColorStop(1, GR[1]); b.fillStyle = gg; b.fillRect(0, gy, W, H - gy);
+  b.fillStyle = "rgba(0,0,0,.12)"; laneG.forEach(function (y) { b.fillRect(0, y + 8, W, 16); });
+  b.strokeStyle = "rgba(255,255,255,.25)"; b.setLineDash([18, 22]); b.lineWidth = 2; laneG.forEach(function (y) { b.beginPath(); b.moveTo(0, y + 16); b.lineTo(W, y + 16); b.stroke(); }); b.setLineDash([]);
+  for (i = 0; i < 26; i++) { var rx = rnd() * W, ry = gy + 6 + rnd() * (H - gy - 10); b.fillStyle = rnd() < 0.5 ? "rgba(70,60,40,.35)" : "rgba(60,90,40,.35)"; b.beginPath(); b.ellipse(rx, ry, 4 + rnd() * 10, 2 + rnd() * 4, 0, 0, 7); b.fill(); }
+  if (!air) { for (i = 0; i < 9; i++) { var sx = W * 0.5 + (i - 4) * 26; b.fillStyle = "#b59a64"; rr(b, sx - 13, H - 16, 26, 14, 6); b.fill(); b.strokeStyle = "rgba(0,0,0,.25)"; b.lineWidth = 1; b.stroke(); } }
+  /* the enemy's vehicles, drawn facing their direction */
+  function unit(e) {
+    c.save(); c.translate(e.x, e.y + (e.air ? Math.sin(t * 2 + e.ph) * 4 : 0)); c.scale(e.dir, 1);
+    var k = e.kind, red = "#8b2f2f", dk = "#4a4f57", mt = "#6b7280";
+    if (k === "tgt") { c.fillStyle = "#6b4a2b"; c.fillRect(-3, -6, 6, 22); c.fillStyle = "#555"; rr(c, -22, 12, 44, 8, 4); c.fill(); [[22, "#fff"], [17, red], [11, "#fff"], [5, red]].forEach(function (r) { c.fillStyle = r[1]; c.beginPath(); c.arc(0, -22, r[0], 0, 7); c.fill(); }); }
+    else if (k === "drone") { c.fillStyle = dk; rr(c, -18, -6, 36, 12, 6); c.fill(); c.strokeStyle = dk; c.lineWidth = 3; c.beginPath(); c.moveTo(-26, -8); c.lineTo(26, -8); c.stroke(); c.fillStyle = "rgba(200,200,200,.6)"; [-26, 26].forEach(function (x) { c.beginPath(); c.ellipse(x, -10, 14 * Math.abs(Math.sin(t * 30)), 2.5, 0, 0, 7); c.fill(); }); c.fillStyle = "#ff4d4d"; c.beginPath(); c.arc(0, 4, 3, 0, 7); c.fill(); }
+    else if (k === "jeep" || k === "truck") {
+      var tl = k === "truck" ? 58 : 44;
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 14, tl * 0.6, 5, 0, 0, 7); c.fill();
+      c.fillStyle = k === "truck" ? "#5b5f3a" : "#6a5b3a"; rr(c, -tl / 2, -14, tl, 22, 5); c.fill();
+      c.fillStyle = "#3d3f2a"; if (k === "truck") { rr(c, -tl / 2, -30, tl * 0.62, 18, 3); c.fill(); } else { c.fillStyle = "#333"; c.fillRect(-4, -26, 3, 12); c.fillRect(-12, -27, 20, 3); }
+      c.fillStyle = "#9cc7e6"; rr(c, tl * 0.16, -24, tl * 0.26, 12, 3); c.fill(); c.fillStyle = k === "truck" ? "#5b5f3a" : "#6a5b3a"; c.fillRect(tl * 0.12, -14, tl * 0.38, 2);
+      [-tl * 0.3, tl * 0.3].forEach(function (x) { c.fillStyle = "#1e1e1e"; c.beginPath(); c.arc(x, 9, 8, 0, 7); c.fill(); c.fillStyle = "#777"; c.beginPath(); c.arc(x, 9, 3.5, 0, 7); c.fill(); });
+    }
+    else if (k === "tank") {
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 14, 40, 6, 0, 0, 7); c.fill();
+      c.fillStyle = "#2b2b2b"; rr(c, -34, 0, 68, 14, 7); c.fill(); c.fillStyle = "#555"; for (var w = -26; w <= 26; w += 13) { c.beginPath(); c.arc(w, 7, 4.5, 0, 7); c.fill(); }
+      c.fillStyle = "#6b4b3e"; c.beginPath(); c.moveTo(-32, 0); c.lineTo(-26, -12); c.lineTo(30, -12); c.lineTo(34, 0); c.closePath(); c.fill();
+      c.fillStyle = "#5a3d32"; rr(c, -14, -24, 30, 13, 6); c.fill(); c.fillStyle = "#3a2a24"; c.fillRect(14, -21, 30, 5);
+    }
+    else if (k === "plane") {
+      c.fillStyle = "#7d8590"; c.beginPath(); c.moveTo(34, 0); c.quadraticCurveTo(22, -9, -24, -6); c.lineTo(-34, -20); c.lineTo(-40, -20); c.lineTo(-36, 2); c.lineTo(-24, 6); c.quadraticCurveTo(22, 8, 34, 0); c.fill();
+      c.fillStyle = "#5c636d"; c.beginPath(); c.moveTo(6, 2); c.lineTo(-14, 16); c.lineTo(-22, 16); c.lineTo(-10, 2); c.fill();
+      c.fillStyle = "#9fd0f0"; c.beginPath(); c.ellipse(16, -5, 9, 4, 0, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,160,60," + (0.5 + 0.4 * Math.sin(t * 30)) + ")"; c.beginPath(); c.ellipse(-40, -1, 7, 3, 0, 0, 7); c.fill();
+    }
+    else if (k === "blimp") {
+      var bg = c.createLinearGradient(0, -20, 0, 18); bg.addColorStop(0, "#c9c2b6"); bg.addColorStop(1, "#7a7366"); c.fillStyle = bg; c.beginPath(); c.ellipse(0, -4, 44, 18, 0, 0, 7); c.fill();
+      c.fillStyle = "#6a635a"; c.beginPath(); c.moveTo(-38, -4); c.lineTo(-52, -18); c.lineTo(-52, 10); c.closePath(); c.fill(); c.fillStyle = "#4b463f"; rr(c, -10, 13, 22, 8, 3); c.fill();
+    }
+    else if (k === "heli") {
+      c.fillStyle = "#4e5a3a"; c.beginPath(); c.ellipse(4, 0, 24, 11, 0, 0, 7); c.fill(); c.fillRect(-40, -4, 30, 6); c.fillRect(-42, -12, 5, 12);
+      c.fillStyle = "#9fd0f0"; c.beginPath(); c.ellipse(16, -3, 9, 6, 0, 0, 7); c.fill(); c.fillStyle = "#333"; c.fillRect(-2, -15, 4, 5); c.fillRect(-10, 11, 30, 2);
+      c.fillStyle = "rgba(60,60,60,.55)"; c.beginPath(); c.ellipse(0, -16, 40 * Math.abs(Math.cos(t * 26)), 2.5, 0, 0, 7); c.fill();
+    }
+    c.restore();
+    if (e.shield > 0) { c.save(); c.globalAlpha = Math.min(1, e.shield * 1.6); c.strokeStyle = "#7fd8ff"; c.lineWidth = 4; c.shadowColor = "#7fd8ff"; c.shadowBlur = 18; c.beginPath(); c.arc(e.x, e.y - 8, 46, 0, 7); c.stroke(); c.fillStyle = "rgba(127,216,255,.18)"; c.fill(); c.restore(); }
+  }
+  function sign(e) {
+    c.font = fs + "px " + CGF; var tw = Math.max(54, c.measureText(e.o.s).width + 26), th = fs * 1.75, x = e.x, y = e.y - (e.kind === "tgt" ? 62 : (e.air ? 44 : 52)) + (e.air ? Math.sin(t * 2 + e.ph) * 4 : 0);
+    var hint = !e.o.ok && e.esc >= 2;
+    c.save();
+    c.strokeStyle = "rgba(40,40,40,.6)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + th / 2); c.lineTo(x, y + th / 2 + 10); c.stroke();
+    if (hint) { c.shadowColor = "#ffd23f"; c.shadowBlur = 16 + 8 * Math.sin(t * 7); }
+    c.fillStyle = e.st === "ok" ? "#1f7a4a" : "rgba(28,32,40,.9)"; rr(c, x - tw / 2, y - th / 2, tw, th, 9); c.fill(); c.shadowBlur = 0;
+    c.strokeStyle = hint ? "#ffd23f" : (e.st === "ok" ? "#9dffc8" : "rgba(255,255,255,.75)"); c.lineWidth = hint ? 3 : 1.6; c.stroke();
+    cgText(c, e.o.s + (e.st === "ok" ? " ✓" : ""), x, y + 1, fs, "#fff");
+    c.restore();
+    c.fillStyle = "#ffd23f"; c.beginPath(); c.arc(x + tw / 2, y - th / 2, 10, 0, 7); c.fill(); cgText(c, String(e.n), x + tw / 2, y - th / 2 + 1, 12, "#222");
+    e.box = [x - tw / 2 - 6, y - th / 2 - 8, tw + 12, (e.y + 22) - (y - th / 2) + 10];
+  }
+  /* the learner's weapon */
+  function hero() {
+    var x = me.x, y = me.y, a = me.aim, rc = me.recoil;
+    c.save();
+    if (veh === "sold") {
+      c.translate(x, y); c.scale(1.4, 1.4); c.translate(-x, -y);
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x, y + 12, 16, 4, 0, 0, 7); c.fill();
+      c.fillStyle = "#3e4a2a"; c.fillRect(x - 7, y - 6, 5, 18); c.fillRect(x + 2, y - 6, 5, 18);
+      c.fillStyle = "#56663a"; rr(c, x - 10, y - 30, 20, 26, 6); c.fill();
+      c.fillStyle = "#f0c9a0"; c.beginPath(); c.arc(x, y - 38, 8, 0, 7); c.fill();
+      c.fillStyle = "#3f4d2b"; c.beginPath(); c.arc(x, y - 40, 10, Math.PI, 0); c.fill(); c.fillRect(x - 12, y - 41, 24, 3);
+      c.translate(x, y - 22); c.rotate(a); c.fillStyle = "#2a2a2a"; c.fillRect(-4 - rc, -3, 34, 5); c.fillStyle = "#6b4a2b"; c.fillRect(-10 - rc, -3, 9, 7);
+    } else if (veh === "jeep") {
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x, y + 14, 40, 6, 0, 0, 7); c.fill();
+      c.fillStyle = "#4d6a3a"; rr(c, x - 36, y - 12, 72, 20, 6); c.fill(); c.fillStyle = "#3b5530"; c.fillRect(x - 36, y - 14, 72, 4);
+      [-24, 24].forEach(function (d) { c.fillStyle = "#1c1c1c"; c.beginPath(); c.arc(x + d, y + 8, 9, 0, 7); c.fill(); c.fillStyle = "#888"; c.beginPath(); c.arc(x + d, y + 8, 3.5, 0, 7); c.fill(); });
+      c.fillStyle = "#333"; c.fillRect(x - 3, y - 26, 6, 14);
+      c.translate(x, y - 26); c.rotate(a); c.fillStyle = "#222"; c.fillRect(-8 - rc, -4, 40, 7); c.fillStyle = "#444"; rr(c, -12 - rc, -7, 16, 13, 3); c.fill();
+    } else if (veh === "tank") {
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x, y + 14, 50, 7, 0, 0, 7); c.fill();
+      c.fillStyle = "#242424"; rr(c, x - 44, y - 2, 88, 16, 8); c.fill(); c.fillStyle = "#5a5a5a"; for (var w = -34; w <= 34; w += 17) { c.beginPath(); c.arc(x + w, y + 6, 5.5, 0, 7); c.fill(); }
+      c.fillStyle = "#56703a"; c.beginPath(); c.moveTo(x - 42, y - 2); c.lineTo(x - 34, y - 16); c.lineTo(x + 34, y - 16); c.lineTo(x + 42, y - 2); c.closePath(); c.fill();
+      c.fillStyle = "#4a6232"; c.beginPath(); c.ellipse(x, y - 20, 22, 10, 0, 0, 7); c.fill();
+      c.translate(x, y - 22); c.rotate(a); c.fillStyle = "#3b4f28"; c.fillRect(8 - rc, -3.5, 42, 7); c.fillRect(46 - rc, -5, 8, 10);
+    } else if (veh === "jet") {
+      var bob = Math.sin(t * 2) * 3; c.translate(x, y + bob); c.rotate(a + Math.PI / 2);
+      c.fillStyle = "rgba(255,170,60," + (0.6 + 0.3 * Math.sin(t * 40)) + ")"; c.beginPath(); c.moveTo(-5, 30); c.lineTo(0, 46 + Math.random() * 8); c.lineTo(5, 30); c.fill();
+      c.fillStyle = "#8f9aa6"; c.beginPath(); c.moveTo(0, -36); c.lineTo(6, -16); c.lineTo(32, 10); c.lineTo(32, 16); c.lineTo(7, 10); c.lineTo(12, 26); c.lineTo(12, 30); c.lineTo(-12, 30); c.lineTo(-12, 26); c.lineTo(-7, 10); c.lineTo(-32, 16); c.lineTo(-32, 10); c.lineTo(-6, -16); c.closePath(); c.fill();
+      c.fillStyle = "#5e6874"; c.fillRect(-2, -10, 4, 36); c.fillStyle = "#7fc6f2"; c.beginPath(); c.ellipse(0, -14, 3.6, 8, 0, 0, 7); c.fill();
+      c.fillStyle = "#1d5fc0"; c.beginPath(); c.arc(-20, 12, 3, 0, 7); c.arc(20, 12, 3, 0, 7); c.fill();
+    } else {
+      var bb = Math.sin(t * 2.2) * 4; c.translate(x, y + bb);
+      c.fillStyle = "#3f5a3a"; c.beginPath(); c.ellipse(0, 0, 28, 13, 0, 0, 7); c.fill(); c.fillRect(-56, -4, 30, 7); c.fillRect(-58, -14, 6, 14);
+      c.fillStyle = "#8fd0f0"; c.beginPath(); c.ellipse(14, -3, 10, 7, 0, 0, 7); c.fill(); c.fillStyle = "#333"; c.fillRect(-14, 13, 32, 3); c.fillRect(-2, -18, 4, 6);
+      c.fillStyle = "rgba(50,50,50,.5)"; c.beginPath(); c.ellipse(0, -20, 46 * Math.abs(Math.cos(t * 28)), 3, 0, 0, 7); c.fill();
+      c.translate(10, 12); c.rotate(a); c.fillStyle = "#222"; c.fillRect(-rc, -2.5, 26, 5);
+    }
+    c.restore();
+  }
+  function muzzle() {
+    if (veh === "jet") return { x: me.x + Math.cos(me.aim) * 36, y: me.y + Math.sin(me.aim) * 36 };
+    if (veh === "heli") return { x: me.x + 10 + Math.cos(me.aim) * 26, y: me.y + 12 + Math.sin(me.aim) * 26 };
+    var o = { sold: [-31, 42], jeep: [-26, 32], tank: [-22, 54] }[veh];
+    return { x: me.x + Math.cos(me.aim) * o[1], y: me.y + o[0] + Math.sin(me.aim) * o[1] };
+  }
+  function fire(e, px, py) {
+    if (ended || GM.paused || me.cd > 0) return;
+    if (e && (e.dead || e.pend)) return;
+    var tx = e ? e.x : px, ty = e ? e.y - 8 : py;
+    me.tx = Math.max(60, Math.min(W - 60, tx)); me.aim = Math.atan2(ty - (me.y - 20), tx - me.x);
+    if (!air && me.aim > -0.12) me.aim = -0.12; if (!air && me.aim < -Math.PI + 0.12) me.aim = -Math.PI + 0.12;
+    me.cd = veh === "tank" ? 0.6 : 0.35; me.recoil = veh === "tank" ? 8 : 4; if (e) e.pend = true;
+    var m = muzzle(), n = veh === "jeep" ? 3 : 1, sp = { sold: 1500, jeep: 1500, tank: 950, jet: 640, heli: 760 }[veh];
+    for (var k = 0; k < n; k++) shots.push({ x: m.x, y: m.y, e: e, px: px, py: py, sp: sp, wait: k * 0.08, tr: [], first: k === 0, acc: veh === "jet" ? 1 : 0 });
+    sparks.push({ x: m.x, y: m.y, vx: 0, vy: 0, l: 0.12, c: "#fff3b0", s: veh === "tank" ? 12 : 7 });
+    if (veh === "tank" && !calm) shake = Math.max(shake, 0.12);
+    btShot(veh); if (veh === "jeep") { setTimeout(function () { btShot("jeep"); }, 80); setTimeout(function () { btShot("jeep"); }, 160); }
+  }
+  function boom(x, y, big) {
+    booms.push({ x: x, y: y, t: 0, R: big ? 60 : 40 });
+    for (var k = 0; k < (big ? 14 : 8); k++) smoke.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 20, r: 10 + Math.random() * 14, vx: (Math.random() - 0.5) * 20, vy: -18 - Math.random() * 24, l: 2 + Math.random() * 1.6, d: 0.3 + Math.random() * 0.5 });
+    for (k = 0; k < (big ? 22 : 12); k++) { var a = -Math.PI * Math.random(), v = 120 + Math.random() * 260; debris.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 0.8 + Math.random() * 0.8, c: ["#3a3a3a", "#5a5047", "#2b2b2b", "#7a6a55"][k % 4], s: 2 + Math.random() * 3 }); }
+    cgBurst(sparks, x, y, ["#ffe27a", "#ff9a3c", "#ff5a1a", "#fff"], big ? 30 : 18, big ? 260 : 180);
+    if (!calm) { shake = Math.max(shake, big ? 0.45 : 0.3); flash = big ? 0.22 : 0.14; }
+    btBoom(big);
+  }
+  function hit(e) {
+    if (e.dead) return; e.pend = false;
+    if (!e.o.ok) {
+      e.dead = true; kills++; GM.ex.bs += 100;
+      floats.push({ x: e.x, y: e.y - 70, t: "+100", c: "#ffd23f", l: 1.3, fs: 26 }); floats.push({ x: e.x, y: e.y - 40, t: "נכון: " + e.o.w, c: "#9dffc8", l: 1.8 });
+      boom(e.x, e.y - 6, true);
+      if (e.air) wrecks.push({ kind: e.kind, x: e.x, y: e.y, vx: e.dir * e.v * 0.6, vy: -20, rot: 0, vr: e.dir * (1.5 + Math.random()), dir: e.dir, ph: e.ph });
+      else scorch.push({ x: e.x, y: e.y + 10, r: 36 });
+      gmSayNow("בום! ׳" + e.o.s + "׳ הייתה עם שגיאה. כותבים: " + e.o.w, "cheer");
+      if (!calm && kills === nBad) confetti(16);
+    } else {
+      friendly++; e.st = "ok"; e.shield = 1; GM.ex.bs = Math.max(0, GM.ex.bs - 50);
+      floats.push({ x: e.x, y: e.y - 70, t: "−50", c: "#ff8a80", l: 1.3, fs: 26 }); floats.push({ x: e.x, y: e.y - 40, t: "כתובה נכון", c: "#bfe8ff", l: 1.5 });
+      cgBurst(sparks, e.x, e.y - 8, ["#bfe8ff", "#fff", "#7fd8ff"], 14, 160); btClang();
+      gmSayNow("׳" + e.o.s + "׳ כתובה נכון, והיא מוגנת. יורים רק במילים עם שגיאה.", "think");
+    }
+    sc(); gmHudUpdate(); check();
+  }
+  function check() {
+    if (ended) return;
+    if (foes.every(function (e) { return e.o.ok || e.dead; })) { ended = true; setTimeout(function () { if (alive()) finish(); }, 1400); }
+  }
+  function finish() {
+    var s = kills === nBad ? (friendly === 0 ? 1 : (friendly === 1 ? 0.5 : 0)) : (kills > 0 && friendly === 0 ? 0.5 : 0);
+    gmCredit(s); gmHudUpdate();
+    var list = it.e.filter(function (o) { return !o.ok; }).map(function (o) { return '<b>' + esc(o.s) + '</b> ← כותבים <b>' + esc(o.w) + '</b>'; }).join(" · ");
+    var head = s >= 1 ? "גל מושלם! פוצצתם את כל המילים עם השגיאות. " : (kills === nBad ? "פוצצתם את כל המילים עם השגיאות, אבל יריתם גם במילה נכונה. " : "חלק מהמילים עם השגיאות ברחו. ");
+    arFeedback(s >= 1, head + "המילים עם השגיאות: " + list, GM.i + 1 >= GM.n ? "לסיום הקרב" : "לגל הבא", function () { gmNext(s); });
+  }
+  function pickAt(p) { var best = null, bd = 1e9; foes.forEach(function (e) { if (e.dead || !e.box) return; var bx = e.box; if (p.x >= bx[0] && p.x <= bx[0] + bx[2] && p.y >= bx[1] && p.y <= bx[1] + bx[3]) { var d = Math.hypot(p.x - e.x, p.y - e.y); if (d < bd) { bd = d; best = e; } } }); return best; }
+  G.cv.addEventListener("pointerdown", function (ev) { var p = cgPt(G.cv, ev), e = pickAt(p); if (e) fire(e); else if (p.y < H - 40) fire(null, p.x, p.y); });
+  G.cv.setAttribute("aria-label", "שדה הקרב. המילים: " + foes.map(function (e) { return e.n + ": " + e.o.s; }).join(", ") + ". מקישים את המספר כדי לירות.");
+  cgKeys(function (ev) { var k = parseInt(ev.key, 10); if (k >= 1 && k <= foes.length) { ev.preventDefault(); var e = foes[k - 1]; if (!e.dead) { if (e.x < 20 || e.x > W - 20) { floats.push({ x: W / 2, y: H * 0.5, t: "הכלי עוד לא על המסך", c: "#fff", l: 1 }); return; } fire(e); } } });
+  cgLoop("battle", function (dt) {
+    t += dt; me.cd = Math.max(0, me.cd - dt); me.recoil = Math.max(0, me.recoil - dt * 30);
+    me.x += (me.tx - me.x) * Math.min(1, dt * ({ sold: 1.6, jeep: 3, tank: 1.8, jet: 4, heli: 3 }[veh]));
+    foes.forEach(function (e) {
+      if (e.dead) return; e.x += e.dir * e.v * dt; e.shield = Math.max(0, e.shield - dt);
+      if ((e.dir > 0 && e.x > W + 90) || (e.dir < 0 && e.x < -90)) {
+        e.x = e.dir > 0 ? -90 - Math.random() * W * 0.3 : W + 90 + Math.random() * W * 0.3; e.pend = false;
+        if (!e.o.ok && !ended) { e.esc++; if (e.esc >= 3) { e.dead = true; missed++; floats.push({ x: e.dir > 0 ? W - 90 : 90, y: e.y - 40, t: "ברח! כותבים: " + e.o.w, c: "#ffd6cf", l: 2 }); gmSayNow("׳" + e.o.s + "׳ ברחה. כותבים: " + e.o.w, "sad"); sc(); check(); } }
+      }
+    });
+    shots.forEach(function (s) {
+      if (s.wait > 0) { s.wait -= dt; return; }
+      var tx = s.e ? s.e.x : s.px, ty = s.e ? s.e.y - 8 : s.py, dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy);
+      if (s.acc) s.sp += 900 * dt;
+      var st = s.sp * dt; s.tr.push([s.x, s.y]); if (s.tr.length > (veh === "jet" || veh === "heli" ? 14 : 5)) s.tr.shift();
+      if ((veh === "jet" || veh === "heli" || veh === "tank") && Math.random() < 0.6) smoke.push({ x: s.x, y: s.y, r: 4 + Math.random() * 3, vx: 0, vy: -6, l: 0.8, d: 0.2 });
+      if (d <= st || (s.e && s.e.dead && s.first)) { s.done = true; if (s.e) { if (s.first) hit(s.e); } else { cgBurst(sparks, s.x, s.y, ["#c8b38a", "#8a7a5a"], 8, 80); } return; }
+      s.x += dx / d * st; s.y += dy / d * st;
+    });
+    shots = shots.filter(function (s) { return !s.done; });
+    wrecks.forEach(function (w) { w.vy += 260 * dt; w.x += w.vx * dt; w.y += w.vy * dt; w.rot += w.vr * dt; if (Math.random() < 0.8) smoke.push({ x: w.x, y: w.y, r: 8 + Math.random() * 6, vx: 0, vy: -10, l: 1.4, d: 0.5 }); if (w.y > gy + 20) { w.done = true; boom(w.x, gy + 18, false); scorch.push({ x: w.x, y: gy + 22, r: 30 }); } });
+    wrecks = wrecks.filter(function (w) { return !w.done; });
+    var sx = shake > 0 ? (Math.random() - 0.5) * 12 * shake / 0.45 : 0, sy = shake > 0 ? (Math.random() - 0.5) * 8 * shake / 0.45 : 0; shake = Math.max(0, shake - dt);
+    c.save(); c.translate(sx, sy); c.drawImage(L.el, 0, 0, W, H);
+    scorch.forEach(function (s) { var g = c.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.r); g.addColorStop(0, "rgba(20,15,10,.75)"); g.addColorStop(1, "rgba(20,15,10,0)"); c.fillStyle = g; c.beginPath(); c.ellipse(s.x, s.y, s.r, s.r * 0.35, 0, 0, 7); c.fill(); });
+    var order = foes.filter(function (e) { return !e.dead; }).sort(function (a, b) { return a.y - b.y; });
+    order.forEach(unit);
+    wrecks.forEach(function (w) { c.save(); c.translate(w.x, w.y); c.rotate(w.rot); c.globalAlpha = 0.9; c.fillStyle = "#3a3a3a"; rr(c, -30, -8, 60, 16, 6); c.fill(); c.fillStyle = "rgba(255,140,40," + (0.6 + 0.4 * Math.sin(t * 30)) + ")"; c.beginPath(); c.arc(0, 0, 9, 0, 7); c.fill(); c.restore(); });
+    smoke.forEach(function (s) { if (s.d > 0) { s.d -= dt; } else { s.l -= dt; } s.x += s.vx * dt; s.y += s.vy * dt; s.r += 10 * dt; if (s.l > 0) { c.globalAlpha = Math.min(0.55, s.l * 0.35); c.fillStyle = s.d > 0 ? "#5a4a3a" : "#6b6b6b"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 7); c.fill(); } });
+    c.globalAlpha = 1; smoke = smoke.filter(function (s) { return s.l > 0; });
+    order.forEach(sign);
+    shots.forEach(function (s) {
+      if (s.wait > 0 || !s.tr.length) return;
+      c.save(); c.lineCap = "round";
+      if (veh === "jet" || veh === "heli") { c.strokeStyle = "rgba(230,230,230,.7)"; c.lineWidth = 4; c.beginPath(); s.tr.forEach(function (p, k) { c[k ? "lineTo" : "moveTo"](p[0], p[1]); }); c.lineTo(s.x, s.y); c.stroke(); c.fillStyle = "#e9edf2"; c.beginPath(); c.arc(s.x, s.y, 4, 0, 7); c.fill(); c.fillStyle = "#ffb347"; c.beginPath(); c.arc(s.tr[s.tr.length - 1][0], s.tr[s.tr.length - 1][1], 3.5, 0, 7); c.fill(); }
+      else { c.strokeStyle = veh === "tank" ? "rgba(255,200,120,.95)" : "rgba(255,240,150,.95)"; c.lineWidth = veh === "tank" ? 5 : 2.5; c.shadowColor = "#ffcc66"; c.shadowBlur = 8; c.beginPath(); c.moveTo(s.tr[0][0], s.tr[0][1]); c.lineTo(s.x, s.y); c.stroke(); }
+      c.restore();
+    });
+    hero();
+    booms.forEach(function (bm) {
+      bm.t += dt; var p = bm.t / 0.7; if (p >= 1) return;
+      var r = bm.R * (0.4 + 0.9 * Math.min(1, bm.t / 0.22));
+      c.save(); c.globalAlpha = 1 - p;
+      var g = c.createRadialGradient(bm.x, bm.y, 0, bm.x, bm.y, r); g.addColorStop(0, "#fffbe6"); g.addColorStop(0.25, "#ffe066"); g.addColorStop(0.55, "#ff8c1a"); g.addColorStop(0.85, "rgba(200,40,10,.6)"); g.addColorStop(1, "rgba(120,20,0,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(bm.x, bm.y, r, 0, 7); c.fill();
+      for (var k = 0; k < 5; k++) { var a = k * 1.26 + bm.x, rr2 = r * 0.45; c.fillStyle = "rgba(255," + (120 + k * 20) + ",40," + (0.7 * (1 - p)) + ")"; c.beginPath(); c.arc(bm.x + Math.cos(a) * r * 0.55, bm.y + Math.sin(a) * r * 0.4 - p * 20, rr2, 0, 7); c.fill(); }
+      c.strokeStyle = "rgba(255,255,255," + (0.8 * (1 - p)) + ")"; c.lineWidth = 3; c.beginPath(); c.ellipse(bm.x, bm.y, bm.R * 2.4 * p, bm.R * 1.1 * p, 0, 0, 7); c.stroke();
+      c.restore();
+    });
+    booms = booms.filter(function (bm) { return bm.t < 0.7; });
+    cgParts(c, debris, dt, 520); cgParts(c, sparks, dt, 120); arFloats(c, floats, dt);
+    c.restore();
+    if (flash > 0) { c.fillStyle = "rgba(255,240,210," + flash + ")"; c.fillRect(0, 0, W, H); flash = Math.max(0, flash - dt * 0.8); }
+  });
+  alive = arTok();
+}
+GART.battle = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bt_s" x2="0" y2="1"><stop offset="0" stop-color="#7cc2f2"/><stop offset="1" stop-color="#e3f3ff"/></linearGradient><radialGradient id="bt_b"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".7" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient></defs>' +
+  '<rect width="320" height="150" fill="url(#bt_s)"/><path d="M0 92 L40 74 L80 86 L130 66 L180 84 L230 70 L280 86 L320 76 V150 H0Z" fill="#8a9a7a" opacity=".7"/><rect y="96" width="320" height="54" fill="#9cbf5e"/><rect y="118" width="320" height="10" fill="rgba(0,0,0,.12)"/>' +
+  '<g transform="translate(232 40)"><path d="M34 0Q22-9-24-6L-34-20H-40L-36 2-24 6Q22 8 34 0Z" fill="#7d8590"/><ellipse cx="16" cy="-5" rx="9" ry="4" fill="#9fd0f0"/></g><rect x="200" y="6" width="64" height="24" rx="8" fill="#1c2028"/><text x="232" y="23" font-size="15" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">ספר</text>' +
+  '<circle cx="96" cy="98" r="34" fill="url(#bt_b)"/><rect x="66" y="52" width="60" height="24" rx="8" fill="#1c2028" stroke="#ffd23f" stroke-width="2"/><text x="96" y="69" font-size="15" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">ססו</text>' +
+  '<g transform="translate(160 128)"><rect x="-44" y="-2" width="88" height="16" rx="8" fill="#242424"/><path d="M-42-2-34-16H34L42-2Z" fill="#56703a"/><ellipse cx="0" cy="-20" rx="22" ry="10" fill="#4a6232"/><rect x="8" y="-26" width="42" height="7" fill="#3b4f28" transform="rotate(-40 0 -22)"/></g>' +
+  '<path d="M175 100 L110 80" stroke="#ffcc66" stroke-width="3" stroke-dasharray="6 6"/></svg>';
+/* ===== BATTLE-END ===== */
 /* ============ 1. archery: answer a story question by shooting the right target ============ */
 
 
@@ -11895,7 +12196,7 @@ var LMAP = {
     { id: "w6", s: 2, gr: "ב", n: "אותיות שנשמעות אותו דבר", d: "ט–ת, ח–כ, ש–ס, ב–ו, א–ע, ק–כ.", g: ["homo", "chase"], ws: ["sp"], wr: "cf" },
     { id: "w7", s: 2, gr: "ב", n: "סימנים לכתיב", d: "לו או לא, עם או אם, המשפחה באל״ף, גשם ומים בטי״ת.", g: ["sim"], ws: [] },
     { id: "w8", s: 2, gr: "ב–ג", n: "כתיב לפי שורש ומשפחת מילים", d: "אם יודעים את השורש, יודעים איך לכתוב.", g: ["family", "vault", "root"], ws: ["root"] },
-    { id: "w9", s: 2, gr: "ב–ג", n: "מילים שכיחות ומציאת שגיאות", d: "כותבים נכון מילים נפוצות ומוצאים שגיאות כתיב.", g: ["meteor", "soccer", "lcwc"], ws: ["spell"] },
+    { id: "w9", s: 2, gr: "ב–ג", n: "מילים שכיחות ומציאת שגיאות", d: "כותבים נכון מילים נפוצות ומוצאים שגיאות כתיב.", g: ["meteor", "soccer", "lcwc", "battle"], ws: ["spell"] },
     { id: "w10", s: 2, gr: "ב–ג", n: "פעלים: זמן, גוף, זכר ונקבה", d: "כתבתי, כותב, אכתוב; הוא כתב, היא כתבה.", g: ["vtab", "vtime", "vwho"], ws: ["vw"] },
     { id: "w11", s: 2, gr: "ב–ג", n: "יחיד ורבים והתאמה", d: "ספר אחד, שלושה ספרים; ילד גדול, ציפור גדולה.", g: ["plur", "gram"], ws: ["vw"] },
     { id: "w12", s: 3, gr: "ב–ג", n: "בניית משפט וסדר מילים", d: "בונים משפט שלם ומסודר.", g: ["crane"], ws: ["spell"] },
