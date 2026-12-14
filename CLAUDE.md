@@ -40,6 +40,8 @@ Artifact: publish `src/new.html` as `index.html` with the artifact tools (`publi
 
 ## Rules
 
+- **Every time something new is added to the site, add an entry at the top of `WNEW` in `new.html`** (block `WNEW-BEGIN`): `{ at: "<the deploy time, ISO with +02:00>", t: "<one short Hebrew sentence>" }`. It shows in the "חדש באתר" notice on the main screens (intro, home, role, site sign-in, teacher dashboard) for exactly 24 hours, then disappears by itself. Old entries can stay; they no longer show.
+
 - Never delete or rewrite existing learning content (stories, questions, worksheets) or remove working features; redesigns are visual/additive only.
 - Never overwrite `config.js`, never delete `google6fd5051bddeb7b90.html`, never put a service_role key or other secret in the repo (it is public).
 - Images must not show women or girls over 6; avatars and illustrations use animals and objects.

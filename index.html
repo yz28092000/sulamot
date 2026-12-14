@@ -2787,6 +2787,20 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+/* WNEWCSS-BEGIN */
+.wnew { max-width: 720px; margin: 10px auto 16px; padding: 12px 18px 10px; border-radius: 18px; background: linear-gradient(135deg, #fff8e1, #ffeccc); border: 2px solid #ffc94d; box-shadow: 0 6px 18px rgba(230,150,0,.18); text-align: right; color: #3b2a00; }
+.wnew-h { display: flex; align-items: center; gap: 8px; }
+.wnew-h b { font-size: 1.1rem; }
+.wnew-ic { width: 28px; height: 28px; border-radius: 50%; background: #ffb300; color: #fff; display: grid; place-items: center; animation: wnewp 2.4s ease-in-out 2; }
+.wnew-ic svg { width: 18px; height: 18px; }
+.wnew-s { font-size: .85rem; color: #7a5a10; }
+.wnew-x { margin-inline-start: auto; border: 0; background: transparent; font-size: 1.1rem; cursor: pointer; color: #7a5a10; min-width: 40px; min-height: 40px; border-radius: 50%; }
+.wnew-x:hover, .wnew-x:focus-visible { background: rgba(0,0,0,.07); }
+.wnew ul { margin: 6px 0 2px; padding-inline-start: 22px; }
+.wnew li { margin: 4px 0; line-height: 1.55; }
+@keyframes wnewp { 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .wnew-ic { animation: none; } }
+/* WNEWCSS-END */
 .ssbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; padding: 8px 10px; margin: 6px 0; border-radius: 14px; background: #123d1f; min-height: 46px; }
 .ssw { min-width: 3.2em; padding: 4px 10px; border-radius: 10px; border: 2px dashed rgba(255,255,255,.35); color: #fff; font-family: var(--font-head); font-size: 1.15rem; text-align: center; }
 .ssw.on { border-style: solid; border-color: #0f9d63; background: #0f9d63; animation: erpop .4s; } .ssw.now { border-color: #ffe066; box-shadow: 0 0 0 3px rgba(255,224,102,.35); }
@@ -3531,7 +3545,7 @@ function secUsers(sec) { return Object.keys(P).filter(function (id) { return !FO
 function secUsersA(sec) { return Object.keys(PA).filter(function (id) { return secHas(PA[id], sec); }); }
 function renderHome() {
   var nr = secUsers("read").length, nw = secUsers("write").length;
-  var h = (CFG.banner ? '<div class="adm-banner" role="status"><b>הודעה:</b> <span>' + esc(CFG.banner) + '</span></div>' : '') + '<section class="kwel">' + slmLogo("full") + '<span class="eyebrow">ברוכים הבאים לסולמאות</span><h1>על איזה סולם נעלה היום?</h1><p>בוחרים סולם ומתחילים לטפס, שלב אחר שלב. לכל סולם יש ספרייה, משחקים ודוח משלו, וכל אחד שומר את ההתקדמות שלו.</p><div class="nav-row kwel-act">' + (isRegistered() || ISOWN ? '' : '<button class="btn primary" id="hreg">' + IC.plus + 'הרשמה</button>') + '<button class="btn" id="hintro">למסך הפתיחה</button>' + '' + '</div></section>' +
+  var h = (CFG.banner ? '<div class="adm-banner" role="status"><b>הודעה:</b> <span>' + esc(CFG.banner) + '</span></div>' : '') + wnewHTML() + '<section class="kwel">' + slmLogo("full") + '<span class="eyebrow">ברוכים הבאים לסולמאות</span><h1>על איזה סולם נעלה היום?</h1><p>בוחרים סולם ומתחילים לטפס, שלב אחר שלב. לכל סולם יש ספרייה, משחקים ודוח משלו, וכל אחד שומר את ההתקדמות שלו.</p><div class="nav-row kwel-act">' + (isRegistered() || ISOWN ? '' : '<button class="btn primary" id="hreg">' + IC.plus + 'הרשמה</button>') + '<button class="btn" id="hintro">למסך הפתיחה</button>' + '' + '</div></section>' +
     '<div class="doors">' +
     '<section class="door dr">' + ladderSvg("door-ldr", "rgba(255,255,255,.16)", "rgba(255,255,255,.12)", 8) + '<div class="mas" aria-hidden="true">' + ladderSvg("ldr", "#ffd24a", "#ffe9a0", 6) + '<span class="masc">' + owlSvg("cheer") + '</span></div><h2>סולם לקריאה</h2><ul class="plain"><li>' + ST.length + ' סיפורים בשלוש דרגות</li><li>הקראה, קריאה בקול ושאלות הבנה</li><li>' + Object.keys(GAMES).length + ' משחקים, ביניהם מירוץ, פיצרייה, מנוף ודייג</li><li>' + nr + ' קוראים</li></ul><button class="btn primary" id="hread">' + IC.play + 'עולים לסולם הקריאה</button></section>' +
     '<section class="door dw">' + ladderSvg("door-ldr", "rgba(255,255,255,.16)", "rgba(255,255,255,.12)", 8) + '<div class="mas" aria-hidden="true">' + ladderSvg("ldr", "#ffd24a", "#ffe9a0", 6) + '<span class="masc">' + bearSvg() + '</span></div><h2>סולם לכתיבה</h2><ul class="plain"><li>העתקה, הכתבה וכתיבה חופשית</li><li>בדיקת כתיב וכללי כתיבה</li><li>מחברת עם מצלמה, או לוח כתיבה</li><li>' + nw + ' כותבים</li></ul><button class="btn primary" id="hwrite">' + IC.play + 'עולים לסולם הכתיבה</button></section></div>';
@@ -7332,6 +7346,33 @@ var STEPS = [
   ["רואים התקדמות", "דוח אישי מראה מה השתפר ומה כדאי לתרגל, ללומד, להורים ולצוות."]
 ];
 /* rotating home-screen messages written by the admin */
+/* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
+   To announce something new: add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
+var WNEW = [
+  { at: "2026-12-14T23:40:00+02:00", t: "חדש במסך הראשי: הודעה על כל מה שנוסף לאתר, למשך יום אחד." },
+  { at: "2026-12-14T13:32:00+02:00", t: "משחק חדש: שדה הקרב. יורים במילים עם שגיאת כתיב, ובכל שלב כלי אחר: חייל, ג׳יפ, טנק, מטוס קרב ומסוק." },
+  { at: "2026-12-14T12:52:00+02:00", t: "המסך הראשי עודכן: כל החידושים והמספרים המעודכנים של סיפורים, משחקים ודפי עבודה." }
+];
+var WNEWMS = 24 * 3600 * 1000;
+function wnewList() { var now = Date.now(); return WNEW.filter(function (x) { var d = now - Date.parse(x.at); return d >= 0 && d < WNEWMS; }); }
+function wnewHTML() {
+  var a = wnewList(), hid = {}; try { hid = JSON.parse(localStorage.getItem("slm_wnew_hide") || "{}"); } catch (e) {}
+  a = a.filter(function (x) { return !hid[x.at]; }); if (!a.length) return ""; setTimeout(wnewBind, 0);
+  return '<section class="wnew" id="wnew" role="region" aria-label="חדש באתר"><div class="wnew-h"><span class="wnew-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 9l-5 4.1L17 20l-5-3.6L7 20l1.5-6.9L3.5 9l6.3-.7z" fill="currentColor"/></svg></span><b>חדש באתר</b><span class="wnew-s">ההודעה מוצגת יום אחד</span><button class="wnew-x" id="wnewx" aria-label="סגירת ההודעה">✕</button></div><ul>' +
+    a.map(function (x) { return '<li>' + esc(x.t) + '</li>'; }).join("") + '</ul></section>';
+}
+function wnewBind() {
+  var b = $("wnewx"); if (!b) return;
+  b.addEventListener("click", function () { var hid = {}; try { hid = JSON.parse(localStorage.getItem("slm_wnew_hide") || "{}"); } catch (e) {} wnewList().forEach(function (x) { hid[x.at] = 1; }); try { localStorage.setItem("slm_wnew_hide", JSON.stringify(hid)); } catch (e) {} var w = $("wnew"); if (w) w.remove(); });
+}
+/* screens that are not built with wnewHTML (the site's sign-in screen, the teacher dashboard) get the notice on top */
+var WNEWV = { sbauth: 1, tdash: 1 };
+(function () {
+  function put() { var m = $("main"); if (!m || $("wnew") || !V || !WNEWV[V.view]) return; var h = wnewHTML(); if (!h) return; m.insertAdjacentHTML("afterbegin", h); }
+  function start() { var m = $("main"); if (!m || !window.MutationObserver) return; new MutationObserver(put).observe(m, { childList: true }); put(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else setTimeout(start, 0);
+})();
+/* ===== WNEW-END ===== */
 var HMT = null, HMI = 0;
 function homeMsgs() { var a = Array.isArray(CFG.msgs) ? CFG.msgs : (CFG.banner ? [{ t: CFG.banner, on: true }] : []); return a.filter(function (m) { return m && m.on !== false && String(m.t || "").trim(); }); }
 function homeMsgsHTML() {
@@ -7359,7 +7400,7 @@ function renderIntro() {
   var N = introNums(); INTROFEAT = introFeat();
   var stats = [[N.st, "סיפורים לקריאה"], [N.q, "שאלות הבנה"], [N.g, "משחקים"], [nLv, "שלבים במשחקי השלבים"], [N.ws, "סוגי דפי עבודה"], [N.lm, "נושאים במפת הלמידה"], [N.sa, "דמויות ופריטים בסטודיו הסרטים"], [N.sb, "רקעים לסרטים"], [N.lv, "דרגות קריאה"]];
   var h = '<div class="intro">' +
-    '<section class="intro-hero">' + slmLogo("full") + '<h1>ברוכים הבאים לסולמאות</h1>' + homeMsgsHTML() + '<p class="intro-lead">תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב. סיפורים, תרגילי כתיבה ומשחקים שמותאמים לקצב של כל לומד.</p>' +
+    '<section class="intro-hero">' + slmLogo("full") + '<h1>ברוכים הבאים לסולמאות</h1>' + homeMsgsHTML() + wnewHTML() + '<p class="intro-lead">תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב. סיפורים, תרגילי כתיבה ומשחקים שמותאמים לקצב של כל לומד.</p>' +
     '<div class="scrollcue" aria-hidden="true"><span>גוללים למטה ומגלים מה יש בסולמאות</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>' +
     '<section class="istats">' + stats.map(function (s, i) { return '<div class="istat rv rv-pop" style="--d:' + i * 110 + 'ms"><b class="cnt" data-n="' + s[0] + '">' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join("") + '</section>' +
     '<h2 class="isec rv">מה יש בסולמאות</h2>' +
@@ -13557,7 +13598,7 @@ function asmLS() { return ASMP === "assess" ? "slm_asm" : "slm_asm_" + ASMP.spli
 /* role screen */
 function renderRole() {
   var ts = tSaved(), ss = sSaved();
-  $("main").innerHTML = homeMsgsHTML() + '<section class="rolehead"><h1>איך נכנסים היום?</h1><p class="small">מורים מנהלים את התלמידים, הדוחות וההערכות. תלמידים נכנסים לספרייה, למשחקים ולפעילויות.</p></section>' +
+  $("main").innerHTML = homeMsgsHTML() + wnewHTML() + '<section class="rolehead"><h1>איך נכנסים היום?</h1><p class="small">מורים מנהלים את התלמידים, הדוחות וההערכות. תלמידים נכנסים לספרייה, למשחקים ולפעילויות.</p></section>' +
     '<div class="roles">' +
     '<button class="rolemini" id="rtea"><span class="rm-ic" aria-hidden="true">' + ROLEIC.t + '</span><span><b>כניסת מורים</b><small>לוח נתונים, דוחות והערכות</small></span></button>' +
     '<button class="rolecard rc-s" id="rstu"><span class="rc-ic" aria-hidden="true">' + ROLEIC.s + '</span><span class="rc-tt">כניסת תלמידים</span><span class="rc-ds">ספרייה, משחקים ופעילויות</span></button></div>' +
