@@ -3759,7 +3759,7 @@ function render(keepScroll) {
   renderHeader();
   if (V.view !== "load") useView(V.view);
   var v = V.view, m = $("main");
-  m.className = "page" + (v === "read" ? " rdwide" : "") + ((v === "sum" || v === "picker" || v === "add" || v === "cm" || v === "wpick" || v === "wsum" || v === "gplay") ? " narrow" : "");
+  m.className = "page" + (v === "read" || v === "wdo" || v === "wiz" ? " rdwide" : "") + ((v === "sum" || v === "picker" || v === "add" || v === "cm" || v === "wsum" || v === "gplay") ? " narrow" : "");
   if (v === "load") m.innerHTML = '<div class="card"><h2>טוען…</h2><p class="small">מחפש את המשתמשים השמורים.</p></div>';
   else if (v === "home") { m.className = "page"; renderHome(); }
   else if (v === "role") renderRole();
