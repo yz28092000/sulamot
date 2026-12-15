@@ -117,8 +117,8 @@ function instTab() {
     var waitW = 0; L.forEach(function (x) { (x.p.writes || []).forEach(function (w) { if (w.man === "wait") waitW++; }); });
     h += '<section class="tiles tdtiles"><div class="tile"><span class="lab">צוות</span><b>' + D.people.length + '</b><span class="sub">במוסד</span></div><div class="tile"><span class="lab">תלמידים</span><b>' + L.length + '</b><span class="sub">' + nr + ' בקריאה · ' + nw + ' בכתיבה</span></div><div class="tile"><span class="lab">פעילים השבוע</span><b>' + act + '</b><span class="sub">מתוך ' + L.length + '</span></div><div class="tile"><span class="lab">ב־30 יום</span><b>' + (rds + wrs + gms) + '</b><span class="sub">' + rds + ' קריאות · ' + wrs + ' כתיבות · ' + gms + ' משחקים</span></div></section>';
     if (waitW) h += '<section class="card"><p>✍️ ' + waitW + ' תרגילי כתיבה במחברת מחכים לבדיקת המורים.</p></section>';
-    h += '<section class="card"><h2>לפי כיתות</h2>' + (L.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>כיתה</th><th>תלמידים</th><th>פעילים השבוע</th><th>דרגה ממוצעת</th><th>קריאות ב־30 יום</th><th>כתיבות ב־30 יום</th></tr></thead><tbody>' +
-      Object.keys(byC).sort(function (a, b) { return a.localeCompare(b, "he"); }).map(function (c) { var X = byC[c]; return '<tr><td><b>' + esc(c) + '</b></td><td>' + X.length + '</td><td>' + X.filter(function (x) { return x.last >= wk; }).length + '</td><td>' + (Math.round(avg(X.map(function (x) { return x.p.level || 1; })) * 10) / 10) + '</td><td>' + X.reduce(function (s, x) { return s + instCnt(x.p, "reads", mo); }, 0) + '</td><td>' + X.reduce(function (s, x) { return s + instCnt(x.p, "writes", mo); }, 0) + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<p class="small">עוד אין תלמידים. כשמורים מצטרפים למוסד, התלמידים שלהם יופיעו כאן.</p>') + '</section>';
+    h += '<section class="card"><h2>לפי כיתות</h2>' + (L.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>כיתה</th><th>תלמידים</th><th>פעילים השבוע</th><th>דרגה ממוצעת</th><th>קריאות ב־30 יום</th><th>כתיבות ב־30 יום</th><th>' + MNAME.pace + ' (חציון)</th><th>' + MNAME.comp + ' (חציון)</th><th>מטרות מתחת לקו</th></tr></thead><tbody>' +
+      Object.keys(byC).sort(function (a, b) { return a.localeCompare(b, "he"); }).map(function (c) { var X = byC[c]; return '<tr><td><b>' + esc(c) + '</b></td><td>' + X.length + '</td><td>' + X.filter(function (x) { return x.last >= wk; }).length + '</td><td>' + (Math.round(avg(X.map(function (x) { return x.p.level || 1; })) * 10) / 10) + '</td><td>' + X.reduce(function (s, x) { return s + instCnt(x.p, "reads", mo); }, 0) + '</td><td>' + X.reduce(function (s, x) { return s + instCnt(x.p, "writes", mo); }, 0) + '</td>' + instMet(X) + '</tr>'; }).join("") + '</tbody></table></div>' : '<p class="small">עוד אין תלמידים. כשמורים מצטרפים למוסד, התלמידים שלהם יופיעו כאן.</p>') + '</section>';
     var idle = L.filter(function (x) { return !x.last || x.last < now - 14 * 864e5; });
     if (idle.length) h += '<section class="card"><h2>לא היו פעילים יותר משבועיים</h2><p>' + idle.slice(0, 30).map(function (x) { return esc(x.p.name) + ' <span class="small">(' + esc(x.oname) + ')</span>'; }).join(" · ") + '</p></section>';
   } else if (INST.tab === "staff") {
@@ -194,3 +194,10 @@ function instView(x) {
     }, function () {});
   };
 })();
+
+/* the same four metrics as the learner card, summed up per class for the principal (no names in the summary) */
+function instMet(X) {
+  var pc = [], cp = [], low = 0;
+  X.forEach(function (x) { try { var M = cdMetrics(x.p); if (M.pace.cur) pc.push(M.pace.cur.v); if (M.comp.cur) cp.push(M.comp.cur.v); low += cdGoals(x.p).filter(function (g) { return g.s.k === "low" || g.s.k === "late"; }).length ? 1 : 0; } catch (e) {} });
+  return '<td>' + (pc.length ? Math.round(median(pc)) : "—") + '</td><td>' + (cp.length ? Math.round(median(cp)) + "%" : "—") + '</td><td>' + low + '</td>';
+}
