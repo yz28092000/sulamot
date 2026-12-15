@@ -13,6 +13,7 @@ Talk to the user in Hebrew. Keep answers short.
 - `src/supabase/sb.js … sb9.js` – site-only layer (Supabase auth, admin, data). Added on top of `new.html` by the build.
 - `src/supabase/build_sb.py` – builds `src/supabase/sulamot-supabase.html` from `new.html` + `sb*.js`. It patches exact strings in `new.html`; if it fails after an edit, the edited line is one it relies on – keep such lines unchanged.
 - `src/deploy.py` – runs the build and writes the root `index.html` (swaps the inline config for `<script src="config.js">`).
+- Voice: `supabase/sb9.js` (server voice in the browser) + `sb12.js` (voice library: nikud sent as `say`, cache key = text without nikud, admin tab "ספריית קריינות"). Function `tts`: Google Cloud Hebrew Chirp 3 HD when the secret `GOOGLE_TTS_KEY` exists, otherwise Gemini (free tier ≈10 recordings a day). Queue `tts_queue` (pri, say) drained every 3 minutes by cron.
 - `supabase/functions/*` – Edge functions (deployed with the Supabase MCP, all `verify_jwt: false`). `supabase/*.sql` – migrations already applied.
 - Supabase project id: `uxqbgveeenxwybontxpv`.
 
