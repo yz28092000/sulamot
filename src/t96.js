@@ -16,7 +16,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
  for (const g of ['vtime','vwho','plur']) {
    await pg.evaluate(()=>go('games')); await pg.click(`[data-g=${g}]`); await pg.waitForTimeout(200); await pg.click('#gstart'); await pg.waitForTimeout(200);
    for(let k=0;k<10;k++){ const a=await pg.evaluate(()=>GM.items[GM.i].a); if(k===0){ await pg.click(`[data-qo="${a===0?1:0}"]`); await pg.waitForTimeout(200); await pg.screenshot({path:`vb_${g}_hint_${tag}.png`}); }
-     await pg.click(`[data-qo="${a}"]`); await pg.waitForTimeout(120); if(k===1) await pg.screenshot({path:`vb_${g}_${tag}.png`}); await pg.click('#gnext'); await pg.waitForTimeout(120); }
+     await pg.click(`[data-qo="${a}"]`); await pg.waitForTimeout(120); if(k===1) await pg.screenshot({path:`vb_${g}_${tag}.png`}); await (async () => { const g = pg.locator('#gnext'); if (await g.isVisible().catch(() => false)) await g.click(); else await pg.waitForTimeout(2600); })(); await pg.waitForTimeout(120); }
    console.log(g, await pg.evaluate(()=>GM.ph));
  }
  // table: pick mode (reading)
@@ -26,7 +26,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
    const mode=await pg.evaluate(()=>GM.ex.mode);
    for(const [j,f,g] of rows){ if(g) continue; if(k===0 && j===rows.findIndex(r=>!r[2])) { if(mode==='pick') await pg.selectOption(`[data-vr="${j}"]`, {index:1}); else await pg.fill(`[data-vr="${j}"]`,'xx'); continue; } if(mode==='pick') await pg.selectOption(`[data-vr="${j}"]`, f); else await pg.fill(`[data-vr="${j}"]`, f); }
    if(k===0) await pg.screenshot({path:`vb_tab_${tag}.png`});
-   await pg.click('#vbchk'); await pg.waitForTimeout(200); if(!(await pg.locator('#gnext').count())){ console.log('NOGNEXT', e, (await pg.locator('#main').innerText()).slice(0,300)); } if(k===0) await pg.screenshot({path:`vb_tab_chk_${tag}.png`}); await pg.click('#gnext'); await pg.waitForTimeout(200); }
+   await pg.click('#vbchk'); await pg.waitForTimeout(200); if(!(await pg.locator('#gnext').count())){ console.log('NOGNEXT', e, (await pg.locator('#main').innerText()).slice(0,300)); } if(k===0) await pg.screenshot({path:`vb_tab_chk_${tag}.png`}); await (async () => { const g = pg.locator('#gnext'); if (await g.isVisible().catch(() => false)) await g.click(); else await pg.waitForTimeout(2600); })(); await pg.waitForTimeout(200); }
  console.log('vtab', await pg.evaluate(()=>GM.ph+' '+JSON.stringify(cur().games.slice(-1))));
  // worksheets
  console.log('ws', await pg.evaluate(()=>{ let out=[]; ['vr','vw'].forEach(c=>{ for(let lv=1;lv<=5;lv++){ const s=wsGen(c,lv,1); out.push(c+lv+':'+s.secs.map(x=>x.items.length).join(',')); s.secs.forEach(x=>x.items.forEach(it=>{ if(it.t==='mc' && (it.a<0)) out.push('BAD'); if(it.t==='fill'&&!it.a[0]) out.push('BADF'); })); } }); return out.join(' '); }));

@@ -36,7 +36,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
       const st = await pg.evaluate(() => ({ ok: GM.items[GM.i].ok, sc: GM.items[GM.i].sc, msg: (GM.items[GM.i].msg || '').replace(/<[^>]+>/g, '') }));
       console.log('  ', it.k, JSON.stringify(st), '::', note);
       if (it.k === 'note' && r === 2 && tag === 'd') await pg.screenshot({ path: '/tmp/er_note.png', fullPage: true });
-      await pg.click('#gnext'); await pg.waitForTimeout(150);
+      await (async () => { const g = pg.locator('#gnext'); if (await g.isVisible().catch(() => false)) await g.click(); else await pg.waitForTimeout(2600); })(); await pg.waitForTimeout(150);
     }
     console.log('  ph', await pg.evaluate(() => GM.ph), 'stars', await pg.evaluate(() => JSON.stringify(erCfg().st)));
   }

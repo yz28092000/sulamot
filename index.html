@@ -2788,6 +2788,15 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+/* FIXCSS-BEGIN: defensive layout fixes found in the audit (narrow phones) */
+.gopts { grid-template-columns: repeat(auto-fit, minmax(min(7em, 100%), 1fr)); }
+.gopt { min-width: 0; overflow-wrap: anywhere; }
+.gpanel, .wsheet, .adm-tools, .cfable { min-width: 0; max-width: 100%; }
+.adm-tools > * { min-width: 0; max-width: 100%; }
+.cardh { overflow-wrap: anywhere; }
+.pctwrap { overflow-x: auto; max-width: 100%; }
+@media (max-width: 480px) { .pctab td, .pctab th { padding-inline: 6px; } .pctab td:nth-child(2) { white-space: normal; } }
+/* FIXCSS-END */
 /* LMTCSS-BEGIN */
 .lmtlist { list-style: none; padding: 0; margin: 10px 0 0; }
 .lmtlv { font-weight: 800; color: var(--brand, #4338ca); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #e5e1f7; }
@@ -7169,7 +7178,7 @@ function crRun() {
 
 /* ---------- 12. meteors (spelling) ---------- */
 var MTCFG = [{ n: 10, v: 40, gap: 2.5 }, { n: 12, v: 50, gap: 2.2 }, { n: 14, v: 58, gap: 2.0 }, { n: 16, v: 66, gap: 1.8 }, { n: 18, v: 76, gap: 1.6 }];
-var MT = null;
+var MTG = null;
 function mtInit() {
   var lv = GM.ex.lv, cf = MTCFG[lv], pool = gmWordPool(), list = [], bad = 0;
   for (var i = 0; i < cf.n; i++) {
@@ -7177,14 +7186,14 @@ function mtInit() {
     if (wrong) { var d = gmDistract(w), tr = 0; while (!d.length && tr++ < 20) { w = gpick(pool); d = gmDistract(w); } if (d.length) { shown = d[0]; bad++; } else { wrong = false; shown = w; } }
     list.push({ w: w, s: shown, bad: wrong });
   }
-  MT = { cf: cf, list: shuffle(list), bad: bad }; GM.items = MT.list; GM.n = bad; GM.lives = tpOn() ? 3 : Infinity;
+  MTG = { cf: cf, list: shuffle(list), bad: bad }; GM.items = MTG.list; GM.n = bad; GM.lives = tpOn() ? 3 : Infinity;
 }
 function gmMeteor() {
   $("main").innerHTML = gmFrame('<div class="cgtask"><span>לוחצים רק על מטאור שעליו מילה עם <b>שגיאת כתיב</b>. מילה שכתובה נכון עוברת בשלום.</span><span class="rpn" id="mtcnt"></span></div>' + cgHTML(), true);
   gmBind(); mtRun();
 }
 function mtRun() {
-  var G = cgInit(0.72, 360, 520), c = G.c, W = G.W, H = G.H, cf = MT.cf, slow = !tpOn(), v0 = cf.v * (slow ? 0.6 : 1), gap = cf.gap * (slow ? 1.35 : 1);
+  var G = cgInit(0.72, 360, 520), c = G.c, W = G.W, H = G.H, cf = MTG.cf, slow = !tpOn(), v0 = cf.v * (slow ? 0.6 : 1), gap = cf.gap * (slow ? 1.35 : 1);
   var R = Math.max(W * 1.1, 520), pcx = W / 2, pcy = H - 70 + R, hitY = H - 92, gunX = W / 2, gunY = H - 66;
   var met = [], parts = [], floats = [], spawned = 0, sinceSpawn = gap, hits = 0, wrong = 0, missBad = 0, t = 0, aim = -Math.PI / 2, laser = null, shake = 0, ended = false;
   var rnd = srand(29), stars = [], i;
@@ -7199,10 +7208,10 @@ function mtRun() {
   for (i = 0; i < 8; i++) { b.fillStyle = "rgba(255,255,255,.28)"; b.beginPath(); b.ellipse(rnd() * W, H - 55 + rnd() * 60, 50 + rnd() * 60, 4 + rnd() * 5, 0, 0, Math.PI * 2); b.fill(); }
   b.restore();
   b.strokeStyle = "rgba(150,210,255,.7)"; b.lineWidth = 3; b.beginPath(); b.arc(pcx, pcy, R + 1, 0, Math.PI * 2); b.stroke();
-  function cnt() { var e = $("mtcnt"); if (e) e.textContent = "פגעתם ב־" + hits + " מתוך " + MT.bad + " מילים עם שגיאה"; }
-  cnt(); MT.met = function () { return met; };
+  function cnt() { var e = $("mtcnt"); if (e) e.textContent = "פגעתם ב־" + hits + " מתוך " + MTG.bad + " מילים עם שגיאה"; }
+  cnt(); MTG.met = function () { return met; };
   function spawn() {
-    var it = MT.list[spawned++], r = 30 + Math.random() * 6, pts = [], cr = [], k;
+    var it = MTG.list[spawned++], r = 30 + Math.random() * 6, pts = [], cr = [], k;
     for (k = 0; k < 11; k++) pts.push(0.82 + Math.random() * 0.26);
     for (k = 0; k < 3; k++) cr.push({ x: (Math.random() - 0.5) * r, y: (Math.random() - 0.5) * r, r: 3 + Math.random() * 6 });
     var x = 70 + Math.random() * (W - 140);
@@ -7242,7 +7251,7 @@ function mtRun() {
   }
   cgLoop("meteor", function (dt) {
     t += dt; sinceSpawn += dt;
-    if (spawned < MT.list.length && sinceSpawn >= gap && met.length < 4) { spawn(); sinceSpawn = 0; }
+    if (spawned < MTG.list.length && sinceSpawn >= gap && met.length < 4) { spawn(); sinceSpawn = 0; }
     met.forEach(function (m) {
       if (m.dead) return; m.x += m.vx * dt; m.y += m.vy * dt; m.rot += m.vr * dt;
       if (m.y + m.r * 0.3 >= hitY) {
@@ -7252,7 +7261,7 @@ function mtRun() {
       }
     });
     met = met.filter(function (m) { return !m.dead; });
-    if (!ended && ((spawned >= MT.list.length && !met.length) || GM.lives === 0)) done();
+    if (!ended && ((spawned >= MTG.list.length && !met.length) || GM.lives === 0)) done();
     var sx = shake > 0 ? (Math.random() - 0.5) * 8 : 0; shake = Math.max(0, shake - dt);
     c.save(); c.translate(sx, 0);
     c.drawImage(L.el, 0, 0, W, H);
@@ -14166,9 +14175,9 @@ function pcCardHTML() {
   if (!ids.length) return '<section class="card"><h2>הקודים האישיים</h2><p class="small">כשמוסיפים תלמידים, כל אחד מקבל כאן קוד אישי.</p></section>';
   return '<section class="card pccard"><div class="adm-tools"><h2 style="margin:0">הקודים האישיים של התלמידים</h2><button class="btn sm" id="pcprint">הדפסת כרטיסי קוד</button></div>' +
     '<p class="small">כל תלמיד נכנס רק עם הקוד האישי שלו, וכך אי אפשר להיכנס לחשבון של תלמיד אחר. כשנכנסים מלוח המורה, בוחרים לפי השם כמו קודם.</p>' +
-    '<table class="pctab"><thead><tr><th>תלמיד</th><th>סולם</th><th>קוד אישי</th><th></th></tr></thead><tbody>' + ids.map(function (id) {
+    '<div class="pctwrap"><table class="pctab"><thead><tr><th>תלמיד</th><th>סולם</th><th>קוד אישי</th><th></th></tr></thead><tbody>' + ids.map(function (id) {
       var p = P[id]; return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td><b class="pcode">' + esc(p.pc) + '</b></td><td><button class="btn sm quiet" data-pcnew="' + esc(id) + '">קוד חדש</button></td></tr>';
-    }).join("") + '</tbody></table><p class="small" id="pcmsg" role="status"></p></section>';
+    }).join("") + '</tbody></table></div><p class="small" id="pcmsg" role="status"></p></section>';
 }
 function pcBind() {
   each("[data-pcnew]", function (b) { b.addEventListener("click", function () {
@@ -18419,17 +18428,17 @@ GSCHED.eroom = [["בוחרים חדר ורמה.", "בכל מנעול קוראי�
 GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4dff"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient><linearGradient id="g5erl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c8"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5er)"/><rect x="118" y="20" width="84" height="130" rx="4" fill="url(#g5erl)"/><path d="M118 20 l-30 10 v122 l30 -2z" fill="#8a5a2e"/><circle cx="100" cy="92" r="4" fill="#ffd86b"/>' +
   [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
 /* ===== EROOM-END ===== */
-/* ===== FS-BEGIN: full screen during games and tasks; two clicks on the corner button bring the normal screen back ===== */
+/* ===== FSC-BEGIN: full screen during games and tasks; two clicks on the corner button bring the normal screen back ===== */
 var FSV = { gplay: 1, read: 1, ask: 1, sum: 1, wdo: 1, wsdo: 1, stedit: 1, wiz: 1 };
-var FS = { off: false, arm: 0, tm: null, mine: false };
+var FSC = { off: false, arm: 0, tm: null, mine: false };
 function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function fsCan() { var d = document.documentElement; return !!(d.requestFullscreen || d.webkitRequestFullscreen) && document.fullscreenEnabled !== false; }
 function fsEnter() {
-  if (fsEl() || !fsCan() || FS.off) return;
+  if (fsEl() || !fsCan() || FSC.off) return;
   var d = document.documentElement, p;
   try { p = d.requestFullscreen ? d.requestFullscreen({ navigationUI: "hide" }) : d.webkitRequestFullscreen(); } catch (e) { return; }
-  FS.mine = true;
-  if (p && p.catch) p.catch(function () { FS.mine = false; });
+  FSC.mine = true;
+  if (p && p.catch) p.catch(function () { FSC.mine = false; });
 }
 function fsExit() { try { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch (e) {} }
 function fsBtn() {
@@ -18438,25 +18447,25 @@ function fsBtn() {
   if (!b) {
     b = document.createElement("button"); b.id = "fsx"; b.type = "button"; b.className = "fsx";
     b.addEventListener("click", function () {
-      if (FS.arm) { clearTimeout(FS.tm); FS.arm = 0; FS.off = true; fsExit(); return; }
-      FS.arm = 1; fsBtn(); clearTimeout(FS.tm); FS.tm = setTimeout(function () { FS.arm = 0; fsBtn(); }, 3000);
+      if (FSC.arm) { clearTimeout(FSC.tm); FSC.arm = 0; FSC.off = true; fsExit(); return; }
+      FSC.arm = 1; fsBtn(); clearTimeout(FSC.tm); FSC.tm = setTimeout(function () { FSC.arm = 0; fsBtn(); }, 3000);
     });
     document.body.appendChild(b);
   }
-  b.classList.toggle("arm", !!FS.arm);
-  b.innerHTML = FS.arm ? "לחיצה נוספת ליציאה ממסך מלא" : '<span aria-hidden="true">⤡</span> מסך רגיל';
-  b.setAttribute("aria-label", FS.arm ? "לחיצה נוספת ליציאה ממסך מלא" : "יציאה ממסך מלא: לוחצים פעמיים");
+  b.classList.toggle("arm", !!FSC.arm);
+  b.innerHTML = FSC.arm ? "לחיצה נוספת ליציאה ממסך מלא" : '<span aria-hidden="true">⤡</span> מסך רגיל';
+  b.setAttribute("aria-label", FSC.arm ? "לחיצה נוספת ליציאה ממסך מלא" : "יציאה ממסך מלא: לוחצים פעמיים");
 }
 function fsSync(view) {
   if (FSV[view]) fsEnter();
-  else { FS.off = false; if (fsEl() && FS.mine) fsExit(); FS.mine = false; }
+  else { FSC.off = false; if (fsEl() && FSC.mine) fsExit(); FSC.mine = false; }
 }
 (function () {
   var o = go;
   go = function (view) { var r = o.apply(this, arguments); try { fsSync(view); } catch (e) {} return r; };
-  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { if (!fsEl()) { FS.mine = false; if (FSV[V.view]) FS.off = true; } FS.arm = 0; fsBtn(); }); });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) { document.addEventListener(ev, function () { if (!fsEl()) { FSC.mine = false; if (FSV[V.view]) FSC.off = true; } FSC.arm = 0; fsBtn(); }); });
 })();
-/* ===== FS-END ===== */
+/* ===== FSC-END ===== */
 /* ===== WREV-BEGIN: notebook writing without a camera — the learner marks "done", the teacher checks it,
    marks strengths and points to work on, and the result counts in every report and in the plan ===== */
 var WRVL = Object.assign({}, HWL, { content: "תוכן ורעיונות", effort: "השקעה והתמדה" });

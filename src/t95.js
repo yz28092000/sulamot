@@ -16,7 +16,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
    const a=await pg.evaluate(()=>GM.items[GM.i].a);
    if(k<2){ await pg.click(`[data-qo="${1-a}"]`); await pg.waitForTimeout(250); if(k===0) await pg.screenshot({path:`sim_hint_${tag}.png`}); }
    await pg.click(`[data-qo="${a}"]`); await pg.waitForTimeout(200); if(k===1) await pg.screenshot({path:`sim_ex_${tag}.png`});
-   await pg.click('#gnext'); await pg.waitForTimeout(200);
+   await (async () => { const g = pg.locator('#gnext'); if (await g.isVisible().catch(() => false)) await g.click(); else await pg.waitForTimeout(2600); })(); await pg.waitForTimeout(200);
  }
  console.log('ph', await pg.evaluate(()=>GM.ph));
  await pg.evaluate(()=>{ SEC='write'; go('wpick'); }); await pg.waitForTimeout(300);

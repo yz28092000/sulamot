@@ -16,9 +16,9 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
     if (await pg.locator('#arnext').count()) {
       tickets++; await pg.waitForTimeout(300);
       if (tag === 'm' && tickets === 1) await pg.screenshot({ path: '/tmp/chase_ticket_m.png' });
-      const bb = await pg.locator('#arnext').boundingBox(); const top = await pg.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || e.className || e.tagName) : 'none'; }, [bb.x + bb.width / 2, bb.y + bb.height / 2]);
-      console.log(tag, game, 'ticket', tickets, 'button box', JSON.stringify(bb), 'top element', top, 'viewport', vw, vh);
-      try { if (tag === 'm') await pg.locator('#arnext').tap({ timeout: 4000 }); else await pg.locator('#arnext').click({ timeout: 4000 }); } catch (e) { console.log('  click failed:', e.message.split('\n')[0]); }
+      const vis = await pg.locator('#arnext').isVisible(); const bar = await pg.locator('.gauto').count();
+      console.log(tag, game, 'ticket', tickets, 'button visible', vis, 'auto bar', bar);
+      if (vis) { try { await pg.locator('#arnext').click({ timeout: 4000 }); } catch (e) { console.log('  click failed:', e.message.split('\n')[0]); } } else await pg.waitForTimeout(2400);
       await pg.waitForTimeout(800);
       console.log('  overlay after click', await pg.locator('#chov').count(), 'view', await pg.evaluate(() => V.view + ' ' + GM.ph));
     }

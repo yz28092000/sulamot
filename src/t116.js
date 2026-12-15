@@ -42,7 +42,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   }
   // full run of classic to finish
   await pg.evaluate(() => { const c = tfzCfg(); c.m = 'classic'; c.sz = 0; gmOpen('tfz'); }); await pg.click('#gstart');
-  for (let k = 0; k < 3; k++) { await pg.evaluate(() => { const it = GM.items[GM.i]; it.pl.forEach(x => tfzTry(it, x.cells)); }); await pg.click('#gnext'); await pg.waitForTimeout(150); }
+  for (let k = 0; k < 3; k++) { await pg.evaluate(() => { const it = GM.items[GM.i]; it.pl.forEach(x => tfzTry(it, x.cells)); }); await (async () => { const g = pg.locator('#gnext'); if (await g.isVisible().catch(() => false)) await g.click(); else await pg.waitForTimeout(2600); })(); await pg.waitForTimeout(150); }
   console.log(tag, 'final ph', await pg.evaluate(() => GM.ph), 'saved', await pg.evaluate(() => JSON.stringify(cur().games.slice(-1)[0])));
   // listed in games screen
   await pg.evaluate(() => go('games')); await pg.waitForTimeout(300);
