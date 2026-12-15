@@ -2584,6 +2584,13 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .stpl-sc, .ststage.playing .stin { animation: none !important; } }
 body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: none !important; }
 /* STCSS-END */
+/* RCCDCSS-BEGIN: the race countdown, big in the middle of the track */
+.rbox { position: relative; }
+.rccd { color: #ffd000; text-shadow: 0 6px 0 rgba(0, 0, 0, .35), 0 0 34px rgba(0, 0, 0, .45); -webkit-text-stroke: 3px #2b2250; }
+.rccd.on { opacity: 1; animation: rccdpop .55s ease-out; }
+@keyframes rccdpop { 0% { opacity: 0; transform: scale(1.7); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rccd.on { animation: none; } }
+/* RCCDCSS-END */
 /* CARDCSS-BEGIN */
 .cdhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .cdwho { display: flex; align-items: center; gap: 12px; } .cdwho h1 { margin: 0; }
@@ -6131,7 +6138,7 @@ function raceInit() {
 var ARR = { r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
 function gmRace() {
   $("main").innerHTML = gmFrame('<div class="rtop"><div class="rprompt" id="rprompt" aria-live="polite"></div><div class="rpos" aria-hidden="true"><span class="rfin"></span><i class="rdot riv" id="rriv"></i><i class="rdot me" id="rme"></i></div></div>' +
-    '<div class="rbox" id="rbox"><canvas id="rcv" class="rcv" tabindex="0" aria-label="מסלול המירוץ. מזיזים את המכונית בחצים ימינה ושמאלה, או בלחיצה על הנתיב."></canvas></div>' +
+    '<div class="rbox" id="rbox"><canvas id="rcv" class="rcv" tabindex="0" aria-label="מסלול המירוץ. מזיזים את המכונית בחצים ימינה ושמאלה, או בלחיצה על הנתיב."></canvas><div class="rqcd rccd" id="rccd" aria-live="assertive"></div></div>' +
     '<div class="rctl"><button class="btn lg rbtn" id="rright">' + ARR.r + 'ימינה</button><span class="small rhelp">חצים במקלדת, כפתורים, או לחיצה על הנתיב</span><button class="btn lg rbtn" id="rleft">שמאלה' + ARR.l + '</button></div>', true);
   gmBind(); raceRun();
   gmFitScroll($("rcv"));
@@ -6234,7 +6241,7 @@ function raceRun() {
     car(S.cx + sh, carY, "#ff4a3d", "#c42a20", S.boost > 0 && S.count <= 0 && !S.done);
     S.parts.forEach(function (p) { p.l -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; if (p.l > 0) { c.globalAlpha = Math.min(1, p.l * 2); c.fillStyle = p.c; c.fillRect(p.x - 4, p.y - 4, 8, 8); } });
     c.globalAlpha = 1; S.parts = S.parts.filter(function (p) { return p.l > 0; });
-    if (S.count > 0) bigText(S.count > 0.4 ? String(Math.ceil(S.count - 0.4)) : "צאו!", "#ffd000");
+    /* the countdown is shown big over the track (#rccd) */
     if (S.done) bigText(noRiv ? "סיום" : (S.rivFin ? "מקום שני" : "מקום ראשון"), S.rivFin ? "#9fd0ff" : "#ffd000");
   }
   function draw3(dt) {
@@ -6249,7 +6256,7 @@ function raceRun() {
     c.globalAlpha = 1; S.parts = S.parts.filter(function (p) { return p.l > 0; });
     var lg = gates[S.gi - 1];
     if (lg && lg.d - S.me > -140 && S.count <= 0 && !S.done) { c.save(); c.globalAlpha = Math.max(0, 1 + (lg.d - S.me) / 140); c.font = "64px " + FONT; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 8; c.strokeStyle = "#fff"; c.strokeText(lg.res ? "✓" : "✗", W2 / 2, H * 0.32); c.fillStyle = lg.res ? "#12a36b" : "#e0362c"; c.fillText(lg.res ? "✓" : "✗", W2 / 2, H * 0.32); c.restore(); }
-    if (S.count > 0) bigText(S.count > 0.4 ? String(Math.ceil(S.count - 0.4)) : "צאו!", "#ffd000");
+    /* the countdown is shown big over the track (#rccd) */
     if (S.done) bigText(noRiv ? "סיום" : (S.rivFin ? "מקום שני" : "מקום ראשון"), S.rivFin ? "#9fd0ff" : "#ffd000");
   }
   function finish() {
@@ -6265,6 +6272,9 @@ function raceRun() {
     if (S.count > 0) {
       var b4 = Math.ceil(S.count - 0.4); S.count -= dt;
       if (S.count > 0.4 && Math.ceil(S.count - 0.4) !== b4) snd("tick"); else if (S.count <= 0.4 && S.count + dt > 0.4) snd("good");
+      var cdl = $("rccd"), lb = S.count > 0.4 ? String(Math.max(1, Math.ceil(S.count - 0.4))) : "צאו!";
+      if (cdl && cdl.textContent !== lb) { cdl.textContent = lb; cdl.className = "rqcd rccd"; void cdl.offsetWidth; cdl.className = "rqcd rccd on"; }
+      if (cdl && S.count <= 0) setTimeout(function () { var c2 = $("rccd"); if (c2) { c2.textContent = ""; c2.className = "rqcd rccd"; } }, 650);
     } else if (!S.done) {
       var tgt = RC.v0 * (S.boost > 0 ? 1.4 : 1) * (S.slow > 0 ? 0.5 : 1);
       S.v += (tgt - S.v) * Math.min(1, dt * 3);
@@ -7301,7 +7311,7 @@ var WNEWV = { sbauth: 1, tdash: 1 };
 (function () {
   function put() { var m = $("main"); if (!m || $("wnew") || !V || !WNEWV[V.view]) return; var h = wnewHTML(); if (!h) return; m.insertAdjacentHTML("afterbegin", h); }
   function start() { var m = $("main"); if (!m || !window.MutationObserver) return; new MutationObserver(put).observe(m, { childList: true }); put(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else setTimeout(start, 0);
+  if ($("main")) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 /* ===== WNEW-END ===== */
 var HMT = null, HMI = 0;
@@ -11324,7 +11334,7 @@ function rqFrame(now) {
   if (me.phase === "count") {
     me.cd -= dt; var n = Math.ceil(me.cd - 0.6), cd = $("rqcd");
     var lbl = me.cd > 0.6 ? String(Math.max(1, n)) : "יוצאים!";
-    if (cd.textContent !== lbl) { cd.textContent = lbl; cd.className = "rqcd show"; snd(me.cd > 0.6 ? "tick" : "good"); }
+    if (cd.textContent !== lbl) { cd.textContent = lbl; cd.className = "rqcd"; void cd.offsetWidth; cd.className = "rqcd show"; snd(me.cd > 0.6 ? "tick" : "good"); }
     if (me.cd <= 0) { me.phase = "drive"; cd.className = "rqcd"; cd.textContent = ""; }
   } else if (me.phase === "drive" || me.phase === "fin") {
     var target = me.st < GM.n ? me.stops[me.st] - 0.5 : Infinity, dist = target - me.s;
@@ -16437,7 +16447,8 @@ function paceHTML() {
     try {
       if ((V.view === "library" || V.view === "wpick") && ROLE !== "teacher" && curId && P[curId] && !$("stkx")) {
         var m = $("main"), w = document.createElement("div"); w.id = "stkx"; w.innerHTML = stickHTML(P[curId]);
-        var after = m.querySelector(".sbann-wrap"); if (after && after.nextSibling) m.insertBefore(w, after.nextSibling); else m.insertBefore(w, m.firstChild);
+        var hr = m.querySelector(".h2row") || m.querySelector(".h2hero"), after = m.querySelector(".sbann-wrap");
+        if (hr && hr.parentNode === m) m.insertBefore(w, hr.nextSibling); else if (after && after.nextSibling) m.insertBefore(w, after.nextSibling); else m.insertBefore(w, m.firstChild);
       }
     } catch (e) {}
   };
@@ -16823,7 +16834,8 @@ function foldBar(n) {
   if (bar) bar.remove();
   bar = document.createElement("div"); bar.id = "foldbar"; bar.className = "foldbar";
   bar.innerHTML = '<button type="button" class="linkbtn" data-fall="1">סגירת כל החלוניות</button><span aria-hidden="true">·</span><button type="button" class="linkbtn" data-fall="0">פתיחת כולן</button>';
-  m.insertBefore(bar, m.firstChild);
+  var fc = null; Array.prototype.some.call(m.children, function (c) { if (c.matches && c.matches("section.card[data-fk]")) { fc = c; return true; } return false; });
+  m.insertBefore(bar, fc || m.firstChild);
   each("[data-fall]", function (b) { b.addEventListener("click", function () {
     var c = b.getAttribute("data-fall") === "1";
     Array.prototype.forEach.call(m.querySelectorAll("section.card[data-fk]"), function (sec) { var k = sec.getAttribute("data-fk"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; });
@@ -16832,7 +16844,7 @@ function foldBar(n) {
 }
 (function () {
   try {
-    var obs = new MutationObserver(function () { clearTimeout(FOLD.t); FOLD.t = setTimeout(foldScan, 60); });
+    var obs = new MutationObserver(function () { clearTimeout(FOLD.t); if (FOLD.raf) cancelAnimationFrame(FOLD.raf); if (window.requestAnimationFrame && V.view !== "gplay") FOLD.raf = requestAnimationFrame(function () { FOLD.raf = 0; foldScan(); }); else FOLD.t = setTimeout(foldScan, 60); });
     var start = function () { var m = document.getElementById("main"); if (m) obs.observe(m, { childList: true, subtree: true }); else setTimeout(start, 200); };
     start();
   } catch (e) {}
