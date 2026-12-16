@@ -2728,6 +2728,39 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 .st-crane .crpile { margin-top: 8px; padding-block: 8px; }
 .st-crane .cgctl { margin-top: 8px; }
 @media (max-width: 640px) { .st-crane .hmas { display: none; } .st-crane .hbub { font-size: .85rem; padding: 4px 10px; } }
+/* LNBAR: big answer cards under the road */
+.lnbar { margin-top: 8px; background: #fff; border-radius: 16px; padding: 8px 10px 10px; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.lnq { text-align: center; font-weight: 700; color: #2b2250; font-size: 1.12rem; line-height: 1.35; margin-bottom: 6px; min-height: 1.4em; }
+.lnbig { font-family: "Secular One", "Varela Round", Arial, sans-serif; font-size: 1.7rem; color: #d8342b; font-weight: 400; }
+.lnbig.lnsm { font-size: 1.3rem; color: #1d2a6b; }
+.lncards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lncards { min-height: 64px; }
+.st-race .rprompt { min-height: 0; padding-block: 6px; }
+.st-race .rtop { gap: 6px; }
+.lncard { position: relative; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 3px solid #d5d9e6; background: #f7f8fc; border-radius: 14px; padding: 8px 6px; cursor: pointer; font: inherit; color: #1d2a6b; transition: border-color .15s, background-color .15s, transform .15s; }
+.lncard:focus-visible { outline: 3px solid #2b6be0; outline-offset: 2px; }
+.lnt { font-family: "Secular One", "Varela Round", Arial, sans-serif; font-size: clamp(1.25rem, 3.2vw, 1.9rem); line-height: 1.15; word-break: break-word; }
+.lnpun .lnt { font-size: 2.2rem; line-height: 1; }
+.lnsub { font-size: .85rem; color: #5a6078; }
+.lncv { width: 100%; max-width: 150px; height: auto; aspect-ratio: 150 / 80; border-radius: 8px; }
+.lncar { position: absolute; top: -14px; inset-inline-start: 50%; transform: translateX(50%); font-size: 1.15rem; background: #ffd23f; border-radius: 999px; padding: 0 8px; line-height: 1.5; opacity: 0; transition: opacity .15s; }
+.lncard.on { border-color: #ffb800; background: #fff7d6; transform: translateY(-2px); }
+.lncard.on .lncar { opacity: 1; }
+.st-race .rprompt .rpq, .st-race .rprompt .rpb { display: none; }
+.st-chase .chq, .st-rules .chq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.st-chase .hmas, .st-rules .hmas { width: 44px; height: 46px; }
+.st-chase .hbub, .st-rules .hbub { font-size: .95rem; padding: 6px 12px; }
+.st-chase .hud, .st-rules .hud { gap: 6px 10px; }
+.st-chase .rctl, .st-rules .rctl { margin-top: 8px; }
+.st-chase .cgtask, .st-rules .cgtask { padding-block: 6px; }
+@media (max-width: 640px) {
+  .lncard { min-height: 54px; padding: 6px 4px; border-radius: 12px; }
+  .lnq { font-size: 1rem; }
+  .st-race .hmas, .st-chase .hmas, .st-rules .hmas { display: none; }
+  .st-race .hbub, .st-chase .hbub, .st-rules .hbub { font-size: .85rem; padding: 4px 10px; }
+  .st-race .rhelp, .st-chase .rhelp, .st-rules .rhelp { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lncard { transition: none; } .lncard.on { transform: none; } }
 /* GFITCSS-END */
 /* GAUTOCSS-BEGIN */
 .gauto { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; margin: 4px auto 0; font-weight: 700; color: var(--ink-2, #555); }
@@ -6148,7 +6181,7 @@ function raceInit() {
 var ARR = { r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
 function gmRace() {
   $("main").innerHTML = gmFrame('<div class="rtop"><div class="rprompt" id="rprompt" aria-live="polite"></div><div class="rpos" aria-hidden="true"><span class="rfin"></span><i class="rdot riv" id="rriv"></i><i class="rdot me" id="rme"></i></div></div>' +
-    '<div class="rbox" id="rbox"><canvas id="rcv" class="rcv" tabindex="0" aria-label="מסלול המירוץ. מזיזים את המכונית בחצים ימינה ושמאלה, או בלחיצה על הנתיב."></canvas><div class="rqcd rccd" id="rccd" aria-live="assertive"></div></div>' +
+    '<div class="rbox" id="rbox"><canvas id="rcv" class="rcv" tabindex="0" aria-label="מסלול המירוץ. מזיזים את המכונית בחצים ימינה ושמאלה, או בלחיצה על הנתיב."></canvas><div class="rqcd rccd" id="rccd" aria-live="assertive"></div></div>' + lnHTML() +
     '<div class="rctl"><button class="btn lg rbtn" id="rright">' + ARR.r + 'ימינה</button><span class="small rhelp">חצים במקלדת, כפתורים, או לחיצה על הנתיב</span><button class="btn lg rbtn" id="rleft">שמאלה' + ARR.l + '</button></div>', true);
   gmBind(); raceRun();
   gmFitScroll($("rcv"));
@@ -6177,8 +6210,10 @@ function raceRun() {
   function prompt() {
     var e = $("rprompt"); if (!e) return;
     var g = gates[S.gi];
-    if (!g) { e.innerHTML = '<span class="rpq">קו הסיום לפניכם!</span>'; return; }
+    if (!g) { e.innerHTML = '<span class="rpq">קו הסיום לפניכם!</span>'; lnSet('<span class="lnqt">קו הסיום לפניכם!</span>', []); return; }
     e.innerHTML = '<span class="rpn">שער ' + (S.gi + 1) + ' מתוך ' + RC.n + '</span><span class="rpq">' + esc(g.q.p) + (g.q.big ? ":" : "") + '</span>' + (g.q.big ? '<b class="rpb">' + esc(g.q.big) + '</b>' : "");
+    lnSet('<span class="lnqt">' + esc(g.q.p) + (g.q.big ? ":" : "") + '</span>' + (g.q.big ? ' <b class="lnbig">' + esc(g.q.big) + '</b>' : ""), g.q.opts.map(function (o) { return { t: o }; }), function (i) { if (!S.done) { if (i !== S.lane) snd("tick"); S.lane = i; lnLane(S.lane); } });
+    lnLane(S.lane);
   }
   function mv(dx) { if (S.done) return; var n = Math.max(0, Math.min(2, S.lane + dx)); if (n !== S.lane) { S.lane = n; snd("tick"); } }
   RC.kh = function (e) {
@@ -6278,7 +6313,7 @@ function raceRun() {
   function frame(ts) {
     if (!GM.ex.run || V.view !== "gplay" || GM.id !== "race") { if (R) stop3d(); return; }
     if (GM.paused) { last = ts; requestAnimationFrame(frame); return; }
-    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; dt *= gmSpd();
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; dt *= gmSpd(); lnLane(S.lane);
     if (S.count > 0) {
       var b4 = Math.ceil(S.count - 0.4); S.count -= dt;
       if (S.count > 0.4 && Math.ceil(S.count - 0.4) !== b4) snd("tick"); else if (S.count <= 0.4 && S.count + dt > 0.4) snd("good");
@@ -6851,6 +6886,22 @@ var CATS = [{ n: "פרי", w: ["תפוח", "בננה", "ענבים", "אגס", "
 
 /* ---------- canvas helpers ---------- */
 var CGF = '"Secular One", "Varela Round", Arial, sans-serif';
+/* ===== LNBAR-BEGIN: big answer cards right under the road, in lane order; the car's lane is marked; tapping a card moves the car there ===== */
+function lnHTML() { return '<div class="lnbar" id="lnbar"><div class="lnq" id="lnq" aria-live="polite"></div><div class="lncards" id="lncards" dir="ltr" role="group" aria-label="התשובות לפי הנתיבים, משמאל לימין"></div></div>'; }
+function lnSet(qHTML, cards, onPick) {
+  var q = $("lnq"), box = $("lncards"); if (!q || !box) return;
+  q.innerHTML = qHTML || "";
+  box.innerHTML = cards.map(function (cd, i) { return '<button type="button" class="lncard' + (cd.cls ? " " + cd.cls : "") + '" data-ln="' + i + '" aria-label="נתיב ' + ["שמאלי", "אמצעי", "ימני"][i] + ': ' + esc(cd.aria || cd.t || "") + '"><span class="lncar" aria-hidden="true">🚗</span>' + (cd.draw ? '<canvas class="lncv" width="150" height="80" aria-hidden="true"></canvas>' : '<span class="lnt" dir="rtl">' + esc(cd.t) + '</span>') + (cd.sub ? '<span class="lnsub" dir="rtl">' + esc(cd.sub) + '</span>' : "") + '</button>'; }).join("");
+  cards.forEach(function (cd, i) {
+    var b = box.querySelector('[data-ln="' + i + '"]'); if (!b) return;
+    if (cd.draw) { var cv = b.querySelector("canvas"); try { var d = window.devicePixelRatio || 1, x = cv.getContext("2d"); cv.width = 150 * d; cv.height = 80 * d; x.setTransform(d, 0, 0, d, 0, 0); try { x.direction = "rtl"; } catch (e) {} cd.draw(x, 75, 2, 146, 76); } catch (e) {} }
+    b.addEventListener("click", function () { if (onPick) onPick(i); });
+  });
+  LNB.cur = -1;
+}
+var LNB = { cur: -1 };
+function lnLane(i) { if (LNB.cur === i) return; LNB.cur = i; each("#lncards .lncard", function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i ? "true" : "false"); }); }
+/* ===== LNBAR-END ===== */
 function cgHTML() { return '<div class="cgbox" id="cgbox"><canvas id="cgcv" class="cgcv" tabindex="0" aria-label="שטח המשחק"></canvas></div>'; }
 /* GFIT: height for a game canvas so the whole game card (task, track, buttons) fits on the screen without scrolling */
 function gmTopBar() { var b = $("stupvbar"); return b && b.offsetParent !== null ? b.getBoundingClientRect().height : 0; }
@@ -8637,7 +8688,7 @@ ARI.chase = function () {
 ARR.chase = function () {
   try { document.fonts.load("30px KtavYad"); } catch (e) {}
   $("main").innerHTML = gmFrame('<div class="cgtask chtask"><span class="arqtag" id="chcnt">צומת 1 מתוך ' + GM.n + '</span><span class="chq" id="chq" aria-live="polite">' + esc(CHT[GM.items[0].t][1]) + '</span><span class="chfines" id="chfines" aria-label="קנסות"></span></div>' + cgHTML() +
-    '<div class="rctl"><button class="btn lg rbtn" id="chr">' + ARR.r + 'ימינה</button><span class="small rhelp">חצים במקלדת, כפתורים, או לחיצה על הנתיב</span><button class="btn lg rbtn" id="chl">שמאלה' + ARR.l + '</button></div><div class="arfoot" id="arfb" aria-live="polite"></div>', true);
+    lnHTML() + '<div class="rctl"><button class="btn lg rbtn" id="chr">' + ARR.r + 'ימינה</button><span class="small rhelp">חצים במקלדת, כפתורים, או לחיצה על הנתיב</span><button class="btn lg rbtn" id="chl">שמאלה' + ARR.l + '</button></div><div class="arfoot" id="arfb" aria-live="polite"></div>', true);
   gmBind(); chRun();
 };
 /* sounds: engine hum and a police siren */
@@ -8670,7 +8721,7 @@ function chSiren(on) {
   } catch (x) {}
 }
 function chRun() {
-  var G = cgInit(0.95, 420, 620), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, slow = !tpOn(), calm = calmOn(), alive = function () { return false; };
+  var hf = gmFitH($("cgcv"), 210, 620), G = cgInit(0.95, Math.min(420, hf), hf), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, slow = !tpOn(), calm = calmOn(), alive = function () { return false; };
   var vMax = cf.v * (slow ? 0.7 : 1), v = 0, t = 0, scroll = 0, done = false, mode = "drive", ended = false, cdn = 3.4;
   /* 3, 2, 1, go! big over the road before the car starts */
   (function () { var bx = $("cgbox"); if (bx && !$("chcd")) { bx.style.position = "relative"; var d = document.createElement("div"); d.className = "rqcd rccd"; d.id = "chcd"; d.setAttribute("aria-live", "assertive"); bx.appendChild(d); } })();
@@ -8681,7 +8732,17 @@ function chRun() {
   for (i = 0; i < 18; i++) deco.push({ side: i % 2, y: rnd() * (H + 200) - 100, kind: rnd() < 0.55 ? "tree" : "house", s: 0.7 + rnd() * 0.5, c: ["#e8b04a", "#d46a4a", "#6fa3d8", "#9b7ad8", "#e58fb0"][i % 5] });
   function fines() { var e = $("chfines"); if (e) { var h = ""; for (var k = 0; k < 4; k++) h += '<b class="' + (k < GM.ex.fines ? "on" : "") + '" aria-hidden="true">🗒</b>'; e.innerHTML = 'קנסות ' + h + ' <span class="vh">' + GM.ex.fines + ' מתוך 4</span>'; } }
   function nextG() { for (var k = 0; k < gs.length; k++) if (!gs[k].done) return gs[k]; return null; }
-  function task() { var g0 = nextG(); if (!g0) return; var e = $("chq"), n = $("chcnt"); if (n) n.textContent = "צומת " + (g0.k + 1) + " מתוך " + GM.n; if (e) e.innerHTML = esc(CHT[g0.it.t][1]) + (g0.it.t === "pun" ? ' <b class="chsent">' + esc(g0.it.sent) + '…</b>' : ''); }
+  function chBar(g0) {
+    var it = g0.it, ord = [2, 1, 0];
+    lnSet('<span class="lnqt">' + esc(CHT[it.t] ? CHT[it.t][1] : "") + '</span>' + (it.t === "pun" && it.sent ? ' <b class="lnbig lnsm">' + esc(it.sent) + '…</b>' : ""), ord.map(function (k) {
+      var o = it.o[k];
+      if (it.draw) return { draw: function (x, cx, top, w, h) { x.fillStyle = "#1e7a40"; x.fillRect(0, 0, 150, 80); it.draw(x, it, o, cx, top, w, h); }, aria: "שלט " + (k + 1) };
+      if (it.t === "pun") return { t: o === "?" ? "?" : (o === "." ? "." : ","), sub: o === "?" ? "סימן שאלה" : (o === "." ? "נקודה" : "פסיק"), cls: "lnpun" };
+      return { t: o };
+    }), function (i) { if (mode === "drive" && !GM.paused) { var l = ord[i]; if (l !== car.lane) snd("tick"); car.lane = l; car.tx = lanes[l]; lnLane(i); } });
+    lnLane(2 - car.lane);
+  }
+  function task() { var g0 = nextG(); if (!g0) return; chBar(g0); var e = $("chq"), n = $("chcnt"); if (n) n.textContent = "צומת " + (g0.k + 1) + " מתוך " + GM.n; if (e) e.innerHTML = esc(CHT[g0.it.t][1]) + (g0.it.t === "pun" ? ' <b class="chsent">' + esc(g0.it.sent) + '…</b>' : ''); }
   fines(); task();
   function steer(d) { if (mode !== "drive" || GM.paused) return; var nl = Math.max(0, Math.min(2, car.lane + d)); if (nl !== car.lane) { car.lane = nl; car.tx = lanes[nl]; snd("tick"); } }
   function toLane(x) { var best = 0, bd = 1e9; lanes.forEach(function (lx, k) { var d = Math.abs(lx - x); if (d < bd) { bd = d; best = k; } }); if (mode === "drive") { car.lane = best; car.tx = lanes[best]; snd("tick"); } }
@@ -8816,7 +8877,7 @@ function chRun() {
   }
   chEngine(true);
   cgLoop(GM.id, function (dt) {
-    t += dt;
+    t += dt; lnLane(2 - car.lane);
     if (cdn > 0) {
       var b4 = Math.ceil(cdn - 0.4); cdn -= dt;
       var lb = cdn > 0.4 ? String(Math.max(1, Math.ceil(cdn - 0.4))) : "צאו!", cdl = $("chcd");
