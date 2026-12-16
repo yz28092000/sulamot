@@ -2762,6 +2762,20 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 }
 @media (prefers-reduced-motion: reduce) { .lncard { transition: none; } .lncard.on { transform: none; } }
 /* GFITCSS-END */
+/* SPDCSS: reading-speed ladder */
+.spd { margin: 10px 0 4px; }
+.spd-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.spd-s { display: grid; justify-items: center; gap: 1px; padding: 8px 4px 6px; border-radius: 14px; background: #f3f1fb; border: 2px solid transparent; opacity: .55; transition: transform .25s, opacity .25s, background-color .25s; text-align: center; }
+.spd-s.past { opacity: .85; background: #e9f7ef; }
+.spd-s.on { opacity: 1; background: #fff4d0; border-color: #f2b705; transform: translateY(-4px) scale(1.06); box-shadow: 0 6px 16px rgba(242,183,5,.35); }
+.spd-ic { font-size: 1.9rem; line-height: 1.1; }
+.spd-s.on .spd-ic { animation: spdGo .9s ease-in-out infinite alternate; }
+.spd-n { font-weight: 700; font-size: .85rem; color: #2b2250; line-height: 1.2; }
+.spd-w { font-size: .72rem; color: var(--ink2, #555); direction: rtl; }
+.spd-msg { margin: 8px 0 0; font-weight: 700; color: #2b2250; text-align: center; }
+@keyframes spdGo { from { transform: translateX(3px); } to { transform: translateX(-3px); } }
+@media (max-width: 520px) { .spd-row { gap: 3px; } .spd-ic { font-size: 1.4rem; } .spd-n { font-size: .7rem; } .spd-w { font-size: .62rem; } }
+@media (prefers-reduced-motion: reduce) { .spd-s, .spd-s.on .spd-ic { transition: none; animation: none; } }
 /* LSNCSS: lesson timer and reminders */
 .lsnrow { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
 .lsnmin { max-width: 12em; }
@@ -3575,7 +3589,7 @@ function renderHome() {
   if ($("hreg")) $("hreg").addEventListener("click", function () { go("reg"); });
   if ($("hregs")) $("hregs").addEventListener("click", function () { go("admin"); });
 }
-var NAVH = [];
+var NAVH = [], TDH = [];
 function go(view) {
   if (view !== V.view && V.view && V.view !== "load") { NAVH.push({ v: V.view, sec: SEC, cid: curId }); if (NAVH.length > 40) NAVH.shift(); }
   V.view = view; render();
@@ -3583,6 +3597,15 @@ function go(view) {
 function goBack() {
   /* on the site's sign-in, sign-up and password forms, back returns to the welcome screen */
   if (V.view === "sbauth" && typeof SB !== "undefined" && SB.mode && SB.mode !== "welcome") { SB.mode = "welcome"; SB.msg = ""; render(); window.scrollTo(0, 0); return; }
+  /* the teacher dashboard: back returns to the previous tab (or closes an open form); on the first tab it stays, so the teacher never drops out of the dashboard */
+  if (V.view === "tdash" && ROLE === "teacher") {
+    if (TD.edit) { TD.edit = null; TD.confirm = null; renderTDash(); window.scrollTo(0, 0); return; }
+    if (TD.tab === "asm" && typeof ASM !== "undefined" && ASM.mode && ASM.mode !== "list") { try { if (ASM.mode === "form") asmSaveQuiet(); } catch (e) {} ASM.mode = "list"; renderTDash(); window.scrollTo(0, 0); return; }
+    var pt = null; while (TDH.length) { pt = TDH.pop(); if (pt !== TD.tab) break; pt = null; }
+    if (!pt && TD.tab !== "stu") pt = "stu";
+    if (pt) { TD.tab = pt; TD.confirm = null; TD.msg = ""; renderTDash(); window.scrollTo(0, 0); return; }
+    window.scrollTo(0, 0); return;
+  }
   while (NAVH.length) {
     var h = NAVH.pop();
     if (h.v === V.view && h.sec === SEC && h.cid === curId) continue;
@@ -4308,12 +4331,37 @@ function paceNow() {
 }
 function fmtClock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
 function paceBand(w) { return w < 50 ? "קצב איטי" : (w <= 170 ? "קצב טוב" : "קצב מהיר"); }
+/* ===== SPD-BEGIN: the reading-speed ladder: six vehicles from a bicycle to a fighter jet. The steps grow with the learner's level,
+   so every learner can climb. Shown live while reading aloud, in the results, and on the repeated-reading graph. ===== */
+var SPDV = [["🚲", "אופניים", 0], ["🏍️", "אופנוע", 40], ["🚗", "מכונית", 70], ["🏎️", "מכונית מרוץ", 100], ["🛩️", "מטוס קל", 130], ["✈️", "מטוס קרב", 160]];
+function spdSteps() { var p = typeof cur === "function" ? cur() : null, f = [0.6, 0.8, 1, 1.15, 1.3][Math.max(1, Math.min(5, (p && p.level) || 3)) - 1]; return SPDV.map(function (v) { return Math.round(v[2] * f / 5) * 5; }); }
+function spdIdx(w) { var st = spdSteps(), k = 0; for (var i = 0; i < st.length; i++) if (w >= st[i]) k = i; return k; }
+function spdMsg(w) {
+  if (!(w > 0)) return "מתחילים לקרוא, והכלי יופיע כאן.";
+  var st = spdSteps(), k = spdIdx(w), v = SPDV[k];
+  if (k === st.length - 1) return "הקצב שלך: " + v[1] + "! זה הכלי המהיר ביותר. שומרים גם על קריאה נכונה וברורה.";
+  return "הקצב שלך: " + v[1] + ". עוד " + (st[k + 1] - w) + " מילים בדקה, ועולים ל" + SPDV[k + 1][1] + ".";
+}
+function spdHTML(w, id) {
+  var st = spdSteps(), k = w > 0 ? spdIdx(w) : -1;
+  return '<div class="spd" ' + (id ? 'id="' + id + '" ' : '') + 'role="img" aria-label="' + esc(w > 0 ? "קצב " + w + " מילים בדקה: " + SPDV[k][1] : "סולם המהירות") + '"><ol class="spd-row">' +
+    SPDV.map(function (v, i) { return '<li class="spd-s' + (i === k ? " on" : "") + (i < k ? " past" : "") + '"><span class="spd-ic" aria-hidden="true">' + v[0] + '</span><span class="spd-n">' + v[1] + '</span><span class="spd-w">' + (i ? st[i] + "+" : "עד " + (st[1] - 1)) + '</span></li>'; }).join("") +
+    '</ol><p class="spd-msg">' + esc(spdMsg(w)) + '</p></div>';
+}
+function spdSet(id, w) {
+  var e = $(id); if (!e) return; var k = w > 0 ? spdIdx(w) : -1;
+  if (+e.getAttribute("data-k") !== k) { e.setAttribute("data-k", k); each("#" + id + " .spd-s", function (li, i) { li.classList.toggle("on", i === k); li.classList.toggle("past", i < k); }); }
+  var m = e.querySelector(".spd-msg"); if (m) m.textContent = spdMsg(w);
+  e.setAttribute("aria-label", w > 0 ? "קצב " + w + " מילים בדקה: " + SPDV[k][1] : "סולם המהירות");
+}
+/* ===== SPD-END ===== */
 function liveStats() {
   if (RD.st !== "listening") return;
   var p = paceNow();
   each(".paceval", function (e) { e.textContent = p.wpm == null ? "…" : p.wpm; });
   var band = $("paceband"); if (band) band.textContent = p.wpm == null ? "מחכה לקריאה" : paceBand(p.wpm);
   var m = $("pacemeter"); if (m) m.style.width = (p.wpm == null ? 0 : Math.min(100, p.wpm / 2)) + "%";
+  spdSet("spdlive", p.wpm || 0);
   var d = $("paceinfo"); if (d) d.textContent = p.w + " מילים · " + fmtClock(p.total);
 }
 
@@ -4466,6 +4514,7 @@ function micResultHTML(st) {
   var h = '<div class="tiles"><div class="tile"><span class="lab">דיוק הקריאה</span><b>' + pct(r.acc) + '</b><span class="sub">' + r.g + ' מילים נכונות מתוך ' + r.covered + '</span></div>' +
     '<div class="tile"><span class="lab">' + (r.exact ? 'קצב הקריאה' : 'קצב (בקירוב)') + '</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.wcpm ? ' · ' + r.wcpm + ' נכונות בדקה' : '') + '</span></div>' +
     '<div class="tile"><span class="lab">זמן הקלטה</span><b>' + r.secs + '</b><span class="sub">שניות</span></div></div>';
+  if (r.wpm) h += spdHTML(r.wpm);
   h += '<div class="assess"><h3>חוות דעת כללית על הקריאה</h3><p>' + esc(as.overall) + '</p>' + (as.trend ? '<p class="small">' + esc(as.trend) + '</p>' : "") + '<div class="dims">' +
     as.dims.map(function (d) { return '<div class="dim"><b>' + esc(d.n) + '</b><span class="lvl lv-' + d.lv + '">' + LVT[d.lv] + '</span><span class="small">' + esc(d.t) + '</span></div>'; }).join("") + '</div></div>';
   h += '<div><h3>כללי קריאה לתרגול</h3><ol class="plain">' + as.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol></div>';
@@ -4496,7 +4545,7 @@ function micHTML() {
   return '<section class="mic" id="micpanel" aria-label="קריאה בקול"><div class="qhead"><h3>' + IC.mic + 'קריאה בקול שלי</h3><span class="small" id="micscope"></span></div>' +
     '<p class="small" id="michelp">קוראים בקול את הקטע, או משפט אחד בלחיצה על "קרא אני" ליד המשפט, ומקבלים חוות דעת על דיוק, קצב, צורת הקריאה ומילים לחיזוק. כדאי לקרוא ברור ובקצב נוח, במקום שקט.</p>' +
     '<div class="nav-row"><button class="btn primary lg" id="micgo"></button><button class="btn lg" id="micstop" hidden>' + IC.stop + 'סיום וקבלת משוב</button><span class="small" id="micst" role="status"></span></div>' +
-    '<div class="pace" id="micpacebox" hidden><div class="pacetop"><b class="paceval">…</b><span>מילים בדקה</span><span class="paceband" id="paceband"></span></div><div class="meter" aria-hidden="true"><i id="pacemeter"></i></div><span class="small" id="paceinfo"></span></div>' +
+    '<div class="pace" id="micpacebox" hidden><div class="pacetop"><b class="paceval">…</b><span>מילים בדקה</span><span class="paceband" id="paceband"></span></div><div class="meter" aria-hidden="true"><i id="pacemeter"></i></div>' + spdHTML(0, "spdlive") + '<span class="small" id="paceinfo"></span></div>' +
     '<div class="live" id="miclive" hidden></div><div id="micres"></div>' +
     '<div class="rdxmanw"><button class="btn" type="button" id="rdxmango">👆 קריאה עם הדגשה ידנית</button><span class="small"> מזיזים את ההדגשה מילה אחרי מילה, והקצב נמדד. בלי מיקרופון.</span><div id="rdxman"></div></div></section>';
 }
@@ -4709,7 +4758,7 @@ function rdxManUi() {
   if (b) b.hidden = true;
   if (M.done) {
     var r = M.res;
-    box.innerHTML = '<div class="tiles"><div class="tile"><span class="lab">קצב הקריאה</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.prev ? ' · קודם: ' + r.prev : '') + '</span></div><div class="tile"><span class="lab">מילים שנקראו</span><b>' + r.words + '</b><span class="sub">מתוך ' + r.n + '</span></div><div class="tile"><span class="lab">זמן</span><b>' + fmtClock(r.secs) + '</b><span class="sub">דקות</span></div></div>' +
+    box.innerHTML = '<div class="tiles"><div class="tile"><span class="lab">קצב הקריאה</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.prev ? ' · קודם: ' + r.prev : '') + '</span></div><div class="tile"><span class="lab">מילים שנקראו</span><b>' + r.words + '</b><span class="sub">מתוך ' + r.n + '</span></div><div class="tile"><span class="lab">זמן</span><b>' + fmtClock(r.secs) + '</b><span class="sub">דקות</span></div></div>' + (r.wpm ? spdHTML(r.wpm) : '') +
       (r.wpm ? '<p class="small">' + paceBand(r.wpm) + '. הקצב נמדד מהרגע שהופיע "קראו!" ועד המילה האחרונה שסומנה.</p>' : '<p class="small">קראו מעט מדי מילים כדי למדוד קצב.</p>') +
       '<div class="nav-row"><button class="btn primary" type="button" id="rdxagain">קריאה חוזרת עם הדגשה</button><button class="btn quiet" type="button" id="rdxclose">סגירה</button></div>';
     $("rdxagain").addEventListener("click", function () { RDX.man = null; rdxClear(); rdxManStart(); });
@@ -10795,19 +10844,20 @@ function rrHTML(p, sid) {
   var head = '<h2>קריאה חוזרת עד היעד</h2><p class="small">קוראים את אותו סיפור כמה פעמים. כל קריאה נמדדת, והקצב עולה. מודדים בהקלטה או בקריאה עם הדגשה ידנית.</p>';
   if (!L.length) return head + '<p class="rrempty">עוד לא נמדדה קריאה של הסיפור הזה. מתחילים בקריאה ראשונה, והיא תקבע את היעד.</p><div class="nav-row"><button class="btn primary" type="button" data-rrgo="1">👆 למדוד קריאה ראשונה</button></div>';
   var first = L[0].wpm, goal = rrGoal(first), shown = L.length > 8 ? [L[0]].concat(L.slice(-7)) : L, last = L[L.length - 1].wpm, best = Math.max.apply(null, L.map(function (x) { return x.wpm; }));
-  var mx = Math.max(goal, best) * 1.15, W = Math.max(300, Math.min(560, shown.length * 72 + 90)), H = 170, bw = Math.min(56, (W - 40) / shown.length - 12), gy = H - 24 - (goal / mx) * (H - 44);
+  var mx = Math.max(goal, best) * 1.15, W = Math.max(300, Math.min(560, shown.length * 72 + 90)), H = 196, bw = Math.min(56, (W - 40) / shown.length - 12), gy = H - 24 - (goal / mx) * (H - 70);
   var svg = '<svg class="rrsvg" direction="ltr" style="direction:ltr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('קצב בכל קריאה: ' + shown.map(function (x) { return x.wpm; }).join(', ') + '. היעד: ' + goal + ' מילים בדקה.') + '">' +
     '<line x1="0" x2="' + W + '" y1="' + (H - 24) + '" y2="' + (H - 24) + '" stroke="#d6d3e6" stroke-width="1"/>' +
     shown.map(function (x, i) {
-      var h2 = (x.wpm / mx) * (H - 44), cx = W - 30 - i * (bw + 12) - bw / 2, y = H - 24 - h2, ok = x.wpm >= goal;
+      var h2 = (x.wpm / mx) * (H - 70), cx = W - 30 - i * (bw + 12) - bw / 2, y = H - 24 - h2, ok = x.wpm >= goal;
       return '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + h2 + '" rx="4" fill="' + (ok ? "#16a34a" : "#6d5bd0") + '"/>' +
         '<text x="' + cx + '" y="' + (y - 6) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2250">' + x.wpm + '</text>' +
+        '<text x="' + cx + '" y="' + (y - 22) + '" text-anchor="middle" font-size="18"><title>' + SPDV[spdIdx(x.wpm)][1] + '</title>' + SPDV[spdIdx(x.wpm)][0] + '</text>' +
         '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="#6b6785">' + (i === 0 ? "ראשונה" : (L.indexOf(x) + 1)) + '</text>';
     }).join("") +
     '<line x1="0" x2="' + W + '" y1="' + gy + '" y2="' + gy + '" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/><text x="6" y="' + (gy - 5) + '" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">יעד ' + goal + '</text></svg>';
   var msg = last >= goal ? '<p class="rrmsg ok">הגעת ליעד! ' + last + ' מילים בדקה, לעומת ' + first + ' בקריאה הראשונה. אפשר לעבור לסיפור חדש.</p>'
     : '<p class="rrmsg">עוד ' + (goal - last) + ' מילים בדקה עד היעד. קריאה נוספת תעזור.' + (L.length >= 2 && last > first ? ' כבר עלית מ־' + first + ' ל־' + last + '.' : '') + '</p>';
-  return head + svg + msg + (last >= goal ? '' : '<div class="nav-row"><button class="btn primary" type="button" data-rrgo="1">👆 לקרוא שוב ולמדוד</button></div>');
+  return head + svg + spdHTML(last) + msg + (last >= goal ? '' : '<div class="nav-row"><button class="btn primary" type="button" data-rrgo="1">👆 לקרוא שוב ולמדוד</button></div>');
 }
 function rrPaint() { var b = $("rrbox"), p = cur(); if (!b || !p || !G || !G.sid) return; b.innerHTML = rrHTML(p, G.sid); }
 document.addEventListener("click", function (e) {
@@ -14541,9 +14591,10 @@ function renderTDash() {
     '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><button class="msgnew" id="tdmsgic" hidden></button><p class="small">' + (mode === "db" ? "" : " · הנתונים נשמרים במכשיר הזה בלבד.").replace(/^ · /, "") + '</p></div></section>' +
     '<div class="adm-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="adm-tab" data-tdt="' + t[0] + '" aria-selected="' + (TD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div><div id="admbody"></div>';
   $("tdout").addEventListener("click", teacherOut);
-  each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
+  each("[data-tdt]", function (b) { b.addEventListener("click", function () { var nt = b.getAttribute("data-tdt"); if (nt !== TD.tab) { TDH.push(TD.tab); if (TDH.length > 30) TDH.shift(); } if (nt === "asm" && TD.tab === "asm" && ASM.mode !== "list") { if (ASM.mode === "form") asmSaveQuiet(); ASM.mode = "list"; } TD.tab = nt; TD.confirm = null; TD.msg = ""; renderTDash(); }); });
   (Object.assign({ stu: tStu, grp: tGrp, att: tAtt, msg: tMsg, asm: admAsm, code: tCodeTab, acc: tAcc }, TDXF))[TD.tab]();
-  tMsgBadge(); var mi = $("tdmsgic"); if (mi) mi.addEventListener("click", function () { TD.tab = "msg"; renderTDash(); });
+  var tbk = document.querySelector('#hdr [data-a="back"]'); if (tbk) tbk.hidden = !(TDH.length || TD.tab !== "stu" || TD.edit);
+  tMsgBadge(); var mi = $("tdmsgic"); if (mi) mi.addEventListener("click", function () { if (TD.tab !== "msg") TDH.push(TD.tab); TD.tab = "msg"; renderTDash(); });
 }
 function tStats(p) {
   var ft = p.atts.length ? Math.round(p.atts.filter(function (a) { return a.n === 0; }).length / p.atts.length * 100) : null;
