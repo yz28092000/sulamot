@@ -111,10 +111,11 @@ function sbAuthErr(e) {
 /* ---------- sign in / sign up / forgot / new password ---------- */
 function renderSbWelcome() {
   $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
-    '<h1>ברוכים הבאים לסולמאות</h1><p class="sbwel-lead">תוכנה ללימוד קריאה וכתיבה בעברית, שלב אחר שלב: סיפורים, משחקים, סרטונים ודפי עבודה שמתאימים את עצמם לכל לומד.</p>' +
+    '<h1>ברוכים הבאים לסולמאות</h1><p class="sbwel-lead"><b>לומדים לקרוא ולכתוב בעברית, שלב אחר שלב.</b> סיפורים, משחקים ודפי עבודה שמתאימים את עצמם לכל לומד.</p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
     '<div class="sbwel-btns"><button class="sbwel-btn up" data-sbm="up"><b>הרשמה</b><span>שם ומייל בלבד. אחרי אישור המנהל יגיע אליך במייל קישור להשלמת ההרשמה</span></button><button class="sbwel-btn in" data-sbm="in"><b>התחברות</b><span>כבר יש לי חשבון: מייל וסיסמה</span></button></div>' +
-    '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+    '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' +
+    (typeof introPitchHTML === "function" ? '<div class="sbpitch">' + introPitchHTML(false) + '<p class="sbaud">מתאים לילדים ובני נוער עם קשיי קריאה וכתיבה, לתלמידים עם לקויות למידה, לחינוך המיוחד ולכיתות שילוב, ולהורים שמתרגלים בבית.</p><button class="btn primary lg sbmore" data-sbm="up">' + IC.plus + 'רוצים להצטרף? להרשמה</button></div>' : '');
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); window.scrollTo(0, 0); }); });
 }
 function renderSbAuth() {
