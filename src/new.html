@@ -2721,6 +2721,13 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 .st-race .rctl { margin-top: 8px; }
 .st-race .rctl .rbtn { min-height: 48px; }
 @media (max-width: 640px) { .st-race .rprompt { padding-block: 6px; } .st-race .hbub { font-size: .85rem; padding: 4px 10px; } .st-race .hmas { display: none; } .st-race .rhelp { display: none; } }
+.st-crane .hmas { width: 44px; height: 46px; }
+.st-crane .hbub { font-size: .95rem; padding: 6px 12px; }
+.st-crane .hud { gap: 6px 10px; }
+.st-crane .cgtask { padding-block: 8px; }
+.st-crane .crpile { margin-top: 8px; padding-block: 8px; }
+.st-crane .cgctl { margin-top: 8px; }
+@media (max-width: 640px) { .st-crane .hmas { display: none; } .st-crane .hbub { font-size: .85rem; padding: 4px 10px; } }
 /* GFITCSS-END */
 /* GAUTOCSS-BEGIN */
 .gauto { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 320px; margin: 4px auto 0; font-weight: 700; color: var(--ink-2, #555); }
@@ -5669,7 +5676,7 @@ function gmIntro() {
   each("[data-sp]", function (b) { b.addEventListener("click", function () { GM.ex.sp = parseFloat(b.getAttribute("data-sp")); gmIntro(); }); });
   each("[data-lv]", function (b) { b.addEventListener("click", function () { GM.ex.lv = parseInt(b.getAttribute("data-lv"), 10); snd("tick"); gmIntro(); }); });
   each("[data-gsp]", function (b) { b.addEventListener("click", function () { gmSpdSet(+b.getAttribute("data-gsp")); snd("tick"); gmIntro(); }); });
-  $("gstart").addEventListener("click", function () { snd("tick"); gmBegin(); });
+  $("gstart").addEventListener("click", function () { snd("tick"); gmBegin(); [60, 450].forEach(function (ms) { setTimeout(function () { var st = document.querySelector("#main .stage"); if (st && V.view === "gplay" && Math.abs(st.getBoundingClientRect().top - gmTopBar() - 6) > 4) gmFitScroll(st.querySelector("canvas") || st); }, ms); }); });
   if ($("gsay")) $("gsay").addEventListener("click", function () { var s0 = GSCHED[GM.id]; gmRead(g.n + ". " + g.d + " " + (s0 ? s0[0].join(" ") : "")); });
 }
 function gmBegin() {
@@ -6896,7 +6903,7 @@ function gmCrane() {
   gmBind(); crRun();
 }
 function crRun() {
-  var G = cgInit(0.6, 300, 440), c = G.c, W = G.W, H = G.H, it = GM.items[GM.i], n = it.w.length;
+  var hf = gmFitH($("cgcv"), 230, 440), G = cgInit(0.6, Math.min(300, hf), hf), c = G.c, W = G.W, H = G.H, it = GM.items[GM.i], n = it.w.length;
   var ground = H - 30, beamY = H - 92, BH = 40, jibY = 40, hookY = 112, tx0 = 22, parts = [], t = 0, fs = 22, slots = [], total = 0, ok0 = false;
   function lay() { c.font = fs + "px " + CGF; slots = it.w.map(function (w) { return { w: w, ww: c.measureText(w).width + 24 }; }); total = slots.reduce(function (a, s) { return a + s.ww; }, 0) + (n - 1) * 5; }
   lay(); while (total > W - 90 && fs > 13) { fs--; lay(); }
@@ -8661,7 +8668,9 @@ function chSiren(on) {
 }
 function chRun() {
   var G = cgInit(0.95, 420, 620), c = G.c, W = G.W, H = G.H, cf = GM.ex.cf, slow = !tpOn(), calm = calmOn(), alive = function () { return false; };
-  var vMax = cf.v * (slow ? 0.7 : 1), v = 0, t = 0, scroll = 0, done = false, mode = "drive", ended = false;
+  var vMax = cf.v * (slow ? 0.7 : 1), v = 0, t = 0, scroll = 0, done = false, mode = "drive", ended = false, cdn = 3.4;
+  /* 3, 2, 1, go! big over the road before the car starts */
+  (function () { var bx = $("cgbox"); if (bx && !$("chcd")) { bx.style.position = "relative"; var d = document.createElement("div"); d.className = "rqcd rccd"; d.id = "chcd"; d.setAttribute("aria-live", "assertive"); bx.appendChild(d); } })();
   var RW = Math.min(W * (W < 560 ? 0.84 : 0.66), 460), RX = (W - RW) / 2, LW = RW / 3, lanes = [0, 1, 2].map(function (k) { return RX + LW * (2 - k) + LW / 2; });
   var demo = null, car = { lane: 1, x: lanes[1], y: H - 150, tx: lanes[1], sway: 0 }, police = null, officer = null, parts = [], floats = [], flash = 0;
   var gap = Math.max(420, H * 0.95), gs = GM.items.map(function (it, i) { return { it: it, y: -160 - i * gap, done: false, k: i }; });
@@ -8805,7 +8814,13 @@ function chRun() {
   chEngine(true);
   cgLoop(GM.id, function (dt) {
     t += dt;
-    var target = mode === "drive" ? vMax : 0; v += (target - v) * Math.min(1, dt * (mode === "drive" ? 1.2 : 2.2));
+    if (cdn > 0) {
+      var b4 = Math.ceil(cdn - 0.4); cdn -= dt;
+      var lb = cdn > 0.4 ? String(Math.max(1, Math.ceil(cdn - 0.4))) : "צאו!", cdl = $("chcd");
+      if (cdl && cdl.textContent !== lb) { cdl.textContent = lb; cdl.className = "rqcd rccd"; void cdl.offsetWidth; cdl.className = "rqcd rccd on"; snd(cdn > 0.4 ? "tick" : "good"); }
+      if (cdn <= 0) setTimeout(function () { var c2 = $("chcd"); if (c2) { c2.textContent = ""; c2.className = "rqcd rccd"; } }, 650);
+    }
+    var target = mode === "drive" && cdn <= 0 ? vMax : 0; v += (target - v) * Math.min(1, dt * (mode === "drive" ? 1.2 : 2.2));
     var d = v * dt; scroll += d; gs.forEach(function (g0) { g0.y += d; });
     var g0 = nextG(); if (g0 && mode === "drive" && g0.y >= car.y - 34) judge(g0);
     car.x += (car.tx - car.x) * Math.min(1, dt * 7); car.sway = (car.tx - car.x) * 0.004;
