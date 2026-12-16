@@ -4146,6 +4146,9 @@ function micErr(code) {
   if (code === "unavailable") return "זיהוי דיבור בעברית אינו זמין כאן.";
   if (code === "rate_limited") return "יותר מדי בקשות. נסה שוב בעוד רגע.";
   if (code === "stopped" || code === "viewer_stopped") return "ההקלטה הופסקה לפני שנשמע משהו.";
+  if (code === "audio_capture") return "המיקרופון לא זמין: אולי הוא תפוס בתוכנה אחרת או לא מחובר. סוגרים תוכנות שמשתמשות במיקרופון ומנסים שוב.";
+  if (code === "network") return "החיבור לאינטרנט נקטע באמצע ההקלטה. בודקים את החיבור ומנסים שוב.";
+  if (code === "hidden") return "ההקלטה נעצרה כי עברו לחלון אחר. חוזרים לכאן ומנסים שוב.";
   return "הייתה תקלה במיקרופון או בשירות הזיהוי. נסה שוב.";
 }
 function micInit() {

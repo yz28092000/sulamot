@@ -4374,6 +4374,9 @@ function micErr(code) {
   if (code === "unavailable") return "זיהוי דיבור בעברית אינו זמין כאן.";
   if (code === "rate_limited") return "יותר מדי בקשות. נסה שוב בעוד רגע.";
   if (code === "stopped" || code === "viewer_stopped") return "ההקלטה הופסקה לפני שנשמע משהו.";
+  if (code === "audio_capture") return "המיקרופון לא זמין: אולי הוא תפוס בתוכנה אחרת או לא מחובר. סוגרים תוכנות שמשתמשות במיקרופון ומנסים שוב.";
+  if (code === "network") return "החיבור לאינטרנט נקטע באמצע ההקלטה. בודקים את החיבור ומנסים שוב.";
+  if (code === "hidden") return "ההקלטה נעצרה כי עברו לחלון אחר. חוזרים לכאן ומנסים שוב.";
   return "הייתה תקלה במיקרופון או בשירות הזיהוי. נסה שוב.";
 }
 function micInit() {
@@ -19725,9 +19728,12 @@ function sbStart() {
 function sbMakeDict() {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
   var hp = [], hf = [], hs = [], rec = null, on = false, stopping = false, listening = false, settled = false, fatal = "", restarts = 0, t0 = 0, doneFn = null, rejFn = null, resFn = null, guard = null;
+  /* robustness: words still "in the air" when the recognizer stops are kept, short network drops restart quietly,
+     and on Android (where each final result repeats the earlier ones) only the new words are taken */
+  var lastPart = "", finAcc = "", netErr = 0, android = /Android/i.test(navigator.userAgent || "");
   function em(a, e) { a.forEach(function (f) { try { f(e); } catch (x) {} }); }
   function attach(r) {
-    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; lastPart = ""; finAcc = "";
     r.onstart = function () {
       if (!settled) { settled = true; if (resFn) resFn(); }
       if (!listening) { listening = true; em(hs, { state: "listening" }); }
@@ -19736,20 +19742,36 @@ function sbMakeDict() {
       var part = "";
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var res = ev.results[i], t = res[0] ? res[0].transcript : "";
-        if (res.isFinal) { if (String(t).trim()) em(hf, { text: t }); } else part += t;
+        if (res.isFinal) {
+          var tt = String(t).trim();
+          if (android && finAcc && tt.indexOf(finAcc) === 0) { var nw = tt.slice(finAcc.length).trim(); finAcc = tt; tt = nw; } else if (android) finAcc = tt;
+          if (tt) em(hf, { text: tt }); lastPart = "";
+        } else part += t;
       }
+      if (android && finAcc && part.trim().indexOf(finAcc) === 0) part = part.trim().slice(finAcc.length);
+      lastPart = part; netErr = 0;
       em(hp, { text: part });
     };
     r.onerror = function (ev) {
       var c = ev && ev.error;
       if (c === "not-allowed" || c === "service-not-allowed") fatal = "not_granted";
+      else if (c === "audio-capture") fatal = "audio_capture";
+      else if (c === "network") { netErr++; if (netErr > 4) fatal = "network"; }
+      else if (c === "language-not-supported") fatal = "unavailable";
       else if (c !== "no-speech" && c !== "aborted") fatal = "upstream_error";
     };
     r.onend = function () {
       if (rec !== r) return;
-      if (on && !stopping && !fatal && settled && restarts < 40) {
+      if (String(lastPart).trim()) { em(hf, { text: String(lastPart).trim() }); em(hp, { text: "" }); lastPart = ""; }
+      if (on && !stopping && !fatal && (settled || netErr) && restarts < 60) {
         restarts++;
-        try { rec = new SR(); attach(rec); rec.start(); return; } catch (e) {}
+        var go = function (left) {
+          if (!on) return; if (stopping) { finish(); return; } if (rec !== r) return;
+          try { var n2 = new SR(); rec = n2; attach(n2); n2.start(); }
+          catch (e) { rec = r; if (left > 0) setTimeout(function () { go(left - 1); }, 400); else finish(); }
+        };
+        setTimeout(function () { go(2); }, netErr ? 350 : 60);
+        return;
       }
       finish();
     };
@@ -19768,6 +19790,9 @@ function sbMakeDict() {
     onFinal: function (f) { hf.push(f); },
     onState: function (f) { hs.push(f); },
     start: function () {
+      var self = this;
+      /* pressed again while the previous recording is still closing: wait for it, then start */
+      if (on && stopping) return new Promise(function (res, rej) { var pd = doneFn; doneFn = function () { if (pd) pd(); setTimeout(function () { self.start().then(res, rej); }, 60); }; });
       return new Promise(function (res, rej) {
         if (on) { rej({ code: "busy" }); return; }
         on = true; stopping = false; listening = false; settled = false; fatal = ""; restarts = 0; t0 = Date.now(); resFn = res; rejFn = rej; doneFn = null;
