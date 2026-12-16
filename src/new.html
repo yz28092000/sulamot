@@ -3429,7 +3429,7 @@ function renderHeader() {
     h += '</nav>';
     if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' שלבים') + '</span></span></div>';
   }
-  else if (v !== "intro" && v !== "load") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
+  else if (v !== "intro" && v !== "load" && !(v === "sbauth" && typeof SB !== "undefined" && (!SB.mode || SB.mode === "welcome"))) h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
   $("hdr").innerHTML = h;
   var br = $("hdr").querySelector(".brand"); if (br && v !== "intro" && v !== "load") { br.classList.add("brandlink"); br.setAttribute("role", "button"); br.setAttribute("tabindex", "0"); br.setAttribute("aria-label", "חזרה למסך הבית"); br.addEventListener("click", goMain); br.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goMain(); } }); }
   Array.prototype.forEach.call($("hdr").querySelectorAll("[data-a]"), function (b) {
