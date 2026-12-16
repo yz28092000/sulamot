@@ -6192,7 +6192,8 @@ function raceRun() {
   cv.style.height = H + "px"; cv.width = Math.round(W2 * dpr); cv.height = Math.round(H * dpr);
   var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); try { c.direction = "rtl"; } catch (x) {}
   var road = Math.min(W2 - 70, 480), rx = (W2 - road) / 2, lw = road / 3, carY = H - 84;
-  var gap = 560, st0 = 460, L = st0 + (RC.n - 1) * gap + 440;
+  /* about 5 seconds of driving between gates, at every level and speed */
+  var gap = Math.max(560, Math.round(RC.v0 * 5)), st0 = 460, L = st0 + (RC.n - 1) * gap + 440;
   var gates = RC.qs.map(function (q, i) { return { d: st0 + i * gap, q: q, res: null, pick: -1 }; });
   var S = { me: 0, riv: 0, v: 0, lane: 1, cx: rx + lw * 1.5, boost: 0, slow: 0, gi: 0, ok: 0, count: 3.4, done: false, rivFin: false, parts: [], shake: 0, end: 0 };
   var noRiv = !tpOn(), rivLane = Math.random() < 0.5 ? 0 : 2, last = 0, FONT = '"Secular One", "Varela Round", Arial, sans-serif';
@@ -13336,6 +13337,14 @@ function h2Tasks(p, S, w) {
     var nx = typeof lmNext === "function" ? lmNext(p, k) : null, g = nx && lmGames(nx)[0];
     if (nx && g) t.push({ n: (both ? (k === "w" ? "בכתיבה, " : "בקריאה, ") + "השלב הבא: " : "השלב הבא במסלול: ") + nx.n, ok: today.some(function (x) { return x.k === "game" && nx.g.indexOf(x.g) >= 0; }), act: "g:" + g });
   });
+  /* a worksheet at the learner's own level: the recommended area, opened at the level wsLevel picks */
+  try {
+    var wsec = w ? "write" : "read", rc = typeof wsRecommend === "function" ? wsRecommend(p, wsec) : null;
+    if (rc && WSC[rc.c]) {
+      var wl = wsLevel(p, rc.c).lv;
+      t.push({ n: "למלא דף עבודה: " + WSC[rc.c].n + " (רמה " + wl + ")", ok: (p.ws || []).some(function (x) { return x.t && h2Day(x.t) === S.todayK && WSC[x.c] && WSC[x.c].sec === wsec; }), act: "ws:" + rc.c });
+    }
+  } catch (e) {}
   return t;
 }
 function h2HTML(p, w) {
@@ -13367,6 +13376,7 @@ function h2Bind(p, w) {
       var a = b.getAttribute("data-h2t"); snd("tick");
       if (a === "story") { var s = taskStory(p) || recommended(p); if (s) startStory(s.id); }
       else if (a.indexOf("g:") === 0) gmOpen(a.slice(2));
+      else if (a.indexOf("ws:") === 0) { if (WSC[a.slice(3)]) wsOpen(a.slice(3)); else go("worksheets"); }
       else go(a);
     });
   });
