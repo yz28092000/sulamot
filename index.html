@@ -2970,6 +2970,9 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 }
 @media (prefers-reduced-motion: reduce) { .lncard { transition: none; } .lncard.on { transform: none; } }
 /* GFITCSS-END */
+/* SCCSS: self-correction in the reading map */
+.wd.sc { box-shadow: inset 0 0 0 2px #16a34a; }
+.scm { color: #15803d; font-weight: 800; margin-inline-start: 2px; font-size: .7em; }
 /* RDXMCSS: manual check */
 .rd2man { font-weight: 700; }
 .rdxmissb { border-color: #e7a2a2; color: #9b1c1c; }
@@ -4554,7 +4557,7 @@ function micFinish(reason) {
   }
   if (p && !r.empty && r.covered >= 3) {
     p.aloud = p.aloud || [];
-    p.aloud.push({ t: Date.now(), s: st.id, sc: RD.scope, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null, wc: r.wcpm || null });
+    p.aloud.push({ t: Date.now(), s: st.id, sc: RD.scope, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null, wc: r.wcpm || null, slf: r.sc || 0 });
     if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300);
     persist(curId);
   }
@@ -4655,18 +4658,38 @@ function analyzeReading(sents, heardText, secs) {
     if (i > 0 && j > 1) { var w3 = wcost(En[i - 1], Hn[j - 2] + Hn[j - 1]); if (w3 < 0.2) { c = dp[i - 1][j - 2] + 0.1; if (c < best) { best = c; b = 5; } } }
     dp[i][j] = best; bk[i][j] = b;
   }
-  var st = new Array(n), extra = 0, rep = 0; i = n; j = m;
+  var st = new Array(n), extra = 0, rep = 0, ops = []; i = n; j = m;
   while (i > 0 || j > 0) {
     var bb = bk[i][j];
-    if (bb === 1) { var cc = wcost(En[i - 1], Hn[j - 1]); st[i - 1] = { w: E[i - 1], h: H[j - 1], k: cc < 0.2 ? "g" : (cc < 0.9 ? "a" : "x"), si: sidx[i - 1] }; i--; j--; }
+    if (bb === 1) { var cc = wcost(En[i - 1], Hn[j - 1]); st[i - 1] = { w: E[i - 1], h: H[j - 1], k: cc < 0.2 ? "g" : (cc < 0.9 ? "a" : "x"), si: sidx[i - 1] }; ops.push({ m: i - 1 }); i--; j--; }
     else if (bb === 2) { st[i - 1] = { w: E[i - 1], h: "", k: "x", si: sidx[i - 1] }; i--; }
-    else if (bb === 4) { st[i - 1] = { w: E[i - 1], h: H[j - 1], k: "g", si: sidx[i - 1] }; st[i - 2] = { w: E[i - 2], h: H[j - 1], k: "g", si: sidx[i - 2] }; i -= 2; j--; }
-    else if (bb === 5) { st[i - 1] = { w: E[i - 1], h: H[j - 2] + " " + H[j - 1], k: "g", si: sidx[i - 1] }; i--; j -= 2; }
+    else if (bb === 4) { st[i - 1] = { w: E[i - 1], h: H[j - 1], k: "g", si: sidx[i - 1] }; st[i - 2] = { w: E[i - 2], h: H[j - 1], k: "g", si: sidx[i - 2] }; ops.push({ m: i - 2 }); i -= 2; j--; }
+    else if (bb === 5) { st[i - 1] = { w: E[i - 1], h: H[j - 2] + " " + H[j - 1], k: "g", si: sidx[i - 1] }; ops.push({ m: i - 1 }); i--; j -= 2; }
     else {
       /* an extra word: a repeat of the word before or after it is counted apart from other additions */
-      var hw = Hn[j - 1]; if ((i > 0 && wcost(En[i - 1], hw) < 0.2) || (i < n && wcost(En[i], hw) < 0.2)) rep++;
-      extra++; j--;
+      var hw = Hn[j - 1], isRep = (i > 0 && (En[i - 1] === hw || phon(En[i - 1]) === phon(hw))) || (i < n && (En[i] === hw || phon(En[i]) === phon(hw))); if (isRep) rep++;
+      ops.push({ ins: H[j - 1], rep: isRep }); extra++; j--;
     }
+  }
+  /* self-correction: the reader said a word wrong and then, on their own, read the right word. In the recording this is
+     a run of extra words right before a word read correctly, where an extra word is an attempt at that word (sounds like it,
+     or is its beginning), or the reader went back and re-read the words before it. A self-corrected word counts as correct. */
+  ops.reverse(); var sc = 0, scW = [];
+  function tryOf(a, w) { a = nrm(a); w = nrm(w); if (!a || a === w) return false; if (w.indexOf(a) === 0 || a.indexOf(w) === 0) return true; var d = lev(a, w); return d / Math.max(a.length, w.length) <= 0.5; }
+  for (k = 0; k < ops.length; k++) {
+    if (!ops[k].ins) continue;
+    var run = [], q = k; while (q < ops.length && ops[q].ins) { run.push(ops[q]); q++; }
+    var nx = q < ops.length ? ops[q] : null;
+    if (nx && nx.m != null && st[nx.m] && st[nx.m].k === "g") {
+      var tgt = st[nx.m].w, wrong = run.filter(function (o) { return !o.rep; }), reread = run.some(function (o) { return o.rep; });
+      var tries = wrong.filter(function (o) { return tryOf(o.ins, tgt); });
+      if (tries.length || (reread && wrong.length)) {
+        /* after re-reading k words, the word that was fixed is the k-th word from where the re-reading started */
+        var ti = nx.m; if (!tries.length) { ti = Math.min(n - 1, nx.m + run.filter(function (o) { return o.rep; }).length); if (!st[ti] || st[ti].k !== "g") ti = nx.m; }
+        sc++; var tw = (tries.length ? tries : wrong).map(function (o) { return o.ins; }).join(" "); st[ti].sc = tw; scW.push({ w: st[ti].w, h: tw });
+      }
+    }
+    k = q - 1;
   }
   var last = -1;
   for (k = n - 1; k >= 0; k--) { if (st[k].k !== "x" || st[k].h) { last = k; break; } }
@@ -4690,7 +4713,7 @@ function analyzeReading(sents, heardText, secs) {
   var covered = last + 1, worst = -1, wmax = 1;
   Object.keys(perS).forEach(function (s) { if (perS[s] > wmax) { wmax = perS[s]; worst = parseInt(s, 10); } });
   return {
-    n: n, covered: covered, g: g, a: a, x: x, skip: skip, extra: extra, rep: rep, cut: n - covered, st: st, run: bestRun, worst: worst, heardN: m, kinds: kinds,
+    n: n, covered: covered, g: g, a: a, x: x, skip: skip, extra: extra, rep: rep, sc: sc, scW: scW, cut: n - covered, st: st, run: bestRun, worst: worst, heardN: m, kinds: kinds,
     acc: covered ? (g + 0.5 * a) / covered : 0, empty: m < 2 || covered < 1,
     wpm: (secs >= 5 && covered >= 5) ? Math.round(covered / (secs / 60)) : null, secs: Math.round(secs)
   };
@@ -4726,6 +4749,10 @@ function assessReading(r) {
     var l5 = (slowSeg === 0 && extraR < 0.1) ? "g" : ((slowSeg <= 1 && extraR < 0.2) ? "o" : "x");
     dims.push({ n: "רציפות", nb: "רציפות", lv: l5, t: (l5 === "g" ? "הקריאה זרמה, בלי עצירות ארוכות או חזרות רבות." : (l5 === "o" ? "היו עצירה ארוכה אחת או כמה חזרות." : "היו כמה עצירות ארוכות או חזרות, והקריאה לא זרמה.")) + (r.rep >= 2 ? " חזרה על מילים: " + r.rep + " פעמים." : "") });
   }
+  // self-correction: noticing a mistake and fixing it is a sign that the reader checks the meaning
+  var errN = r.x + r.a + r.skip, scR = r.sc ? r.sc / (r.sc + errN) : 0;
+  if (r.sc) dims.push({ n: "תיקון עצמי", nb: "תיקון עצמי", lv: "g", t: (r.sc === 1 ? "היה תיקון עצמי אחד" : "היו " + r.sc + " תיקונים עצמיים") + (r.scW && r.scW.length ? " (למשל: " + r.scW.slice(0, 3).map(function (x) { return x.h + " ← " + x.w; }).join(", ") + ")" : "") + ". זה סימן טוב: הקורא שם לב כשמשהו לא מסתדר, וחוזר לתקן." + (errN ? " תוקנו " + Math.round(scR * 100) + "% מהטעויות." : "") });
+  else if (errN >= 3) dims.push({ n: "תיקון עצמי", nb: "תיקון עצמי", lv: "o", t: "לא נשמעו תיקונים עצמיים, אף שהיו כמה טעויות. כדאי לעודד לעצור כשמשהו לא נשמע הגיוני, ולקרוא שוב." });
   // phrasing and stops at sentence ends (approximate, from how the speech was split)
   var wordByWord = false, longRun = false;
   if (segs.length >= 4 && r.sentN >= 3) {
@@ -4783,11 +4810,11 @@ function micResultHTML(st) {
   h += '<div><h3>הערות על הקריאה הזאת</h3><ul class="plain">' + feedbackList(r).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>';
   var lines = {}, order = [];
   r.st.forEach(function (t) { if (!lines[t.si]) { lines[t.si] = []; order.push(t.si); } lines[t.si].push(t); });
-  h += '<div><h3>מפת הקריאה</h3><p class="small">ירוק: נקרא נכון. צהוב מקווקו: כמעט. אדום: דולג או נקרא אחרת. אפור: לא נקרא.</p><div class="wmaps">';
+  h += '<div><h3>מפת הקריאה</h3><p class="small">ירוק: נקרא נכון. ↺ ירוק עם מסגרת: תוקן לבד. צהוב מקווקו: כמעט. אדום: דולג או נקרא אחרת. אפור: לא נקרא.</p><div class="wmaps">';
   order.forEach(function (si) {
     h += '<div class="wline">' + lines[si].map(function (t) {
-      var tt = t.k === "x" ? (t.h ? 'נשמע: ' + t.h : 'דולג') : (t.k === "a" ? 'נשמע: ' + t.h : "");
-      return '<span class="wd ' + t.k + '"' + (tt ? ' title="' + esc(tt) + '"' : "") + '>' + esc(t.w) + '</span>';
+      var tt = t.k === "x" ? (t.h ? 'נשמע: ' + t.h : 'דולג') : (t.k === "a" ? 'נשמע: ' + t.h : (t.sc ? 'תיקון עצמי: קודם נשמע "' + t.sc + '", ואחר כך נקרא נכון' : ""));
+      return '<span class="wd ' + t.k + (t.sc ? ' sc' : '') + '"' + (tt ? ' title="' + esc(tt) + '"' : "") + '>' + esc(t.w) + (t.sc ? '<sup class="scm" aria-label="תיקון עצמי">↺</sup>' : '') + '</span>';
     }).join("") + '</div>';
   });
   h += '</div></div>';
