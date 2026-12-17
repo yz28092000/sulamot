@@ -1885,6 +1885,10 @@ tr.trq td { background: var(--accent-soft); }
 .attsum { margin: 6px 0 10px; }
 .attok { display: inline-block; font-weight: 700; color: #0b6b43; background: #dcf8ea; border-radius: 999px; padding: 2px 10px; }
 .attno { color: var(--muted); }
+.attrsn { min-width: 13em; }
+.absin { width: 100%; min-height: 40px; padding: 6px 10px; border: 2px solid var(--line, #d6d3e6); border-radius: 10px; font: inherit; background: #fff; }
+.absin:focus-visible { outline: 3px solid var(--accent, #5b4bd6); outline-offset: 1px; }
+.attab { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: #fff1d6; color: #8a4b00; font-weight: 800; font-size: .85em; cursor: help; }
 tr.attout td { color: var(--ink2); }
 .atttimes { font-variant-numeric: tabular-nums; }
 .attmon th, .attmon td { text-align: center; padding: 6px 4px; min-width: 2.1em; white-space: nowrap; }
@@ -3101,6 +3105,8 @@ function norm(d) {
   d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
   d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   d.lmin = Math.max(0, Math.min(240, Math.round(+d.lmin || 0))); d.ltimer = !!d.ltimer;
+  if (!d.absn || typeof d.absn !== "object" || Array.isArray(d.absn)) d.absn = {};
+  Object.keys(d.absn).forEach(function (k) { var v = d.absn[k]; if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || typeof v !== "string" || !v.trim()) delete d.absn[k]; else d.absn[k] = v.trim().slice(0, 120); });
   planNorm(d);
   return d;
 }
@@ -14765,6 +14771,9 @@ function attActs(p, key) {
   (p.atts || []).forEach(function (x) { if (x && dKey(x.t) === key) n.q++; });
   return n;
 }
+/* absence reasons the teacher types by hand: p.absn = { "YYYY-MM-DD": "reason" } */
+var ABSR = ["מחלה", "תור לרופא או טיפול", "אירוע משפחתי", "חופשה", "טיול או פעילות של בית הספר", "בעיה טכנית בכניסה", "לא ידוע"];
+function absOf(p, key) { return p && p.absn && typeof p.absn[key] === "string" ? p.absn[key] : ""; }
 function attDays(p, key) { return (p.att || []).filter(function (x) { return x && dKey(x.t) === key; }); }
 function attShift(key, n) { var d = new Date(key + "T12:00:00"); d.setDate(d.getDate() + n); return dKey(d.getTime()); }
 function attMonthShift(m, n) { var d = new Date(m + "-15T12:00:00"); d.setMonth(d.getMonth() + n); return dKey(d.getTime()).slice(0, 7); }
@@ -14777,11 +14786,14 @@ function attRender(map, title, rerender, pre) {
     h += '<div class="attnav"><button class="btn sm" id="attprev">‹ יום קודם</button><label class="field attdate"><span class="vh">תאריך</span><input type="date" id="attday" value="' + k + '"></label><button class="btn sm" id="attnext">יום הבא ›</button><button class="btn sm quiet" id="atttoday">היום</button></div>' +
       '<p class="attsum"><b>יום ' + HEBDAY[wd] + ' · ' + new Date(k + "T12:00:00").toLocaleDateString("he-IL") + '</b> · נכחו <b>' + presS.length + '</b> מתוך ' + sch.length + ' תלמידים שלומדים ביום הזה' + (presX > 0 ? ' · עוד ' + presX + ' נכנסו ביום שאינו יום הלימוד שלהם' : '') + '</p>';
     if (!ids.length) h += '<p>עוד אין תלמידים בכיתה.</p>';
-    else h += '<div class="tscroll"><table class="rgtable atttab"><thead><tr><th>שם</th><th>סולם</th><th>נוכחות</th><th>שעות כניסה</th><th>מה עשה באותו יום</th></tr></thead><tbody>' + ids.map(function (id) {
+    else h += '<div class="tscroll"><table class="rgtable atttab"><thead><tr><th>שם</th><th>סולם</th><th>נוכחות</th><th>סיבת היעדרות</th><th>שעות כניסה</th><th>מה עשה באותו יום</th></tr></thead><tbody>' + ids.map(function (id) {
       var p = map[id], e = attDays(p, k), a = attActs(p, k), acts = [a.r ? a.r + " קריאות" : "", a.q ? a.q + " שאלות" : "", a.g ? a.g + " משחקים" : "", a.w ? a.w + " תרגילי כתיבה" : ""].filter(Boolean).join(" · ");
-      var sdk = sdIs(p, k);
-      return '<tr class="' + (e.length ? "attin" : (sdk ? "attout" : "attoffrow")) + '"><td>' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + (e.length ? '<span class="attok">✓ נכח</span>' + (sdk ? '' : '<br><span class="small">לא יום לימוד</span>') : (sdk ? '<span class="attno">לא נכנס</span>' : '<span class="attoff">לא יום לימוד</span>')) + '</td><td dir="ltr" class="atttimes">' + (e.map(function (x) { return hm(x.t); }).join(", ") || "—") + '</td><td>' + (acts || "—") + '</td></tr>';
-    }).join("") + '</tbody></table></div>';
+      var sdk = sdIs(p, k), canEd = map === P;
+      return '<tr class="' + (e.length ? "attin" : (sdk ? "attout" : "attoffrow")) + '"><td>' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + (e.length ? '<span class="attok">✓ נכח</span>' + (sdk ? '' : '<br><span class="small">לא יום לימוד</span>') : (sdk ? '<span class="attno">לא נכנס</span>' : '<span class="attoff">לא יום לימוד</span>')) + '</td><td class="attrsn">' +
+        (e.length ? '<span class="small">—</span>' : (canEd ? '<label class="vh" for="absr_' + esc(id) + '">סיבת ההיעדרות של ' + esc(p.name) + '</label><input class="absin" id="absr_' + esc(id) + '" data-absid="' + esc(id) + '" list="absrl" maxlength="120" placeholder="' + (sdk ? "מקלידים או בוחרים סיבה" : "אפשר להוסיף הערה") + '" value="' + esc(absOf(p, k)) + '">' : (absOf(p, k) ? esc(absOf(p, k)) : '<span class="small">—</span>'))) +
+        '</td><td dir="ltr" class="atttimes">' + (e.map(function (x) { return hm(x.t); }).join(", ") || "—") + '</td><td>' + (acts || "—") + '</td></tr>';
+    }).join("") + '</tbody></table></div>' +
+      (map === P ? '<datalist id="absrl">' + ABSR.map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist><p class="small">סיבת היעדרות: מקלידים או בוחרים מהרשימה. השמירה נעשית לבד. <span id="absst" role="status"></span></p>' : '');
   } else {
     var m = ATT.month, y = +m.slice(0, 4), mo = +m.slice(5, 7), nd = new Date(y, mo, 0).getDate(), days = [];
     for (var i = 1; i <= nd; i++) days.push(m + "-" + ("0" + i).slice(-2));
@@ -14790,11 +14802,22 @@ function attRender(map, title, rerender, pre) {
     else h += '<div class="tscroll"><table class="rgtable attmon"><thead><tr><th class="attname">שם</th>' + days.map(function (d) { var wd2 = new Date(d + "T12:00:00").getDay(); return '<th class="' + (wd2 === 6 ? "attsh" : "") + '"><span>' + (+d.slice(8)) + '</span><small>' + HEBDAY[wd2] + '</small></th>'; }).join("") + '<th>ימים</th></tr></thead><tbody>' + ids.map(function (id) {
       var p = map[id], tot = 0;
       var sch = 0, tdk = dKey(Date.now());
-      return '<tr><td class="attname">' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td>' + days.map(function (d) { var e = attDays(p, d), wd2 = new Date(d + "T12:00:00").getDay(), on = sdIs(p, d); if (on && d <= tdk) sch++; if (e.length && on) tot++; return '<td class="' + (wd2 === 6 ? "attsh" : "") + (e.length ? " attc" : "") + (on ? "" : " attoffd") + '"' + (e.length ? ' title="' + e.map(function (x) { return hm(x.t); }).join(", ") + (on ? "" : " (לא יום לימוד)") + '"' : (on ? '' : ' title="לא יום לימוד"')) + '>' + (e.length ? "✓" : "") + '</td>'; }).join("") + '<td><b>' + tot + '</b>' + (sdOf(p) ? '<span class="small"> / ' + sch + '</span>' : '') + '</td></tr>';
-    }).join("") + '</tbody></table></div><p class="small">מעבירים את העכבר על סימן ✓ כדי לראות את שעות הכניסה.</p>';
+      return '<tr><td class="attname">' + esc(p.name) + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + '</td>' + days.map(function (d) { var e = attDays(p, d), wd2 = new Date(d + "T12:00:00").getDay(), on = sdIs(p, d); if (on && d <= tdk) sch++; if (e.length && on) tot++; return '<td class="' + (wd2 === 6 ? "attsh" : "") + (e.length ? " attc" : "") + (on ? "" : " attoffd") + '"' + (e.length ? ' title="' + e.map(function (x) { return hm(x.t); }).join(", ") + (on ? "" : " (לא יום לימוד)") + '"' : (on ? '' : ' title="לא יום לימוד"')) + '>' + (e.length ? "✓" : (absOf(p, d) ? '<span class="attab" title="' + esc("נעדר: " + absOf(p, d)) + '" aria-label="' + esc("נעדר: " + absOf(p, d)) + '">נ</span>' : "")) + '</td>'; }).join("") + '<td><b>' + tot + '</b>' + (sdOf(p) ? '<span class="small"> / ' + sch + '</span>' : '') + '</td></tr>';
+    }).join("") + '</tbody></table></div><p class="small">מעבירים את העכבר על סימן ✓ כדי לראות את שעות הכניסה. <b class="attab">נ</b> היעדרות עם סיבה: מעבירים את העכבר כדי לראות אותה. את הסיבה מוסיפים בתצוגה "לפי יום".</p>';
   }
   $("admbody").innerHTML = h + '</section>';
   each("[data-attm]", function (b) { b.addEventListener("click", function () { ATT.mode = b.getAttribute("data-attm"); rerender(); }); });
+  each("[data-absid]", function (inp) {
+    function save() {
+      var id = inp.getAttribute("data-absid"), p = P[id], v = inp.value.trim().slice(0, 120); if (!p) return;
+      if (!p.absn || typeof p.absn !== "object") p.absn = {};
+      if ((p.absn[ATT.day] || "") === v) return;
+      if (v) p.absn[ATT.day] = v; else delete p.absn[ATT.day];
+      persist(id); var st = $("absst"); if (st) st.textContent = v ? "נשמר: " + p.name + ", " + v + "." : "הסיבה של " + p.name + " נמחקה.";
+    }
+    inp.addEventListener("change", save); inp.addEventListener("blur", save);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); save(); inp.blur(); } });
+  });
   function on(id, f) { var e = $(id); if (e) e.addEventListener(id === "attday" || id === "attmon" ? "change" : "click", f); }
   on("attprev", function () { ATT.day = attShift(ATT.day, -1); rerender(); });
   on("attnext", function () { ATT.day = attShift(ATT.day, 1); rerender(); });
@@ -14808,7 +14831,7 @@ function attRender(map, title, rerender, pre) {
     for (var j = 1; j <= nd2; j++) ds.push(m2 + "-" + ("0" + j).slice(-2));
     function q(x) { x = String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
     var rows = [["שם", "סולם", "ימי לימוד"].concat(ds.map(function (d) { return +d.slice(8); })).concat(["ימי נוכחות", "ימי לימוד בחודש"])], tdk2 = dKey(Date.now());
-    ids.forEach(function (id) { var p = map[id], tot = 0, sch = 0; rows.push([p.name, secLabel(p), sdTxt(p) || "כל הימים"].concat(ds.map(function (d) { var e = attDays(p, d), on = sdIs(p, d); if (on && d <= tdk2) sch++; if (e.length && on) tot++; return e.map(function (x) { return hm(x.t); }).join(" ") || (on ? "" : "—"); })).concat([tot, sch])); });
+    ids.forEach(function (id) { var p = map[id], tot = 0, sch = 0; rows.push([p.name, secLabel(p), sdTxt(p) || "כל הימים"].concat(ds.map(function (d) { var e = attDays(p, d), on = sdIs(p, d); if (on && d <= tdk2) sch++; if (e.length && on) tot++; return e.map(function (x) { return hm(x.t); }).join(" ") || (absOf(p, d) ? "נעדר: " + absOf(p, d) : (on ? "" : "—")); })).concat([tot, sch])); });
     saveFile("יומן-נוכחות-" + (title ? title.replace(/\s+/g, "-") + "-" : "") + m2 + ".csv", "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n"));
   });
 }
