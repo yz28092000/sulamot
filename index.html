@@ -2970,6 +2970,11 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 }
 @media (prefers-reduced-motion: reduce) { .lncard { transition: none; } .lncard.on { transform: none; } }
 /* GFITCSS-END */
+/* RDXMCSS: manual check */
+.rd2man { font-weight: 700; }
+.rdxmissb { border-color: #e7a2a2; color: #9b1c1c; }
+#passage .karw.rdx-miss { background: #fde2e2; color: #9b1c1c; text-decoration: underline wavy #dc2626; text-underline-offset: 4px; border-radius: 6px; }
+.rdxmw { margin-top: 8px; } .rdxmwi { display: inline-block; background: #fde2e2; color: #7f1d1d; border-radius: 8px; padding: 0 8px; margin: 2px; font-weight: 700; }
 /* SPDCSS: reading-speed ladder */
 .spd { margin: 10px 0 4px; }
 .spd-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
@@ -4609,9 +4614,24 @@ function lev(a, b) {
   for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
   return d[m][n];
 }
+/* sound-alike key: only letters that are pronounced the same in any position (ע/א, ט/ת, ק/כ at the start of a word, final ה/א),
+   so a word the recognizer spelled differently but that sounds the same counts as read correctly, while a real misreading
+   (כלב for חלב, ילד for ילדה, שכל for שקל) still counts as a mistake */
+function phon(w) { return w.replace(/ע/g, "א").replace(/ט/g, "ת").replace(/^ק/, "כ").replace(/ה$/, "א"); }
+/* numbers: the recognizer often writes digits where the text has words, or the other way round */
+var NUMW = { "0": ["אפש"], "1": ["אכת", "אכד"], "2": ["שתימ", "שנימ", "שתי", "שני"], "3": ["שלוש", "שלושה"], "4": ["ארבא", "ארבאה"], "5": ["כמש", "כמישה"], "6": ["שש", "שישה"], "7": ["שבא", "שבאה"], "8": ["שמונה"], "9": ["תשא", "תשאה"], "10": ["אשר", "אשרה"], "20": ["אשרימ"], "30": ["שלושימ"], "40": ["ארבאימ"], "50": ["כמישימ"], "60": ["שישימ"], "70": ["שבאימ"], "80": ["שמונימ"], "90": ["תשאימ"], "100": ["מאה"] };
+function numEq(a, b) {
+  function sp(t) { var m = /^([והבלמש]?)(\d+)$/.exec(t); return m ? { p: m[1], d: m[2] } : null; }
+  var A = sp(a), B = sp(b), N = A || B, w = A ? b : a; if (!N || (A && B) || !NUMW[N.d]) return false;
+  var k = w.replace(/ע/g, "א").replace(/ח/g, "כ").replace(/ס/g, "ש");
+  if (N.p) { if (k.charAt(0) !== N.p) return false; k = k.slice(1); }
+  return NUMW[N.d].some(function (x) { return x === k; });
+}
 function wcost(e, h) {
   if (e === h) return 0;
   if (skel(e) === skel(h)) return 0.1;
+  if (numEq(e, h)) return 0.05;
+  if (e.length >= 2 && h.length >= 2 && phon(e) === phon(h)) return 0.15;
   var d = lev(e, h), m = Math.max(e.length, h.length);
   if (m >= 4 && d <= 1) return 0.4;
   if (m >= 6 && d <= 2) return 0.6;
@@ -4630,14 +4650,23 @@ function analyzeReading(sents, heardText, secs) {
     if (i > 0 && j > 0) { c = dp[i - 1][j - 1] + wcost(En[i - 1], Hn[j - 1]); if (c < best) { best = c; b = 1; } }
     if (i > 0) { c = dp[i - 1][j] + 1; if (c < best) { best = c; b = 2; } }
     if (j > 0) { c = dp[i][j - 1] + 0.6; if (c < best) { best = c; b = 3; } }
+    /* the recognizer joined two written words into one, or split one word into two */
+    if (i > 1 && j > 0) { var w2 = wcost(En[i - 2] + En[i - 1], Hn[j - 1]); if (w2 < 0.2) { c = dp[i - 2][j - 1] + 0.1; if (c < best) { best = c; b = 4; } } }
+    if (i > 0 && j > 1) { var w3 = wcost(En[i - 1], Hn[j - 2] + Hn[j - 1]); if (w3 < 0.2) { c = dp[i - 1][j - 2] + 0.1; if (c < best) { best = c; b = 5; } } }
     dp[i][j] = best; bk[i][j] = b;
   }
-  var st = new Array(n), extra = 0; i = n; j = m;
+  var st = new Array(n), extra = 0, rep = 0; i = n; j = m;
   while (i > 0 || j > 0) {
     var bb = bk[i][j];
     if (bb === 1) { var cc = wcost(En[i - 1], Hn[j - 1]); st[i - 1] = { w: E[i - 1], h: H[j - 1], k: cc < 0.2 ? "g" : (cc < 0.9 ? "a" : "x"), si: sidx[i - 1] }; i--; j--; }
     else if (bb === 2) { st[i - 1] = { w: E[i - 1], h: "", k: "x", si: sidx[i - 1] }; i--; }
-    else { extra++; j--; }
+    else if (bb === 4) { st[i - 1] = { w: E[i - 1], h: H[j - 1], k: "g", si: sidx[i - 1] }; st[i - 2] = { w: E[i - 2], h: H[j - 1], k: "g", si: sidx[i - 2] }; i -= 2; j--; }
+    else if (bb === 5) { st[i - 1] = { w: E[i - 1], h: H[j - 2] + " " + H[j - 1], k: "g", si: sidx[i - 1] }; i--; j -= 2; }
+    else {
+      /* an extra word: a repeat of the word before or after it is counted apart from other additions */
+      var hw = Hn[j - 1]; if ((i > 0 && wcost(En[i - 1], hw) < 0.2) || (i < n && wcost(En[i], hw) < 0.2)) rep++;
+      extra++; j--;
+    }
   }
   var last = -1;
   for (k = n - 1; k >= 0; k--) { if (st[k].k !== "x" || st[k].h) { last = k; break; } }
@@ -4661,7 +4690,7 @@ function analyzeReading(sents, heardText, secs) {
   var covered = last + 1, worst = -1, wmax = 1;
   Object.keys(perS).forEach(function (s) { if (perS[s] > wmax) { wmax = perS[s]; worst = parseInt(s, 10); } });
   return {
-    n: n, covered: covered, g: g, a: a, x: x, skip: skip, extra: extra, cut: n - covered, st: st, run: bestRun, worst: worst, heardN: m, kinds: kinds,
+    n: n, covered: covered, g: g, a: a, x: x, skip: skip, extra: extra, rep: rep, cut: n - covered, st: st, run: bestRun, worst: worst, heardN: m, kinds: kinds,
     acc: covered ? (g + 0.5 * a) / covered : 0, empty: m < 2 || covered < 1,
     wpm: (secs >= 5 && covered >= 5) ? Math.round(covered / (secs / 60)) : null, secs: Math.round(secs)
   };
@@ -4695,7 +4724,7 @@ function assessReading(r) {
   if (segs.length < 3) dims.push({ n: "רציפות", nb: "רציפות", lv: "u", t: "לא נמדדה. ההקלטה הייתה קצרה מדי." });
   else {
     var l5 = (slowSeg === 0 && extraR < 0.1) ? "g" : ((slowSeg <= 1 && extraR < 0.2) ? "o" : "x");
-    dims.push({ n: "רציפות", nb: "רציפות", lv: l5, t: l5 === "g" ? "הקריאה זרמה, בלי עצירות ארוכות או חזרות רבות." : (l5 === "o" ? "היו עצירה ארוכה אחת או כמה חזרות." : "היו כמה עצירות ארוכות או חזרות, והקריאה לא זרמה.") });
+    dims.push({ n: "רציפות", nb: "רציפות", lv: l5, t: (l5 === "g" ? "הקריאה זרמה, בלי עצירות ארוכות או חזרות רבות." : (l5 === "o" ? "היו עצירה ארוכה אחת או כמה חזרות." : "היו כמה עצירות ארוכות או חזרות, והקריאה לא זרמה.")) + (r.rep >= 2 ? " חזרה על מילים: " + r.rep + " פעמים." : "") });
   }
   // phrasing and stops at sentence ends (approximate, from how the speech was split)
   var wordByWord = false, longRun = false;
@@ -4943,7 +4972,7 @@ function rdxManStart() {
   T.rx = 1;
   stopSpeech(); RD.res = null; RDX.words = rdxWords(-1); RDX.tW = {}; rdxClear();
   if (!RDX.words.length) return;
-  RDX.man = { pos: 0, t0: 0, tl: 0, steps: 0, done: false };
+  RDX.man = { pos: 0, t0: 0, tl: 0, steps: 0, done: false, miss: {} };
   rdxManUi();
   rdxCountdown(function () {
     RDX.man.t0 = Date.now(); rdxPaint(0); rdxManUi();
@@ -4955,7 +4984,9 @@ function rdxManMove(to) {
   var M = RDX.man; if (!M || !M.t0) return;
   to = Math.max(0, Math.min(RDX.words.length, to));
   if (to > M.pos) { M.tl = Date.now(); for (var i = M.pos; i < to; i++) RDX.tW[i] = M.tl; }
-  M.pos = to; rdxPaint(to); rdxManUi();
+  M.pos = to; rdxPaint(to);
+  Object.keys(M.miss || {}).forEach(function (k) { if (+k >= to) delete M.miss[k]; else if (RDX.words[+k] && RDX.words[+k].el) RDX.words[+k].el.classList.add("rdx-miss"); });
+  rdxManUi();
   if (to >= RDX.words.length) rdxManEnd();
 }
 function rdxManKey(e) {
@@ -4964,22 +4995,34 @@ function rdxManKey(e) {
   if (e.key === " " || e.key === "ArrowLeft" || e.key === "Enter") { if (t && t.tagName === "BUTTON" && e.key !== "ArrowLeft") return; e.preventDefault(); rdxManMove(RDX.man.pos + 1); }
   else if (e.key === "ArrowRight" || e.key === "Backspace") { e.preventDefault(); rdxManMove(RDX.man.pos - 1); }
   else if (e.key === "Escape") { e.preventDefault(); rdxManEnd(); }
+  else if (e.key === "x" || e.key === "X" || e.key === "ס" || e.key === "Delete") { e.preventDefault(); rdxManMiss(RDX.man.pos - 1); }
 }
 function rdxManClick(e) {
   var sp = e.target.closest && e.target.closest(".karw"); if (!sp || !RDX.man) return;
   e.preventDefault(); e.stopPropagation();
   var i = -1; RDX.words.forEach(function (x, k) { if (i < 0 && x.el === sp) i = k; });
-  if (i >= 0) rdxManMove(i + 1);
+  if (i < 0) return;
+  /* a word already read: tapping it marks or unmarks a mistake. A word ahead: the highlight moves to it */
+  if (i < RDX.man.pos) rdxManMiss(i); else rdxManMove(i + 1);
+}
+/* manual check: whoever listens marks the words that were read wrong */
+function rdxManMiss(i) {
+  var M = RDX.man; if (!M || !M.t0 || i < 0 || i >= M.pos) return;
+  if (M.miss[i]) delete M.miss[i]; else M.miss[i] = 1;
+  var w = RDX.words[i]; if (w && w.el) w.el.classList.toggle("rdx-miss", !!M.miss[i]);
+  rdxManUi();
 }
 function rdxManEnd() {
   var M = RDX.man; if (!M) return;
   document.removeEventListener("keydown", rdxManKey, true); var ps = $("passage"); if (ps) ps.removeEventListener("click", rdxManClick, true);
   var words = M.pos, secs = M.t0 && M.tl ? (M.tl - M.t0) / 1000 : 0, p = cur();
-  M.done = true; M.res = { words: words, secs: Math.round(secs), wpm: words >= 5 && secs >= 3 ? Math.round(words / (secs / 60)) : null, n: RDX.words.length };
+  var miss = Object.keys(M.miss || {}).map(Number).filter(function (k) { return k < words; }).sort(function (a, b) { return a - b; });
+  M.done = true; M.res = { words: words, secs: Math.round(secs), wpm: words >= 5 && secs >= 3 ? Math.round(words / (secs / 60)) : null, n: RDX.words.length, miss: miss.length, acc: words ? (words - miss.length) / words : null, missW: miss.map(function (k) { return RDX.words[k] && RDX.words[k].el ? RDX.words[k].el.textContent.trim() : ""; }).filter(Boolean).slice(0, 30) };
+  if (M.res.wpm && miss.length) M.res.wcpm = Math.round((words - miss.length) / (secs / 60));
   if (p && M.res.wpm) {
     var prev = (p.pace || []).slice(-5).filter(function (x) { return x.wpm; });
     M.res.prev = prev.length ? Math.round(prev.reduce(function (s, x) { return s + x.wpm; }, 0) / prev.length) : null;
-    p.pace = Array.isArray(p.pace) ? p.pace : []; p.pace.push({ t: Date.now(), s: G.sid, n: words, secs: M.res.secs, wpm: M.res.wpm }); if (p.pace.length > 200) p.pace.splice(0, p.pace.length - 200); persist(curId);
+    p.pace = Array.isArray(p.pace) ? p.pace : []; p.pace.push({ t: Date.now(), s: G.sid, n: words, secs: M.res.secs, wpm: M.res.wpm, man: 1, miss: miss.length, acc: Math.round(M.res.acc * 100) / 100 }); if (p.pace.length > 200) p.pace.splice(0, p.pace.length - 200); persist(curId);
   }
   try { rrPaint(); } catch (e) {}
   rdxManUi();
@@ -4991,20 +5034,22 @@ function rdxManUi() {
   if (b) b.hidden = true;
   if (M.done) {
     var r = M.res;
-    box.innerHTML = '<div class="tiles"><div class="tile"><span class="lab">קצב הקריאה</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.prev ? ' · קודם: ' + r.prev : '') + '</span></div><div class="tile"><span class="lab">מילים שנקראו</span><b>' + r.words + '</b><span class="sub">מתוך ' + r.n + '</span></div><div class="tile"><span class="lab">זמן</span><b>' + fmtClock(r.secs) + '</b><span class="sub">דקות</span></div></div>' + (r.wpm ? spdHTML(r.wpm) : '') +
+    box.innerHTML = '<div class="tiles"><div class="tile"><span class="lab">קצב הקריאה</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.prev ? ' · קודם: ' + r.prev : '') + '</span></div><div class="tile"><span class="lab">מילים שנקראו</span><b>' + r.words + '</b><span class="sub">מתוך ' + r.n + '</span></div><div class="tile"><span class="lab">דיוק</span><b>' + (r.acc == null ? "—" : Math.round(r.acc * 100) + "%") + '</b><span class="sub">' + (r.miss ? r.miss + " טעויות" + (r.wcpm ? " · " + r.wcpm + " נכונות בדקה" : "") : "בלי טעויות שסומנו") + '</span></div><div class="tile"><span class="lab">זמן</span><b>' + fmtClock(r.secs) + '</b><span class="sub">דקות</span></div></div>' + (r.wpm ? spdHTML(r.wpm) : '') +
       (r.wpm ? '<p class="small">' + paceBand(r.wpm) + '. הקצב נמדד מהרגע שהופיע "קראו!" ועד המילה האחרונה שסומנה.</p>' : '<p class="small">קראו מעט מדי מילים כדי למדוד קצב.</p>') +
+      (r.missW && r.missW.length ? '<p class="rdxmw"><b>מילים לחיזוק:</b> ' + r.missW.map(function (w) { return '<span class="rdxmwi">' + esc(w) + '</span>'; }).join(" ") + '</p>' : '') +
       '<div class="nav-row"><button class="btn primary" type="button" id="rdxagain">קריאה חוזרת עם הדגשה</button><button class="btn quiet" type="button" id="rdxclose">סגירה</button></div>';
     $("rdxagain").addEventListener("click", function () { RDX.man = null; rdxClear(); rdxManStart(); });
     $("rdxclose").addEventListener("click", function () { RDX.man = null; rdxClear(); rdxManUi(); });
     return;
   }
   var secs = M.t0 ? (Date.now() - M.t0) / 1000 : 0, wpm = M.pos >= 3 && M.tl ? Math.round(M.pos / ((M.tl - M.t0) / 60000)) : null;
-  box.innerHTML = '<div class="rdxbar"><button class="btn primary lg rdxnext" type="button" id="rdxnext"' + (M.t0 ? '' : ' disabled') + '>המילה הבאה ←</button><button class="btn" type="button" id="rdxback"' + (M.t0 ? '' : ' disabled') + '>→ חזרה</button><button class="btn" type="button" id="rdxend"' + (M.t0 ? '' : ' disabled') + '>' + IC.stop + 'סיום</button>' +
-    '<span class="rdxst" role="status">' + M.pos + ' / ' + RDX.words.length + ' מילים' + (wpm ? ' · <b>' + wpm + '</b> מילים בדקה' : '') + '</span></div>' +
-    '<p class="small">מעבירים את ההדגשה אחרי כל מילה: רווח, Enter או חץ שמאלה, לחיצה על "המילה הבאה" או לחיצה על המילה בקטע. חץ ימינה מחזיר מילה אחת.</p>';
+  box.innerHTML = '<div class="rdxbar"><button class="btn primary lg rdxnext" type="button" id="rdxnext"' + (M.t0 ? '' : ' disabled') + '>המילה הבאה ←</button><button class="btn" type="button" id="rdxback"' + (M.t0 ? '' : ' disabled') + '>→ חזרה</button><button class="btn rdxmissb" type="button" id="rdxmiss"' + (M.t0 && M.pos ? '' : ' disabled') + '>✗ טעות במילה האחרונה</button><button class="btn" type="button" id="rdxend"' + (M.t0 ? '' : ' disabled') + '>' + IC.stop + 'סיום</button>' +
+    '<span class="rdxst" role="status">' + M.pos + ' / ' + RDX.words.length + ' מילים' + (wpm ? ' · <b>' + wpm + '</b> מילים בדקה' : '') + (Object.keys(M.miss || {}).length ? ' · ' + Object.keys(M.miss).length + ' טעויות' : '') + '</span></div>' +
+    '<p class="small">מעבירים את ההדגשה אחרי כל מילה: רווח, Enter או חץ שמאלה, לחיצה על "המילה הבאה" או לחיצה על המילה בקטע. חץ ימינה מחזיר מילה אחת. <b>בדיקה ידנית:</b> מי שמקשיב מסמן מילה שנקראה לא נכון בכפתור "טעות", במקש X, או בלחיצה על המילה שכבר נקראה. לחיצה נוספת מבטלת.</p>';
   $("rdxnext").addEventListener("click", function () { rdxManMove(M.pos + 1); var n = $("rdxnext"); if (n) n.focus(); });
   $("rdxback").addEventListener("click", function () { rdxManMove(M.pos - 1); var n = $("rdxback"); if (n) n.focus(); });
   $("rdxend").addEventListener("click", rdxManEnd);
+  $("rdxmiss").addEventListener("click", function () { rdxManMiss(M.pos - 1); var n = $("rdxmiss"); if (n) n.focus(); });
 }
 /* ===== RDX-END ===== */
 
@@ -13734,7 +13779,8 @@ function rd2Init() {
   ps.insertAdjacentHTML("beforebegin", '<div class="rd2bar" role="toolbar" aria-label="כלי קריאה"><span class="rd2lab">כלי קריאה</span>' +
     '<button class="rd2b" data-rd2="fs-" aria-label="הקטנת הטקסט">א<small>−</small></button><button class="rd2b" data-rd2="fs+" aria-label="הגדלת הטקסט">א<small>+</small></button>' +
     '<button class="rd2b" data-rd2="lh">ריווח שורות</button><button class="rd2b" data-rd2="hl" aria-pressed="' + RD2.hl + '"><span class="rd2pen" aria-hidden="true"></span>מרקר</button>' +
-    '<button class="rd2b" data-rd2="clr"' + (rd2Saved(p, sid).length ? '' : ' hidden') + '>ניקוי סימונים</button></div>' +
+    '<button class="rd2b" data-rd2="clr"' + (rd2Saved(p, sid).length ? '' : ' hidden') + '>ניקוי סימונים</button>' +
+    '<button class="rd2b rd2man" data-rd2="man" title="מדידת קצב ובדיקת דיוק בהדגשה ידנית, בלי מיקרופון">👆 בדיקה ידנית</button></div>' +
     '<div class="rd2prog" aria-live="polite"><div class="rd2track"><div class="rd2fill" id="rd2fill"></div></div><span id="rd2txt">0 מתוך ' + n + ' משפטים</span></div>');
   ps.classList.toggle("rd2on", RD2.hl);
   var saved = rd2Saved(p, sid); if (saved.length) { karPrep(st); rd2Paint(saved); }
@@ -13744,6 +13790,7 @@ function rd2Init() {
       if (a === "fs-" || a === "fs+") { var L = [18, 20, 24, 28, 30, 34, 40], c = p.set.fs || 24, i = 0; for (var k = 0; k < L.length; k++) if (L[k] <= c) i = k; i = Math.max(0, Math.min(L.length - 1, i + (a === "fs+" ? 1 : -1))); p.set.fs = L[i]; persist(curId); applySettings(); }
       else if (a === "lh") { var H = [1.7, 2, 2.4], j = H.indexOf(+p.set.lh); p.set.lh = H[(j + 1) % H.length]; persist(curId); applySettings(); }
       else if (a === "hl") { RD2.hl = !RD2.hl; b.setAttribute("aria-pressed", String(RD2.hl)); ps.classList.toggle("rd2on", RD2.hl); if (RD2.hl) karPrep(st); }
+      else if (a === "man") { if (RDX.man && !RDX.man.done) { var nx = $("rdxnext"); if (nx) nx.focus(); return; } RDX.man = null; if (typeof rdxClear === "function") rdxClear(); var bx = $("rdxman"); if (bx) bx.closest(".rdxmanw").scrollIntoView({ block: "nearest" }); rdxManStart(); ps.scrollIntoView({ block: "start" }); }
       else if (a === "clr") { p.set.hl = p.set.hl || {}; delete p.set.hl[sid]; persist(curId); each("#passage .karw.rd2hl", function (w) { w.classList.remove("rd2hl"); }); b.hidden = true; }
     });
   });
