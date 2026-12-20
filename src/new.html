@@ -7614,7 +7614,9 @@ var WNEW = [
 ];
 var WNEWMS = 24 * 3600 * 1000;
 function wnewList() { var now = Date.now(); return WNEW.filter(function (x) { var d = now - Date.parse(x.at); return d >= 0 && d < WNEWMS; }); }
+var WNEWOFF = true; /* the owner turned the "new on the site" notice off; set to false to show it again */
 function wnewHTML() {
+  if (WNEWOFF) return "";
   var a = wnewList(), hid = {}; try { hid = JSON.parse(localStorage.getItem("slm_wnew_hide") || "{}"); } catch (e) {}
   a = a.filter(function (x) { return !hid[x.at]; }); if (!a.length) return ""; setTimeout(wnewBind, 0);
   return '<section class="wnew" id="wnew" role="region" aria-label="חדש באתר"><div class="wnew-h"><span class="wnew-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 9l-5 4.1L17 20l-5-3.6L7 20l1.5-6.9L3.5 9l6.3-.7z" fill="currentColor"/></svg></span><b>חדש באתר</b><span class="wnew-s">ההודעה מוצגת יום אחד</span><button class="wnew-x" id="wnewx" aria-label="סגירת ההודעה">✕</button></div><ul>' +

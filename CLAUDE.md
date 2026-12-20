@@ -41,6 +41,7 @@ Artifact: publish `src/new.html` as `index.html` with the artifact tools (`publi
 
 ## Rules
 
+- The "חדש באתר" notice is turned off by the owner (`WNEWOFF = true` in `new.html`); keep it off unless asked. The rule below still applies so entries are ready if it is turned back on.
 - **Only when new exercises or games are added (nothing else), add an entry at the top of `WNEW` in `new.html`** (block `WNEW-BEGIN`): `{ at: "<the deploy time, ISO with +02:00>", t: "<one short Hebrew sentence>" }`. It shows in the "חדש באתר" notice on the main screens (intro, home, role, site sign-in, teacher dashboard) for exactly 24 hours, then disappears by itself. Old entries can stay; they no longer show.
 
 - Never delete or rewrite existing learning content (stories, questions, worksheets) or remove working features; redesigns are visual/additive only.
