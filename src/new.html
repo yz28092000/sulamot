@@ -2962,6 +2962,16 @@ input, select, textarea { border-radius: 16px; }
 @media (max-width: 560px) { .wmangrid .wmwide { grid-column: auto; } }
 .wmsrc { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .wmsrc input { width: 18px; height: 18px; margin: 0; }
+.wmfs { border: 0; padding: 0; margin: 0; }
+.wmfs legend { font-weight: 700; margin-bottom: 8px; }
+.wmkinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 10px; }
+.wmkind { display: grid; gap: 2px; padding: 12px 14px; border-radius: 20px; background: var(--surface); box-shadow: 0 3px 0 var(--edge); cursor: pointer; border: 2px solid var(--line); }
+.wmkind { position: relative; }
+.wmkind input { position: absolute; opacity: 0; pointer-events: none; }
+.wmsec[hidden], .wmecf[hidden] { display: none !important; }
+.wmkind span { font-size: .9rem; color: var(--muted); }
+.wmkind.on { background: var(--accent-soft); border-color: var(--accent); }
+.wmkind:focus-within { outline: 3px solid #E8833A; outline-offset: 2px; }
 /* BRAND3-END */
 </style>
 
@@ -13476,7 +13486,7 @@ function cdPaceChart(p) {
 function cdWrites(p) {
   var w = (p.writes || []).slice(-6).reverse(); if (!w.length) return '<p>עוד אין כתיבה.</p>';
   return '<div class="cdlist">' + w.map(function (x) {
-    var lab = x.wiz ? "כותבים בשלבים" : (WM[x.m] && WM[x.m].n ? WM[x.m].n : "כתיבה");
+    var lab = x.wiz ? "כותבים בשלבים" : (wLabel(x) || "כתיבה");
     var note = x.rv && (x.rv.st || x.rv.wk) ? (x.rv.st ? "חוזקות: " + x.rv.st : "") + (x.rv.st && x.rv.wk ? " · " : "") + (x.rv.wk ? "לחיזוק: " + x.rv.wk : "") : "";
     return '<div class="cdli"><b>' + fmtD(x.t) + ' · ' + esc(lab) + '</b><span>' + (x.man === "wait" ? '<span class="cdprog">מחכה לבדיקה</span>' : (typeof x.acc === "number" ? "דיוק בכתיב " + Math.round(x.acc) + "%" : "")) + '</span>' + (note ? '<span class="small">' + esc(note.slice(0, 160)) + '</span>' : '') + '</div>';
   }).join("") + '</div>';
@@ -15921,54 +15931,120 @@ function asmReportFile(c) {
 /* views: pick */
 var WRL = { end: "נקודה בסוף משפט", long: "משפטים לא ארוכים מדי", space: "רווחים סביב פיסוק", dbl: "רווח אחד בין מילים", final: "אותיות סופית", rep: "אין מילה כפולה", punc: "פיסוק כמו במקור" };
 function wWrote(p, sid) { return (p.writes || []).filter(function (x) { return x.sid === sid; }).length; }
-/* ===== WMAN-BEGIN: manual entry of writing done in a book or a notebook (no photo). Saved as a writing record (hand: 1) and as attendance for that day. ===== */
-var WMAN = { msg: "" };
+/* ===== WMAN-BEGIN: manual entry of writing done in a book or a notebook (no photo). Saved as a writing record (hand: 1, hk = kind of book) and as attendance for that day. ===== */
+var WMAN = { msg: "", hk: "text" };
+var WMK = {
+  letters: { n: "ספר אותיות", d: "עיצוב וכתיבת אותיות" },
+  words: { n: "ספר מילים", d: "כתיבת מילים ואוצר מילים" },
+  text: { n: "העתקה או הכתבה", d: "קטע או משפטים מתוך ספר" },
+  free: { n: "כתיבה חופשית", d: "חיבור, תשובה או סיפור במילים שלך" },
+  ex: { n: "חוברת תרגילים", d: "תרגילי כתיב, דקדוק או השלמה" }
+};
+function wLabel(x) { return x && x.hk && WMK[x.hk] ? WMK[x.hk].n : (WM[x.m] && WM[x.m].n ? WM[x.m].n : ""); }
 function wmanToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function wmanBooks(p) {
+  var B = {};
+  (p.writes || []).forEach(function (x) { if (!x.hand || !x.bk) return; var b = B[x.bk] || (B[x.bk] = { n: 0, t: 0, pg: "", hk: x.hk }); b.n++; if (x.t >= b.t) { b.t = x.t; b.pg = x.pg || ""; b.hk = x.hk; } });
+  return Object.keys(B).map(function (k) { return { bk: k, n: B[k].n, t: B[k].t, pg: B[k].pg, hk: B[k].hk }; }).sort(function (a, b) { return b.t - a.t; });
+}
+function wmNum(id, lab, extra) { return '<label class="field"><span>' + lab + '</span><input type="number" id="' + id + '" min="0" max="2000" inputmode="numeric"' + (extra || "") + '></label>'; }
+function wmTxt(id, lab, ph, wide) { return '<label class="field' + (wide ? " wmwide" : "") + '"><span>' + lab + '</span><input type="text" id="' + id + '" autocomplete="off" dir="rtl"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + '></label>'; }
 function renderWMan() {
   var p = cur(); if (!p) { go("home"); return; }
-  var titles = ST.map(function (x) { return x.title; }).concat((p.custom || []).map(function (c) { return c.title; }).filter(Boolean));
+  var books = wmanBooks(p), hk = WMK[WMAN.hk] ? WMAN.hk : "text";
   var h = '<div class="crumb"><button class="btn quiet sm" id="wmanback">‹ חזרה לסולם הכתיבה</button></div>' +
     '<section class="card wmancard"><h2>הזנה ידנית מהמחברת</h2><p class="small">כתבת בספר, במחברת או בדף? ממלאים כאן את התוצאות, והן נשמרות בתוכנה בלי צילום.</p>' +
     (WMAN.msg ? '<div class="tip" role="status">' + esc(WMAN.msg) + '</div>' : '') +
     '<form id="wmanf" class="wmanf" novalidate>' +
-    '<div class="row" role="group" aria-label="איפה נכתב"><span>איפה נכתב</span>' + [["nb", "במחברת"], ["book", "בספר"], ["ws", "בדף עבודה"]].map(function (x, i) { return '<label class="chip wmsrc"><input type="radio" name="wmsrc" value="' + x[0] + '"' + (i === 0 ? " checked" : "") + '> ' + x[1] + '</label>'; }).join("") + '</div>' +
-    '<div class="row" role="group" aria-label="סוג תרגיל"><span>סוג תרגיל</span>' + Object.keys(WM).map(function (k, i) { return '<label class="chip wmsrc"><input type="radio" name="wmmode" value="' + k + '"' + (i === 0 ? " checked" : "") + '> ' + WM[k].n + '</label>'; }).join("") + '</div>' +
+    '<fieldset class="wmfs"><legend>איזה ספר</legend><div class="wmkinds">' + Object.keys(WMK).map(function (k) { return '<label class="wmkind"><input type="radio" name="wmhk" value="' + k + '"' + (k === hk ? " checked" : "") + '><b>' + WMK[k].n + '</b><span>' + WMK[k].d + '</span></label>'; }).join("") + '</div></fieldset>' +
     '<div class="wmangrid">' +
+    '<label class="field wmwide"><span>שם הספר או החוברת</span><input type="text" id="wmbk" list="wmbkl" autocomplete="off" dir="rtl" placeholder="למשל: אותיות ומילים, חלק א"><datalist id="wmbkl">' + books.map(function (b) { return '<option value="' + esc(b.bk) + '">'; }).join("") + '</datalist></label>' +
+    wmTxt("wmpg", "עמוד", "למשל: 12, או 12–13") +
     '<label class="field"><span>תאריך</span><input type="date" id="wmdate" value="' + wmanToday() + '" max="' + wmanToday() + '"></label>' +
-    '<label class="field wmwide"><span>מה נכתב (שם הקטע או התרגיל)</span><input type="text" id="wmti" list="wmtil" autocomplete="off" placeholder="למשל: הכלב הקטן, או עמוד 12 בחוברת"><datalist id="wmtil">' + titles.map(function (t) { return '<option value="' + esc(t) + '">'; }).join("") + '</datalist></label>' +
-    '<label class="field"><span>כמה מילים היו בתרגיל</span><input type="number" id="wmn" min="1" max="2000" inputmode="numeric"></label>' +
-    '<label class="field"><span>שגיאות כתיב</span><input type="number" id="wmsp" min="0" max="2000" inputmode="numeric" value="0"></label>' +
-    '<label class="field"><span>מילים חסרות</span><input type="number" id="wmmi" min="0" max="2000" inputmode="numeric" value="0"></label>' +
     '</div>' +
-    '<label class="field"><span>המילים שנכתבו לא נכון (לא חובה, עם רווח או פסיק ביניהן). הן ייכנסו למחברת הטעויות.</span><input type="text" id="wmec" autocomplete="off" dir="rtl"></label>' +
+    '<div class="row" role="group" aria-label="איפה נכתב"><span>איפה נכתב</span>' + [["book", "בספר עצמו"], ["nb", "במחברת"], ["ws", "בדף"]].map(function (x, i) { return '<label class="chip wmsrc"><input type="radio" name="wmsrc" value="' + x[0] + '"' + (i === 0 ? " checked" : "") + '> ' + x[1] + '</label>'; }).join("") + '</div>' +
+    /* kind-specific lines */
+    '<div class="wmsec" data-k="letters"><div class="wmangrid">' + wmTxt("wmlt", "אילו אותיות תורגלו", "למשל: ב, כ, פ", true) + wmNum("wmrows", "כמה שורות נכתבו") + '</div>' +
+      '<div class="wmangrid">' + wmTxt("wmltw", "אותיות שצריך לחזק (לא חובה)", "למשל: כ", true) + '</div></div>' +
+    '<div class="wmsec" data-k="words"><div class="wmangrid">' + wmTxt("wmtopic", "נושא או אות (לא חובה)", "למשל: מילים עם ש", true) + wmNum("wmwn", "כמה מילים נכתבו") + wmNum("wmwsp", "מילים עם שגיאה", ' value="0"') + '</div></div>' +
+    '<div class="wmsec" data-k="text"><div class="row" role="group" aria-label="סוג תרגיל"><span>סוג תרגיל</span>' + ["copy", "dict"].map(function (k, i) { return '<label class="chip wmsrc"><input type="radio" name="wmmode" value="' + k + '"' + (i === 0 ? " checked" : "") + '> ' + WM[k].n + '</label>'; }).join("") + '</div>' +
+      '<div class="wmangrid">' + wmTxt("wmti", "שם הקטע (לא חובה)", "", true) + wmNum("wmn", "כמה מילים היו בקטע") + wmNum("wmsp", "שגיאות כתיב", ' value="0"') + wmNum("wmmi", "מילים חסרות", ' value="0"') + '</div></div>' +
+    '<div class="wmsec" data-k="free"><div class="wmangrid">' + wmTxt("wmftopic", "על מה כתבת (לא חובה)", "", true) + wmNum("wmsent", "כמה משפטים") + wmNum("wmfn", "כמה מילים (לא חובה)") + wmNum("wmfsp", "שגיאות כתיב", ' value="0"') + wmNum("wmpun", "שגיאות פיסוק", ' value="0"') + '</div></div>' +
+    '<div class="wmsec" data-k="ex"><div class="wmangrid">' + wmTxt("wmextopic", "נושא התרגילים (לא חובה)", "למשל: אותיות דומות", true) + wmNum("wmexn", "כמה תרגילים") + wmNum("wmexok", "כמה נכונים") + '</div></div>' +
+    '<label class="field wmecf"><span>המילים שנכתבו לא נכון (לא חובה, עם רווח או פסיק ביניהן). הן ייכנסו למחברת הטעויות.</span><input type="text" id="wmec" autocomplete="off" dir="rtl"></label>' +
     '<label class="field"><span>הערה (לא חובה)</span><textarea id="wmnote" rows="2" maxlength="400"></textarea></label>' +
     '<p class="small" id="wmerr" role="alert"></p>' +
     '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'שמירה</button><button class="btn" type="button" id="wmancancel">ביטול</button></div>' +
     '</form></section>';
+  if (books.length) h += '<section class="card"><h2>הספרים שלי</h2><div class="tscroll"><table><thead><tr><th>ספר</th><th>סוג</th><th>עמוד אחרון</th><th>תאריך</th><th>פעמים</th></tr></thead><tbody>' +
+    books.slice(0, 12).map(function (b) { return '<tr><td>' + esc(b.bk) + '</td><td>' + (WMK[b.hk] ? WMK[b.hk].n : "") + '</td><td>' + esc(b.pg || "–") + '</td><td>' + new Date(b.t).toLocaleDateString("he-IL") + '</td><td>' + b.n + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
   var recent = (p.writes || []).filter(function (x) { return x.hand; }).slice(-5).reverse();
-  if (recent.length) h += '<section class="card"><h2>הזנות אחרונות</h2><ul class="plain">' + recent.map(function (x) { return '<li>' + new Date(x.t).toLocaleDateString("he-IL") + ' · ' + esc(x.ti || "") + ' · ' + (WM[x.m] ? WM[x.m].n : "") + (x.acc !== null ? ' · דיוק ' + x.acc + '%' : '') + '</li>'; }).join("") + '</ul></section>';
+  if (recent.length) h += '<section class="card"><h2>הזנות אחרונות</h2><ul class="plain">' + recent.map(function (x) { return '<li>' + new Date(x.t).toLocaleDateString("he-IL") + ' · ' + esc(x.ti || "") + ' · ' + wLabel(x) + (x.acc !== null ? ' · ' + x.acc + '%' : '') + '</li>'; }).join("") + '</ul></section>';
   $("main").innerHTML = h;
   WMAN.msg = "";
+  function showKind() {
+    var k = (document.querySelector('input[name="wmhk"]:checked') || {}).value || "text"; WMAN.hk = k;
+    each(".wmsec", function (d) { d.hidden = d.getAttribute("data-k") !== k; });
+    var ecf = document.querySelector(".wmecf"); if (ecf) ecf.hidden = k === "letters";
+    each(".wmkind", function (l) { l.classList.toggle("on", l.querySelector("input").checked); });
+  }
+  each('input[name="wmhk"]', function (r) { r.addEventListener("change", showKind); });
+  $("wmanf").addEventListener("input", function () { var er = $("wmerr"); if (er) er.textContent = ""; });
+  showKind();
+  $("wmbk").addEventListener("change", function () { var v = this.value.trim(), b = books.filter(function (x) { return x.bk === v; })[0]; if (b && b.hk && WMK[b.hk]) { var r = document.querySelector('input[name="wmhk"][value="' + b.hk + '"]'); if (r) { r.checked = true; showKind(); } } });
   $("wmanback").addEventListener("click", function () { go("wpick"); });
   $("wmancancel").addEventListener("click", function () { go("wpick"); });
   $("wmanf").addEventListener("submit", function (e) {
     e.preventDefault();
-    var err = $("wmerr"), ti = $("wmti").value.trim(), n = parseInt($("wmn").value, 10), sp = parseInt($("wmsp").value, 10) || 0, mi = parseInt($("wmmi").value, 10) || 0;
-    var ds = $("wmdate").value, dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || "");
-    if (!ti) { err.textContent = "כותבים מה נכתב, למשל שם הקטע או מספר העמוד."; $("wmti").focus(); return; }
-    if (!(n > 0)) { err.textContent = "כותבים כמה מילים היו בתרגיל."; $("wmn").focus(); return; }
-    if (sp < 0 || mi < 0 || sp + mi > n) { err.textContent = "מספר השגיאות והמילים החסרות לא יכול להיות גדול ממספר המילים."; $("wmsp").focus(); return; }
-    var t = Date.now();
+    var err = $("wmerr"), k = WMAN.hk, bk = $("wmbk").value.trim().slice(0, 80), pg = $("wmpg").value.trim().slice(0, 20);
+    function num(id) { var v = parseInt($(id).value, 10); return isFinite(v) && v >= 0 ? v : null; }
+    function fail(msg, id) { err.textContent = msg; if (id) $(id).focus(); }
+    var rec = { hand: 1, hk: k, bk: bk, pg: pg, nb: 3, src: (document.querySelector('input[name="wmsrc"]:checked') || {}).value || "book", sid: "", w: null, ms: 0, va: 0, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, sp: 0, mi: 0, n: 0, acc: null, m: "copy" };
+    var where = (bk ? bk : "") + (pg ? (bk ? ", " : "") + "עמוד " + pg : "");
+    if (!bk && !pg && k !== "text" && k !== "free") return fail("כותבים את שם הספר או את העמוד, כדי שיהיה אפשר לעקוב.", "wmbk");
+    if (k === "letters") {
+      var lt = $("wmlt").value.replace(/[^א-ת]/g, ""), rows = num("wmrows");
+      if (!lt) return fail("כותבים אילו אותיות תורגלו.", "wmlt");
+      rec.lt = lt.split("").filter(function (c, i, a) { return a.indexOf(c) === i; }).join("");
+      rec.ltw = $("wmltw").value.replace(/[^א-ת]/g, "").split("").filter(function (c, i, a) { return a.indexOf(c) === i; }).join("");
+      rec.rows = rows; rec.ti = "אותיות " + rec.lt.split("").join(", ") + (where ? " · " + where : "");
+    } else if (k === "words") {
+      var wn = num("wmwn"), wsp = num("wmwsp") || 0;
+      if (!wn) return fail("כותבים כמה מילים נכתבו.", "wmwn");
+      if (wsp > wn) return fail("מספר המילים עם שגיאה לא יכול להיות גדול ממספר המילים.", "wmwsp");
+      rec.n = wn; rec.sp = wsp; rec.acc = Math.round((wn - wsp) / wn * 100); rec.topic = $("wmtopic").value.trim().slice(0, 60);
+      rec.ti = (rec.topic || "מילים") + (where ? " · " + where : "");
+    } else if (k === "text") {
+      var n = num("wmn"), sp = num("wmsp") || 0, mi = num("wmmi") || 0, ti = $("wmti").value.trim().slice(0, 80);
+      if (!ti && !where) return fail("כותבים את שם הספר, העמוד או שם הקטע.", "wmbk");
+      if (!n) return fail("כותבים כמה מילים היו בקטע.", "wmn");
+      if (sp + mi > n) return fail("מספר השגיאות והמילים החסרות לא יכול להיות גדול ממספר המילים.", "wmsp");
+      rec.m = (document.querySelector('input[name="wmmode"]:checked') || {}).value === "dict" ? "dict" : "copy";
+      rec.hk = "text"; rec.n = n; rec.sp = sp; rec.mi = mi; rec.acc = Math.round((n - sp - mi) / n * 100);
+      ST.concat(p.custom || []).some(function (x) { if (ti && x.title === ti) { rec.sid = x.id; return true; } return false; });
+      rec.ti = (ti || WM[rec.m].n) + (where ? " · " + where : "");
+    } else if (k === "free") {
+      var se = num("wmsent"), fn = num("wmfn"), fsp = num("wmfsp") || 0, pu = num("wmpun") || 0, ft = $("wmftopic").value.trim().slice(0, 80);
+      if (!se) return fail("כותבים כמה משפטים נכתבו.", "wmsent");
+      if (fn && fsp > fn) return fail("מספר השגיאות לא יכול להיות גדול ממספר המילים.", "wmfsp");
+      rec.m = "free"; rec.sent = se; rec.pun = pu; rec.n = fn || 0; rec.sp = fsp; rec.acc = fn ? Math.round((fn - fsp) / fn * 100) : null;
+      rec.ti = (ft || "כתיבה חופשית") + (where ? " · " + where : "");
+    } else if (k === "ex") {
+      var en = num("wmexn"), eo = num("wmexok"), et = $("wmextopic").value.trim().slice(0, 60);
+      if (!en) return fail("כותבים כמה תרגילים היו.", "wmexn");
+      if (eo === null || eo > en) return fail("כותבים כמה תרגילים נכונים (לא יותר ממספר התרגילים).", "wmexok");
+      rec.exn = en; rec.exok = eo; rec.acc = Math.round(eo / en * 100); rec.topic = et;
+      rec.ti = (et || "תרגילים") + (where ? " · " + where : "");
+    }
+    var ds = $("wmdate").value, dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || ""), t = Date.now();
     if (dm) { var d = new Date(+dm[1], +dm[2] - 1, +dm[3], 12); if (ymdIn(d.getTime()) !== ymdIn(t)) t = d.getTime(); }
     if (t > Date.now()) t = Date.now();
-    var src = (document.querySelector('input[name="wmsrc"]:checked') || {}).value || "nb", mode = (document.querySelector('input[name="wmmode"]:checked') || {}).value || "copy";
-    var ec = $("wmec").value.split(/[\s,،]+/).map(function (w) { return errWord(w); }).filter(function (w) { return w.length >= 2; });
-    var sid = ""; ST.concat(p.custom || []).some(function (x) { if (x.title === ti) { sid = x.id; return true; } return false; });
+    rec.t = t;
+    var ec = k === "letters" ? [] : $("wmec").value.split(/[\s,،]+/).map(function (w) { return errWord(w); }).filter(function (w) { return w.length >= 2; });
+    rec.ec = ec.slice(0, 6); rec.note = $("wmnote").value.trim().slice(0, 400);
     p.writes = p.writes || [];
     taskHook("write");
-    p.writes.push({ t: t, sid: sid, ti: ti, m: WM[mode] ? mode : "copy", nb: 3, hand: 1, src: src, n: n, w: null, ms: 0,
-      acc: Math.round(Math.max(0, n - sp - mi) / n * 100), sp: sp, va: 0, mi: mi, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: ec.slice(0, 6),
-      note: $("wmnote").value.trim().slice(0, 400) });
+    p.writes.push(rec);
     p.writes.sort(function (a, b) { return a.t - b.t; });
     if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
     /* attendance for that day */
@@ -15977,7 +16053,7 @@ function renderWMan() {
     if (p.att.length > 1000) p.att.splice(0, p.att.length - 1000);
     persist(curId);
     ec.forEach(function (w) { errLog(w, false); });
-    WMAN.msg = "נשמר: " + ti + ", דיוק " + Math.round(Math.max(0, n - sp - mi) / n * 100) + "%. נרשמה גם נוכחות ליום הזה.";
+    WMAN.msg = "נשמר: " + rec.ti + (rec.acc !== null ? ", " + rec.acc + "%" : "") + ". נרשמה גם נוכחות ליום הזה.";
     renderWMan(); window.scrollTo(0, 0);
   });
 }
@@ -16368,11 +16444,11 @@ function wStatsHTML(p, rng) {
     '<div class="tile"><span class="lab">כללי כתיבה</span><b>' + pct(okAvg) + '</b><span class="sub">נשמרו בממוצע</span></div>' +
     '<div class="tile"><span class="lab">קצב הקלדה</span><b>' + (kp.length ? Math.round(avg(kp)) : "—") + '</b><span class="sub">תווים בדקה</span></div></div>' +
     '<div class="tbl"><table><thead><tr><th>תאריך</th><th>קטע</th><th>סוג</th><th>דיוק</th><th>מילים</th><th>כללים שנשמרו</th></tr></thead><tbody>' +
-    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + (WM[x.m] ? WM[x.m].n : "") + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
+    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
     '</tbody></table></div><div class="nav-row"><button class="btn" id="wsc">' + IC.copy + 'העתקת דוח הכתיבה</button><button class="btn" id="wsh">' + IC.save + 'שמירת דוח הכתיבה</button><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button><span class="small" id="copied" role="status"></span></div></section>';
   return h;
 }
-function wPeriodRows(list) { return list.slice().reverse().map(function (x) { return new Date(x.t).toLocaleDateString("he-IL") + " · " + (x.ti || "") + " · " + (WM[x.m] ? WM[x.m].n : "") + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + " · דיוק " + (x.acc !== null ? x.acc + "%" : "—") + " · " + x.w + " מילים · כללים שנשמרו " + (x.rn - x.rl.length) + "/" + x.rn; }); }
+function wPeriodRows(list) { return list.slice().reverse().map(function (x) { return new Date(x.t).toLocaleDateString("he-IL") + " · " + (x.ti || "") + " · " + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + " · דיוק " + (x.acc !== null ? x.acc + "%" : "—") + " · " + x.w + " מילים · כללים שנשמרו " + (x.rn - x.rl.length) + "/" + x.rn; }); }
 function bindWStats(p, rng) {
   var list = (p.writes || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to; });
   if ($("wgostat")) $("wgostat").addEventListener("click", function () { go("wpick"); });
