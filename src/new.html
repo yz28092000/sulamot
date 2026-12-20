@@ -8557,6 +8557,11 @@ function gmLook() {
 }
 /* look, cover, write, check */
 function gmLcwc() {
+  if (GM.id === "errs" && !GM.items.length) {
+    $("main").innerHTML = '<section class="card gpanel gcenter"><h2>מחברת הטעויות</h2><p>המחברת ריקה כרגע. מילים שיהיו קשות לך במשחקים ובכתיבה ייכנסו לכאן, ותוכל לתרגל אותן.</p><div class="nav-row"><button class="btn primary" id="errsback">למשחקים</button></div></section>';
+    $("errsback").addEventListener("click", function () { gmStop(); GM.id = null; go("games"); });
+    return;
+  }
   var it = GM.items[GM.i], h = '<div class="gpanel gcenter gq">';
   if (it.ph === "look") {
     h += '<p class="gqq">' + (it.tries ? "מסתכלים שוב על המילה. שימו לב לאותיות שהתבלבלו." : "מסתכלים על המילה. שמים לב לכל אות, ובמיוחד לאותיות שנשמעות כמו אותיות אחרות.") + '</p><div class="gqbig">' + picLine('<span class="gqw">' + esc(it.w) + '</span>', it.w) + '</div>' +
@@ -9412,7 +9417,7 @@ GSCHED.errs = [["מסתכלים על המילה ושמים לב לאותיות �
 G5INIT.errs = function () {
   var p = cur(), s = errStats(p), list = s.due.slice(0, 8);
   if (list.length < 4) s.open.forEach(function (w) { if (list.length < 8 && list.indexOf(w) < 0) list.push(w); });
-  if (!list.length) list = g5pick(LCW, 6);
+  /* only this learner's own words: no general word list when the notebook is empty */
   GM.items = list.map(function (w) { return { w: w, ph: "look", tries: 0, val: "" }; }); GM.n = GM.items.length;
 };
 
