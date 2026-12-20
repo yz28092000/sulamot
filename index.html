@@ -3159,6 +3159,13 @@ input, select, textarea { border-radius: 16px; }
 .istat b { font-family: var(--font-head); font-weight: 700 !important; font-size: clamp(1.25rem, 4.2vw, 2.6rem) !important; }
 .istat span { font-size: clamp(.72rem, 1.9vw, 1rem); line-height: 1.25; overflow-wrap: anywhere; opacity: 1 !important; }
 .lvlcard .lvlh { margin: 0 0 6px; font-size: 1.2rem; }
+.wmanlink { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.wmanf { display: grid; gap: 14px; }
+.wmangrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 12px; }
+.wmangrid .wmwide { grid-column: span 2; }
+@media (max-width: 560px) { .wmangrid .wmwide { grid-column: auto; } }
+.wmsrc { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.wmsrc input { width: 18px; height: 18px; margin: 0; }
 /* BRAND3-END */
 </style>
 
@@ -3957,7 +3964,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -4018,6 +4025,7 @@ function render(keepScroll) {
   else if (v === "add") renderAdd();
   else if (v === "cm") renderManage();
   else if (v === "wpick") renderWPick();
+  else if (v === "wman") renderWMan();
   else if (v === "wdo") renderWDo();
   else if (v === "wsum") renderWSum();
   applySettings();
@@ -16142,6 +16150,67 @@ function asmReportFile(c) {
 /* views: pick */
 var WRL = { end: "נקודה בסוף משפט", long: "משפטים לא ארוכים מדי", space: "רווחים סביב פיסוק", dbl: "רווח אחד בין מילים", final: "אותיות סופית", rep: "אין מילה כפולה", punc: "פיסוק כמו במקור" };
 function wWrote(p, sid) { return (p.writes || []).filter(function (x) { return x.sid === sid; }).length; }
+/* ===== WMAN-BEGIN: manual entry of writing done in a book or a notebook (no photo). Saved as a writing record (hand: 1) and as attendance for that day. ===== */
+var WMAN = { msg: "" };
+function wmanToday() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function renderWMan() {
+  var p = cur(); if (!p) { go("home"); return; }
+  var titles = ST.map(function (x) { return x.title; }).concat((p.custom || []).map(function (c) { return c.title; }).filter(Boolean));
+  var h = '<div class="crumb"><button class="btn quiet sm" id="wmanback">‹ חזרה לסולם הכתיבה</button></div>' +
+    '<section class="card wmancard"><h2>הזנה ידנית מהמחברת</h2><p class="small">כתבת בספר, במחברת או בדף? ממלאים כאן את התוצאות, והן נשמרות בתוכנה בלי צילום.</p>' +
+    (WMAN.msg ? '<div class="tip" role="status">' + esc(WMAN.msg) + '</div>' : '') +
+    '<form id="wmanf" class="wmanf" novalidate>' +
+    '<div class="row" role="group" aria-label="איפה נכתב"><span>איפה נכתב</span>' + [["nb", "במחברת"], ["book", "בספר"], ["ws", "בדף עבודה"]].map(function (x, i) { return '<label class="chip wmsrc"><input type="radio" name="wmsrc" value="' + x[0] + '"' + (i === 0 ? " checked" : "") + '> ' + x[1] + '</label>'; }).join("") + '</div>' +
+    '<div class="row" role="group" aria-label="סוג תרגיל"><span>סוג תרגיל</span>' + Object.keys(WM).map(function (k, i) { return '<label class="chip wmsrc"><input type="radio" name="wmmode" value="' + k + '"' + (i === 0 ? " checked" : "") + '> ' + WM[k].n + '</label>'; }).join("") + '</div>' +
+    '<div class="wmangrid">' +
+    '<label class="field"><span>תאריך</span><input type="date" id="wmdate" value="' + wmanToday() + '" max="' + wmanToday() + '"></label>' +
+    '<label class="field wmwide"><span>מה נכתב (שם הקטע או התרגיל)</span><input type="text" id="wmti" list="wmtil" autocomplete="off" placeholder="למשל: הכלב הקטן, או עמוד 12 בחוברת"><datalist id="wmtil">' + titles.map(function (t) { return '<option value="' + esc(t) + '">'; }).join("") + '</datalist></label>' +
+    '<label class="field"><span>כמה מילים היו בתרגיל</span><input type="number" id="wmn" min="1" max="2000" inputmode="numeric"></label>' +
+    '<label class="field"><span>שגיאות כתיב</span><input type="number" id="wmsp" min="0" max="2000" inputmode="numeric" value="0"></label>' +
+    '<label class="field"><span>מילים חסרות</span><input type="number" id="wmmi" min="0" max="2000" inputmode="numeric" value="0"></label>' +
+    '</div>' +
+    '<label class="field"><span>המילים שנכתבו לא נכון (לא חובה, עם רווח או פסיק ביניהן). הן ייכנסו למחברת הטעויות.</span><input type="text" id="wmec" autocomplete="off" dir="rtl"></label>' +
+    '<label class="field"><span>הערה (לא חובה)</span><textarea id="wmnote" rows="2" maxlength="400"></textarea></label>' +
+    '<p class="small" id="wmerr" role="alert"></p>' +
+    '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'שמירה</button><button class="btn" type="button" id="wmancancel">ביטול</button></div>' +
+    '</form></section>';
+  var recent = (p.writes || []).filter(function (x) { return x.hand; }).slice(-5).reverse();
+  if (recent.length) h += '<section class="card"><h2>הזנות אחרונות</h2><ul class="plain">' + recent.map(function (x) { return '<li>' + new Date(x.t).toLocaleDateString("he-IL") + ' · ' + esc(x.ti || "") + ' · ' + (WM[x.m] ? WM[x.m].n : "") + (x.acc !== null ? ' · דיוק ' + x.acc + '%' : '') + '</li>'; }).join("") + '</ul></section>';
+  $("main").innerHTML = h;
+  WMAN.msg = "";
+  $("wmanback").addEventListener("click", function () { go("wpick"); });
+  $("wmancancel").addEventListener("click", function () { go("wpick"); });
+  $("wmanf").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("wmerr"), ti = $("wmti").value.trim(), n = parseInt($("wmn").value, 10), sp = parseInt($("wmsp").value, 10) || 0, mi = parseInt($("wmmi").value, 10) || 0;
+    var ds = $("wmdate").value, dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || "");
+    if (!ti) { err.textContent = "כותבים מה נכתב, למשל שם הקטע או מספר העמוד."; $("wmti").focus(); return; }
+    if (!(n > 0)) { err.textContent = "כותבים כמה מילים היו בתרגיל."; $("wmn").focus(); return; }
+    if (sp < 0 || mi < 0 || sp + mi > n) { err.textContent = "מספר השגיאות והמילים החסרות לא יכול להיות גדול ממספר המילים."; $("wmsp").focus(); return; }
+    var t = Date.now();
+    if (dm) { var d = new Date(+dm[1], +dm[2] - 1, +dm[3], 12); if (ymdIn(d.getTime()) !== ymdIn(t)) t = d.getTime(); }
+    if (t > Date.now()) t = Date.now();
+    var src = (document.querySelector('input[name="wmsrc"]:checked') || {}).value || "nb", mode = (document.querySelector('input[name="wmmode"]:checked') || {}).value || "copy";
+    var ec = $("wmec").value.split(/[\s,،]+/).map(function (w) { return errWord(w); }).filter(function (w) { return w.length >= 2; });
+    var sid = ""; ST.concat(p.custom || []).some(function (x) { if (x.title === ti) { sid = x.id; return true; } return false; });
+    p.writes = p.writes || [];
+    taskHook("write");
+    p.writes.push({ t: t, sid: sid, ti: ti, m: WM[mode] ? mode : "copy", nb: 3, hand: 1, src: src, n: n, w: null, ms: 0,
+      acc: Math.round(Math.max(0, n - sp - mi) / n * 100), sp: sp, va: 0, mi: mi, ex: 0, rl: [], rn: 0, hw: [], gp: "", kpm: null, fix: 0, ps: 0, cf: {}, ec: ec.slice(0, 6),
+      note: $("wmnote").value.trim().slice(0, 400) });
+    p.writes.sort(function (a, b) { return a.t - b.t; });
+    if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
+    /* attendance for that day */
+    p.att = Array.isArray(p.att) ? p.att : [];
+    if (!p.att.some(function (x) { return x && dKey(x.t) === dKey(t); })) { p.att.push({ t: t, s: "w", hand: 1 }); p.att.sort(function (a, b) { return a.t - b.t; }); }
+    if (p.att.length > 1000) p.att.splice(0, p.att.length - 1000);
+    persist(curId);
+    ec.forEach(function (w) { errLog(w, false); });
+    WMAN.msg = "נשמר: " + ti + ", דיוק " + Math.round(Math.max(0, n - sp - mi) / n * 100) + "%. נרשמה גם נוכחות ליום הזה.";
+    renderWMan(); window.scrollTo(0, 0);
+  });
+}
+/* ===== WMAN-END ===== */
 function renderWPick() {
   var p = cur();
   if (!W.sid || !STORY[W.sid]) { var f = ST.filter(function (s) { return s.lvl === p.level; })[0] || ST[0]; W.sid = f.id; W.blk = 0; }
@@ -16153,6 +16222,7 @@ function renderWPick() {
   var list = V.wl === "mine" ? mine : ST.filter(function (s) { return V.wl === 0 || s.lvl === V.wl; });
   var h = h2HTML(p, true) +
     lmCardHTML(cur(), "w") + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' + '<section class="card simlink wizlink"><span class="simlic" aria-hidden="true">' + GART.wiz + '</span><div><h2>כותבים בשלבים</h2><p class="small">כותבים סיפור משלך: מתכננים פתיחה, אמצע וסוף, בוחרים יעד, כותבים, ובסוף בודקים. המורה מקבל ובודק.</p></div><button class="btn primary" data-wizgo="1">' + (cur() && cur().wiz && cur().wiz.st > 0 && cur().wiz.st < 5 ? "להמשיך לכתוב" : "להתחיל לכתוב") + '</button></section>' +
+    '<section class="card wmanlink"><div><h2>כתבת בספר או במחברת?</h2><p class="small">אפשר למלא את התוצאות ידנית, בלי צילום. הן נשמרות בדוח הכתיבה ובנוכחות.</p></div><button class="btn" id="wmango">' + IC.plus + 'הזנה ידנית</button></section>' +
     '<section class="card"><h2>1. בוחרים קטע</h2><div class="row" role="group" aria-label="סינון קטעים">' +
     [[1, "דרגה 1"], [2, "דרגה 2"], [3, "דרגה 3"], [4, "דרגה 4"], [5, "דרגה 5"], [0, "הכול"]].map(function (x) { return '<button class="chip" data-wl="' + x[0] + '" aria-pressed="' + (V.wl === x[0]) + '">' + x[1] + '</button>'; }).join("") +
     (mine.length ? '<button class="chip" data-wl="mine" aria-pressed="' + (V.wl === "mine") + '">' + MYT + '</button>' : "") + '</div>' +
@@ -16183,6 +16253,7 @@ function renderWPick() {
   if ($("wconsent")) $("wconsent").addEventListener("change", function () { W.consent = $("wconsent").checked; });
   if ($("wrep")) $("wrep").addEventListener("click", function () { go("wstats"); });
   $("wgo").addEventListener("click", wStart);
+  if ($("wmango")) $("wmango").addEventListener("click", function () { go("wman"); });
   if (SMP && WIMG === null) wCheckImages(function () { if (V.view === "wpick") keep(); });
 }
 function wCheckImages(cb) {
