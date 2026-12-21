@@ -89,20 +89,24 @@ Deno.serve(async (req) => {
       if (!key) return out({ error: "upstream_error" });
     }
 
-    /* reading handwriting needs the strongest models and full thinking; the light model is used only for text */
+    /* reading handwriting: the strong Flash models first; the light model is kept for last, with full thinking, when the others are busy */
     const models = (imgs.length
-      ? [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash"]
+      ? [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
       : [Deno.env.get("GEMINI_MODEL") || "", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"]).filter((x, i, a) => x && a.indexOf(x) === i);
     const t0 = Date.now();
     let last = "", busy = 0, limited = 0;
     const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
     for (const model of models) {
-      /* images: high detail and full thinking (handwriting); text: little thinking. Each request has a time limit.
+      /* images: high detail and medium thinking (a full page within the time limit; the light model, which is fast, thinks fully);
+         text: little thinking. The whole call must end within about two minutes, so each request gets what is left of 110 seconds.
          If a model refuses these settings, the same model is asked again with plain settings. */
-      if (Date.now() - t0 > 95000) { last = last || "time"; break; }
+      const left = 110000 - (Date.now() - t0);
+      if (left < 15000) { last = last || "time"; break; }
+      const lite = /lite/.test(model);
+      if (imgs.length && !lite && left < 50000) continue; /* keep time for the light model */
       const base = { maxOutputTokens: 24000, ...(body.json ? { responseMimeType: "application/json" } : {}) };
       const tries = [
-        { ...base, ...(imgs.length ? { mediaResolution: "MEDIA_RESOLUTION_HIGH" } : {}), thinkingConfig: { thinkingLevel: imgs.length ? "high" : "low" } },
+        { ...base, ...(imgs.length ? { mediaResolution: "MEDIA_RESOLUTION_HIGH" } : {}), thinkingConfig: { thinkingLevel: imgs.length ? (lite ? "high" : "medium") : "low" } },
         base,
       ];
       let res: Response | null = null;
@@ -113,14 +117,14 @@ Deno.serve(async (req) => {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": key },
             body: JSON.stringify({ contents, generationConfig: gc }),
-            signal: AbortSignal.timeout(Math.max(20000, 130000 - (Date.now() - t0))),
+            signal: AbortSignal.timeout(Math.max(10000, lite ? Math.min(45000, 110000 - (Date.now() - t0)) : Math.min(80000, 110000 - (Date.now() - t0) - (imgs.length ? 35000 : 0)))),
           });
         } catch (e) { console.log("ai-sample timeout or network", model, String(e).slice(0, 120)); res = new Response("timeout", { status: 504 }); }
         if (res.status !== 400 || gc === tries[tries.length - 1]) break;
         console.log("ai-sample settings refused", model, (await res.text()).slice(0, 200));
       }
       /* a busy model (503 and the like) is asked once more after a short wait, then the next model is tried */
-      if (res && res.status >= 500 && attempt === 0) { console.log("ai-sample busy, retrying", model, res.status); await res.text().catch(() => ""); await wait(2000); continue; }
+      if (res && res.status >= 500 && res.status !== 504 && attempt === 0 && 110000 - (Date.now() - t0) > 40000) { console.log("ai-sample busy, retrying", model, res.status); await res.text().catch(() => ""); await wait(1500); continue; }
       break;
       }
       const r = res!;
