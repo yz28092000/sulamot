@@ -90,7 +90,8 @@ Deno.serve(async (req) => {
     }
 
     const models = [Deno.env.get("GEMINI_MODEL") || "", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"].filter((x, i, a) => x && a.indexOf(x) === i);
-    let last = "";
+    let last = "", busy = 0, limited = 0;
+    const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
     for (const model of models) {
       /* images: high detail (handwriting), and little thinking so a page is read quickly and the answer is not cut short.
          If a model refuses these settings, the same model is asked again with plain settings. */
@@ -100,6 +101,7 @@ Deno.serve(async (req) => {
         base,
       ];
       let res: Response | null = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
       for (const gc of tries) {
         res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
           method: "POST",
@@ -109,10 +111,15 @@ Deno.serve(async (req) => {
         if (res.status !== 400 || gc === tries[tries.length - 1]) break;
         console.log("ai-sample settings refused", model, (await res.text()).slice(0, 200));
       }
+      /* a busy model (503 and the like) is asked once more after a short wait, then the next model is tried */
+      if (res && res.status >= 500 && attempt === 0) { console.log("ai-sample busy, retrying", model, res.status); await res.text().catch(() => ""); await wait(2000); continue; }
+      break;
+      }
       const r = res!;
       if (r.status === 404 || r.status === 400) { last = "model_" + r.status; console.log("ai-sample model refused", model, r.status, (await r.text()).slice(0, 300)); continue; }
-      if (r.status === 429) return out({ error: "rate_limited" });
-      if (!r.ok) { console.log("ai-sample upstream", model, r.status, (await r.text()).slice(0, 300)); return out({ error: "upstream_error" }); }
+      if (r.status === 429) { limited++; last = "rate_limited"; console.log("ai-sample limited", model, (await r.text()).slice(0, 200)); continue; }
+      if (r.status >= 500) { busy++; last = "busy"; console.log("ai-sample busy, next model", model, r.status, (await r.text()).slice(0, 200)); continue; }
+      if (!r.ok) { console.log("ai-sample upstream", model, r.status, (await r.text()).slice(0, 300)); last = "upstream_" + r.status; continue; }
       const j = await r.json();
       const c0 = j.candidates && j.candidates[0];
       const text = ((c0 && c0.content && c0.content.parts) || []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || "").join("");
@@ -122,7 +129,8 @@ Deno.serve(async (req) => {
       if (fin === "MAX_TOKENS" && !text.trim()) { last = "max_tokens"; continue; }
       return out({ text, model, finish: fin });
     }
-    return out({ error: "upstream_error", detail: last });
+    if (limited && !busy) return out({ error: "rate_limited" });
+    return out({ error: busy ? "busy" : "upstream_error", detail: last });
   } catch (e) {
     console.log("ai-sample error", String(e).slice(0, 300));
     return out({ error: "server" });
