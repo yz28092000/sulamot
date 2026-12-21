@@ -89,25 +89,33 @@ Deno.serve(async (req) => {
       if (!key) return out({ error: "upstream_error" });
     }
 
-    const models = [Deno.env.get("GEMINI_MODEL") || "", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"].filter((x, i, a) => x && a.indexOf(x) === i);
+    /* reading handwriting needs the strongest models and full thinking; the light model is used only for text */
+    const models = (imgs.length
+      ? [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-pro-preview", "gemini-2.5-flash"]
+      : [Deno.env.get("GEMINI_MODEL") || "", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"]).filter((x, i, a) => x && a.indexOf(x) === i);
+    const t0 = Date.now();
     let last = "", busy = 0, limited = 0;
     const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
     for (const model of models) {
-      /* images: high detail (handwriting), and little thinking so a page is read quickly and the answer is not cut short.
+      /* images: high detail and full thinking (handwriting); text: little thinking. Each request has a time limit.
          If a model refuses these settings, the same model is asked again with plain settings. */
-      const base = { temperature: 0.2, maxOutputTokens: 16384, ...(body.json ? { responseMimeType: "application/json" } : {}) };
+      if (Date.now() - t0 > 95000) { last = last || "time"; break; }
+      const base = { maxOutputTokens: 24000, ...(body.json ? { responseMimeType: "application/json" } : {}) };
       const tries = [
-        { ...base, ...(imgs.length ? { mediaResolution: "MEDIA_RESOLUTION_HIGH" } : {}), thinkingConfig: { thinkingLevel: "low" } },
+        { ...base, ...(imgs.length ? { mediaResolution: "MEDIA_RESOLUTION_HIGH" } : {}), thinkingConfig: { thinkingLevel: imgs.length ? "high" : "low" } },
         base,
       ];
       let res: Response | null = null;
       for (let attempt = 0; attempt < 2; attempt++) {
       for (const gc of tries) {
-        res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents, generationConfig: gc }),
-        });
+        try {
+          res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+            body: JSON.stringify({ contents, generationConfig: gc }),
+            signal: AbortSignal.timeout(Math.max(20000, 130000 - (Date.now() - t0))),
+          });
+        } catch (e) { console.log("ai-sample timeout or network", model, String(e).slice(0, 120)); res = new Response("timeout", { status: 504 }); }
         if (res.status !== 400 || gc === tries[tries.length - 1]) break;
         console.log("ai-sample settings refused", model, (await res.text()).slice(0, 200));
       }

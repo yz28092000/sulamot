@@ -5589,6 +5589,7 @@ function wPageAI(blobs, srcSents) {
     '- קרא שורה אחרי שורה, מימין לשמאל, ובדוק כל אות לפי הצורה שלה בדף, ולא לפי מה שהמילה אמורה להיות. בני אדם ומודלים נוטים "לתקן בראש" מילה מוכרת. אל תעשה זאת.\n' +
     '- קודם קבע באיזה סוג אותיות התלמיד כותב: אותיות כתב (כתב יד עברי רגיל), אותיות דפוס (כמו בספר), או ערבוב של שניהם. אחר כך קרא כל אות לפי הצורות של אותו סוג.\n' +
     '- באותיות כתב קל לבלבל בין: ג/ז, ו/ן/ז, ב/כ, ה/ח/ת, ס/ם, ד/ר, י/ו, ע/צ, ט/מ, ק/ה, ל/ך. באותיות דפוס קל לבלבל בין: ב/כ, ד/ר, ה/ח/ת, ו/ז/ן, ס/ם, ג/נ, ע/צ, י/ו. אם האות בדף נראית כמו ז, כתוב ז גם אם במילה הנכונה יש ג.\n' +
+    '- בדיקה שנייה, לפני שאתה עונה: עבור שוב על כל מקום בדף שיש בו אחת מהאותיות ג, ז, ף, ץ, ך, ן, ו, י, ה, ח, ס, ם, ע, צ. לכל אחת, הסתכל על הצורה בפועל (לולאה, זנב, קו עליון, כיוון הנטייה) והחלט לפי הצורה בלבד. תלמידים מחליפים לעתים קרובות ג/ז ו־ף/ץ, ולכן אל תניח שהם כתבו נכון.\n' +
     '- אם אות או מילה לא ברורות, כתוב [?] במקומן והמשך. גם אם רק חלק מהמילים קריאות, החזר את מה שאפשר.\n' +
     'משימות:\n' +
     '1. words: כל המילים בדף לפי הסדר. לכל מילה: w = האותיות בדיוק כפי שנכתבו (כולל שגיאות, אותיות הפוכות או מבולבלות, ופיסוק צמוד), i = המילה שהתלמיד התכוון לכתוב, בכתיב נכון. כתיב חסר וכתיב מלא שניהם תקינים: אם התלמיד כתב בכתיב חסר תקין, i זהה ל־w.\n' +
@@ -5607,6 +5608,7 @@ function wPageAI(blobs, srcSents) {
       /* the words as written give the transcript; a word written differently from what was meant is a spelling error */
       var ws = r.words.filter(function (x) { return x && typeof x.w === "string" && x.w.trim(); }).slice(0, 800);
       out.transcript = ws.map(function (x) { return x.w.trim(); }).join(" ").slice(0, 4000);
+      out.intended = wWords(ws.map(function (x) { return typeof x.i === "string" && x.i.trim() && !/\[\?\]/.test(x.i) ? x.i.trim() : x.w.trim(); }).join(" "));
       ws.forEach(function (x) {
         var w = x.w.trim(), i = typeof x.i === "string" ? x.i.trim() : "";
         if (!i || /\[\?\]/.test(w) || /\[\?\]/.test(i) || out.errors.length >= 25) return;
@@ -5692,7 +5694,7 @@ function wNbFinish() {
       if (WN.pages.length) jobs.push(wPageAI(WN.pages.map(function (x) { return x.b; }).slice(0, WLIM && WLIM.maxCount ? WLIM.maxCount : 3), srcS).then(function (pg) {
         res.nb.hw = pg.legible ? pg.hw : null; res.good = pg.good;
         if (!pg.legible || !pg.transcript) { res.nb.pageNote = "הדף לא היה קריא מספיק לבדיקה. כדאי לצלם שוב מקרוב ובאור טוב."; return; }
-        res.text = pg.transcript;
+        res.text = pg.transcript; res.intended = pg.intended || null; res.seg = srcS || null;
         var words = wWords(pg.transcript); res.typN = words.length;
         if (W.mode !== "free") {
           res.ops = wAlign(srcW, words);
@@ -16207,7 +16209,7 @@ var WPHK = {
 /* error map: the kind of every spelling error */
 var WET = {
   sound: { n: "אותיות שנשמעות דומה", d: "ט/ת, כ/ק, א/ע, ח/כ, ס/ש, ב/ו", tip: "לחפש מילה מאותה משפחה (אותו שורש), ולזכור איך היא נכתבת." },
-  shape: { n: "אותיות שנראות דומה", d: "ב/כ, ד/ר, ו/ז, ה/ח, ס/ם, ג/נ, ובאותיות כתב גם ג/ז, ע/צ, י/ו", tip: "לתרגל את צורת האותיות, ולשים לב לפרט הקטן שמבדיל ביניהן." },
+  shape: { n: "אותיות שנראות דומה", d: "ב/כ, ד/ר, ו/ז, ה/ח, ס/ם, ג/נ, ובאותיות כתב גם ג/ז, ף/ץ, ע/צ, י/ו", tip: "לתרגל את צורת האותיות, ולשים לב לפרט הקטן שמבדיל ביניהן." },
   final: { n: "אותיות סופיות", d: "ך ם ן ף ץ בסוף מילה", tip: "בסוף מילה כותבים אות סופית, ובאמצע מילה אות רגילה." },
   vowel: { n: "אמות קריאה", d: "ו, י או א חסרה או מיותרת", tip: "לומר את המילה לאט: צליל o או u נכתב לרוב עם ו, וצליל i עם י." },
   miss: { n: "אות חסרה", d: "צליל שלא נכתב", tip: "לקרוא את המילה לאט אחרי הכתיבה, ולבדוק שכל צליל כתוב." },
@@ -16216,7 +16218,7 @@ var WET = {
   space: { n: "חיבור או הפרדה של מילים", d: "תחיליות ו, ה, ב, ל, מ, ש ורווחים", tip: "תחיליות מתחברות למילה. בין שתי מילים משאירים רווח." },
   other: { n: "שגיאות אחרות", d: "כמה שינויים במילה אחת", tip: "לתרגל את המילה בכתיבה חוזרת, ולהשוות לכתיב הנכון." }
 };
-var WSHAPE = [["ב", "כ"], ["ד", "ר"], ["ו", "ז"], ["ה", "ח"], ["ס", "מ"], ["ג", "נ"], ["ה", "ת"], ["ו", "נ"], ["ג", "ז"], ["ע", "צ"], ["י", "ו"], ["ט", "מ"], ["ק", "ה"]];
+var WSHAPE = [["ב", "כ"], ["ד", "ר"], ["ו", "ז"], ["ה", "ח"], ["ס", "מ"], ["ג", "נ"], ["ה", "ת"], ["ו", "נ"], ["ג", "ז"], ["ע", "צ"], ["י", "ו"], ["ט", "מ"], ["ק", "ה"], ["פ", "צ"]];
 function wEtype(right, wrote) {
   var r = String(right || "").trim(), w = String(wrote || "").trim();
   if (!r || !w) return "other";
@@ -16240,7 +16242,7 @@ function wEmapHTML(r) {
   var g = {}; r.errs.forEach(function (e) { var k = wEtype(e.r, e.w); (g[k] = g[k] || []).push(e); });
   var ks = Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; }), mx = g[ks[0]].length;
   return '<section class="card"><h2>מפת השגיאות</h2><p class="small">כל שגיאת כתיב מסווגת לפי הסוג שלה, כדי לדעת מה לתרגל קודם.</p><ul class="wemap">' + ks.map(function (k) {
-    var L = WET[k], sc = r.nb && r.nb.hw && r.nb.hw._sc, d = k === "shape" && sc === "cursive" ? "באותיות כתב: ג/ז, ע/צ, י/ו, ב/כ, ה/ח, ס/ם" : (k === "shape" && sc === "print" ? "באותיות דפוס: ב/כ, ד/ר, ה/ח/ת, ו/ז/ן, ס/ם, ג/נ" : L.d);
+    var L = WET[k], sc = r.nb && r.nb.hw && r.nb.hw._sc, d = k === "shape" && sc === "cursive" ? "באותיות כתב: ג/ז, ף/ץ, ע/צ, י/ו, ב/כ, ה/ח, ס/ם" : (k === "shape" && sc === "print" ? "באותיות דפוס: ב/כ, ד/ר, ה/ח/ת, ו/ז/ן, ס/ם, ג/נ" : L.d);
     return '<li><div class="wemh"><b>' + L.n + '</b><span class="small">' + d + '</span><span class="wemn">' + g[k].length + '</span></div><div class="wembar" aria-hidden="true"><i style="width:' + Math.max(8, Math.round(g[k].length / mx * 100)) + '%"></i></div>' +
       '<p class="small">' + g[k].slice(0, 4).map(function (e) { return '<span class="wemx">' + esc(e.w) + ' ← <b>' + esc(e.r) + '</b></span>'; }).join(" ") + '</p><p class="small wemtip">' + esc(L.tip) + '</p></li>';
   }).join("") + '</ul></section>';
@@ -16313,7 +16315,7 @@ function wphCheck() {
   wPageAI(WPH.pages.map(function (x) { return x.b; }).slice(0, WLIM && WLIM.maxCount ? WLIM.maxCount : 3), seg.length ? seg : null).then(function (pg) {
     res.nb.hw = pg.legible ? pg.hw : null; res.good = pg.good;
     if (!pg.legible || !pg.transcript) { res.nb.pageNote = "הדף לא היה קריא מספיק לבדיקה. כדאי לצלם שוב מקרוב ובאור טוב."; return true; }
-    res.text = pg.transcript;
+    res.text = pg.transcript; res.intended = pg.intended || null; res.seg = seg.length ? seg : null;
     var words = wWords(pg.transcript); res.typN = words.length;
     if (seg.length) {
       res.ops = wAlign(srcW, words); res.ops.forEach(function (o) { res[o.t]++; });
@@ -16621,6 +16623,7 @@ function renderWSum() {
     h += '<div class="read wres" lang="he">' + wFreeHTML(r) + '</div>' + (r.spNote ? '<p class="small">' + esc(r.spNote) + '</p>' : (r.spAI && !r.spAI.length ? '<p class="small">לא נמצאו שגיאות כתיב.</p>' : ""));
   }
   h += '</section>';
+  h += wFixHTML(r);
   if (r.errs.length) {
     h += '<section class="card"><h2>שגיאות כתיב לתרגול</h2><div class="tbl"><table><thead><tr><th>כתבת</th><th>נכון</th><th>מה קרה</th></tr></thead><tbody>' + r.errs.map(function (e) { return '<tr><td>' + esc(e.w) + '</td><td><b>' + esc(e.r) + '</b></td><td>' + esc(e.why) + '</td></tr>'; }).join("") + '</tbody></table></div>' +
       (Object.keys(r.conf).length ? '<p class="small">בלבולי אותיות נפוצים שנמצאו: ' + Object.keys(r.conf).map(function (k) { return esc(k) + ' (' + r.conf[k] + ')'; }).join(", ") + '.</p>' : '') + '</section>';
@@ -16640,6 +16643,32 @@ function renderWSum() {
   $("wtorep").addEventListener("click", function () { go("wstats"); });
   $("wsave").addEventListener("click", function () { wSaveFile("writing-report-" + new Date(r.t).toISOString().slice(0, 10) + ".html", wReportHTML(r)); });
   $("wcopy").addEventListener("click", function () { wCopy(wReportPlain(r)); });
+  if ($("wfixgo")) $("wfixgo").addEventListener("click", function () { var t = $("wfixta").value; if (wFixApply(r, t)) { var y = window.scrollY; renderWSum(); window.scrollTo(0, y); } });
+}
+/* the teacher corrects the transcript (the letters as written), and the check is counted again */
+function wFixApply(r, text) {
+  var words = wWords(text); if (!words.length) return false;
+  r.text = text.trim(); r.typN = words.length; r.errs = []; r.conf = {}; r.ok = r.sp = r.va = r.mi = r.ex = 0; r.fixed = 1;
+  var src = r.seg && r.seg.length ? wWords(r.seg.join(" ")) : (r.intended && r.intended.length ? r.intended : null);
+  if (src) {
+    var ops = wAlign(src, words);
+    if (r.seg && r.seg.length) { r.ops = ops; ops.forEach(function (o) { r[o.t]++; }); r.acc = src.length ? (r.ok + r.va) / src.length : null; }
+    ops.forEach(function (o) { if (o.t !== "sp") return; var y = wWhy(o.s, o.w); r.errs.push({ w: o.w, r: o.s, why: y.text }); y.conf.forEach(function (c) { r.conf[c] = (r.conf[c] || 0) + 1; }); });
+    if (!(r.seg && r.seg.length)) r.spAI = r.errs.map(function (e) { return { w: e.w, r: e.r, why: e.why }; });
+  }
+  r.rules = wRules(r.text, r.seg || null);
+  var p = cur(), rec = p && (p.writes || []).filter(function (x) { return x.t === r.t; })[0];
+  if (rec) {
+    Object.assign(rec, { w: r.typN, acc: r.acc === null || r.acc === undefined ? null : Math.round(r.acc * 100), sp: r.errs.length, va: r.va, mi: r.mi, ex: r.ex,
+      rl: r.rules.filter(function (x) { return x.n > 0; }).map(function (x) { return x.id; }), rn: r.rules.length, cf: r.conf, et: wEtCount(r.errs), ec: r.errs.slice(0, 6).map(function (e) { return e.r; }), fx: 1 });
+    persist(curId);
+  }
+  return true;
+}
+function wFixHTML(r) {
+  if (!r.nb || !r.text) return "";
+  return '<details class="card wfix"' + (r.fixed ? " open" : "") + '><summary><b>התמלול לא מדויק? מתקנים כאן</b></summary><p class="small">כותבים את המילים בדיוק כמו שהתלמיד כתב בדף, כולל השגיאות (למשל ז במקום ג). הבדיקה, מפת השגיאות והדוחות יתעדכנו לפי התיקון.</p>' +
+    '<textarea id="wfixta" rows="5" dir="rtl" class="wta" style="font-size:1.1rem">' + esc(r.text) + '</textarea><div class="nav-row"><button class="btn primary" id="wfixgo">עדכון הבדיקה</button></div>' + (r.fixed ? '<p class="small" role="status">הבדיקה עודכנה לפי התיקון.</p>' : '') + '</details>';
 }
 function wCopy(txt) {
   var note = $("wcopied");
