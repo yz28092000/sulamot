@@ -3031,6 +3031,7 @@ html[data-kt="1"] .read button, html[data-kt="1"] .passage button, html[data-kt=
 /* KTCSS-END */
 /* WRDCSS-BEGIN */
 .wrd { border-radius: 12px; padding: 8px 14px; margin: 4px 0 10px; }
+.wsc-cursive, .wsc-print { background: #EEF4FF; } .wsc-mixed { background: #FFF6DA; }
 .wrd-easy { background: #E8F7EE; } .wrd-effort { background: #FFF6DA; } .wrd-hard { background: #FFECEA; }
 /* WRDCSS-END */
 /* SCCSS: self-correction in the reading map */
@@ -5650,8 +5651,26 @@ function wSpellAI(text) {
 var WN = { frames: [], pages: [], ft: null, busy: false, board: null };
 var WLIM = null;
 var HWL = {
-  letters: "צורת האותיות", size: "גודל אחיד של האותיות", spacing: "רווחים בין מילים", line: "כתיבה על השורה",
-  start: "התחלה מימין וכיוון כתיבה", tidy: "סדר וניקיון הדף", punct: "סימני פיסוק", margin: "כתיבה בתוך השוליים"
+  letters: "צורת האותיות", size: "גודל אחיד של האותיות", height: "גובה האותיות ביחס לשורה", asc: "אותיות שעולות או יורדות מהשורה (ל, ק, ך, ן, ף, ץ)",
+  base: "כתיבה צמודה לקו", line: "כתיבה על השורה, בלי לעלות או לרדת", rows: "כתיבה בשורות לפי הסדר", spacing: "רווחים בין מילים", lspace: "רווחים בין האותיות במילה",
+  slant: "נטייה אחידה של האותיות", start: "התחלה מימין וכיוון כתיבה", margin: "גבולות הדף והשוליים", tidy: "סדר וניקיון הדף", punct: "סימני פיסוק"
+};
+/* what the photo check looks for in each rule (sent to the AI) */
+var HWD = {
+  letters: "כל אות בנויה נכון וברורה, ולא מתבלבלת עם אות אחרת",
+  size: "האותיות באותו גודל לאורך כל הדף",
+  height: "האותיות ממלאות את הרווח בין הקווים: לא קטנות מדי ולא חורגות מעל הקו העליון",
+  asc: "ל עולה מעל השורה, ו־ק, ך, ן, ף, ץ יורדות מתחת לקו, ושאר האותיות לא חורגות",
+  base: "האותיות יושבות על הקו ונוגעות בו, ולא מרחפות מעליו",
+  line: "כל שורה נשארת ישרה לאורך הקו, ולא עולה או יורדת לקראת הסוף",
+  rows: "כותבים שורה אחרי שורה, בלי לדלג על שורות ובלי לכתוב בין השורות",
+  spacing: "רווח ברור ואחיד בין מילה למילה",
+  lspace: "האותיות במילה קרובות זו לזו: לא דבוקות ולא מרוחקות",
+  slant: "כל האותיות נוטות באותו כיוון, או עומדות ישר",
+  start: "כל שורה מתחילה בצד ימין, והכתיבה מימין לשמאל",
+  margin: "הכתיבה בתוך גבולות הדף: מתחילים אחרי קו השוליים, ולא חורגים לקצה הדף או מחוצה לו",
+  tidy: "דף נקי ומסודר, מחיקות מעטות ונקיות",
+  punct: "נקודה בסוף משפט, ופסיקים במקומם"
 };
 var HWTIP = {
   letters: "לכתוב לאט כל אות עם התחלה וסוף ברורים, ולהשוות לדוגמה.",
@@ -5661,7 +5680,13 @@ var HWTIP = {
   start: "להתחיל כל שורה בצד ימין ולכתוב לכיוון שמאל.",
   tidy: "למחוק בעדינות ולכתוב מחדש במקום לצייר מעל.",
   punct: "לשים נקודה בסוף משפט ופסיק היכן שהיה בקטע.",
-  margin: "להתחיל כל שורה אחרי קו השוליים, ולעצור לפני קצה הדף."
+  margin: "להתחיל כל שורה אחרי קו השוליים, ולעצור לפני קצה הדף.",
+  height: "לכתוב אותיות שממלאות את הרווח בין שני קווים, לא קטנות ולא גבוהות מדי.",
+  asc: "לתרגל ל שעולה מעל השורה, ו־ק, ך, ן, ף, ץ שיורדות מתחתיה.",
+  base: "להניח כל אות על הקו, כאילו היא עומדת על רצפה.",
+  rows: "לכתוב בכל שורה לפי הסדר, בלי לדלג ובלי לכתוב בין השורות.",
+  lspace: "לכתוב את אותיות המילה קרובות זו לזו, ולהשאיר את הרווח הגדול רק בין מילים.",
+  slant: "להחזיק את הדף ישר מול הגוף, ולכתוב את כל האותיות באותה נטייה."
 };
 var GL = {
   grip: { tripod: "שלוש אצבעות (אחיזה בוגרת)", quadrupod: "ארבע אצבעות", fist: "אגרוף סביב העיפרון", thumb_wrap: "אגודל עוטף את העיפרון", index_over: "אצבע מורה מעל העיפרון", other: "אחיזה אחרת", unclear: "לא ברור" },
@@ -5790,15 +5815,18 @@ function wPageAI(blobs, srcSents) {
     'הדוח נועד למורה בחינוך המיוחד, שצריך תמונה מדויקת של הקשיים. דיוק חשוב יותר מעידוד: אל תחמיא, ואל תעגל לטובה.\n' +
     'קריאת הדף:\n' +
     '- קרא שורה אחרי שורה, מימין לשמאל, ובדוק כל אות לפי הצורה שלה בדף, ולא לפי מה שהמילה אמורה להיות. בני אדם ומודלים נוטים "לתקן בראש" מילה מוכרת. אל תעשה זאת.\n' +
-    '- בכתב יד (אותיות כתב) יש אותיות שקל לבלבל ביניהן, ותלמידים מתבלבלים בהן: ג/ז, ו/ן/ז, ב/כ, ה/ח/ת, ס/ם, ד/ר, י/ו, ע/צ, ט/מ, ק/ה, ל/ך. אם האות בדף נראית כמו ז, כתוב ז גם אם במילה הנכונה יש ג.\n' +
+    '- קודם קבע באיזה סוג אותיות התלמיד כותב: אותיות כתב (כתב יד עברי רגיל), אותיות דפוס (כמו בספר), או ערבוב של שניהם. אחר כך קרא כל אות לפי הצורות של אותו סוג.\n' +
+    '- באותיות כתב קל לבלבל בין: ג/ז, ו/ן/ז, ב/כ, ה/ח/ת, ס/ם, ד/ר, י/ו, ע/צ, ט/מ, ק/ה, ל/ך. באותיות דפוס קל לבלבל בין: ב/כ, ד/ר, ה/ח/ת, ו/ז/ן, ס/ם, ג/נ, ע/צ, י/ו. אם האות בדף נראית כמו ז, כתוב ז גם אם במילה הנכונה יש ג.\n' +
     '- אם אות או מילה לא ברורות, כתוב [?] במקומן והמשך. גם אם רק חלק מהמילים קריאות, החזר את מה שאפשר.\n' +
     'משימות:\n' +
     '1. words: כל המילים בדף לפי הסדר. לכל מילה: w = האותיות בדיוק כפי שנכתבו (כולל שגיאות, אותיות הפוכות או מבולבלות, ופיסוק צמוד), i = המילה שהתלמיד התכוון לכתוב, בכתיב נכון. כתיב חסר וכתיב מלא שניהם תקינים: אם התלמיד כתב בכתיב חסר תקין, i זהה ל־w.\n' +
-    '2. rd: כמה קל לקרוא את כתב היד: easy (קל לקרוא, כל האותיות ברורות), effort (אפשר לקרוא, אבל חלק מהאותיות צריך לנחש מההקשר), hard (קשה לקריאה, הרבה אותיות לא ברורות).\n' +
-    '3. הערך כל כלל כתיבה ביד, בקפדנות. lvl: ok רק אם הכלל נשמר כמעט בכל הדף, work (לחיזוק) אם יש בעיה שחוזרת או בולטת, unclear אם אי אפשר לדעת מהתמונה. note: עד 12 מילים בעברית, עניני, עם דוגמה כשיש. הכללים: letters (צורת האותיות: ok רק אם כל אות ברורה ולא מתבלבלת עם אות אחרת; אותיות שדומות לאות אחרת או שצריך לנחש = work), size (גודל אחיד), spacing (רווחים בין מילים), line (כתיבה על השורה), start (התחלה מימין וכיוון כתיבה), tidy (סדר וניקיון, מחיקות), punct (פיסוק), margin (כתיבה בתוך השוליים).\n' +
-    '4. good: משפט אחד, אמיתי ומדויק, על דבר אחד שנעשה היטב.\n' +
+    '2. sc: סוג האותיות: cursive (אותיות כתב), print (אותיות דפוס) או mixed (ערבוב). mix: אם יש ערבוב, רשימה קצרה של האותיות שנכתבו בסוג האחר, למשל ["א בדפוס","ש בדפוס"]. אחרת רשימה ריקה.\n' +
+    '   rd: כמה קל לקרוא את כתב היד: easy (קל לקרוא, כל האותיות ברורות), effort (אפשר לקרוא, אבל חלק מהאותיות צריך לנחש מההקשר), hard (קשה לקריאה, הרבה אותיות לא ברורות).\n' +
+    '3. page: מבנה הדף: ruled (true אם יש בדף שורות מודפסות), margin (true אם יש קו שוליים), rows (כמה שורות כתובות).\n' +
+    '4. hw: הערך כל כלל כתיבה ביד, בקפדנות, לפי מה שרואים בדף (גבולות הדף, קו השוליים, הקווים והאותיות). lvl: ok רק אם הכלל נשמר כמעט בכל הדף, work (לחיזוק) אם יש בעיה שחוזרת או בולטת, unclear אם אי אפשר לדעת מהתמונה (למשל אין שורות בדף). note: עד 12 מילים בעברית, עניני, עם דוגמה ומיקום כשיש (למשל: בשורה 3). אותיות שדומות לאות אחרת או שצריך לנחש = letters:work. הכללים:\n' + Object.keys(HWL).map(function (k) { return '   ' + k + ': ' + HWD[k] + '.'; }).join('\n') + '\n' +
+    '5. good: משפט אחד, אמיתי ומדויק, על דבר אחד שנעשה היטב.\n' +
     'החזר legible:false רק אם אין בתמונה כתב יד בכלל, או שהיא מטושטשת עד שאי אפשר לקרוא אף מילה.\n' +
-    'החזר רק JSON בפורמט: {"legible":true,"words":[{"w":"...","i":"..."}],"rd":"effort","hw":{"letters":{"lvl":"work","note":""},"size":{"lvl":"ok","note":""},"spacing":{"lvl":"ok","note":""},"line":{"lvl":"ok","note":""},"start":{"lvl":"ok","note":""},"tidy":{"lvl":"ok","note":""},"punct":{"lvl":"ok","note":""},"margin":{"lvl":"ok","note":""}},"good":"..."}';
+    'החזר רק JSON בפורמט: {"legible":true,"words":[{"w":"...","i":"..."}],"sc":"cursive","mix":[],"rd":"effort","page":{"ruled":true,"margin":true,"rows":8},"hw":{' + Object.keys(HWL).map(function (k) { return '"' + k + '":{"lvl":"ok","note":""}'; }).join(",") + '},"good":"..."}';
   return SMP.json(prompt, { images: blobs, modelTier: "default", cache: false }).then(function (r) {
     if (!r || typeof r !== "object") throw { code: "bad" };
     var out = { legible: r.legible !== false, transcript: typeof r.transcript === "string" ? r.transcript.trim().slice(0, 4000) : "", errors: [], hw: {}, good: typeof r.good === "string" ? r.good.trim().slice(0, 160) : "", rd: /^(easy|effort|hard)$/.test(r.rd) ? r.rd : "" };
@@ -5825,9 +5853,20 @@ function wPageAI(blobs, srcSents) {
     /* a hand that is hard to read cannot have "letter shape: fine" */
     if (out.rd === "hard" && out.hw.letters && out.hw.letters.lvl === "ok") out.hw.letters.lvl = "work";
     out.hw._rd = out.rd;
+    out.hw._sc = /^(cursive|print|mixed)$/.test(r.sc) ? r.sc : "";
+    if (r.page && typeof r.page === "object") out.hw._pg = { ruled: r.page.ruled === true, margin: r.page.margin === true, rows: Math.max(0, Math.min(60, parseInt(r.page.rows, 10) || 0)) };
+    /* without printed lines, the rules about the line cannot be judged */
+    if (out.hw._pg && !out.hw._pg.ruled) ["base", "line", "height", "asc"].forEach(function (k) { if (out.hw[k] && out.hw[k].lvl !== "work") out.hw[k].lvl = "unclear"; });
+    out.hw._mix = Array.isArray(r.mix) ? r.mix.filter(function (x) { return typeof x === "string" && x.trim(); }).slice(0, 8).map(function (x) { return x.trim().slice(0, 30); }) : [];
     return out;
   });
 }
+var WSCN = { cursive: "אותיות כתב", print: "אותיות דפוס", mixed: "ערבוב של אותיות כתב ודפוס" };
+var WSCT = {
+  cursive: "התלמיד כותב באותיות כתב. הבדיקה קראה את האותיות לפי צורות הכתב, ובדקה בלבולים שאופייניים לכתב, כמו ג/ז, ע/צ ו־י/ו.",
+  print: "התלמיד כותב באותיות דפוס. הבדיקה בדקה בלבולים שאופייניים לדפוס, כמו ב/כ, ד/ר ו־ה/ח/ת. כדאי לשקול מעבר הדרגתי לאותיות כתב.",
+  mixed: "התלמיד מערבב אותיות כתב ואותיות דפוס. כדאי לבחור סוג אחד, בדרך כלל אותיות כתב, ולתרגל את האותיות שנכתבו בסוג השני."
+};
 var WRD = { easy: "קל לקרוא: האותיות ברורות.", effort: "אפשר לקרוא, אבל חלק מהאותיות צריך לנחש מההקשר.", hard: "קשה לקריאה: הרבה אותיות לא ברורות או מתבלבלות." };
 
 function wFormLines(r) { return r.nb ? (r.nb.photo ? [] : wNbLines(r)) : wTypingLines(r).concat(wCamLines(r)); }
@@ -5844,17 +5883,20 @@ function wNbLines(r) {
   if (n.notes && n.notes.length) L.push("הערות: " + n.notes.join("; ") + ".");
   return L;
 }
+/* handwriting score: share of the judged rules that were kept, and the level of each rule, for the reports */
+function wHwMap(r) { var m = {}; if (r.nb && r.nb.hw) Object.keys(HWL).forEach(function (k) { var x = r.nb.hw[k]; if (x && (x.lvl === "ok" || x.lvl === "work")) m[k] = x.lvl === "ok" ? 1 : 0; }); return m; }
+function wHwScore(r) { var m = wHwMap(r), ks = Object.keys(m); return ks.length ? Math.round(ks.reduce(function (a, k) { return a + m[k]; }, 0) / ks.length * 100) : null; }
 function wHwBad(r) { return r.nb && r.nb.hw ? Object.keys(HWL).filter(function (k) { return r.nb.hw[k] && r.nb.hw[k].lvl === "work"; }) : []; }
 function wHwHTML(r) {
   var hw = r.nb && r.nb.hw; if (!hw) return "";
-  return '<section class="card"><h2>כללי כתיבה ביד</h2>' + (hw._rd && WRD[hw._rd] ? '<p class="wrd wrd-' + hw._rd + '"><b>קריאות כתב היד:</b> ' + WRD[hw._rd] + '</p>' : '') + '<ul class="wrules">' + Object.keys(HWL).map(function (k) {
+  return '<section class="card"><h2>כללי כתיבה ביד</h2>' + (hw._sc && WSCN[hw._sc] ? '<p class="wrd wsc-' + hw._sc + '"><b>סוג האותיות: ' + WSCN[hw._sc] + '.</b> ' + WSCT[hw._sc] + (hw._mix && hw._mix.length ? ' <span class="small">נכתבו בסוג השני: ' + hw._mix.map(esc).join(", ") + '.</span>' : '') + '</p>' : '') + (hw._rd && WRD[hw._rd] ? '<p class="wrd wrd-' + hw._rd + '"><b>קריאות כתב היד:</b> ' + WRD[hw._rd] + '</p>' : '') + (wHwScore(r) !== null ? '<p class="wrd wsc-print"><b>שמירה על כללי הכתיבה ביד: ' + wHwScore(r) + '%</b> <span class="small">(' + Object.keys(wHwMap(r)).filter(function (k) { return wHwMap(r)[k]; }).length + ' מתוך ' + Object.keys(wHwMap(r)).length + ' כללים שנבדקו' + (hw._pg ? '. הדף: ' + (hw._pg.ruled ? 'עם שורות' : 'בלי שורות') + (hw._pg.margin ? ' וקו שוליים' : '') + (hw._pg.rows ? ', ' + hw._pg.rows + ' שורות כתובות' : '') : '') + ')</span></p>' : '') + '<ul class="wrules">' + Object.keys(HWL).map(function (k) {
     var x = hw[k] || { lvl: "unclear", note: "" };
     return '<li class="' + (x.lvl === "ok" ? "good" : (x.lvl === "work" ? "bad" : "unk")) + '"><span class="wmk" aria-hidden="true">' + (x.lvl === "ok" ? "✓" : (x.lvl === "work" ? "!" : "?")) + '</span><span><b>' + HWL[k] + '</b>' + (x.lvl === "work" ? '<br><span class="small">' + esc(HWTIP[k]) + '</span>' : "") + (x.note ? '<br><span class="small">' + esc(x.note) + '</span>' : (x.lvl === "unclear" ? '<br><span class="small">לא ניתן היה לקבוע מהתמונה.</span>' : "")) + '</span></li>';
   }).join("") + '</ul><p class="small">הערכת כתב היד נעשית מתמונה, ולכן היא משוערת. תמונה ברורה ומאור טוב משפרות אותה.</p></section>';
 }
 function wHwItems(r) {
   var hw = r.nb && r.nb.hw; if (!hw) return [];
-  return (hw._rd && WRD[hw._rd] ? ["קריאות כתב היד: " + WRD[hw._rd]] : []).concat(Object.keys(HWL).map(function (k) { var x = hw[k] || { lvl: "unclear", note: "" }; return (x.lvl === "ok" ? "נשמר: " : (x.lvl === "work" ? "לחיזוק: " : "לא נקבע: ")) + HWL[k] + (x.note ? " (" + x.note + ")" : ""); }));
+  return (hw._sc && WSCN[hw._sc] ? ["סוג האותיות: " + WSCN[hw._sc] + (hw._mix && hw._mix.length ? " (נכתבו בסוג השני: " + hw._mix.join(", ") + ")" : "")] : []).concat(hw._rd && WRD[hw._rd] ? ["קריאות כתב היד: " + WRD[hw._rd]] : []).concat(Object.keys(HWL).map(function (k) { var x = hw[k] || { lvl: "unclear", note: "" }; return (x.lvl === "ok" ? "נשמר: " : (x.lvl === "work" ? "לחיזוק: " : "לא נקבע: ")) + HWL[k] + (x.note ? " (" + x.note + ")" : ""); }));
 }
 
 function wNbFinish() {
@@ -5899,7 +5941,7 @@ function wNbFinish() {
         t: res.t, sid: res.sid, ti: res.title, m: res.mode, nb: WN.board ? 2 : 1, n: res.srcN, w: res.typN, ms: res.ms,
         acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
         rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
-        hw: wHwBad(res), rd: res.nb && res.nb.hw && res.nb.hw._rd || "", gp: res.nb.top && res.nb.top.grip ? res.nb.top.grip : "", kpm: null, fix: 0, ps: 0,
+        hw: wHwBad(res), rd: res.nb && res.nb.hw && res.nb.hw._rd || "", sc: res.nb && res.nb.hw && res.nb.hw._sc || "", hl: wHwMap(res), hq: wHwScore(res), gp: res.nb.top && res.nb.top.grip ? res.nb.top.grip : "", kpm: null, fix: 0, ps: 0,
         cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; })
       });
       if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
@@ -9851,6 +9893,7 @@ var GMET = {
   acc: { n: "דיוק בקריאה בקול", u: "%", short: "דיוק בקריאה" },
   comp: { n: "הבנת הנקרא בניסיון ראשון", u: "%", short: "הבנת הנקרא" },
   spell: { n: "דיוק בכתיב", u: "%", short: "דיוק בכתיב" },
+  hand: { n: "שמירה על כללי הכתיבה ביד (מדף שצולם)", u: "%", short: "כללי כתיבה ביד" },
   errs: { n: "מילים שנכבשו במחברת הטעויות", u: "מילים", short: "מילים שנכבשו" },
   manual: { n: "מדידה ידנית (המורה מזין)", u: "", short: "מדידה" }
 };
@@ -9864,6 +9907,7 @@ function goalPoints(p, g) {
     Object.keys(by).forEach(function (k) { var x = by[k]; if (x.n >= 2) out.push({ t: x.t, v: Math.round(x.ok / x.n * 100) }); });
   }
   else if (m === "spell") (p.writes || []).forEach(function (w) { if (typeof w.acc === "number") out.push({ t: w.t, v: Math.round(w.acc) }); });
+  else if (m === "hand") (p.writes || []).forEach(function (w) { if (typeof w.hq === "number") out.push({ t: w.t, v: w.hq }); });
   else if (m === "errs") { var ms = []; Object.keys(p.errs || {}).forEach(function (w) { if (p.errs[w].m) ms.push(p.errs[w].m); }); ms.sort(); ms.forEach(function (t, i) { out.push({ t: t, v: i + 1 }); }); }
   else if (m === "manual") out = (g.pts || []).slice();
   else if (m.indexOf("g:") === 0) { var d = m.slice(2); (p.games || []).forEach(function (x) { if (GAMES[x.g] && GAMES[x.g].dom === d) out.push({ t: x.t, v: x.sc }); }); }
@@ -13706,8 +13750,8 @@ window.TDX.push({ id: "lmt", n: "🗺️ מפת למידה", at: 2, show: functi
    pace: the latest reading assessment (60 days), else recordings / highlighting / estimate (30 days).
    accuracy: the latest reading assessment, else recordings (30 days). comprehension: first try, last 5 stories.
    spelling: the latest checked writing. "since the start of the year" compares with the first measurements from 1 Elul (1.9). ===== */
-var MNAME = { pace: "קצב קריאה", acc: "דיוק בקריאה", comp: "הבנת הנקרא", spell: "דיוק בכתיב" };
-var MUNIT = { pace: "מילים בדקה", acc: "%", comp: "%", spell: "%" };
+var MNAME = { pace: "קצב קריאה", acc: "דיוק בקריאה", comp: "הבנת הנקרא", spell: "דיוק בכתיב", hand: "כללי כתיבה ביד" };
+var MUNIT = { pace: "מילים בדקה", acc: "%", comp: "%", spell: "%", hand: "%" };
 function cdYear(t) { var d = new Date(t || Date.now()), y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; return new Date(y, 8, 1).getTime(); }
 function cdPct(a) { return a > 1 ? Math.round(a) : Math.round(a * 100); }
 function cdProbes(p) { return (p.aloud || []).filter(function (x) { return x.pr && x.wpm && x.n >= 10; }).sort(function (a, b) { return a.t - b.t; }); }
@@ -13735,13 +13779,20 @@ function cdSpellAt(p, from, to, first) {
   if (!w.length) return null; var l = first ? w[0] : w[w.length - 1];
   return { v: Math.round(l.acc), src: "כתיבה שנבדקה, " + fmtD(l.t), t: l.t };
 }
+/* handwriting rules kept, from photographed pages: the average of the last three checks */
+function cdHandAt(p, from, to, first) {
+  var w = (p.writes || []).filter(function (x) { return x.t >= from && x.t < to && typeof x.hq === "number"; });
+  if (!w.length) return null; var g = first ? w.slice(0, 3) : w.slice(-3), l = g[g.length - 1];
+  return { v: Math.round(avg(g.map(function (x) { return x.hq; }))), src: "דפים שצולמו (" + g.length + "), עד " + fmtD(l.t), t: l.t };
+}
 function cdMetrics(p) {
   var now = Date.now(), y0 = cdYear(now), bEnd = y0 + 45 * PD;
   var M = {
     pace: { cur: cdPaceAt(p, now - 60 * PD, now + 1), base: now - y0 > 60 * PD ? cdPaceAt(p, y0, bEnd) : null },
     acc: { cur: cdAccAt(p, now - 60 * PD, now + 1), base: now - y0 > 60 * PD ? cdAccAt(p, y0, bEnd) : null },
     comp: { cur: cdCompAt(p, now - 120 * PD, now + 1), base: cdCompAt(p, y0, now + 1, true) },
-    spell: { cur: cdSpellAt(p, now - 120 * PD, now + 1), base: cdSpellAt(p, y0, now + 1, true) }
+    spell: { cur: cdSpellAt(p, now - 120 * PD, now + 1), base: cdSpellAt(p, y0, now + 1, true) },
+    hand: { cur: cdHandAt(p, now - 120 * PD, now + 1), base: cdHandAt(p, y0, now + 1, true) }
   };
   Object.keys(M).forEach(function (k) { var m = M[k]; m.d = m.cur && m.base && m.base.t < m.cur.t ? m.cur.v - m.base.v : null; });
   return M;
@@ -13758,6 +13809,7 @@ function cdFocus(p, M) {
   if (low) return "מטרה שמתחת לקו: " + (GMET[low.g.m] ? GMET[low.g.m].short : "") + " (" + low.s.last + " מתוך " + low.g.target + ").";
   var c = [];
   if (M.spell.cur && M.spell.cur.v < 85) c.push({ k: "spell", v: M.spell.cur.v, t: "דיוק בכתיב (" + M.spell.cur.v + "%)" });
+  if (M.hand && M.hand.cur && M.hand.cur.v < 60) c.push({ k: "hand", v: M.hand.cur.v, t: "כללי כתיבה ביד (" + M.hand.cur.v + "%)" });
   if (M.comp.cur && M.comp.cur.v < 70) { var weak = tsPlanes(p).filter(function (r) { return r.cnt >= 3 && r.pc !== null; }).sort(function (a, b) { return a.pc - b.pc; })[0]; c.push({ k: "comp", v: M.comp.cur.v, t: "הבנת הנקרא" + (weak ? ", בעיקר " + weak.n : "") + " (" + M.comp.cur.v + "%)" }); }
   if (M.acc.cur && M.acc.cur.v < 90) c.push({ k: "acc", v: M.acc.cur.v, t: "דיוק בקריאה (" + M.acc.cur.v + "%)" });
   if (M.pace.base && M.pace.d !== null && M.pace.d < -3) c.push({ k: "pace", v: 0, t: "קצב הקריאה ירד מאז תחילת השנה" });
@@ -13768,9 +13820,9 @@ function cdFocus(p, M) {
 var CD = { tab: "sum" };
 function cdOpen(id) { if (!P[id]) return; curId = id; SEC = secOf(P[id]); try { applySettings(); } catch (e) {} CD.tab = "sum"; go("card"); }
 function cdTiles(M) {
-  return '<div class="cdtiles">' + ["pace", "acc", "comp", "spell"].map(function (k) {
+  return '<div class="cdtiles">' + ["pace", "acc", "comp", "spell"].concat(M.hand && M.hand.cur ? ["hand"] : []).map(function (k) {
     var m = M[k], v = m.cur ? m.cur.v + (k === "pace" ? "" : "%") : "—";
-    return '<div class="cdtile' + (k === "spell" && m.cur && m.cur.v < 85 || (m.d !== null && m.d < -2) ? " warn" : "") + '"><span class="cdlab">' + MNAME[k] + '</span><b>' + v + (k === "pace" && m.cur ? ' <small>מילים בדקה</small>' : '') + '</b>' + (m.cur ? cdTrend(m.d, k) : '<span class="cdtr">אין עדיין נתון</span>') + '<span class="cdsrc">' + (m.cur ? "מקור: " + esc(m.cur.src) : "") + '</span></div>';
+    return '<div class="cdtile' + (k === "spell" && m.cur && m.cur.v < 85 || k === "hand" && m.cur && m.cur.v < 60 || (m.d !== null && m.d < -2) ? " warn" : "") + '"><span class="cdlab">' + MNAME[k] + '</span><b>' + v + (k === "pace" && m.cur ? ' <small>מילים בדקה</small>' : '') + '</b>' + (m.cur ? cdTrend(m.d, k) : '<span class="cdtr">אין עדיין נתון</span>') + '<span class="cdsrc">' + (m.cur ? "מקור: " + esc(m.cur.src) : "") + '</span></div>';
   }).join("") + '</div>';
 }
 function cdTopics(p) {
@@ -16417,8 +16469,8 @@ function wEmapHTML(r) {
   var g = {}; r.errs.forEach(function (e) { var k = wEtype(e.r, e.w); (g[k] = g[k] || []).push(e); });
   var ks = Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; }), mx = g[ks[0]].length;
   return '<section class="card"><h2>מפת השגיאות</h2><p class="small">כל שגיאת כתיב מסווגת לפי הסוג שלה, כדי לדעת מה לתרגל קודם.</p><ul class="wemap">' + ks.map(function (k) {
-    var L = WET[k];
-    return '<li><div class="wemh"><b>' + L.n + '</b><span class="small">' + L.d + '</span><span class="wemn">' + g[k].length + '</span></div><div class="wembar" aria-hidden="true"><i style="width:' + Math.max(8, Math.round(g[k].length / mx * 100)) + '%"></i></div>' +
+    var L = WET[k], sc = r.nb && r.nb.hw && r.nb.hw._sc, d = k === "shape" && sc === "cursive" ? "באותיות כתב: ג/ז, ע/צ, י/ו, ב/כ, ה/ח, ס/ם" : (k === "shape" && sc === "print" ? "באותיות דפוס: ב/כ, ד/ר, ה/ח/ת, ו/ז/ן, ס/ם, ג/נ" : L.d);
+    return '<li><div class="wemh"><b>' + L.n + '</b><span class="small">' + d + '</span><span class="wemn">' + g[k].length + '</span></div><div class="wembar" aria-hidden="true"><i style="width:' + Math.max(8, Math.round(g[k].length / mx * 100)) + '%"></i></div>' +
       '<p class="small">' + g[k].slice(0, 4).map(function (e) { return '<span class="wemx">' + esc(e.w) + ' ← <b>' + esc(e.r) + '</b></span>'; }).join(" ") + '</p><p class="small wemtip">' + esc(L.tip) + '</p></li>';
   }).join("") + '</ul></section>';
 }
@@ -16509,7 +16561,7 @@ function wphCheck() {
     p.writes.push({ t: res.t, sid: res.sid, ti: res.title, m: res.mode, nb: 3, hand: 1, hk: kind === "free" ? "free" : "text", bk: WPH.bk.trim().slice(0, 60), pg: WPH.pg.trim().slice(0, 12), n: res.srcN, w: res.typN, ms: 0,
       acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
       rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
-      hw: wHwBad(res), rd: res.nb && res.nb.hw && res.nb.hw._rd || "", gp: "", kpm: null, fix: 0, ps: 0, cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; }) });
+      hw: wHwBad(res), rd: res.nb && res.nb.hw && res.nb.hw._rd || "", sc: res.nb && res.nb.hw && res.nb.hw._sc || "", hl: wHwMap(res), hq: wHwScore(res), gp: "", kpm: null, fix: 0, ps: 0, cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; }) });
     if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
     persist(curId);
     WPH.pages.forEach(function (x) { try { URL.revokeObjectURL(x.u); } catch (e) {} });
@@ -16901,19 +16953,33 @@ function renderWStats() {
 }
 
 /* progress report: writing section */
+/* handwriting rules over a period: how often each rule was kept, from the photographed pages */
+function wHlStatsHTML(list) {
+  var c = {}, n = 0;
+  list.forEach(function (x) { if (!x.hl) return; n++; Object.keys(x.hl).forEach(function (k) { c[k] = c[k] || { ok: 0, n: 0 }; c[k].n++; c[k].ok += x.hl[k] ? 1 : 0; }); });
+  var ks = Object.keys(HWL).filter(function (k) { return c[k]; });
+  if (!ks.length) return "";
+  return '<section class="card"><h2>כללי כתיבה ביד לאורך התקופה</h2><p class="small">מתוך ' + n + ' דפים שנבדקו מתמונה. האחוז הוא כמה פעמים הכלל נשמר.</p><ul class="wemap">' + ks.map(function (k) {
+    var pc = Math.round(c[k].ok / c[k].n * 100);
+    return '<li><div class="wemh"><b>' + HWL[k] + '</b><span class="small">' + c[k].ok + ' מתוך ' + c[k].n + '</span><span class="wemn" style="color:' + (pc >= 70 ? "#1E7A4C" : (pc >= 40 ? "#9a6a00" : "#b3261e")) + '">' + pc + '%</span></div><div class="wembar" aria-hidden="true"><i style="width:' + Math.max(4, pc) + '%;background:' + (pc >= 70 ? "#2fbf71" : (pc >= 40 ? "#f0b429" : "#e5484d")) + '"></i></div>' + (pc < 70 && HWTIP[k] ? '<p class="small wemtip">' + esc(HWTIP[k]) + '</p>' : '') + '</li>';
+  }).join("") + '</ul></section>';
+}
 function wStatsHTML(p, rng) {
   var list = (p.writes || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to; });
   if (!list.length) return '<section class="card"><h2>התקדמות בכתיבה</h2><p class="small">לא נכתבו קטעים בתקופה הזאת.</p><div class="nav-row"><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button></div></section>';
   var accs = list.filter(function (x) { return x.acc !== null; }).map(function (x) { return x.acc; }), kp = list.filter(function (x) { return x.kpm; }).map(function (x) { return x.kpm; });
+  var hqs = list.filter(function (x) { return typeof x.hq === "number"; }).map(function (x) { return x.hq; });
   var okAvg = avg(list.filter(function (x) { return x.rn > 0; }).map(function (x) { return (x.rn - x.rl.length) / Math.max(1, x.rn); }));
   var h = '<section class="card"><h2>התקדמות בכתיבה</h2><div class="tiles">' +
     '<div class="tile"><span class="lab">תרגילים</span><b>' + list.length + '</b><span class="sub">בתקופה</span></div>' +
     '<div class="tile"><span class="lab">דיוק בכתיב</span><b>' + (accs.length ? Math.round(avg(accs)) + "%" : "—") + '</b><span class="sub">העתקה והכתבה</span></div>' +
     '<div class="tile"><span class="lab">כללי כתיבה</span><b>' + pct(okAvg) + '</b><span class="sub">נשמרו בממוצע</span></div>' +
+    (hqs.length ? '<div class="tile"><span class="lab">כתב יד</span><b>' + Math.round(avg(hqs)) + '%</b><span class="sub">כללי כתיבה ביד נשמרו</span></div>' : '') +
     '<div class="tile"><span class="lab">קצב הקלדה</span><b>' + (kp.length ? Math.round(avg(kp)) : "—") + '</b><span class="sub">תווים בדקה</span></div></div>' +
     '<div class="tbl"><table><thead><tr><th>תאריך</th><th>קטע</th><th>סוג</th><th>דיוק</th><th>מילים</th><th>כללים שנשמרו</th></tr></thead><tbody>' +
     list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : (x.nb === 3 ? " (צילום מחברת)" : " (במחברת)")) : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
     '</tbody></table></div><div class="nav-row"><button class="btn" id="wsc">' + IC.copy + 'העתקת דוח הכתיבה</button><button class="btn" id="wsh">' + IC.save + 'שמירת דוח הכתיבה</button><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button><span class="small" id="copied" role="status"></span></div></section>';
+  h += wHlStatsHTML(list);
   return h;
 }
 function wPeriodRows(list) { return list.slice().reverse().map(function (x) { return new Date(x.t).toLocaleDateString("he-IL") + " · " + (x.ti || "") + " · " + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : (x.nb === 3 ? " (צילום מחברת)" : " (במחברת)")) : "") + " · דיוק " + (x.acc !== null ? x.acc + "%" : "—") + " · " + x.w + " מילים · כללים שנשמרו " + (x.rn - x.rl.length) + "/" + x.rn; }); }
