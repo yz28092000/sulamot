@@ -3011,6 +3011,16 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 .wemx { display: inline-block; background: #FFF4F2; border-radius: 8px; padding: 1px 8px; margin: 2px 0; }
 .wemtip { color: #1E7A4C; margin: 4px 0 0; }
 /* WPHCSS-END */
+/* WCAMSWCSS-BEGIN */
+.wcsw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 10px; }
+.wcswb { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 4px; font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
+.wcswb:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; border-radius: 10px; }
+.wcswt { position: relative; width: 52px; height: 30px; border-radius: 15px; background: #C9D3E6; transition: background .2s; flex: none; }
+.wcswk { position: absolute; top: 3px; inset-inline-start: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: inset-inline-start .2s; }
+.wcswb[aria-checked="true"] .wcswt { background: #1E7A4C; }
+.wcswb[aria-checked="true"] .wcswk { inset-inline-start: 25px; }
+@media (prefers-reduced-motion: reduce) { .wcswt, .wcswk { transition: none; } }
+/* WCAMSWCSS-END */
 /* SCCSS: self-correction in the reading map */
 .wd.sc { box-shadow: inset 0 0 0 2px #16a34a; }
 .scm { color: #15803d; font-weight: 800; margin-inline-start: 2px; font-size: .7em; }
@@ -5647,7 +5657,19 @@ var GL = {
 };
 var GN = { grip: "אחיזת עיפרון", hand: "יד כותבת", wrist: "שורש כף היד", posture: "ישיבה", distance: "מרחק", head: "ראש", paper: "מצב הדף" };
 
+/* WCAMSW: the camera in notebook writing is off unless the switch is turned on (remembered on this device) */
+try { W.camUse = localStorage.getItem("slm_wcam") === "1"; } catch (e) { W.camUse = false; }
+function wCamSwHTML() {
+  return '<div class="wcsw"><button class="wcswb" id="wcamsw" role="switch" aria-checked="' + !!W.camUse + '"><span class="wcswt" aria-hidden="true"><span class="wcswk"></span></span><b>מצלמה בזמן הכתיבה</b></button><span class="small">' + (W.camUse ? "פועלת: בודקת אחיזת עיפרון, ישיבה ותנועה." : "כבויה: המצלמה לא נפתחת. בסוף מצלמים או מעלים תמונה של הדף.") + '</span></div>';
+}
 function wNbCard(camOk, aiOk) {
+  if (W.camUse) return wNbCard0(camOk, aiOk).replace("</h2>", "</h2>" + wCamSwHTML());
+  return '<section class="card"><h2>3. מצלמה</h2>' + wCamSwHTML() +
+    '<p class="small">כותבים במחברת כרגיל. בסיום מצלמים או מעלים תמונה של הדף, ומקבלים דוח על הכתיב, כתב היד וכללי הכתיבה. בלי מצלמה בזמן הכתיבה לא נבדקות אחיזת העיפרון והישיבה.</p>' +
+    '<label class="chk"><input type="checkbox" id="wconsent"' + (W.consent && aiOk ? " checked" : "") + (aiOk ? "" : " disabled") + '> מאשר לשלוח ל' + esc(AINAME) + ' תמונות של הדף, לבדיקה</label>' +
+    '<p class="small">' + (aiOk ? "התמונות לא נשמרות, ובדוח נשמר רק תיאור במילים." : "בדיקת תמונה לא זמינה כאן כרגע. אפשר לסיים בלחיצה על ׳סיימתי, המורה יבדוק׳.") + '</p></section>';
+}
+function wNbCard0(camOk, aiOk) {
   return '<section class="card"><h2>3. מצלמה לבדיקת הכתיבה במחברת</h2>' +
     '<p class="small">הכותב כותב במחברת, והמצלמה מסתכלת על היד והעיפרון. בסיום מצלמים את הדף, ורואים דוח על אחיזת העיפרון, הישיבה, כתב היד, הכתיב וכל כללי הכתיבה. הווידאו לא נשמר.</p>' +
     '<ul class="plain"><li>מציבים את המצלמה כך שרואים את היד, את העיפרון ואת הדף.</li><li>את הדף מצלמים בסוף, מקרוב ובאור טוב. אפשר גם להעלות תמונה שצולמה בנפרד.</li><li>מומלץ שמבוגר ידע שמפעילים את המצלמה.</li></ul>' +
@@ -5681,6 +5703,7 @@ function wNbAddPage(blob) {
 }
 function wNbBind() {
   wNbThumbs();
+  if (!W.cam && $("wnbshot")) $("wnbshot").hidden = true;
   $("wnbshot").addEventListener("click", function () {
     wCapVideo(1280, 0.85, function (b) { if (b) wNbAddPage(b); else wNote("המצלמה עדיין לא פועלת. אפשר להעלות תמונה במקום."); });
   });
@@ -5813,7 +5836,7 @@ function wNbFinish() {
     if (!canAI) res.nb.note = (!SMP || !WIMG ? "ניתוח התמונות לא זמין כאן, ולכן הדוח כולל רק " : "לא אושרה שליחת תמונות לניתוח, ולכן הדוח כולל רק ") + (WN.board ? "נתוני הלוח." : "זמן ותנועה.");
     else {
       if (WN.frames.length) jobs.push(wGripAI(wPick(WN.frames, Math.min(6, WLIM && WLIM.maxCount ? WLIM.maxCount : 6))).then(function (a) { var g = wGripLines(a); res.nb.gripLines = g.lines; res.nb.gripOk = g.gripOk; res.nb.top = g.top; res.nb.notes = a.notes; }, function (e) { res.nb.note = "ניתוח האחיזה והישיבה לא הצליח. " + smpErr(e); }));
-      else if (!WN.board) res.nb.note = "לא נאספו תמונות של מצב הכתיבה, כי המצלמה לא פעלה מספיק זמן.";
+      else if (!WN.board) res.nb.note = W.cam ? "לא נאספו תמונות של מצב הכתיבה, כי המצלמה לא פעלה מספיק זמן." : "המצלמה הייתה כבויה, ולכן לא נבדקו אחיזת העיפרון והישיבה.";
       if (WN.pages.length) jobs.push(wPageAI(WN.pages.map(function (x) { return x.b; }).slice(0, WLIM && WLIM.maxCount ? WLIM.maxCount : 3), srcS).then(function (pg) {
         res.nb.hw = pg.legible ? pg.hw : null; res.good = pg.good;
         if (!pg.legible || !pg.transcript) { res.nb.pageNote = "הדף לא היה קריא מספיק לבדיקה. כדאי לצלם שוב מקרוב ובאור טוב."; return; }
@@ -16482,7 +16505,7 @@ function renderWPick() {
     '<div class="wmodes" role="group" aria-label="סוג תרגיל">' + Object.keys(WM).map(function (k) { return '<button class="wmode" data-wm="' + k + '" aria-pressed="' + (W.mode === k) + '"><b>' + WM[k].n + '</b><span>' + WM[k].d + '</span></button>'; }).join("") + '</div>' +
     '<div class="row"><span>כמה משפטים</span>' + [[2, "2"], [4, "4"], [0, "כל הקטע"]].map(function (x) { return '<button class="chip" data-wk="' + x[0] + '" aria-pressed="' + ((W.k || 0) === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
     '<div class="row"><span>איפה כותבים</span><button class="chip" data-wwh="type" aria-pressed="' + (!W.nb && !W.board) + '">במחשב (הקלדה)</button><button class="chip" data-wwh="nb" aria-pressed="' + (!!W.nb) + '">במחברת (בדיקת כתב יד)</button><button class="chip" data-wwh="board" aria-pressed="' + (!!W.board) + '">בלוח כתיבה אלקטרוני</button></div>' +
-    (W.nb ? '<p class="small">בכתיבה במחברת המצלמה בודקת אחיזת עיפרון, ישיבה וכתב יד. המצלמה זמינה רק במצב הזה.</p>' : '') +
+    (W.nb ? '<p class="small">בכתיבה במחברת אפשר להפעיל מצלמה שבודקת אחיזת עיפרון וישיבה. ההפעלה במתג שבהמשך, והמצלמה כבויה עד שמפעילים אותה.</p>' : '') +
     (W.board ? '<p class="small">בכתיבה על לוח אלקטרוני קוראים את תנועת העט, ואם מאשרים, גם בודקים את כתב היד והכתיב מתמונה.</p>' : '') +
     (nB > 1 ? '<div class="field"><label for="wblk">איזה חלק</label><select id="wblk" class="wsel">' + Array.apply(null, Array(nB)).map(function (_, i) { var a = i * W.k + 1, b = Math.min(st.s.length, (i + 1) * W.k); return '<option value="' + i + '"' + (i === W.blk ? " selected" : "") + '>משפטים ' + a + ' עד ' + b + '</option>'; }).join("") + '</select></div>' : '') +
     '</section>' +
@@ -16497,7 +16520,8 @@ function renderWPick() {
   if ($("wblk")) $("wblk").addEventListener("change", function () { W.blk = parseInt($("wblk").value, 10) || 0; });
   each("[data-wwh]", function (b) { b.addEventListener("click", function () { var v = b.getAttribute("data-wwh"); W.nb = v === "nb"; W.board = v === "board"; keep(); }); });
   if ($("wcamask")) $("wcamask").addEventListener("click", function () { wCamAsk(function () { if (V.view === "wpick") keep(); }); });
-  if (W.nb && W.camSt === "unknown") wCamQuery(function () { if (V.view === "wpick" && W.camSt !== "unknown") keep(); });
+  if ($("wcamsw")) $("wcamsw").addEventListener("click", function () { W.camUse = !W.camUse; try { localStorage.setItem("slm_wcam", W.camUse ? "1" : "0"); } catch (e) {} keep(); var b = $("wcamsw"); if (b) b.focus(); });
+  if (W.nb && W.camUse && W.camSt === "unknown") wCamQuery(function () { if (V.view === "wpick" && W.camSt !== "unknown") keep(); });
   if ($("wconsent")) $("wconsent").addEventListener("change", function () { W.consent = $("wconsent").checked; });
   if ($("wrep")) $("wrep").addEventListener("click", function () { go("wstats"); });
   $("wgo").addEventListener("click", wStart);
@@ -16516,7 +16540,7 @@ function wSeg() {
 function wStart() {
   var seg = wSeg(); if (!seg.length) return;
   W.seg = seg; W.title = STORY[W.sid].title; W.si = 0; W.t0 = Date.now(); W.hid0 = T.hid; W.log = []; W.keys = 0; W.bs = 0; W.busy = false; W.res = null;
-  W.cam = !!W.nb; WN.frames = []; WN.pages = []; WN.busy = false; WN.board = null;
+  W.cam = !!W.nb && !!W.camUse; WN.frames = []; WN.pages = []; WN.busy = false; WN.board = null;
   go("wdo");
 }
 
@@ -17938,14 +17962,26 @@ document.addEventListener("click", function (e) {
         bar.innerHTML = '<span>המסך של <b>' + esc(P[curId].name) + '</b>, נפתח מלוח המורה</span><button class="btn sm" id="stupvout">חזרה ללוח המורה</button>';
         $("stupvout").addEventListener("click", stuScreenEnd);
       } else if (bar) bar.remove();
-      if (V.view === "tdash" && ROLE === "teacher" && !$("stugo")) {
-        var head = document.querySelector("#main .adm-head"); if (head) {
-          var w = document.createElement("div"); w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button>';
-          head.appendChild(w); $("stugo").addEventListener("click", stuPick);
-        }
-      }
+      stugoEnsure();
     } catch (e) {}
   };
+})();
+/* the "students' screen" button on the teacher dashboard. The dashboard is also redrawn directly (tabs, saves, data
+   arriving from the server), not only through render(), so the button is put back whenever the page content changes. */
+function stugoEnsure() {
+  if (V.view !== "tdash" || ROLE !== "teacher" || $("stugo")) return;
+  var m = $("main"); if (!m) return;
+  var head = m.querySelector(".adm-head"), w = document.createElement("div");
+  w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button>';
+  if (head) head.appendChild(w);
+  else { var cr = m.querySelector(".crumb"); if (!cr) return; cr.parentNode.insertBefore(w, cr.nextSibling); }
+  $("stugo").addEventListener("click", stuPick);
+}
+(function () {
+  if (typeof MutationObserver !== "function") return;
+  var busy = false, mo = new MutationObserver(function () { if (busy) return; busy = true; try { stugoEnsure(); } catch (e) {} busy = false; });
+  function on() { var m = document.getElementById("main"); if (m) mo.observe(m, { childList: true }); else setTimeout(on, 300); }
+  on();
 })();
 
 /* =====================================================================
