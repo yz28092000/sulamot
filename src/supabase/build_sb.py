@@ -274,6 +274,10 @@ seo = ('<title>סולמאות – לימוד קריאה וכתיבה בעברי�
   '<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">'
   '<meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="' + SITE + '">'
   '<meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב.">'
+  '<meta property="og:site_name" content="סולמאות"><meta property="og:image" content="' + SITE + 'share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="הלוגו של סולמאות">'
+  '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="' + SITE + 'share.png">'
+  '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"סולמאות","alternateName":"Sulamot","url":"' + SITE + '","inLanguage":"he"},'
+  '{"@type":"Organization","name":"סולמאות","url":"' + SITE + '","logo":"' + SITE + 'icons/icon-512.png","image":"' + SITE + 'share.png"}]}</script>'
   '<!-- GOOGLE_VERIFY -->')
 assert 0 < s.find('</style></head><body>') < s.find('<main')
 s = s.replace('</style></head><body>', '</style>' + seo + '</head><body>', 1)
