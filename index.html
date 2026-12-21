@@ -417,7 +417,7 @@ span.lfc { cursor: default; }
 @media (max-width: 700px) { .lftab tr:not(.lmstage) { display: grid; grid-template-columns: 3.5em repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 4px; } .lftab tr:not(.lmstage) td { padding: 2px; } .lftab tr:not(.lmstage) td:nth-child(n+2) { grid-column: auto; } .lftab tr:not(.lmstage) td:nth-child(n+7) { grid-column: 2 / -1; } .lftab td:nth-child(2), .lmtab td:nth-child(2) { min-width: 0 !important; } .lftab td[data-h]::before { content: attr(data-h); display: block; font-size: .68rem; color: var(--ink2, #666); margin-bottom: 2px; } .lftab td.lflet { grid-row: span 2; } .lfc { width: 100%; max-width: 44px; height: 40px; } .lfcnt, .lftrb { float: none; } }
 @media print { .lfprinttitle { display: block; font-size: 16pt; } .lmnext, .lmbar, .adm-head, .lftrb, header, footer, .site-foot { display: none !important; } .lfc { width: 30px; height: 30px; border: 1.5px solid #555; } .lfnote { border: 0; border-bottom: 1px solid #777; border-radius: 0; } .lflet > span:first-child { font-size: 1.8rem; } .lftab { font-size: 10pt; } .lmtab tr { break-inside: avoid; } }
 /* LFCSS-END */
-</style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
+</style><title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2B66C9"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="סולמאות"><script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script><meta name="description" content="סולמאות היא תוכנה לתרגול קריאה וכתיבה בעברית, שבנויה כמו סולם: סיפורים, הבנת הנקרא, שורשים, משחקים, סרטונים ודפי עבודה שמותאמים לרמה של כל לומד. מתאימה לחינוך המיוחד, למורים ולהורים."><meta name="keywords" content="סולמאות, לימוד קריאה, הבנת הנקרא, כתיבה, שורשים, דפי עבודה, חינוך מיוחד, הוראה מותאמת, עברית"><meta name="robots" content="index, follow"><link rel="canonical" href="https://yz28092000.github.io/sulamot/"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="סולמאות – לימוד קריאה וכתיבה בעברית"><meta property="og:url" content="https://yz28092000.github.io/sulamot/"><meta property="og:description" content="תוכנה לתרגול קריאה וכתיבה שבנויה כמו סולם: כל שלב קטן וברור, וכל הצלחה מעלה עוד שלב."><!-- GOOGLE_VERIFY --></head><body>
 <title>סולמאות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&family=Noto+Sans+Hebrew:wght@400;500;700&family=Alef:wght@400;700&family=Secular+One&family=Fredoka:wght@500;600;700&family=Varela+Round&family=Rubik:wght@400;500;600;700;800&display=swap">
@@ -2990,6 +2990,27 @@ body.stdrag, body.stdrag * { user-select: none !important; -webkit-user-select: 
 .psmm .mmf.pss { background: #fff7cc; border-color: #ffe36b; }
 .psmm .mmf.pss small { color: #7a5a00; font-weight: 700; }
 /* PSCSS-END */
+/* WPHCSS-BEGIN: notebook photo check and error map */
+.wphk { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 6px 0 12px; }
+.wphkb { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; padding: 12px 14px; border-radius: 14px; border: 2px solid #E0EAFB; background: #fff; color: #1d1d2b; font: inherit; cursor: pointer; min-height: 56px; }
+.wphkb.on { border-color: #2B66C9; background: #EEF4FF; box-shadow: 0 0 0 2px #2B66C9 inset; }
+.wphkb:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
+.wphrow { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 10px; }
+@media (max-width: 640px) { .wphrow { grid-template-columns: 1fr 1fr; } .wphrow .field:first-child { grid-column: 1 / -1; } }
+.wphth { position: relative; display: inline-block; margin: 4px; }
+.wphth img { width: 120px; height: 150px; object-fit: cover; border-radius: 10px; border: 2px solid #E0EAFB; display: block; }
+.wphth button { position: absolute; top: 4px; inset-inline-start: 4px; background: #fff; }
+.wphlink { border: 2px solid #2B66C9; }
+.wemap { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
+.wemap li { border: 2px solid #E0EAFB; border-radius: 14px; padding: 10px 14px; }
+.wemh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wemh .small { color: #5a6380; }
+.wemn { margin-inline-start: auto; font-weight: 800; font-size: 1.3rem; color: #b3261e; }
+.wembar { height: 10px; border-radius: 5px; background: #F1F4FA; margin: 6px 0; overflow: hidden; }
+.wembar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #E8833A, #b3261e); margin-inline-start: auto; }
+.wemx { display: inline-block; background: #FFF4F2; border-radius: 8px; padding: 1px 8px; margin: 2px 0; }
+.wemtip { color: #1E7A4C; margin: 4px 0 0; }
+/* WPHCSS-END */
 /* SCCSS: self-correction in the reading map */
 .wd.sc { box-shadow: inset 0 0 0 2px #16a34a; }
 .scm { color: #15803d; font-weight: 800; margin-inline-start: 2px; font-size: .7em; }
@@ -3827,7 +3848,7 @@ function renderHeader() {
   }
   var h = '<div class="brand"><span class="slm-badge">' + slmLogo("h") + '</span><span><span class="brand-sub">' + (SEC === "write" ? "סולם לכתיבה" : (SEC === "read" ? "סולם לקריאה" : "עולים שלב אחר שלב בקריאה ובכתיבה")) + '</span></span></div>';
   if (SEC) {
-    var inW = v === "wpick" || v === "wdo" || v === "wsum";
+    var inW = v === "wpick" || v === "wdo" || v === "wsum" || v === "wphoto";
     var inF = v === "films" || v === "studio" || v === "stedit" || (v === "gplay" && GM.id === "film"), inWS = v === "worksheets" || v === "wsdo";
     var inG = v === "games" || (v === "gplay" && GM.id !== "film");
     var inLib = v === "library" || v === "read" || v === "ask" || v === "sum" || v === "add" || v === "cm";
@@ -3974,7 +3995,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -4036,6 +4057,7 @@ function render(keepScroll) {
   else if (v === "cm") renderManage();
   else if (v === "wpick") renderWPick();
   else if (v === "wman") renderWMan();
+  else if (v === "wphoto") renderWPhoto();
   else if (v === "wdo") renderWDo();
   else if (v === "wsum") renderWSum();
   applySettings();
@@ -5390,6 +5412,8 @@ function wCharOps(a, b) {
 function wIsConf(a, b) { return WCONF.some(function (p) { return (a === p[0] && b === p[1]) || (a === p[1] && b === p[0]); }); }
 function wWhy(correct, typed) {
   var ops = wCharOps(wFin(correct), wFin(typed)), parts = [], conf = [];
+  if (String(correct).replace(/\s+/g, "") === String(typed).replace(/\s+/g, "") && correct !== typed) ops = [], parts.push(/\s/.test(correct) ? "צריך רווח בין המילים" : "המילה נכתבת מחוברת, בלי רווח");
+  else if (!ops.length && correct !== typed) parts.push("בסוף מילה כותבים אות סופית");
   ops.slice(0, 2).forEach(function (o) {
     if (o.t === "sub") parts.push("כתבת “" + o.b + "” במקום “" + o.a + "”");
     else if (o.t === "del") parts.push("חסרה האות “" + o.a + "”");
@@ -5600,7 +5624,7 @@ var WN = { frames: [], pages: [], ft: null, busy: false, board: null };
 var WLIM = null;
 var HWL = {
   letters: "צורת האותיות", size: "גודל אחיד של האותיות", spacing: "רווחים בין מילים", line: "כתיבה על השורה",
-  start: "התחלה מימין וכיוון כתיבה", tidy: "סדר וניקיון הדף", punct: "סימני פיסוק"
+  start: "התחלה מימין וכיוון כתיבה", tidy: "סדר וניקיון הדף", punct: "סימני פיסוק", margin: "כתיבה בתוך השוליים"
 };
 var HWTIP = {
   letters: "לכתוב לאט כל אות עם התחלה וסוף ברורים, ולהשוות לדוגמה.",
@@ -5609,7 +5633,8 @@ var HWTIP = {
   line: "לשים את האותיות על השורה ולא מעליה או מתחתיה.",
   start: "להתחיל כל שורה בצד ימין ולכתוב לכיוון שמאל.",
   tidy: "למחוק בעדינות ולכתוב מחדש במקום לצייר מעל.",
-  punct: "לשים נקודה בסוף משפט ופסיק היכן שהיה בקטע."
+  punct: "לשים נקודה בסוף משפט ופסיק היכן שהיה בקטע.",
+  margin: "להתחיל כל שורה אחרי קו השוליים, ולעצור לפני קצה הדף."
 };
 var GL = {
   grip: { tripod: "שלוש אצבעות (אחיזה בוגרת)", quadrupod: "ארבע אצבעות", fist: "אגרוף סביב העיפרון", thumb_wrap: "אגודל עוטף את העיפרון", index_over: "אצבע מורה מעל העיפרון", other: "אחיזה אחרת", unclear: "לא ברור" },
@@ -5726,10 +5751,10 @@ function wPageAI(blobs, srcSents) {
     'משימות:\n' +
     '1. תמלל בדיוק את מה שכתוב, כולל שגיאות כתיב, אותיות חסרות ופיסוק, בלי לתקן. אם מילה לא קריאה, כתוב [?].\n' +
     '2. errors: רשימת שגיאות כתיב בתמלול. wrong מופיע בתמלול בדיוק, right הוא הכתיב הנכון. כתיב חסר וכתיב מלא תקינים.\n' +
-    '3. הערך כל כלל כתיבה ביד. לכל כלל החזר lvl: ok (תקין), work (לחיזוק) או unclear (לא אפשר לדעת), ו־note של עד 12 מילים בעברית, ידידותי ועניני. הכללים: letters (צורת האותיות), size (גודל אחיד), spacing (רווחים בין מילים), line (כתיבה על השורה), start (התחלה מימין וכיוון כתיבה), tidy (סדר וניקיון, מחיקות), punct (פיסוק).\n' +
+    '3. הערך כל כלל כתיבה ביד. לכל כלל החזר lvl: ok (תקין), work (לחיזוק) או unclear (לא אפשר לדעת), ו־note של עד 12 מילים בעברית, ידידותי ועניני. הכללים: letters (צורת האותיות), size (גודל אחיד), spacing (רווחים בין מילים), line (כתיבה על השורה), start (התחלה מימין וכיוון כתיבה), tidy (סדר וניקיון, מחיקות), punct (פיסוק), margin (כתיבה בתוך השוליים, בלי לחרוג לשוליים או לקצה הדף).\n' +
     '4. good: משפט חיובי אחד על מה שנכתב היטב.\n' +
     'אם הדף לא קריא או שאין עליו כתב יד, החזר legible:false.\n' +
-    'החזר רק JSON בפורמט: {"legible":true,"transcript":"...","errors":[{"wrong":"...","right":"..."}],"hw":{"letters":{"lvl":"ok","note":""},"size":{"lvl":"ok","note":""},"spacing":{"lvl":"ok","note":""},"line":{"lvl":"ok","note":""},"start":{"lvl":"ok","note":""},"tidy":{"lvl":"ok","note":""},"punct":{"lvl":"ok","note":""}},"good":"..."}';
+    'החזר רק JSON בפורמט: {"legible":true,"transcript":"...","errors":[{"wrong":"...","right":"..."}],"hw":{"letters":{"lvl":"ok","note":""},"size":{"lvl":"ok","note":""},"spacing":{"lvl":"ok","note":""},"line":{"lvl":"ok","note":""},"start":{"lvl":"ok","note":""},"tidy":{"lvl":"ok","note":""},"punct":{"lvl":"ok","note":""},"margin":{"lvl":"ok","note":""}},"good":"..."}';
   return SMP.json(prompt, { images: blobs, modelTier: "default", cache: false }).then(function (r) {
     if (!r || typeof r !== "object") throw { code: "bad" };
     var out = { legible: r.legible !== false, transcript: typeof r.transcript === "string" ? r.transcript.trim().slice(0, 4000) : "", errors: [], hw: {}, good: typeof r.good === "string" ? r.good.trim().slice(0, 160) : "" };
@@ -5744,7 +5769,7 @@ function wPageAI(blobs, srcSents) {
   });
 }
 
-function wFormLines(r) { return r.nb ? wNbLines(r) : wTypingLines(r).concat(wCamLines(r)); }
+function wFormLines(r) { return r.nb ? (r.nb.photo ? [] : wNbLines(r)) : wTypingLines(r).concat(wCamLines(r)); }
 function wNbLines(r) {
   var L = ["זמן הבדיקה: " + fmt(r.ms) + "."], c = r.cam, n = r.nb;
   if (c && c.used) {
@@ -5814,7 +5839,7 @@ function wNbFinish() {
         acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
         rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
         hw: wHwBad(res), gp: res.nb.top && res.nb.top.grip ? res.nb.top.grip : "", kpm: null, fix: 0, ps: 0,
-        cf: res.conf, ec: res.errs.slice(0, 6).map(function (e) { return e.r; })
+        cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; })
       });
       if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
       persist(curId);
@@ -16287,6 +16312,152 @@ function renderWMan() {
   });
 }
 /* ===== WMAN-END ===== */
+/* ===== WPH-BEGIN: a photographed notebook page. Spelling errors with an error map by type, and every writing rule
+   (handwriting rules from the photo, text rules from the transcript). Uses the same page check as the live notebook mode. ===== */
+var WPH = { pages: [], kind: "free", src: "", sid: "", title: "", bk: "", pg: "", consent: false, busy: false, msg: "" };
+var WPHK = {
+  free: { n: "כתיבה חופשית", d: "חיבור, תשובה, סיפור או משפטים במילים שלך" },
+  copy: { n: "העתקה", d: "העתקה מספר, מהלוח או מדף" },
+  dict: { n: "הכתבה", d: "כתיבה לפי מה ששמעו" }
+};
+/* error map: the kind of every spelling error */
+var WET = {
+  sound: { n: "אותיות שנשמעות דומה", d: "ט/ת, כ/ק, א/ע, ח/כ, ס/ש, ב/ו", tip: "לחפש מילה מאותה משפחה (אותו שורש), ולזכור איך היא נכתבת." },
+  shape: { n: "אותיות שנראות דומה", d: "ב/כ, ד/ר, ו/ז, ה/ח, ס/ם, ג/נ", tip: "לתרגל את צורת האותיות, ולשים לב לפרט הקטן שמבדיל ביניהן." },
+  final: { n: "אותיות סופיות", d: "ך ם ן ף ץ בסוף מילה", tip: "בסוף מילה כותבים אות סופית, ובאמצע מילה אות רגילה." },
+  vowel: { n: "אמות קריאה", d: "ו, י או א חסרה או מיותרת", tip: "לומר את המילה לאט: צליל o או u נכתב לרוב עם ו, וצליל i עם י." },
+  miss: { n: "אות חסרה", d: "צליל שלא נכתב", tip: "לקרוא את המילה לאט אחרי הכתיבה, ולבדוק שכל צליל כתוב." },
+  extra: { n: "אות מיותרת", d: "נוספה אות שלא שומעים", tip: "לבדוק כל אות במילה מול הצלילים שלה." },
+  swap: { n: "היפוך סדר אותיות", d: "האותיות נכונות, אבל לא בסדר הנכון", tip: "לכתוב לאט, הברה אחרי הברה." },
+  space: { n: "חיבור או הפרדה של מילים", d: "תחיליות ו, ה, ב, ל, מ, ש ורווחים", tip: "תחיליות מתחברות למילה. בין שתי מילים משאירים רווח." },
+  other: { n: "שגיאות אחרות", d: "כמה שינויים במילה אחת", tip: "לתרגל את המילה בכתיבה חוזרת, ולהשוות לכתיב הנכון." }
+};
+var WSHAPE = [["ב", "כ"], ["ד", "ר"], ["ו", "ז"], ["ה", "ח"], ["ס", "מ"], ["ג", "נ"], ["ה", "ת"], ["ו", "נ"]];
+function wEtype(right, wrote) {
+  var r = String(right || "").trim(), w = String(wrote || "").trim();
+  if (!r || !w) return "other";
+  if (/\s/.test(r) !== /\s/.test(w) || r.replace(/\s+/g, "") === w.replace(/\s+/g, "")) return "space";
+  if (r !== w && wFin(r) === wFin(w)) return "final";
+  var a = wFin(r), b = wFin(w);
+  if (a.length === b.length && a.split("").sort().join("") === b.split("").sort().join("")) return "swap";
+  var ops = wCharOps(a, b);
+  if (!ops.length) return "other";
+  var subs = ops.filter(function (o) { return o.t === "sub"; }), dels = ops.filter(function (o) { return o.t === "del"; }), ins = ops.filter(function (o) { return o.t === "ins"; });
+  if (subs.some(function (o) { return wIsConf(o.a, o.b); })) return "sound";
+  if (subs.some(function (o) { return WSHAPE.some(function (p) { return (o.a === p[0] && o.b === p[1]) || (o.a === p[1] && o.b === p[0]); }); })) return "shape";
+  if (!subs.length && (dels.length + ins.length) <= 2 && dels.concat(ins).every(function (o) { return /[ויא]/.test(o.a || o.b); })) return "vowel";
+  if (!subs.length && !ins.length && dels.length) return "miss";
+  if (!subs.length && !dels.length && ins.length) return "extra";
+  return "other";
+}
+function wEtCount(errs) { var c = {}; (errs || []).forEach(function (e) { var k = wEtype(e.r, e.w); c[k] = (c[k] || 0) + 1; }); return c; }
+function wEmapHTML(r) {
+  if (!r.errs || !r.errs.length) return "";
+  var g = {}; r.errs.forEach(function (e) { var k = wEtype(e.r, e.w); (g[k] = g[k] || []).push(e); });
+  var ks = Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; }), mx = g[ks[0]].length;
+  return '<section class="card"><h2>מפת השגיאות</h2><p class="small">כל שגיאת כתיב מסווגת לפי הסוג שלה, כדי לדעת מה לתרגל קודם.</p><ul class="wemap">' + ks.map(function (k) {
+    var L = WET[k];
+    return '<li><div class="wemh"><b>' + L.n + '</b><span class="small">' + L.d + '</span><span class="wemn">' + g[k].length + '</span></div><div class="wembar" aria-hidden="true"><i style="width:' + Math.max(8, Math.round(g[k].length / mx * 100)) + '%"></i></div>' +
+      '<p class="small">' + g[k].slice(0, 4).map(function (e) { return '<span class="wemx">' + esc(e.w) + ' ← <b>' + esc(e.r) + '</b></span>'; }).join(" ") + '</p><p class="small wemtip">' + esc(L.tip) + '</p></li>';
+  }).join("") + '</ul></section>';
+}
+function wphShrink(file, cb) {
+  var u = URL.createObjectURL(file), im = new Image();
+  im.onload = function () {
+    var s = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    try { c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); c.toBlob(function (b) { URL.revokeObjectURL(u); cb(b || file); }, "image/jpeg", 0.85); } catch (e) { URL.revokeObjectURL(u); cb(file); }
+  };
+  im.onerror = function () { URL.revokeObjectURL(u); cb(null); };
+  im.src = u;
+}
+function wphSents(t) { return String(t || "").replace(/\s+/g, " ").replace(/([.!?:])\s+/g, "$1\n").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+function renderWPhoto() {
+  var p = cur(); if (!p) { go("home"); return; }
+  if (SMP && WIMG === null && typeof wCheckImages === "function") wCheckImages(function () { if (V.view === "wphoto") renderWPhoto(); });
+  var aiOk = !!(SMP && WIMG), books = typeof wmanBooks === "function" ? wmanBooks(p) : [], k = WPHK[WPH.kind] ? WPH.kind : "free";
+  var sts = ST.filter(function (s) { return !p.level || Math.abs((s.lvl || 1) - p.level) <= 1; }).slice(0, 80);
+  var h = '<div class="crumb"><button class="btn quiet sm" id="wphback">‹ חזרה לסולם הכתיבה</button></div>' +
+    '<section class="card wphcard"><span class="eyebrow">📷 בדיקת דף מהמחברת</span><h1 style="font-size:1.7rem">מצלמים דף, ומקבלים דוח</h1>' +
+    '<p>מצלמים דף שכבר נכתב במחברת. הבדיקה קוראת את כתב היד, מוצאת שגיאות כתיב וממפה אותן לפי סוג. היא בודקת גם את כללי הכתיבה: צורת האותיות, גודל, רווחים, כתיבה על השורה, שוליים, כיוון הכתיבה, סדר וניקיון ופיסוק.</p>' +
+    (aiOk ? "" : '<div class="tip" role="status">' + (SMP ? "בודקים אם בדיקת תמונה זמינה…" : "בדיקת תמונה אוטומטית לא זמינה כאן כרגע. אפשר למלא את התוצאות ידנית.") + (SMP ? "" : ' <button class="btn sm" id="wphman">הזנה ידנית</button>') + '</div>') +
+    (WPH.msg ? '<div class="tip" role="status">' + esc(WPH.msg) + '</div>' : '') + '</section>' +
+    '<section class="card"><h2>1. מה כתוב בדף?</h2><div class="wphk" role="radiogroup" aria-label="סוג הכתיבה">' + Object.keys(WPHK).map(function (x) {
+      return '<button class="wphkb' + (x === k ? " on" : "") + '" role="radio" aria-checked="' + (x === k) + '" data-wphk="' + x + '"><b>' + WPHK[x].n + '</b><span class="small">' + WPHK[x].d + '</span></button>';
+    }).join("") + '</div>' +
+    (k !== "free" ? '<label class="field"><span>מה היה צריך לכתוב? (לא חובה, אבל כך הבדיקה מדויקת יותר)</span><select id="wphst"><option value="">בוחרים סיפור מהספרייה…</option>' + sts.map(function (s) { return '<option value="' + s.id + '"' + (s.id === WPH.sid ? " selected" : "") + '>' + esc(s.title) + ' (רמה ' + s.lvl + ')</option>'; }).join("") + '</select></label>' +
+      '<label class="field"><span>או מקלידים או מדביקים את הטקסט</span><textarea id="wphsrc" rows="3" dir="rtl">' + esc(WPH.src) + '</textarea></label>' : '') +
+    '<div class="wphrow"><label class="field"><span>שם הכתיבה (לא חובה)</span><input id="wphti" type="text" dir="rtl" value="' + esc(WPH.title) + '" placeholder="למשל: חיבור על החופש"></label>' +
+    '<label class="field"><span>ספר או מחברת (לא חובה)</span><input id="wphbk" type="text" dir="rtl" list="wphbks" value="' + esc(WPH.bk) + '"><datalist id="wphbks">' + books.map(function (b) { return '<option value="' + esc(b.bk) + '">'; }).join("") + '</datalist></label>' +
+    '<label class="field"><span>עמוד</span><input id="wphpg" type="text" dir="rtl" value="' + esc(WPH.pg) + '" inputmode="numeric"></label></div></section>' +
+    '<section class="card"><h2>2. מצלמים את הדף</h2><p class="small">מצלמים מלמעלה, באור טוב, כשכל הדף בתמונה. אפשר עד 3 תמונות.</p>' +
+    '<div class="wthumbs" id="wphthumbs">' + WPH.pages.map(function (x, i) { return '<span class="wphth"><img src="' + x.u + '" alt="תמונה ' + (i + 1) + ' של הדף"><button class="btn sm quiet" data-wphdel="' + i + '" aria-label="הסרת תמונה ' + (i + 1) + '">✕</button></span>'; }).join("") + '</div>' +
+    '<div class="nav-row"><label class="btn" for="wphcam">📷 צילום במצלמה</label><input type="file" id="wphcam" accept="image/*" capture="environment" class="vh"><label class="btn" for="wphfile">העלאת תמונה</label><input type="file" id="wphfile" accept="image/jpeg,image/png,image/webp" multiple class="vh"></div>' +
+    '<p class="small" role="status">' + (WPH.pages.length ? "צולמו " + WPH.pages.length + " מתוך 3 תמונות." : "עוד לא צולם דף.") + '</p></section>' +
+    '<section class="card"><h2>3. בדיקה</h2><label class="chk"><input type="checkbox" id="wphok"' + (WPH.consent && aiOk ? " checked" : "") + (aiOk ? "" : " disabled") + '> מאשר לשלוח ל' + esc(AINAME) + ' את תמונות הדף לבדיקה</label>' +
+    '<p class="small">התמונות לא נשמרות. בדוח נשמרים רק הטקסט שנקרא מהדף והתוצאות.</p>' +
+    '<div class="nav-row"><button class="btn primary" id="wphgo"' + (WPH.busy ? " disabled" : "") + '>' + (WPH.busy ? "בודקים את הדף…" : "בדיקת הדף") + '</button></div><p class="small" id="wnote" role="status"></p></section>';
+  $("main").innerHTML = h;
+  function keep() { var e; if ((e = $("wphti"))) WPH.title = e.value; if ((e = $("wphbk"))) WPH.bk = e.value; if ((e = $("wphpg"))) WPH.pg = e.value; if ((e = $("wphsrc"))) WPH.src = e.value; if ((e = $("wphok"))) WPH.consent = e.checked; }
+  $("wphback").addEventListener("click", function () { keep(); go("wpick"); });
+  if ($("wphman")) $("wphman").addEventListener("click", function () { go("wman"); });
+  each("[data-wphk]", function (b) { b.addEventListener("click", function () { keep(); WPH.kind = b.getAttribute("data-wphk"); renderWPhoto(); }); });
+  if ($("wphst")) $("wphst").addEventListener("change", function () { keep(); var s = STORY[$("wphst").value]; WPH.sid = s ? s.id : ""; if (s) { WPH.src = s.s.join(" "); if (!WPH.title) WPH.title = s.title; } renderWPhoto(); });
+  each("[data-wphdel]", function (b) { b.addEventListener("click", function () { keep(); var i = +b.getAttribute("data-wphdel"), x = WPH.pages.splice(i, 1)[0]; try { URL.revokeObjectURL(x.u); } catch (e) {} renderWPhoto(); }); });
+  function add(files) {
+    keep(); var fs = Array.prototype.slice.call(files || []), left = 3 - WPH.pages.length;
+    if (!left) { WPH.msg = "אפשר עד 3 תמונות. אפשר להסיר תמונה ולצלם שוב."; renderWPhoto(); return; }
+    var todo = fs.filter(function (f) { return /^image\//.test(f.type) || !f.type; }).slice(0, left), n = todo.length;
+    if (!n) return;
+    WPH.msg = "";
+    todo.forEach(function (f) { wphShrink(f, function (b) { if (b) WPH.pages.push({ b: b, u: URL.createObjectURL(b) }); else WPH.msg = "אחת התמונות לא נפתחה. אפשר לנסות תמונה אחרת."; if (!--n && V.view === "wphoto") renderWPhoto(); }); });
+  }
+  $("wphcam").addEventListener("change", function () { add(this.files); this.value = ""; });
+  $("wphfile").addEventListener("change", function () { add(this.files); this.value = ""; });
+  $("wphgo").addEventListener("click", function () { keep(); wphCheck(); });
+}
+function wphCheck() {
+  if (WPH.busy) return;
+  if (!(SMP && WIMG)) { wNote("בדיקת תמונה לא זמינה כאן כרגע."); return; }
+  if (!WPH.pages.length) { wNote("קודם מצלמים את הדף."); return; }
+  if (!WPH.consent) { wNote("כדי לבדוק, מסמנים את האישור לשליחת התמונות."); return; }
+  var kind = WPHK[WPH.kind] ? WPH.kind : "free", seg = kind !== "free" ? wphSents(WPH.src) : [], mode = seg.length ? kind : "free";
+  var srcW = wWords(seg.join(" ")), title = WPH.title.trim() || (STORY[WPH.sid] ? STORY[WPH.sid].title : WPHK[kind].n + " במחברת");
+  WPH.busy = true; renderWPhoto(); wNote("בודקים את הדף. זה לוקח בדרך כלל עד חצי דקה…");
+  var res = { t: Date.now(), sid: WPH.sid || "photo", title: title, mode: mode, text: "", ms: 0, srcN: srcW.length, typN: 0, ops: null, sp: 0, va: 0, mi: 0, ex: 0, ok: 0, acc: null, errs: [], conf: {}, spAI: null, spNote: "", good: "", rules: [], typing: wTyping([], 0, 0), cam: null, aiLines: null, aiNotes: [], aiNote: "",
+    nb: { photo: 1, pages: WPH.pages.length, frames: 0, ai: true, hw: null, gripLines: null, gripOk: null, note: "", notes: [], top: {}, board: null, strokes: 0 } };
+  wPageAI(WPH.pages.map(function (x) { return x.b; }).slice(0, WLIM && WLIM.maxCount ? WLIM.maxCount : 3), seg.length ? seg : null).then(function (pg) {
+    res.nb.hw = pg.legible ? pg.hw : null; res.good = pg.good;
+    if (!pg.legible || !pg.transcript) { res.nb.pageNote = "הדף לא היה קריא מספיק לבדיקה. כדאי לצלם שוב מקרוב ובאור טוב."; return true; }
+    res.text = pg.transcript;
+    var words = wWords(pg.transcript); res.typN = words.length;
+    if (seg.length) {
+      res.ops = wAlign(srcW, words); res.ops.forEach(function (o) { res[o.t]++; });
+      res.acc = srcW.length ? (res.ok + res.va) / srcW.length : null;
+      res.ops.forEach(function (o) { if (o.t !== "sp") return; var y = wWhy(o.s, o.w); res.errs.push({ w: o.w, r: o.s, why: y.text }); y.conf.forEach(function (c) { res.conf[c] = (res.conf[c] || 0) + 1; }); });
+    } else {
+      res.spAI = pg.errors;
+      pg.errors.forEach(function (e) { var y = wWhy(e.r, e.w); e.why = y.text; res.errs.push({ w: e.w, r: e.r, why: y.text }); y.conf.forEach(function (c) { res.conf[c] = (res.conf[c] || 0) + 1; }); });
+    }
+    res.rules = wRules(pg.transcript, seg.length ? seg : null);
+    return true;
+  }, function (e) { WPH.busy = false; WPH.msg = "בדיקת הדף לא הצליחה. " + smpErr(e); if (V.view === "wphoto") renderWPhoto(); return false; }).then(function (ok) {
+    if (!ok) return;
+    var p = cur(); p.writes = p.writes || [];
+    taskHook("write");
+    p.writes.push({ t: res.t, sid: res.sid, ti: res.title, m: res.mode, nb: 3, hand: 1, hk: kind === "free" ? "free" : "text", bk: WPH.bk.trim().slice(0, 60), pg: WPH.pg.trim().slice(0, 12), n: res.srcN, w: res.typN, ms: 0,
+      acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
+      rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
+      hw: wHwBad(res), gp: "", kpm: null, fix: 0, ps: 0, cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; }) });
+    if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
+    persist(curId);
+    WPH.pages.forEach(function (x) { try { URL.revokeObjectURL(x.u); } catch (e) {} });
+    WPH.pages = []; WPH.busy = false; WPH.msg = ""; WPH.title = ""; WPH.pg = "";
+    W.res = res; W.title = res.title; W.mode = res.mode;
+    go("wsum");
+  });
+}
+/* ===== WPH-END ===== */
 function renderWPick() {
   var p = cur();
   if (!W.sid || !STORY[W.sid]) { var f = ST.filter(function (s) { return s.lvl === p.level; })[0] || ST[0]; W.sid = f.id; W.blk = 0; }
@@ -16298,6 +16469,7 @@ function renderWPick() {
   var list = V.wl === "mine" ? mine : ST.filter(function (s) { return V.wl === 0 || s.lvl === V.wl; });
   var h = h2HTML(p, true) +
     lmCardHTML(cur(), "w") + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' + '<section class="card simlink wizlink"><span class="simlic" aria-hidden="true">' + GART.wiz + '</span><div><h2>כותבים בשלבים</h2><p class="small">כותבים סיפור משלך: מתכננים פתיחה, אמצע וסוף, בוחרים יעד, כותבים, ובסוף בודקים. המורה מקבל ובודק.</p></div><button class="btn primary" data-wizgo="1">' + (cur() && cur().wiz && cur().wiz.st > 0 && cur().wiz.st < 5 ? "להמשיך לכתוב" : "להתחיל לכתוב") + '</button></section>' +
+    '<section class="card wmanlink wphlink"><div><h2>📷 בדיקת דף מהמחברת</h2><p class="small">מצלמים דף שכבר נכתב, ומקבלים מפת שגיאות ובדיקה של כל כללי הכתיבה.</p></div><button class="btn primary" id="wphgo0">צילום דף</button></section>' +
     '<section class="card wmanlink"><div><h2>כתבת בספר או במחברת?</h2><p class="small">אפשר למלא את התוצאות ידנית, בלי צילום. הן נשמרות בדוח הכתיבה ובנוכחות.</p></div><button class="btn" id="wmango">' + IC.plus + 'הזנה ידנית</button></section>' +
     '<section class="card"><h2>1. בוחרים קטע</h2><div class="row" role="group" aria-label="סינון קטעים">' +
     [[1, "דרגה 1"], [2, "דרגה 2"], [3, "דרגה 3"], [4, "דרגה 4"], [5, "דרגה 5"], [0, "הכול"]].map(function (x) { return '<button class="chip" data-wl="' + x[0] + '" aria-pressed="' + (V.wl === x[0]) + '">' + x[1] + '</button>'; }).join("") +
@@ -16330,6 +16502,7 @@ function renderWPick() {
   if ($("wrep")) $("wrep").addEventListener("click", function () { go("wstats"); });
   $("wgo").addEventListener("click", wStart);
   if ($("wmango")) $("wmango").addEventListener("click", function () { go("wman"); });
+  if ($("wphgo0")) $("wphgo0").addEventListener("click", function () { WPH.msg = ""; go("wphoto"); });
   if (SMP && WIMG === null) wCheckImages(function () { if (V.view === "wpick") keep(); });
 }
 function wCheckImages(cb) {
@@ -16459,7 +16632,7 @@ function wFinish() {
       t: res.t, sid: res.sid, ti: res.title, m: res.mode, n: res.srcN, w: res.typN, ms: res.ms,
       acc: res.acc === null ? null : Math.round(res.acc * 100), sp: res.errs.length, va: res.va, mi: res.mi, ex: res.ex,
       rl: res.rules.filter(function (r) { return r.n > 0; }).map(function (r) { return r.id; }), rn: res.rules.length,
-      kpm: res.typing.kpm, fix: res.typing.fix, ps: res.typing.pauses, cf: res.conf, ec: res.errs.slice(0, 6).map(function (e) { return e.r; })
+      kpm: res.typing.kpm, fix: res.typing.fix, ps: res.typing.pauses, cf: res.conf, et: wEtCount(res.errs), ec: res.errs.slice(0, 6).map(function (e) { return e.r; })
     });
     if (p.writes.length > 300) p.writes.splice(0, p.writes.length - 300);
     persist(curId);
@@ -16567,11 +16740,12 @@ function renderWSum() {
     h += '<section class="card"><h2>שגיאות כתיב לתרגול</h2><div class="tbl"><table><thead><tr><th>כתבת</th><th>נכון</th><th>מה קרה</th></tr></thead><tbody>' + r.errs.map(function (e) { return '<tr><td>' + esc(e.w) + '</td><td><b>' + esc(e.r) + '</b></td><td>' + esc(e.why) + '</td></tr>'; }).join("") + '</tbody></table></div>' +
       (Object.keys(r.conf).length ? '<p class="small">בלבולי אותיות נפוצים שנמצאו: ' + Object.keys(r.conf).map(function (k) { return esc(k) + ' (' + r.conf[k] + ')'; }).join(", ") + '.</p>' : '') + '</section>';
   }
+  h += wEmapHTML(r);
   if (r.rules.length) h += '<section class="card"><h2>כללי כתיבה</h2><ul class="wrules">' + r.rules.map(function (x) {
     return '<li class="' + (x.n ? "bad" : "good") + '"><span class="wmk" aria-hidden="true">' + (x.n ? "!" : "✓") + '</span><span><b>' + esc(x.label) + '</b>' + (x.n ? '<br><span class="small">' + esc(x.tip) + (x.ex.length ? ' · למשל: ' + x.ex.map(esc).join(" | ") : "") + '</span>' : '') + '</span></li>';
   }).join("") + '</ul></section>';
   if (r.nb) h += wHwHTML(r);
-  h += '<section class="card"><h2>' + (r.nb ? (r.nb.board ? "צורת הכתיבה על הלוח" : "צורת הכתיבה: אחיזה וישיבה") : "צורת הכתיבה") + '</h2><ul class="plain">' + wFormLines(r).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
+  if (!(r.nb && r.nb.photo)) h += '<section class="card"><h2>' + (r.nb ? (r.nb.board ? "צורת הכתיבה על הלוח" : "צורת הכתיבה: אחיזה וישיבה") : "צורת הכתיבה") + '</h2><ul class="plain">' + wFormLines(r).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
     (r.nb && r.nb.board ? '<p class="small">נתוני הלוח מתעדים את תנועת העט, ואינם אבחון.</p>' : r.nb ? '<p class="small">תיאור האחיזה והישיבה הוא הערכה גסה על סמך מעט תמונות, ואינו אבחון. לבדיקה מקצועית של אחיזת עיפרון כדאי לפנות למרפאה בעיסוק.</p>' : '') + '</section>';
   h += '<section class="card"><h2>מה כדאי לתרגל</h2><ul class="plain">' + wAdvice(r).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
     '<div class="nav-row"><button class="btn primary" id="wagain">' + IC.plus + 'תרגיל נוסף</button><button class="btn" id="wtorep">לדוח הכתיבה המלא</button><button class="btn" id="wcopy">' + IC.copy + 'העתקת הדוח כטקסט</button><button class="btn" id="wsave">' + IC.save + 'שמירת הדוח כקובץ</button><span class="small" id="wcopied" role="status"></span></div><div id="wfb"></div>' +
@@ -16643,6 +16817,9 @@ function renderWStats() {
     var rk = Object.keys(rc).sort(function (a, b) { return rc[b] - rc[a]; }), ck = Object.keys(cf).sort(function (a, b) { return cf[b] - cf[a]; }), wk = Object.keys(words).sort(function (a, b) { return words[b] - words[a]; });
     var tr = list.filter(function (x) { return x.acc !== null; }), items = [];
     if (tr.length >= 2) { var d = tr[tr.length - 1].acc - tr[0].acc; items.push(d > 3 ? "הדיוק עלה מ־" + tr[0].acc + "% ל־" + tr[tr.length - 1].acc + "%." : (d < -3 ? "הדיוק ירד מ־" + tr[0].acc + "% ל־" + tr[tr.length - 1].acc + "%." : "הדיוק יציב, בסביבות " + tr[tr.length - 1].acc + "%.")); }
+    var etc = {}; list.forEach(function (x) { Object.keys(x.et || {}).forEach(function (k) { etc[k] = (etc[k] || 0) + x.et[k]; }); });
+    var etk = Object.keys(etc).sort(function (a, b) { return etc[b] - etc[a]; });
+    if (etk.length) items.push("מפת השגיאות: " + etk.slice(0, 4).map(function (k) { return (WET[k] ? WET[k].n : k) + " (" + etc[k] + ")"; }).join(", ") + ".");
     if (ck.length) items.push("בלבולי אותיות נפוצים: " + ck.slice(0, 3).map(function (k) { return k + " (" + cf[k] + ")"; }).join(", ") + ".");
     if (wk.length) items.push("מילים שכדאי לתרגל: " + wk.slice(0, 6).join(", ") + ".");
     var hwk = {}; list.forEach(function (x) { (x.hw || []).forEach(function (k) { hwk[k] = (hwk[k] || 0) + 1; }); });
@@ -16673,11 +16850,11 @@ function wStatsHTML(p, rng) {
     '<div class="tile"><span class="lab">כללי כתיבה</span><b>' + pct(okAvg) + '</b><span class="sub">נשמרו בממוצע</span></div>' +
     '<div class="tile"><span class="lab">קצב הקלדה</span><b>' + (kp.length ? Math.round(avg(kp)) : "—") + '</b><span class="sub">תווים בדקה</span></div></div>' +
     '<div class="tbl"><table><thead><tr><th>תאריך</th><th>קטע</th><th>סוג</th><th>דיוק</th><th>מילים</th><th>כללים שנשמרו</th></tr></thead><tbody>' +
-    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
+    list.slice().reverse().slice(0, 15).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + esc(x.ti || "") + '</td><td>' + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : (x.nb === 3 ? " (צילום מחברת)" : " (במחברת)")) : "") + '</td><td>' + (x.man === "wait" ? "ממתין לבדיקת המורה" : (x.acc !== null && x.acc !== undefined ? x.acc + "%" : "-") + (x.man === "done" ? " ✓ מורה" : "")) + '</td><td>' + (x.w === null || x.w === undefined ? "-" : x.w) + '</td><td>' + (x.rn ? (x.rn - x.rl.length) + '/' + x.rn : "-") + '</td></tr>'; }).join("") +
     '</tbody></table></div><div class="nav-row"><button class="btn" id="wsc">' + IC.copy + 'העתקת דוח הכתיבה</button><button class="btn" id="wsh">' + IC.save + 'שמירת דוח הכתיבה</button><button class="btn" id="wgostat">' + IC.plus + 'לתרגיל כתיבה</button><span class="small" id="copied" role="status"></span></div></section>';
   return h;
 }
-function wPeriodRows(list) { return list.slice().reverse().map(function (x) { return new Date(x.t).toLocaleDateString("he-IL") + " · " + (x.ti || "") + " · " + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : " (במחברת)") : "") + " · דיוק " + (x.acc !== null ? x.acc + "%" : "—") + " · " + x.w + " מילים · כללים שנשמרו " + (x.rn - x.rl.length) + "/" + x.rn; }); }
+function wPeriodRows(list) { return list.slice().reverse().map(function (x) { return new Date(x.t).toLocaleDateString("he-IL") + " · " + (x.ti || "") + " · " + wLabel(x) + (x.nb ? (x.nb === 2 ? " (בלוח)" : (x.nb === 3 ? " (צילום מחברת)" : " (במחברת)")) : "") + " · דיוק " + (x.acc !== null ? x.acc + "%" : "—") + " · " + x.w + " מילים · כללים שנשמרו " + (x.rn - x.rl.length) + "/" + x.rn; }); }
 function bindWStats(p, rng) {
   var list = (p.writes || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to; });
   if ($("wgostat")) $("wgostat").addEventListener("click", function () { go("wpick"); });

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "סולמאות – לימוד קריאה וכתיבה בעברית",
+  "short_name": "סולמאות",
+  "description": "תרגול קריאה וכתיבה בעברית, שלב אחר שלב: סיפורים מדורגים, משחקים, דפי עבודה ובדיקת קריאה וכתיבה, לחינוך המיוחד ולכיתות שילוב.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F8FE",
+  "theme_color": "#2B66C9",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
