@@ -1,7 +1,8 @@
 // ai-sample: lets the website use an AI model for the same checks the Claude version does
-// (reading a photographed notebook page, writing feedback). It calls Google Gemini with a key kept
-// only here (secret GEMINI_API_KEY). Without the key it answers { on: false } and the site keeps
-// its manual tools. Only signed-in accounts may call it, with a daily cap per account.
+// (reading a photographed notebook page, writing feedback). Engines, with keys kept only here:
+//  - Claude (secret ANTHROPIC_API_KEY; model CLAUDE_MODEL, default claude-sonnet-5-5) – used first when its key is set,
+//  - Google Gemini (secret GEMINI_API_KEY) – otherwise, and as a fallback if Claude fails.
+// Without any key it answers { on: false } and the site keeps its manual tools. Only signed-in accounts may call it, with a daily cap per account.
 // verify_jwt is off because the site uses a publishable (non-JWT) key; the session token is checked below.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -18,7 +19,7 @@ const MAX_IMG_B64 = 2_800_000;
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return out({ error: "method" });
-  const key = Deno.env.get("GEMINI_API_KEY") || "";
+  const key = Deno.env.get("GEMINI_API_KEY") || "", akey = Deno.env.get("ANTHROPIC_API_KEY") || "";
   try {
     const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -27,8 +28,8 @@ Deno.serve(async (req) => {
     if (!u) return out({ error: "not_signed_in" });
     const pr = await db.from("profiles").select("status").eq("id", u.id).maybeSingle(); if (!pr.data || pr.data.status !== "approved") return out({ error: "not_approved" });
     const body = await req.json();
-    if (body && body.ping) return out({ on: !!key, daily: DAILY });
-    if (!key) return out({ error: "not_configured" });
+    if (body && body.ping) return out({ on: !!(key || akey), daily: DAILY, engine: akey ? "claude" : "gemini" });
+    if (!key && !akey) return out({ error: "not_configured" });
 
     const since = new Date(Date.now() - 86400000).toISOString();
     const { count } = await db.from("ai_calls").select("id", { count: "exact", head: true }).eq("user_id", u.id).gte("t", since);
@@ -54,21 +55,72 @@ Deno.serve(async (req) => {
 
     await db.from("ai_calls").insert({ user_id: u.id, kind: imgs.length ? "image" : "text" });
 
+    /* Claude first, when its key is set */
+    if (akey) {
+      try {
+        const msgs: { role: string; content: unknown[] }[] = contents.map((c) => {
+          const cc = c as { role: string; parts: { text?: string; inline_data?: { mime_type: string; data: string } }[] };
+          const blocks: unknown[] = [];
+          for (const p of cc.parts) {
+            if (p.inline_data) blocks.push({ type: "image", source: { type: "base64", media_type: p.inline_data.mime_type, data: p.inline_data.data } });
+            else if (p.text) blocks.push({ type: "text", text: p.text });
+          }
+          return { role: cc.role === "model" ? "assistant" : "user", content: blocks };
+        });
+        /* images before the instructions read best */
+        const lastU = msgs[msgs.length - 1];
+        if (lastU && lastU.role === "user") lastU.content.sort((x, y) => ((x as { type: string }).type === "image" ? 0 : 1) - ((y as { type: string }).type === "image" ? 0 : 1));
+        const cm = Deno.env.get("CLAUDE_MODEL") || "claude-sonnet-5-5";
+        const ar = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-api-key": akey, "anthropic-version": "2023-06-01" },
+          body: JSON.stringify({ model: cm, max_tokens: 8000, temperature: 0.2,
+            system: body.json ? "Answer with JSON only, with no text before or after it." : undefined, messages: msgs }),
+        });
+        if (ar.ok) {
+          const aj = await ar.json();
+          const text = ((aj.content || []) as { type: string; text?: string }[]).filter((b) => b.type === "text").map((b) => b.text || "").join("");
+          const u3 = aj.usage || {};
+          console.log("ai-sample ok", cm, imgs.length, text.length, aj.stop_reason || "", "in", u3.input_tokens || 0, "out", u3.output_tokens || 0,
+            body.json ? (/"legible"\s*:\s*false/.test(text) ? "legible:false" : "") : "");
+          if (text.trim()) return out({ text, model: cm });
+        } else console.log("ai-sample claude", cm, ar.status, (await ar.text()).slice(0, 300));
+      } catch (e) { console.log("ai-sample claude error", String(e).slice(0, 200)); }
+      if (!key) return out({ error: "upstream_error" });
+    }
+
     const models = [Deno.env.get("GEMINI_MODEL") || "", "gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash"].filter((x, i, a) => x && a.indexOf(x) === i);
     let last = "";
     for (const model of models) {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents, generationConfig: { temperature: 0.2, maxOutputTokens: 4096, ...(body.json ? { responseMimeType: "application/json" } : {}) } }),
-      });
+      /* images: high detail (handwriting), and little thinking so a page is read quickly and the answer is not cut short.
+         If a model refuses these settings, the same model is asked again with plain settings. */
+      const base = { temperature: 0.2, maxOutputTokens: 16384, ...(body.json ? { responseMimeType: "application/json" } : {}) };
+      const tries = [
+        { ...base, ...(imgs.length ? { mediaResolution: "MEDIA_RESOLUTION_HIGH" } : {}), thinkingConfig: { thinkingLevel: "low" } },
+        base,
+      ];
+      let res: Response | null = null;
+      for (const gc of tries) {
+        res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents, generationConfig: gc }),
+        });
+        if (res.status !== 400 || gc === tries[tries.length - 1]) break;
+        console.log("ai-sample settings refused", model, (await res.text()).slice(0, 200));
+      }
+      const r = res!;
       if (r.status === 404 || r.status === 400) { last = "model_" + r.status; console.log("ai-sample model refused", model, r.status, (await r.text()).slice(0, 300)); continue; }
       if (r.status === 429) return out({ error: "rate_limited" });
       if (!r.ok) { console.log("ai-sample upstream", model, r.status, (await r.text()).slice(0, 300)); return out({ error: "upstream_error" }); }
       const j = await r.json();
-      const text = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map((p: { text?: string }) => p.text || "").join("");
-      console.log("ai-sample ok", model, imgs.length, text.length);
-      return out({ text, model });
+      const c0 = j.candidates && j.candidates[0];
+      const text = ((c0 && c0.content && c0.content.parts) || []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text || "").join("");
+      const fin = (c0 && c0.finishReason) || "", u2 = j.usageMetadata || {};
+      console.log("ai-sample ok", model, imgs.length, text.length, fin, "in", u2.promptTokenCount || 0, "think", u2.thoughtsTokenCount || 0, "out", u2.candidatesTokenCount || 0,
+        body.json ? (/"legible"\s*:\s*false/.test(text) ? "legible:false" : "") : "");
+      if (fin === "MAX_TOKENS" && !text.trim()) { last = "max_tokens"; continue; }
+      return out({ text, model, finish: fin });
     }
     return out({ error: "upstream_error", detail: last });
   } catch (e) {

@@ -41,6 +41,6 @@ function sbAiInit() {
   if (SBAI.asked || !SB.cli) return; SBAI.asked = true;
   SB.cli.functions.invoke("ai-sample", { body: { ping: 1 } }).then(function (r) {
     var d = r && r.data;
-    if (d && d.on) { SBAI.on = true; AINAME = "בינה מלאכותית (Google Gemini)"; SMP = sbMakeSmp(); WIMG = null; }
+    if (d && d.on) { SBAI.on = true; AINAME = d.engine === "claude" ? "בינה מלאכותית (Claude)" : "בינה מלאכותית (Google Gemini)"; SMP = sbMakeSmp(); WIMG = null; }
   }, function () {});
 }
