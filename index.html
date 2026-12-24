@@ -3484,7 +3484,7 @@ function norm(d) {
   d.aloud = Array.isArray(d.aloud) ? d.aloud : [];
   d.writes = Array.isArray(d.writes) ? d.writes : [];
   d.sec = d.sec === "both" ? "both" : (d.sec === "write" ? "write" : "read");
-  d.games = Array.isArray(d.games) ? d.games : [];
+  d.games = Array.isArray(d.games) ? d.games.filter(function (x) { return !x || x.g !== "place"; }) : []; /* the placement test is kept in d.place, not among the games */
   d.mvs = Array.isArray(d.mvs) ? d.mvs.filter(function (m) { return m && m.id && Array.isArray(m.sc); }).slice(-20) : [];
   d.att = Array.isArray(d.att) ? d.att : [];
   d.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.id === "string"; }) : [];
@@ -6445,7 +6445,7 @@ function gmFinish() {
     GM.saved = true;
     var pc = Math.round(GM.sc / GM.n * 100);
     p.games = p.games || [];
-    p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
+    if (GM.id !== "place") p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
     if (GAMES[GM.id].lv) { var la = glvGet(p, GM.id); la[GM.ex.lv] = Math.max(la[GM.ex.lv], gmStars(pc)); }
     if (p.games.length > 300) p.games.splice(0, p.games.length - 300);
     if (GM.id === "place") plcFinish(p);
