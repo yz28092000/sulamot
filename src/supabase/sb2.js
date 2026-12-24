@@ -29,7 +29,8 @@ function sbMakeDict() {
   }
   /* the recognizer is open but no longer answers: keep what was heard and open a new one */
   function stall() {
-    flush(); kill();
+    var lost = settled && tSound > 0; flush(); kill();
+    if (lost) em(hs, { state: "gap" }); /* a voice was heard and no words came: some of the reading may be missing */
     if (++stalls > 4 || (!settled && stalls > 2)) { fatal = "stalled"; finish(); return; }
     again(200);
   }

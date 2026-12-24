@@ -3083,6 +3083,18 @@ u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: v
 .lmpmiss li { margin: 4px 0; }
 @media (max-width: 560px) { .lmpladder { grid-template-columns: repeat(5, 1fr); } .lmpladder li span { font-size: .72rem; } }
 /* LMPCSS-END */
+/* RECSCSS-BEGIN */
+.recadd { display: grid; gap: 12px; margin-top: 12px; }
+.recup { cursor: pointer; position: relative; } .recup:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.recon { align-items: center; } #rectm { font-size: 1.4rem; min-width: 3.2em; }
+.recl { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.recit { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.rechd { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .recic { font-size: 1.6rem; }
+.rectt { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; } .rectt b, .rectt .small { display: block; }
+.recbt { display: flex; flex-wrap: wrap; gap: 6px; } .recau { width: 100%; margin-top: 10px; }
+.recan { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .recnotes { padding-inline-start: 1.2em; }
+.recok { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: .95rem; } .recok input { margin-top: 5px; }
+/* RECSCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -3309,6 +3321,7 @@ function norm(d) {
   d.aloud = Array.isArray(d.aloud) ? d.aloud : [];
   d.writes = Array.isArray(d.writes) ? d.writes : [];
   d.sec = d.sec === "both" ? "both" : (d.sec === "write" ? "write" : "read");
+  d.recs = Array.isArray(d.recs) ? d.recs.filter(function (x) { return x && x.id && x.path; }) : [];
   d.lmp = d.lmp && typeof d.lmp === "object" && !Array.isArray(d.lmp) ? d.lmp : {};
   d.games = Array.isArray(d.games) ? d.games.filter(function (x) { return !x || x.g !== "place"; }) : []; /* the placement test is kept in d.place, not among the games */
   d.mvs = Array.isArray(d.mvs) ? d.mvs.filter(function (m) { return m && m.id && Array.isArray(m.sc); }).slice(-20) : [];
@@ -3378,7 +3391,7 @@ function flush(id, attempt) {
 function removeProfile(id) {
   clearTimeout(timers[id]); delete timers[id];
   var fc = mode === "db" ? profCol(id) : null, wasF = FOREIGN[id];
-  delete P[id]; delete PA[id]; delete FOREIGN[id];
+  recPurge(P[id]); delete P[id]; delete PA[id]; delete FOREIGN[id];
   Object.keys(OTH).forEach(function (c) { if (OTH[c][id]) delete OTH[c][id]; });
   if (lsCur() === id) lsCur(null);
   if (curId === id) curId = null;
@@ -3865,11 +3878,12 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "recs" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "stedit" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
   if (V.view !== "read") micAbort();
+  if (V.view !== "recs") { recStopAll(); recFree(); RCF.msg = ""; RCF.del = ""; }
   if (V.view !== "wsdo" && typeof wsMicAbort === "function") wsMicAbort();
   if (V.view !== "gplay") gmStop();
   if (V.view !== "wdo" && WC.stream) wCamStop();
@@ -3886,6 +3900,7 @@ function render(keepScroll) {
   else if (v === "tdash") renderTDash();
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
+  else if (v === "recs") renderRecs();
   else if (v === "studio") renderStudio();
   else if (v === "stedit") renderStEdit();
   else if (v === "wiz") renderWiz();
@@ -4469,6 +4484,7 @@ function micTickStop() { if (RD.tick) { clearInterval(RD.tick); RD.tick = null; 
 function micAbort() {
   micTickStop();
   if (RDX.cd && !RDX.man) rdxCountStop();
+  recTapDrop();
   if (micActive()) { RD.st = "idle"; micDrop(); }
 }
 /* MICGUARD: close the microphone at once; a new recording waits until the old one has closed (2.5 seconds at most) */
@@ -4482,6 +4498,13 @@ function micFree(fn) {
   if (!MICP) { fn(); return; }
   var d = false, run = function () { if (d) return; d = true; MICP = null; fn(); };
   MICP.then(run); setTimeout(run, 2500);
+}
+/* a recording that ended because of a fault is never counted */
+function micFault(why) { return !!why && why !== "stopped" && why !== "viewer_stopped"; }
+/* start over: what was recorded so far is thrown away, with no feedback and nothing saved */
+function micRestart() {
+  if (RD.st === "finishing" || (RD.st === "starting" && Date.now() - (RD.tS || 0) < 1000)) return;
+  var sc = RD.scope; micAbort(); rdxCountStop(); RDX.words = null; rdxClear(); micStart(sc);
 }
 function micCancel() { if (RD.st !== "starting" || Date.now() - (RD.tS || 0) < 1000) return; micAbort(); RD.err = ""; micUi(); }
 /* no state may last forever: opening is limited to 30 seconds, and closing to 6 */
@@ -4525,11 +4548,12 @@ function micInit() {
   });
   DICT.onState(function (e) {
     if (WSM.on) { if (WSM.st !== "starting" || WSM.go) wsMicEv("s", e); return; }
+    if (e.state === "gap") { if (RD.st === "listening" && !RDX.cd) { RD.gap = (RD.gap || 0) + 1; micUi(); } return; }
     if (RD.st === "starting" && !RD.go) return; /* still the end of the previous recording */
     if (e.state === "listening") {
       if (RD.st === "starting") {
         RD.st = "listening"; RDX.words = rdxWords(RD.scope); RDX.tW = {}; RDX.pre = null; rdxClear();
-        rdxCountdown(function () { RD.t0 = Date.now(); RD.text = ""; RD.partial = ""; RD.segs = []; RD.tFirst = 0; rdxPaint(0); micUi(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }, function () { micStop(); });
+        rdxCountdown(function () { RD.t0 = Date.now(); RD.text = ""; RD.partial = ""; RD.segs = []; RD.tFirst = 0; recTapStart(); rdxPaint(0); micUi(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }, function () { micStop(); });
       } else if (RD.st === "listening" && !RD.t0 && !RDX.cd) { RD.t0 = Date.now(); if (!RD.tick) RD.tick = setInterval(liveStats, 500); }
     } else if (e.state === "finishing") { if (micActive()) { RD.st = "finishing"; RD.t1 = RD.t1 || Date.now(); } }
     else if (e.state === "idle") { if (micActive()) micFinish(e.reason); }
@@ -4558,13 +4582,14 @@ function micStop() {
   DICT.stop().then(null, function () {});
 }
 function micFinish(reason) {
-  try { micFinish0(reason); }
-  catch (e) { try { console.warn("mic", e); } catch (x) {} micTickStop(); rdxCountStop(); if (RD.st !== "done" || !RD.res) { RD.st = "idle"; RD.err = micErr("upstream_error"); } }
+  try { micFinish0(reason); recTapEnd(); }
+  catch (e) { try { console.warn("mic", e); } catch (x) {} recTapDrop(); micTickStop(); rdxCountStop(); if (RD.st !== "done" || !RD.res) { RD.st = "idle"; RD.err = micErr("upstream_error"); } }
 }
 function micFinish0(reason) {
   micTickStop(); rdxCountStop();
   var st = STORY[RD.sid];
   var heard = (RD.text + " " + RD.partial).trim();
+  if (micFault(reason)) { RD.st = "idle"; RD.res = null; RD.fault = true; RD.err = micErr(reason) + " ההקלטה הזאת לא נספרה."; RDX.words = null; rdxClear(); micUi(); return; }
   if (!st || (!RD.t0 && !heard)) { RD.st = "idle"; RD.err = micErr(reason); micUi(); return; }
   RD.st = "done"; RD.t1 = RD.t1 || Date.now();
   var sents = RD.scope >= 0 ? [st.s[RD.scope]] : st.s;
@@ -4577,7 +4602,8 @@ function micFinish0(reason) {
     var prevs = (p.aloud || []).filter(function (x) { return x.n >= 5; }).slice(-5);
     if (prevs.length >= 2) r.prev = prevs.reduce(function (s, x) { return s + x.acc; }, 0) / prevs.length;
   }
-  if (p && !r.empty && r.covered >= 3) {
+  r.nc = !!RD.gap && r.skip >= 3; /* words were lost in a fault, so the result is shown but not counted */
+  if (p && !r.empty && r.covered >= 3 && !r.nc) {
     p.aloud = p.aloud || [];
     p.aloud.push({ t: Date.now(), s: st.id, sc: RD.scope, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null, wc: r.wcpm || null, slf: r.sc || 0 });
     if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300);
@@ -4822,7 +4848,7 @@ function micResultHTML(st) {
   var r = RD.res; if (!r) return "";
   if (r.empty) return '<div class="fb">לא נשמע מספיק כדי לתת משוב. כדאי לקרוא בקול ברור, קרוב למיקרופון, ובמקום שקט, ולנסות שוב.</div>';
   var as = assessReading(r);
-  var h = '<div class="tiles"><div class="tile"><span class="lab">דיוק הקריאה</span><b>' + pct(r.acc) + '</b><span class="sub">' + r.g + ' מילים נכונות מתוך ' + r.covered + '</span></div>' +
+  var h = (r.nc ? '<div class="fb"><b>ההקלטה הזאת לא נספרה.</b> הייתה תקלה רגעית במיקרופון, וייתכן שחלק מהמילים לא נקלטו. כדאי לקרוא שוב.</div>' : '') + '<div class="tiles"><div class="tile"><span class="lab">דיוק הקריאה</span><b>' + pct(r.acc) + '</b><span class="sub">' + r.g + ' מילים נכונות מתוך ' + r.covered + '</span></div>' +
     '<div class="tile"><span class="lab">' + (r.exact ? 'קצב הקריאה' : 'קצב (בקירוב)') + '</span><b>' + (r.wpm || "—") + '</b><span class="sub">מילים בדקה' + (r.wcpm ? ' · ' + r.wcpm + ' נכונות בדקה' : '') + '</span></div>' +
     '<div class="tile"><span class="lab">זמן הקלטה</span><b>' + r.secs + '</b><span class="sub">שניות</span></div></div>';
   if (r.wpm) h += spdHTML(r.wpm);
@@ -4855,13 +4881,13 @@ function micResultHTML(st) {
 function micHTML() {
   return '<section class="mic" id="micpanel" aria-label="קריאה בקול"><div class="qhead"><h3>' + IC.mic + 'קריאה בקול שלי</h3><span class="small" id="micscope"></span></div>' +
     '<p class="small" id="michelp">קוראים בקול את הקטע, או משפט אחד בלחיצה על "קרא אני" ליד המשפט, ומקבלים חוות דעת על דיוק, קצב, צורת הקריאה ומילים לחיזוק. כדאי לקרוא ברור ובקצב נוח, במקום שקט.</p>' +
-    '<div class="nav-row"><button class="btn primary lg" id="micgo"></button><button class="btn lg" id="micstop" hidden>' + IC.stop + 'סיום וקבלת משוב</button><span class="small" id="micst" role="status"></span></div>' +
+    '<div class="nav-row"><button class="btn primary lg" id="micgo"></button><button class="btn lg" id="micstop" hidden>' + IC.stop + 'סיום וקבלת משוב</button><button class="btn lg" type="button" id="micre" hidden>↻ התחלה מחדש</button><span class="small" id="micst" role="status"></span></div>' +
     '<div class="pace" id="micpacebox" hidden><div class="pacetop"><b class="paceval">…</b><span>מילים בדקה</span><span class="paceband" id="paceband"></span></div><div class="meter" aria-hidden="true"><i id="pacemeter"></i></div>' + spdHTML(0, "spdlive") + '<span class="small" id="paceinfo"></span></div>' +
-    '<div class="live" id="miclive" hidden></div><div id="micres"></div>' +
+    '<div class="live" id="miclive" hidden></div><div id="micres"></div>' + recTapHTML() +
     '<div class="rdxmanw"><button class="btn" type="button" id="rdxmango">👆 קריאה עם הדגשה ידנית</button><span class="small"> מזיזים את ההדגשה מילה אחרי מילה, והקצב נמדד. בלי מיקרופון.</span><div id="rdxman"></div></div></section>';
 }
 function micDockHTML() {
-  return '<div class="dockspace" id="dockspace" aria-hidden="true" hidden></div><div class="micdock" id="micdock" hidden><button class="dockbtn" id="dockgo"></button><span class="dockpace" id="dockpace" hidden><b class="paceval">…</b> מילים בדקה</span></div>';
+  return '<div class="dockspace" id="dockspace" aria-hidden="true" hidden></div><div class="micdock" id="micdock" hidden><button class="dockbtn" id="dockgo"></button><button class="btn" type="button" id="dockre" hidden>↻ התחלה מחדש</button><span class="dockpace" id="dockpace" hidden><b class="paceval">…</b> מילים בדקה</span></div>';
 }
 function dockUi() {
   var d = $("micdock"); if (!d) return;
@@ -4873,6 +4899,8 @@ function dockUi() {
   b.setAttribute("aria-label", RD.st === "starting" ? "ביטול ההקלטה" : act ? "סיום ההקלטה וקבלת משוב" : "התחלת הקלטה של קריאת כל הקטע");
   b.innerHTML = RD.st === "starting" ? "פותח את המיקרופון… (ביטול)" : (RD.st === "finishing" ? "מעבד…" : (act ? IC.stop + "סיום וקבלת משוב" : IC.mic + "הקלטת קריאה"));
   pc.hidden = !(act || RD.st === "finishing");
+  if ($("dockre")) $("dockre").hidden = !(act && !RDX.cd);
+  if (RD.st === "idle" && RD.err) { b.innerHTML = IC.mic + "התחלה מחדש"; b.setAttribute("aria-label", "התחלת ההקלטה מחדש"); }
 }
 function micLive() {
   var l = $("miclive"); if (!l) return;
@@ -4897,10 +4925,13 @@ function micUi() {
   go.disabled = false;
   go.innerHTML = IC.mic + (RD.st === "starting" ? "פותח את המיקרופון… (ביטול)" : (RD.res ? "הקלטה חדשה של כל הקטע" : "התחלת הקלטה: כל הקטע"));
   stp.hidden = !(RD.st === "listening" || RD.st === "finishing"); stp.disabled = RD.st === "finishing";
+  if ($("micre")) $("micre").hidden = RD.st !== "listening" || !!RDX.cd;
+  if (RD.st === "idle" && RD.err) go.innerHTML = IC.mic + "התחלה מחדש";
   var rec = RD.st === "listening" || RD.st === "finishing";
   live.hidden = !rec; pb.hidden = !rec;
   if (rec) { micLive(); liveStats(); }
   if (RD.st === "listening" && (RDX.cd || !RD.t0)) stt.textContent = "מתכוננים… מתחילים לקרוא כשמופיע \"קראו!\".";
+  else if (RD.st === "listening" && RD.gap) stt.textContent = "הייתה תקלה רגעית בהקלטה. אפשר להמשיך לקרוא, או ללחוץ על ״התחלה מחדש״.";
   else if (RD.st === "listening") stt.innerHTML = '<span class="rec"></span>מאזין. קרא בקול, ובסוף לחץ "סיום". המילה שקוראים עכשיו מודגשת בקטע.';
   else if (RD.st === "finishing") stt.textContent = "מעבד את מה שנשמע…";
   else if (RD.err) stt.textContent = RD.err;
@@ -4918,9 +4949,10 @@ function micBind() {
   if (!$("micgo")) return;
   RDX.man = null; RDX.words = null; rdxCountStop();
   if ($("rdxmango")) $("rdxmango").addEventListener("click", rdxManStart);
-  $("micgo").addEventListener("click", function () { if (RD.st === "starting") micCancel(); else micStart(-1); });
+  $("micgo").addEventListener("click", function () { if (RD.st === "starting") micCancel(); else micStart(RD.err ? RD.scope : -1); });
+  ["micre", "dockre"].forEach(function (id) { if ($(id)) $(id).addEventListener("click", micRestart); });
   $("micstop").addEventListener("click", micStop);
-  if ($("dockgo")) $("dockgo").addEventListener("click", function () { if (RD.st === "listening") micStop(); else if (RD.st === "starting") micCancel(); else micStart(-1); });
+  if ($("dockgo")) $("dockgo").addEventListener("click", function () { if (RD.st === "listening") micStop(); else if (RD.st === "starting") micCancel(); else micStart(RD.err ? RD.scope : -1); });
   each("[data-mic]", function (b) { b.addEventListener("click", function () { micStart(parseInt(b.getAttribute("data-mic"), 10)); }); });
   micUi();
 }
@@ -14609,7 +14641,7 @@ function renderCard() {
     : '<h2>ההתקדמות לפי נושאים במפת הלמידה</h2>' + cdTopics(p);
   $("main").innerHTML = '<div class="crumb"><button class="btn quiet sm" id="cdback">‹ ' + (ROLE === "teacher" ? "ללוח המורה" : "חזרה") + '</button></div>' +
     '<section class="card cdhead"><div class="cdwho"><span class="cdav" aria-hidden="true">' + esc(String(p.name || "?").charAt(0)) + '</span><div><h1>' + esc(p.name) + '</h1><span class="small">' + esc(secLabel(p)) + ' · רמה ' + (p.level || 1) + '</span></div></div>' +
-    '<div class="cdacts"><button class="btn" data-cdrep="parent">דוח להורים</button><button class="btn" data-cdrep="staff">דוח לצוות</button><button class="btn" id="cdplan">תוכנית ומטרות</button></div></section>' +
+    '<div class="cdacts"><button class="btn" data-cdrep="parent">דוח להורים</button><button class="btn" data-cdrep="staff">דוח לצוות</button><button class="btn" data-recs="1">🎙️ הקלטות (' + (p.recs || []).length + ')</button><button class="btn" id="cdplan">תוכנית ומטרות</button></div></section>' +
     cdTiles(M) + '<div class="cdfocus" role="note"><b>מה לחזק עכשיו:</b> ' + esc(cdFocus(p, M)) + '</div>' +
     '<div class="cdtabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="chip" data-cdt="' + t[0] + '" aria-selected="' + (CD.tab === t[0]) + '" aria-pressed="' + (CD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div>' +
     '<section class="card cdbody" role="tabpanel">' + body + '</section>' +
@@ -14642,6 +14674,249 @@ function renderCardRep() {
 }
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-tdcard]"); if (b) cdOpen(b.getAttribute("data-tdcard")); });
 /* ===== CARD-END ===== */
+/* ===== RECS-BEGIN: every learner's recordings folder — stories, singing and other recordings, made here or uploaded as audio files.
+   The list is part of the learner's record (p.recs); the sound itself is kept by RSTORE: in this browser, or on the site in a private server folder (sb13.js).
+   A recording can be analysed again at any time: timing and pauses are measured here; what was said is checked by RAI, when there is one. ===== */
+var RKIND = { story: ["📖", "סיפור"], song: ["🎵", "שירה"], other: ["🎙️", "אחר"] }, RMAX = 25 * 1048576, RLIM = 150;
+var REXT = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", wav: "audio/wav", webm: "audio/webm", flac: "audio/flac", amr: "audio/amr" };
+var RSTORE = (function () {
+  function db(mode, fn) {
+    return new Promise(function (ok, no) {
+      var q = indexedDB.open("slm-recs", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("a"); };
+      q.onerror = function () { no(new Error("idb")); };
+      q.onsuccess = function () { var d = q.result, tx = d.transaction("a", mode), r = fn(tx.objectStore("a")); tx.oncomplete = function () { d.close(); ok(r && r.result); }; tx.onerror = tx.onabort = function () { d.close(); no(new Error("idb")); }; };
+    });
+  }
+  return { local: true, path: function (id, rid, ext) { return "local/" + id + "/" + rid + "." + ext; },
+    put: function (p, b) { return db("readwrite", function (s) { return s.put(b, p); }); }, get: function (p) { return db("readonly", function (s) { return s.get(p); }).then(function (b) { if (!b) throw new Error("missing"); return b; }); },
+    del: function (ps) { return db("readwrite", function (s) { ps.forEach(function (p) { s.delete(p); }); }); } };
+})();
+var RAI = null, RCF = { kind: "story", sid: "", text: "", title: "", filt: "all", msg: "", busy: "", rec: null, wait: false, open: {}, url: {}, del: "", ok: false };
+function recCan() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function recTeach() { return ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv); }
+function recBlocked() { return !curId || isGuest(curId) || (typeof DEMO !== "undefined" && DEMO.on); }
+function recSec(n) { n = Math.max(0, Math.round(n || 0)); return Math.floor(n / 60) + ":" + ("0" + n % 60).slice(-2); }
+function recFree() { Object.keys(RCF.url).forEach(function (k) { URL.revokeObjectURL(RCF.url[k]); }); RCF.url = {}; }
+/* a microphone recorder: start() -> Promise, stop() -> Promise(blob), drop() */
+function recMaker() {
+  var st = null, mr = null, ch = [], t0 = 0, dead = false;
+  function off() { if (st) { st.getTracks().forEach(function (t) { t.stop(); }); st = null; } }
+  return {
+    start: function () {
+      return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        st = s; if (dead) { off(); throw new Error("closed"); }
+        var ty = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x); })[0];
+        mr = new MediaRecorder(s, ty ? { mimeType: ty, audioBitsPerSecond: 48000 } : undefined); ch = []; t0 = Date.now();
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); }; mr.start(500);
+      });
+    },
+    secs: function () { return t0 ? (Date.now() - t0) / 1000 : 0; },
+    stop: function () {
+      return new Promise(function (ok) {
+        var d = (Date.now() - t0) / 1000, done = false;
+        function fin() { if (done) return; done = true; off(); ok({ blob: ch.length ? new Blob(ch, { type: String((mr && mr.mimeType) || "audio/webm").split(";")[0] }) : null, dur: d }); }
+        if (!mr || mr.state === "inactive") { fin(); return; }
+        mr.onstop = fin; try { mr.stop(); } catch (e) { fin(); } setTimeout(fin, 3000);
+      });
+    },
+    drop: function () { dead = true; ch = []; try { if (mr && mr.state !== "inactive") mr.stop(); } catch (e) {} off(); }
+  };
+}
+function recErr(e) {
+  var m = String((e && (e.code || e.message)) || "");
+  if (m === "busy" || m === "upstream_error" || m === "server") return "שירות הבדיקה עמוס כרגע. ההקלטה שמורה, ואפשר לנסות שוב בעוד כמה דקות.";
+  if (m === "rate_limited") return "הגעתם למכסת הבדיקות. אפשר לנסות שוב מאוחר יותר.";
+  if (m === "not_configured") return "הבדיקה האוטומטית לא מופעלת באתר.";
+  if (m === "decode") return "הדפדפן לא מצליח לפענח את סוג הקובץ הזה. מומלץ קובץ MP3, M4A או WAV.";
+  if (m === "missing") return "קובץ השמע לא נמצא במכשיר הזה.";
+  return "הפעולה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב.";
+}
+/* save one recording in the learner's folder */
+function recSave(pid, blob, o) {
+  var p = P[pid]; if (!p || isGuest(pid)) return Promise.reject(new Error("guest"));
+  p.recs = p.recs || [];
+  var rid = uid(), mime = String(blob.type || "audio/webm").split(";")[0], ext = o.ext || (/mp4/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : /mpeg/.test(mime) ? "mp3" : /wav/.test(mime) ? "wav" : "webm");
+  var x = { id: rid, t: Date.now(), n: String(o.title || "").trim().slice(0, 80) || RKIND[o.kind][1], k: o.kind, m: mime, sz: blob.size, d: o.dur ? Math.round(o.dur) : 0, src: o.src, path: RSTORE.path(pid, rid, ext) };
+  if (RSTORE.local) x.loc = 1; if (o.sid) x.sid = o.sid; if (o.text) x.tx = String(o.text).slice(0, 4000); if (o.an) x.an = o.an; if (o.ad) x.ad = 1;
+  return RSTORE.put(x.path, blob, mime).then(function () { if (!P[pid]) { RSTORE.del([x.path]); return null; } P[pid].recs.push(x); recTrim(P[pid]); persist(pid); return x; });
+}
+/* the word-by-word map is kept for the 12 newest results only, so the learner's record stays small */
+function recTrim(p) { var k = 0; p.recs.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (x) { if (x.an && x.an.map && ++k > 12) delete x.an.map; }); }
+function recPurge(p) { var a = ((p && p.recs) || []).map(function (x) { return x.path; }); if (a.length) try { RSTORE.del(a).then(null, function () {}); } catch (e) {} }
+/* ---- measuring the sound ---- */
+function recPcm(blob) {
+  return blob.arrayBuffer().then(function (b) {
+    var C = window.AudioContext || window.webkitAudioContext, c = new C();
+    return new Promise(function (ok, no) { var r = c.decodeAudioData(b, ok, no); if (r && r.then) r.then(ok, no); }).then(function (a) { try { c.close(); } catch (e) {} return a; }, function () { try { c.close(); } catch (e) {} throw new Error("decode"); });
+  }).then(function (a) {
+    var lim = Math.min(a.duration, 240), O = window.OfflineAudioContext || window.webkitOfflineAudioContext, o = new O(1, Math.max(1, Math.ceil(lim * 16000)), 16000), s = o.createBufferSource();
+    s.buffer = a; s.connect(o.destination); s.start();
+    return new Promise(function (ok, no) { o.oncomplete = function (e) { ok(e.renderedBuffer); }; var r = o.startRendering(); if (r && r.then) r.then(ok, no); }).then(function (b) { return { pcm: b.getChannelData(0), dur: a.duration, cut: a.duration > 241 }; });
+  });
+}
+function recMeasure(pcm) {
+  var F = 480, n = Math.floor(pcm.length / F), e = new Float32Array(n), i, j;
+  for (i = 0; i < n; i++) { var s = 0; for (j = 0; j < F; j++) { var v = pcm[i * F + j]; s += v * v; } e[i] = Math.sqrt(s / F); }
+  var q = Array.prototype.slice.call(e).sort(function (a, b) { return a - b; }), lo = q[Math.floor(n * 0.1)] || 0, hi = q[Math.floor(n * 0.95)] || 0;
+  if (hi < 0.003) return { sp: 0, pn: 0, pl: 0, act: 0 };
+  var th = Math.max(0.002, Math.min(lo * 3, hi * 0.35), hi * 0.08), a = -1, b = -1, run = 0, pn = 0, pl = 0, quiet = 0;
+  for (i = 0; i < n; i++) if (e[i] > th) { if (a < 0) a = i; else if (run * 0.03 >= 0.6) { pn++; quiet += run; pl = Math.max(pl, run * 0.03); } b = i; run = 0; } else run++;
+  if (a < 0) return { sp: 0, pn: 0, pl: 0, act: 0 };
+  var act = (b - a + 1) * 0.03; return { act: Math.round(act * 10) / 10, sp: Math.round((act - quiet * 0.03) * 10) / 10, pn: pn, pl: Math.round(pl * 10) / 10 };
+}
+function recWav(pcm) {
+  var n = pcm.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function (o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (var i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(44 + i * 2, s * 32767, true); }
+  return new Blob([b], { type: "audio/wav" });
+}
+function recTarget(x) { var st = x.sid && STORY[x.sid]; return st ? st.s : (x.tx ? [x.tx] : null); }
+function recAnalyze(pid, rid, ai) {
+  var p = P[pid], x = p && (p.recs || []).filter(function (y) { return y.id === rid; })[0]; if (!x || RCF.busy) return;
+  RCF.busy = rid; RCF.msg = ""; RCF.open[rid] = 1; recRe();
+  RSTORE.get(x.path).then(recPcm).then(function (s) {
+    var m = recMeasure(s.pcm), an = { t: Date.now(), act: m.act, sp: m.sp, pn: m.pn, pl: m.pl, cut: s.cut ? 1 : 0 }; x.d = Math.round(s.dur);
+    if (!ai || !RAI || !m.act) return { an: an };
+    var T = recTarget(x);
+    return RAI(recWav(s.pcm), x.k, T ? T.join(" ") : "").then(function (r) {
+      ["heard", "clear", "expr", "flow", "good", "work"].forEach(function (k) { if (r[k]) an[k] = String(r[k]).slice(0, k === "heard" ? 4000 : 400); });
+      var hw = wtok(an.heard || "").length; an.w = hw;
+      if (T && hw) {
+        var a = analyzeReading(T, an.heard, m.act);
+        an.n = a.covered; an.acc = Math.round(a.acc * 100) / 100; an.skip = a.skip; an.slf = a.sc || 0; an.map = a.st.slice(0, 400).map(function (t) { return [t.w, t.k, t.h || ""]; });
+      }
+      an.wpm = m.act >= 3 && hw >= 3 ? Math.round((an.n || hw) / (m.act / 60)) : null;
+      return { an: an };
+    }, function (e) { return { an: x.an && x.an.heard ? x.an : an, err: e }; });
+  }).then(function (r) { x.an = r.an; if (!r.err) delete x.ad; recTrim(p); persist(pid); RCF.busy = ""; RCF.msg = r.err ? recErr(r.err) : (r.an.act ? "" : "לא נשמע קול בהקלטה הזאת."); recRe(); }, function (e) { RCF.busy = ""; RCF.msg = recErr(e); recRe(); });
+}
+/* ---- the folder ---- */
+function recRe() { if (V.view === "recs") { var y = window.scrollY; renderRecs(); window.scrollTo(0, y); } }
+function recAnHTML(x) {
+  var a = x.an; if (!a) return "";
+  function tile(l, v, s) { return '<div class="tile"><span class="lab">' + l + '</span><b>' + v + '</b>' + (s ? '<span class="sub">' + s + '</span>' : '') + '</div>'; }
+  var h = '<div class="tiles">';
+  if (a.acc !== undefined) h += tile("דיוק", pct(a.acc), "מתוך " + a.n + " מילים שנקראו");
+  if (a.wpm) h += tile("קצב", a.wpm, "מילים בדקה");
+  if (a.act) h += tile("זמן קריאה", recSec(a.act), "");
+  if (a.act) h += tile("עצירות", a.pn, a.pn ? "הארוכה: " + a.pl + " שניות" : "של יותר מחצי שנייה");
+  h += '</div>';
+  if (a.map) h += '<div class="wmaps"><div class="wline">' + a.map.map(function (t) { return '<span class="wd ' + esc(t[1]) + '"' + (t[1] === "x" || t[1] === "a" ? ' title="' + esc(t[2] ? "נשמע: " + t[2] : "דולג") + '"' : '') + '>' + esc(t[0]) + '</span>'; }).join(" ") + '</div></div><p class="small">ירוק: נקרא נכון. צהוב: כמעט. אדום: נקרא אחרת או דולג. אפור: לא נקרא.</p>';
+  else if (a.heard) h += '<p><b>מה נשמע:</b> ' + esc(a.heard) + '</p>';
+  var L = [["good", "מה טוב"], ["expr", "הבעה"], ["flow", "שטף"], ["work", "מה לתרגל"]].filter(function (k) { return a[k[0]]; });
+  if (L.length) h += '<ul class="recnotes">' + L.map(function (k) { return '<li><b>' + k[1] + ':</b> ' + esc(a[k[0]]) + '</li>'; }).join("") + '</ul>';
+  if (a.clear === "poor") h += '<p class="small">ההקלטה לא ברורה, ולכן ייתכן שהתמלול לא מדויק.</p>';
+  if (a.cut) h += '<p class="small">נבדקו 4 הדקות הראשונות.</p>';
+  if (a.heard) h += '<p class="small">התמלול נעשה בבינה מלאכותית ועלול לטעות. מאזינים להקלטה לפני שמסיקים מסקנות.</p>';
+  return h;
+}
+function recItemHTML(p, x, T) {
+  var busy = RCF.busy === x.id, op = RCF.open[x.id], K = RKIND[x.k] || RKIND.other;
+  var h = '<li class="recit"><div class="rechd"><span class="recic" aria-hidden="true">' + K[0] + '</span><div class="rectt"><b>' + esc(x.n) + '</b><span class="small">' + K[1] + ' · ' + fmtD(x.t) + (x.d ? ' · ' + recSec(x.d) : '') + ({ up: " · קובץ שהועלה", live: " · נשמר מתוך קריאה באתר" }[x.src] || "") + '</span></div>' +
+    '<div class="recbt">' + (RCF.url[x.id] ? '' : '<button class="btn sm primary" data-recp="' + x.id + '">' + IC.play + 'השמעה</button>') +
+    (T ? '<button class="btn sm" data-reca="' + x.id + '"' + (RCF.busy ? " disabled" : "") + '>' + (busy ? "מנתח…" : x.an ? "ניתוח חוזר" : "ניתוח") + '</button>' : '') + (x.an ? '<button class="btn sm quiet" data-reco="' + x.id + '" aria-expanded="' + !!op + '">' + (op ? "הסתרת התוצאות" : "תוצאות") + '</button>' : '') +
+    (T ? '<button class="btn sm quiet" data-recd="' + x.id + '">הורדה</button><button class="btn sm quiet" data-recx="' + x.id + '">' + (RCF.del === x.id ? "למחוק? לחיצה נוספת" : "מחיקה") + '</button>' : '') + '</div></div>';
+  if (RCF.url[x.id]) h += '<audio controls src="' + RCF.url[x.id] + '" class="recau"></audio>';
+  if (busy) h += '<p class="small" role="status">מודדים זמנים ועצירות, ומתמללים. זה יכול לקחת עד שתי דקות.</p>';
+  if (x.an && op) h += '<div class="recan">' + recAnHTML(x) + (T && x.an.acc !== undefined && x.an.n >= 5 && x.an.wpm ? (x.ad ? '<p class="small">✓ נכלל בנתוני הקריאה של התלמיד.</p>' : '<button class="btn sm" data-recadd="' + x.id + '">הוספה לנתוני הקריאה והדוחות</button>') : '') + '</div>';
+  return h + '</li>';
+}
+function renderRecs() {
+  var p = cur(); if (!p) { go(ROLE === "teacher" ? "tdash" : "home"); return; }
+  p.recs = p.recs || [];
+  var T = recTeach(), all = p.recs.slice().sort(function (a, b) { return b.t - a.t; }), L = RCF.filt === "all" ? all : all.filter(function (x) { return x.k === RCF.filt; }), R = RCF.rec, blk = recBlocked();
+  var h = '<div class="crumb"><button class="btn sm" id="recback">‹ ' + (T ? "לכרטיס של " + esc(p.name) : "חזרה") + '</button></div><section class="card"><h1>' + (T ? "תיקיית ההקלטות של " + esc(p.name) : "ההקלטות שלי") + '</h1><p class="small">' + (RSTORE.local ? "ההקלטות נשמרות רק בדפדפן הזה, במכשיר הזה." : "ההקלטות נשמרות בתיקייה פרטית. רק מי שמלמד את התלמיד יכול לשמוע אותן.") + (T ? " שומרים הקלטה של תלמיד רק באישור ההורים." : "") + '</p>';
+  if (blk) h += '<p>אורח לא יכול לשמור הקלטות.</p>';
+  else {
+    h += '<div class="recadd"><div class="row" role="group" aria-label="סוג ההקלטה">' + Object.keys(RKIND).map(function (k) { return '<button class="chip" data-reck="' + k + '" aria-pressed="' + (RCF.kind === k) + '"' + (R ? " disabled" : "") + '>' + RKIND[k][0] + ' ' + RKIND[k][1] + '</button>'; }).join("") + '</div>';
+    if (RCF.kind === "story") h += '<label class="field"><span>איזה סיפור</span><select id="recsid"' + (R ? " disabled" : "") + '><option value="">טקסט אחר</option>' + [1, 2, 3, 4, 5].map(function (lv) { return '<optgroup label="רמה ' + lv + '">' + ST.filter(function (s) { return s.lvl === lv; }).map(function (s) { return '<option value="' + esc(s.id) + '"' + (RCF.sid === s.id ? " selected" : "") + '>' + esc(s.title) + '</option>'; }).join("") + '</optgroup>'; }).join("") + '</select></label>';
+    var sid = RCF.kind === "story" && RCF.sid;
+    if (!sid) h += '<label class="field"><span>שם ההקלטה</span><input id="rectitle" maxlength="80" value="' + esc(RCF.title) + '" placeholder="' + (RCF.kind === "song" ? "למשל: שיר לשבת" : "למשל: קריאה בבית") + '"></label>' + (RCF.kind !== "other" ? '<label class="field"><span>' + (RCF.kind === "song" ? "מילות השיר" : "הטקסט שנקרא") + ' (לא חובה, מאפשר לבדוק דיוק)</span><textarea id="rectext" rows="3" maxlength="4000">' + esc(RCF.text) + '</textarea></label>' : '');
+    else if (R && STORY[sid]) h += '<div class="gqtext recread">' + STORY[sid].s.map(esc).join(" ") + '</div>';
+    if (R) h += '<div class="nav-row recon" role="status"><span class="wsrecdot" aria-hidden="true"></span><b id="rectm">' + (R.on ? recSec(R.m.secs()) : "פותח את המיקרופון…") + '</b>' + (R.on ? '<button class="btn primary" id="recstop">' + IC.stop + 'סיום ושמירה</button><button class="btn" id="recre">↻ התחלה מחדש</button>' : '') + '<button class="btn quiet" id="reccan">ביטול</button></div>';
+    else h += '<div class="nav-row">' + (recCan() ? '<button class="btn primary lg" id="recgo"' + (RCF.wait ? " disabled" : "") + '>' + IC.mic + 'הקלטה עכשיו</button>' : '') + '<label class="btn lg recup" tabindex="0" role="button">⬆ העלאת קובץ שמע<input type="file" id="recfile" class="vh" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.webm,.flac,.amr" tabindex="-1"' + (RCF.wait ? " disabled" : "") + '></label><span class="small">MP3, M4A, WAV, הודעה קולית מוואטסאפ ועוד. עד 25 מגה.</span></div>';
+    h += '</div>';
+  }
+  h += (RCF.msg ? '<div class="fb" role="status">' + esc(RCF.msg) + '</div>' : '') + '</section>';
+  h += '<section class="card"><div class="row"><button class="chip" data-recf="all" aria-pressed="' + (RCF.filt === "all") + '">הכול (' + all.length + ')</button>' + Object.keys(RKIND).map(function (k) { return '<button class="chip" data-recf="' + k + '" aria-pressed="' + (RCF.filt === k) + '">' + RKIND[k][0] + ' ' + RKIND[k][1] + ' (' + all.filter(function (x) { return x.k === k; }).length + ')</button>'; }).join("") + '</div>';
+  if (T && RAI && all.length) h += '<label class="recok"><input type="checkbox" id="recok"' + (RCF.ok ? " checked" : "") + '> <span>יש אישור מההורים לשלוח הקלטות לתמלול ולבדיקה של Google Gemini. בלי הסימון נמדדים רק זמנים ועצירות, כאן בדפדפן.</span></label>';
+  h += L.length ? '<ul class="recl">' + L.map(function (x) { return recItemHTML(p, x, T); }).join("") + '</ul>' : '<p>עוד אין כאן הקלטות.</p>';
+  $("main").innerHTML = h + '</section>'; recBind(p, T);
+}
+function recAdd(blob, o) {
+  var pid = curId; if ((P[pid].recs || []).length >= RLIM) { RCF.msg = "יש כבר " + RLIM + " הקלטות בתיקייה. מוחקים הקלטות ישנות כדי לפנות מקום."; recRe(); return; }
+  var sid = RCF.kind === "story" && RCF.sid; o.kind = RCF.kind; o.sid = sid || ""; o.title = sid ? STORY[sid].title : (RCF.title || o.title); o.text = sid || RCF.kind === "other" ? "" : RCF.text.trim();
+  RCF.wait = true; RCF.msg = "שומר את ההקלטה…"; recRe();
+  recSave(pid, blob, o).then(function () { RCF.wait = false; RCF.msg = "ההקלטה נשמרה בתיקייה."; RCF.title = ""; RCF.text = ""; snd("ok"); recRe(); }, function () { RCF.wait = false; RCF.keep = { b: blob, o: o }; RCF.msg = "השמירה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב."; recRe(); });
+}
+function recStart() {
+  if (RCF.rec || RCF.wait) return; stopSpeech(); RCF.msg = "";
+  var R = RCF.rec = { m: recMaker(), on: false }; recRe();
+  R.m.start().then(function () {
+    if (RCF.rec !== R) { R.m.drop(); return; } R.on = true;
+    R.iv = setInterval(function () { var e = $("rectm"); if (e) e.textContent = recSec(R.m.secs()); if (R.m.secs() > 600) recFinish(); }, 500); recRe();
+  }, function (e) { if (RCF.rec !== R) return; RCF.rec = null; RCF.msg = e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? micErr("not_granted") : micErr("audio_capture"); recRe(); });
+}
+function recFinish() {
+  var R = RCF.rec; if (!R || !R.on || R.fin) return; R.fin = true; clearInterval(R.iv);
+  R.m.stop().then(function (r) { if (RCF.rec !== R) return; RCF.rec = null; if (!r.blob || r.dur < 1) { RCF.msg = "ההקלטה קצרה מדי ולא נשמרה."; recRe(); return; } recAdd(r.blob, { dur: r.dur, src: "rec" }); });
+}
+function recStopAll() { var R = RCF.rec; if (R) { RCF.rec = null; clearInterval(R.iv); R.m.drop(); } }
+function recUpload(f) {
+  if (!f) return; var ext = (String(f.name).split(".").pop() || "").toLowerCase(), au = /^audio\//.test(f.type), mime = au ? f.type : REXT[ext];
+  if (!mime) { RCF.msg = "זה לא קובץ שמע. בוחרים קובץ MP3, M4A, WAV, OGG או דומה."; recRe(); return; }
+  if (f.size > RMAX) { RCF.msg = "הקובץ גדול מ־25 מגה. מקצרים אותו או שומרים אותו כ־MP3."; recRe(); return; }
+  if (!f.size) { RCF.msg = "הקובץ ריק."; recRe(); return; }
+  recAdd(new Blob([f], { type: mime }), { src: "up", ext: REXT[ext] ? ext : "", title: String(f.name).replace(/\.[^.]+$/, "") });
+}
+function recBind(p, T) {
+  var by = function (id) { return p.recs.filter(function (x) { return x.id === id; })[0]; };
+  function on(id, ev, f) { if ($(id)) $(id).addEventListener(ev, f); }
+  on("recback", "click", function () { go(T ? "card" : "home"); });
+  each("[data-reck]", function (b) { b.addEventListener("click", function () { RCF.kind = b.getAttribute("data-reck"); recRe(); }); });
+  each("[data-recf]", function (b) { b.addEventListener("click", function () { RCF.filt = b.getAttribute("data-recf"); recRe(); }); });
+  on("recsid", "change", function () { RCF.sid = this.value; recRe(); });
+  on("rectitle", "input", function () { RCF.title = this.value; }); on("rectext", "input", function () { RCF.text = this.value; });
+  on("recgo", "click", recStart); on("recstop", "click", recFinish); on("reccan", "click", function () { recStopAll(); recRe(); });
+  on("recre", "click", function () { recStopAll(); recStart(); });
+  on("recfile", "change", function () { recUpload(this.files && this.files[0]); });
+  var lb = document.querySelector(".recup"); if (lb) lb.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("recfile").click(); } });
+  on("recok", "change", function () { RCF.ok = this.checked; });
+  each("[data-recp]", function (b) { b.addEventListener("click", function () {
+    var x = by(b.getAttribute("data-recp")); b.disabled = true; b.textContent = "טוען…";
+    RSTORE.get(x.path).then(function (bl) { RCF.url[x.id] = URL.createObjectURL(bl.type && !/octet/.test(bl.type) ? bl : new Blob([bl], { type: x.m })); recRe(); var a = document.querySelector('audio[src="' + RCF.url[x.id] + '"]'); if (a) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } }, function (e) { RCF.msg = recErr(e); recRe(); });
+  }); });
+  each("[data-recd]", function (b) { b.addEventListener("click", function () { var x = by(b.getAttribute("data-recd")); RSTORE.get(x.path).then(function (bl) { saveFile(x.n.replace(/[\\/:*?"<>|]/g, " ") + "." + x.path.split(".").pop(), bl); }, function (e) { RCF.msg = recErr(e); recRe(); }); }); });
+  each("[data-reca]", function (b) { b.addEventListener("click", function () { recAnalyze(curId, b.getAttribute("data-reca"), RCF.ok); }); });
+  each("[data-reco]", function (b) { b.addEventListener("click", function () { var i = b.getAttribute("data-reco"); RCF.open[i] = !RCF.open[i]; recRe(); }); });
+  each("[data-recadd]", function (b) { b.addEventListener("click", function () { var x = by(b.getAttribute("data-recadd")); if (x.ad) return; p.aloud = p.aloud || []; p.aloud.push({ t: x.t, s: x.sid || "ws", sc: -1, acc: x.an.acc, n: x.an.n, wpm: x.an.wpm, slf: x.an.slf || 0, rec: x.id }); p.aloud.sort(function (a, b2) { return a.t - b2.t; }); x.ad = 1; persist(curId); snd("ok"); recRe(); }); });
+  each("[data-recx]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-recx"); if (RCF.del !== id) { RCF.del = id; recRe(); return; }
+    var x = by(id), pid = curId; RCF.del = "";
+    RSTORE.del([x.path]).then(function () { if (P[pid]) { P[pid].recs = P[pid].recs.filter(function (y) { return y.id !== id; }); persist(pid); } RCF.msg = "ההקלטה נמחקה."; recRe(); }, function () { RCF.msg = "המחיקה לא הצליחה. מנסים שוב."; recRe(); });
+  }); });
+}
+/* ---- keeping the voice of an ordinary reading: only when it was switched on. A second listener beside the recognizer is reliable on computers only. ---- */
+var RTAP = null;
+function recTapOk() { return recCan() && !recBlocked() && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || ""); }
+function recTapOn() { try { return localStorage.getItem("slm_recsave") === "1"; } catch (e) { return false; } }
+function recTapDrop() { if (RTAP) { var m = RTAP; RTAP = null; m.drop(); } }
+function recTapStart() { recTapDrop(); if (!recTapOk() || !recTapOn()) return; var m = RTAP = recMaker(); m.start().then(function () {}, function () { if (RTAP === m) RTAP = null; }); }
+function recTapEnd() {
+  var m = RTAP, r = RD.res, st = STORY[RD.sid], pid = curId, sc = RD.scope; if (!m) return;
+  if (RD.st !== "done" || !r || r.empty || r.nc || r.covered < 3 || !st) { recTapDrop(); return; } RTAP = null;
+  var an = { t: Date.now(), acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: r.wpm || null, act: Math.round((RD.t1 - (RD.tFirst || RD.t0)) / 1000), pn: 0, pl: 0, map: r.st.slice(0, 400).map(function (t) { return [t.w, t.k, t.h || ""]; }) }; delete an.pn;
+  m.stop().then(function (q) { if (!q.blob || q.dur < 1) return; return recSave(pid, q.blob, { kind: "story", title: st.title + (sc >= 0 ? ", משפט " + (sc + 1) : ""), sid: sc >= 0 ? "" : st.id, text: sc >= 0 ? st.s[sc] : "", dur: q.dur, src: "live", an: an, ad: 1 }).then(function () { var e = $("rectapm"); if (e) e.textContent = "✓ הקול נשמר בתיקיית ההקלטות."; }); }).then(null, function () { var e = $("rectapm"); if (e) e.textContent = "הקול לא נשמר בתיקייה."; });
+}
+function recTapHTML() { return recTapOk() ? '<p class="small rectap"><label><input type="checkbox" id="rectap"' + (recTapOn() ? " checked" : "") + '> לשמור גם את הקול בתיקיית ההקלטות (באישור ההורים)</label> <span id="rectapm" role="status"></span></p>' : ""; }
+document.addEventListener("change", function (e) { if (e.target && e.target.id === "rectap") { try { localStorage.setItem("slm_recsave", e.target.checked ? "1" : "0"); } catch (x) {} } });
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-recs]"); if (b && cur()) { snd("tick"); go("recs"); } });
+(function () {
+  var oH = h2HTML; h2HTML = function (p, w) { var h = oH(p, w); if (recBlocked()) return h; var n = (p.recs || []).length; return h + '<section class="card plhome"><div><h2>🎙️ ההקלטות שלי</h2><p class="small">' + (n ? n + " הקלטות בתיקייה. שומעים איך התקדמתם." : "מקליטים סיפור או שיר, ושומעים איך מתקדמים.") + '</p></div><div class="lmacts"><button class="btn" data-recs="1">לתיקייה שלי</button></div></section>'; };
+})();
+/* ===== RECS-END ===== */
+
 /* ===== INBOX-BEGIN: "דורש תשומת לב" — one list for the teacher, by urgency, built from the same metrics as the card;
    and the assessment schedule: anchor reading assessments three times a year, a short one every two weeks for learners with a goal ===== */
 var ANCH = [["תחילת שנה", 8, 1, 9, 31], ["אמצע שנה", 0, 1, 0, 31], ["סוף שנה", 4, 15, 5, 30]];
@@ -15213,10 +15488,10 @@ function wsItemHTML(it, gi) {
     if (r && r.st) h += '<div class="wmaps wsmap"><div class="wline">' + r.st.map(function (t) { return '<span class="wd ' + t.k + '"' + (t.k === "x" || t.k === "a" ? ' title="' + esc(t.h ? "נשמע: " + t.h : "דולג") + '"' : '') + '>' + esc(t.w) + '</span>'; }).join("") + '</div></div><p class="small">ירוק: נקרא נכון. צהוב: כמעט. אדום: נקרא אחרת או דולג. אפור: לא נקרא.</p>';
     else h += (it.grid ? '<div class="wsrgrid">' + it.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join("") + '</div>' : '<div class="wspara big">' + esc(it.text) + '</div>');
     h += '<div class="wsrd">';
-    if (rec) h += '<span class="wsrecdot" aria-hidden="true"></span><span class="wsrdt" data-rdt="' + gi + '" role="status">' + (WSM.st === "starting" ? "מחכים לאישור המיקרופון…" : (WSM.st === "finishing" ? "מסיימים ובודקים…" : "מקליטים. קוראים בקול…")) + '</span>' + (WSM.st === "finishing" ? '' : '<button class="btn primary" data-wmstop="' + gi + '">' + IC.stop + (WSM.st === "starting" ? 'ביטול' : 'סיום הקריאה') + '</button>');
+    if (rec) h += '<span class="wsrecdot" aria-hidden="true"></span><span class="wsrdt" data-rdt="' + gi + '" role="status">' + (WSM.st === "starting" ? "מחכים לאישור המיקרופון…" : (WSM.st === "finishing" ? "מסיימים ובודקים…" : "מקליטים. קוראים בקול…")) + '</span>' + (WSM.st === "finishing" ? '' : '<button class="btn primary" data-wmstop="' + gi + '">' + IC.stop + (WSM.st === "starting" ? 'ביטול' : 'סיום הקריאה') + '</button>' + (WSM.st === "listening" ? '<button class="btn" data-wmre="' + gi + '">↻ התחלה מחדש</button>' : ''));
     else if (a.run) h += '<button class="btn primary" data-rd="' + gi + '">' + IC.stop + 'סיום</button><span class="wsrdt" data-rdt="' + gi + '">קוראים…</span>';
     else {
-      if (DICT && !ch) h += '<button class="btn primary" data-wmic="' + gi + '">' + IC.mic + (r ? 'הקלטה חוזרת' : 'קוראים עם הקלטה') + '</button>';
+      if (DICT && !ch) h += '<button class="btn primary" data-wmic="' + gi + '">' + IC.mic + (WSM.err && WSM.eg === gi ? 'התחלה מחדש' : r ? 'הקלטה חוזרת' : 'קוראים עם הקלטה') + '</button>';
       if (!ch) h += '<button class="btn' + (DICT ? " quiet" : " primary") + '" data-rd="' + gi + '">' + IC.play + (DICT ? 'קריאה בלי הקלטה' : (a.ms ? 'קוראים שוב' : 'התחלה')) + '</button>';
       h += '<span class="wsrdt" data-rdt="' + gi + '">' + (a.ms ? Math.round(a.ms / 1000) + ' שניות · ' + Math.round(a.n / (a.ms / 60000)) + ' מילים בדקה' : it.n + ' מילים') + '</span>';
     }
@@ -15267,6 +15542,7 @@ function renderWSDo() {
   each("[data-mt]", function (e) { e.addEventListener("change", function () { var g = +e.getAttribute("data-mt"), a = WS.ans[g] = WS.ans[g] || []; a[+e.getAttribute("data-mi")] = e.value === "" ? undefined : +e.value; }); });
   each("[data-rde]", function (e) { e.addEventListener("change", function () { var g = +e.getAttribute("data-rde"); WS.ans[g].e = +e.value; WS.ans[g].eMan = true; }); });
   each("[data-wmic]", function (b) { b.addEventListener("click", function () { wsMicStart(+b.getAttribute("data-wmic")); }); });
+  each("[data-wmre]", function (b) { b.addEventListener("click", function () { wsMicAbort(); wsMicStart(+b.getAttribute("data-wmre")); }); });
   each("[data-wmstop]", function (b) { b.addEventListener("click", function () { wsMicStop(); }); });
   each("[data-hw]", function (b) { b.addEventListener("click", function () { gmRead(b.getAttribute("data-hw")); }); });
   each("[data-rd]", function (b) { b.addEventListener("click", function () {
@@ -15574,6 +15850,7 @@ function wsMicStart(g) {
   wsRerender();
 }
 function wsMicEv(k, e) {
+  if (e.state === "gap") { WSM.gap = 1; return; }
   if (k === "p") { if (WSM.st === "listening" || WSM.st === "finishing") { WSM.partial = e.text || ""; if (!WSM.tFirst && WSM.partial.trim()) WSM.tFirst = Date.now(); } return; }
   if (k === "f") { var tx = (e.text || "").trim(); if (tx) { WSM.text += (WSM.text ? " " : "") + tx; if (!WSM.tFirst) WSM.tFirst = Date.now(); } WSM.partial = ""; return; }
   if (e.state === "listening") { if (WSM.st === "starting") { WSM.st = "listening"; WSM.t0 = Date.now(); WSM.tick = setInterval(wsMicTick, 500); wsRerender(); } }
@@ -15585,12 +15862,14 @@ function wsMicStop() { if (!WSM.on || !DICT) return; if (WSM.st === "starting") 
 function wsMicAbort() { if (WSM.on) { clearInterval(WSM.tick); WSM = { on: false }; micDrop(); } }
 function wsMicFinish(reason) {
   clearInterval(WSM.tick);
-  var g = WSM.g, heard = (WSM.text + " " + WSM.partial).trim(), t1 = WSM.t1 || Date.now(), t0 = WSM.tFirst || WSM.t0 || t1;
+  var g = WSM.g, gap = WSM.gap, heard = (WSM.text + " " + WSM.partial).trim(), t1 = WSM.t1 || Date.now(), t0 = WSM.tFirst || WSM.t0 || t1;
   WSM = { on: false };
   if (V.view !== "wsdo" || !WS.sheet) return;
   var F = wsFlat()[g]; if (!F) return; var it = F.it;
+  if (micFault(reason)) { WSM.err = micErr(reason) + " ההקלטה הזאת לא נספרה."; WSM.eg = g; wsRerender(); return; }
   if (wtok(heard).length < 2) { WSM.err = reason && reason !== "stopped" && reason !== "viewer_stopped" ? micErr(reason) : "לא נשמע מספיק כדי לזהות טעויות. קוראים בקול ברור, קרוב למיקרופון ובמקום שקט, ומנסים שוב."; WSM.eg = g; wsRerender(); return; }
   var secs = Math.max(2, (t1 - t0) / 1000), r = analyzeReading(it.grid ? [it.words.join(" ")] : [it.text], heard, secs), errs = r.a + r.x + r.skip, wpm = Math.round(r.covered / (secs / 60));
+  if (gap && r.skip >= 3) { WSM.err = "הייתה תקלה רגעית במיקרופון, וחלק מהמילים לא נקלטו. ההקלטה הזאת לא נספרה."; WSM.eg = g; wsRerender(); return; }
   WS.ans[g] = { ms: Math.round(secs * 1000), n: r.covered, e: errs === 0 ? 0 : (errs <= 2 ? 1 : 2), mic: { acc: r.acc, a: r.a, x: r.x, skip: r.skip, cut: r.cut, n: r.n, covered: r.covered, errs: errs, wpm: wpm, st: r.st.map(function (t) { return { w: t.w, h: t.h, k: t.k }; }) } };
   var p = cur(); if (p && r.covered >= 5) { p.aloud = p.aloud || []; p.aloud.push({ t: Date.now(), s: "ws", sc: -1, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: wpm }); if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300); persist(curId); }
   snd("ok"); wsRerender();
@@ -20542,7 +20821,7 @@ function erVoiceEnd(it) {
   if (!it.listen) return; it.listen = 0; it.tries++;
   var n = it.w.length, k = it.w.filter(function (_, i) { return it.got[i]; }).length, need = [0.75, 0.85, 0.9][GM.ex.erL];
   if (k / n >= need) { erWin(it, "קראת נכון ובבירור! " + "המנעול נפתח! בפנים מצאתם את הספרה <b>" + GM.ex.erD[GM.i] + "</b>."); return; }
-  it.mis++; it.good = false; snd("bad");
+  if (it.said.trim()) { it.mis++; it.good = false; snd("bad"); }
   it.msg = (k ? "זוהו " + k + " מתוך " + n + " מילים. המילים שלא נשמעו נשארו בלי צבע. קוראים שוב, לאט וברור." : "לא שמעתי קריאה. מתקרבים למיקרופון וקוראים בקול.") + (it.tries >= 2 ? " אפשר גם לפתור בלי מיקרופון." : "");
   renderGPlay();
 }

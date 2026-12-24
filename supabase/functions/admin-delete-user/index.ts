@@ -41,6 +41,17 @@ Deno.serve(async (req) => {
       }
     } catch (_e) { /* storage is best effort */ }
 
+    // learner recordings live under recordings/<owner id>/<learner id>/
+    try {
+      const { data: dirs } = await db.storage.from("recordings").list(u.id, { limit: 1000 });
+      for (const d of dirs || []) for (let i = 0; i < 50; i++) {
+        const dir = u.id + "/" + d.name, { data: files } = await db.storage.from("recordings").list(dir, { limit: 100 });
+        if (!files || !files.length) break;
+        await db.storage.from("recordings").remove(files.map((f) => dir + "/" + f.name));
+        if (files.length < 100) break;
+      }
+    } catch (_e) { /* storage is best effort */ }
+
     await db.from("join_requests").update({ status: "rejected", token: null }).ilike("email", u.email || "").in("status", ["pending", "approved"]);
     const { error } = await db.auth.admin.deleteUser(u.id);
     if (error) return out({ error: "delete_failed", detail: error.message });
