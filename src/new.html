@@ -3053,6 +3053,36 @@ input, select, textarea { border-radius: 16px; }
 @media (max-width: 640px) { .plstages { grid-template-columns: repeat(2, 1fr); } }
 @media print { .plmat .lmacts, .plsum .nav-row { display: none; } }
 /* PLCCSS-END */
+/* LMPCSS-BEGIN */
+.lmpbtn { display: inline-flex; align-items: center; gap: 6px; }
+.lmpdots { display: inline-flex; gap: 2px; }
+.lmpdots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .25; }
+.lmpdots i.on { opacity: .7; outline: 1.5px solid currentColor; outline-offset: 1px; }
+.lmpdots i.ok { opacity: 1; }
+.lmphead { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+.lmprev { font-size: .85rem; color: var(--muted); align-self: center; }
+.lmpgone { visibility: hidden; }
+.lmpshow.gone { visibility: hidden; }
+.lmpL { display: inline-block; font-size: 2.2rem; line-height: 1.1; }
+.lmpL.mir, .lmpW.mir { transform: scaleX(-1); }
+.lmpL.ud { transform: rotate(180deg); }
+.lmpW { display: inline-block; font-size: 1.8rem; }
+.lmpW .lmpL { font-size: inherit; }
+u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: var(--accent); }
+.lmpparts { text-align: right; margin: 8px auto; max-width: 640px; padding-right: 1.2em; }
+.lmpparts li { margin: 4px 0; list-style: none; }
+.lmpladder { list-style: none; padding: 0; margin: 14px auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 640px; }
+.lmpladder li { padding: 8px 4px; border-radius: 12px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 2px; font-size: .85rem; background: var(--surface, #fff); }
+.lmpladder li b { font-size: 1.1rem; }
+.lmpladder li em { font-style: normal; font-size: .8rem; color: var(--muted); }
+.lmpladder li.ok { border-color: #2f9e5b; } .lmpladder li.ok em { color: #1f7a44; font-weight: 700; }
+.lmpladder li.open { border-color: var(--accent); }
+.lmpladder li.lock { opacity: .55; }
+.lmpladder li.cur { box-shadow: 0 0 0 3px var(--accent-soft); }
+.lmpmiss { text-align: right; max-width: 640px; margin: 8px auto; }
+.lmpmiss li { margin: 4px 0; }
+@media (max-width: 560px) { .lmpladder { grid-template-columns: repeat(5, 1fr); } .lmpladder li span { font-size: .72rem; } }
+/* LMPCSS-END */
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -3279,6 +3309,7 @@ function norm(d) {
   d.aloud = Array.isArray(d.aloud) ? d.aloud : [];
   d.writes = Array.isArray(d.writes) ? d.writes : [];
   d.sec = d.sec === "both" ? "both" : (d.sec === "write" ? "write" : "read");
+  d.lmp = d.lmp && typeof d.lmp === "object" && !Array.isArray(d.lmp) ? d.lmp : {};
   d.games = Array.isArray(d.games) ? d.games.filter(function (x) { return !x || x.g !== "place"; }) : []; /* the placement test is kept in d.place, not among the games */
   d.mvs = Array.isArray(d.mvs) ? d.mvs.filter(function (m) { return m && m.id && Array.isArray(m.sc); }).slice(-20) : [];
   d.att = Array.isArray(d.att) ? d.att : [];
@@ -6052,7 +6083,7 @@ function gmTrail() {
   for (var i = 0; i < GM.n; i++) h += '<i class="' + (i < GM.i ? "done" : (i === GM.i ? "cur" : "")) + '">' + (i < GM.i ? "★" : i + 1) + '</i>';
   return h + '</div>';
 }
-function gmCrumb() { var g = GAMES[GM.id]; return '<div class="crumb"><button class="btn quiet sm" id="gback">' + (GM.id === "film" ? "‹ לחדר הסרטים" : "‹ למשחקים") + '</button><span class="eyebrow">' + GDOM[g.dom] + '</span><b>' + g.n + '</b></div>'; }
+function gmCrumb() { var g = GAMES[GM.id]; return '<div class="crumb"><button class="btn quiet sm" id="gback">' + (GM.id === "film" ? "‹ לחדר הסרטים" : (GM.id === "lmp" ? "‹ למפת הלמידה" : "‹ למשחקים")) + '</button><span class="eyebrow">' + GDOM[g.dom] + '</span><b>' + g.n + '</b></div>'; }
 function gmFrame(inner, noTrail) { return gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + GAMES[GM.id].col + '">' + gmHud() + (noTrail ? "" : gmTrail()) + inner + '</section>'; }
 
 /* ---------- game speed (per learner, per game) ---------- */
@@ -6066,7 +6097,7 @@ function gmSpdBind() {
   var a = $("gspdn"), b = $("gspup"); if (a) a.addEventListener("click", function () { upd(-1); }); if (b) b.addEventListener("click", function () { upd(1); });
 }
 function gmBind() {
-  var b = $("gback"); if (b) b.addEventListener("click", function () { var f = GM.id === "film"; gmStop(); go(f ? "films" : "games"); });
+  var b = $("gback"); if (b) b.addEventListener("click", function () { var f = GM.id === "film", lm = GM.id === "lmp"; if (lm) V.lmk = String(GM.ex.tid || "r").charAt(0); gmStop(); go(f ? "films" : (lm ? "lmap" : "games")); });
   var s = $("gsnd"); if (s) s.addEventListener("click", function () { var p = cur(); p.set.snd = sndOn() ? "0" : "1"; persist(curId); gmHudUpdate(); applySettings(); });
   var pz = $("gpause"); if (pz) pz.addEventListener("click", function () { gmPause(); });
   var pi = $("gpic"); if (pi) pi.addEventListener("click", gmPicClick);
@@ -6114,7 +6145,7 @@ function renderGPlay() {
   if (!GM.id) { go("games"); return; }
   if (GM.ph === "intro") { gmIntro(); return; }
   if (GM.ph === "end") { if (GM.id === "rq") rqEnd(); else gmEnd(); return; }
-  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, tfz: gmTfz, eroom: gmEroom, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmPlace, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
+  (({ detective: gmDetective, order: gmOrder, lantern: gmLantern, flash: gmFlash, root: gmRoot, family: gmFamily, rain: gmRain, race: gmRace, rq: rqPlay, sim: gmQ, vtime: gmQ, vwho: gmQ, plur: gmQ, vtab: gmVtab, pizza: gmPizza, post: gmPost, crane: gmCrane, meteor: gmMeteor, fish: gmFish, syl: gmQ, sound: gmQ, rhyme: gmQ, pic: gmQ, pref: gmQ, tfz: gmTfz, eroom: gmEroom, title: gmQ, infer: gmQ, homo: gmQ, conn: gmQ, gram: gmQ, place: gmPlace, lmp: lmpPlay, look: gmLook, lcwc: gmLcwc, errs: gmLcwc, trace: gmTrace, plan: gmPlan, film: gmFilm })[GM.id] || ARR[GM.id])();
 }
 function gmIntro() {
   var g = GAMES[GM.id], p = cur(), opts = "";
@@ -6217,10 +6248,11 @@ function gmFinish() {
     GM.saved = true;
     var pc = Math.round(GM.sc / GM.n * 100);
     p.games = p.games || [];
-    if (GM.id !== "place") p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
+    if (GM.id !== "place" && GM.id !== "lmp") p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
     if (GAMES[GM.id].lv) { var la = glvGet(p, GM.id); la[GM.ex.lv] = Math.max(la[GM.ex.lv], gmStars(pc)); }
     if (p.games.length > 300) p.games.splice(0, p.games.length - 300);
     if (GM.id === "place") plcFinish(p);
+    if (GM.id === "lmp") lmpFinish(p);
     taskHook("game", GM.id);
     persist(curId);
   }
@@ -6228,6 +6260,7 @@ function gmFinish() {
 }
 function gmEnd() {
   if (GM.id === "place" && typeof plcEnd === "function") { plcEnd(); return; }
+  if (GM.id === "lmp" && typeof lmpEnd === "function") { lmpEnd(); return; }
   var pc = Math.round(GM.sc / GM.n * 100), k = gmStars(pc), g = GAMES[GM.id];
   var out = GM.lives === 0;
   var msg = out ? "שלושת הלבבות נגמרו, ולכן המשחק הסתיים. צברתם " + GM.pts + " נקודות. אפשר לשחק שוב." : (k === 3 ? "כל התשובות נכונות." : (k === 2 ? "רוב התשובות נכונות." : (k === 1 ? "חלק מהתשובות נכונות. אפשר לשחק שוב ולקבל עוד כוכבים." : "הפעם רוב התשובות לא נכונות. תרגול נוסף יעזור.")));
@@ -7792,6 +7825,7 @@ var STEPS = [
 /* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
    Only new exercises or games are announced (not other changes): add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
 var WNEW = [
+  { at: "2026-12-24T11:45:00+02:00", t: "חדש במפת הלמידה: תרגול מדורג לכל נושא, בחמש רמות שעולות לבד כשמצליחים." },
   { at: "2026-12-20T10:10:00+02:00", t: "חדש: בעיה ופתרון. דף עבודה בחמש רמות, ושלושה משחקים: סדנת הפתרונות, זוגות בעיה ופתרון, ועוזר או לא עוזר." },
   { at: "2026-12-17T00:23:00+02:00", t: "39 סיפורים חדשים בספרייה, בכל חמש הדרגות, עם שאלות הבנה." },
   { at: "2026-12-15T00:50:00+02:00", t: "משחק חדש: מחברים משפטים. הופכים שני משפטים קצרים למשפט אחד, עם ו, אבל, כי, לכן או ש." },
@@ -13409,13 +13443,14 @@ function lmEval(p, t) {
   var rs = [];
   (p.games || []).forEach(function (r) { if (t.g.indexOf(r.g) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t }); });
   (p.ws || []).forEach(function (r) { if (t.ws.indexOf(r.c) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t, w: 1 }); });
+  var lpr = p.lmp && p.lmp[t.id]; if (lpr && lpr.h) lpr.h.forEach(function (r) { if (r.lv >= 2) rs.push({ s: r.sc, t: r.t, lp: 1 }); });
   if (t.wr) (p.writes || []).forEach(function (r) { if (r.acc === null || r.acc === undefined) return; rs.push({ s: t.wr === "cf" ? (r.cf && r.cf.length ? 55 : 100) : r.acc, t: r.t }); });
   if (t.rd) (p.reads || []).forEach(function (r) { rs.push({ s: 80, t: r.t, rd: 1 }); });
   rs.sort(function (a, b) { return a.t - b.t; });
   var last = rs.slice(-3), av = last.length ? Math.round(last.reduce(function (a, b) { return a + b.s; }, 0) / last.length) : null;
   var lf = null;
   if (t.lf && typeof lfStats === "function" && lfAny(p)) { ["y", "p"].forEach(function (s) { var S = lfStats(p, s); if (!lf || S.m / S.all > lf.r) lf = { r: S.m / S.all, m: S.m, all: S.all, s: s }; }); }
-  var m = ((p.set && p.set.lmap) || {})[t.id], auto = rs.length >= 2 && av >= 80 || rs.some(function (r) { return r.w && r.s >= 90; }) || !!(lf && lf.r >= 0.9) || (typeof plKnown === "function" && plKnown(p, t));
+  var m = ((p.set && p.set.lmap) || {})[t.id], auto = rs.length >= 2 && av >= 80 || rs.some(function (r) { return r.w && r.s >= 90; }) || !!(lf && lf.r >= 0.9) || (typeof plKnown === "function" && plKnown(p, t)) || !!(lpr && lpr.done);
   if (lf && !rs.length) rs.push({ s: Math.round(lf.r * 100), t: Date.now() });
   var st = m === 1 ? "done" : (m === 0 ? (rs.length ? "prog" : "none") : (auto ? "done" : (rs.length ? "prog" : "none")));
   return { n: rs.length, av: av, st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0, lf: lf };
@@ -13808,6 +13843,526 @@ document.addEventListener("click", function (e) {
   if (b.hasAttribute("data-lmgo")) { var v = b.getAttribute("data-lmgo"); plAsLearner(function () { SEC = v === "wpick" ? "write" : "read"; go(v); }); }
 });
 /* ===== PLC-END ===== */
+/* ===== LMP-BEGIN: תרגול מדורג לכל נושא במפת הלמידה.
+   לכל נושא חמש רמות (היכרות, תרגול, ביסוס, אתגר, מומחה). כל סבב הוא 6–10 שאלות שנבנות מחדש מתוך מאגרי התוכן,
+   ולכן כל סבב שונה. מי שמצליח (80%, ובמומחה 90%) עולה לרמה הבאה, שהיא קשה יותר: יותר אפשרויות, פחות עזרים,
+   מסיחים דומים יותר, טקסטים ארוכים יותר וזמן קצר יותר. ברמות אתגר ומומחה נכנסות גם שאלות חזרה מנושאים קודמים.
+   התוצאות נשמרות ב־p.lmp, ומי שעובר את רמת המומחה מסמן את הנושא כנלמד במפה. ===== */
+var LMPLV = ["היכרות", "תרגול", "ביסוס", "אתגר", "מומחה"];
+var LMPN = [6, 8, 8, 10, 10];
+var LMPPASS = [80, 80, 80, 80, 90];
+GAMES.lmp = { dom: "lmp", hid: 1, n: "תרגול מדורג", d: "", hello: "", how: "", col: "#6a4bc4" };
+GDOM.lmp = "מפת הלמידה";
+var LNAME = { "א": "אָלֶף", "ב": "בֵּית", "ג": "גִּימֶל", "ד": "דָּלֶת", "ה": "הֵא", "ו": "וָו", "ז": "זַיִן", "ח": "חֵית", "ט": "טֵית", "י": "יוֹד", "כ": "כַּף", "ל": "לָמֶד", "מ": "מֵם", "נ": "נוּן", "ס": "סָמֶךְ", "ע": "עַיִן", "פ": "פֵּא", "צ": "צָדִי", "ק": "קוֹף", "ר": "רֵישׁ", "ש": "שִׁין", "ת": "תָּו" };
+var LBKP = [["בַּיִת", "ב"], ["כֶּלֶב", "ב"], ["תֵּבָה", "ב"], ["אַבָּא", "ב"], ["צָב", "ב"], ["סַבָּא", "ב"], ["זָהָב", "ב"], ["בּוֹר", "ב"],
+  ["כּוֹס", "כ"], ["מֶלֶךְ", "כ"], ["כַּדּוּר", "כ"], ["סַכִּין", "כ"], ["דֶּרֶךְ", "כ"], ["מְכוֹנִית", "כ"], ["כִּסֵּא", "כ"], ["חָלָב", "ב"],
+  ["פִּיל", "פ"], ["כַּף", "פ"], ["סֵפֶר", "פ"], ["פֶּרַח", "פ"], ["תַּפּוּחַ", "פ"], ["כָּתֵף", "פ"], ["עִפָּרוֹן", "פ"], ["נוֹף", "פ"],
+  ["שֶׁמֶשׁ", "ש"], ["שָׂדֶה", "ש"], ["שָׂפָה", "ש"], ["שֻׁלְחָן", "ש"], ["שָׁלוֹם", "ש"], ["שָׂמֵחַ", "ש"], ["עֶשֶׂר", "ש"], ["שׁוֹר", "ש"]];
+var LBKS = { "ב": ["בּ – דְּגוּשָׁה (קשה)", "ב – רָפָה (רכה, כמו ו)"], "כ": ["כּ – דְּגוּשָׁה (כמו ק)", "כ – רָפָה (כמו ח)"], "פ": ["פּ – דְּגוּשָׁה (קשה)", "פ – רָפָה (רכה)"], "ש": ["שׁ – שִׁי״ן יְמָנִית", "שׂ – שִׂי״ן שְׂמָאלִית (כמו ס)"] };
+var LMALE = [["שולחן", "שלחן"], ["כיסא", "כסא"], ["תינוק", "תנוק"], ["חולצה", "חלצה"], ["ציפור", "צפור"], ["עיפרון", "עפרון"], ["מכונית", "מכנית"], ["גלידה", "גלדה"], ["חלון", "חלן"], ["שעון", "שען"], ["סבון", "סבן"], ["ארון", "ארן"], ["דובי", "דבי"], ["כדור", "כדר"], ["בלון", "בלן"], ["קופסה", "קפסה"], ["ילדים", "ילדם"], ["סוכרייה", "סכריה"]];
+var LHGR = [["דוד *ספר* את המטבעות בקופה.", "סָפַר", "סֵפֶר", "סַפָּר"], ["על השולחן מונח *ספר* חדש.", "סֵפֶר", "סָפַר", "סַפָּר"], ["יוסי *זכר* את כל השיר בעל פה.", "זָכַר", "זָכָר", "זֵכֶר"], ["השור הוא ה*זכר* של הפרה.", "זָּכָר", "זָכַר", "זֵכֶר"],
+  ["בשבת אוכלים *חלה* מתוקה.", "חַלָּה", "חָלָה", "חֹלֶה"], ["סבא *חלה* ונשאר במיטה.", "חָלָה", "חַלָּה", "חֹלֶה"], ["שמעון *עבר* את הכביש בזהירות.", "עָבַר", "עֵבֶר", "עָבָר"], ["הרופא *בדק* את החולה.", "בָּדַק", "בֶּדֶק", "בֹּדֶק"]];
+var LFO = [["בשבוע יש שבעה ימים.", 1], ["הגלידה הכי טעימה היא גלידת שוקולד.", 0], ["ירושלים נמצאת בארץ ישראל.", 1], ["החורף היא העונה הכי יפה.", 0], ["לחתול יש ארבע רגליים.", 1], ["הספר הזה מצחיק מאוד.", 0], ["דבורים מכינות דבש.", 1], ["כדאי לקום מוקדם בבוקר.", 0], ["הירח מאיר בלילה.", 1], ["כחול הוא הצבע הכי יפה.", 0], ["המים קופאים כשקר מאוד.", 1], ["שחמט הוא המשחק הכי מעניין.", 0]];
+var LCLAIM = [
+  ["כדאי לקרוא ספרים בחופשה.", "כי קריאה מעשירה את אוצר המילים.", "אני קורא ספרים.", "החופשה מתחילה מחר.", "יש ספרים עבים ודקים.", "יש שיאמרו שבחופשה צריך רק לנוח."],
+  ["חשוב לשתות מים ביום חם.", "כי הגוף מאבד מים כשחם.", "אני אוהב מיץ.", "ביום חם יש שמש.", "המים נמצאים במקרר.", "יש מי שחושב שמספיק לשתות רק כשצמאים."],
+  ["כדאי להגיע לשיעור בזמן.", "כי כך לא מפסידים את ההסבר מההתחלה.", "השיעור מתחיל בשמונה.", "בכיתה יש לוח גדול.", "המורה כותב בגיר לבן.", "יש מי שאומר שאפשר להשלים את החומר מחבר."],
+  ["צריך לשמור על ניקיון בגינה הציבורית.", "כי כולם נהנים ממקום נקי ויפה.", "בגינה יש ספסלים.", "הגינה פתוחה עד הערב.", "יש בגינה עצים גבוהים.", "יש מי שחושב שהעירייה תנקה בכל מקרה."],
+  ["טוב לאכול ארוחת בוקר.", "כי היא נותנת כוח להתרכז בלימודים.", "אני אוהב לחם.", "ארוחת בוקר אוכלים בבוקר.", "יש לנו שולחן במטבח.", "יש מי שאינו רעב בבוקר."],
+  ["כדאי ללמוד בחברותא.", "כי כשמסבירים לחבר מבינים טוב יותר.", "החברותא שלי גר קרוב.", "לומדים בבית המדרש.", "יש לי ספר חדש.", "יש מי שמתרכז יותר כשהוא לומד לבד."],
+  ["כדאי ללכת ברגל למקומות קרובים.", "כי הליכה שומרת על הבריאות.", "הרחוב שלנו ארוך.", "יש לי נעליים חדשות.", "החנות נפתחת בתשע.", "יש מי שאומר שבמכונית מגיעים מהר יותר."],
+  ["חשוב לעזור בבית.", "כי כשכולם עוזרים, העבודה נגמרת מהר.", "יש לנו מטבח גדול.", "אמא מבשלת מרק.", "הבית שלנו בקומה שנייה.", "יש מי שחושב שילדים צריכים רק ללמוד."],
+  ["כדאי לכבות את האור כשיוצאים מהחדר.", "כי כך חוסכים בחשמל.", "בחדר יש מנורה.", "המתג נמצא ליד הדלת.", "החדר צבוע בלבן.", "יש מי שחושב שזה חוסך מעט מדי."],
+  ["כדאי לכתוב רשימה לפני שהולכים לקניות.", "כי כך לא שוכחים דבר.", "הסופרמרקט גדול.", "יש לי עט כחול.", "קונים לחם וחלב.", "יש מי שזוכר הכול בעל פה."]];
+var LEXC = ["איזה יופי", "זהירות, הכביש סואן", "כל הכבוד", "הצילו", "איזו הפתעה נהדרת", "שקט, התינוק ישן", "מזל טוב"];
+var LCOMMA = [["כשהגעתי הביתה, אכלתי ארוחת צהריים.", "כשהגעתי, הביתה אכלתי ארוחת צהריים.", "כשהגעתי הביתה אכלתי, ארוחת צהריים.", "כשהגעתי הביתה אכלתי ארוחת, צהריים."],
+  ["אם ירד גשם, נישאר בבית.", "אם ירד, גשם נישאר בבית.", "אם, ירד גשם נישאר בבית.", "אם ירד גשם נישאר, בבית."],
+  ["אחרי שסיימנו ללמוד, יצאנו לחצר.", "אחרי, שסיימנו ללמוד יצאנו לחצר.", "אחרי שסיימנו, ללמוד יצאנו לחצר.", "אחרי שסיימנו ללמוד יצאנו, לחצר."],
+  ["יוסי, בוא לכאן בבקשה.", "יוסי בוא, לכאן בבקשה.", "יוסי בוא לכאן, בבקשה בבקשה.", ",יוסי בוא לכאן בבקשה."],
+  ["בגלל שהיה חם, פתחנו את החלון.", "בגלל, שהיה חם פתחנו את החלון.", "בגלל שהיה חם פתחנו, את החלון.", "בגלל שהיה, חם פתחנו את החלון."],
+  ["כשהשמש שוקעת, השמיים נצבעים בכתום.", "כשהשמש, שוקעת השמיים נצבעים בכתום.", "כשהשמש שוקעת השמיים, נצבעים בכתום.", "כש, השמש שוקעת השמיים נצבעים בכתום."]];
+var LCONNK = { and: "ו", but: "אבל", because: "כי", so: "לכן", rel: "ש" };
+var LSIM = { "ב": "כ", "כ": "ב", "ד": "ר", "ר": "ד", "ה": "ח", "ח": "ה", "ו": "ז", "ז": "ו", "ס": "ם", "ט": "מ", "מ": "ט", "ג": "נ", "נ": "ג", "ע": "צ", "צ": "ע", "ת": "ח", "י": "ו", "ן": "ו", "ך": "ר", "ם": "ס", "ק": "ה" };
+var LHOM = { "ט": ["ת"], "ת": ["ט"], "כ": ["ח", "ק"], "ח": ["כ"], "ק": ["כ"], "ס": ["ש"], "ש": ["ס"], "א": ["ע"], "ע": ["א"], "ב": ["ו"] };
+/* ---------- helpers ---------- */
+function lpk(a) { return a && a.length ? a[Math.floor(Math.random() * a.length)] : undefined; }
+function lno(L) { return [2, 3, 4, 4, 4][Math.max(0, Math.min(4, L))]; }
+function luniq(a) { var o = []; a.forEach(function (x) { if (x && o.indexOf(x) < 0) o.push(x); }); return o; }
+function lmc(q, ans, dec, L, ex) {
+  ex = ex || {};
+  var d = luniq((dec || []).map(function (x) { return x === undefined || x === null ? "" : String(x); })).filter(function (x) { return x !== String(ans); });
+  if (!ex.keep) d = shuffle(d);
+  d = d.slice(0, (ex.no || lno(L)) - 1);
+  if (!d.length) return null;
+  var r = g5opts(String(ans), d), it = { q: q, opts: ex.raw ? r.opts : r.opts.map(esc), a: r.a, auto: 0 };
+  for (var k in ex) if (k !== "no" && k !== "raw" && k !== "keep") it[k] = ex[k];
+  return it;
+}
+function lfix(w) { var a = w.split(""); for (var i = 0; i < a.length; i++) { var last = i === a.length - 1; if (!last && HFIN[a[i]]) a[i] = HFIN[a[i]]; if (last && HTOF[a[i]]) a[i] = HTOF[a[i]]; } return a.join(""); }
+var LMPW = null;
+function lwords() {
+  if (LMPW) return LMPW;
+  var emo = {}, all = []; PLUNP.forEach(function (x) { emo[x[0]] = x[1]; });
+  [].concat(PLUNP.map(function (x) { return x[0]; }), LCW, NOUNS.map(function (x) { return x[0]; }), NOUNS.map(function (x) { return x[1]; })).forEach(function (w) { w = String(w).trim(); if (/^[א-ת]+$/.test(w) && all.indexOf(w) < 0) all.push(w); });
+  LMPW = { all: all, emo: emo }; return LMPW;
+}
+function lvis(w) { var out = []; for (var i = 0; i < w.length; i++) { var s = LSIM[w[i]]; if (s) out.push(lfix(w.slice(0, i) + s + w.slice(i + 1))); } if (w.length > 3) { var j = 1 + Math.floor(Math.random() * (w.length - 3)); out.push(lfix(w.slice(0, j) + w[j + 1] + w[j] + w.slice(j + 2))); } return luniq(out).filter(function (x) { return x !== w; }); }
+function lmis(w) {
+  var out = [];
+  for (var i = 0; i < w.length; i++) { var c = HFIN[w[i]] || w[i]; (LHOM[c] || []).forEach(function (s) { out.push(lfix(w.slice(0, i) + s + w.slice(i + 1))); }); }
+  var all = lwords().all; return luniq(out).filter(function (x) { return x !== w && all.indexOf(x) < 0; });
+}
+function lahuy(w) {
+  var out = [];
+  for (var i = 1; i < w.length; i++) { if (w[i] === "ו" || w[i] === "י") { out.push(lfix(w.slice(0, i) + w.slice(i + 1))); out.push(lfix(w.slice(0, i) + (w[i] === "ו" ? "י" : "ו") + w.slice(i + 1))); } }
+  out.push(lfix(w.charAt(0) + "א" + w.slice(1)));
+  if (w.length > 2) out.push(lfix(w.slice(0, 2) + "ו" + w.slice(2)));
+  return luniq(out).filter(function (x) { return x !== w; });
+}
+function lsents(lvls, mn, mx) {
+  var out = []; ST.forEach(function (st) { if (lvls && lvls.indexOf(st.lvl) < 0) return; st.s.forEach(function (s) { var n = s.split(" ").length; if (n >= mn && n <= mx && !/[״"'׳:]/.test(s)) out.push(s); }); });
+  return out;
+}
+function lstory(types, lvls, L) {
+  var pool = [];
+  ST.forEach(function (st) { if (lvls.indexOf(st.lvl) < 0) return; st.q.forEach(function (q) { if (types.indexOf(q.t) >= 0 && q.o && q.o.length >= 2 && typeof q.a === "number") pool.push({ st: st, q: q }); }); });
+  if (!pool.length) ST.forEach(function (st) { st.q.forEach(function (q) { if (types.indexOf(q.t) >= 0 && q.o && q.o.length >= 2 && typeof q.a === "number") pool.push({ st: st, q: q }); }); });
+  var x = lpk(pool); if (!x) return null;
+  var txt = x.st.s.join(" ");
+  return lmc(x.q.q, x.q.o[x.q.a], x.q.o.filter(function (o, i) { return i !== x.q.a; }), L, { preT: txt, say: txt, long: 1, ex: x.q.x || "" });
+}
+function lrk(w) { w = hPlain(w).replace(/[^א-ת]/g, ""); return (HFIN[w.slice(-1)] ? w.slice(0, -1) + HFIN[w.slice(-1)] : w).slice(-2); }
+function lblank(w, k) { return '<span class="gqw">' + esc(w.slice(0, k)) + '<u class="gblank">?</u>' + esc(w.slice(k + 1)) + '</span>'; }
+function lemo(e) { return '<span class="gemo xl">' + e + '</span>'; }
+function lscr(s) { var w = s.replace(/[.!?]$/, "").split(" "), o = w.slice(), g = 0; while (o.join(" ") === w.join(" ") && g++ < 9) o = shuffle(w.slice()); return o.join(" ") + "."; }
+function lword(s) { return s.replace(/[.,!?]/g, "").split(" ").filter(Boolean); }
+/* ---------- generators: LMPG[topic](level 0–4) -> one question ---------- */
+var LMPG = {
+  r1: function (L) {
+    var row = lpk(RHY);
+    if (L <= 2) return lmc("איזו מילה מתחרזת עם <b>" + row[0] + "</b>?", row[1], row.slice(2), L, { bigw: row[0], say: row[0], auto: L < 2 ? 1 : 0, ex: "<b>" + row[0] + "</b> ו<b>" + row[1] + "</b> נגמרות באותו צליל." });
+    if (L === 3) {
+      var g = {}; RHY.forEach(function (r) { [r[0], r[1]].forEach(function (w) { (g[lrk(w)] = g[lrk(w)] || []).indexOf(w) < 0 && g[lrk(w)].push(w); }); }); lwords().all.forEach(function (w) { if (g[lrk(w)] && g[lrk(w)].indexOf(w) < 0) g[lrk(w)].push(w); });
+      var grp = lpk(Object.keys(g).filter(function (k) { return g[k].length >= 3; }).map(function (k) { return g[k]; })); if (!grp) return null;
+      var three = shuffle(grp.slice()).slice(0, 3), odd = lpk(lwords().all.filter(function (w) { return lrk(w) !== lrk(three[0]) && w.length <= 5; }));
+      return lmc("איזו מילה <b>לא</b> מתחרזת עם האחרות?", odd, three, 3, { no: 4, keep: 1, ex: "<b>" + three.join(", ") + "</b> נגמרות באותו צליל, ו<b>" + odd + "</b> לא." });
+    }
+    var rs = shuffle(RHY.slice()).slice(0, 4);
+    return lmc("באיזה זוג שתי המילים מתחרזות?", rs[0][0] + " – " + rs[0][1], rs.slice(1).map(function (r) { return r[0] + " – " + r[2]; }), 4, { long: 1, ex: "<b>" + rs[0][0] + "</b> ו<b>" + rs[0][1] + "</b> נגמרות באותו צליל." });
+  },
+  r2: function (L) {
+    if (L <= 2) { var mx = [2, 3, 4][L], w = lpk(PAW.filter(function (x) { return x[2] <= mx; })), o = []; for (var i = 1; i <= mx; i++) o.push(String(i));
+      return lmc("כמה הברות יש במילה?", String(w[2]), o, L, { big: '<span class="gqw">' + w[0] + '</span>' + (L < 2 ? " " + lemo(w[1]) : ""), say: w[0], auto: 1, letters: 1, keep: 1, ex: "במילה <b>" + w[0] + "</b> יש " + w[2] + " הברות." }); }
+    if (L === 3) { var n = lpk([1, 2, 3]), good = lpk(PAW.filter(function (x) { return x[2] === n; })); if (!good) return null;
+      return lmc("באיזו מילה יש <b>" + n + "</b> הברות?", good[0], PAW.filter(function (x) { return x[2] !== n; }).map(function (x) { return x[0]; }), 3, { ex: "במילה <b>" + good[0] + "</b> יש " + n + " הברות." }); }
+    var ws = shuffle(PAW.slice()).slice(0, 4).sort(function (a, b) { return b[2] - a[2]; }); if (ws[0][2] === ws[1][2]) return null;
+    return lmc("באיזו מילה יש <b>הכי הרבה</b> הברות?", ws[0][0], ws.slice(1).map(function (x) { return x[0]; }), 4, { ex: "במילה <b>" + ws[0][0] + "</b> יש " + ws[0][2] + " הברות." });
+  },
+  r3: function (L) {
+    var w = lpk(PAW), p = hPlain(w[0]);
+    if (L <= 2) { var last = L === 2 && !w[3], ch = last ? p.charAt(p.length - 1) : p.charAt(0);
+      return lmc(last ? "באיזה צליל המילה <b>נגמרת</b>?" : "באיזה צליל המילה <b>מתחילה</b>?", ch, g5letters(ch, last && !!HFIN[ch]), L, { big: lemo(w[1]) + (L < 1 ? ' <span class="gqw">' + w[0] + '</span>' : ""), say: w[0], auto: 1, letters: 1, ex: "<b>" + w[0] + "</b> " + (last ? "נגמרת" : "מתחילה") + " בצליל <b>" + ch + "</b>." }); }
+    var c0 = p.charAt(0), others = PAW.filter(function (x) { return !hSame(hPlain(x[0]).charAt(0), c0); });
+    if (L === 3) return lmc("איזו תמונה מתחילה בצליל <b>" + c0 + "</b>?", '<span class="gemo">' + w[1] + '</span>', others.map(function (x) { return '<span class="gemo">' + x[1] + '</span>'; }), 3, { raw: 1, letters: 1, ex: "<b>" + w[0] + "</b> מתחילה ב־" + c0 + "." });
+    var mate = lpk(PAW.filter(function (x) { return x !== w && hSame(hPlain(x[0]).charAt(0), c0); })); if (!mate) return null;
+    return lmc("איזו מילה מתחילה באותו צליל כמו <b>" + w[0] + "</b>?", mate[0], others.map(function (x) { return x[0]; }), 4, { say: w[0], ex: "<b>" + w[0] + "</b> ו<b>" + mate[0] + "</b> מתחילות באותו צליל." });
+  },
+  r4: function (L) {
+    var keys = Object.keys(LNAME);
+    if (L <= 2) { var t = lpk(keys), sim = L === 2 ? ((LOOKS.filter(function (s) { return s.indexOf(t) >= 0; })[0]) || []).concat(g5letters(t)) : g5letters(t);
+      return lmc("איזו אות היא <b>" + LNAME[t] + "</b>?", t, sim, L, { say: LNAME[t], letters: 1, keep: L === 2 ? 1 : 0, ex: "זו האות <b>" + t + "</b>, " + LNAME[t] + "." }); }
+    if (L === 3) { var set = lpk(LOOKS), t2 = lpk(set), pool = lwords().all;
+      var good = lpk(pool.filter(function (w) { return w.indexOf(t2) >= 0 && set.every(function (s) { return s === t2 || w.indexOf(s) < 0; }); }));
+      var bad = pool.filter(function (w) { return w.indexOf(t2) < 0 && set.some(function (s) { return s !== t2 && w.indexOf(s) >= 0; }); }); if (!good) return null;
+      return lmc("באיזו מילה יש את האות <b>" + t2 + "</b>?", good, bad, 3, { ex: "במילה <b>" + good + "</b> יש " + t2 + "." }); }
+    var s = lpk(lsents([1, 2], 4, 7)); if (!s) return null;
+    var cnt = {}; s.replace(/[^א-ת]/g, "").split("").forEach(function (c) { c = HFIN[c] || c; cnt[c] = (cnt[c] || 0) + 1; });
+    var c3 = lpk(Object.keys(cnt).filter(function (c) { return cnt[c] >= 2 && cnt[c] <= 5; })); if (!c3) return null;
+    return lmc("כמה פעמים מופיעה האות <b>" + c3 + "</b> במשפט? (גם בצורה הסופית)", String(cnt[c3]), ["1", "2", "3", "4", "5", "6"], 4, { bigw: s, letters: 1, ex: "האות " + c3 + " מופיעה " + cnt[c3] + " פעמים." });
+  },
+  r5: function (L) {
+    var F = lpk(Object.keys(HTOF)), AB = "אבגדהוזחטיכלמנסעפצקרשת";
+    if (L <= 1) { var md = Math.random();
+      if (md < 0.4) return lmc("מה הצורה הסופית של האות <b>" + F + "</b>?", HTOF[F], ["ם", "ן", "ך", "ף", "ץ", "ס", "ו", "ר"], L, { letters: 1, ex: "בסוף מילה כותבים <b>" + HTOF[F] + "</b> במקום " + F + "." });
+      if (md < 0.7) return lmc("איזו אות רגילה מתאימה לאות הסופית <b>" + HTOF[F] + "</b>?", F, ["כ", "מ", "נ", "פ", "צ", "ס", "ו", "ע"], L, { letters: 1, ex: "<b>" + HTOF[F] + "</b> היא הצורה הסופית של <b>" + F + "</b>." });
+      var fw = lpk(lwords().all.filter(function (w) { return HFIN[w.slice(-1)] && w.length <= 5; })), nf = shuffle(lwords().all.filter(function (w) { return !HFIN[w.slice(-1)] && w.length <= 5; }));
+      return lmc("באיזו מילה יש <b>אות סופית</b>?", fw, nf, L, { ex: "ב<b>" + fw + "</b> האות האחרונה, " + fw.slice(-1) + ", היא אות סופית." }); }
+    if (L === 2) { var i = Math.floor(Math.random() * 21); return lmc("איזו אות באה <b>אחרי</b> האות " + AB[i] + " בסדר הא״ב?", AB[i + 1], [AB[(i + 2) % 22], AB[(i + 21) % 22], AB[(i + 5) % 22], AB[(i + 9) % 22]], 2, { letters: 1, ex: AB.slice(Math.max(0, i - 1), i + 3).split("").join(" ") }); }
+    if (L === 3) { var j = 1 + Math.floor(Math.random() * 21); return lmc("איזו אות באה <b>לפני</b> האות " + AB[j] + " בסדר הא״ב?", AB[j - 1], [AB[(j + 1) % 22], AB[(j + 20) % 22], AB[(j + 6) % 22], AB[(j + 11) % 22]], 3, { letters: 1, ex: AB.slice(Math.max(0, j - 2), j + 2).split("").join(" ") }); }
+    var seen = {}, ws = shuffle(lwords().all.slice()).filter(function (w) { if (seen[w[0]]) return false; seen[w[0]] = 1; return true; }).slice(0, 4);
+    ws.sort(function (a, b) { return AB.indexOf(a[0]) - AB.indexOf(b[0]); });
+    return lmc("איזו מילה תבוא <b>ראשונה</b> במילון, לפי סדר הא״ב?", ws[0], ws.slice(1), 4, { ex: "הסדר: " + ws.join(", ") + "." });
+  },
+  r6: function (L) {
+    if (L <= 3) { var mn = [1, 1, 2, 3][L], mx = [1, 2, 3, 9][L], w = lpk(PAW.filter(function (x) { return x[2] >= mn && x[2] <= mx; })) || lpk(PAW);
+      return lmc("איזו מילה מתאימה לתמונה?", w[0], g5decoys(w[0]), L, { big: lemo(w[1]), say: w[0], ex: "המילה היא <b>" + w[0] + "</b>." }); }
+    var w2 = lpk(PAW), cl = hClusters(w2[0]), c = cl[0], nx = cl[1] || "", nm = null;
+    if (/ָ/.test(c)) nm = "קָמָץ"; else if (/ַ/.test(c)) nm = "פַּתָּח"; else if (/ֵ/.test(c)) nm = "צֵירֵי"; else if (/ֶ/.test(c)) nm = "סֶגּוֹל"; else if (/ִ/.test(c)) nm = "חִירִיק"; else if (/ֻ/.test(c)) nm = "קֻבּוּץ"; else if (/ְ/.test(c)) nm = "שְׁוָא";
+    else if (/ֹ/.test(c) || (nx.charAt(0) === "ו" && /ֹ/.test(nx))) nm = "חוֹלָם"; else if (nx.charAt(0) === "ו" && /ּ/.test(nx)) nm = "שׁוּרוּק";
+    if (!nm) return null;
+    return lmc("איזה סימן ניקוד יש באות הראשונה במילה?", nm, ["קָמָץ", "פַּתָּח", "צֵירֵי", "סֶגּוֹל", "חִירִיק", "חוֹלָם", "קֻבּוּץ", "שׁוּרוּק", "שְׁוָא"], 4, { big: '<span class="gqw">' + w2[0] + '</span>', ex: "באות הראשונה של <b>" + w2[0] + "</b> יש " + nm + "." });
+  },
+  r7: function (L) {
+    if (L <= 2) { var x = lpk(PLUNP.filter(function (y) { return /[וי]/.test(y[0].slice(1)); })); return lmc("איזו מילה מתאימה לתמונה וכתובה נכון?", x[0], lahuy(x[0]), L, { big: lemo(x[1]), ex: "<b>" + x[0] + "</b>: האותיות ו/י עוזרות לקרוא את התנועה." }); }
+    if (L === 3) { var w3 = lpk(LCW.filter(function (v) { return /[וי]/.test(v.slice(1)); })); return lmc("איזו מילה כתובה נכון?", w3, lahuy(w3), 3, { say: w3, ex: "כותבים <b>" + w3 + "</b>." }); }
+    var w4 = lpk(lwords().all.filter(function (v) { return /[וי]/.test(v.slice(1, -1)); })); if (!w4) return null;
+    var idx = -1; for (var i = 1; i < w4.length - 1; i++) if (w4[i] === "ו" || w4[i] === "י") { idx = i; break; }
+    return lmc("איזו אות חסרה?", w4[idx], ["ו", "י", "א", "ה"], 4, { big: lblank(w4, idx), letters: 1, say: w4, ex: "המילה היא <b>" + w4 + "</b>." });
+  },
+  r8: function (L) {
+    var x = lpk(HOMW), w = x[0], k = x[1], ch = w.charAt(k), fin = k === w.length - 1, show = x[2].split("").map(function (c) { return fin && HTOF[c] ? HTOF[c] : c; });
+    var wrong = show.filter(function (c) { return c !== ch; }).map(function (c) { return w.slice(0, k) + c + w.slice(k + 1); });
+    if (L <= 1) return lmc("איזו אות חסרה?", ch, show, 1, { big: lblank(w, k), pic: w, say: w, auto: L === 0 ? 1 : 0, letters: 1, no: 2, ex: "המילה היא <b>" + w + "</b>." });
+    if (L === 2) return lmc("איזו מילה כתובה נכון?", w, wrong, 2, { no: 2, say: w, pic: w, ex: "כותבים <b>" + w + "</b>." });
+    if (L === 3) return lmc("איזו מילה כתובה נכון?", w, wrong.concat(lmis(w)), 3, { say: w, ex: "כותבים <b>" + w + "</b>." });
+    return lmc("באיזו מילה יש שגיאת כתיב?", lpk(wrong), shuffle(HOMW.filter(function (y) { return y[0] !== w; })).slice(0, 3).map(function (y) { return y[0]; }), 4, { ex: "צריך לכתוב <b>" + w + "</b>." });
+  },
+  r9: function (L) {
+    var lets = [["ב"], ["ב", "כ"], ["ב", "כ", "פ"], ["ב", "כ", "פ", "ש"], ["ב", "כ", "פ", "ש"]][L];
+    function info(x) { var cl = hClusters(x[0]), ti = -1; cl.forEach(function (c, i) { if (ti < 0 && (HFIN[c.charAt(0)] || c.charAt(0)) === x[1]) ti = i; }); if (ti < 0) return null; var c = cl[ti], hard = x[1] === "ש" ? /\u05C1/.test(c) : /ּ/.test(c); return { cl: cl, ti: ti, hard: hard }; }
+    if (L <= 3) { var x = lpk(LBKP.filter(function (y) { return lets.indexOf(y[1]) >= 0; })), f = info(x); if (!f) return null;
+      var html = '<span class="gqw">' + f.cl.map(function (c, i) { return i === f.ti ? '<u class="lmpmark">' + c + '</u>' : c; }).join("") + '</span>';
+      return lmc("איך נשמעת האות המסומנת?", LBKS[x[1]][f.hard ? 0 : 1], [LBKS[x[1]][f.hard ? 1 : 0]], 0, { big: html, say: x[0], long: 1, ex: "במילה <b>" + x[0] + "</b> האות " + (f.hard ? "דגושה" : "רפה") + "." }); }
+    var lt = lpk(["ב", "כ", "פ"]), ws = LBKP.filter(function (y) { return y[1] === lt; }).map(function (y) { return { w: y[0], f: info(y) }; }).filter(function (y) { return y.f; });
+    var soft = ws.filter(function (y) { return !y.f.hard; }), hard = ws.filter(function (y) { return y.f.hard; }), want = Math.random() < 0.5;
+    var ans = lpk(want ? soft : hard); if (!ans) return null;
+    return lmc("באיזו מילה האות " + lt + " " + (want ? "רָפָה" : "דְּגוּשָׁה") + "?", ans.w, (want ? hard : soft).map(function (y) { return y.w; }), 3, { ex: "במילה <b>" + ans.w + "</b> האות " + lt + " " + (want ? "רפה" : "דגושה") + "." });
+  },
+  r10: function (L) {
+    if (L <= 1) { var w = lpk(PAW.filter(function (x) { return x[2] <= 2; })); return lmc("איזו מילה מתאימה לתמונה?", w[0], g5decoys(w[0]), L + 1, { big: lemo(w[1]), say: w[0], ex: "המילה היא <b>" + w[0] + "</b>." }); }
+    if (L === 2) { var w2 = lpk(PAW.filter(function (x) { return x[2] >= 2; })); return lmc("איזו מהמילים היא מילה אמיתית?", w2[0], g5decoys(w2[0]), 2, { ex: "<b>" + w2[0] + "</b> " + w2[1] + " היא מילה אמיתית. האחרות דומות לה, אבל הן לא מילים." }); }
+    var a = lpk(PAW), pre = lpk(["רָאִיתִי ", "יֵשׁ לִי ", "הִנֵּה ", "צִיַּרְתִּי "]);
+    if (L === 3) return lmc("קוראים את המשפט ובוחרים את התמונה המתאימה:", '<span class="gemo">' + a[1] + '</span>', PAW.filter(function (x) { return x !== a; }).map(function (x) { return '<span class="gemo">' + x[1] + '</span>'; }), 3, { raw: 1, letters: 1, bigw: pre + a[0] + ".", ex: "במשפט כתוב <b>" + a[0] + "</b>." });
+    var b = lpk(PAW.filter(function (x) { return x !== a; })), others = shuffle(PAW.filter(function (x) { return x !== a && x !== b; }));
+    return lmc("קוראים את המשפט ובוחרים את התמונות המתאימות:", '<span class="gemo">' + a[1] + " " + b[1] + '</span>', [[a, others[0]], [others[1], b], [others[2], others[3]]].map(function (z) { return '<span class="gemo">' + z[0][1] + " " + z[1][1] + '</span>'; }), 4, { raw: 1, bigw: pre + a[0] + " וְ" + b[0] + ".", ex: "במשפט כתוב <b>" + a[0] + "</b> ו<b>" + b[0] + "</b>." });
+  },
+  r11: function (L) {
+    var P1 = ["ה", "ו", "ב", "ל", "מ", "כ", "ש"], P2 = ["וה", "מה", "שה", "כש", "וב", "ול", "ומ", "וש"], P3 = ["וכש", "ומה", "ושה", "וכשה", "ושב", "ושל"];
+    var nouns = NOUNS.map(function (x) { return x[0]; }).filter(function (w) { return "הובכלמש".indexOf(w[0]) < 0; });
+    if (L <= 3) { var pre = lpk([["ה", "ו"], P1, P2, P3][L]), n = lpk(nouns), w = pre + n;
+      return lmc("איזו מילה מסתתרת כאן, בלי אותיות השימוש?", n, [pre.slice(1) + n, n.slice(1), pre.slice(-1) + n, n.slice(0, -1)], L, { big: '<span class="gqw">' + w + '</span>', ex: "<b>" + w + "</b> = " + pre.split("").join(" + ") + " + <b>" + n + "</b>." }); }
+    var p1 = lpk(["ב", "ל", "מ", "ה", "ש", "כ"]), n4 = lpk(nouns), roots = lwords().all.filter(function (w) { return "בלמהשכ".indexOf(w[0]) >= 0 && w.length >= 3 && nouns.indexOf(w.slice(1)) < 0; });
+    return lmc("באיזו מילה האות הראשונה היא <b>אות שימוש</b>?", p1 + n4, roots, 4, { ex: "ב<b>" + p1 + n4 + "</b> האות " + p1 + " נוספה למילה <b>" + n4 + "</b>. בשאר המילים האות הראשונה היא חלק מהמילה." });
+  },
+  r12: function (L) {
+    var R = lpk(ROOTS.filter(function (r) { return r.w.length >= 3; })), others = ROOTS.filter(function (r) { return r !== R; });
+    if (L <= 1) { var w = lpk(R.w), mate = lpk(R.w.filter(function (v) { return v !== w; }));
+      return lmc("איזו מילה מאותה משפחה כמו <b>" + w + "</b>?", mate, shuffle(others.slice()).slice(0, 4).map(function (r) { return lpk(r.w); }), L + 1, { bigw: w, ex: "<b>" + w + "</b> ו<b>" + mate + "</b> מהשורש <b>" + R.r + "</b>: " + (R.m || "") + "." }); }
+    if (L <= 3) { var w2 = lpk(R.w.filter(function (v) { return v.length >= (L === 2 ? 3 : 4); })) || lpk(R.w), d = [];
+      for (var i = 0; i + 3 <= w2.length; i++) { var c = w2.slice(i, i + 3).replace(/[ךםןףץ]/g, function (z) { return HFIN[z]; }).split("").join("־"); if (c !== R.r) d.push(c); }
+      return lmc("מה השורש של המילה?", R.r, d.concat(shuffle(others.slice()).slice(0, 3).map(function (r) { return r.r; })), L, { bigw: w2, keep: 1, ex: "השורש של <b>" + w2 + "</b> הוא <b>" + R.r + "</b>." }); }
+    var three = shuffle(R.w.slice()).slice(0, 3), rl = R.r.split("־"), near = others.filter(function (r) { return r.r.split("־").some(function (x) { return rl.indexOf(x) >= 0; }); });
+    var odd = lpk((near.length ? near : others).map(function (r) { return lpk(r.w); }));
+    return lmc("איזו מילה <b>לא</b> מאותה משפחה?", odd, three, 4, { ex: "<b>" + three.join(", ") + "</b> מהשורש " + R.r + ". <b>" + odd + "</b> ממשפחה אחרת." });
+  },
+  r13: function (L) {
+    if (L <= 1) { var n = lpk(NOUNS), sg = n[0], b = sg.replace(/ה$/, "");
+      return lmc("מה הרבים של <b>" + sg + "</b>?", n[1], [sg + "ים", sg + "ות", b + "ים", b + "ות", b + "יות"].map(lfix), L + 1, { ex: "אחד: " + sg + ". הרבה: <b>" + n[1] + "</b>." }); }
+    return vbItem(["tenseName", "tenseFill", "person"][L - 2]);
+  },
+  r14: function (L) {
+    var pool = lwords().all.filter(function (w) { return w.length >= (L < 2 ? 2 : 3) && w.length <= (L < 2 ? 4 : 7); }), w = lpk(pool);
+    var dec = L >= 2 ? lvis(w).concat(shuffle(pool.slice()).slice(0, 3)) : shuffle(pool.slice()).slice(0, 4);
+    return lmc("איזו מילה הבזיקה?", w, dec, Math.max(1, L), { bigw: w, flash: [1500, 1000, 700, 450, 300][L], keep: L >= 2 ? 1 : 0, ex: "המילה הייתה <b>" + w + "</b>." });
+  },
+  r15: function (L) {
+    var lv = [[1], [1], [2], [2, 3], [3, 4]][L], s = lpk(lsents(lv, 4, L < 1 ? 6 : 11)); if (!s) return null;
+    var words = lword(s), tgt = lpk(words.filter(function (w) { return w.length >= 3; })); if (!tgt) return null;
+    var other = luniq(lword(lpk(lsents(null, 4, 11)) + " " + lpk(lsents(null, 4, 11)) + " " + lpk(lsents(null, 4, 11)))).filter(function (w) { return words.indexOf(w) < 0 && w.length >= 3; });
+    var wpm = [40, 60, 80, 100, 120][L];
+    return lmc("איזו מילה הופיעה במשפט?", tgt, other, L, { bigw: s, flash: Math.round(words.length / wpm * 60000) + 500, ex: "המשפט היה: " + esc(s) + " (קצב " + wpm + " מילים בדקה)" });
+  },
+  r16: function (L) {
+    if (L <= 2) { var x = lpk(PLUNP), same = PLUNP.filter(function (y) { return y !== x && y[0].charAt(0) === x[0].charAt(0); }), rest = PLUNP.filter(function (y) { return y !== x && same.indexOf(y) < 0; });
+      var d = (L === 2 ? shuffle(same).concat(shuffle(rest)) : shuffle(rest)).map(function (y) { return '<span class="gemo">' + y[1] + '</span>'; });
+      return lmc("קוראים את המילה ובוחרים את התמונה המתאימה:", '<span class="gemo">' + x[1] + '</span>', d, L, { raw: 1, keep: 1, letters: 1, bigw: x[0], ex: "<b>" + x[0] + "</b> " + x[1] }); }
+    if (L === 3) { var pr = lpk(LMALE); return lmc("איזו מילה כתובה נכון בלי ניקוד (בכתיב מלא)?", pr[0], pr.slice(1).concat(lahuy(pr[0])), 3, { keep: 1, ex: "בלי ניקוד מוסיפים ו׳ וי׳ כדי שיהיה קל לקרוא: <b>" + pr[0] + "</b>." }); }
+    var h = lpk(LHGR), m = h[0].match(/\*([^*]+)\*/);
+    return lmc("איך קוראים את המילה המודגשת, לפי המשפט?", h[1], h.slice(2), 4, { big: '<span class="gqw">' + esc(h[0].replace(/\*[^*]+\*/, "§")).replace("§", "<b><u>" + esc(m[1]) + "</u></b>") + '</span>', ex: "לפי המשפט קוראים <b>" + h[1] + "</b>." });
+  },
+  r17: function (L) { return lstory(["find"], [[1], [1, 2], [2, 3], [3, 4], [4, 5]][L], L); },
+  r18: function (L) { return lstory(["order"], [[1], [1, 2], [2], [3], [4, 5]][L], L); },
+  r19: function (L) {
+    if (L <= 1) { var a = lpk(ANT); return lmc("מה ההפך של <b>" + a[0] + "</b>?", a[1], ANT.filter(function (x) { return x !== a; }).map(function (x) { return x[1]; }), L, { bigw: a[0], ex: "<b>" + a[0] + "</b> – <b>" + a[1] + "</b>." }); }
+    if (L === 2) { var s = lpk(SYN); return lmc("איזו מילה דומה במשמעות ל<b>" + s[0] + "</b>?", s[1], SYN.filter(function (x) { return x !== s; }).map(function (x) { return x[1]; }).concat(ANT.map(function (x) { return x[0]; })), 2, { bigw: s[0], ex: "<b>" + s[0] + "</b> ו<b>" + s[1] + "</b> אומרות כמעט אותו דבר." }); }
+    return lstory(["word"], L === 3 ? [1, 2, 3] : [3, 4, 5], L);
+  },
+  r20: function (L) {
+    if (L === 3) { var x = lpk(INF); return lmc(x[1], x[2], x.slice(3, 6), 3, { preT: x[0], say: x[0], long: 1, ex: x[6] || "" }); }
+    return lstory(["why"], [[1], [1, 2], [2, 3], [3], [4, 5]][L], L);
+  },
+  r23: function (L) {
+    var ds = [[1], [1, 2], [2], [3], [2, 3]][L], x = lpk(PSB.filter(function (y) { return ds.indexOf(y.d) >= 0; })); if (!x) return null;
+    var oth = shuffle(PSB.filter(function (y) { return y !== x; }));
+    if (L === 3) return lmc("לאיזו בעיה מתאים הפתרון הזה?", x.p, oth.map(function (y) { return y.p; }), 3, { bigw: x.s, long: 1, ex: "הבעיה: " + esc(x.p) });
+    return lmc("מה הפתרון המתאים לבעיה?", x.s, x.w.concat(L >= 2 ? oth.map(function (y) { return y.s; }) : []), L, { bigw: x.p, long: 1, keep: 1, ex: "פתרון טוב: " + esc(x.s) });
+  },
+  r21: function (L) {
+    if (L === 3 && Math.random() < 0.5) return lstory(["main", "keysent"], [2, 3], 3);
+    if (L === 3) { var x = lpk(TTL); return lmc("איזו כותרת מתאימה לכל הקטע?", x[1], x.slice(2), 3, { preT: x[0], say: x[0], long: 1, ex: "הכותרת <b>" + x[1] + "</b> מתאימה לכל הקטע, לא רק לחלק ממנו." }); }
+    return lstory([["side"], ["side", "main"], ["main", "side"], [], ["main", "keysent", "side"]][L], [[1], [1], [2], [], [3, 4, 5]][L], L);
+  },
+  r22: function (L) {
+    if (L === 0) { var f = lpk(LFO); return lmc("זו עובדה או דעה?", f[1] ? "עובדה" : "דעה", [f[1] ? "דעה" : "עובדה"], 0, { bigw: f[0], ex: f[1] ? "עובדה: אפשר לבדוק אם זה נכון." : "דעה: זו מחשבה של מישהו, ואחרים יכולים לחשוב אחרת." }); }
+    if (L <= 2) { var c = lpk(LCLAIM); return lmc("הטענה: <b>" + c[0] + "</b> איזה משפט הוא נימוק לטענה?", c[1], c.slice(2, 5), L + 1, { long: 1, ex: "נימוק עונה על השאלה: למה? <b>" + c[1] + "</b>" }); }
+    return lstory(L === 3 ? ["claim", "arg"] : ["eval", "intent", "arg", "claim"], [4, 5], L);
+  },
+  w1: function (L) {
+    var lets = "אבגדזחטכלמנעפצקרשת".split("");
+    function sp(c, cls) { return '<span class="lmpL' + (cls ? " " + cls : "") + '">' + c + '</span>'; }
+    if (L <= 2) { var t = lpk(lets), sim = ((LOOKS.filter(function (s) { return s.indexOf(t) >= 0; })[0]) || []).filter(function (c) { return c !== t; })[0] || lpk(lets.filter(function (c) { return c !== t; }));
+      return lmc("איזו מהן היא האות <b>" + LNAME[t] + "</b>, כתובה בכיוון הנכון?", sp(t), [sp(t, "mir"), sp(t, "ud"), sp(sim)], L, { raw: 1, letters: 1, keep: 1, ex: "כך כותבים את האות <b>" + t + "</b>." }); }
+    if (L === 3) { var w = lpk(lwords().all.filter(function (v) { return v.length >= 3 && v.length <= 5 && /[^וסםןי]/.test(v); })), k = -1;
+      for (var i = 0; i < w.length; i++) if ("וסםןיה".indexOf(w[i]) < 0) { k = i; break; }
+      if (k < 0) return null;
+      var good = '<span class="lmpW">' + w + '</span>', one = '<span class="lmpW">' + w.split("").map(function (c, j) { return j === k ? sp(c, "mir") : c; }).join("") + '</span>', mir = '<span class="lmpW mir">' + w + '</span>', rev = '<span class="lmpW">' + w.split("").reverse().join("") + '</span>';
+      return lmc("איזו מילה כתובה נכון?", good, [one, mir, rev], 3, { raw: 1, keep: 1, ex: "כותבים <b>" + w + "</b>, מימין לשמאל, וכל אות בכיוון שלה." }); }
+    var md4 = Math.random();
+    if (md4 < 0.4) { var cw = lpk(lwords().all.filter(function (v) { return v.length >= 3; })), cn = cw.split("").filter(function (c) { return "קךןףץ".indexOf(c) >= 0; }).length;
+      return lmc("כמה אותיות במילה <b>יורדות מתחת לשורה</b>?", String(cn), ["0", "1", "2", "3"], 4, { bigw: cw, letters: 1, keep: 1, ex: "האותיות ק ך ן ף ץ יורדות מתחת לשורה. במילה " + cw + " יש " + cn + "." }); }
+    if (md4 < 0.75) { var dn = lpk(["ק", "ך", "ן", "ף", "ץ"]); return lmc("איזו אות <b>יורדת מתחת לשורה</b>?", dn, ["ב", "מ", "ש", "ד", "ר", "נ", "כ", "ת"], 4, { letters: 1, ex: "האותיות ק ך ן ף ץ יורדות מתחת לשורה." }); }
+    return lmc("איזו אות <b>עולה מעל השורה</b>?", "ל", ["ב", "מ", "ש", "ד", "ר", "נ", "כ", "ת", "ה"], 4, { letters: 1, ex: "האות ל היא היחידה שעולה מעל השורה." });
+  },
+  w2: function (L) {
+    if (L <= 2) { var mx = [3, 4, 9][L], mn = [1, 3, 4][L], x = lpk(PLUNP.filter(function (y) { return y[0].length >= mn && y[0].length <= mx; })) || lpk(PLUNP);
+      return { k: "type", q: "שומעים, מסתכלים על התמונה וכותבים את המילה:", emo: x[1], say: x[0], w: x[0] }; }
+    var w = lpk(LCW.filter(function (v) { return L === 3 ? v.length <= 5 : v.length >= 5; })) || lpk(LCW);
+    return { k: "type", q: "מסתכלים על המילה, היא נעלמת, וכותבים אותה בעל פה:", show: w, ms: L === 3 ? 2200 : 1300, say: w, w: w };
+  },
+  w3: function (L) {
+    var s = lpk(lsents([1, 2], L < 1 ? 3 : 4, L < 1 ? 4 : (L < 3 ? 6 : 9))); if (!s) return null;
+    var w = s.split(" ");
+    if (L <= 2) { var j = Math.floor(Math.random() * (w.length - 1)), joined = w.slice(0, j).concat([w[j] + w[j + 1]], w.slice(j + 2)).join(" ");
+      var lw = w.reduce(function (a, b, i) { return b.replace(/[.,]/g, "").length > w[a].replace(/[.,]/g, "").length ? i : a; }, 0), sw = w[lw], cut = Math.max(1, Math.floor(sw.length / 2)), split = w.slice(0, lw).concat([sw.slice(0, cut) + " " + sw.slice(cut)], w.slice(lw + 1)).join(" ");
+      var j2 = (j + 1) % (w.length - 1), two = w.slice(0, j2).concat([w[j2] + w[j2 + 1]], w.slice(j2 + 2)).join(" ");
+      return lmc("באיזה משפט יש רווח נכון בין המילים?", s, [joined, split, two], L, { long: 1, ex: "בין כל שתי מילים יש רווח: " + esc(s) }); }
+    var n = w.length;
+    return lmc("כמה מילים יש כאן? (נכתב בלי רווחים)", String(n), [n - 1, n + 1, n - 2, n + 2].filter(function (x) { return x > 0; }), L, { bigw: w.join(""), letters: 1, ex: "עם רווחים: " + esc(s) });
+  },
+  w4: function (L) {
+    var pool = lwords().all.filter(function (w) { return HFIN[w.slice(-1)]; }), w = lpk(pool), last = w.slice(-1), reg = w.slice(0, -1) + HFIN[last];
+    var other = w.slice(0, -1) + lpk(["ם", "ן", "ך", "ף", "ץ"].filter(function (x) { return x !== last; })), mid = null;
+    for (var i = 0; i < w.length - 1; i++) if (HTOF[w[i]]) { mid = w.slice(0, i) + HTOF[w[i]] + w.slice(i + 1); break; }
+    if (L <= 2) return lmc("איזו מילה כתובה נכון?", w, [reg, mid, other, w.slice(0, -1) + "ה"], L, { keep: 1, ex: "בסוף מילה כותבים אות סופית: <b>" + w + "</b>." });
+    if (L === 3) return lmc("איזו אות חסרה בסוף המילה?", last, [HFIN[last], other.slice(-1), lpk(["ו", "ה", "ת"])], 3, { big: lblank(w, w.length - 1), say: w, letters: 1, ex: "המילה היא <b>" + w + "</b>." });
+    var bad = mid || reg, good = shuffle(lwords().all.filter(function (v) { return v !== w && v.length >= 3; })).slice(0, 3);
+    return lmc("באיזו מילה יש טעות באות סופית?", bad, good, 4, { ex: "צריך לכתוב <b>" + w + "</b>. אות סופית באה רק בסוף מילה." });
+  },
+  w5: function (L) {
+    var cand = PLUNP.filter(function (y) { return /[וי]/.test(y[0].slice(1)); });
+    if (L <= 2) { var x = lpk(cand); return lmc("איזו מילה מתאימה לתמונה וכתובה נכון?", x[0], lahuy(x[0]), L, { big: lemo(x[1]), say: x[0], ex: "כותבים <b>" + x[0] + "</b>." }); }
+    if (L === 3) { var y = lpk(cand); return { k: "type", q: "כותבים את שם התמונה. שימו לב לאותיות ו׳ ו־י׳:", emo: y[1], say: y[0], w: y[0] }; }
+    var w = lpk(LCW.filter(function (v) { return /[וי]/.test(v.slice(1)); })); return { k: "type", q: "מסתכלים, המילה נעלמת, וכותבים אותה:", show: w, ms: 1500, say: w, w: w };
+  },
+  w6: function (L) {
+    var x = lpk(HOMW), w = x[0], k = x[1], ch = w.charAt(k), fin = k === w.length - 1, show = x[2].split("").map(function (c) { return fin && HTOF[c] ? HTOF[c] : c; });
+    var wrong = show.filter(function (c) { return c !== ch; }).map(function (c) { return w.slice(0, k) + c + w.slice(k + 1); });
+    if (L <= 1) return lmc("איזו אות חסרה?", ch, show, 1, { big: lblank(w, k), pic: L === 0 ? w : undefined, say: w, auto: 1, letters: 1, no: 2, ex: "כותבים <b>" + w + "</b>." });
+    if (L <= 3) return lmc("איזו מילה כתובה נכון?", w, wrong.concat(L === 3 ? lmis(w) : []), L === 2 ? 1 : 3, { say: w, ex: "כותבים <b>" + w + "</b>." });
+    return { k: "type", q: "מסתכלים, המילה נעלמת, וכותבים אותה נכון:", show: w, ms: 1400, say: w, w: w };
+  },
+  w7: function (L) {
+    var keep = GM.ex.f; GM.ex.f = [lpk(["lo", "im"]), lpk(["al", "kol"]), lpk(["fam", "rain"]), lpk(["lo", "im", "al", "kol", "fam", "rain"]), "all"][L];
+    var it = null; try { it = plTake("sim", 1, "x")[0]; } catch (e) {} GM.ex.f = keep; return it;
+  },
+  w8: function (L) {
+    var R = lpk(ROOTS), w = lpk(R.w.filter(function (v) { return lmis(v).length; })); if (!w) return null;
+    if (L <= 3) return lmc((L <= 1 ? "רמז: השורש הוא <b>" + R.r + "</b>. " : "") + "איזו מילה כתובה נכון?", w, lmis(w), L, { say: w, ex: "המילה מהשורש <b>" + R.r + "</b>, ולכן כותבים <b>" + w + "</b>." });
+    var rl = R.r.split("־"), k = -1; for (var i = 0; i < w.length; i++) { var c = HFIN[w[i]] || w[i]; if (rl.indexOf(c) >= 0 && LHOM[c]) { k = i; break; } } if (k < 0) return null;
+    var c0 = w[k], opts = [c0].concat((LHOM[HFIN[c0] || c0] || []).map(function (z) { return k === w.length - 1 && HTOF[z] ? HTOF[z] : z; }));
+    return lmc("איזו אות חסרה? (חשבו על השורש)", c0, opts, 4, { big: lblank(w, k), say: w, letters: 1, ex: "השורש <b>" + R.r + "</b>, ולכן כותבים <b>" + w + "</b>." });
+  },
+  w9: function (L) {
+    var w = lpk(LCW.filter(function (v) { return lmis(v).length; })), bad = lmis(w);
+    if (L <= 1) return lmc("איזו מילה כתובה נכון?", w, bad, L + 1, { say: w, ex: "כותבים <b>" + w + "</b>." });
+    if (L <= 3) return lmc("באיזו מילה יש שגיאת כתיב?", lpk(bad), shuffle(LCW.filter(function (v) { return v !== w; })).slice(0, 3), L, { ex: "צריך לכתוב <b>" + w + "</b>." });
+    var s = lpk(lsents([1, 2, 3], 5, 9)); if (!s) return null;
+    var ws = s.split(" "), cand = ws.map(function (x, i) { var cl = x.replace(/[.,]/g, ""); return { i: i, w: cl, m: lmis(cl) }; }).filter(function (o) { return o.w.length >= 3 && o.m.length; }), o = lpk(cand); if (!o) return null;
+    var badw = lpk(o.m), shown = ws.slice(); shown[o.i] = ws[o.i].replace(o.w, badw);
+    return lmc("באיזו מילה במשפט יש שגיאת כתיב?", badw, ws.map(function (x) { return x.replace(/[.,]/g, ""); }).filter(function (x, i) { return i !== o.i && x.length >= 2; }), 4, { bigw: shown.join(" "), ex: "צריך לכתוב <b>" + o.w + "</b>." });
+  },
+  w10: function (L) { return vbItem(["pronoun", "tenseName", "tenseFill", "person", "change"][L]); },
+  w11: function (L) {
+    if (L <= 1) return LMPG.r13(L);
+    if (L === 2) return vbItem("adj");
+    if (L === 3) return vbItem("ngender");
+    var n = lpk(NOUNS), m = n[2] === "m", k = Math.floor(Math.random() * 3), ok = (m ? ["שלושה", "ארבעה", "חמישה"] : ["שלוש", "ארבע", "חמש"])[k], no = (m ? ["שלוש", "ארבע", "חמש"] : ["שלושה", "ארבעה", "חמישה"])[k];
+    return lmc("איזו מילה מתאימה?", ok, [no], 0, { big: '<span class="gqw"><u class="gblank">?</u> ' + n[1] + '</span>', ex: "<b>" + n[1] + "</b> " + (m ? "זכר" : "נקבה") + ", ולכן אומרים <b>" + ok + " " + n[1] + "</b>." });
+  },
+  w12: function (L) {
+    var s = lpk(lsents([1, 2], [3, 4, 5, 5, 5][L], [4, 5, 7, 8, 9][L])); if (!s) return null;
+    var w = s.replace(/[.!?]$/, "").split(" ");
+    if (L <= 2) return lmc("איזה משפט מסודר נכון?", s, [lscr(s), lscr(s), lscr(s), lscr(s)], L, { long: 1, ex: esc(s) });
+    if (L === 3) { var j = 1 + Math.floor(Math.random() * (w.length - 2)), miss = w[j].replace(/,/g, ""), oth = lword(lpk(lsents(null, 4, 10)) + " " + lpk(lsents(null, 4, 10))).filter(function (x) { return w.indexOf(x) < 0; });
+      return lmc("איזו מילה חסרה כדי שהמשפט יהיה שלם?", miss, oth, 3, { bigw: w.slice(0, j).join(" ") + " ___ " + w.slice(j + 1).join(" ") + ".", ex: esc(s) }); }
+    var extra = lpk(lword(lpk(lsents(null, 4, 10))).filter(function (x) { return w.indexOf(x) < 0 && x.length >= 3; })); if (!extra) return null;
+    var at = 1 + Math.floor(Math.random() * (w.length - 1)), shown = w.slice(0, at).concat([extra], w.slice(at)).join(" ") + ".";
+    return lmc("איזו מילה מיותרת במשפט?", extra, w.map(function (x) { return x.replace(/,/g, ""); }), 4, { bigw: shown, ex: "בלי המילה המיותרת: " + esc(s) });
+  },
+  w13: function (L) {
+    var qs = []; ST.forEach(function (st) { if (st.lvl <= 2) st.q.forEach(function (q) { if (/\?$/.test(q.q) && q.q.split(" ").length <= 8) qs.push(q.q); }); });
+    var isQ = Math.random() < 0.5, s = isQ ? lpk(qs) : lpk(lsents([1, 2], 3, 8)); if (!s) return null;
+    if (L <= 1) { if (L === 1 && Math.random() < 0.3) { var e = lpk(LEXC); return lmc("איזה סימן מתאים בסוף?", "!", [".", "?"], 1, { bigw: e + " ___", letters: 1, ex: "קריאה או התרגשות: סימן קריאה <b>!</b>" }); }
+      var base = s.replace(/[.!?]$/, ""); return lmc("איזה סימן מתאים בסוף המשפט?", isQ ? "?" : ".", isQ ? [".", "!"] : ["?", "!"], L, { bigw: base + " ___", letters: 1, keep: 1, ex: isQ ? "זו שאלה, ולכן <b>?</b>" : "זה משפט שמספר, ולכן <b>.</b>" }); }
+    if (L === 2) { var b2 = s.replace(/[.!?]$/, ""), good = b2 + (isQ ? "?" : "."); return lmc("איזה משפט מפוסק נכון?", good, [b2 + (isQ ? "." : "?"), b2, b2.replace(" ", ". ") + (isQ ? "?" : ".")], 2, { long: 1, ex: esc(good) }); }
+    if (L === 3) { var it3 = shuffle(NOUNS.slice()).slice(0, 3).map(function (x) { return x[1]; }), v = lpk(["קניתי", "ראיתי", "סידרתי", "ספרתי"]);
+      var ok = v + " " + it3[0] + ", " + it3[1] + " ו" + it3[2] + ".";
+      return lmc("באיזה משפט הפסיקים במקום הנכון?", ok, [v + ", " + it3[0] + " " + it3[1] + " ו" + it3[2] + ".", v + " " + it3[0] + " " + it3[1] + ", ו" + it3[2] + ".", v + " " + it3[0] + " " + it3[1] + " ו" + it3[2] + "."], 3, { long: 1, ex: "ברשימה שמים פסיק בין הפריטים, ולפני האחרון ו׳: " + esc(ok) }); }
+    var c = lpk(LCOMMA); return lmc("באיזה משפט הפסיק במקום הנכון?", c[0], c.slice(1), 4, { long: 1, ex: "הפסיק מפריד בין החלק שמתחיל ב״כש־/אם/אחרי ש־/בגלל ש־״ לבין ההמשך: " + esc(c[0]) });
+  },
+  w14: function (L) {
+    if (L <= 2) { var x = lpk(CONN); return lmc("איזו מילת קישור מתאימה?", x[1], x.slice(2, 5), L, { preC: x[0], ex: "<b>" + x[1] + "</b>. " + x[5] }); }
+    if (L === 3) { var y = lpk(SCBANK); return lmc("איזו מילה מחברת נכון את שני החלקים?", LCONNK[y.k], ["ו", "אבל", "כי", "לכן", "ש"], 3, { bigw: y.L + " ___ " + y.R + ".", ex: "<b>" + y.L + " " + LCONNK[y.k] + (y.k === "and" || y.k === "rel" ? "" : " ") + y.R + ".</b>" }); }
+    var z = lpk(CONN), role = String(z[5]).split(":")[0];
+    var roles = luniq(CONN.map(function (q) { return String(q[5]).split(":")[0]; }).concat(["ניגוד", "סיבה", "תוצאה", "הוספה", "בחירה", "זמן", "מטרה"]));
+    return lmc("מה התפקיד של מילת הקישור במשפט?", role, roles, 4, { bigw: z[0].replace("___", z[1]), ex: z[5] });
+  },
+  w15: function (L) {
+    if (L === 0 && Math.random() < 0.6) { var s0 = lpk(ST.filter(function (x) { return x.lvl === 1; })); return lmc("איזה משפט מתאים לפתוח את הקטע?", s0.s[0], s0.s.slice(2), 0, { long: 1, ex: "הפתיחה מציגה מי, איפה ומה: " + esc(s0.s[0]) }); }
+    if (L === 0) { var o = lpk(PLOPEN); return lmc("איזה משפט מתאים לפתוח פסקה על הנושא: <b>" + o[0] + "</b>?", o[1], o.slice(2), 0, { long: 1, ex: "משפט פתיחה מציג את הנושא." }); }
+    var st = lpk(ST.filter(function (x) { return x.lvl <= [1, 2, 2, 3, 3][L] && x.s.length >= 4; }));
+    if (L <= 2 && L >= 1) { var first = st.s[0]; return lmc("איזה משפט מתאים לפתוח את הקטע?", first, st.s.slice(2), L, { long: 1, keep: 0, ex: "הפתיחה מציגה מי, איפה ומה: " + esc(first) }); }
+    if (L === 3) { var other = lpk(ST.filter(function (x) { return x.topic !== st.topic; })), intr = lpk(other.s), pos = 1 + Math.floor(Math.random() * (st.s.length - 1)), sents = st.s.slice(0, pos).concat([intr], st.s.slice(pos));
+      return lmc("איזה משפט <b>לא שייך</b> לפסקה?", intr, st.s, 3, { preT: sents.join(" "), long: 1, ex: "המשפט <b>" + esc(intr) + "</b> מדבר על נושא אחר." }); }
+    var lastS = st.s[st.s.length - 1];
+    return lmc("איזה משפט מתאים לסיים את הקטע?", lastS, st.s.slice(0, -1).slice(1).concat(ST.filter(function (x) { return x !== st; }).map(function (x) { return x.s[x.s.length - 1]; }).slice(0, 2)), 4, { preT: st.s.slice(0, -1).join(" "), long: 1, ex: "סיום טוב סוגר את מה שקרה: " + esc(lastS) });
+  },
+  w16: function (L) {
+    var st = lpk(ST.filter(function (x) { return x.lvl <= [1, 1, 2, 3, 3][L] && x.s.length >= 5; })), n = [2, 3, 4, 0, 0][L], AB = ["א", "ב", "ג", "ד"];
+    if (L === 0) { var i = Math.floor(Math.random() * (st.s.length - 2)); return lmc("איזה משפט בא <b>קודם</b> בסיפור?", st.s[i], [st.s[i + 2]], 0, { long: 1, ex: "קודם: " + esc(st.s[i]) }); }
+    if (L <= 2) { var idx = [0]; while (idx.length < n) { var r = 1 + Math.floor(Math.random() * (st.s.length - 1)); if (idx.indexOf(r) < 0) idx.push(r); } idx.sort(function (a, b) { return a - b; });
+      var mix = shuffle(idx.slice()), lab = {}; mix.forEach(function (v, k) { lab[v] = AB[k]; });
+      var right = idx.map(function (v) { return lab[v]; }).join(", "), wrongs = []; for (var g = 0; g < 12 && wrongs.length < 4; g++) { var p2 = shuffle(idx.slice()).map(function (v) { return lab[v]; }).join(", "); if (p2 !== right && wrongs.indexOf(p2) < 0) wrongs.push(p2); }
+      return lmc("מה הסדר הנכון של חלקי הסיפור?", right, wrongs, L, { pre: '<ol class="lmpparts">' + mix.map(function (v, k) { return '<li><b>' + AB[k] + '.</b> ' + esc(st.s[v]) + '</li>'; }).join("") + '</ol>', letters: 1, ex: "הסדר: " + idx.map(function (v) { return esc(st.s[v]); }).join(" ← ") }); }
+    if (L === 3) { var x = lpk(PSB.filter(function (y) { return y.d >= 2; })); return lmc("בסיפור יש בעיה. איזה פתרון מתאים להמשך?", x.s, x.w.concat(shuffle(PSB.filter(function (y) { return y !== x; })).map(function (y) { return y.s; })), 3, { bigw: x.p, long: 1, keep: 1, ex: esc(x.s) }); }
+    var last = st.s[st.s.length - 1];
+    return lmc("איזה סוף מתאים לסיפור?", last, ST.filter(function (x) { return x !== st && x.lvl === st.lvl; }).map(function (x) { return x.s[x.s.length - 1]; }), 4, { preT: st.s.slice(0, -1).join(" "), long: 1, ex: esc(last) });
+  },
+  w17: function (L) {
+    var c = lpk(LCLAIM);
+    if (L <= 2) return lmc("הטענה: <b>" + c[0] + "</b> איזה משפט הוא נימוק לטענה?", c[1], c.slice(2, 5), L, { long: 1, ex: "נימוק עונה על השאלה ״למה?״: " + esc(c[1]) });
+    if (L === 3) return lmc("לאיזו טענה מתאים הנימוק הזה?", c[0], LCLAIM.filter(function (x) { return x !== c; }).map(function (x) { return x[0]; }), 3, { bigw: c[1], long: 1, ex: "הטענה: " + esc(c[0]) });
+    return lmc("הטענה: <b>" + c[0] + "</b> איזה משפט מציג <b>טענת נגד</b>?", c[5], [c[1], c[2], c[3]], 4, { long: 1, ex: "טענת נגד מציגה את הצד השני: " + esc(c[5]) + " כותב טוב מזכיר אותה ועונה עליה." });
+  }
+};
+/* ---------- a practice round ---------- */
+function lmpTopic(id) { var k = id.charAt(0); return LMAP[k] && LMAP[k].t.filter(function (t) { return t.id === id; })[0]; }
+function lmpGen(id, L) {
+  var g = LMPG[id]; if (!g) return null;
+  for (var l = L; l >= 0; l--) { for (var tr = 0; tr < 6; tr++) { var it = null; try { it = g(l); } catch (e) { it = null; } if (it && (it.k === "type" || (it.opts && it.opts.length >= 2 && it.a >= 0))) return it; } }
+  return null;
+}
+function lmpItems(id, L) {
+  var n = LMPN[L], out = [], sig = {}, tries = 0;
+  while (out.length < n && tries++ < n * 8) { var it = lmpGen(id, L); if (!it) break; var s = (it.q || "") + "|" + (it.w || "") + "|" + (it.bigw || it.big || it.preT || it.preC || it.pre || "") + "|" + (it.opts ? it.opts[it.a] : ""); if (sig[s]) continue; sig[s] = 1; it.tp = id; out.push(it); }
+  for (var fl = L - 1; fl >= 0 && out.length < n; fl--) { tries = 0; while (out.length < n && tries++ < n * 6) { var f2 = lmpGen(id, fl); if (!f2) break; var s2 = (f2.q || "") + "|" + (f2.w || "") + "|" + (f2.bigw || f2.big || f2.preT || f2.preC || f2.pre || "") + "|" + (f2.opts ? f2.opts[f2.a] : ""); if (sig[s2]) continue; sig[s2] = 1; f2.tp = id; out.push(f2); } }
+  if (L >= 3 && out.length >= 6) {
+    var t = lmpTopic(id), k = id.charAt(0), prev = LMAP[k].t.filter(function (x) { return x !== t && x.s <= t.s && LMPG[x.id]; });
+    shuffle(prev).slice(0, 2).forEach(function (x, i) { var r = lmpGen(x.id, 2); if (r) { r.tp = x.id; r.rev = 1; out[out.length - 1 - i] = r; } });
+    out = shuffle(out);
+  }
+  return out;
+}
+function lmpRec(p, id) { p.lmp = p.lmp || {}; var r = p.lmp[id]; if (!r) r = p.lmp[id] = { lv: 0, b: [null, null, null, null, null], n: 0 }; return r; }
+G5INIT.lmp = function () { if (!GM.ex.tid || !lmpTopic(GM.ex.tid)) { var p0 = cur(), t0 = p0 && lmNext(p0, secOf(p0) === "write" ? "w" : "r"); GM.ex.tid = t0 && LMPG[t0.id] ? t0.id : "r1"; } GM.ex.lv = Math.max(0, Math.min(4, GM.ex.lv || 0)); GM.items = lmpItems(GM.ex.tid, GM.ex.lv); GM.n = GM.items.length; };
+function lmpOpen(id, L) {
+  var t = lmpTopic(id), p = cur(); if (!t || !p) return;
+  if (L === undefined || L === null) L = Math.min(4, lmpRec(p, id).lv);
+  gmOpen("lmp"); GM.ex = { tid: id, lv: L };
+  GAMES.lmp.n = "תרגול: " + t.n; GAMES.lmp.hello = "רמה " + (L + 1) + " מתוך 5: " + LMPLV[L] + ". " + (L === 0 ? "מתחילים בקטן." : (L === 4 ? "רמת מומחה: צריך 90% כדי לסיים את הנושא." : "כדי לעלות רמה צריך 80%."));
+  gmBegin(); renderGPlay();
+}
+/* typing questions (spelling, look-cover-write) */
+function lmpType(it) {
+  var showing = it.show && !it.hid && !it.done;
+  var h = '<div class="gpanel gcenter gq lmptype"><p class="gqq">' + it.q + '</p>' +
+    (it.emo ? '<div class="gqbig">' + lemo(it.emo) + '</div>' : "") +
+    (it.show ? '<div class="gqbig"><span class="gqw lmpshow' + (showing ? "" : " gone") + '">' + (showing || it.done ? esc(it.show) : "&nbsp;") + '</span></div>' : "") +
+    (it.say && TTS.ok && !it.show ? '<button class="btn sm quiet" id="gqsay">' + IC.speaker + 'השמעה</button>' : "");
+  if (!showing) h += '<label class="vh" for="lmpin">המילה</label><input id="lmpin" class="lcin" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(it.val || "") + '"' + (it.done ? " disabled" : "") + '>';
+  if (it.done) h += gmFb(it.good, it.good ? "נכון. <b>" + esc(it.w) + "</b>" : "כותבים: <b>" + esc(it.w) + "</b>. כתבת: " + esc(it.val || "")) + '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (GM.i + 1 >= GM.n ? "לסיום" : "הבא") + '</button></div>';
+  else if (!showing) h += (GM.msg ? gmFb(false, GM.msg) : "") + '<div class="nav-row"><button class="btn primary lg" id="lmpok">בדיקה</button></div>';
+  $("main").innerHTML = gmFrame(h + '</div>'); gmBind();
+  if ($("gqsay")) $("gqsay").addEventListener("click", function () { gmRead(it.say); });
+  if (!it.spoke && it.say && TTS.ok && !it.show) { it.spoke = 1; setTimeout(function () { gmRead(it.say); }, 250); }
+  if (showing) { setTimeout(function () { if (GM.items[GM.i] === it && GM.ph === "play") { it.hid = 1; renderGPlay(); } }, it.ms || 1800); return; }
+  var inp = $("lmpin"); if (inp && !it.done) { setTimeout(function () { inp.focus(); }, 40); }
+  function check() {
+    var v = inp.value.trim(), c = v.replace(/[^א-ת]/g, ""); if (!c) { inp.focus(); return; }
+    it.val = v;
+    if (c === it.w) { it.done = true; it.good = true; it.sc = GM.tries === 0 ? 1 : 0.5; gmCredit(it.sc); if (it.sc === 1) confetti(14); renderGPlay(); return; }
+    if (GM.tries >= 1) { it.done = true; it.good = false; it.sc = 0; gmCredit(0); renderGPlay(); return; }
+    GM.tries++; var d = plLev(c, it.w); GM.msg = d === 1 ? "כמעט! יש אות אחת שצריך לתקן. נסו שוב." : "לא בדיוק. נסו שוב."; gmOops();
+    if (it.show) it.hid = 0;
+    renderGPlay();
+  }
+  if ($("lmpok")) $("lmpok").addEventListener("click", check);
+  if (inp && !it.done) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+}
+function lmpPlay() {
+  var it = GM.items[GM.i]; if (!it) { gmFinish(); return; }
+  if (it.k === "type") { lmpType(it); return; }
+  gmQ();
+  var tag = document.querySelector(".stage .gq"); if (tag) tag.insertAdjacentHTML("afterbegin", '<div class="lmphead"><span class="pltag">רמה ' + (GM.ex.lv + 1) + ' · ' + LMPLV[GM.ex.lv] + '</span>' + (it.rev ? '<span class="lmprev">חזרה: ' + esc((lmpTopic(it.tp) || {}).n || "") + '</span>' : "") + '</div>');
+  if (it.flash && !it.done) {
+    var big = document.querySelector(".stage .gqbig"), op = document.querySelector(".stage .gopts");
+    if (!big || !op) return;
+    if (it.flashed) { big.classList.add("lmpgone"); return; }
+    op.style.visibility = "hidden";
+    if (!document.getElementById("lmpflash")) op.insertAdjacentHTML("beforebegin", '<p class="small" id="lmpflash">קוראים מהר: המילים ייעלמו עוד רגע.</p>');
+    setTimeout(function () { if (GM.items[GM.i] !== it) return; it.flashed = 1; big.classList.add("lmpgone"); op.style.visibility = ""; var f = document.getElementById("lmpflash"); if (f) f.remove(); }, it.flash);
+  }
+  if (it.flash && it.done) { var b2 = document.querySelector(".stage .gqbig"); if (b2) b2.classList.remove("lmpgone"); }
+}
+function lmpFinish(p) {
+  var id = GM.ex.tid, L = GM.ex.lv, pc = Math.round(GM.sc / Math.max(1, GM.n) * 100), r = lmpRec(p, id), pass = pc >= LMPPASS[L];
+  r.b[L] = Math.max(r.b[L] || 0, pc); r.n++; r.t = Date.now();
+  r.h = (r.h || []).concat([{ t: r.t, lv: L, sc: pc }]).slice(-30);
+  GM.ex.pc = pc; GM.ex.pass = pass; GM.ex.up = false;
+  if (pass && L >= r.lv && L < 4) { r.lv = L + 1; GM.ex.up = true; }
+  if (pass && L === 4 && !r.done) { r.done = 1; GM.ex.top = true; }
+  GM.ex.miss = GM.items.filter(function (x) { return !(x.sc >= 1); }).slice(0, 5).map(function (x) { return { q: String(x.q || "").replace(/<[^>]+>/g, ""), a: x.k === "type" ? x.w : String(x.opts[x.a]).replace(/<[^>]+>/g, "") }; });
+}
+function lmpLadder(r, cur) {
+  return '<ol class="lmpladder" aria-label="רמות התרגול">' + LMPLV.map(function (n, i) {
+    var st = r.done || i < r.lv ? "ok" : (i === r.lv ? "open" : "lock"), b = r.b[i];
+    return '<li class="' + st + (i === cur ? " cur" : "") + '"><b>' + (i + 1) + '</b><span>' + n + '</span><em>' + (st === "ok" ? "עבר" : (st === "open" ? "פתוחה" : "נעולה")) + (b !== null && b !== undefined ? " · " + b + "%" : "") + '</em></li>';
+  }).join("") + '</ol>';
+}
+function lmpEnd() {
+  var p = cur(), id = GM.ex.tid, L = GM.ex.lv, t = lmpTopic(id), r = lmpRec(p, id), pc = GM.ex.pc, k = gmStars(pc), g = GAMES.lmp;
+  var msg = GM.ex.top ? "סיימת את כל חמש הרמות בנושא הזה. הנושא סומן כנלמד במפת הלמידה." :
+    GM.ex.up ? "עלית לרמה " + (L + 2) + ": " + LMPLV[L + 1] + ". הרמה הבאה מאתגרת יותר." :
+    GM.ex.pass ? "עברת את הרמה הזאת." : "כדי לעלות רמה צריך " + LMPPASS[L] + "%. עוד סבב ברמה הזאת יעזור" + (pc < 50 && L > 0 ? ", ואפשר גם לחזור רמה אחת לחיזוק." : ".");
+  GM.mood = k >= 2 ? "cheer" : (k === 1 ? "happy" : "think");
+  var nextL = GM.ex.up ? L + 1 : L, h = gmCrumb() + '<section class="stage st-lmp" style="--gc:' + g.col + '"><div class="gpanel gend"><div class="gendowl" aria-hidden="true">' + owlSvg(GM.mood) + '</div><span class="eyebrow">רמה ' + (L + 1) + ': ' + LMPLV[L] + '</span><h2>' + esc(t.n) + '</h2><div class="gbig">' + gmStarHTML(k) + '</div><p class="gpc">' + pc + '% נכון</p><p>' + msg + '</p>' + lmpLadder(r, L);
+  if (GM.ex.miss && GM.ex.miss.length && !GM.ex.pass) h += '<details class="lmpmiss"><summary>על מה כדאי לחזור</summary><ul>' + GM.ex.miss.map(function (m) { return '<li>' + esc(m.q) + ' <b>' + esc(m.a) + '</b></li>'; }).join("") + '</ul></details>';
+  h += '<div class="nav-row">' + (GM.ex.top ? '' : '<button class="btn primary lg" data-lmpgo="' + nextL + '">' + (GM.ex.up ? "לרמה " + (L + 2) + ": " + LMPLV[L + 1] : "עוד סבב ברמה " + (L + 1)) + '</button>') +
+    (GM.ex.up || GM.ex.top ? '<button class="btn" data-lmpgo="' + L + '">עוד סבב ברמה ' + (L + 1) + '</button>' : '') + (!GM.ex.pass && L > 0 ? '<button class="btn" data-lmpgo="' + (L - 1) + '">לרמה ' + L + '</button>' : '') +
+    '<button class="btn quiet" id="lmpmap">למפת הלמידה</button></div></div></section>';
+  $("main").innerHTML = h; gmBind();
+  if (GM.ex.up || GM.ex.top) confetti(GM.ex.top ? 40 : 24); snd(GM.ex.pass ? "win" : "tick");
+  each("[data-lmpgo]", function (b) { b.addEventListener("click", function () { lmpOpen(id, +b.getAttribute("data-lmpgo")); }); });
+  $("lmpmap").addEventListener("click", function () { gmStop(); V.lmk = id.charAt(0); go("lmap"); });
+}
+/* the practice button in every topic of the map */
+function lmpBtn(t, p, big) {
+  if (!LMPG[t.id]) return "";
+  var r = (p.lmp || {})[t.id] || { lv: 0, b: [], n: 0 }, dots = "";
+  for (var i = 0; i < 5; i++) dots += '<i class="' + (r.done || i < r.lv ? "ok" : (i === r.lv ? "on" : "")) + '"></i>';
+  return '<button class="btn ' + (big ? "primary" : "sm") + ' lmpbtn" data-lmp="' + t.id + '" title="תרגול מדורג בחמש רמות"><span class="lmpdots" aria-hidden="true">' + dots + '</span>' + (r.done ? "תרגול: כל הרמות עברו" : (big ? "תרגול מדורג · " : "תרגול · ") + "רמה " + (r.lv + 1) + "/5") + '</button>';
+}
+(function () {
+  var oA = lmActs; lmActs = function (t, p, big) { return lmpBtn(t, p, big) + oA(t, p, big); };
+})();
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-lmp]"); if (!b) return;
+  var id = b.getAttribute("data-lmp"); snd("tick");
+  if (ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv)) stuScreen(curId);
+  lmpOpen(id);
+});
+/* ===== LMP-END ===== */
 /* ===== LMT-BEGIN: learning map in the teacher dashboard — every topic in order; the teacher sends a whole topic
    (its games, worksheets and reading/writing practice) to learners' "המשימות שלי", by each learner's ladder ===== */
 TASKK.write = "כתיבה מתוך קטע";
