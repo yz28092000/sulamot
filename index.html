@@ -4696,8 +4696,31 @@ function micActive() { return RD.st === "starting" || RD.st === "listening" || R
 function micTickStop() { if (RD.tick) { clearInterval(RD.tick); RD.tick = null; } }
 function micAbort() {
   micTickStop();
-  if (micActive()) { RD.st = "idle"; if (DICT) { try { DICT.stop().then(null, function () {}); } catch (e) {} } }
+  if (RDX.cd && !RDX.man) rdxCountStop();
+  if (micActive()) { RD.st = "idle"; micDrop(); }
 }
+/* MICGUARD: close the microphone at once; a new recording waits until the old one has closed (2.5 seconds at most) */
+var MICP = null, MICG = { o: null, st: "", t: 0 };
+function micDrop() {
+  if (!DICT) return; var p = null;
+  try { if (DICT.abort) DICT.abort(); else p = DICT.stop(); } catch (e) {}
+  if (p && p.then) { var q = MICP = p.then(null, function () {}).then(function () { if (MICP === q) MICP = null; }); }
+}
+function micFree(fn) {
+  if (!MICP) { fn(); return; }
+  var d = false, run = function () { if (d) return; d = true; MICP = null; fn(); };
+  MICP.then(run); setTimeout(run, 2500);
+}
+function micCancel() { if (RD.st !== "starting" || Date.now() - (RD.tS || 0) < 1000) return; micAbort(); RD.err = ""; micUi(); }
+/* no state may last forever: opening is limited to 30 seconds, and closing to 6 */
+setInterval(function () {
+  var o = micActive() ? RD : (WSM.on ? WSM : null), now = Date.now();
+  if (!o) { MICG.o = null; return; }
+  if (MICG.o !== o || MICG.st !== o.st) { MICG = { o: o, st: o.st, t: now }; return; }
+  var age = now - MICG.t; if (!(o.st === "finishing" && age > 6000) && !(o.st === "starting" && age > 30000)) return;
+  var why = o.st === "starting" ? "dismissed" : "stopped"; MICG.o = null; micDrop();
+  if (o === WSM) wsMicFinish(why); else { micFinish(why); micUi(); }
+}, 1000);
 function micReset() { micAbort(); RD = micBlank(); }
 function micErr(code) {
   if (code === "not_granted") return "לא ניתנה הרשאה למיקרופון. לוחצים על סמל המנעול שבשורת הכתובת, מאשרים את המיקרופון, ואז מנסים שוב.";
@@ -4707,6 +4730,8 @@ function micErr(code) {
   if (code === "stopped" || code === "viewer_stopped") return "ההקלטה הופסקה לפני שנשמע משהו.";
   if (code === "audio_capture") return "המיקרופון לא זמין: אולי הוא תפוס בתוכנה אחרת או לא מחובר. סוגרים תוכנות שמשתמשות במיקרופון ומנסים שוב.";
   if (code === "network") return "החיבור לאינטרנט נקטע באמצע ההקלטה. בודקים את החיבור ומנסים שוב.";
+  if (code === "stalled") return "המיקרופון הפסיק להגיב. בודקים שאין תוכנה או כרטיסייה אחרת שמשתמשת בו, ומנסים שוב.";
+  if (code === "no_speech") return "לא נשמע קול במשך זמן רב, ולכן ההקלטה נסגרה. מתקרבים למיקרופון ומנסים שוב.";
   if (code === "hidden") return "ההקלטה נעצרה כי עברו לחלון אחר. חוזרים לכאן ומנסים שוב.";
   return "הייתה תקלה במיקרופון או בשירות הזיהוי. נסה שוב.";
 }
@@ -4727,7 +4752,8 @@ function micInit() {
     }
   });
   DICT.onState(function (e) {
-    if (WSM.on) { wsMicEv("s", e); return; }
+    if (WSM.on) { if (WSM.st !== "starting" || WSM.go) wsMicEv("s", e); return; }
+    if (RD.st === "starting" && !RD.go) return; /* still the end of the previous recording */
     if (e.state === "listening") {
       if (RD.st === "starting") {
         RD.st = "listening"; RDX.words = rdxWords(RD.scope); RDX.tW = {}; RDX.pre = null; rdxClear();
@@ -4742,12 +4768,16 @@ function micStart(scope) {
   if (!DICT || micActive() || RDX.man) return;
   T.rx = 1;
   stopSpeech(); micTickStop();
-  RD = micBlank(); RD.st = "starting"; RD.scope = scope; RD.sid = G.sid;
+  RD = micBlank(); RD.st = "starting"; RD.scope = scope; RD.sid = G.sid; RD.tS = Date.now();
   micUi();
-  var pr;
-  try { pr = DICT.start({ language: "he" }); } catch (e) { RD.st = "idle"; RD.err = micErr("upstream_error"); micUi(); return; }
-  pr.then(function () {}, function (e) {
-    if (RD.st === "starting" || RD.st === "listening") { micTickStop(); RD.st = "idle"; RD.err = micErr(e && e.code); micUi(); }
+  var my = RD;
+  micFree(function () {
+    if (RD !== my || my.st !== "starting") return;
+    var pr; my.go = true;
+    try { pr = DICT.start({ language: "he" }); } catch (e) { RD.st = "idle"; RD.err = micErr("upstream_error"); micUi(); return; }
+    pr.then(function () {}, function (e) {
+      if (RD === my && (RD.st === "starting" || RD.st === "listening")) { micTickStop(); rdxCountStop(); RD.st = "idle"; RD.err = micErr(e && e.code); micUi(); }
+    });
   });
 }
 function micStop() {
@@ -4756,7 +4786,11 @@ function micStop() {
   DICT.stop().then(null, function () {});
 }
 function micFinish(reason) {
-  micTickStop();
+  try { micFinish0(reason); }
+  catch (e) { try { console.warn("mic", e); } catch (x) {} micTickStop(); rdxCountStop(); if (RD.st !== "done" || !RD.res) { RD.st = "idle"; RD.err = micErr("upstream_error"); } }
+}
+function micFinish0(reason) {
+  micTickStop(); rdxCountStop();
   var st = STORY[RD.sid];
   var heard = (RD.text + " " + RD.partial).trim();
   if (!st || (!RD.t0 && !heard)) { RD.st = "idle"; RD.err = micErr(reason); micUi(); return; }
@@ -5063,9 +5097,9 @@ function dockUi() {
   if (!on) return;
   var b = $("dockgo"), pc = $("dockpace"), act = RD.st === "listening";
   b.className = "dockbtn" + (act ? " recording" : "");
-  b.disabled = RD.st === "starting" || RD.st === "finishing";
-  b.setAttribute("aria-label", act ? "סיום ההקלטה וקבלת משוב" : "התחלת הקלטה של קריאת כל הקטע");
-  b.innerHTML = RD.st === "starting" ? "מבקש גישה למיקרופון…" : (RD.st === "finishing" ? "מעבד…" : (act ? IC.stop + "סיום וקבלת משוב" : IC.mic + "הקלטת קריאה"));
+  b.disabled = RD.st === "finishing";
+  b.setAttribute("aria-label", RD.st === "starting" ? "ביטול ההקלטה" : act ? "סיום ההקלטה וקבלת משוב" : "התחלת הקלטה של קריאת כל הקטע");
+  b.innerHTML = RD.st === "starting" ? "פותח את המיקרופון… (ביטול)" : (RD.st === "finishing" ? "מעבד…" : (act ? IC.stop + "סיום וקבלת משוב" : IC.mic + "הקלטת קריאה"));
   pc.hidden = !(act || RD.st === "finishing");
 }
 function micLive() {
@@ -5088,8 +5122,8 @@ function micUi() {
   var scopeAll = RD.scope < 0;
   sc.textContent = RD.st === "idle" && !RD.res ? "" : (scopeAll ? "כל הקטע" : "משפט " + (RD.scope + 1));
   go.hidden = RD.st === "listening" || RD.st === "finishing";
-  go.disabled = RD.st === "starting";
-  go.innerHTML = IC.mic + (RD.st === "starting" ? "מבקש גישה למיקרופון…" : (RD.res ? "הקלטה חדשה של כל הקטע" : "התחלת הקלטה: כל הקטע"));
+  go.disabled = false;
+  go.innerHTML = IC.mic + (RD.st === "starting" ? "פותח את המיקרופון… (ביטול)" : (RD.res ? "הקלטה חדשה של כל הקטע" : "התחלת הקלטה: כל הקטע"));
   stp.hidden = !(RD.st === "listening" || RD.st === "finishing"); stp.disabled = RD.st === "finishing";
   var rec = RD.st === "listening" || RD.st === "finishing";
   live.hidden = !rec; pb.hidden = !rec;
@@ -5112,9 +5146,9 @@ function micBind() {
   if (!$("micgo")) return;
   RDX.man = null; RDX.words = null; rdxCountStop();
   if ($("rdxmango")) $("rdxmango").addEventListener("click", rdxManStart);
-  $("micgo").addEventListener("click", function () { micStart(-1); });
+  $("micgo").addEventListener("click", function () { if (RD.st === "starting") micCancel(); else micStart(-1); });
   $("micstop").addEventListener("click", micStop);
-  if ($("dockgo")) $("dockgo").addEventListener("click", function () { if (RD.st === "listening") micStop(); else micStart(-1); });
+  if ($("dockgo")) $("dockgo").addEventListener("click", function () { if (RD.st === "listening") micStop(); else if (RD.st === "starting") micCancel(); else micStart(-1); });
   each("[data-mic]", function (b) { b.addEventListener("click", function () { micStart(parseInt(b.getAttribute("data-mic"), 10)); }); });
   micUi();
 }
@@ -15407,7 +15441,7 @@ function wsItemHTML(it, gi) {
     if (r && r.st) h += '<div class="wmaps wsmap"><div class="wline">' + r.st.map(function (t) { return '<span class="wd ' + t.k + '"' + (t.k === "x" || t.k === "a" ? ' title="' + esc(t.h ? "נשמע: " + t.h : "דולג") + '"' : '') + '>' + esc(t.w) + '</span>'; }).join("") + '</div></div><p class="small">ירוק: נקרא נכון. צהוב: כמעט. אדום: נקרא אחרת או דולג. אפור: לא נקרא.</p>';
     else h += (it.grid ? '<div class="wsrgrid">' + it.words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join("") + '</div>' : '<div class="wspara big">' + esc(it.text) + '</div>');
     h += '<div class="wsrd">';
-    if (rec) h += '<span class="wsrecdot" aria-hidden="true"></span><span class="wsrdt" data-rdt="' + gi + '" role="status">' + (WSM.st === "starting" ? "מחכים לאישור המיקרופון…" : (WSM.st === "finishing" ? "מסיימים ובודקים…" : "מקליטים. קוראים בקול…")) + '</span>' + (WSM.st === "finishing" ? '' : '<button class="btn primary" data-wmstop="' + gi + '">' + IC.stop + 'סיום הקריאה</button>');
+    if (rec) h += '<span class="wsrecdot" aria-hidden="true"></span><span class="wsrdt" data-rdt="' + gi + '" role="status">' + (WSM.st === "starting" ? "מחכים לאישור המיקרופון…" : (WSM.st === "finishing" ? "מסיימים ובודקים…" : "מקליטים. קוראים בקול…")) + '</span>' + (WSM.st === "finishing" ? '' : '<button class="btn primary" data-wmstop="' + gi + '">' + IC.stop + (WSM.st === "starting" ? 'ביטול' : 'סיום הקריאה') + '</button>');
     else if (a.run) h += '<button class="btn primary" data-rd="' + gi + '">' + IC.stop + 'סיום</button><span class="wsrdt" data-rdt="' + gi + '">קוראים…</span>';
     else {
       if (DICT && !ch) h += '<button class="btn primary" data-wmic="' + gi + '">' + IC.mic + (r ? 'הקלטה חוזרת' : 'קוראים עם הקלטה') + '</button>';
@@ -15756,11 +15790,15 @@ var WSM = { on: false };
 function wsRerender() { if (V.view === "wsdo" && WS.sheet) { var y = window.scrollY; renderWSDo(); window.scrollTo(0, y); } }
 function wsMicStart(g) {
   if (!DICT || WSM.on || micActive()) return;
-  var pr; try { pr = DICT.start({ language: "he" }); } catch (e) { WSM = { on: false, err: micErr("upstream_error"), eg: g }; wsRerender(); return; }
   try { stopSpeech(); } catch (e) {}
   var a = WS.ans[g]; if (a && a.run) a.run = false;
   WSM = { on: true, g: g, st: "starting", text: "", partial: "", t0: 0, tFirst: 0, t1: 0, tick: null };
-  pr.then(function () {}, function (e) { if (WSM.on && WSM.g === g && (WSM.st === "starting" || WSM.st === "listening")) { clearInterval(WSM.tick); WSM = { on: false, err: micErr(e && e.code), eg: g }; wsRerender(); } });
+  var my = WSM;
+  micFree(function () {
+    if (WSM !== my || !my.on) return;
+    var pr; my.go = true; try { pr = DICT.start({ language: "he" }); } catch (e) { WSM = { on: false, err: micErr("upstream_error"), eg: g }; wsRerender(); return; }
+    pr.then(function () {}, function (e) { if (WSM === my && (WSM.st === "starting" || WSM.st === "listening")) { clearInterval(WSM.tick); WSM = { on: false, err: micErr(e && e.code), eg: g }; wsRerender(); } });
+  });
   wsRerender();
 }
 function wsMicEv(k, e) {
@@ -15771,15 +15809,15 @@ function wsMicEv(k, e) {
   else if (e.state === "idle") wsMicFinish(e.reason);
 }
 function wsMicTick() { if (!WSM.on) return; var el = document.querySelector('[data-rdt="' + WSM.g + '"]'); if (!el || WSM.st !== "listening") return; el.textContent = "מקליטים · " + Math.round((Date.now() - WSM.t0) / 1000) + " שניות · נשמעו " + wtok((WSM.text + " " + WSM.partial).trim()).length + " מילים"; }
-function wsMicStop() { if (!WSM.on || !DICT) return; WSM.t1 = Date.now(); WSM.st = "finishing"; try { DICT.stop().then(null, function () {}); } catch (e) {} wsRerender(); }
-function wsMicAbort() { if (WSM.on) { clearInterval(WSM.tick); WSM = { on: false }; try { if (DICT) DICT.stop().then(null, function () {}); } catch (e) {} } }
+function wsMicStop() { if (!WSM.on || !DICT) return; if (WSM.st === "starting") { wsMicAbort(); wsRerender(); return; } WSM.t1 = Date.now(); WSM.st = "finishing"; try { DICT.stop().then(null, function () {}); } catch (e) {} wsRerender(); }
+function wsMicAbort() { if (WSM.on) { clearInterval(WSM.tick); WSM = { on: false }; micDrop(); } }
 function wsMicFinish(reason) {
   clearInterval(WSM.tick);
   var g = WSM.g, heard = (WSM.text + " " + WSM.partial).trim(), t1 = WSM.t1 || Date.now(), t0 = WSM.tFirst || WSM.t0 || t1;
   WSM = { on: false };
   if (V.view !== "wsdo" || !WS.sheet) return;
   var F = wsFlat()[g]; if (!F) return; var it = F.it;
-  if (wtok(heard).length < 2) { WSM.err = reason === "not_granted" || reason === "dismissed" ? micErr(reason) : "לא נשמע מספיק כדי לזהות טעויות. קוראים בקול ברור, קרוב למיקרופון ובמקום שקט, ומנסים שוב."; WSM.eg = g; wsRerender(); return; }
+  if (wtok(heard).length < 2) { WSM.err = reason && reason !== "stopped" && reason !== "viewer_stopped" ? micErr(reason) : "לא נשמע מספיק כדי לזהות טעויות. קוראים בקול ברור, קרוב למיקרופון ובמקום שקט, ומנסים שוב."; WSM.eg = g; wsRerender(); return; }
   var secs = Math.max(2, (t1 - t0) / 1000), r = analyzeReading(it.grid ? [it.words.join(" ")] : [it.text], heard, secs), errs = r.a + r.x + r.skip, wpm = Math.round(r.covered / (secs / 60));
   WS.ans[g] = { ms: Math.round(secs * 1000), n: r.covered, e: errs === 0 ? 0 : (errs <= 2 ? 1 : 2), mic: { acc: r.acc, a: r.a, x: r.x, skip: r.skip, cut: r.cut, n: r.n, covered: r.covered, errs: errs, wpm: wpm, st: r.st.map(function (t) { return { w: t.w, h: t.h, k: t.k }; }) } };
   var p = cur(); if (p && r.covered >= 5) { p.aloud = p.aloud || []; p.aloud.push({ t: Date.now(), s: "ws", sc: -1, acc: Math.round(r.acc * 100) / 100, n: r.covered, wpm: wpm }); if (p.aloud.length > 300) p.aloud.splice(0, p.aloud.length - 300); persist(curId); }
@@ -20685,7 +20723,7 @@ function erBind(it) {
 }
 /* reading aloud: words light up as they are read; the lock opens when enough are read right */
 var ERREC = null;
-function erRecStop() { if (ERREC) { var r = ERREC; ERREC = null; try { r.onend = null; r.stop(); } catch (e) {} } }
+function erRecStop() { if (ERREC) { var r = ERREC; ERREC = null; clearInterval(r.slmT); r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch (e) {} } }
 function erSim(a, b) { if (a === b) return true; if (Math.min(a.length, b.length) < 3) return false; var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; for (j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length] <= 1; }
 function erMatch(it, said) {
   var w = it.w.map(function (x) { return hPlain(x); }), s = wtok(said).map(function (x) { return hPlain(x); }), n = w.length, m = s.length, D = [], i, j;
@@ -20695,20 +20733,39 @@ function erMatch(it, said) {
 }
 function erRecStart(it) {
   var C = window.SpeechRecognition || window.webkitSpeechRecognition; if (!C) return;
-  erRecStop(); var r = new C(); ERREC = r; r.lang = "he-IL"; r.interimResults = true; r.continuous = true; it.listen = 1; it.said = ""; it.got = []; it.msg = "";
-  var fin = "";
-  function live() { if (V.view !== "gplay" || GM.id !== "eroom" || GM.items[GM.i] !== it) { erRecStop(); return false; } return true; }
-  r.onresult = function (e) {
-    if (!live()) return;
-    var tmp = ""; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += " " + e.results[k][0].transcript; else tmp += " " + e.results[k][0].transcript; }
-    it.said = fin + " " + tmp; var got = erMatch(it, it.said); it.got = got;
-    each("#ersign .erw", function (el, i) { el.classList.toggle("hit", !!got[i]); });
-    if (it.w.every(function (_, i) { return got[i]; })) { erRecStop(); erVoiceEnd(it); }
-  };
-  r.onerror = function (e) { if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) { erRecStop(); it.listen = 0; it.msg = "אין הרשאה למיקרופון. אפשר לפתור בלי מיקרופון."; renderGPlay(); } };
-  r.onend = function () { if (ERREC === r) { ERREC = null; if (live()) erVoiceEnd(it); } };
-  try { r.start(); } catch (e) { it.listen = 0; }
-  renderGPlay();
+  erRecStop(); it.listen = 1; it.said = ""; it.got = []; it.msg = "";
+  var fin = "", tries = 0, tAll = Date.now(), tEv = tAll;
+  function live() { if (V.view !== "gplay" || GM.id !== "eroom" || GM.items[GM.i] !== it) { erRecStop(); it.listen = 0; return false; } return true; }
+  function fail(m) { erRecStop(); it.listen = 0; it.msg = m; renderGPlay(); }
+  /* one recognizer; if it closes or goes silent before anything was heard, another one is opened */
+  function open() {
+    var r = new C(); ERREC = r; r.lang = "he-IL"; r.interimResults = true; r.continuous = true; tEv = Date.now();
+    r.onresult = function (e) {
+      if (!live()) return; tEv = Date.now();
+      var tmp = ""; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += " " + e.results[k][0].transcript; else tmp += " " + e.results[k][0].transcript; }
+      it.said = fin + " " + tmp; var got = erMatch(it, it.said); it.got = got;
+      each("#ersign .erw", function (el, i) { el.classList.toggle("hit", !!got[i]); });
+      if (it.w.every(function (_, i) { return got[i]; })) { erRecStop(); erVoiceEnd(it); }
+    };
+    r.onerror = function (e) {
+      var c = e && e.error;
+      if (c === "not-allowed" || c === "service-not-allowed") fail("אין הרשאה למיקרופון. אפשר לפתור בלי מיקרופון.");
+      else if (c === "audio-capture") fail("המיקרופון לא זמין. אפשר לנסות שוב או לפתור בלי מיקרופון.");
+    };
+    r.onend = function () { if (ERREC === r) { erRecStop(); again(); } };
+    r.slmT = setInterval(function () {
+      if (ERREC !== r || !live()) { clearInterval(r.slmT); return; }
+      var now = Date.now();
+      if (now - tAll > 60000) { erRecStop(); erVoiceEnd(it); } else if (now - tEv > (it.said.trim() ? 7000 : 12000)) { erRecStop(); again(); }
+    }, 1000);
+    try { r.start(); } catch (e) { erRecStop(); again(); }
+  }
+  function again() {
+    if (!live() || !it.listen) return;
+    if (it.said.trim() || ++tries > 3) { erVoiceEnd(it); return; }
+    setTimeout(function () { if (it.listen && !ERREC && live()) open(); }, 250);
+  }
+  open(); renderGPlay();
 }
 function erVoiceEnd(it) {
   if (!it.listen) return; it.listen = 0; it.tries++;
@@ -21719,32 +21776,66 @@ function sbStart() {
 /* ---------- 1. voice: the browser's speech recognition, same interface as the dictation capability ---------- */
 function sbMakeDict() {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
-  var hp = [], hf = [], hs = [], rec = null, on = false, stopping = false, listening = false, settled = false, fatal = "", restarts = 0, t0 = 0, doneFn = null, rejFn = null, resFn = null, guard = null;
-  /* robustness: words still "in the air" when the recognizer stops are kept, short network drops restart quietly,
+  var hp = [], hf = [], hs = [], doneFns = [], rec = null, alive = false, started = false, on = false, stopping = false, listening = false, settled = false, granted = false, fatal = "";
+  var seq = 0, quick = 0, quiet = 0, stalls = 0, netErr = 0, got = false, tSpawn = 0, tEv = 0, tSound = 0, nextAt = 0, resFn = null, rejFn = null, guard = null, wd = null;
+  /* robustness: words still "in the air" when a recognizer closes are kept; a recognizer that closes, or that stays open
+     but goes silent (browsers do both), is replaced quietly; every state has a time limit, so the recording never hangs;
      and on Android (where each final result repeats the earlier ones) only the new words are taken */
-  var lastPart = "", finAcc = "", netErr = 0, android = /Android/i.test(navigator.userAgent || "");
-  function em(a, e) { a.forEach(function (f) { try { f(e); } catch (x) {} }); }
+  var lastPart = "", finAcc = "", android = /Android/i.test(navigator.userAgent || "");
+  function em(a, e) { a.slice().forEach(function (f) { try { f(e); } catch (x) { try { console.warn("mic", x); } catch (y) {} } }); }
+  function kill() {
+    var r = rec; rec = null; alive = false; if (!r) return;
+    r.onstart = r.onresult = r.onerror = r.onend = r.onsoundstart = r.onspeechstart = r.onsoundend = null;
+    try { r.abort(); } catch (e) {}
+  }
+  function flush() { var t = String(lastPart).trim(); lastPart = ""; if (t) { em(hf, { text: t }); em(hp, { text: "" }); } }
+  function again(ms) { nextAt = Date.now() + ms; var my = seq; setTimeout(function () { if (my === seq) tick(); }, ms + 5); }
+  function spawn() {
+    kill(); lastPart = ""; finAcc = ""; started = false; got = false; tSpawn = tEv = Date.now(); tSound = 0;
+    try { var r = new SR(); rec = r; alive = true; attach(r); r.start(); }
+    catch (e) { kill(); if (++quick > 5) { fatal = fatal || "unavailable"; finish(); } else again(400); }
+  }
+  /* the recognizer is open but no longer answers: keep what was heard and open a new one */
+  function stall() {
+    flush(); kill();
+    if (++stalls > 4 || (!settled && stalls > 2)) { fatal = "stalled"; finish(); return; }
+    again(200);
+  }
+  function tick() {
+    if (!on || stopping) return;
+    var now = Date.now();
+    if (document.hidden) { tEv = now; if (tSound) tSound = now; if (!started) tSpawn = now; return; }
+    if (!alive) { if (now >= nextAt) spawn(); return; }
+    if (!started) { if ((settled || granted) && now - tSpawn > 5000) stall(); return; }
+    if ((tSound && now - tSound > 8000) || now - tEv > 15000) stall();
+  }
   function attach(r) {
-    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; lastPart = ""; finAcc = "";
+    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     r.onstart = function () {
-      if (!settled) { settled = true; if (resFn) resFn(); }
-      if (!listening) { listening = true; em(hs, { state: "listening" }); }
+      if (rec !== r) return; started = true; tEv = Date.now();
+      if (!settled) { settled = true; clearTimeout(guard); if (resFn) resFn(); }
+      if (!listening && !stopping) { listening = true; em(hs, { state: "listening" }); }
     };
+    r.onsoundstart = r.onspeechstart = function () { if (rec === r) { tEv = Date.now(); if (!tSound) tSound = tEv; } };
+    r.onsoundend = function () { tSound = 0; };
     r.onresult = function (ev) {
+      if (rec !== r) return;
+      tEv = Date.now(); tSound = 0; got = true; quick = quiet = stalls = netErr = 0;
       var part = "";
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var res = ev.results[i], t = res[0] ? res[0].transcript : "";
         if (res.isFinal) {
           var tt = String(t).trim();
           if (android && finAcc && tt.indexOf(finAcc) === 0) { var nw = tt.slice(finAcc.length).trim(); finAcc = tt; tt = nw; } else if (android) finAcc = tt;
-          if (tt) em(hf, { text: tt }); lastPart = "";
+          lastPart = ""; if (tt) em(hf, { text: tt });
         } else part += t;
       }
       if (android && finAcc && part.trim().indexOf(finAcc) === 0) part = part.trim().slice(finAcc.length);
-      lastPart = part; netErr = 0;
+      lastPart = part;
       em(hp, { text: part });
     };
     r.onerror = function (ev) {
+      if (rec !== r) return;
       var c = ev && ev.error;
       if (c === "not-allowed" || c === "service-not-allowed") fatal = "not_granted";
       else if (c === "audio-capture") fatal = "audio_capture";
@@ -21754,52 +21845,54 @@ function sbMakeDict() {
     };
     r.onend = function () {
       if (rec !== r) return;
-      if (String(lastPart).trim()) { em(hf, { text: String(lastPart).trim() }); em(hp, { text: "" }); lastPart = ""; }
-      if (on && !stopping && !fatal && (settled || netErr) && restarts < 60) {
-        restarts++;
-        var go = function (left) {
-          if (!on) return; if (stopping) { finish(); return; } if (rec !== r) return;
-          try { var n2 = new SR(); rec = n2; attach(n2); n2.start(); }
-          catch (e) { rec = r; if (left > 0) setTimeout(function () { go(left - 1); }, 400); else finish(); }
-        };
-        setTimeout(function () { go(2); }, netErr ? 350 : 60);
-        return;
-      }
-      finish();
+      rec = null; alive = false; flush();
+      if (!on) return;
+      if (stopping || fatal) { finish(); return; }
+      quick = !got && Date.now() - tSpawn < 1200 ? quick + 1 : 0; quiet = got ? 0 : quiet + 1;
+      if (quick > (settled ? 12 : 5)) fatal = netErr ? "network" : "stalled"; else if (quiet > 40) fatal = "no_speech";
+      if (fatal) { finish(); return; }
+      again(netErr ? 350 : (quick ? Math.min(1500, 150 * quick) : 60));
     };
   }
+  function clear() { on = false; stopping = false; listening = false; seq++; clearTimeout(guard); clearInterval(wd); kill(); lastPart = ""; }
   function finish() {
     if (!on) return;
-    on = false; clearTimeout(guard);
-    var was = listening; listening = false;
-    if (!settled) { settled = true; if (rejFn) rejFn({ code: fatal || "unavailable" }); }
-    else if (was) em(hs, { state: "idle", reason: fatal || "stopped" });
-    else em(hs, { state: "idle", reason: fatal || "stopped" });
-    var d = doneFn; doneFn = null; if (d) d();
+    var was = settled, code = fatal || "stopped", rj = rejFn, d = doneFns; doneFns = [];
+    settled = true; clear();
+    if (!was && rj) rj({ code: code }); 
+    em(hs, { state: "idle", reason: code });
+    d.forEach(function (f) { f(); });
+  }
+  /* closes at once and reports nothing: used when the recording is no longer wanted */
+  function drop() {
+    if (!on) return;
+    var rj = settled ? null : rejFn, d = doneFns; doneFns = []; settled = true; clear();
+    if (rj) rj({ code: "stopped" }); d.forEach(function (f) { f(); });
   }
   return {
     onPartial: function (f) { hp.push(f); },
     onFinal: function (f) { hf.push(f); },
     onState: function (f) { hs.push(f); },
+    abort: drop,
     start: function () {
-      var self = this;
-      /* pressed again while the previous recording is still closing: wait for it, then start */
-      if (on && stopping) return new Promise(function (res, rej) { var pd = doneFn; doneFn = function () { if (pd) pd(); setTimeout(function () { self.start().then(res, rej); }, 60); }; });
+      drop(); /* a previous recording that is still closing never blocks a new one */
       return new Promise(function (res, rej) {
-        if (on) { rej({ code: "busy" }); return; }
-        on = true; stopping = false; listening = false; settled = false; fatal = ""; restarts = 0; t0 = Date.now(); resFn = res; rejFn = rej; doneFn = null;
-        try { rec = new SR(); attach(rec); rec.start(); }
-        catch (e) { on = false; rej({ code: "unavailable" }); return; }
-        guard = setTimeout(function () { if (on && !settled) { fatal = fatal || "dismissed"; try { rec.abort(); } catch (e) {} finish(); } }, 20000);
+        on = true; settled = false; fatal = ""; quick = quiet = stalls = netErr = 0; nextAt = 0; resFn = res; rejFn = rej;
+        var my = ++seq;
+        try { navigator.permissions.query({ name: "microphone" }).then(function (s) { granted = s.state === "granted"; }, function () {}); } catch (e) {}
+        wd = setInterval(tick, 1000);
+        guard = setTimeout(function () { if (on && my === seq && !settled) { fatal = fatal || "dismissed"; finish(); } }, 20000);
+        spawn();
       });
     },
     stop: function () {
       return new Promise(function (res) {
         if (!on) { res(); return; }
+        doneFns.push(res); if (stopping) return;
         stopping = true; em(hs, { state: "finishing" });
-        var prev = doneFn; doneFn = function () { if (prev) prev(); res(); };
-        try { rec.stop(); } catch (e) { finish(); return; }
-        setTimeout(function () { if (on) finish(); }, 4000);
+        if (!alive || !rec) { finish(); return; }
+        var my = seq; setTimeout(function () { if (on && my === seq) { flush(); finish(); } }, 3000);
+        try { rec.stop(); } catch (e) { flush(); finish(); }
       });
     }
   };
@@ -21844,14 +21937,15 @@ function sbMediaBind(txId, noteId, ownerId, fromAdmin, onSent) {
   }
   if (!mic || !bar) return;
   if (!sbVoiceOk()) { mic.hidden = true; return; }
-  var R = null;
+  var R = null, opening = false;
   function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
   function ui(on) { bar.hidden = !on; mic.disabled = on; if (tx.form) tx.form.classList.toggle("sbrecing", on); }
   function stopAll() { if (!R) return; clearInterval(R.iv); clearTimeout(R.cap); try { R.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
   mic.addEventListener("click", function () {
-    if (R) return;
-    note("");
+    if (R || opening) return;
+    opening = true; note("");
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      opening = false; if (!tx.isConnected) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"], type = "";
       for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { type = types[i]; break; }
       var rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream), chunks = [];
@@ -21877,9 +21971,9 @@ function sbMediaBind(txId, noteId, ownerId, fromAdmin, onSent) {
         }).catch(function (e) { note(e2eErrText(e)); });
       };
       rec.start(250); ui(true); tm.textContent = "מקליט… 0:00";
-      R.iv = setInterval(function () { if (R) tm.textContent = "מקליט… " + fmt((Date.now() - R.t0) / 1000) + " (עד 2:00)"; }, 500);
+      R.iv = setInterval(function () { if (R && !tx.isConnected) { R.send = false; try { R.rec.stop(); } catch (e) { stopAll(); R = null; } return; } if (R) tm.textContent = "מקליט… " + fmt((Date.now() - R.t0) / 1000) + " (עד 2:00)"; }, 500);
       R.cap = setTimeout(function () { if (R) { R.send = true; R.rec.stop(); } }, 120000);
-    }, function () { note("אין גישה למיקרופון. מאשרים בדפדפן גישה למיקרופון ומנסים שוב."); });
+    }).catch(function () { opening = false; note("אין גישה למיקרופון. מאשרים בדפדפן גישה למיקרופון ומנסים שוב."); });
   });
   $(txId + "-recx").addEventListener("click", function () { if (R) { R.send = false; R.rec.stop(); } });
   $(txId + "-recs").addEventListener("click", function () { if (R) { R.send = true; R.rec.stop(); } });

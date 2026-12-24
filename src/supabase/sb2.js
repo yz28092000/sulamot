@@ -8,32 +8,66 @@
 /* ---------- 1. voice: the browser's speech recognition, same interface as the dictation capability ---------- */
 function sbMakeDict() {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
-  var hp = [], hf = [], hs = [], rec = null, on = false, stopping = false, listening = false, settled = false, fatal = "", restarts = 0, t0 = 0, doneFn = null, rejFn = null, resFn = null, guard = null;
-  /* robustness: words still "in the air" when the recognizer stops are kept, short network drops restart quietly,
+  var hp = [], hf = [], hs = [], doneFns = [], rec = null, alive = false, started = false, on = false, stopping = false, listening = false, settled = false, granted = false, fatal = "";
+  var seq = 0, quick = 0, quiet = 0, stalls = 0, netErr = 0, got = false, tSpawn = 0, tEv = 0, tSound = 0, nextAt = 0, resFn = null, rejFn = null, guard = null, wd = null;
+  /* robustness: words still "in the air" when a recognizer closes are kept; a recognizer that closes, or that stays open
+     but goes silent (browsers do both), is replaced quietly; every state has a time limit, so the recording never hangs;
      and on Android (where each final result repeats the earlier ones) only the new words are taken */
-  var lastPart = "", finAcc = "", netErr = 0, android = /Android/i.test(navigator.userAgent || "");
-  function em(a, e) { a.forEach(function (f) { try { f(e); } catch (x) {} }); }
+  var lastPart = "", finAcc = "", android = /Android/i.test(navigator.userAgent || "");
+  function em(a, e) { a.slice().forEach(function (f) { try { f(e); } catch (x) { try { console.warn("mic", x); } catch (y) {} } }); }
+  function kill() {
+    var r = rec; rec = null; alive = false; if (!r) return;
+    r.onstart = r.onresult = r.onerror = r.onend = r.onsoundstart = r.onspeechstart = r.onsoundend = null;
+    try { r.abort(); } catch (e) {}
+  }
+  function flush() { var t = String(lastPart).trim(); lastPart = ""; if (t) { em(hf, { text: t }); em(hp, { text: "" }); } }
+  function again(ms) { nextAt = Date.now() + ms; var my = seq; setTimeout(function () { if (my === seq) tick(); }, ms + 5); }
+  function spawn() {
+    kill(); lastPart = ""; finAcc = ""; started = false; got = false; tSpawn = tEv = Date.now(); tSound = 0;
+    try { var r = new SR(); rec = r; alive = true; attach(r); r.start(); }
+    catch (e) { kill(); if (++quick > 5) { fatal = fatal || "unavailable"; finish(); } else again(400); }
+  }
+  /* the recognizer is open but no longer answers: keep what was heard and open a new one */
+  function stall() {
+    flush(); kill();
+    if (++stalls > 4 || (!settled && stalls > 2)) { fatal = "stalled"; finish(); return; }
+    again(200);
+  }
+  function tick() {
+    if (!on || stopping) return;
+    var now = Date.now();
+    if (document.hidden) { tEv = now; if (tSound) tSound = now; if (!started) tSpawn = now; return; }
+    if (!alive) { if (now >= nextAt) spawn(); return; }
+    if (!started) { if ((settled || granted) && now - tSpawn > 5000) stall(); return; }
+    if ((tSound && now - tSound > 8000) || now - tEv > 15000) stall();
+  }
   function attach(r) {
-    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; lastPart = ""; finAcc = "";
+    r.lang = "he-IL"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     r.onstart = function () {
-      if (!settled) { settled = true; if (resFn) resFn(); }
-      if (!listening) { listening = true; em(hs, { state: "listening" }); }
+      if (rec !== r) return; started = true; tEv = Date.now();
+      if (!settled) { settled = true; clearTimeout(guard); if (resFn) resFn(); }
+      if (!listening && !stopping) { listening = true; em(hs, { state: "listening" }); }
     };
+    r.onsoundstart = r.onspeechstart = function () { if (rec === r) { tEv = Date.now(); if (!tSound) tSound = tEv; } };
+    r.onsoundend = function () { tSound = 0; };
     r.onresult = function (ev) {
+      if (rec !== r) return;
+      tEv = Date.now(); tSound = 0; got = true; quick = quiet = stalls = netErr = 0;
       var part = "";
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var res = ev.results[i], t = res[0] ? res[0].transcript : "";
         if (res.isFinal) {
           var tt = String(t).trim();
           if (android && finAcc && tt.indexOf(finAcc) === 0) { var nw = tt.slice(finAcc.length).trim(); finAcc = tt; tt = nw; } else if (android) finAcc = tt;
-          if (tt) em(hf, { text: tt }); lastPart = "";
+          lastPart = ""; if (tt) em(hf, { text: tt });
         } else part += t;
       }
       if (android && finAcc && part.trim().indexOf(finAcc) === 0) part = part.trim().slice(finAcc.length);
-      lastPart = part; netErr = 0;
+      lastPart = part;
       em(hp, { text: part });
     };
     r.onerror = function (ev) {
+      if (rec !== r) return;
       var c = ev && ev.error;
       if (c === "not-allowed" || c === "service-not-allowed") fatal = "not_granted";
       else if (c === "audio-capture") fatal = "audio_capture";
@@ -43,52 +77,54 @@ function sbMakeDict() {
     };
     r.onend = function () {
       if (rec !== r) return;
-      if (String(lastPart).trim()) { em(hf, { text: String(lastPart).trim() }); em(hp, { text: "" }); lastPart = ""; }
-      if (on && !stopping && !fatal && (settled || netErr) && restarts < 60) {
-        restarts++;
-        var go = function (left) {
-          if (!on) return; if (stopping) { finish(); return; } if (rec !== r) return;
-          try { var n2 = new SR(); rec = n2; attach(n2); n2.start(); }
-          catch (e) { rec = r; if (left > 0) setTimeout(function () { go(left - 1); }, 400); else finish(); }
-        };
-        setTimeout(function () { go(2); }, netErr ? 350 : 60);
-        return;
-      }
-      finish();
+      rec = null; alive = false; flush();
+      if (!on) return;
+      if (stopping || fatal) { finish(); return; }
+      quick = !got && Date.now() - tSpawn < 1200 ? quick + 1 : 0; quiet = got ? 0 : quiet + 1;
+      if (quick > (settled ? 12 : 5)) fatal = netErr ? "network" : "stalled"; else if (quiet > 40) fatal = "no_speech";
+      if (fatal) { finish(); return; }
+      again(netErr ? 350 : (quick ? Math.min(1500, 150 * quick) : 60));
     };
   }
+  function clear() { on = false; stopping = false; listening = false; seq++; clearTimeout(guard); clearInterval(wd); kill(); lastPart = ""; }
   function finish() {
     if (!on) return;
-    on = false; clearTimeout(guard);
-    var was = listening; listening = false;
-    if (!settled) { settled = true; if (rejFn) rejFn({ code: fatal || "unavailable" }); }
-    else if (was) em(hs, { state: "idle", reason: fatal || "stopped" });
-    else em(hs, { state: "idle", reason: fatal || "stopped" });
-    var d = doneFn; doneFn = null; if (d) d();
+    var was = settled, code = fatal || "stopped", rj = rejFn, d = doneFns; doneFns = [];
+    settled = true; clear();
+    if (!was && rj) rj({ code: code }); 
+    em(hs, { state: "idle", reason: code });
+    d.forEach(function (f) { f(); });
+  }
+  /* closes at once and reports nothing: used when the recording is no longer wanted */
+  function drop() {
+    if (!on) return;
+    var rj = settled ? null : rejFn, d = doneFns; doneFns = []; settled = true; clear();
+    if (rj) rj({ code: "stopped" }); d.forEach(function (f) { f(); });
   }
   return {
     onPartial: function (f) { hp.push(f); },
     onFinal: function (f) { hf.push(f); },
     onState: function (f) { hs.push(f); },
+    abort: drop,
     start: function () {
-      var self = this;
-      /* pressed again while the previous recording is still closing: wait for it, then start */
-      if (on && stopping) return new Promise(function (res, rej) { var pd = doneFn; doneFn = function () { if (pd) pd(); setTimeout(function () { self.start().then(res, rej); }, 60); }; });
+      drop(); /* a previous recording that is still closing never blocks a new one */
       return new Promise(function (res, rej) {
-        if (on) { rej({ code: "busy" }); return; }
-        on = true; stopping = false; listening = false; settled = false; fatal = ""; restarts = 0; t0 = Date.now(); resFn = res; rejFn = rej; doneFn = null;
-        try { rec = new SR(); attach(rec); rec.start(); }
-        catch (e) { on = false; rej({ code: "unavailable" }); return; }
-        guard = setTimeout(function () { if (on && !settled) { fatal = fatal || "dismissed"; try { rec.abort(); } catch (e) {} finish(); } }, 20000);
+        on = true; settled = false; fatal = ""; quick = quiet = stalls = netErr = 0; nextAt = 0; resFn = res; rejFn = rej;
+        var my = ++seq;
+        try { navigator.permissions.query({ name: "microphone" }).then(function (s) { granted = s.state === "granted"; }, function () {}); } catch (e) {}
+        wd = setInterval(tick, 1000);
+        guard = setTimeout(function () { if (on && my === seq && !settled) { fatal = fatal || "dismissed"; finish(); } }, 20000);
+        spawn();
       });
     },
     stop: function () {
       return new Promise(function (res) {
         if (!on) { res(); return; }
+        doneFns.push(res); if (stopping) return;
         stopping = true; em(hs, { state: "finishing" });
-        var prev = doneFn; doneFn = function () { if (prev) prev(); res(); };
-        try { rec.stop(); } catch (e) { finish(); return; }
-        setTimeout(function () { if (on) finish(); }, 4000);
+        if (!alive || !rec) { finish(); return; }
+        var my = seq; setTimeout(function () { if (on && my === seq) { flush(); finish(); } }, 3000);
+        try { rec.stop(); } catch (e) { flush(); finish(); }
       });
     }
   };
@@ -133,14 +169,15 @@ function sbMediaBind(txId, noteId, ownerId, fromAdmin, onSent) {
   }
   if (!mic || !bar) return;
   if (!sbVoiceOk()) { mic.hidden = true; return; }
-  var R = null;
+  var R = null, opening = false;
   function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
   function ui(on) { bar.hidden = !on; mic.disabled = on; if (tx.form) tx.form.classList.toggle("sbrecing", on); }
   function stopAll() { if (!R) return; clearInterval(R.iv); clearTimeout(R.cap); try { R.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
   mic.addEventListener("click", function () {
-    if (R) return;
-    note("");
+    if (R || opening) return;
+    opening = true; note("");
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      opening = false; if (!tx.isConnected) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"], type = "";
       for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) { type = types[i]; break; }
       var rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream), chunks = [];
@@ -166,9 +203,9 @@ function sbMediaBind(txId, noteId, ownerId, fromAdmin, onSent) {
         }).catch(function (e) { note(e2eErrText(e)); });
       };
       rec.start(250); ui(true); tm.textContent = "מקליט… 0:00";
-      R.iv = setInterval(function () { if (R) tm.textContent = "מקליט… " + fmt((Date.now() - R.t0) / 1000) + " (עד 2:00)"; }, 500);
+      R.iv = setInterval(function () { if (R && !tx.isConnected) { R.send = false; try { R.rec.stop(); } catch (e) { stopAll(); R = null; } return; } if (R) tm.textContent = "מקליט… " + fmt((Date.now() - R.t0) / 1000) + " (עד 2:00)"; }, 500);
       R.cap = setTimeout(function () { if (R) { R.send = true; R.rec.stop(); } }, 120000);
-    }, function () { note("אין גישה למיקרופון. מאשרים בדפדפן גישה למיקרופון ומנסים שוב."); });
+    }).catch(function () { opening = false; note("אין גישה למיקרופון. מאשרים בדפדפן גישה למיקרופון ומנסים שוב."); });
   });
   $(txId + "-recx").addEventListener("click", function () { if (R) { R.send = false; R.rec.stop(); } });
   $(txId + "-recs").addEventListener("click", function () { if (R) { R.send = true; R.rec.stop(); } });
