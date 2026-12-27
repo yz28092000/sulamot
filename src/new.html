@@ -3094,6 +3094,9 @@ u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: v
 .recbt { display: flex; flex-wrap: wrap; gap: 6px; } .recau { width: 100%; margin-top: 10px; }
 .recan { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .recnotes { padding-inline-start: 1.2em; }
 .recok { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: .95rem; } .recok input { margin-top: 5px; }
+.recgood { margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: #e3f5ea; border: 2px solid #2f9e5b; color: #14532d; }
+.recdel { color: #b3261e; } .recask { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: 2px solid #b3261e; background: #fdecea; color: #4a1410; }
+.recask .recyes { background: #b3261e; color: #fff; }
 /* RECSCSS-END */
 </style>
 
@@ -14692,6 +14695,9 @@ var RSTORE = (function () {
     put: function (p, b) { return db("readwrite", function (s) { return s.put(b, p); }); }, get: function (p) { return db("readonly", function (s) { return s.get(p); }).then(function (b) { if (!b) throw new Error("missing"); return b; }); },
     del: function (ps) { return db("readwrite", function (s) { ps.forEach(function (p) { s.delete(p); }); }); } };
 })();
+var RMEM = { b: {}, q: [] };
+function recKeep(p, b) { if (!RMEM.b[p]) RMEM.q.push(p); RMEM.b[p] = b; var sum = 0; for (var i = RMEM.q.length - 1; i >= 0; i--) { var k = RMEM.q[i]; sum += (RMEM.b[k] && RMEM.b[k].size) || 0; if (sum > 80 * 1048576) { delete RMEM.b[k]; RMEM.q.splice(i, 1); } } return b; }
+function recGet(x) { return RMEM.b[x.path] ? Promise.resolve(RMEM.b[x.path]) : RSTORE.get(x.path).then(function (b) { return recKeep(x.path, b); }); }
 var RAI = null, RCF = { kind: "story", sid: "", text: "", title: "", filt: "all", msg: "", busy: "", rec: null, wait: false, open: {}, url: {}, del: "", ok: false };
 function recCan() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
 function recTeach() { return ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv); }
@@ -14729,6 +14735,7 @@ function recErr(e) {
   if (m === "rate_limited") return "הגעתם למכסת הבדיקות. אפשר לנסות שוב מאוחר יותר.";
   if (m === "not_configured") return "הבדיקה האוטומטית לא מופעלת באתר.";
   if (m === "decode") return "הדפדפן לא מצליח לפענח את סוג הקובץ הזה. מומלץ קובץ MP3, M4A או WAV.";
+  if (m === "blocked") return "הקובץ שמור בתיקייה, אבל המחשב הזה לא הצליח להוריד אותו. אם מותקנים בו סינון אינטרנט או אנטי־וירוס, ייתכן שהם חוסמים קובצי שמע מהאתר, וצריך לבקש מהם לאשר את uxqbgveeenxwybontxpv.supabase.co. " + (e.why ? "(" + e.why + ")" : "");
   if (m === "missing") return "קובץ השמע לא נמצא במכשיר הזה.";
   return "הפעולה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב.";
 }
@@ -14739,7 +14746,7 @@ function recSave(pid, blob, o) {
   var rid = uid(), mime = String(blob.type || "audio/webm").split(";")[0], ext = o.ext || (/mp4/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : /mpeg/.test(mime) ? "mp3" : /wav/.test(mime) ? "wav" : "webm");
   var x = { id: rid, t: Date.now(), n: String(o.title || "").trim().slice(0, 80) || RKIND[o.kind][1], k: o.kind, m: mime, sz: blob.size, d: o.dur ? Math.round(o.dur) : 0, src: o.src, path: RSTORE.path(pid, rid, ext) };
   if (RSTORE.local) x.loc = 1; if (o.sid) x.sid = o.sid; if (o.text) x.tx = String(o.text).slice(0, 4000); if (o.an) x.an = o.an; if (o.ad) x.ad = 1;
-  return RSTORE.put(x.path, blob, mime).then(function () { if (!P[pid]) { RSTORE.del([x.path]); return null; } P[pid].recs.push(x); recTrim(P[pid]); persist(pid); return x; });
+  return RSTORE.put(x.path, blob, mime).then(function () { recKeep(x.path, blob); if (!P[pid]) { RSTORE.del([x.path]); return null; } P[pid].recs.push(x); recTrim(P[pid]); persist(pid); return x; });
 }
 /* the word-by-word map is kept for the 12 newest results only, so the learner's record stays small */
 function recTrim(p) { var k = 0; p.recs.slice().sort(function (a, b) { return b.t - a.t; }).forEach(function (x) { if (x.an && x.an.map && ++k > 12) delete x.an.map; }); }
@@ -14775,7 +14782,7 @@ function recTarget(x) { var st = x.sid && STORY[x.sid]; return st ? st.s : (x.tx
 function recAnalyze(pid, rid, ai) {
   var p = P[pid], x = p && (p.recs || []).filter(function (y) { return y.id === rid; })[0]; if (!x || RCF.busy) return;
   RCF.busy = rid; RCF.msg = ""; RCF.open[rid] = 1; recRe();
-  RSTORE.get(x.path).then(recPcm).then(function (s) {
+  recGet(x).then(recPcm).then(function (s) {
     var m = recMeasure(s.pcm), an = { t: Date.now(), act: m.act, sp: m.sp, pn: m.pn, pl: m.pl, cut: s.cut ? 1 : 0 }; x.d = Math.round(s.dur);
     if (!ai || !RAI || !m.act) return { an: an };
     var T = recTarget(x);
@@ -14792,6 +14799,7 @@ function recAnalyze(pid, rid, ai) {
   }).then(function (r) { x.an = r.an; if (!r.err) delete x.ad; recTrim(p); persist(pid); RCF.busy = ""; RCF.msg = r.err ? recErr(r.err) : (r.an.act ? "" : "לא נשמע קול בהקלטה הזאת."); recRe(); }, function (e) { RCF.busy = ""; RCF.msg = recErr(e); recRe(); });
 }
 /* ---- the folder ---- */
+function recSay(m, ok) { RCF.msg = m; RCF.good = ok ? m : ""; recRe(); }
 function recRe() { if (V.view === "recs") { var y = window.scrollY; renderRecs(); window.scrollTo(0, y); } }
 function recAnHTML(x) {
   var a = x.an; if (!a) return "";
@@ -14816,7 +14824,9 @@ function recItemHTML(p, x, T) {
   var h = '<li class="recit"><div class="rechd"><span class="recic" aria-hidden="true">' + K[0] + '</span><div class="rectt"><b>' + esc(x.n) + '</b><span class="small">' + K[1] + ' · ' + fmtD(x.t) + (x.d ? ' · ' + recSec(x.d) : '') + ({ up: " · קובץ שהועלה", live: " · נשמר מתוך קריאה באתר" }[x.src] || "") + '</span></div>' +
     '<div class="recbt">' + (RCF.url[x.id] ? '' : '<button class="btn sm primary" data-recp="' + x.id + '">' + IC.play + 'השמעה</button>') +
     (T ? '<button class="btn sm" data-reca="' + x.id + '"' + (RCF.busy ? " disabled" : "") + '>' + (busy ? "מנתח…" : x.an ? "ניתוח חוזר" : "ניתוח") + '</button>' : '') + (x.an ? '<button class="btn sm quiet" data-reco="' + x.id + '" aria-expanded="' + !!op + '">' + (op ? "הסתרת התוצאות" : "תוצאות") + '</button>' : '') +
-    (T ? '<button class="btn sm quiet" data-recd="' + x.id + '">הורדה</button><button class="btn sm quiet" data-recx="' + x.id + '">' + (RCF.del === x.id ? "למחוק? לחיצה נוספת" : "מחיקה") + '</button>' : '') + '</div></div>';
+    (T ? '<button class="btn sm quiet" data-recd="' + x.id + '">הורדה</button>' : (typeof STU !== "undefined" && STU && STU.pv ? '<button class="btn sm quiet" data-rect="1">לניתוח במסך המורה</button>' : '')) +
+    (T || !x.ad ? '<button class="btn sm quiet recdel" data-recx="' + x.id + '" aria-label="הסרת ' + esc(x.n) + '">🗑 הסרה</button>' : '') + '</div></div>';
+  if (RCF.del === x.id) h += '<div class="recask" role="alert"><b>להסיר את ״' + esc(x.n) + '״?</b> הקובץ יימחק ואי אפשר לשחזר אותו.' + (x.ad ? ' התוצאות שכבר נוספו לנתוני הקריאה יישארו.' : '') + '<div class="nav-row"><button class="btn sm recyes" data-recy="' + x.id + '">כן, להסיר</button><button class="btn sm" data-recn="1">ביטול</button></div></div>';
   if (RCF.url[x.id]) h += '<audio controls src="' + RCF.url[x.id] + '" class="recau"></audio>';
   if (busy) h += '<p class="small" role="status">מודדים זמנים ועצירות, ומתמללים. זה יכול לקחת עד שתי דקות.</p>';
   if (x.an && op) h += '<div class="recan">' + recAnHTML(x) + (T && x.an.acc !== undefined && x.an.n >= 5 && x.an.wpm ? (x.ad ? '<p class="small">✓ נכלל בנתוני הקריאה של התלמיד.</p>' : '<button class="btn sm" data-recadd="' + x.id + '">הוספה לנתוני הקריאה והדוחות</button>') : '') + '</div>';
@@ -14838,7 +14848,7 @@ function renderRecs() {
     else h += '<div class="nav-row">' + (recCan() ? '<button class="btn primary lg" id="recgo"' + (RCF.wait ? " disabled" : "") + '>' + IC.mic + 'הקלטה עכשיו</button>' : '') + '<label class="btn lg recup" tabindex="0" role="button">⬆ העלאת קובץ שמע<input type="file" id="recfile" class="vh" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.webm,.flac,.amr" tabindex="-1"' + (RCF.wait ? " disabled" : "") + '></label><span class="small">MP3, M4A, WAV, הודעה קולית מוואטסאפ ועוד. עד 25 מגה.</span></div>';
     h += '</div>';
   }
-  h += (RCF.msg ? '<div class="fb" role="status">' + esc(RCF.msg) + '</div>' : '') + '</section>';
+  h += (RCF.msg ? '<div class="' + (RCF.msg === RCF.good ? "recgood" : "fb") + '" role="status">' + esc(RCF.msg) + '</div>' : '') + '</section>';
   h += '<section class="card"><div class="row"><button class="chip" data-recf="all" aria-pressed="' + (RCF.filt === "all") + '">הכול (' + all.length + ')</button>' + Object.keys(RKIND).map(function (k) { return '<button class="chip" data-recf="' + k + '" aria-pressed="' + (RCF.filt === k) + '">' + RKIND[k][0] + ' ' + RKIND[k][1] + ' (' + all.filter(function (x) { return x.k === k; }).length + ')</button>'; }).join("") + '</div>';
   if (T && RAI && all.length) h += '<label class="recok"><input type="checkbox" id="recok"' + (RCF.ok ? " checked" : "") + '> <span>יש אישור מההורים לשלוח הקלטות לתמלול ולבדיקה של Google Gemini. בלי הסימון נמדדים רק זמנים ועצירות, כאן בדפדפן.</span></label>';
   h += L.length ? '<ul class="recl">' + L.map(function (x) { return recItemHTML(p, x, T); }).join("") + '</ul>' : '<p>עוד אין כאן הקלטות.</p>';
@@ -14848,7 +14858,7 @@ function recAdd(blob, o) {
   var pid = curId; if ((P[pid].recs || []).length >= RLIM) { RCF.msg = "יש כבר " + RLIM + " הקלטות בתיקייה. מוחקים הקלטות ישנות כדי לפנות מקום."; recRe(); return; }
   var sid = RCF.kind === "story" && RCF.sid; o.kind = RCF.kind; o.sid = sid || ""; o.title = sid ? STORY[sid].title : (RCF.title || o.title); o.text = sid || RCF.kind === "other" ? "" : RCF.text.trim();
   RCF.wait = true; RCF.msg = "שומר את ההקלטה…"; recRe();
-  recSave(pid, blob, o).then(function () { RCF.wait = false; RCF.msg = "ההקלטה נשמרה בתיקייה."; RCF.title = ""; RCF.text = ""; snd("ok"); recRe(); }, function () { RCF.wait = false; RCF.keep = { b: blob, o: o }; RCF.msg = "השמירה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב."; recRe(); });
+  recSave(pid, blob, o).then(function () { RCF.wait = false; RCF.msg = RCF.good = "ההקלטה נשמרה בתיקייה."; RCF.title = ""; RCF.text = ""; snd("ok"); recRe(); }, function () { RCF.wait = false; RCF.keep = { b: blob, o: o }; RCF.msg = "השמירה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב."; recRe(); });
 }
 function recStart() {
   if (RCF.rec || RCF.wait) return; stopSpeech(); RCF.msg = "";
@@ -14885,16 +14895,21 @@ function recBind(p, T) {
   on("recok", "change", function () { RCF.ok = this.checked; });
   each("[data-recp]", function (b) { b.addEventListener("click", function () {
     var x = by(b.getAttribute("data-recp")); b.disabled = true; b.textContent = "טוען…";
-    RSTORE.get(x.path).then(function (bl) { RCF.url[x.id] = URL.createObjectURL(bl.type && !/octet/.test(bl.type) ? bl : new Blob([bl], { type: x.m })); recRe(); var a = document.querySelector('audio[src="' + RCF.url[x.id] + '"]'); if (a) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } }, function (e) { RCF.msg = recErr(e); recRe(); });
+    recGet(x).then(function (bl) { RCF.url[x.id] = URL.createObjectURL(bl.type && !/octet/.test(bl.type) ? bl : new Blob([bl], { type: x.m })); recRe(); var a = document.querySelector('audio[src="' + RCF.url[x.id] + '"]'); if (a) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } }, function (e) { RCF.msg = recErr(e); recRe(); });
   }); });
-  each("[data-recd]", function (b) { b.addEventListener("click", function () { var x = by(b.getAttribute("data-recd")); RSTORE.get(x.path).then(function (bl) { saveFile(x.n.replace(/[\\/:*?"<>|]/g, " ") + "." + x.path.split(".").pop(), bl); }, function (e) { RCF.msg = recErr(e); recRe(); }); }); });
+  each("[data-recd]", function (b) { b.addEventListener("click", function () { var x = by(b.getAttribute("data-recd")); recGet(x).then(function (bl) { saveFile(x.n.replace(/[\\/:*?"<>|]/g, " ") + "." + x.path.split(".").pop(), bl); }, function (e) { RCF.msg = recErr(e); recRe(); }); }); });
   each("[data-reca]", function (b) { b.addEventListener("click", function () { recAnalyze(curId, b.getAttribute("data-reca"), RCF.ok); }); });
   each("[data-reco]", function (b) { b.addEventListener("click", function () { var i = b.getAttribute("data-reco"); RCF.open[i] = !RCF.open[i]; recRe(); }); });
   each("[data-recadd]", function (b) { b.addEventListener("click", function () { var x = by(b.getAttribute("data-recadd")); if (x.ad) return; p.aloud = p.aloud || []; p.aloud.push({ t: x.t, s: x.sid || "ws", sc: -1, acc: x.an.acc, n: x.an.n, wpm: x.an.wpm, slf: x.an.slf || 0, rec: x.id }); p.aloud.sort(function (a, b2) { return a.t - b2.t; }); x.ad = 1; persist(curId); snd("ok"); recRe(); }); });
-  each("[data-recx]", function (b) { b.addEventListener("click", function () {
-    var id = b.getAttribute("data-recx"); if (RCF.del !== id) { RCF.del = id; recRe(); return; }
-    var x = by(id), pid = curId; RCF.del = "";
-    RSTORE.del([x.path]).then(function () { if (P[pid]) { P[pid].recs = P[pid].recs.filter(function (y) { return y.id !== id; }); persist(pid); } RCF.msg = "ההקלטה נמחקה."; recRe(); }, function () { RCF.msg = "המחיקה לא הצליחה. מנסים שוב."; recRe(); });
+  each("[data-recx]", function (b) { b.addEventListener("click", function () { RCF.del = b.getAttribute("data-recx"); recRe(); var y = document.querySelector("[data-recn]"); if (y) y.focus({ preventScroll: true }); }); });
+  each("[data-recn]", function (b) { b.addEventListener("click", function () { RCF.del = ""; recRe(); }); });
+  each("[data-rect]", function (b) { b.addEventListener("click", function () { var id = curId; stuScreenEnd(); cdOpen(id); go("recs"); }); });
+  each("[data-recy]", function (b) { b.addEventListener("click", function () {
+    var id = b.getAttribute("data-recy"), x = by(id), pid = curId; if (!x) return; b.disabled = true; b.textContent = "מסיר…";
+    RSTORE.del([x.path]).then(function () {
+      delete RMEM.b[x.path]; if (RCF.url[id]) { URL.revokeObjectURL(RCF.url[id]); delete RCF.url[id]; } RCF.del = "";
+      if (P[pid]) { P[pid].recs = P[pid].recs.filter(function (y) { return y.id !== id; }); persist(pid); } recSay("ההקלטה הוסרה.", 1);
+    }, function () { RCF.del = ""; recSay("ההסרה לא הצליחה. בודקים את החיבור לאינטרנט ומנסים שוב."); });
   }); });
 }
 /* ---- keeping the voice of an ordinary reading: only when it was switched on. A second listener beside the recognizer is reliable on computers only. ---- */
