@@ -21,7 +21,8 @@ Talk to the user in Hebrew. Keep answers short.
 
 - Big features live in marked blocks, e.g. `/* ===== RQ-BEGIN … RQ-END ===== */` (3D reading race), `VB` (verbs and grammar), `SIM` (spelling signs), `LMAP` (learning map), `LFORM` (letter-formation sheet), `HOME2` (student dashboard), `READ2` (reading tools), `TSNAP` (teacher snapshot), `DAYS` (study days), `VBWS` (verb worksheets). CSS blocks are marked the same way (`/* BRAND2-BEGIN */`, `HOME2CSS`, …) and sit at the end of the **last** `<style>` block so they win.
 - Games: `GAMES[id]` (with `dom`), `GART[id]` (icon), `GSCHED[id]`, `G5INIT[id]` (items for the shared question engine `gmQ`), dispatch map in `renderGPlay`.
-- Worksheets: `WSC[cat]`, `WSGEN[cat](lv)`, `WSORD`.
+- Worksheets: the shown bank is the hand-written block `WSQ` (`WSQ[cat][lv]` = list of sheet functions: `t`, `goal`, `tool`, `secs`; cats `qmain qcomp qword qspl qsent qtxt`; passages in `MTX`). The older generated cats (`WSGEN`) are marked `old:1`: kept only so saved sheets and reports open. Item type `tag` = label every line.
+- Main/secondary games: block `MSG` (`edn`, `itree`, `tgrm`). Jumping game: block `GJ` (`gjump`; stages from `gjBuild(world, stage)`, progress in `P[id].gjs`).
 - Views: `go(view)`, render dispatch `else if (v === "…")`; teacher-allowed views are listed in one long `V.view !== …` guard (add new views next to `"lmap"`, not next to `"plan"` – the build patches that spot).
 - Learner record: `P[id]`, normalised in `norm()`; save with `persist(id)`. New fields need a line in `norm()`.
 - The original Sulamot logo is `slmLogo(kind)`. The association (עמותת סולם) logo must **not** appear anywhere.

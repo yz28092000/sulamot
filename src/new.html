@@ -3098,6 +3098,40 @@ u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: v
 .recdel { color: #b3261e; } .recask { margin-top: 10px; padding: 10px 14px; border-radius: 12px; border: 2px solid #b3261e; background: #fdecea; color: #4a1410; }
 .recask .recyes { background: #b3261e; color: #fff; }
 /* RECSCSS-END */
+/* WSQCSS-BEGIN */
+.wsgoal{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;background:#fffaf0;border:1.5px solid #e6d6b0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.wsgoal p{margin:0}.wstool ol{margin:4px 0 0;padding-inline-start:20px}.wstool li{margin:2px 0}
+.wsnop{margin-inline-start:14px}
+.wstag{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.wstr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1.5px solid #ddd6ee;border-radius:12px;background:#fff;color:#1d1a33}
+.wstr.right{border-color:#2f9e5b;background:#f0fbf4}.wstr.wrong{border-color:#d9534f;background:#fff5f4}
+.wsts{flex:1;line-height:1.6}.wstb{display:flex;gap:6px;flex:none}.wstb .wsop{min-width:64px;min-height:44px;padding:6px 12px}
+.wschk{margin-top:8px;padding:8px 12px;border-radius:10px;background:#f4f1fb;color:#2b2250}.wschk label{display:flex;gap:8px;align-items:center;margin-top:4px}
+@media (max-width:640px){.wsgoal{grid-template-columns:1fr}.wstr{flex-direction:column;align-items:stretch}.wstb .wsop{flex:1}.wsnop{margin-inline-start:0;width:100%}}
+/* WSQCSS-END */
+/* GJCSS-BEGIN */
+.ednp{background:#fffdf5;border:1px solid #cdbb9a;box-shadow:0 6px 18px rgba(70,45,20,.18);padding:16px 18px;color:#2a1d12;text-align:start}
+.ednt{border-bottom:3px double #5a3a22;padding-bottom:8px;margin-bottom:8px;text-align:center}.ednt span{display:block;font-size:.85rem;color:#7a5a3a}.ednt b{font-size:1.45rem;font-family:var(--font-head),sans-serif;font-weight:700}
+.ednl{display:flex;flex-direction:column;gap:4px}.ednr{display:flex;justify-content:space-between;gap:10px;text-align:start;background:none;border:1.5px dashed transparent;border-radius:8px;padding:9px 10px;font:inherit;font-size:1.12rem;line-height:1.6;color:inherit;cursor:pointer;min-height:44px}
+.ednr:hover:not(:disabled){border-color:#c9a873;background:#fbf3df}.ednr.cut span{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:3px;color:#8d7c6c}.ednr:disabled{cursor:default}.ednr.sec{background:#fdeee9;border-color:#e3a497}.ednr.bad{background:#fff6d8;border-color:#e0b84a}.ednr em{font-style:normal;font-weight:700;color:#a5301f;flex:none}
+.ednq{text-align:center;font-size:1.1rem;margin:12px 0 4px}
+.itrg{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center;text-align:start}.itrs svg{width:100%;max-height:230px;display:block;background:linear-gradient(#d6eefa,#f3faec);border-radius:14px}.itrm{margin:8px 0 0;text-align:center;color:#2b2250;background:#f1e6d8;border-radius:10px;padding:6px 10px}.itrm small{display:block;color:#7a4e28}
+.itrc{font-size:1.25rem;line-height:1.6;background:#fff;color:#1d1a33;border:2px solid #cfe3d3;border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center}
+.itrl{animation:itrp .5s ease-out}@keyframes itrp{from{opacity:0}to{opacity:1}}
+.tgrp{background:#f8efd2;border:2px solid #d3bd80;border-radius:6px;padding:12px 16px;margin:12px 0;color:#2a2413}.tgrh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed #c9b27a;padding-bottom:6px}.tgrh b{font-size:1.2rem}.tgrc{font-weight:700}.tgrc.over{color:#b3261e}.tgrx{min-height:3em;font-size:1.25rem;margin:8px 0 0;line-height:1.6}
+.tgro{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tgro .gopt{width:auto;flex:0 1 auto}.tgro .gopt.on:not(.ok):not(.no){background:#dff0fa;border-color:#2b6c8f;color:#12394e}
+.gjbar{background:#fff;color:#1d1a33;border-radius:14px;padding:8px 14px;margin-bottom:8px;text-align:center;min-height:112px}.gjtop{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;color:#4b4766}.gjq{margin:4px 0;font-size:1.15rem;font-weight:700}.gjbig{font-size:1.5rem;line-height:1.35}.gjbig .gemo.xl{font-size:2.4rem}.gjsn{font-size:1.3rem;font-weight:600}
+.gjo{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:start}.gjo li{padding:4px 10px;border:1.5px solid #ddd6ee;border-radius:9px;line-height:1.45}.gjo li b{display:inline-block;min-width:1.6em;text-align:center;background:#ffefc2;color:#5b3a10;border-radius:7px;margin-inline-end:6px}.gjo li.ok{border-color:#2f9e5b;background:#effaf3}.gjo li.no{opacity:.55;text-decoration:line-through}
+.gjfb{margin:4px 0 0;font-weight:600;color:#8a4b00}.gjfb.ok{color:#17693a}
+.gjwrap{position:relative}.gjov{position:absolute;inset:0;background:rgba(24,30,60,.45);display:flex;align-items:safe center;justify-content:center;padding:10px;border-radius:16px;overflow:auto;z-index:3}.gjov[hidden]{display:none}
+.gjcard{background:#fff;color:#1d1a33;border-radius:16px;padding:14px 18px;max-width:640px;width:100%;text-align:center;margin:auto}.gjcard h2{margin:2px 0 8px}.gjcard .nav-row{justify-content:center}.gjwrap canvas{outline:none}.gjcard .wsstory{text-align:start;font-size:1.08rem}
+.gjmap{list-style:none;display:flex;gap:8px;margin:8px 0;padding:0;justify-content:center}.gjmap li{flex:1 1 0;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.88rem;color:#5a5672}.gjmap b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e6e9f2;color:#5a5672;font-size:.95rem}.gjmap .on b{background:#1f7a8c;color:#fff}.gjmap .on{color:#1d1a33;font-weight:700}.gjmap .done b{background:#ffd23f;color:#5b3a10}
+.gjctl{display:flex;gap:10px;justify-content:center;margin-top:8px;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}.gjctl .btn{min-height:56px;min-width:84px;font-size:1.2rem;justify-content:center;touch-action:none}.gjctl #gjup{order:2;min-width:140px}.gjctl #gjfwd{order:0}.gjctl #gjback{order:1}
+#cgcv{touch-action:manipulation}
+@media (max-width:640px){.itrg{grid-template-columns:1fr}.gjbar{padding:6px 10px}.gjo li{font-size:.95rem;padding:3px 8px}}
+@media (prefers-reduced-motion:reduce){.itrl{animation:none}}
+/* GJCSS-END */
+
 </style>
 
 <header class="app-header"><div class="bar" id="hdr"></div></header>
@@ -7854,7 +7888,7 @@ function introNums() {
   var g = 0, q = 0, ws = 0, lm = 0, lv = 3, sa = 0, sb = 0;
   try { g = Object.keys(GAMES).filter(function (k) { return !GAMES[k].hid; }).length; } catch (e) {}
   try { q = ST.reduce(function (a, x) { return a + (x.q ? x.q.length : 0); }, 0); } catch (e) {}
-  try { ws = Object.keys(WSC).length; } catch (e) {}
+  try { ws = Object.keys(WSC).filter(function (k) { return !WSC[k].old; }).length; } catch (e) {}
   try { lm = LMAP.r.t.length + LMAP.w.t.length; } catch (e) {}
   try { lv = ST.reduce(function (a, x) { return Math.max(a, x.lvl || 1); }, 1); } catch (e) {}
   try { sa = Object.keys(STA).length; sb = Object.keys(STBG).length; } catch (e) {}
@@ -7894,6 +7928,7 @@ var STEPS = [
 /* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
    Only new exercises or games are announced (not other changes): add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
 var WNEW = [
+  { at: "2026-12-27T12:00:00+02:00", t: "חדש: דפי עבודה חדשים בשש קבוצות, שלושה משחקי עיקר וטפל, ומסע הגדי: משחק קפיצות עם 20 שלבי קריאה." },
   { at: "2026-12-24T11:45:00+02:00", t: "חדש במפת הלמידה: תרגול מדורג לכל נושא, בחמש רמות שעולות לבד כשמצליחים." },
   { at: "2026-12-20T10:10:00+02:00", t: "חדש: בעיה ופתרון. דף עבודה בחמש רמות, ושלושה משחקים: סדנת הפתרונות, זוגות בעיה ופתרון, ועוזר או לא עוזר." },
   { at: "2026-12-17T00:23:00+02:00", t: "39 סיפורים חדשים בספרייה, בכל חמש הדרגות, עם שאלות הבנה." },
@@ -9901,7 +9936,7 @@ function renderPlan() {
   h += tl.length ? '<ul class="pllist">' + tl.map(function (t) { var late = !t.done && t.due && t.due < now - PD / 2; return '<li class="' + (t.done ? "done" : (late ? "late" : "")) + '"><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + (t.done ? "בוצעה ב־" + fmtD(t.done) : (t.due ? (late ? "באיחור, היה צריך עד " : "עד ") + fmtD(t.due) : "בלי תאריך")) + '</span></span>' + (par ? '' : '<button class="btn sm quiet" data-tdel="' + esc(t.id) + '">הסרה</button>') + '</li>'; }).join("") + '</ul>' : '<p class="small">אין משימות. משימה מופיעה לתלמיד בראש מסך המשחקים והספרייה, ומסומנת כבוצעה כשהוא מסיים אותה.</p>';
   if (par) h += '</section>'; else h += '<form id="pltf" class="plform"><div class="plrow"><label class="field"><span>סוג</span><select id="pltk"><option value="game">משחק</option><option value="read">סיפור בספרייה</option><option value="ws">דף עבודה</option><option value="errs">מחברת הטעויות</option><option value="trace">כתיבת אותיות</option></select></label>' +
     '<label class="field" id="pltgw"><span>איזה משחק</span><select id="pltg">' + games.map(function (k) { return '<option value="' + k + '">' + esc(GAMES[k].n) + '</option>'; }).join("") + '</select></label>' +
-    '<label class="field" id="pltww" hidden><span>איזה תחום</span><select id="pltw">' + Object.keys(WSC).filter(function (c) { return secHas(p, WSC[c].sec); }).map(function (c) { return '<option value="' + c + '">' + esc(WSC[c].n) + '</option>'; }).join("") + '</select></label>' +
+    '<label class="field" id="pltww" hidden><span>איזה תחום</span><select id="pltw">' + Object.keys(WSC).filter(function (c) { return !WSC[c].old && secHas(p, WSC[c].sec); }).map(function (c) { return '<option value="' + c + '">' + esc(WSC[c].n) + '</option>'; }).join("") + '</select></label>' +
     '<label class="field"><span>עד תאריך</span><input id="pltd" type="date" value="' + ymdIn(now + 7 * PD) + '"></label></div><div class="nav-row"><button class="btn primary" type="submit">שליחת המשימה</button></div></form></section>';
 
   /* error notebook */
@@ -13483,7 +13518,7 @@ var LMAP = {
     { id: "r19", s: 4, gr: "ב–ד", n: "אוצר מילים ומשמעות לפי ההקשר", d: "מילים דומות, הפכים ופירוש מילה מתוך המשפט.", g: ["rq"], ws: ["voc"] },
     { id: "r20", s: 4, gr: "ג–ד", n: "הסקת מסקנות", d: "מבינים את מה שלא כתוב במפורש.", g: ["infer", "blon"], ws: ["comp"] },
     { id: "r23", s: 4, gr: "ב–ד", n: "בעיה ופתרון", d: "מזהים בעיה ובוחרים פתרון מתאים, ומוצאים בעיה ופתרון בסיפור.", g: ["psfix", "psmatch", "psok"], ws: ["ps"] },
-    { id: "r21", s: 4, gr: "ג–ה", n: "עיקר וטפל, רעיון מרכזי וכותרת", d: "מה הכי חשוב בקטע, ואיזו כותרת מתאימה לו.", g: ["mine", "title"], ws: ["comp"] },
+    { id: "r21", s: 4, gr: "ג–ה", n: "עיקר וטפל, רעיון מרכזי וכותרת", d: "מה הכי חשוב בקטע, ואיזו כותרת מתאימה לו.", g: ["mine", "edn", "itree", "tgrm", "title"], ws: ["comp"] },
     { id: "r22", s: 4, gr: "ה–ו ומעלה", n: "קריאה עיונית: טענה, נימוק ועמדת הכותב", d: "קטעי מידע וטיעון: מה הכותב טוען ולמה.", g: ["arch"], ws: ["comp"], lv: 4 }
   ] },
   w: { n: "סולם הכתיבה", st: ["ניצני כתיבה", "כתיבה מבוססת ידע אלפביתי", "כתיב נכון", "משפט", "טקסט"], t: [
@@ -13537,7 +13572,7 @@ function lmNext(p, k, skip) {
 function lmCanMark() { return ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv); }
 function lmActs(t, p, big) {
   var gs = lmGames(t).slice(0, big ? 3 : 2), h = gs.map(function (g) { return '<button class="btn ' + (big ? "primary" : "sm") + '" data-lmg="' + g + '">' + (big ? "משחק: " : "") + esc(GAMES[g].n) + '</button>'; }).join("");
-  t.ws.slice(0, 1).forEach(function (c) { if (!WSC[c]) return; var lv = wsLevel(p, c).lv; h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmw="' + c + '">' + (big ? "דף עבודה: " : "דף: ") + esc(WSC[c].n) + ' · רמה ' + lv + '</button>'; });
+  (t.wq ? [t.wq] : []).forEach(function (c) { if (!WSC[c]) return; var lv = wsLevel(p, c).lv; h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmw="' + c + '">' + (big ? "דף עבודה: " : "דף: ") + esc(WSC[c].n) + ' · רמה ' + lv + '</button>'; });
   if (t.lf) h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmlf="1">דף מעקב עיצוב אותיות</button>';
   if (t.wr || t.rd) h += '<button class="btn ' + (big ? "" : "sm") + '" data-lmgo="' + (t.wr ? "wpick" : "library") + '">' + (t.wr ? "כתיבה מתוך קטע" : "קריאת סיפור") + '</button>';
   return h;
@@ -14439,7 +14474,7 @@ var LMT = { k: "r", open: null, sel: {}, due: "", msg: "" };
 function lmtItems(t) {
   var out = [];
   lmGames(t).forEach(function (g) { out.push({ k: "game", ref: g, n: "משחק: " + GAMES[g].n }); });
-  (t.ws || []).forEach(function (c) { if (WSC[c]) out.push({ k: "ws", ref: c, n: "דף עבודה: " + WSC[c].n }); });
+  (t.wq ? [t.wq] : []).forEach(function (c) { if (WSC[c]) out.push({ k: "ws", ref: c, n: "דף עבודה: " + WSC[c].n }); });
   if (t.lf) out.push({ k: "trace", n: "כתיבת אותיות" });
   if (t.rd) out.push({ k: "read", n: "קריאת סיפור ברמה של התלמיד" });
   if (t.wr) out.push({ k: "write", n: "כתיבה מתוך קטע" });
@@ -15460,7 +15495,7 @@ function wsGrade(it, a) {
 function wsRungs(lv) { var h = '<span class="wsrung" role="img" aria-label="רמה ' + lv + ' מתוך 5">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return h + '</span>'; }
 function renderWSBank() {
   var p = cur(), sec = SEC === "write" ? "write" : "read", rec = wsRecommend(p, sec), rl = wsLevel(p, rec.c), C = WSC[rec.c], done = (p.ws || []).filter(function (x) { return WSC[x.c] && WSC[x.c].sec === sec; });
-  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>בכל תחום יש 5 רמות, וכל דף נבנה מחדש מהמאגר. הרמה בכל תחום נקבעת אוטומטית לפי נתוני הלמידה: משחקים, קריאות, תשובות ודפים קודמים. אחרי כל דף הרמה מתעדכנת.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע ' + Math.round(avg(done.map(function (x) { return x.sc; }))) + '%.' : 'עוד לא הושלמו דפים. בתחום שעוד לא תרגלת מתחילים לפי דרגת הקריאה (' + p.level + ').') + '</p></div>' +
+  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>לכל דף מטרה אחת, הסבר קצר איך עושים, ותרגילים שנבנים זה על זה. הרמה נקבעת לפי המבדק והתוצאות, ודף לא חוזר עד שמסיימים את כל הדפים ברמה.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע ' + Math.round(avg(done.map(function (x) { return x.sc; }))) + '%.' : 'עוד לא הושלמו דפים. בתחום שעוד לא תרגלת מתחילים לפי דרגת הקריאה (' + p.level + ').') + '</p></div>' +
     '<div class="wsrec" style="--wc:' + C.col + '"><span class="wsrec-t">הדף הבא שלך</span><b><span aria-hidden="true">' + C.ic + '</span> ' + C.n + '</b><span>רמה ' + rl.lv + ': ' + WSLV[rl.lv - 1] + ' ' + wsRungs(rl.lv) + '</span><span class="small">' + esc(rec.why) + '</span><button class="btn primary lg" id="wsrec">' + IC.play + 'פותחים את הדף</button></div></section>';
   h += '<section class="wsgrid">' + wsOrd(sec).map(function (k) {
     var c = WSC[k], l = wsLevel(p, k), my = (p.ws || []).filter(function (x) { return x.c === k; }), last = my[my.length - 1];
@@ -18650,7 +18685,7 @@ function wkRoute(p) {
   function t(k, ref) { if (p.tasks.some(function (x) { return !x.done && x.k === k && (!ref || x.ref === ref); })) return; var o = { id: uid(), k: k, t: now, due: now + 7 * PD, auto: 1, wk: 1 }; if (ref) o.ref = ref; p.tasks.push(o); add++; }
   if (p.sec !== "write") t("read"); else t("read");
   if (errStats(p).open.length) t("errs");
-  if (typeof WSC === "object") { var cats = Object.keys(WSC).filter(function (k) { return secHas(p, WSC[k].sec); }); if (cats.length) { var low = cats.map(function (k) { var l = (p.ws || []).filter(function (x) { return x.c === k; }); return { k: k, n: l.length, s: l.length ? avg(l.map(function (x) { return x.sc; })) : 50 }; }).sort(function (a, b) { return a.s - b.s || a.n - b.n; })[0]; if (low) t("ws", low.k); } }
+  if (typeof WSC === "object") { var cats = Object.keys(WSC).filter(function (k) { return !WSC[k].old && secHas(p, WSC[k].sec); }); if (cats.length) { var low = cats.map(function (k) { var l = (p.ws || []).filter(function (x) { return x.c === k; }); return { k: k, n: l.length, s: l.length ? avg(l.map(function (x) { return x.sc; })) : 50 }; }).sort(function (a, b) { return a.s - b.s || a.n - b.n; })[0]; if (low) t("ws", low.k); } }
   if (p.tasks.length > 200) p.tasks.splice(0, p.tasks.length - 200);
   return add > 0;
 }
@@ -18799,7 +18834,7 @@ function renderWSPrint() {
   var p = cur(), G = WSB2, cats = WSORD[G.grp].concat(G.grp === "write" ? ["lib"] : []);
   if (cats.indexOf(G.cat) < 0) G.cat = cats[0];
   var C = G.cat === "lib" ? WSLIB : WSC[G.cat], h = '<div class="crumb"><button class="btn quiet sm" id="wspback">חזרה</button></div>' +
-    '<section class="adm-head"><div><h1>מאגר דפי עבודה להדפסה</h1><p class="small">כל דף נבנה מהמאגר לפי תחום ורמה, ותמיד יוצא אותו דף לאותו מספר. לכל דף יש דף תשובות. מדפיסים, או בוחרים ׳שמירה כ־PDF׳ בחלון ההדפסה.</p></div></section>' +
+    '<section class="adm-head"><div><h1>מאגר דפי עבודה להדפסה</h1><p class="small">לכל דף מטרה אחת, הסבר קצר ותרגילים מדורגים. לכל דף יש דף תשובות. מדפיסים, או בוחרים ׳שמירה כ־PDF׳ בחלון ההדפסה.</p></div></section>' +
     '<section class="card"><div class="row" role="tablist"><button class="chip" data-wpg="write" aria-pressed="' + (G.grp === "write") + '">כתיבה</button><button class="chip" data-wpg="read" aria-pressed="' + (G.grp === "read") + '">קריאה</button></div>' +
     '<div class="wspcats">' + cats.map(function (k) { var c = k === "lib" ? WSLIB : WSC[k]; return '<button class="wspcat' + (G.cat === k ? ' on' : '') + '" style="--wc:' + c.col + '" data-wpc="' + k + '" aria-pressed="' + (G.cat === k) + '"><span aria-hidden="true">' + c.ic + '</span><b>' + esc(c.n) + '</b><span class="small">' + esc(c.d) + '</span></button>'; }).join("") + '</div></section>';
   if (G.cat === "lib") {
@@ -18807,12 +18842,12 @@ function renderWSPrint() {
       '<div class="row"><span>סוג</span><button class="chip" data-wkm2="dict" aria-pressed="' + (WK.mode === "dict") + '">הכתבה</button><button class="chip" data-wkm2="copy" aria-pressed="' + (WK.mode === "copy") + '">העתקה</button></div><p class="small" id="copied" role="status"></p><div class="wklist">' +
       prbStories(WK.lvl).map(function (s) { return '<div class="wkrow"><div><b>' + esc(s.title) + '</b><span class="small"> · ' + s.words + ' מילים</span></div><div class="nav-row"><button class="btn sm primary" data-prp="L' + esc(s.id) + '">הדפסה / PDF</button><button class="btn sm" data-prd="L' + esc(s.id) + '">הורדה</button></div></div>'; }).join("") + '</div></section>';
   } else {
-    var from = G.page * G.per + 1, to = from + G.per - 1;
+    G.page = 0; G.per = wsNum(G.cat, G.lv); var from = 1, to = G.per;
     h += '<section class="card"><h2><span aria-hidden="true">' + C.ic + '</span> ' + esc(C.n) + '</h2><div class="row"><span>רמה</span>' + WSLV.map(function (t, i) { return '<button class="chip" data-wpl="' + (i + 1) + '" aria-pressed="' + (G.lv === i + 1) + '">' + (i + 1) + ' · ' + t + '</button>'; }).join("") + '</div>' +
-      '<div class="nav-row wspbulk"><button class="btn primary" data-prp="B">' + IC.save + 'חוברת: דפים ' + from + '–' + Math.min(to, from + 9) + ' בקובץ אחד</button><button class="btn" data-prp="K">דפי התשובות לחוברת</button></div><p class="small" id="copied" role="status"></p>' +
+      '<div class="nav-row wspbulk"><button class="btn primary" data-prp="B">' + IC.save + 'כל הדפים ברמה הזאת בקובץ אחד</button><button class="btn" data-prp="K">דפי התשובות לחוברת</button></div><p class="small" id="copied" role="status"></p>' +
       '<div class="wspgrid">';
-    for (var no = from; no <= to; no++) h += '<div class="wspsh"><b>דף ' + no + '</b><span class="small">רמה ' + G.lv + '</span><div class="nav-row"><button class="btn sm primary" data-prp="S' + no + '" aria-label="הדפסת דף ' + no + '">הדפסה / PDF</button><button class="btn sm" data-prp="A' + no + '" aria-label="דף תשובות לדף ' + no + '">תשובות</button><button class="btn sm quiet" data-prd="S' + no + '" aria-label="הורדת דף ' + no + '">הורדה</button></div></div>';
-    h += '</div><div class="nav-row wsppager">' + (G.page > 0 ? '<button class="btn" id="wspprev">‹ דפים ' + (from - G.per) + '–' + (from - 1) + '</button>' : '') + '<span class="small">דפים ' + from + '–' + to + '</span><button class="btn" id="wspnext">דפים ' + (to + 1) + '–' + (to + G.per) + ' ›</button></div></section>';
+    for (var no = from; no <= to; no++) h += '<div class="wspsh"><b>' + esc(wsGen(G.cat, G.lv, no).t || "דף " + no) + '</b><span class="small">דף ' + no + ' · רמה ' + G.lv + '</span><div class="nav-row"><button class="btn sm primary" data-prp="S' + no + '" aria-label="הדפסת דף ' + no + '">הדפסה / PDF</button><button class="btn sm" data-prp="A' + no + '" aria-label="דף תשובות לדף ' + no + '">תשובות</button><button class="btn sm quiet" data-prd="S' + no + '" aria-label="הורדת דף ' + no + '">הורדה</button></div></div>';
+    h += '</div></section>';
   }
   $("main").innerHTML = h;
   $("wspback").addEventListener("click", function () { if (NAVH && NAVH.length > 1 && typeof goBack === "function") goBack(); else go(ROLE === "teacher" && !curId ? "tdash" : (curId ? "worksheets" : "tdash")); });
@@ -18840,7 +18875,7 @@ function renderWSPrint() {
     try {
       var hero = document.querySelector(".wshero"); if (!hero || !FEAT("wsprint") || ROLE === "student") return;
       var d = document.createElement("section"); d.className = "card wspentry";
-      d.innerHTML = '<div><h2>מאגר דפי עבודה להדפסה</h2><p class="small">מאות דפים לפי תחום ורמה, עם דפי תשובות. מדפיסים או שומרים כ־PDF.</p></div><button class="btn primary" id="wspgo">' + IC.save + 'למאגר ההדפסה</button>';
+      d.innerHTML = '<div><h2>מאגר דפי עבודה להדפסה</h2><p class="small">כל דפי העבודה לפי תחום ורמה, עם דפי תשובות. מדפיסים או שומרים כ־PDF.</p></div><button class="btn primary" id="wspgo">' + IC.save + 'למאגר ההדפסה</button>';
       hero.parentNode.insertBefore(d, hero.nextSibling);
       $("wspgo").addEventListener("click", function () { WSB2.grp = SEC === "write" ? "write" : "read"; WSB2.cat = WSORD[WSB2.grp][0]; go("wsprint"); });
     } catch (e) {}
@@ -18995,7 +19030,7 @@ function srIndex() {
   /* games */
   if (stu && p) Object.keys(GAMES).forEach(function (k) { var g = GAMES[k]; if (g && g.n) add("משחק", g.n, g.d || "", g.how || "", function () { gmOpen(k); }); });
   /* worksheet topics */
-  Object.keys(WSC).forEach(function (k) {
+  Object.keys(WSC).filter(function (k) { return !WSC[k].old; }).forEach(function (k) {
     var c = WSC[k];
     add("דפי עבודה", c.n, c.d, "", function () { if (stu && p) wsOpen(k); else { curId = null; WSB2.grp = c.sec; WSB2.cat = k; WSB2.page = 0; go("wsprint"); } });
   });
@@ -21526,6 +21561,776 @@ function stVideo(m) {
     return r;
   };
 })();
+/* ===== WSQ-BEGIN: the professional worksheet bank. A small, hand-written bank: every sheet has one goal, a tool to remember and tasks that build on each other.
+   Six areas, five levels; no sheet comes back until the others at the level were done. The older generated areas stay in the code (old: 1) for saved sheets and reports only. ===== */
+/* MTX: passages for main and secondary. s: [sentence, role] role 2 = the main idea is said here, 1 = supports it, 0 = secondary detail.
+   m main idea; mw wrong ones [too narrow, too wide or not said]; w wrong titles; tw a telegram in chips [text, needed]; k ideas a summary must have; q an extra question */
+var MTX = [
+{ id: "a1", l: 1, t: "הֶחָתוּל הַיַּשְׁנָן", w: ["הַזָּנָב הַלָּבָן", "הַכֶּלֶב שֶׁל דָּוִד"], s: [["הֶחָתוּל שֶׁל דָּוִד אוֹהֵב לִישׁוֹן.", 2], ["הוּא יָשֵׁן בַּבּוֹקֶר וְגַם בָּעֶרֶב.", 1], ["הַזָּנָב שֶׁלּוֹ לָבָן.", 0], ["הוּא יָשֵׁן עַל הַכִּיסֵּא וְעַל הַשָּׁטִיחַ.", 1]], m: "הֶחָתוּל אוֹהֵב לִישׁוֹן", mw: ["לֶחָתוּל יֵשׁ זָנָב לָבָן", "הַכִּיסֵּא שֶׁל דָּוִד"], tw: [["החתול", 1], ["הלבן", 0], ["אוהב לישון", 1], ["על השטיח", 0]], k: ["חתול", "ישן|לישון"], sum: "החתול של דוד אוהב לישון.", q: ["איפה החתול ישן?", "על הכיסא ועל השטיח", ["בחצר", "בתוך הארון"]] },
+{ id: "a2", l: 1, t: "מִשְׂחָק בְּיוֹם גֶּשֶׁם", w: ["גַּרְבַּיִים כְּחוּלוֹת", "יוֹם חַם בַּגַּן"], s: [["בַּחוּץ יָרַד גֶּשֶׁם חָזָק.", 1], ["הַיְּלָדִים שִׂיחֲקוּ בַּבַּיִת.", 2], ["לְיוֹסִי יֵשׁ גַּרְבַּיִים כְּחוּלוֹת.", 0], ["הֵם בָּנוּ מִגְדָּל גָּבוֹהַּ.", 1]], m: "בְּיוֹם גֶּשֶׁם הַיְּלָדִים שִׂיחֲקוּ בַּבַּיִת", mw: ["לְיוֹסִי יֵשׁ גַּרְבַּיִים", "הַיְּלָדִים שִׂיחֲקוּ בַּחוּץ"], tw: [["ירד גשם", 1], ["חזק מאוד", 0], ["והילדים שיחקו בבית", 1], ["עם גרביים כחולות", 0]], k: ["גשם", "בית|בבית"], sum: "ירד גשם, והילדים שיחקו בבית.", q: ["מה הילדים בנו?", "מגדל", ["ספינה", "גשר"]] },
+{ id: "a3", l: 1, t: "עוּגָה לְשַׁבָּת", w: ["הַקְּעָרָה הָאֲדוּמָּה", "טִיּוּל בְּשַׁבָּת"], s: [["אַבָּא וְדָנִי אָפוּ עוּגָה לְשַׁבָּת.", 2], ["הֵם עִרְבְּבוּ קֶמַח, סוּכָּר וּבֵיצִים.", 1], ["הַקְּעָרָה הָיְיתָה אֲדוּמָּה.", 0], ["הָעוּגָה יָצְאָה טְעִימָה.", 1]], m: "אַבָּא וְדָנִי אָפוּ עוּגָה", mw: ["הַקְּעָרָה אֲדוּמָּה", "דָּנִי אָכַל לֶחֶם"], tw: [["אבא ודני", 1], ["אפו עוגה", 1], ["בקערה אדומה", 0], ["לשבת", 1]], k: ["דני|אבא", "עוגה"], sum: "אבא ודני אפו עוגה לשבת.", q: ["מה שמו בעוגה?", "קמח, סוכר וביצים", ["אורז ומלח", "תפוחים ודבש"]] },
+{ id: "a4", l: 1, t: "כֶּלֶב שׁוֹמֵר", w: ["קְעָרָה יְרוּקָּה", "הַדֶּלֶת הַיְּשָׁנָה"], s: [["הַכֶּלֶב שׁוֹמֵר עַל הַבַּיִת.", 2], ["הוּא נוֹבֵחַ כְּשֶׁמִּישֶׁהוּ בָּא.", 1], ["הוּא אוֹכֵל מִקְּעָרָה יְרוּקָּה.", 0], ["בַּלַּיְלָה הוּא יוֹשֵׁב לְיַד הַדֶּלֶת.", 1]], m: "הַכֶּלֶב שׁוֹמֵר עַל הַבַּיִת", mw: ["לַכֶּלֶב יֵשׁ קְעָרָה יְרוּקָּה", "הַכֶּלֶב בָּרַח"], tw: [["הכלב", 1], ["אוכל מקערה", 0], ["שומר על הבית", 1], ["הירוק", 0]], k: ["כלב", "שומר|שמר|לשמור"], sum: "הכלב שומר על הבית.", q: ["מה הכלב עושה כשמישהו בא?", "נובח", ["ישן", "בורח"]] },
+{ id: "a5", l: 1, t: "פְּרָחִים בַּגִּינָּה", w: ["הַצִּינּוֹר הָאָרוֹךְ", "פְּרִי עַל הָעֵץ"], s: [["הַיְּלָדִים שָׁתְלוּ פְּרָחִים בַּגִּינָּה.", 2], ["כָּל יוֹם הֵם הִשְׁקוּ אוֹתָם.", 1], ["הַצִּינּוֹר הָיָה אָרוֹךְ.", 0], ["אַחֲרֵי שָׁבוּעַ צָמְחוּ פְּרָחִים יָפִים.", 1]], m: "הַיְּלָדִים גִּידְּלוּ פְּרָחִים", mw: ["הַצִּינּוֹר אָרוֹךְ", "הַיְּלָדִים קָטְפוּ תַּפּוּחִים"], tw: [["הילדים", 1], ["הביאו צינור ארוך", 0], ["שתלו פרחים", 1], ["והפרחים צמחו", 1]], k: ["שתל|גידל", "פרח"], sum: "הילדים שתלו פרחים, והפרחים צמחו.", q: ["מה עשו הילדים כל יום?", "השקו את הפרחים", ["קטפו את הפרחים", "ציירו את הפרחים"]] },
+
+{ id: "b1", l: 2, t: "איך נמלים מוצאות אוכל", w: ["נמלים שחורות", "החיות ביער", "הפירור על השולחן"], s: [["נמלים מוצאות אוכל בעזרת ריח.", 2], ["נמלה אחת יוצאת לחפש, ובדרך חזרה היא משאירה סימן ריח.", 1], ["יש נמלים שחורות ויש נמלים חומות.", 0], ["הנמלים האחרות מריחות את הסימן והולכות אחריו.", 1], ["כך כולן מגיעות אל האוכל.", 1]], m: "נמלים מוצאות אוכל בעזרת סימני ריח", mw: ["יש נמלים בצבעים שונים", "כל החיות משתמשות בחוש הריח", "נמלים מפחדות מריח חזק"], tw: [["נמלה", 1], ["שחורה או חומה", 0], ["משאירה סימן ריח", 1], ["והאחרות הולכות אחריו אל האוכל", 1], ["לאט לאט", 0]], k: ["נמל", "ריח", "אוכל|מזון"], sum: "נמלה משאירה סימן ריח, והנמלים האחרות הולכות אחריו אל האוכל.", q: ["למה הנמלים האחרות לא צריכות לחפש בעצמן?", "כי הן הולכות אחרי הסימן", ["כי הן כבר שבעות", "כי האוכל נמצא בקן"]] },
+{ id: "b2", l: 2, t: "המזוודה שהתחלפה", w: ["רכבת לחיפה", "השלט האדום", "החולצות של אורי"], s: [["אורי חזר הביתה ברכבת מחיפה.", 0], ["כשפתח את המזוודה, הוא ראה בה בגדים שלא שלו.", 1], ["הוא הבין שלקח בטעות מזוודה של אדם אחר.", 2], ["בתחנה היה שלט אדום גדול.", 0], ["אורי מצא על המזוודה מספר טלפון והתקשר.", 1], ["עוד באותו ערב הם החליפו את המזוודות.", 1]], m: "אורי לקח מזוודה לא שלו והחזיר אותה לבעליה", mw: ["אורי נסע ברכבת", "אורי קנה מזוודה חדשה", "צריך תמיד לנסוע ברכבת"], tw: [["אורי", 1], ["חזר מחיפה", 0], ["לקח בטעות מזוודה של אחר", 1], ["התקשר אליו", 1], ["ליד שלט אדום", 0], ["והחזיר אותה", 1]], k: ["מזווד", "טעות|לא שלו|של אחר|אדם אחר|מישהו אחר", "החזיר|החליפ|החליף"], sum: "אורי לקח בטעות מזוודה של אדם אחר, התקשר אליו והחזיר אותה.", q: ["איך ידע אורי למי להתקשר?", "על המזוודה היה כתוב מספר טלפון", ["הוא שאל את נהג הרכבת", "הוא הכיר את האיש"]] },
+{ id: "b3", l: 2, t: "למה הינשוף ער בלילה", w: ["ציפורים יפות", "הענף הגבוה", "עכברים בשדה"], s: [["הינשוף יוצא לצוד בלילה, כי הגוף שלו מתאים לחושך.", 2], ["העיניים הגדולות שלו קולטות גם מעט אור.", 1], ["האוזניים שלו שומעות עכבר שזז בעשב.", 1], ["יש אנשים שמציירים ינשופים.", 0], ["הנוצות הרכות עוזרות לו לעוף בשקט.", 1]], m: "הגוף של הינשוף מתאים לציד בלילה", mw: ["לינשוף יש עיניים גדולות", "כל הציפורים ישנות בלילה", "עכברים אוהבים עשב"], tw: [["הינשוף", 1], ["שמציירים אותו", 0], ["רואה בחושך, שומע היטב ועף בשקט", 1], ["ולכן הוא צד בלילה", 1], ["על ענף", 0]], k: ["ינשוף", "לילה|חושך", "רואה|עיני|שומע|אוזנ|שקט"], sum: "הינשוף צד בלילה, כי הוא רואה בחושך, שומע היטב ועף בשקט.", q: ["איך הנוצות עוזרות לינשוף?", "הוא עף בלי רעש", ["הן מחממות אותו", "הן מאירות בחושך"]] },
+{ id: "b4", l: 2, t: "ספר אחד לשני חברים", w: ["ספר עם כריכה ירוקה", "יום שלישי בספרייה", "איך כותבים ספר"], s: [["בספרייה נשאר רק ספר אחד על חלל.", 1], ["לספר הייתה כריכה ירוקה.", 0], ["גם משה וגם אלי רצו לקחת אותו.", 1], ["הם החליטו לקרוא אותו יחד אחרי הלימודים.", 2], ["כל יום קרא אחד מהם פרק בקול, והשני הקשיב.", 1], ["זה קרה ביום שלישי.", 0]], m: "שני חברים פתרו מחלוקת בקריאה משותפת", mw: ["לספר יש כריכה ירוקה", "משה ואלי רבו ולא דיברו", "החלל הוא מקום גדול"], tw: [["משה ואלי", 1], ["רצו את אותו ספר", 1], ["הירוק", 0], ["והחליטו לקרוא אותו יחד", 1], ["ביום שלישי", 0]], k: ["משה|אלי|חברים|ילדים", "ספר", "יחד|ביחד|משותפ"], sum: "משה ואלי רצו את אותו ספר והחליטו לקרוא אותו יחד.", q: ["מה הייתה הבעיה?", "שניים רצו ספר אחד", ["הספר היה קרוע", "הספרייה הייתה סגורה"]] },
+{ id: "b5", l: 2, t: "כך נוצר דבש", w: ["צנצנת על המדף", "פרחים צהובים", "עקיצה כואבת"], s: [["הדבורים מכינות דבש מצוף של פרחים.", 2], ["הן יונקות את הצוף ומביאות אותו לכוורת.", 1], ["בשוק מוכרים דבש בצנצנות.", 0], ["בכוורת הן מנפנפות בכנפיים, והמים שבצוף מתייבשים.", 1], ["כשהצוף נעשה סמיך, הוא כבר דבש.", 1]], m: "איך הדבורים הופכות צוף לדבש", mw: ["איפה קונים דבש", "כל החרקים מכינים דבש", "למה דבורים עוקצות"], tw: [["הדבורים", 1], ["מביאות צוף מפרחים", 1], ["לשוק", 0], ["ומייבשות אותו עד שהוא נעשה דבש", 1], ["בצנצנת", 0]], k: ["דבור", "צוף", "דבש"], sum: "הדבורים מביאות צוף מהפרחים לכוורת ומייבשות אותו עד שהוא נעשה דבש.", q: ["למה הדבורים מנפנפות בכנפיים בכוורת?", "כדי לייבש את המים שבצוף", ["כדי להבריח חיות", "כדי ללמוד לעוף"]] },
+
+{ id: "c1", l: 3, t: "המגדלור: אור שמציל ספינות", w: ["מדרגות לולייניות", "החיים בים", "הסופה הגדולה"], s: [["לפני שהיה ניווט אלקטרוני, מגדלורים הצילו ספינות רבות.", 2], ["בלילה לא ראו המלחים את הסלעים שליד החוף.", 1], ["האור החזק סימן להם היכן הסכנה ולאן אפשר לשוט.", 1], ["ברבים מן המגדלורים יש מדרגות לולייניות.", 0], ["לכל מגדלור היה קצב הבהוב אחר, וכך ידעו המלחים היכן הם נמצאים.", 1], ["כיום תיירים אוהבים להצטלם ליד מגדלורים.", 0]], m: "המגדלורים עזרו לספינות לשוט בבטחה בלילה", mw: ["במגדלורים יש מדרגות לולייניות", "הים הוא מקום מסוכן", "מגדלורים נבנו בשביל תיירים"], tw: [["מגדלורים", 1], ["עם מדרגות", 0], ["סימנו לספינות בלילה", 1], ["היכן הסלעים והיכן הן נמצאות", 1], ["ותיירים מצטלמים שם", 0]], k: ["מגדלור", "ספינ|מלח", "לילה|חושך", "סכנה|סלע|בטח|הציל"], sum: "המגדלורים האירו בלילה, סימנו לספינות היכן הסלעים, וכך הצילו אותן.", q: ["למה היה לכל מגדלור קצב הבהוב אחר?", "כדי שהמלחים יזהו היכן הם נמצאים", ["כדי לחסוך בשמן", "כדי שהתיירים ייהנו", "כדי שהדגים לא ייבהלו"]] },
+{ id: "c2", l: 3, t: "הטעות שהצליחה", w: ["דבק חזק מאוד", "מעבדה גדולה", "פתקים צהובים בלבד"], s: [["מדען אחד ניסה להמציא דבק חזק במיוחד.", 1], ["הניסוי נכשל, והדבק יצא חלש: הוא נדבק, אבל גם ירד בקלות.", 1], ["במעבדה עבדו הרבה מדענים.", 0], ["כמה שנים אחר כך חבר שלו חיפש סימנייה שלא תיפול ולא תקרע את הדף.", 1], ["הוא נזכר בדבק החלש, ומרח אותו על פתק קטן.", 1], ["כך נולדו הפתקים הנדבקים, מתוך ניסוי שנכשל.", 2], ["הפתקים הראשונים היו צהובים.", 0]], m: "ניסוי שנכשל הביא להמצאת הפתקים הנדבקים", mw: ["הפתקים הראשונים היו צהובים", "כל ההמצאות נולדו מטעויות", "המדען הצליח להמציא דבק חזק"], tw: [["מדען", 1], ["במעבדה גדולה", 0], ["רצה דבק חזק ויצא לו דבק חלש", 1], ["וממנו נולדו הפתקים הנדבקים", 1], ["הצהובים", 0]], k: ["דבק", "חלש|נכשל|טעות|לא הצליח", "פתק"], sum: "מדען ניסה להכין דבק חזק, אבל יצא דבק חלש, וממנו נולדו הפתקים הנדבקים.", q: ["מה היה הצורך של החבר?", "סימנייה שנדבקת ויורדת בלי לקרוע", ["דבק שלא יורד לעולם", "מחברת חדשה", "דף צהוב"]] },
+{ id: "c3", l: 3, t: "שדה שנח", w: ["הטרקטור של השכן", "ירקות בשוק", "חורף גשום"], s: [["חקלאי חכם לא זורע אותו צמח באותו שדה בכל שנה.", 2], ["כל צמח לוקח מהאדמה חומרים אחרים.", 1], ["אם זורעים חיטה שוב ושוב, האדמה מתדלדלת והיבול קטן.", 1], ["לשכן של החקלאי יש טרקטור אדום.", 0], ["כשזורעים אחרי החיטה שעועית או אפונה, הן מחזירות לאדמה חומרים שחסרים לה.", 1], ["מרק אפונה הוא מאכל טעים בחורף.", 0]], m: "החלפת הגידולים בשדה שומרת על האדמה ועל היבול", mw: ["אפונה מתאימה למרק", "חקלאות היא עבודה קשה", "חיטה היא הצמח החשוב ביותר"], tw: [["חקלאי", 1], ["עם טרקטור", 0], ["מחליף בכל שנה את הצמח שבשדה", 1], ["כדי שהאדמה תישאר טובה", 1], ["ויבשל מרק", 0]], k: ["חקלאי|שדה", "מחליפ|להחליפ|מחליף|להחליף|צמח אחר", "אדמה|יבול"], sum: "כדאי להחליף את הצמחים בשדה בכל שנה, כדי שהאדמה לא תתדלדל והיבול יהיה טוב.", q: ["מה פירוש 'האדמה מתדלדלת'?", "חסרים בה חומרים שהצמחים צריכים", ["היא נעשית רטובה", "היא נעשית גבוהה", "היא מתמלאת באבנים"]] },
+{ id: "c4", l: 3, t: "החזן שאיבד את קולו", w: ["חליפה חדשה", "ערב קר", "שירים שמחים"], s: [["רבי שלמה היה בעל תפילה בבית הכנסת הקטן.", 1], ["הוא לבש תמיד חליפה כחולה.", 0], ["בערב החג הוא הצטרד, ולא הצליח להוציא קול.", 1], ["המתפללים הביטו זה בזה, ואיש לא ידע מה לעשות.", 1], ["אז התחיל ילד אחד לשיר בשקט את המנגינה המוכרת, ואחריו הצטרפו כולם.", 1], ["באותו ערב הקהל כולו היה הקול של רבי שלמה.", 2], ["אחרי התפילה חילקו עוגיות.", 0]], m: "כשבעל התפילה איבד את קולו, הקהל כולו שר במקומו", mw: ["רבי שלמה לבש חליפה כחולה", "אחרי התפילה חילקו עוגיות", "תפילה צריך להתפלל בשקט"], tw: [["בעל התפילה", 1], ["בחליפה כחולה", 0], ["הצטרד בערב החג", 1], ["וכל הקהל שר במקומו", 1], ["ואכל עוגיות", 0]], k: ["שלמה|בעל התפילה|בעל תפילה|חזן", "הצטרד|קול", "קהל|כולם|מתפללים|ילד"], sum: "בערב החג רבי שלמה הצטרד, ילד אחד התחיל לשיר, וכל הקהל שר במקומו.", q: ["מה גרם לשינוי באותו ערב?", "ילד אחד התחיל לשיר", ["רבי שלמה הבריא", "הביאו חזן אחר", "המתפללים הלכו הביתה"]] },
+{ id: "c5", l: 3, t: "המים שבתוך הלחם", w: ["סכין חדה", "המאפייה ברחוב", "לחם עם גבינה"], s: [["לחם שמונח על השולחן נעשה יבש, כי המים שבו יוצאים לאוויר.", 2], ["לכן שמים לחם בשקית סגורה: היא עוצרת את המים.", 1], ["יש אנשים שאוהבים לחם עם גבינה.", 0], ["במקרר, לעומת זאת, הלחם מתקשה מהר יותר.", 1], ["אם רוצים לשמור לחם לזמן ארוך, עדיף להקפיא אותו.", 1], ["את הלחם חותכים בסכין משוננת.", 0]], m: "למה לחם מתייבש ואיך שומרים עליו טרי", mw: ["באיזה סכין חותכים לחם", "לחם הוא מאכל בריא", "איך אופים לחם"], tw: [["לחם", 1], ["עם גבינה", 0], ["מתייבש כשהמים שבו יוצאים", 1], ["לכן שומרים אותו בשקית או במקפיא", 1], ["ליד הסכין", 0]], k: ["לחם", "יבש|מתייבש|מתקש", "מים", "שקית|מקפיא|להקפיא"], sum: "לחם מתייבש כי המים שבו יוצאים לאוויר, ולכן שומרים אותו בשקית סגורה או במקפיא.", q: ["איפה לא כדאי לשמור לחם, לפי הקטע?", "במקרר", ["במקפיא", "בשקית סגורה", "בתנור"]] },
+
+{ id: "d1", l: 4, t: "הביצה והגשר: כוחה של צורה", w: ["ביצים לארוחת הבוקר", "גשרים בעולם", "חומרים חזקים מאוד"], s: [["קליפה של ביצה דקה ושבירה, ובכל זאת קשה מאוד למעוך ביצה שלמה בכף היד.", 1], ["הסיבה איננה החומר אלא הצורה: הקשת מפזרת את הלחץ לכל הכיוונים.", 2], ["תרנגולת מטילה ביצה כמעט בכל יום.", 0], ["אותו עיקרון משמש בנאים כבר אלפי שנים, ובזכותו עומדים עד היום גשרים וכיפות של אבן.", 1], ["אם לוחצים על הביצה בנקודה אחת, למשל בשפת הקערה, היא נשברת מייד, כי הלחץ אינו מתפזר.", 1], ["יש המעדיפים ביצה קשה, ויש המעדיפים ביצה רכה.", 0]], m: "צורת הקשת נותנת חוזק, כי היא מפזרת את הלחץ", mw: ["ביצה נשברת בשפת הקערה", "ככל שהחומר עבה, המבנה חזק", "בנאים בעבר היו חכמים יותר"], tw: [["ביצה", 1], ["לארוחת בוקר", 0], ["קשה למעיכה בזכות צורת הקשת שמפזרת לחץ", 1], ["וכך בונים גם גשרים וכיפות", 1], ["של תרנגולת", 0]], k: ["ביצה|קליפה", "קשת|צורה|צורת", "לחץ", "גשר|כיפ|בנ"], sum: "הקשת מפזרת את הלחץ, ולכן ביצה שלמה קשה למעיכה, וגשרים וכיפות של אבן מחזיקים מעמד שנים רבות.", q: ["מה תפקיד הדוגמה של שפת הקערה?", "להראות מה קורה כשהלחץ אינו מתפזר", ["ללמד איך שוברים ביצה", "לסתור את הרעיון של הקשת", "להסביר למה הקליפה דקה"]] },
+{ id: "d2", l: 4, t: "מי המציא את האפס?", w: ["ספרות יפות", "שיעור חשבון", "סוחרים בדרכים"], s: [["קשה לדמיין חשבון בלי הספרה אפס, אבל במשך אלפי שנים אנשים הסתדרו בלעדיה.", 1], ["הרומאים, למשל, כתבו מספרים באותיות, ולא היה להם סימן ל'כלום'.", 1], ["הם גם בנו דרכים ישרות וארוכות.", 0], ["בלי אפס קשה לכתוב מספרים גדולים וקשה מאוד לחשב אותם במאונך.", 1], ["בהודו התחילו להשתמש באפס כספרה של ממש, וסוחרים ומלומדים הביאו אותו לארצות אחרות.", 1], ["סימן שמציין 'אין כלום' הפך אפוא לאחד הכלים המועילים ביותר בחשבון.", 2], ["באחדים מהשעונים הישנים יש עד היום ספרות רומיות.", 0]], m: "הספרה אפס, שמציינת 'כלום', שינתה את החשבון", mw: ["הרומאים בנו דרכים", "אנשים בעבר לא ידעו לחשב", "בשעונים ישנים יש ספרות רומיות"], tw: [["אלפי שנים חישבו בלי אפס", 1], ["ובנו דרכים ישרות", 0], ["בהודו התחילו להשתמש בו", 1], ["והוא הקל מאוד על החשבון", 1], ["בשעונים", 0]], k: ["אפס", "הודו", "חשבון|לחשב|חישוב", "בלי|לא היה|בלעדי"], sum: "במשך אלפי שנים חישבו בלי אפס. בהודו התחילו להשתמש בו כספרה, והוא הקל מאוד על כתיבת מספרים ועל החשבון.", q: ["למה הכותב מזכיר את הרומאים?", "כדוגמה לעם שהסתדר בלי אפס", ["כי הם המציאו את האפס", "כי הם סחרו עם הודו", "כדי ללמד על דרכים"]] },
+{ id: "d3", l: 4, t: "שתיקה של שלוש שניות", w: ["הכיתה הגדולה", "תלמידים שקטים", "שעון על הקיר"], s: [["חוקרת אחת מדדה כמה זמן מורים מחכים אחרי שהם שואלים שאלה, וגילתה שלרוב מדובר בשנייה אחת בלבד.", 1], ["היא ביקשה ממורים לנסות לחכות לפחות שלוש שניות.", 1], ["בכיתות שבהן נערך המחקר היו לוחות ירוקים.", 0], ["התוצאות הפתיעו: התשובות נעשו ארוכות ומנומקות יותר, ותלמידים ששתקו בדרך כלל התחילו להשתתף.", 1], ["המתנה קצרה, שאינה עולה דבר, משפרת אפוא את החשיבה בכיתה.", 2], ["מובן שלא כל שאלה דורשת זמן: על 'כמה זה שתיים ועוד שתיים' אפשר לענות מייד.", 0]], m: "המתנה של שלוש שניות אחרי שאלה משפרת את התשובות", mw: ["בכיתות היו לוחות ירוקים", "תלמידים לא אוהבים לענות", "מורים צריכים לשאול פחות שאלות"], tw: [["מורים", 1], ["ליד לוח ירוק", 0], ["חיכו שלוש שניות אחרי שאלה", 1], ["והתשובות השתפרו ויותר תלמידים השתתפו", 1], ["בחשבון", 0]], k: ["מור", "שלוש שניות|לחכות|המתנה|חיכו", "תשוב", "השתתפ|השתפר|מנומק|ארוכות"], sum: "כשמורים חיכו שלוש שניות אחרי שאלה, התשובות נעשו טובות יותר ויותר תלמידים השתתפו.", q: ["מה תפקיד המשפט האחרון?", "לסייג את הטענה ולומר מתי אין צורך לחכות", ["להביא הוכחה נוספת", "לסכם את המחקר", "להציג שאלה קשה"]] },
+{ id: "d4", l: 4, t: "העץ שאיננו לבד", w: ["פטריות למאכל", "טיול בחורשה", "עצים גבוהים"], s: [["מבט חטוף ביער מראה עצים בודדים, שכל אחד מהם עומד לעצמו.", 1], ["מתחת לאדמה התמונה שונה לגמרי: השורשים מחוברים זה לזה ברשת של חוטי פטריות דקים.", 1], ["יש פטריות שמשמשות גם למאכל.", 0], ["דרך הרשת עוברים מים וחומרי מזון, לעיתים מעץ ותיק לשתיל שגדל בצל.", 1], ["הפטרייה מרוויחה גם היא: היא מקבלת מן העצים סוכר.", 1], ["יער הוא אפוא קהילה, ולא רק אוסף של עצים.", 2], ["בסתיו משתנה צבעם של עלים רבים.", 0]], m: "העצים ביער מחוברים ברשת ומסייעים זה לזה", mw: ["יש פטריות למאכל", "עצים ותיקים גבוהים מצעירים", "כל היצורים בטבע עוזרים זה לזה"], tw: [["ביער", 1], ["בסתיו", 0], ["העצים מחוברים ברשת של פטריות", 1], ["ומעבירים דרכה מים ומזון", 1], ["לסלט", 0]], k: ["עצים|עץ|יער", "פטרי", "רשת|מחובר", "מים|מזון|סוכר"], sum: "עצי היער מחוברים מתחת לאדמה ברשת של פטריות, ודרכה הם מעבירים מים ומזון.", q: ["למה הפטריות 'משתפות פעולה'?", "הן מקבלות מן העצים סוכר", ["הן אוהבות צל", "הן גדלות בסתיו", "הן ניזונות משתילים"]] },
+{ id: "d5", l: 4, t: "הדרך הארוכה שהיא קצרה", w: ["פקק בכניסה לעיר", "מפה ישנה", "נהג עייף"], s: [["נהג משאית ותיק נהג לעקוף את העיר, אף על פי שהדרך העוקפת ארוכה ב־12 קילומטרים.", 1], ["חבריו לעגו לו ובחרו בדרך הקצרה, שעוברת במרכז.", 1], ["המשאית שלו הייתה צבועה בכחול ולבן.", 0], ["יום אחד הם מדדו את הזמן: הוא הגיע אחרי 40 דקות, והם אחרי שעה ורבע.", 1], ["בדרך הקצרה היו רמזורים, פקקים וצמתים צרים.", 1], ["מאז הם למדו לשאול לא רק 'כמה רחוק?' אלא גם 'כמה זמן?'.", 2], ["בסוף היום הם שתו יחד קפה.", 0]], m: "הדרך הקצרה ביותר אינה תמיד המהירה ביותר", mw: ["נהגים צריכים לעקוף ערים", "חבריו של הנהג לעגו לו", "במרכז העיר יש הרבה רמזורים"], tw: [["נהג", 1], ["במשאית כחולה", 0], ["בחר בדרך ארוכה והגיע לפני חבריו", 1], ["כי בדרך הקצרה היו פקקים ורמזורים", 1], ["ואז שתה קפה", 0]], k: ["נהג|דרך", "ארוכ|עוקפ", "מהר|זמן|לפני", "קצר|פקק|רמזור"], sum: "הנהג בחר בדרך ארוכה והגיע לפני חבריו, כי בדרך הקצרה היו פקקים. לא תמיד הדרך הקצרה היא המהירה.", q: ["מה משמעות הכותרת?", "דרך ארוכה במרחק יכולה להיות קצרה בזמן", ["הדרך התקצרה בגלל עבודות", "הנהג טעה במדידה", "שתי הדרכים שוות"]] },
+
+{ id: "e1", l: 5, t: "מה מודד המבחן?", w: ["איך לומדים למבחן", "ציונים בסוף השנה", "תלמידים מצטיינים"], s: [["כשתלמיד מקבל 90 במבחן, אנחנו נוטים להסיק שהוא יודע 90 אחוזים מן החומר.", 1], ["אלא שמבחן בודק רק את השאלות שנשאלו בו, וביום שבו הוא נערך.", 1], ["תלמיד עייף, או כזה שאינו מבין את ניסוח השאלה, עלול להיכשל אף שהוא יודע את החומר.", 1], ["מבחנים ראשונים בכתב נערכו כבר לפני שנים רבות.", 0], ["מנגד, תלמיד ששינן תשובות בעל פה עשוי להצליח בלי להבין אותן.", 1], ["אין פירוש הדבר שיש לבטל את המבחנים; יש לקרוא את הציון כרמז אחד מתוך כמה.", 1], ["מורה טוב מצרף אליו את העבודה בכיתה, את השאלות שהתלמיד שואל ואת הדרך שבה הוא מסביר.", 1]], m: "ציון במבחן הוא רמז חלקי בלבד על הידע של התלמיד", mw: ["יש לבטל את המבחנים", "תלמידים עייפים נכשלים במבחנים", "מי שמשנן מצליח תמיד"], tw: [["ציון במבחן", 1], ["בכתב", 0], ["הוא רק רמז חלקי לידע", 1], ["ויש לצרף אליו עוד סימנים", 1], ["כמו לפני שנים רבות", 0]], k: ["מבחן|ציון", "רמז|חלקי|רק|לא תמיד", "ידע|יודע|מבין|הבנה", "לצרף|מצרף|עוד|כיתה|גם"], sum: "ציון במבחן מראה רק חלק מן הידע של התלמיד, ולכן יש לצרף אליו סימנים נוספים, כמו העבודה בכיתה.", q: ["מה היחס של הכותב למבחנים?", "הוא רואה בהם כלי מועיל אך חלקי", ["הוא מתנגד להם לחלוטין", "הוא סבור שהם מדויקים", "הוא אדיש לעניין"]] },
+{ id: "e2", l: 5, t: "חינם, אבל לא באמת", w: ["קניות מוצלחות", "סבון ריחני", "איך לחסוך כסף"], s: [["חנות אחת הציעה לקונים שני סבונים במחיר של שלושים שקלים, ומכרה מעט.", 1], ["שבוע אחר כך כתבו על השלט: 'קנו סבון בשלושים שקלים וקבלו עוד אחד חינם', והמדף התרוקן.", 1], ["ריח הסבון היה ריח לבנדר.", 0], ["המחיר, כמובן, לא השתנה כלל.", 1], ["המילה 'חינם' גורמת לנו להפסיק לחשב, ולחוש שקיבלנו מתנה.", 1], ["אנשים מוכנים אפילו לעמוד שעה בתור בשביל דבר שערכו שקלים ספורים, רק מפני שאין משלמים עליו.", 1], ["קונה נבון ישאל אפוא לא 'כמה קיבלתי חינם?' אלא 'כמה שילמתי, והאם אני צריך את זה?'.", 1]], m: "המילה 'חינם' משבשת את שיקול הדעת של הקונים", mw: ["סבון עולה שלושים שקלים", "חנויות מרמות את הקונים במחיר", "כדאי לקנות רק במבצעים"], tw: [["המילה 'חינם'", 1], ["על סבון לבנדר", 0], ["גורמת לקונים להפסיק לחשב", 1], ["ולכן צריך לשאול כמה שילמנו ואם זה נחוץ", 1], ["בתור ארוך", 0]], k: ["חינם", "קונ|אנשים|אנחנו", "לחשב|לחשוב|שיקול|לא חושבים|משבש", "צריך|נחוץ|לשאול|מחיר"], sum: "המילה 'חינם' גורמת לאנשים לקנות בלי לחשב, ולכן כדאי לשאול כמה באמת שילמנו והאם אנחנו צריכים את המוצר.", q: ["למה חשוב לדעת שהמחיר לא השתנה?", "זה מוכיח שהניסוח לבדו שינה את ההתנהגות", ["זה מראה שהסבון יקר", "זה מראה שהחנות הפסידה", "זה מסביר למה הסבון ריחני"]] },
+{ id: "e3", l: 5, t: "הקול שבראש", w: ["איך הגרון עובד", "ספרים מוקלטים", "ספרייה שקטה"], s: [["רוב הקוראים שומעים בזמן קריאה שקטה מעין קול פנימי שמבטא את המילים.", 1], ["יש מי שטוען שהקול הזה הוא הרגל מיותר שמאט את הקורא, ומציע להשתיק אותו.", 1], ["קורסים כאלה נמכרים במחירים גבוהים.", 0], ["אולם מחקרים מראים שכשמפריעים לקול הפנימי, ההבנה נפגעת, במיוחד בטקסטים קשים.", 1], ["נראה שהקול הפנימי עוזר לנו להחזיק את תחילת המשפט בזיכרון עד שמגיעים לסופו.", 1], ["בשילוט, ברשימת קניות ובמילים מוכרות אפשר בהחלט להסתדר בלעדיו.", 1], ["מי שמבקש לקרוא מהר צריך אפוא לשאול תחילה מה הוא קורא, ולשם מה.", 1]], m: "הקול הפנימי מסייע להבנה, ולכן לא תמיד כדאי להשתיק אותו", mw: ["קורסים לקריאה מהירה יקרים", "הקול הפנימי הוא הרגל מיותר", "כולם צריכים לקרוא לאט"], tw: [["הקול הפנימי בקריאה", 1], ["בקורסים יקרים", 0], ["עוזר להבין טקסט קשה", 1], ["ואפשר לוותר עליו רק בקריאה פשוטה", 1], ["בספרייה", 0]], k: ["קול", "הבנ|להבין|זיכרון", "קשה|קשים|מורכב", "פשוט|שילוט|רשימ|מהר"], sum: "הקול הפנימי עוזר להבין טקסטים קשים, ואפשר לוותר עליו רק בקריאה פשוטה. לכן קצב הקריאה צריך להתאים לטקסט ולמטרה.", q: ["כיצד הכותב מתמודד עם הטענה שהקול הפנימי מיותר?", "הוא מביא ממצאים שסותרים אותה ומסייג היכן היא נכונה", ["הוא מתעלם ממנה", "הוא מסכים לה לגמרי", "הוא מלגלג על מי שאמר אותה"]] },
+{ id: "e4", l: 5, t: "כמה אפשרויות הן יותר מדי?", w: ["ריבות לארוחת בוקר", "חנות גדולה", "קונים מרוצים"], s: [["בחנות מזון הציבו דוכן טעימות של ריבות: ביום אחד הוצגו בו 24 סוגים, וביום אחר שישה בלבד.", 1], ["ליד הדוכן הגדול נעצרו יותר אנשים.", 1], ["ריבת התאנים הייתה המתוקה מכולן.", 0], ["אבל קנו הרבה יותר דווקא ליד הדוכן הקטן.", 1], ["כשיש אפשרויות רבות מדי, קשה להשוות ביניהן, והחשש לטעות גדל.", 1], ["לא תמיד התוצאה חוזרת על עצמה: מי שיודע מראש מה הוא מחפש, אינו נבהל ממבחר גדול.", 1], ["מכאן שמי שרוצה לעזור לאחר לבחור, מוטב שיציע לו מעט אפשרויות טובות.", 1]], m: "מבחר גדול מדי עלול להקשות על הבחירה", mw: ["ריבת תאנים מתוקה מאוד", "אנשים אוהבים לטעום בחינם", "מבחר קטן תמיד עדיף"], tw: [["מבחר גדול", 1], ["של ריבת תאנים", 0], ["מושך אנשים אבל מקשה עליהם לבחור", 1], ["ולכן מוטב להציע מעט אפשרויות טובות", 1], ["לטעימה", 0]], k: ["מבחר|אפשרויות", "קשה|מקשה|להקשות|פחות", "לבחור|בחירה|קנו", "מעט|קטן|שיש"], sum: "מבחר גדול מושך אנשים אבל מקשה עליהם לבחור, ולכן כדאי להציע מעט אפשרויות טובות.", q: ["מדוע נוסף המשפט על מי שיודע מראש מה הוא מחפש?", "כדי לסייג את המסקנה ולדייק אותה", ["כדי לפרסם ריבות", "כדי להוכיח שהניסוי שגוי", "כדי לתאר את הדוכן"]] },
+{ id: "e5", l: 5, t: "החבל והקשר", w: ["סוגים של חבלים", "מלחים בסערה", "קשר של נעליים"], s: [["כל קושר חבלים מנוסה יודע שחבל נקרע כמעט תמיד במקום של הקשר.", 1], ["הקשר מכופף את הסיבים בחדות, והמשקל נופל על מעטים מהם.", 1], ["מלחים מכירים עשרות סוגים של קשרים.", 0], ["ובכל זאת, בלי קשר אין החבל מחזיק דבר: הוא סתם מונח על הסיפון.", 1], ["כך גם בין אנשים: דווקא במקום שבו אנו קשורים, אנו גם חשופים להיפגע.", 1], ["אין זו סיבה להימנע מקשרים, אלא סיבה לקשור אותם בזהירות ולבדוק אותם מזמן לזמן.", 1]], m: "קשרים בין אנשים חושפים אותנו לפגיעה, אבל בלעדיהם אין לנו אחיזה", mw: ["חבלים נקרעים בקלות", "מוטב לא להיקשר לאנשים", "מלחים מכירים קשרים רבים"], tw: [["קשר", 1], ["של מלחים", 0], ["הוא המקום החלש בחבל וגם מה שנותן לו אחיזה", 1], ["וכך גם בין אנשים", 1], ["על הסיפון", 0]], k: ["קשר", "חבל", "אנשים|בינינו|חבר", "להיפגע|פגיעה|נפגע|חלש", "זהיר|לשמור|בלי|בלעדי"], sum: "כמו בחבל, הקשר הוא המקום שבו קל להיפגע, אבל בלעדיו אין אחיזה. לכן צריך לקשור קשרים עם אנשים ולשמור עליהם.", q: ["איזה תפקיד ממלא החבל בקטע?", "הוא משל לקשרים בין אנשים", ["הוא הנושא היחיד של הקטע", "הוא הוכחה מדעית", "הוא פרט טפל"]] }
+];
+/* helpers for writing sheets: M one answer, F a word to write, U several answers, T label every line, O write, Q put in order, G match, D timed reading */
+function wqM(q, a, w, e) { return wsMC(q, a, w, e); }
+function wqF(q, a, e) { return Object.assign({ t: "fill", q: q, a: [].concat(a) }, e || {}); }
+function wqU(q, l, e) { var o = shuffle(l.slice()); return Object.assign({ t: "multi", q: q, o: o.map(function (x) { return x[0]; }), a: o.map(function (x, i) { return x[1] ? i : -1; }).filter(function (i) { return i >= 0; }) }, e || {}); }
+function wqT(q, l, L, e) { return Object.assign({ t: "tag", q: q, o: l.map(function (x) { return x[0]; }), a: l.map(function (x) { return x[1]; }), L: L }, e || {}); }
+function wqO(q, min, e) { return Object.assign({ t: "open", q: q, min: min }, e || {}); }
+function wqQ(q, l, e) { return Object.assign({ t: "order", q: q, o: l }, e || {}); }
+function wqG(l, e) { return Object.assign(wsMatch(l, function (x) { return x[0]; }, function (x) { return x[1]; }), e || {}); }
+function wqD(q, w, tg) { return { t: "read", q: q, grid: 1, words: w, n: w.length, tg: tg }; }
+function wqS(h, ins, items, pre) { return { h: h, ins: ins, items: items, pre: pre || "" }; }
+function wqP(t, l) { return '<div class="wsstory"><b>' + t + '</b>' + [].concat(l).map(function (x) { return '<p>' + x + '</p>'; }).join("") + '</div>'; }
+var MTAG = ["עיקר", "טפל"], MTI = {}; MTX.forEach(function (x) { MTI[x.id] = x; });
+function mtPre(x) { return wqP(x.t, x.s.map(function (s) { return s[0]; }).join(" ")); }
+function mtTag(x) { return wqT("", x.s.map(function (s) { return [s[0], s[1] ? 0 : 1]; }), MTAG, { x: "מבחן קצר: מורידים את המשפט. אם הקטע עדיין מספר את אותו דבר, המשפט טפל." }); }
+function mtMain(x) { return wqM("מהו הרעיון המרכזי של הקטע?", x.m, x.mw, { x: "הרעיון המרכזי מתאים לרוב המשפטים בקטע, ולא רק למשפט אחד." }); }
+function mtSum(x, lv) { return wqO(lv === 1 ? "כותבים במשפט אחד: על מה הקטע מספר?" : "כותבים סיכום קצר של הקטע במילים שלכם.", [3, 6, 10, 14, 18][lv - 1], { max: [10, 16, 26, 34, 40][lv - 1], keys: x.k, short: lv <= 3, model: "דוגמה לתשובה טובה: " + x.sum }); }
+/* three different sheets at each level: find the main idea, cut the secondary, summarise */
+function mtSheet(lv, i) {
+  var P = MTX.filter(function (x) { return x.l === lv; }), a = P[0], b = P[1], c = P[2], d = P[3], e = P[4];
+  if (i === 0) return { t: "מה העיקר?", goal: "למצוא את הרעיון המרכזי של קטע, ולהפריד בינו לבין הפרטים.", tool: lv <= 2 ? ["קוראים את כל הקטע.", "שואלים: על מה מספרים כאן כל הזמן?", "פרט שמופיע פעם אחת ולא משנה דבר הוא טפל."] : ["שואלים: מה הדבר האחד שהכותב רצה שאדע?", "בודקים אם רוב המשפטים מסבירים אותו או מוכיחים אותו.", "נזהרים מתשובה צרה מדי (פרט אחד) ומתשובה רחבה מדי."], secs: [
+    wqS("קוראים ומבינים", "קוראים את הקטע פעמיים, ואז עונים.", [wqM(a.q[0], a.q[1], a.q[2]), mtMain(a)], mtPre(a)),
+    wqS("כותרת טובה", "כותרת טובה מתאימה לכל הקטע.", [wqM("איזו כותרת הכי פחות מתאימה, כי היא על פרט טפל או על דבר שלא נאמר?", a.w[0], [a.t, a.m], { x: "הכותרת הזאת אינה אומרת על מה הקטע מספר." })]),
+    wqS("עיקר או טפל", "ליד כל משפט בוחרים: עיקר או טפל.", [mtTag(a)]),
+    wqS("כותבים את העיקר", "כותבים בלי להעתיק מן הקטע.", [mtSum(a, lv)])] };
+  if (i === 1) return { t: "מורידים את הטפל", goal: "לזהות פרטים שאפשר להוריד בלי לפגוע ברעיון.", tool: ["מכסים משפט אחד ביד.", "קוראים את מה שנשאר.", "הרעיון נשאר שלם? המשפט טפל. חסר משהו? המשפט חשוב."], secs: [
+    wqS("עיקר או טפל", "קוראים את הקטע, ואז מסמנים כל משפט.", [mtTag(b), mtMain(b)], mtPre(b)),
+    wqS("בודקים את עצמנו", "חוזרים לקטע ובוחרים.", [wqM("מה יקרה אם נוריד את המשפט: ״" + b.s.filter(function (s) { return !s[1]; })[0][0] + "״?", "הרעיון המרכזי יישאר שלם", ["לא נבין מה הבעיה", "הקטע יספר על דבר אחר"]), wqM(b.q[0], b.q[1], b.q[2])]),
+    wqS("המברק", "במברק משלמים על כל מילה. מסמנים רק את החלקים שחייבים לשלוח.", [wqU("אילו חלקים נכנסים למברק?", c.tw, { keep: 1, x: "המברק: " + c.tw.filter(function (z) { return z[1]; }).map(function (z) { return z[0]; }).join(" ") + "." })], mtPre(c))] };
+  return { t: "מסכמים", goal: "לכתוב סיכום קצר, שיש בו כל העיקר ואין בו טפל.", tool: lv <= 2 ? ["מי? מה קרה? איך זה נגמר?", "כותבים רק את התשובות לשאלות האלה.", "קוראים שוב ומוחקים מילה מיותרת."] : ["כותבים את הרעיון המרכזי במשפט אחד.", "מוסיפים רק סיבה או תוצאה שבלעדיהן הוא לא מובן.", "מוחקים שמות, צבעים, דוגמאות וחזרות."], secs: [
+    wqS("איזה סיכום טוב?", "קוראים, ומשווים בין הסיכומים.", [wqM("איזה סיכום הוא הטוב ביותר?", d.sum, [d.s.filter(function (s) { return !s[1]; })[0][0], d.mw[1] + "."], { x: "סיכום טוב אומר את העיקר, בלי פרטים טפלים ובלי דברים שלא נאמרו." }), wqM(d.q[0], d.q[1], d.q[2])], mtPre(d)),
+    wqS("מוצאים את מה שמיותר", "קוראים את הקטע, ומסמנים כל משפט.", [mtTag(e), mtMain(e)], mtPre(e)),
+    wqS("כותבים סיכום", "עכשיו מסכמים את הקטע השני, ״" + e.t + "״.", [mtSum(e, lv)])] };
+}
+/* text comprehension: ten chosen stories, two at each level */
+var WQC = {
+  1: [["a02", 25, "לקרוא קטע ולמצוא בו תשובה.", wqO("איך נועה עזרה לסבתא? כותבים משפט אחד.", 3, { short: 1, keys: ["לוש|לשה|קלע|בצק|צמות"], model: "נועה עזרה ללוש את הבצק וקלעה אותו לצמות." })], ["n106", 25, "לקרוא קטע ולהבין למה דברים קרו.", wqO("למה הכבאי טיפס בסולם?", 3, { short: 1, keys: ["חתול", "להוריד|לרדת|הוריד|להציל"], model: "הוא רצה להוריד את החתול, כי החתול לא הצליח לרדת." })]],
+  2: [["d05", 45, "להבין בעיה, פעולה ותוצאה בסיפור.", wqO("מה הייתה הבעיה בשעון, ואיך היא נפתרה?", 7, { short: 1, keys: ["אבק|מלוכלך|לכלוך|עמד", "ניק|מברשת"], model: "אחד הגלגלים היה מלוכלך באבק. השען ניקה אותו, והשעון חזר לפעול." })], ["n204", 45, "להבין רגשות וכוונות, גם כשהם לא כתובים.", wqO("מה אפשר ללמוד מן המעשה של יעקב? מסבירים.", 7, { short: 1, keys: ["לבד|חדש|עצוב", "להזמין|הזמין|לשים לב|שם לב|לעזור|לצרף|לשתף"], model: "כדאי לשים לב לילד חדש שיושב לבד ולהזמין אותו לשחק." })]],
+  3: [["n301", 70, "לעקוב אחרי שלבים ולהבין מה למד הגיבור.", wqO("מתי, לדעתכם, עדיף לתקן ומתי עדיף לקנות חדש? נותנים סיבה.", 12, { short: 1, keys: ["לתקן|תיקון", "כי|אם|כאשר|כש"], model: "עדיף לתקן כשהתיקון זול והדבר עוד חזק. עדיף לקנות כשאי אפשר לתקן." })], ["n306", 70, "להסיק מסקנות על דמות לפי המעשים שלה.", wqO("אורי פחד ובכל זאת ניגש למנהל. מה זה מלמד עליו? מביאים הוכחה מן הסיפור.", 12, { short: 1, keys: ["אמיץ|אומץ|אחראי|אחריות|ישר|כנה|כנות|אמת", "סיפר|ניגש|נשאר|לא ברח"], model: "אורי אחראי וכן: כולם ברחו, אבל הוא נשאר וסיפר למנהל את האמת." })]],
+  4: [["n406", 0, "להבין שיקול מוסרי ולבסס תשובה על הטקסט.", wqO("החבר אמר: ״מי שמוצא, זוכה״. מה עונה לו הסיפור? מביאים שני נימוקים.", 13, { keys: ["מצווה|השבת אבדה|להחזיר", "דואג|מסמכים|להחליף|בעל הארנק"], model: "השבת אבדה היא מצווה. מלבד זאת, האיש דאג, והיו בארנק מסמכים שקשה להחליף." })], ["h409", 0, "למצוא מסר ולהסביר ביטוי לפי ההקשר.", wqO("מה מרוויח מי שמקשיב עד הסוף? מסבירים את המילה ״פעמיים״ ומוסיפים דוגמה מן החיים.", 18, { keys: ["רעיון", "חבר|יחסים|כבוד", "למשל|לדוגמה|פעם|כמו"], model: "הוא מרוויח גם רעיון טוב וגם את החבר, שהרגיש שמכבדים אותו. למשל, כשהקשבתי לאחי עד הסוף מצאנו יחד פתרון." })]],
+  5: [["h503", 0, "לבחון מקורות מידע ולזהות הסתייגות של הכותב.", wqO("שני אנשים מספרים לכם סיפור שונה על אותו ויכוח. לפי הקטע, אילו שתי שאלות תשאלו, ולמה?", 22, { keys: ["מאין|איך הוא יודע|מקור|ראה|היה שם", "להצליב|להשוות|עוד|גם|נוסף"], model: "אשאל מאין כל אחד יודע ואם הוא היה שם, כי קרבה לאירוע מעלה את האמינות. אשאל גם אדם נוסף, כדי להשוות בין המקורות." })], ["n508", 0, "לזהות עמדה של כותב ואת הדרך שבה הוא מוכיח אותה.", wqO("הכותב טוען שסיכום הוא כבר לימוד. האם אתם מסכימים? מנמקים, ומתייחסים גם לדעה אחרת.", 25, { keys: ["כי|מפני|משום|מכיוון", "אבל|אולם|מצד שני|לעומת|אמנם", "להבין|הבנה|לבחור|עיקר"], model: "אני מסכים, כי כדי לבחור את העיקר חייבים להבין את הטקסט. אמנם יש מי שלומד טוב יותר מחזרה בקול, אבל גם הוא צריך לדעת מה חשוב." })]]
+};
+function cpSheet(lv, i) {
+  var c = WQC[lv][i], st = STORY[c[0]] || ST.filter(function (s) { return s.id === c[0]; })[0], S = st.s.map(function (s) { return nq(s, st); }), full = S.join(" "), qs = st.q.filter(function (q) { return q.t !== "sort" && q.t !== "side" && Array.isArray(q.o); });
+  function sent(k) { return S[k]; }
+  var ev = qs.filter(function (q) { return (q.t === "find" || q.t === "why" || q.t === "eval" || q.t === "arg") && q.ev && q.ev.length && q.ev.length <= 3; }), e = ev[ev.length - 1] || qs[0], first = qs.filter(function (q) { return q !== e; });
+  var oth = shuffle(S.map(function (x, k) { return k; }).filter(function (k) { return e.ev.indexOf(k) < 0; })).slice(0, 2);
+  var secs = [], pr = '<div class="wsstory"><b>' + esc(st.title) + '</b><p>' + esc(full) + '</p></div>';
+  secs.push(wqS("שאלות על הקטע", "קוראים את כל הקטע לפני שעונים. אחרי כל תשובה חוזרים לקטע ובודקים.", first.map(function (q) { return wqM(esc(q.q), q.o[q.a], q.o.filter(function (x, k) { return k !== q.a; }), { x: q.x }); }), pr));
+  secs.push(wqS("מוצאים הוכחה", "תשובה טובה נשענת על משפט מן הקטע.", [wqM(esc(e.q), e.o[e.a], e.o.filter(function (x, k) { return k !== e.a; }), { x: e.x }), wqM("איזה משפט עזר לכם לענות על השאלה הקודמת?", sent(e.ev[e.ev.length - 1]), oth.map(sent))]));
+  secs.push(wqS("כותבים תשובה", "כותבים תשובה מלאה, במשפטים שלמים.", [Object.assign({}, c[3])]));
+  if (c[1]) secs.push(wqS("קוראים בקול", "אחרי שהבנתם את הקטע, קוראים אותו בקול. קוראים ברור ונעצרים בנקודה.", [{ t: "read", q: "", text: full, n: full.split(/\s+/).length, tg: c[1] }]));
+  return { t: st.title, goal: c[2], tool: lv <= 2 ? ["קוראים את השאלה.", "מחפשים בקטע מילה מן השאלה.", "קוראים את המשפט שלפניה ואת המשפט שאחריה."] : ["התשובה כתובה במשפט אחד, או שצריך לחבר בין משפטים?", "מסבירים את התשובה במילים שלכם.", "בודקים: מה בקטע מוכיח אותה?"], secs: secs };
+}
+var WSQ = {
+qword: { 1: [
+  function () { return { t: "צליל ראשון, צליל אחרון", goal: "לשמוע את הצלילים במילה ולקרוא מילה מנוקדת.", tool: ["אומרים את המילה לאט.", "מקשיבים לצליל הראשון.", "מצביעים על האות שלו."], secs: [
+    wqS("מילה ותמונה", "קוראים כל מילה, ומתאימים לה תמונה.", [wqG([["כֶּלֶב", "🐕"], ["בַּיִת", "🏠"], ["עֵץ", "🌳"], ["דָּג", "🐟"]])]),
+    wqS("הצליל הראשון", "באיזו אות המילה מתחילה?", [wqM("🌙 יָרֵחַ", "י", ["ל", "ר"], { row: 1, letters: 1, say: "ירח" }), wqM("🔑 מַפְתֵּחַ", "מ", ["פ", "ח"], { row: 1, letters: 1, say: "מפתח" }), wqM("☀️ שֶׁמֶשׁ", "ש", ["מ", "ס"], { row: 1, letters: 1, say: "שמש" })]),
+    wqS("מילים שמתחרזות", "בוחרים מילה שנשמעת דומה בסוף.", [wqM("מה מתחרז עם <b>יָד</b>?", "כַּד", ["יָם", "עֵץ"], { row: 1 }), wqM("מה מתחרז עם <b>אוֹר</b>?", "בּוֹר", ["אֹזֶן", "נֵר"], { row: 1 }), wqM("מה מתחרז עם <b>גַּן</b>?", "קַן", ["גַּל", "נֵס"], { row: 1 })]),
+    wqS("האות החסרה", "כותבים את האות שחסרה.", [wqF("🐕 כ _ ב", "ל", { say: "כלב" }), wqF("🏠 ב _ ת", "י", { say: "בית" }), wqF("🐟 ד _", "ג", { say: "דג" })])] }; },
+  function () { return { t: "קוראים ומבינים", goal: "לקרוא מילה ומשפט קצר, ולהבין אותם.", tool: ["קוראים כל הברה.", "מחברים למילה שלמה.", "שואלים: יש לזה מובן?"], secs: [
+    wqS("נכון או לא?", "קוראים את המשפט. האם זה יכול לקרות?", [wqM("הַדָּג שׂוֹחֶה בַּמַּיִם.", "נכון", ["לא נכון"], { row: 1 }), wqM("הַסֵּפֶר שׁוֹתֶה מִיץ.", "לא נכון", ["נכון"], { row: 1 }), wqM("בַּלַּיְלָה חָשׁוּךְ.", "נכון", ["לא נכון"], { row: 1 })]),
+    wqS("מילים דומות", "המילים נראות דומות. קוראים היטב ובוחרים.", [wqM("מי חי בים?", "דָּג", ["גַּג", "חַג"], { row: 1 }), wqM("במה כותבים?", "עֵט", ["עֵץ", "עֵז"], { row: 1 }), wqM("מה חובשים על הראש?", "כּוֹבַע", ["כּוֹכָב", "כּוֹס"], { row: 1 })]),
+    wqS("מי לא שייך?", "שלוש מילים מאותה קבוצה, ואחת לא.", [wqM("איזו מילה לא שייכת?", "כִּיסֵּא", ["תַּפּוּחַ", "בָּנָנָה", "עֲנָבִים"], { row: 1 }), wqM("איזו מילה לא שייכת?", "נַעַל", ["חָתוּל", "סוּס", "פָּרָה"], { row: 1 })]),
+    wqS("קוראים בקול", "קוראים את המילים ברצף.", [wqD("", ["יָם", "גַּן", "אוֹר", "יֶלֶד", "סֵפֶר", "חַלּוֹן", "מַיִם", "שׁוּלְחָן", "תּוֹדָה", "שַׁבָּת"], 20)])] }; }],
+2: [
+  function () { return { t: "משפחות של מילים", goal: "לזהות מילים מאותה משפחה, ולהבין אותיות קטנות בתחילת מילה.", tool: ["מוצאים את האותיות שחוזרות בכל המילים.", "מפרידים את האות שנוספה בהתחלה.", "בודקים שגם המשמעות קשורה."], secs: [
+    wqS("מי לא מן המשפחה?", "בכל שורה יש מילה אחת ממשפחה אחרת.", [wqM("כ־ת־ב", "כובע", ["מכתב", "כתובת", "כותבים"], { row: 1 }), wqM("ש־מ־ר", "שמיכה", ["שומר", "שמירה", "משמרת"], { row: 1 }), wqM("ל־מ־ד", "לחמניה", ["תלמיד", "לימודים", "מלמד"], { row: 1 })]),
+    wqS("אותיות בתחילת מילה", "מה מוסיפה האות הראשונה?", [wqM("מה פירוש <b>מהגן</b>?", "מן הגן", ["אל הגן", "בתוך הגן"], { row: 1 }), wqM("מה פירוש <b>לבית</b>?", "אל הבית", ["מן הבית", "כמו הבית"], { row: 1 }), wqM("מה פירוש <b>כשבא</b>?", "בזמן שבא", ["בגלל שבא", "לפני שבא"], { row: 1 })]),
+    wqS("הפכים", "מתאימים לכל מילה את ההפך שלה.", [wqG([["רחב", "צר"], ["ריק", "מלא"], ["מהר", "לאט"], ["חזק", "חלש"]])]),
+    wqS("משלימים מן המשפחה", "כותבים מילה מן המשפחה של כ־ת־ב.", [wqF("שמתי את ה_____ במעטפה.", ["מכתב"]), wqF("על המעטפה כתבתי את ה_____ של סבא.", ["כתובת"])])] }; },
+  function () { return { t: "המשפט מגלה את המילה", goal: "להבין מילה חדשה לפי המשפט שבו היא נמצאת.", tool: ["קוראים את כל המשפט.", "מחפשים רמז לפני המילה ואחריה.", "מחליפים במילה אחרת ובודקים שהמשפט מובן."], secs: [
+    wqS("מה פירוש המילה?", "הרמז נמצא במשפט עצמו.", [wqM("דני היה <b>מותש</b> אחרי הריצה, ולכן נשכב לנוח.", "עייף מאוד", ["שמח מאוד", "רעב מאוד"], { row: 1 }), wqM("הילד <b>היסס</b>: הושיט יד, ומייד משך אותה חזרה.", "לא היה בטוח", ["כעס", "מיהר"], { row: 1 }), wqM("הנר <b>דעך</b>, ולאט לאט נעשה חשוך.", "נחלש", ["נדלק", "נפל"], { row: 1 })]),
+    wqS("מילה אחת מתאימה", "המילים דומות. בוחרים לפי המשפט.", [wqM("הרופא נתן לי _____ לשיעול.", "תרופה", ["תרומה", "תרועה"], { row: 1 }), wqM("הטבח _____ מרק חם.", "בישל", ["ביקש", "ביטל"], { row: 1 }), wqM("בערב השמש _____.", "שקעה", ["שקלה", "שקדה"], { row: 1 })]),
+    wqS("קוראים בקול", "קוראים את המילים ברצף, בלי לעצור באמצע מילה.", [wqD("", ["ילדים", "מחברת", "רחוב", "בוקר", "גשר", "לחם", "חברים", "שעון", "אוטובוס", "משפחה", "סיפור", "עננים", "כיתה", "מנגינה", "אבטיח"], 35)]),
+    wqS("כותבים", "כותבים משפט משלכם.", [wqO("כותבים משפט עם המילה <b>היסס</b>.", 4, { short: 1, keys: ["היסס"], model: "דוגמה: אבי היסס לפני שקפץ לבריכה." })])] }; }],
+3: [
+  function () { return { t: "מפרקים מילים ארוכות", goal: "לקרוא מילה ארוכה בלי לנחש: תחיליות, שורש וסיומת.", tool: ["מורידים מן ההתחלה: ו, ה, ב, ל, מ, ש, כש.", "מורידים מן הסוף: ים, ות, נו, תם, הם.", "מה שנשאר מוביל לשורש."], secs: [
+    wqS("מהם החלקים?", "בוחרים את הפירוק הנכון.", [wqM("וכשהלכנו", "ו + כש + הלכנו", ["וכ + שהל + כנו", "ו + כשה + לכנו"]), wqM("שבמחברותיהם", "ש + ב + מחברות + שלהם", ["שב + מחבר + תיהם", "ש + במח + ברותיהם"]), wqM("מהספרייה", "מ + ה + ספרייה", ["מה + ספר + יה", "מהס + פרייה"])]),
+    wqS("מה השורש?", "מורידים תחיליות וסיומות, ומוצאים שלוש אותיות.", [wqM("התלבשנו", "ל־ב־ש", ["ת־ל־ב", "ב־ש־נ"], { row: 1 }), wqM("מזכרת", "ז־כ־ר", ["מ־ז־כ", "כ־ר־ת"], { row: 1 }), wqM("מחשבה", "ח־ש־ב", ["מ־ח־ש", "ש־ב־ה"], { row: 1 }), wqM("הסברתי", "ס־ב־ר", ["ה־ס־ב", "ב־ר־ת"], { row: 1 })]),
+    wqS("אותה כתיבה, משמעות אחרת", "קוראים את המשפט, ומתאימים לו את הפירוש של המילה ״ספר״.", [wqG([["הספר גזר את שערי.", "איש מקצוע"], ["הוא ספר עד עשר.", "מנה מספרים"], ["קראתי ספר מעניין.", "דבר שקוראים"]])]),
+    wqS("בונים מילה מן השורש", "כותבים מילה אחת.", [wqF("ס־פ־ר: מקום שיש בו ספרים רבים", ["ספרייה", "ספריה", "ספריית"]), wqF("ל־מ־ד: מי שלומד בכיתה", ["תלמיד", "לומד"]), wqF("ש־מ־ר: מקום ששומרים בו על חיות וצמחים", ["שמורה", "שמורת טבע"])])] }; },
+  function () { return { t: "כמעט אותו דבר", goal: "להבחין בין מילים קרובות, ולהבין מילות קישור וביטויים.", tool: ["שואלים: איזו מילה חזקה יותר?", "במילת קישור שואלים: סיבה, תוצאה או ניגוד?", "ביטוי לא מפרשים מילה במילה."], secs: [
+    wqS("מן החלש לחזק", "ממספרים מ־1 (החלש ביותר) עד 3 (החזק ביותר).", [wqQ("טמפרטורה", ["קריר", "קר", "קפוא"], { words: 1 }), wqQ("קול", ["לחש", "דיבר", "צעק"], { words: 1 }), wqQ("רגש", ["מרוצה", "שמח", "מאושר"], { words: 1 })]),
+    wqS("מילות קישור", "מתאימים לכל מילה מילה שאפשר להחליף בה.", [wqG([["משום ש", "כי"], ["לפיכך", "לכן"], ["אולם", "אבל"], ["אף על פי ש", "למרות ש"]])]),
+    wqS("ביטויים", "מה הכוונה האמיתית?", [wqM("״שברתי את הראש על החידה.״", "חשבתי עליה הרבה", ["נפלתי ונפצעתי", "פתרתי אותה מייד"]), wqM("״הוא יצא מגדרו כדי לעזור.״", "הוא התאמץ מאוד", ["הוא יצא מן הבית", "הוא סירב לעזור"]), wqM("״הסוד יצא לאור.״", "כולם יודעים אותו עכשיו", ["הוא נשכח", "הוא נכתב בלילה"])]),
+    wqS("כותבים", "כותבים משפט שיש בו ניגוד.", [wqO("כותבים משפט עם הביטוי <b>אף על פי ש</b>.", 7, { short: 1, keys: ["אף על פי ש"], model: "דוגמה: אף על פי שירד גשם, יצאנו לטיול." })])] }; }],
+4: [
+  function () { return { t: "מילים של טקסט עיוני", goal: "להבין ולהפעיל מילים שחוזרות בטקסטים של לימוד.", tool: ["מנסחים את המילה במילים פשוטות.", "בודקים: היא מדברת על סיבה, על תוצאה או על דבר שרואים?", "אותה מילה יכולה לקבל פירוש אחר במשפט אחר."], secs: [
+    wqS("מילה והסבר", "מתאימים לכל מילה את ההסבר.", [wqG([["תופעה", "דבר שקורה ואפשר להבחין בו"], ["גורם", "מה שמביא לתוצאה"], ["השלכה", "תוצאה של מעשה"], ["מסקנה", "מה שמבינים מן הנתונים"]])]),
+    wqS("משלימים", "כותבים מילה אחת מן התרגיל הקודם.", [wqF("הבצורת הייתה ה_____ למחסור במים.", ["גורם"]), wqF("אחרי שבדקנו את כל הנתונים, הגענו ל_____ ברורה.", ["מסקנה"]), wqF("קשת בענן היא _____ שנוצרת מאור ומטיפות מים.", ["תופעה"])]),
+    wqS("אותה מילה, שני פירושים", "בוחרים משפט לפי הפירוש.", [wqM("באיזה משפט ״נשא״ פירושו דיבר לפני קהל?", "הרב נשא דברים לפני הקהל.", ["הסבל נשא ארגזים כבדים.", "הענף נשא פרי רב."]), wqM("באיזה משפט ״ערך״ פירושו חשיבות?", "לחברות טובה יש ערך רב.", ["האב ערך את השולחן.", "העורך ערך את העיתון."])]),
+    wqS("מי לא מן השורש?", "הפעם ההבדל קטן.", [wqM("ח־ש־ב", "חשיפה", ["חישוב", "מחשבה", "התחשבות"], { row: 1 }), wqM("ק־ש־ר", "קישוט", ["תקשורת", "מקושר", "התקשרות"], { row: 1 }), wqM("פ־ת־ר", "פתוח", ["פתרון", "נפתר", "פותרים"], { row: 1 })])] }; },
+  function () { return { t: "מה המילה עושה במשפט", goal: "לעקוב אחרי מילות קישור ואחרי מילים שמצביעות על דבר שכבר נאמר.", tool: ["בכל ״זה״, ״כך״ או ״הוא״ שואלים: מי? מה?", "מחליפים במילה המלאה, ובודקים שהמשפט מובן.", "במילת קישור מנסחים את הקשר: סיבה, מטרה, תנאי או ניגוד."], secs: [
+    wqS("איזה קשר?", "בוחרים את הקשר שמילת הקישור יוצרת.", [wqM("<b>בשל</b> הסערה בוטל השיט.", "סיבה", ["מטרה", "תנאי", "ניגוד"], { row: 1 }), wqM("הוא התאמן חודשים, ו<b>אף על פי כן</b> הפסיד.", "ניגוד", ["סיבה", "מטרה", "תנאי"], { row: 1 }), wqM("<b>כדי</b> להבין, קראנו שוב.", "מטרה", ["סיבה", "ניגוד", "תנאי"], { row: 1 }), wqM("<b>אילו</b> ידעתי, הייתי בא.", "תנאי", ["סיבה", "מטרה", "ניגוד"], { row: 1 })]),
+    wqS("על מי? על מה?", "למה מתכוונת המילה המודגשת?", [wqM("רונן סיפר למורה על הטיול, ו<b>זה</b> שמח לשמוע.", "המורה", ["רונן", "הטיול"], { row: 1 }), wqM("מים חדרו לקיר, ועקב <b>כך</b> התקלף הצבע.", "חדירת המים", ["הקיר", "הצבע"], { row: 1 }), wqM("הספר הראשון קל והשני קשה. <b>האחרון</b> מתאים לגדולים.", "הספר השני", ["הספר הראשון", "שני הספרים"], { row: 1 })]),
+    wqS("בטוח או לא?", "מילה קטנה מגלה כמה הכותב בטוח.", [wqM("איזה משפט מראה שהכותב אינו בטוח?", "ייתכן שהמכתב אבד בדרך.", ["ברור שהמכתב אבד בדרך.", "המכתב אבד בדרך."]), wqM("איזו מילה מוסיפה ביקורת? ״ההחלטה ה_____״", "פזיזה", ["חדשה", "אחרונה"], { row: 1 })]),
+    wqS("מנסחים מחדש", "כותבים אותו רעיון בשפה של טקסט עיוני.", [wqO("״הטיול בוטל בגלל הגשם.״ כותבים שוב, עם המילה <b>עקב</b> או <b>בשל</b>.", 4, { short: 1, keys: ["עקב|בשל", "גשם|גשמים"], model: "דוגמה: עקב הגשמים בוטל הטיול." })])] }; }],
+5: [
+  function () { return { t: "דיוק במילים", goal: "לבחור מילה מדויקת, ולהבחין בין טענה, השערה והוכחה.", tool: ["שואלים: מה באמת ידוע, ומה רק משוער?", "נזהרים ממילים כמו ״תמיד״, ״כולם״ ו״אף פעם״.", "במטפורה שואלים: מה דומה למה?"], secs: [
+    wqS("פעלים של טיעון", "מתאימים לכל פועל את המשמעות.", [wqG([["לטעון", "להציג עמדה"], ["להוכיח", "להביא ראיה מכריעה"], ["לשער", "להעלות אפשרות בלי ודאות"], ["להכחיש", "לומר שהדבר אינו נכון"]])]),
+    wqS("בוחרים פועל", "איזה פועל מדויק כאן?", [wqM("החוקר טרם בדק. לפי שעה הוא רק _____ שהחום גרם לכך.", "משער", ["מוכיח", "מכחיש"], { row: 1 }), wqM("הנהג _____ שעבר באור אדום, ואמר שהרמזור היה ירוק.", "הכחיש", ["הוכיח", "שיער"], { row: 1 }), wqM("אחרי עשר מדידות זהות הצליח המהנדס _____ שהגשר יציב.", "להוכיח", ["לשער", "להכחיש"], { row: 1 })]),
+    wqS("הכללה זהירה", "בוחרים ניסוח שנאמן לנתונים.", [wqM("בניסוי השתפרו 17 משתתפים מתוך 20.", "רוב המשתתפים השתפרו.", ["השיטה עוזרת לכולם.", "אין ספק שהשיטה תצליח תמיד."]), wqM("השבוע איחרו שלושה תלמידים מתוך שלושים.", "עשירית מן התלמידים איחרו השבוע.", ["התלמידים מאחרים.", "אף אחד לא מגיע בזמן."])]),
+    wqS("מטפורות", "מה נאמר כאן באמת?", [wqM("״הדוח חשף רק את קצה הקרחון.״", "רוב הבעיה עדיין אינה גלויה", ["הבעיה קשורה לקור", "הבעיה כבר נפתרה"]), wqM("״הרעיון נפל על אדמה פורייה.״", "הרעיון התקבל ברצון והתפתח", ["הרעיון נכשל", "הרעיון עוסק בחקלאות"])])] }; },
+  function () { return { t: "מה מסתתר בין המילים", goal: "לזהות רמזים, הנחות ועמדה שמסתתרים בבחירת המילים.", tool: ["מחליפים את המילה במילה ניטרלית, ובודקים מה השתנה.", "שואלים: מה הכותב מניח בלי לומר?", "עובדה אפשר לבדוק. דעה אפשר רק לנמק."], secs: [
+    wqS("מה נרמז?", "המילה המודגשת מוסיפה מידע. מהו?", [wqM("<b>אפילו</b> משה פתר את החידה.", "לא ציפו שמשה יפתור", ["משה פתר ראשון", "משה פתר לבדו"]), wqM("<b>לבסוף</b> הוא הסכים לבוא.", "קודם לכן הוא סירב או היסס", ["הוא הגיע אחרון", "הוא שמח לבוא"]), wqM("הוא <b>הודה</b> שהגיע באיחור.", "האיחור נחשב לטעות", ["האיחור לא היה באשמתו", "הוא הגיע בזמן"])]),
+    wqS("עובדה או דעה", "מסמנים כל משפט.", [wqT("", [["הרכבת יצאה בשמונה ועשרה.", 0], ["הנסיעה ברכבת נעימה מן הנסיעה באוטובוס.", 1], ["בגן נשתלו ארבעים עצים.", 0], ["מוטב היה לבנות כאן גן משחקים.", 1], ["המוזיאון סגור בימי ראשון.", 0]], ["עובדה", "דעה"], { x: "עובדה אפשר לבדוק. מילים כמו ״נעימה״ ו״מוטב״ מגלות דעה." })]),
+    wqS("מי מקטין ומי מגדיל?", "בוחרים את המילה שמשנה את הרושם.", [wqM("איזה ניסוח מקטין את האירוע?", "קומץ אנשים הגיעו לאסיפה.", ["עשרים אנשים הגיעו לאסיפה.", "קהל נלהב הגיע לאסיפה."]), wqM("איזה ניסוח אינו מתחייב שהדבר נכון?", "לטענתו, הדלת הייתה פתוחה.", ["הדלת הייתה פתוחה.", "כידוע, הדלת הייתה פתוחה."])]),
+    wqS("כותבים ניטרלי", "מנקים את הדעה, ומשאירים את העובדה.", [wqO("כותבים מחדש: ״הנהג הפזיז השתולל בכביש ונסע במהירות מטורפת של 120 קילומטרים בשעה״.", 6, { short: 1, max: 14, keys: ["נהג", "120"], model: "דוגמה: הנהג נסע במהירות של 120 קילומטרים בשעה." })])] }; }] },
+qspl: { 1: [
+  function () { return { t: "שומעים וכותבים", goal: "לכתוב מילה קצרה לפי הצלילים שלה.", tool: ["אומרים את המילה לאט.", "כותבים אות לכל צליל.", "קוראים את מה שכתבנו."], secs: [
+    wqS("איך כותבים?", "בוחרים את המילה שכתובה נכון.", [wqM("☀️", "שמש", ["סמש", "שמס"], { row: 1, say: "שמש" }), wqM("🏠", "בית", ["ביט", "בות"], { row: 1, say: "בית" }), wqM("🌳", "עץ", ["עצ", "אץ"], { row: 1, say: "עץ" })]),
+    wqS("בסוף המילה", "בוחרים את האות הסופית.", [wqM("לֶחֶ _ 🍞", "ם", ["מ", "ס"], { row: 1, letters: 1, say: "לחם" }), wqM("מֶלֶ _ 👑", "ך", ["כ", "ח"], { row: 1, letters: 1, say: "מלך" }), wqM("גַּ _ 🌷", "ן", ["נ", "ו"], { row: 1, letters: 1, say: "גן" })]),
+    wqS("מרכיבים מילה", "ממספרים את ההברות לפי הסדר.", [wqQ("🎁", ["מַ", "תָּ", "נָה"], { words: 1 }), wqQ("👨‍👦", ["מִשְׁ", "פָּ", "חָה"], { words: 1 })]),
+    wqS("כותבים לבד", "כותבים את שם הציור.", [wqF("🐟", "דג", { say: "דג" }), wqF("🐕", "כלב", { say: "כלב" }), wqF("📖", "ספר", { say: "ספר" })])] }; },
+  function () { return { t: "אותיות שנשמעות דומה", goal: "לזכור באיזו אות כותבים מילים מוכרות.", tool: ["לכל מילה תמונה אחת בראש.", "כותבים את המילה, מכסים ובודקים.", "מילה שמתבלבלים בה כותבים שלוש פעמים."], secs: [
+    wqS("כ או ק?", "בוחרים את האות הראשונה.", [wqM("🎩 _ ובע", "כ", ["ק"], { row: 1, letters: 1, say: "כובע" }), wqM("🐒 _ וף", "ק", ["כ"], { row: 1, letters: 1, say: "קוף" }), wqM("🥄 _ ף", "כ", ["ק"], { row: 1, letters: 1, say: "כף" })]),
+    wqS("ת או ט?", "בוחרים את האות החסרה.", [wqM("🍎 _ פוח", "ת", ["ט"], { row: 1, letters: 1, say: "תפוח" }), wqM("🐓 _ רנגול", "ת", ["ט"], { row: 1, letters: 1, say: "תרנגול" }), wqM("💍 _ בעת", "ט", ["ת"], { row: 1, letters: 1, say: "טבעת" })]),
+    wqS("מה כתוב נכון?", "מסמנים את כל המילים שכתובות נכון.", [wqU("", [["תודה", 1], ["טודה", 0], ["כלב", 1], ["קלב", 0], ["שבת", 1]])]),
+    wqS("כותבים משפט", "כותבים לפי ההשמעה, או מעתיקים בלי להביט בכל אות.", [wqO("הכלב רץ בגן.", 3, { short: 1, say: "הכלב רץ בגן", keys: ["הכלב", "רץ", "בגן"], model: "הכלב רץ בגן." })])] }; }],
+2: [
+  function () { return { t: "מילה אחת עוזרת לאחרת", goal: "לבחור בין ת ל־ט ובין כ ל־ק בעזרת מילה מן המשפחה.", tool: ["לא בטוחים באות? מחפשים מילה מאותה משפחה.", "כתב, לכן מכתב ב־ת.", "טבח, לכן מטבח ב־ט."], secs: [
+    wqS("איזו אות חסרה?", "חושבים על מילה מן המשפחה.", [wqM("מ _ בח (כמו: טבח)", "ט", ["ת"], { row: 1, letters: 1 }), wqM("מ _ נה (כמו: לתת, נותן)", "ת", ["ט"], { row: 1, letters: 1 }), wqM("מש _ ק (כמו: שיחק)", "ח", ["כ"], { row: 1, letters: 1 }), wqM("ש _ ט (כמו: לשקוט)", "ק", ["כ"], { row: 1, letters: 1 })]),
+    wqS("מוצאים את הטעות", "במשפט יש מילה אחת עם שגיאה. בוחרים אותה.", [{ t: "mc", q: "", o: ["אבא", "קנה", "חלב", "בחנוט"], a: 3, sent: 1, x: "כותבים: בחנות." }, { t: "mc", q: "", o: ["שמתי", "מכטב", "בתיבת", "הדואר"], a: 1, sent: 1, x: "כותבים: מכתב, כמו כתב." }, { t: "mc", q: "", o: ["הילד", "קפץ", "בחבל", "ושמך"], a: 3, sent: 1, x: "כותבים: ושמח, כמו שמחה." }]),
+    wqS("חידות", "כותבים מילה אחת, ומקפידים על הכתיב.", [wqF("החדר שבו מבשלים", ["מטבח"]), wqF("מקבלים אותה ביום הולדת", ["מתנה"]), wqF("כותבים בה שיעורי בית", ["מחברת"])]),
+    wqS("כותבים", "משתמשים בשתי מילים מן הדף.", [wqO("כותבים משפט עם <b>מטבח</b> ועם <b>מתנה</b>.", 4, { short: 1, keys: ["מטבח", "מתנה|מתנות"], model: "דוגמה: אימא הכינה מתנה במטבח." })])] }; },
+  function () { return { t: "אותיות סופיות ואותיות שקטות", goal: "לכתוב נכון אות סופית, וגם אות שכמעט לא שומעים.", tool: ["אות סופית באה רק בסוף מילה.", "מוסיפים ים או ות? האות חוזרת לצורה הרגילה.", "אות שקטה מתגלה במילה אחרת מן המשפחה."], secs: [
+    wqS("מרבים ליחיד", "כותבים את המילה ביחיד. שימו לב לאות האחרונה.", [wqF("ענפים", ["ענף"]), wqF("דרכים", ["דרך"]), wqF("קירות של אבנים: _____ אחת", ["אבן"]), wqF("קיצים", ["קיץ"])]),
+    wqS("האות השקטה", "איזו אות חסרה?", [wqM("קר _ תי ספר (כמו: קורא)", "א", ["ע", "ה"], { row: 1, letters: 1 }), wqM("שמ _ תי קול (כמו: שומע)", "ע", ["א", "ה"], { row: 1, letters: 1 }), wqM("ר _ ש (כמו: ראשי)", "א", ["ו", "ע"], { row: 1, letters: 1 }), wqM("מנור _", "ה", ["א", "ע"], { row: 1, letters: 1 })]),
+    wqS("מה כתוב נכון?", "מסמנים את כל המילים הנכונות.", [wqU("", [["שולחן", 1], ["שולחנ", 0], ["עצים", 1], ["עץים", 0], ["כנף", 1], ["מלכ", 0]])]),
+    wqS("כותבים", "מקפידים על האותיות הסופיות.", [wqO("כותבים משפט עם <b>דרך</b> ועם <b>ענף</b>.", 5, { short: 1, keys: ["דרך", "ענף"], model: "דוגמה: בדרך הביתה ראיתי ציפור על ענף." })])] }; }],
+3: [
+  function () { return { t: "השורש שומר על הכתיב", goal: "להיעזר בשורש כדי לכתוב מילה ארוכה בלי שגיאות.", tool: ["מוצאים שלוש אותיות של שורש.", "אותיות השורש נשארות כמעט תמיד בכל המשפחה.", "כותבים קודם את השורש, ואז מוסיפים."], secs: [
+    wqS("איזו אות חסרה?", "נעזרים במילה שבסוגריים.", [wqM("הת _ רבות (קרוב)", "ק", ["כ"], { row: 1, letters: 1 }), wqM("הכת _ ה (כתב)", "ב", ["ו"], { row: 1, letters: 1 }), wqM("הב _ חה (בטוח)", "ט", ["ת"], { row: 1, letters: 1 }), wqM("ש _ חה (לשכוח)", "כ", ["ח"], { row: 1, letters: 1 })]),
+    wqS("שתי שגיאות", "בכל משפט שתי מילים עם שגיאה. מסמנים את שתיהן.", [wqU("", [["קנינו", 0], ["בשוק", 0], ["עגבניות", 0], ["תריות", 1], ["וטפוזים", 1]], { x: "כותבים: טריות, ותפוזים." }), wqU("", [["המורה", 0], ["ביקשה", 0], ["לפתוך", 1], ["את", 0], ["המכברת", 1]], { x: "כותבים: לפתוח, המחברת." })]),
+    wqS("בונים מן השורש", "כותבים מילה אחת.", [wqF("ב־ט־ח: ״אני _____ שנצליח״", ["בטוח", "בטוחה"]), wqF("ש־כ־ח: ״אתמול _____ את התיק״ (אני)", ["שכחתי"]), wqF("כ־ת־ב: ״כתבתי את ה_____ על המעטפה״", ["כתובת"])]),
+    wqS("כותבים", "אחרי הכתיבה עוברים מילה מילה ובודקים.", [wqO("כותבים שני משפטים על קנייה בשוק. משתמשים במילים <b>טרי</b> ו<b>תפוז</b> (מותר ברבים).", 8, { short: 1, keys: ["טרי", "תפוז"], model: "דוגמה: בשוק מצאנו לחם טרי. קנינו גם תפוזים מתוקים." })])] }; },
+  function () { return { t: "נשמע אותו דבר, נכתב אחרת", goal: "לבחור את הכתיב לפי המשמעות של המשפט.", tool: ["שואלים: מה המילה אומרת כאן?", "קרא: בספר או בקול. קרה: אירוע.", "לא: שלילה. לו: בשבילו."], secs: [
+    wqS("בוחרים לפי המשמעות", "איזו מילה מתאימה למשפט?", [wqM("מה _____ לך ביד?", "קרה", ["קרא"], { row: 1 }), wqM("הוא _____ את המכתב פעמיים.", "קרא", ["קרה"], { row: 1 }), wqM("נתתי _____ את המפתח.", "לו", ["לא"], { row: 1 }), wqM("_____ תבוא, נשמח.", "אם", ["עם"], { row: 1 }), wqM("כתבתי ב_____ כחול.", "עט", ["את"], { row: 1 })]),
+    wqS("מילה ומשמעות", "מתאימים.", [wqG([["קול", "מה ששומעים"], ["כל", "הכול, בלי יוצא מן הכלל"], ["עור", "מכסה את הגוף"], ["אור", "ההפך מחושך"]])]),
+    wqS("מוצאים את השגיאות", "מסמנים את המילים שנכתבו לא נכון לפי המשמעות.", [wqU("", [["הלכתי", 0], ["אם", 1], ["אחי", 0], ["והוא", 0], ["קרה", 1], ["סיפור", 0]], { x: "כותבים: עם אחי, קרא סיפור." })]),
+    wqS("כותבים", "כותבים שני משפטים שמראים את ההבדל.", [wqO("משפט אחד עם <b>קרא</b>, ומשפט אחד עם <b>קרה</b>.", 7, { short: 1, keys: ["קרא", "קרה"], model: "דוגמה: אבי קרא עיתון. אתמול קרה לי דבר מוזר." })])] }; }],
+4: [
+  function () { return { t: "כתיב מלא", goal: "לכתוב נכון בלי ניקוד: מתי מוסיפים ו ומתי מוסיפים י.", tool: ["שומעים או? כותבים ו: שולחן, אומץ.", "שומעים וו באמצע מילה (עיצור)? כותבים שתי ו: תקווה.", "בפעלים כמו דיבר וסיפר מוסיפים י."], secs: [
+    wqS("הכתיב המלא", "בוחרים את הכתיב המקובל בטקסט בלי ניקוד.", [wqM("", "שולחן", ["שלחן"], { row: 1 }), wqM("", "אומץ", ["אמץ"], { row: 1 }), wqM("", "תקווה", ["תקוה"], { row: 1 }), wqM("", "זיכרון", ["זכרון"], { row: 1 })]),
+    wqS("מיחיד לרבים", "כותבים את הפועל ברבים, בכתיב מלא.", [wqF("הוא דיבר, הם _____", ["דיברו"]), wqF("הוא סיפר, הם _____", ["סיפרו"]), wqF("הוא ביקש, הם _____", ["ביקשו"])]),
+    wqS("מוצאים את המילים לתיקון", "מסמנים מילים שאינן בכתיב מלא.", [wqU("", [["הוא", 0], ["ספר", 1], ["לנו", 0], ["על", 0], ["האמץ", 1], ["של", 0], ["אביו", 0]], { x: "כותבים: הוא סיפר לנו על האומץ של אביו." })]),
+    wqS("כותבים", "כותבים בלי ניקוד ובכתיב מלא.", [wqO("כותבים שני משפטים עם המילים <b>תקווה</b> ו<b>דיבר</b>.", 10, { short: 1, keys: ["תקווה|תקוות", "דיבר"], model: "דוגמה: סבא דיבר על ימים קשים. למרות הכול הייתה בו תקווה." })])] }; },
+  function () { return { t: "הגהה", goal: "למצוא שגיאות בטקסט שלם ולתקן אותן.", tool: ["קוראים פעם אחת כדי להבין.", "קוראים שוב מן הסוף להתחלה, מילה מילה.", "בכל ספק מחפשים שורש או משמעות."], secs: [
+    wqS("מתקנים מכתב", "בכל משפט שגיאה אחת. כותבים את המילה הנכונה.", [wqF("אתמול התקיימה <b>אסיפא</b> בבית הכנסת.", ["אסיפה"]), wqF("המשתתפים <b>ביכשו</b> לדבר בזה אחר זה.", ["ביקשו"]), wqF("בסוף הערב <b>הוכלט</b> להיפגש שוב.", ["הוחלט"]), wqF("כל אחד קיבל <b>טפקיד</b>.", ["תפקיד"])]),
+    wqS("איזו שגיאה?", "בוחרים את הסיבה לשגיאה.", [wqM("״ביכשו״ במקום ״ביקשו״", "בלבול בין כ ל־ק", ["חסרה אות סופית", "בלבול בין א ל־ה"]), wqM("״אסיפא״ במקום ״אסיפה״", "אות שגויה בסוף המילה", ["בלבול בין ת ל־ט", "חסרה ו"])]),
+    wqS("שתי שגיאות במשפט", "מסמנים את שתי המילים.", [wqU("", [["תודא", 1], ["לכל", 0], ["מי", 0], ["שעזר", 0], ["לסדר", 0], ["את", 0], ["הכיסעות", 1]], { x: "כותבים: תודה, הכיסאות." })]),
+    wqS("כותבים ומגיהים", "כותבים, מחכים דקה וקוראים שוב כדי לתקן.", [wqO("כותבים הודעה קצרה לשכנים על אסיפה: מתי, איפה ולמה.", 18, { keys: ["אסיפה", "בשעה|בערב|ביום|מחר", "ב"], chk: ["כתבתי מתי ואיפה.", "בדקתי ת/ט, כ/ק, א/ע.", "בדקתי אותיות סופיות."], model: "דוגמה: שכנים יקרים, ביום שלישי בשעה שמונה בערב תתקיים אסיפה בלובי. נדבר על תיקון המעלית. נשמח לראות את כולם." })])] }; }],
+5: [
+  function () { return { t: "כשהאותיות מתחלפות", goal: "לכתוב נכון פעלים שבהם ה־ת מחליפה מקום או משתנה.", tool: ["שורש שמתחיל ב־ש או ב־ס: ה־ת עוברת אחריה (השתמר, הסתדר).", "שורש שמתחיל ב־צ: ה־ת הופכת ל־ט (הצטער).", "שורש שמתחיל ב־ז: ה־ת הופכת ל־ד (הזדקן)."], secs: [
+    wqS("איך כותבים?", "בוחרים את הכתיב הנכון.", [wqM("צ־ע־ר: הוא _____ על הטעות.", "הצטער", ["התצער", "הצתער"], { row: 1 }), wqM("ז־ק־ן: סבא _____.", "הזדקן", ["התזקן", "הזתקן"], { row: 1 }), wqM("ס־ד־ר: הכול _____.", "הסתדר", ["התסדר", "הסטדר"], { row: 1 })]),
+    wqS("בונים לבד", "כותבים פועל אחד בעבר.", [wqF("ש־מ־ש: הוא _____ במחשבון.", ["השתמש"]), wqF("צ־ל־ם: הם _____ ליד המגדלור.", ["הצטלמו"]), wqF("ס־כ־ל: היא _____ מן החלון.", ["הסתכלה"]), wqF("ש־פ־ר: הכתב שלו _____.", ["השתפר"])]),
+    wqS("אָלֶף או עַיִן?", "השורש קובע.", [wqM("הם הת _ מצו מאוד (מאמץ)", "א", ["ע"], { row: 1, letters: 1 }), wqM("הוא הת _ קש (עקשן)", "ע", ["א"], { row: 1, letters: 1 }), wqM("הקבוצה הת _ רגנה (ארגון)", "א", ["ע"], { row: 1, letters: 1 }), wqM("אל תת _ רב (מעורב)", "ע", ["א"], { row: 1, letters: 1 })]),
+    wqS("כותבים", "משתמשים בשני פעלים מן הדף.", [wqO("כותבים פסקה קצרה על קושי שהתגברתם עליו, עם <b>השתמש</b> או <b>השתפר</b>, ועם <b>התאמץ</b> (בכל גוף).", 14, { keys: ["השתמש|השתפר", "התאמץ|התאמצ"], model: "דוגמה: בתחילת השנה הכתב שלי לא היה ברור. התאמצתי, השתמשתי בשורות רחבות, ואחרי חודש הוא השתפר." })])] }; },
+  function () { return { t: "עריכה של טקסט שלם", goal: "לתקן מספר, מין וכתיב, ולשמור על המשמעות.", tool: ["בודקים מספרים: שלושה ספרים, שלוש מחברות.", "בודקים שהפועל מתאים לנושא, גם כשהוא רחוק ממנו.", "קוראים בקול: האוזן תופסת מה שהעין מפספסת."], secs: [
+    wqS("זכר ונקבה במספרים", "בוחרים את הצורה הנכונה.", [wqM("_____ שקלים", "עשרה", ["עשר"], { row: 1 }), wqM("_____ כיסאות", "שני", ["שתי"], { row: 1 }), wqM("_____ דקות", "חמש", ["חמישה"], { row: 1 }), wqM("_____ ילדים", "שלושה", ["שלוש"], { row: 1 })]),
+    wqS("מתקנים מילה אחת", "כותבים את המילה המודגשת בצורה הנכונה.", [wqF("רשימת הספרים <b>נעלמו</b> מן המדף.", ["נעלמה"], { x: "" }), wqF("אחת הסיבות לכך <b>הוא</b> חוסר זמן.", ["היא"]), wqF("הוא <b>התצטרף</b> לקבוצה מאוחר.", ["הצטרף"]), wqF("קבוצת התלמידים <b>הגיעו</b> בזמן.", ["הגיעה"])]),
+    wqS("משמעות וכתיב", "בוחרים מילה לפי המשמעות.", [wqM("יש לו _____ רבים: הוא מצייר וגם בונה.", "כישורים", ["קישורים"], { row: 1 }), wqM("הכלב ה_____ נמצא אחרי יומיים.", "אובד", ["עובד"], { row: 1 }), wqM("ביקשו ממנו _____ רשימה מסודרת.", "לערוך", ["לארוך"], { row: 1 })]),
+    wqS("עורכים", "כותבים את הקטע מחדש, בלי שגיאות.", [wqO("״בכיתה יש שלוש ארונות. אחת מהם שבור, וקבוצת ילדים התנדבו לתקן אותו.״", 12, { short: 1, keys: ["שלושה ארונות", "אחד מהם", "התנדבה"], model: "בכיתה יש שלושה ארונות. אחד מהם שבור, וקבוצת ילדים התנדבה לתקן אותו." })])] }; }] },
+qsent: { 1: [
+  function () { return { t: "בונים משפט", goal: "לסדר מילים למשפט שיש לו מובן.", tool: ["מי? מתחילים בו.", "מה הוא עושה? ממשיכים בזה.", "קוראים בקול ובודקים."], secs: [
+    wqS("מסדרים מילים", "ממספרים את המילים לפי הסדר.", [wqQ("", ["הַיֶּלֶד", "קוֹרֵא", "סֵפֶר."], { words: 1 }), wqQ("", ["אִמָּא", "אוֹפָה", "עוּגָה", "טְעִימָה."], { words: 1 }), wqQ("", ["הַכֶּלֶב", "יָשֵׁן", "בַּחָצֵר."], { words: 1 })]),
+    wqS("משלימים", "בוחרים מילה שמתאימה.", [wqM("הצפור _____ בשמים.", "עפה", ["שוחה", "קוראת"], { row: 1 }), wqM("דני _____ מים.", "שותה", ["לובש", "כותב"], { row: 1 })]),
+    wqS("משפט או לא?", "משפט אומר דבר שלם.", [wqM("מה מכאן הוא משפט שלם?", "החתול שתה חלב.", ["החתול הקטן", "על השולחן"]), wqM("מה מכאן הוא משפט שלם?", "אנחנו משחקים בכדור.", ["הכדור האדום", "בחצר הגדולה"])]),
+    wqS("כותבים", "כותבים משפט אחד על הציור.", [wqO("🐕 🌳", 3, { short: 1, model: "דוגמה: הכלב יושב ליד העץ." })])] }; },
+  function () { return { t: "נקודה או סימן שאלה?", goal: "לדעת מתי שואלים ומתי מספרים.", tool: ["מספרים משהו? שמים נקודה.", "רוצים תשובה? שמים סימן שאלה.", "מי, מה, איפה ומתי פותחים שאלה."], secs: [
+    wqS("איזה סימן?", "קוראים ובוחרים.", [wqM("איפה הכובע שלי", "?", ["."], { row: 1, letters: 1 }), wqM("הכובע על המדף", ".", ["?"], { row: 1, letters: 1 }), wqM("מי בא לשחק", "?", ["."], { row: 1, letters: 1 })]),
+    wqS("מילת שאלה", "בוחרים לפי התשובה.", [wqM("_____ בא? (סבא בא.)", "מי", ["איפה", "מתי"], { row: 1 }), wqM("_____ הספר? (על השולחן.)", "איפה", ["מי", "מתי"], { row: 1 }), wqM("_____ נצא? (בערב.)", "מתי", ["מי", "איפה"], { row: 1 })]),
+    wqS("מסדרים שאלה", "ממספרים את המילים.", [wqQ("", ["איפה", "גר", "החבר", "שלך?"], { words: 1 })]),
+    wqS("כותבים", "כותבים שאלה לחבר.", [wqO("לא שוכחים סימן שאלה.", 3, { short: 1, must: "?", model: "דוגמה: מתי תבוא אליי?" })])] }; }],
+2: [
+  function () { return { t: "מרחיבים משפט", goal: "להוסיף למשפט קצר מידע שעוזר לקורא.", tool: ["מתחילים במשפט קצר: מי ומה עשה.", "שואלים: מתי? איפה? איך?", "מוסיפים רק מה שעוזר להבין."], secs: [
+    wqS("על איזו שאלה?", "על איזו שאלה עונה המילה המודגשת?", [wqM("<b>אתמול</b> הלכנו לשוק.", "מתי?", ["איפה?", "מי?"], { row: 1 }), wqM("הילדים שיחקו <b>בחצר</b>.", "איפה?", ["מתי?", "איך?"], { row: 1 }), wqM("הוא סגר את הדלת <b>בשקט</b>.", "איך?", ["איפה?", "מתי?"], { row: 1 })]),
+    wqS("מסדרים משפט ארוך", "ממספרים את החלקים. מתחילים בזמן.", [wqQ("", ["בבוקר", "הלכנו", "לבית הכנסת", "עם אבא."], { words: 1 }), wqQ("", ["אחרי הגשם", "יצאו", "הילדים", "לחצר."], { words: 1 })]),
+    wqS("איזו הרחבה טובה?", "בוחרים את התוספת שעוזרת להבין.", [wqM("המשפט: ״משה איחר״. מה כדאי להוסיף?", "משה איחר כי האוטובוס לא הגיע.", ["משה איחר משה.", "משה איחר, ויש לו אח."])]),
+    wqS("כותבים", "מרחיבים את המשפט.", [wqO("״הילד רץ.״ מוסיפים מתי, איפה ולמה.", 6, { short: 1, keys: ["רץ", "כי|כדי|ל", "ב"], model: "דוגמה: בבוקר רץ הילד ברחוב, כי הוא מיהר לאוטובוס." })])] }; },
+  function () { return { t: "אתמול, היום ומחר", goal: "להתאים את הפועל לזמן ולמי שעושה.", tool: ["מחפשים מילת זמן: אתמול, עכשיו, מחר.", "שואלים: מי עושה? הוא, היא או הם?", "קוראים את המשפט שוב, כולו."], secs: [
+    wqS("עבר, הווה או עתיד?", "מסמנים את הזמן של כל משפט.", [wqT("", [["אתמול אכלנו בסוכה.", 0], ["עכשיו אני כותב מכתב.", 1], ["מחר ניסע לסבא.", 2], ["בשבוע שעבר ירד גשם.", 0], ["בעוד חודש נעבור דירה.", 2]], ["עבר", "הווה", "עתיד"])]),
+    wqS("בוחרים פועל", "איזה פועל מתאים?", [wqM("מחר אנחנו _____ לטיול.", "נצא", ["יצאנו", "יצא"], { row: 1 }), wqM("הילדה _____ אתמול ציור.", "ציירה", ["צייר", "תצייר"], { row: 1 }), wqM("הילדים _____ עכשיו בחצר.", "משחקים", ["משחק", "שיחקו"], { row: 1 })]),
+    wqS("משנים זמן", "כותבים רק את הפועל בעבר.", [wqF("היום דוד לומד. אתמול דוד _____.", ["למד"]), wqF("היום אני שומע. אתמול אני _____.", ["שמעתי"]), wqF("היום הם כותבים. אתמול הם _____.", ["כתבו"])]),
+    wqS("כותבים", "כותבים על דבר שעוד לא קרה.", [wqO("מה תעשה מחר אחרי הלימודים?", 5, { short: 1, keys: ["מחר"], model: "דוגמה: מחר אחרי הלימודים אלך לבקר את סבא." })])] }; }],
+3: [
+  function () { return { t: "פיסוק שמשנה משמעות", goal: "להבין מה עושה כל סימן פיסוק, ולהשתמש בו.", tool: ["פסיק: עצירה קצרה, או רשימה.", "נקודתיים: עכשיו יבוא דיבור או פירוט.", "מירכאות: בדיוק כך נאמר."], secs: [
+    wqS("איפה הפסיק?", "בוחרים את המשפט שפוסק נכון.", [wqM("קנינו לחם חלב וביצים", "קנינו לחם, חלב וביצים.", ["קנינו, לחם חלב, וביצים.", "קנינו לחם חלב, וביצים."]), wqM("כשהגענו כבר היה חשוך", "כשהגענו, כבר היה חשוך.", ["כשהגענו כבר, היה חשוך.", "כשהגענו כבר היה, חשוך."])]),
+    wqS("הפסיק משנה הכול", "מה הכוונה?", [wqM("״לא, אפשר להיכנס.״", "מותר להיכנס", ["אסור להיכנס"], { row: 1 }), wqM("״לא אפשר להיכנס, אלא חובה.״", "חייבים להיכנס", ["אסור להיכנס"], { row: 1 })]),
+    wqS("דיבור ישיר", "בוחרים את הכתיבה הנכונה.", [wqM("דני שאל מתי נוסעים", "דני שאל: ״מתי נוסעים?״", ["דני שאל, מתי נוסעים.", "״דני שאל מתי״ נוסעים?"]), wqM("אבא אמר בואו הביתה", "אבא אמר: ״בואו הביתה!״", ["אבא: אמר בואו הביתה.", "״אבא אמר בואו״ הביתה!"])]),
+    wqS("כותבים", "כותבים משפט שיש בו דיבור ישיר.", [wqO("מה אמר המורה בתחילת השיעור?", 5, { short: 1, must: ":", model: "דוגמה: המורה אמר: ״פתחו את הספרים בעמוד עשר״." })])] }; },
+  function () { return { t: "מחברים משפטים", goal: "לחבר שני רעיונות במילת קישור שמתאימה לקשר ביניהם.", tool: ["סיבה: כי, מפני ש.", "תוצאה: לכן.", "ניגוד: אבל, אף על פי ש.", "זמן: כאשר, לפני ש, אחרי ש."], secs: [
+    wqS("בוחרים מילת קישור", "מה הקשר בין שני החלקים?", [wqM("שכחתי מטרייה, _____ נרטבתי.", "ולכן", ["אבל", "כי"], { row: 1 }), wqM("רציתי לצאת, _____ ירד גשם.", "אבל", ["לכן", "כי"], { row: 1 }), wqM("הדלקתי אור, _____ היה חשוך.", "כי", ["אבל", "לכן"], { row: 1 }), wqM("_____ האורחים הלכו, שטפנו כלים.", "אחרי ש", ["אף על פי ש", "כדי ש"], { row: 1 })]),
+    wqS("מתאימים חצי לחצי", "איזה המשך מתאים?", [wqG([["הוא היה חולה,", "ולכן נשאר בבית."], ["אף שהיה חולה,", "הוא הלך לעזור לשכן."], ["לקחנו מים", "כדי שלא נהיה צמאים."], ["חיכינו", "עד שהדלת נפתחה."]])]),
+    wqS("מתקנים", "במשפט יש מילת קישור לא מתאימה. בוחרים את התיקון.", [wqM("״למדתי למבחן, אבל הצלחתי.״", "למדתי למבחן, ולכן הצלחתי.", ["למדתי למבחן, למרות שהצלחתי.", "למדתי למבחן, או הצלחתי."])]),
+    wqS("כותבים", "מחברים שני משפטים למשפט אחד.", [wqO("״היה קר מאוד. יצאנו לטיול.״", 5, { short: 1, keys: ["אף על פי|אף ש|למרות|אבל|ובכל זאת|אולם", "קר|קור", "טיול|לטייל"], model: "אף על פי שהיה קר מאוד, יצאנו לטיול." })])] }; }],
+4: [
+  function () { return { t: "הכול מתאים", goal: "לשמור על התאמה בין הנושא לפועל, גם במשפט ארוך.", tool: ["מוצאים את הנושא: על מי או על מה המשפט?", "מדלגים על מה שבאמצע.", "בודקים: יחיד או רבים? זכר או נקבה?"], secs: [
+    wqS("מי הנושא?", "בוחרים את המילה שהפועל חייב להתאים לה.", [wqM("קבוצת הילדים מן הכיתות הגבוהות יצאה לדרך.", "קבוצת", ["הילדים", "הכיתות"], { row: 1 }), wqM("מחירי הדירות בעיר עלו השנה.", "מחירי", ["הדירות", "העיר"], { row: 1 })]),
+    wqS("משלימים פועל", "כותבים את הפועל שבסוגריים בעבר, בצורה המתאימה.", [wqF("תיבת הכלים של השכנים _____ (נפל).", ["נפלה"]), wqF("שלושת האחים _____ מוקדם (קם).", ["קמו"]), wqF("כל אחד מן התלמידים _____ ספר (קיבל).", ["קיבל"])]),
+    wqS("מי עשה?", "הופכים את המשפט: מתחילים בדבר שעשו לו.", [wqM("המורה בדק את המחברות.", "המחברות נבדקו על ידי המורה.", ["המחברות בדקו את המורה.", "המורה נבדק על ידי המחברות."]), wqM("הנגר תיקן את הדלת.", "הדלת תוקנה על ידי הנגר.", ["הדלת תיקנה את הנגר.", "הנגר תוקן על ידי הדלת."])]),
+    wqS("כותבים", "כותבים מחדש בלי שגיאות.", [wqO("״צוות המורים החליטו שהטיול יתקיימו ביום שני.״", 6, { short: 1, keys: ["החליט ", "יתקיים"], model: "צוות המורים החליט שהטיול יתקיים ביום שני." })])] }; },
+  function () { return { t: "קצר וברור", goal: "להוריד ממשפט את מה שמיותר, ולשמור על העיקר.", tool: ["מוחקים מילים שחוזרות על אותו דבר.", "מוחקים פרט שלא משנה את הרעיון.", "קוראים: עדיין מובן? הצלחנו."], secs: [
+    wqS("מה מיותר?", "בוחרים את המילים שאפשר למחוק.", [wqM("״הוא חזר שוב פעם נוספת לחנות.״", "שוב פעם נוספת", ["הוא חזר", "לחנות"], { row: 1 }), wqM("״לדעתי אני חושב שהרעיון טוב.״", "אני חושב", ["שהרעיון", "טוב"], { row: 1 })]),
+    wqS("העיקר במשפט", "מסמנים את החלקים שחייבים להישאר.", [wqU("״אתמול, ביום שלישי אחר הצהריים, כשלבשתי מעיל כחול, נפל עץ וחסם את הכביש.״", [["לבשתי מעיל כחול", 0], ["נפל עץ", 1], ["וחסם את הכביש", 1], ["אחר הצהריים", 0], ["אתמול", 1]], { x: "אתמול נפל עץ וחסם את הכביש." }), wqU("״השכן שלי, שיש לו שני בנים, מצא ליד הברז ארנק והחזיר אותו לבעליו.״", [["השכן שלי", 1], ["שיש לו שני בנים", 0], ["מצא ארנק", 1], ["ליד הברז", 0], ["והחזיר אותו לבעליו", 1]], { x: "השכן שלי מצא ארנק והחזיר אותו לבעליו." })]),
+    wqS("איזה קיצור טוב?", "הקיצור צריך לשמור על כל העיקר.", [wqM("״בגלל התיקונים בגשר, שהחלו בתחילת החודש, האוטובוס יעצור עד סוף השבוע ברחוב הסמוך.״", "בגלל תיקונים בגשר יעצור האוטובוס ברחוב הסמוך עד סוף השבוע.", ["התיקונים בגשר החלו בתחילת החודש.", "האוטובוס לא ייסע השבוע."])]),
+    wqS("כותבים", "מקצרים לעשר מילים לכל היותר.", [wqO("״הספרן, איש נחמד עם זקן ארוך, הודיע לכל מי שהיה בספרייה באותו זמן שהספרייה תיסגר היום מוקדם, כבר בשעה ארבע.״", 4, { short: 1, max: 10, keys: ["ספרייה|ספריה|ספרן", "תיסגר|נסגרת|סגירה", "ארבע|מוקדם"], model: "דוגמה: הספרן הודיע שהספרייה תיסגר היום בארבע." })])] }; }],
+5: [
+  function () { return { t: "משפט מורכב", goal: "לבנות משפט שיש בו רעיון עיקרי ורעיון שמשרת אותו.", tool: ["מוצאים את החלק שיכול לעמוד לבדו: הוא העיקר.", "החלק השני מוסיף סיבה, ויתור, תנאי או זמן.", "את מה שחשוב לכם שימו בחלק העיקרי."], secs: [
+    wqS("מה העיקר במשפט?", "בוחרים את החלק שיכול לעמוד לבדו.", [wqM("אף שירד גשם שוטף, יצאנו לדרך.", "יצאנו לדרך", ["אף שירד גשם שוטף"], { row: 1 }), wqM("הספר, שנכתב לפני מאה שנה, עדיין מרתק.", "הספר עדיין מרתק", ["שנכתב לפני מאה שנה"], { row: 1 }), wqM("אם נתחיל עכשיו, נסיים בזמן.", "נסיים בזמן", ["אם נתחיל עכשיו"], { row: 1 })]),
+    wqS("מה הכותב מדגיש?", "אותן עובדות, משקל אחר.", [wqM("איזה משפט מציג את אבי באור חיובי יותר?", "אף שאבי איחר, הוא סיים את כל העבודה.", ["אף שאבי סיים את כל העבודה, הוא איחר."], { x: "החלק העיקרי הוא מה שנשאר אצל הקורא." })]),
+    wqS("מחברים", "בוחרים את החיבור המדויק.", [wqM("הנתונים חלקיים. המסקנה סבירה.", "הנתונים אומנם חלקיים, אך המסקנה סבירה.", ["הנתונים חלקיים, ולכן המסקנה סבירה.", "הנתונים חלקיים כדי שהמסקנה תהיה סבירה."]), wqM("המפעל נסגר. העובדים חיפשו עבודה.", "בעקבות סגירת המפעל חיפשו העובדים עבודה.", ["המפעל נסגר מפני שהעובדים חיפשו עבודה.", "אף שהמפעל נסגר, העובדים חיפשו עבודה."])]),
+    wqS("כותבים", "כותבים משפט מורכב אחד.", [wqO("מחברים: ״התוכנית יקרה. היא תחסוך כסף בעתיד. כדאי לאשר אותה.״", 10, { short: 1, max: 22, keys: ["יקרה|עלות|מחיר", "תחסוך|חיסכון|לחסוך", "לאשר|אישור", "אף|אומנם|אמנם|למרות|מפני|משום|כי|מכיוון|לכן"], model: "דוגמה: אף שהתוכנית יקרה, כדאי לאשר אותה, משום שהיא תחסוך כסף בעתיד." })])] }; },
+  function () { return { t: "ניסוח חד־משמעי", goal: "לזהות משפט שאפשר להבין בשתי דרכים, ולתקן אותו.", tool: ["קוראים את המשפט כאילו אנחנו לא מכירים את הסיפור.", "כל ״הוא״ ו״זה״ חייב להצביע על דבר אחד.", "מקרבים את התיאור למילה שהוא מתאר."], secs: [
+    wqS("למה זה לא ברור?", "מה הבעיה במשפט?", [wqM("״ראיתי את האיש עם המשקפת.״", "לא ברור אצל מי המשקפת", ["לא ברור מתי זה קרה", "חסר פועל"]), wqM("״יוסי אמר לדן שהוא טעה.״", "לא ברור מי טעה", ["לא ברור מי דיבר", "חסרה מילת קישור"])]),
+    wqS("הניסוח הברור", "בוחרים משפט שיש לו רק פירוש אחד.", [wqM("המשקפת אצלי:", "ראיתי דרך המשקפת את האיש.", ["ראיתי את האיש עם המשקפת.", "עם המשקפת ראיתי איש אותו."]), wqM("הטעות של דן:", "יוסי אמר לדן: ״טעית״.", ["יוסי אמר לדן שהוא טעה.", "הוא אמר לו שטעה."])]),
+    wqS("לשון דיבור או לשון כתובה?", "מסמנים כל ניסוח.", [wqT("", [["אשמח לקבל תשובה בהקדם.", 1], ["תחזרו אליי מהר, טוב?", 0], ["הבקשה נדחתה מחוסר תקציב.", 1], ["לא היה להם כסף אז אמרו לא.", 0]], ["לשון דיבור", "לשון כתובה"])]),
+    wqS("כותבים", "הופכים הודעה בלשון דיבור לבקשה רשמית.", [wqO("״היי, המזגן בכיתה הרוס כבר שבוע, תעשו עם זה משהו.״", 10, { keys: ["מזגן", "שבוע", "אבקש|נבקש|מבקש|אודה|נודה|בבקשה", "לתקן|תיקון|לטפל|טיפול"], chk: ["יש פנייה מכובדת.", "כתובה הבעיה ומתי התחילה.", "כתובה בקשה ברורה."], model: "דוגמה: להנהלה שלום, המזגן בכיתה אינו פועל זה שבוע. נבקש לטפל בתיקונו בהקדם. תודה." })])] }; }] },
+qtxt: { 1: [
+  function () { return { t: "כותבים לפי הסדר", goal: "לספר דבר שקרה, מן ההתחלה עד הסוף.", tool: ["מה היה קודם?", "מה קרה אחר כך?", "איך זה נגמר?"], secs: [
+    wqS("מסדרים סיפור", "ממספרים את המשפטים לפי הסדר.", [wqQ("", ["דני מצא זרע קטן.", "הוא שם אותו באדמה והשקה.", "צמח פרח צהוב."])]),
+    wqS("שם לסיפור", "בוחרים שם שמתאים לכל הסיפור.", [wqM("מה השם הטוב ביותר?", "הפרח של דני", ["האדמה", "מים קרים"], { row: 1 })]),
+    wqS("מה חסר?", "בוחרים את המשפט שמתאים באמצע.", [wqM("הכוס נפלה. _____ עכשיו הרצפה נקייה.", "ניגבנו את המים.", ["הכוס כחולה.", "יש לנו חתול."], { x: "המשפט באמצע מסביר למה הרצפה נקייה." })]),
+    wqS("כותבים", "כותבים שני משפטים: מה קרה קודם, ומה קרה אחר כך.", [wqO("🌧️ ➜ ☂️", 4, { short: 1, model: "דוגמה: ירד גשם. פתחתי מטרייה." })])] }; },
+  function () { return { t: "אני מספר על עצמי", goal: "לכתוב שלושה משפטים על נושא אחד.", tool: ["בוחרים דבר אחד לספר עליו.", "כל משפט מוסיף משהו חדש.", "שמים נקודה בסוף כל משפט."], secs: [
+    wqS("מה שייך לנושא?", "הנושא: החבר שלי. מסמנים את המשפטים ששייכים אליו.", [wqU("", [["לחבר שלי קוראים אבי.", 1], ["בקיץ חם.", 0], ["אנחנו משחקים יחד.", 1], ["יש עץ ברחוב.", 0], ["הוא עוזר לי.", 1]], { x: "רק משפטים על החבר שייכים." })]),
+    wqS("משלימים", "בוחרים את ההמשך המתאים.", [wqM("אני אוהב את סבא, כי", "הוא מספר לי סיפורים.", ["הכיסא גבוה.", "היום יום שני."])]),
+    wqS("מה חוזר על עצמו?", "איזה משפט לא מוסיף דבר חדש?", [wqM("״יש לי כדור. הכדור אדום. יש לי כדור.״", "המשפט השלישי", ["המשפט הראשון", "המשפט השני"], { row: 1 })]),
+    wqS("כותבים", "כותבים שלושה משפטים על חבר, על אח או על סבא.", [wqO("איך קוראים לו? מה עושים יחד? למה טוב איתו?", 9, { model: "דוגמה: לאח שלי קוראים יוסי. אנחנו בונים יחד מגדלים. טוב לי איתו, כי הוא מצחיק אותי." })])] }; }],
+2: [
+  function () { return { t: "כותבים הוראות", goal: "לכתוב הוראות שאדם אחר יוכל לפעול לפיהן.", tool: ["רושמים את כל השלבים.", "בודקים שלא חסר שלב.", "פותחים במילות סדר: קודם, אחר כך, לבסוף."], secs: [
+    wqS("מסדרים שלבים", "איך מכינים סלט?", [wqQ("", ["שוטפים את הירקות.", "חותכים אותם לקוביות.", "מוסיפים מלח ולימון.", "מערבבים ומגישים."])]),
+    wqS("מה חסר?", "איזה שלב שכחו?", [wqM("״שמים שקית תה בכוס. שותים.״", "מוזגים מים חמים.", ["קונים כוס חדשה.", "שוטפים את הכוס בסוף."])]),
+    wqS("עיקר וטפל בהוראות", "מה צריך להיות בהוראות לשתילת עציץ?", [wqU("", [["ממלאים אדמה בעציץ", 1], ["שמים את השתיל", 1], ["העציץ נקנה ביום ראשון", 0], ["משקים", 1], ["יש לי גם עציץ כחול", 0]], { x: "בהוראות כותבים רק מה שצריך לעשות." })]),
+    wqS("כותבים", "כותבים הוראות לדבר שאתם יודעים לעשות היטב.", [wqO("למשל: צחצוח שיניים, קיפול חולצה או הכנת כריך.", 14, { keys: ["קודם|ראשית|בהתחלה", "אחר כך|אחרי|לאחר", "לבסוף|בסוף"], chk: ["כתבתי את כל השלבים.", "השלבים בסדר הנכון.", "אין פרטים מיותרים."], model: "דוגמה: קודם פורסים שתי פרוסות לחם. אחר כך מורחים גבינה ומוסיפים מלפפון. לבסוף סוגרים את הכריך." })])] }; },
+  function () { return { t: "מכתב תודה", goal: "לכתוב מכתב קצר שיש בו פנייה, סיבה וסיום.", tool: ["למי? פותחים בפנייה.", "על מה? כותבים מה הוא עשה ואיך זה עזר.", "מסיימים בברכה ובשם."], secs: [
+    wqS("חלקי המכתב", "מתאימים לכל חלק את המשפט שלו.", [wqG([["פנייה", "סבא היקר,"], ["סיבה", "תודה על הספר ששלחת לי."], ["איך זה עזר", "אני קורא בו בכל ערב."], ["סיום", "באהבה, יונתן"]])]),
+    wqS("איזה משפט טוב יותר?", "תודה טובה אומרת על מה.", [wqM("כותבים לשכן שתיקן לנו אופניים:", "תודה שתיקנת את הגלגל. עכשיו אני שוב רוכב.", ["תודה על הכול.", "האופניים שלי אדומים."])]),
+    wqS("מסדרים", "ממספרים את חלקי המכתב.", [wqQ("", ["שלום לדוד משה,", "תודה שלימדת אותי לשחות.", "עכשיו אני כבר לא מפחד מן המים.", "להתראות, אבי"])]),
+    wqS("כותבים", "כותבים מכתב תודה לאדם שעזר לכם.", [wqO("כותבים על מה התודה, ואיך זה עזר.", 15, { keys: ["תודה|מודה", "עכשיו|עזר|בזכות|שמח"], chk: ["פתחתי בפנייה.", "כתבתי על מה אני מודה.", "סיימתי בברכה ובשם."], model: "דוגמה: שלום לסבתא, תודה על הסוודר שסרגת לי. עכשיו חם לי בדרך לבית הספר. באהבה, דוד." })])] }; }],
+3: [
+  function () { return { t: "פסקה טובה", goal: "לבנות פסקה: משפט פתיחה, פרטים שתומכים בו ומשפט סיום.", tool: ["במשפט הפתיחה כותבים את הרעיון המרכזי.", "כל משפט אחריו מסביר או נותן דוגמה.", "משפט שלא קשור לרעיון יוצא החוצה."], secs: [
+    wqS("משפט פתיחה", "איזה משפט פותח היטב את הפסקה?", [wqM("״_____ היא שומרת על הגוף חזק. היא משפרת את מצב הרוח. והיא לא עולה כסף.״", "להליכה ברגל יש יתרונות רבים.", ["אתמול הלכתי לחנות.", "נעליים צריך לקנות בזהירות."])]),
+    wqS("משפט שלא שייך", "איזה משפט צריך להוציא מן הפסקה?", [wqM("״הספרייה היא מקום טוב ללמוד בו. שקט שם מאוד. יש בה ספרים בכל נושא. אחי הקטן אוהב גלידה. והספרן עוזר למצוא חומר.״", "אחי הקטן אוהב גלידה.", ["שקט שם מאוד.", "הספרן עוזר למצוא חומר."])]),
+    wqS("מסדרים פסקה", "ממספרים: פתיחה, הסבר, דוגמה, סיום.", [wqQ("", ["כדאי ללמוד לתכנן את הזמן.", "מי שמתכנן יודע מה לעשות קודם.", "למשל, אפשר להכין רשימה בכל ערב.", "כך נשאר זמן גם למנוחה."])]),
+    wqS("כותבים", "כותבים פסקה אחת על נושא שאתם בוחרים.", [wqO("נושאים: למה כדאי לעזור בבית · המקום שאני אוהב · דבר שלמדתי השנה", 28, { plan: 1, keys: ["כי|מפני|לכן|משום", "למשל|לדוגמה|לפעמים|פעם"], chk: ["במשפט הראשון כתוב הרעיון המרכזי.", "כל משפט קשור אליו.", "יש דוגמה אחת לפחות.", "יש משפט סיום."], model: "בודקים: פתיחה, הסבר, דוגמה וסיום." })])] }; },
+  function () { return { t: "מסיכום ארוך לסיכום קצר", goal: "לסכם קטע מידע: לבחור את העיקר ולנסח אותו מחדש.", tool: ["מסמנים בקטע את המילים החשובות.", "כותבים אותן ברשימה.", "סוגרים את הקטע וכותבים מן הרשימה."], secs: [
+    wqS("קוראים ובוחרים", "מסמנים את הרעיונות שחייבים להיכנס לסיכום.", [wqU("", [["בצל יש חומר שמגרה את העין", 1], ["העין מייצרת דמעות כדי לשטוף אותו", 1], ["יש בצל סגול ויש בצל לבן", 0], ["בצל קר מגרה פחות", 1], ["הכותב אוהב מרק בצל", 0]], { x: "צבע הבצל והמרק הם פרטים טפלים." })], wqP("למה בוכים מבצל?", "כשחותכים בצל יוצא ממנו לאוויר חומר שמגרה את העיניים. העין מייצרת דמעות כדי לשטוף את החומר החוצה. יש בצל סגול, יש בצל לבן ויש בצל ירוק. אם מקררים את הבצל לפני שחותכים אותו, יוצא ממנו פחות חומר, ולכן בוכים פחות. אני אוהב במיוחד מרק בצל חם.")),
+    wqS("משווים סיכומים", "איזה סיכום טוב יותר?", [wqM("", "חומר שיוצא מן הבצל מגרה את העין, והיא דומעת כדי לשטוף אותו. בצל קר מגרה פחות.", ["יש בצל סגול, לבן וירוק, ואפשר להכין ממנו מרק.", "בצל גורם לבכי."], { x: "הסיכום השלישי נכון, אבל חסרים בו הסיבה והפתרון." })]),
+    wqS("במילים שלי", "איזה ניסוח אומר אותו דבר במילים אחרות?", [wqM("״העין מייצרת דמעות כדי לשטוף את החומר החוצה.״", "הדמעות מנקות את העין מן החומר.", ["העין מייצרת דמעות כדי לשטוף את החומר.", "הדמעות מכאיבות לעין."])]),
+    wqS("כותבים סיכום", "כותבים בלי להביט בקטע.", [wqO("מסכמים את הקטע ב־25 מילים לכל היותר.", 10, { max: 25, keys: ["בצל", "עין|עיני", "דמע|דומע|בוכ", "קר|מקרר|לקרר|קירור"], chk: ["כתבתי סיבה ופתרון.", "לא כתבתי צבעים או דעה אישית.", "השתמשתי במילים שלי."], model: "דוגמה: מן הבצל יוצא חומר שמגרה את העין, ולכן היא דומעת. אם מקררים את הבצל לפני החיתוך, בוכים פחות." })])] }; }],
+4: [
+  function () { return { t: "טענה ונימוקים", goal: "לכתוב טענה ולבסס אותה בנימוק ובדוגמה.", tool: ["טענה: מה דעתי?", "נימוק: למה?", "דוגמה: איך רואים את זה במציאות?"], secs: [
+    wqS("מה התפקיד?", "מסמנים את התפקיד של כל משפט.", [wqT("", [["כדאי להתחיל את הלימודים מאוחר יותר.", 0], ["ילדים שישנים מספיק מתרכזים טוב יותר.", 1], ["בכיתה שלנו, למשל, רבים מנמנמים בשעה הראשונה.", 2], ["בחורף חשוך וקר בשעות המוקדמות.", 1]], ["טענה", "נימוק", "דוגמה"])]),
+    wqS("איזה נימוק חזק?", "נימוק חזק קשור לטענה ואפשר לבדוק אותו.", [wqM("הטענה: כדאי לקרוא עיתון מודפס.", "קל יותר להתרכז בו, כי אין בו הודעות קופצות.", ["כי זה פשוט יותר טוב.", "כי גם השכן שלי עושה כך."]), wqM("הטענה: צריך להוסיף ספסלים ברחוב.", "קשישים מתקשים ללכת מרחק ארוך בלי לנוח.", ["ספסלים הם דבר נחמד.", "ברחוב יש גם חנות."])]),
+    wqS("מה הטפל בטיעון?", "איזה משפט לא תורם לטענה?", [wqM("״צריך לתקן את המדרכה. אנשים נופלים בה. אתמול נפל שם ילד. המדרכה נבנתה באבנים אפורות.״", "המדרכה נבנתה באבנים אפורות.", ["אנשים נופלים בה.", "אתמול נפל שם ילד."])]),
+    wqS("כותבים", "בוחרים נושא וכותבים טיעון.", [wqO("נושאים: האם צריך שיעורי בית בחופש? · האם כדאי ללמוד עם חבר או לבד?", 45, { plan: 1, keys: ["לדעתי|אני סבור|אני חושב|כדאי|צריך", "כי|מפני|משום|מכיוון", "למשל|לדוגמה", "לכן|לסיכום|לפיכך"], chk: ["הטענה כתובה בהתחלה.", "יש שני נימוקים שונים.", "יש דוגמה.", "הסיום חוזר לטענה."], model: "בודקים: טענה, שני נימוקים, דוגמה וסיום." })])] }; },
+  function () { return { t: "כותבים השוואה", goal: "להשוות בין שני דברים לפי אותם קריטריונים.", tool: ["בוחרים במה להשוות: מחיר, זמן, נוחות.", "כותבים על שני הדברים בכל קריטריון.", "מסיימים במסקנה: מתי עדיף כל אחד."], secs: [
+    wqS("דומה או שונה?", "מה כל מילת קישור מסמנת?", [wqT("", [["לעומת זאת", 1], ["בדומה לכך", 0], ["ואילו", 1], ["גם… וגם", 0]], ["דמיון", "שוני"])]),
+    wqS("לפי אותו קריטריון", "איזו השוואה בנויה נכון?", [wqM("אוטובוס ואופניים:", "האוטובוס עולה כסף, ואילו האופניים אינם עולים דבר.", ["האוטובוס גדול, ואילו האופניים כחולים.", "האוטובוס מהיר. יש לי אופניים."])]),
+    wqS("מתאימים", "מתאימים לכל קריטריון שאלה.", [wqG([["מחיר", "כמה זה עולה?"], ["זמן", "כמה מהר מגיעים?"], ["בטיחות", "מה עלול להשתבש?"], ["נוחות", "כמה זה נעים וקל?"]])]),
+    wqS("כותבים", "משווים בשני קריטריונים, ומסיימים במסקנה.", [wqO("נושאים: מכתב מול שיחת טלפון · עיר מול כפר · ספר מודפס מול ספר מוקלט", 40, { plan: 1, keys: ["לעומת|ואילו|בניגוד|אבל|אולם", "גם|דומה|שניהם|שתיהן", "לכן|לסיכום|עדיף"], chk: ["השוויתי בשני קריטריונים.", "בכל קריטריון כתבתי על שני הדברים.", "כתבתי מסקנה."], model: "בודקים: שני קריטריונים, מילות השוואה ומסקנה." })])] }; }],
+5: [
+  function () { return { t: "טענה מול טענת נגד", goal: "לכתוב טיעון שמתמודד בכבוד עם דעה אחרת.", tool: ["מציגים את הדעה האחרת בהגינות.", "מודים במה שנכון בה.", "מסבירים למה בכל זאת דעתי שונה."], secs: [
+    wqS("מבנה הטיעון", "ממספרים את החלקים לפי הסדר.", [wqQ("", ["לדעתי, כדאי ללמוד שירים בעל פה.", "הלימוד מחזק את הזיכרון, והמילים נשארות איתנו לשנים.", "יש הטוענים שאפשר לקרוא כל שיר בספר, ואין צורך לזכור.", "אומנם אפשר, אולם מה שזוכרים מלווה אותנו גם בלי ספר.", "לכן ראוי להקדיש לכך זמן קצר בכל שבוע."])]),
+    wqS("מציגים בהגינות", "איזה ניסוח מציג את הצד השני בכבוד?", [wqM("הצד השני סבור שאין צורך בשיעורי בית.", "יש הסבורים שהילדים זקוקים לזמן מנוחה אחרי יום ארוך.", ["יש עצלנים שלא רוצים שיעורים.", "אף אחד רציני לא חושב כך."])]),
+    wqS("תשובה לטענת נגד", "איזו תשובה מתמודדת עם הטענה עצמה?", [wqM("״הליכה לבית הספר לוקחת זמן רב מדי.״", "אומנם ההליכה ארוכה יותר, אך היא חוסכת המתנה לאוטובוס.", ["הליכה היא דבר בריא ויפה.", "מי שאומר זאת פשוט לא אוהב ללכת."], { x: "התשובה הטובה עונה על עניין הזמן." })]),
+    wqS("כותבים", "כותבים טיעון שלם.", [wqO("נושאים: האם ראוי לתת ציונים במספרים? · האם כדאי שכל תלמיד יבחר מקצוע אחד בעצמו?", 65, { plan: 1, keys: ["לדעתי|אני סבור|אני חושב", "כי|מפני|משום|מכיוון", "יש הטוענים|יש הסבורים|יש האומרים|אפשר לטעון|מנגד|מצד שני", "אומנם|אמנם|אולם|אך|עם זאת|בכל זאת", "לכן|לסיכום|לפיכך"], chk: ["הצגתי טענה ברורה.", "הבאתי שני נימוקים.", "הצגתי טענת נגד בהגינות ועניתי עליה.", "הסיום אינו חוזר מילה במילה על הפתיחה."], model: "בודקים: טענה, נימוקים, טענת נגד, תשובה וסיום." })])] }; },
+  function () { return { t: "סיכום ממזג", goal: "לסכם שני טקסטים קצרים לסיכום אחד, בלי חזרות.", tool: ["מוצאים את הרעיון המרכזי של כל טקסט.", "שואלים: במה הם מסכימים? במה הם חולקים?", "כותבים לפי נושאים, ולא טקסט אחרי טקסט."], secs: [
+    wqS("קוראים ומשווים", "קוראים את שני הקטעים.", [wqM("במה מסכימים שני הכותבים?", "רשימות עוזרות לזכור משימות.", ["רשימות צריכות להיות ארוכות.", "עדיף לכתוב במחשב."]), wqM("במה הם חולקים?", "עד כמה כדאי לפרט ברשימה.", ["אם יש צורך לזכור משימות.", "אם רשימות קיימות."])], wqP("שני כותבים על רשימות", ["כותב א: רשימת משימות מפנה את הראש. כשהמשימה כתובה, איננו צריכים לזכור אותה כל הזמן. ככל שהרשימה מפורטת יותר, כך קל יותר להתחיל, כי כל צעד ברור.", "כותב ב: רשימה עוזרת שלא לשכוח, אבל רשימה ארוכה מדי מייאשת. מוטב לרשום בכל בוקר שלוש משימות בלבד, ולבחור את החשובות באמת. מי שרושם הכול, אינו מבחין בין עיקר לטפל."])),
+    wqS("בוחרים חומר לסיכום", "מסמנים את הרעיונות שחייבים להיכנס.", [wqU("", [["רשימה עוזרת לזכור ומפנה את הראש", 1], ["פירוט הופך כל צעד לברור", 1], ["רשימה ארוכה עלולה לייאש", 1], ["את הרשימה כותבים בבוקר", 0], ["כדאי לבחור מעט משימות חשובות", 1]], { x: "שעת הכתיבה היא פרט טפל." })]),
+    wqS("משפט פתיחה ממזג", "איזה משפט פותח סיכום של שני הטקסטים?", [wqM("", "שני הכותבים ממליצים על רשימת משימות, אך חלוקים בשאלה כמה לפרט בה.", ["כותב א אומר שרשימה מפנה את הראש.", "רשימות הן דבר ידוע מאוד."])]),
+    wqS("כותבים", "כותבים סיכום ממזג אחד.", [wqO("עד 50 מילים. לא מוסיפים דעה אישית.", 25, { max: 50, keys: ["רשימ", "שני הכותבים|שניהם|מסכימים|כותב א", "לפרט|פירוט|מפורטת", "ארוכה|שלוש|מעט|קצרה", "אך|אבל|אולם|ואילו|לעומת"], chk: ["פתחתי ברעיון המשותף.", "הצגתי את המחלוקת.", "לא חזרתי פעמיים על אותו רעיון.", "אין דעה שלי."], model: "דוגמה: שני הכותבים סבורים שרשימת משימות עוזרת לזכור. לדעת הראשון, רשימה מפורטת מקלה להתחיל, כי כל צעד ברור. לעומתו, השני סבור שרשימה ארוכה מייאשת, ומציע לבחור בכל יום שלוש משימות חשובות בלבד." })])] }; }] }
+};
+WSQ.qmain = {}; WSQ.qcomp = {};
+[1, 2, 3, 4, 5].forEach(function (l) { WSQ.qmain[l] = [0, 1, 2].map(function (i) { return function () { return mtSheet(l, i); }; }); WSQ.qcomp[l] = [0, 1].map(function (i) { return function () { return cpSheet(l, i); }; }); });
+
+/* ---------- the new areas replace the generated ones everywhere ---------- */
+(function () {
+  var N = {
+    qmain: { n: "עיקר וטפל", d: "מוצאים את הרעיון המרכזי, מורידים פרטים מיותרים וכותבים סיכום קצר.", sec: "read", doms: ["comp"], col: "#b4552d", ic: "🎯", q: 1 },
+    qcomp: { n: "הבנת הנקרא", d: "קטע אחד לעומק: שאלות, הוכחה מן הטקסט, תשובה כתובה וקריאה בקול.", sec: "read", doms: ["comp", "flu"], col: "#7a4dff", ic: "📖", q: 1 },
+    qword: { n: "מילים: קריאה ומשמעות", d: "מצלילים והברות עד שורשים, מילות קישור ומשמעות סמויה.", sec: "read", doms: ["pa", "al", "dec", "root"], col: "#1c9a8a", ic: "🔎", q: 1 },
+    qspl: { n: "כתיב", d: "אותיות מתבלבלות, שורש שעוזר לכתוב, כתיב מלא והגהה.", sec: "write", doms: ["sp"], col: "#3b5bd6", ic: "✏️", q: 1 },
+    qsent: { n: "משפט ופיסוק", d: "בניית משפט, סימני פיסוק, זמנים, התאמה וניסוח ברור.", sec: "write", doms: ["spell", "gr"], col: "#c08a00", ic: "🧱", q: 1 },
+    qtxt: { n: "כתיבה וסיכום", d: "סיפור, הוראות, מכתב, פסקה, סיכום וטיעון.", sec: "write", doms: ["wx"], col: "#0f8a9e", ic: "📝", q: 1 }
+  };
+  Object.keys(WSC).forEach(function (k) { WSC[k].old = 1; });
+  for (var k in N) WSC[k] = N[k];
+  WSORD.read = ["qmain", "qcomp", "qword"]; WSORD.write = ["qspl", "qsent", "qtxt"];
+})();
+var WSNEWOF = { pa: "qword", al: "qword", dec: "qword", voc: "qword", root: "qword", vr: "qword", flu: "qcomp", comp: "qcomp", ps: "qcomp", sp: "qspl", vw: "qsent", spell: "qsent", wx: "qtxt" };
+function wsCats() { return WSORD.read.concat(WSORD.write); }
+function wsNum(cat, lv) { return WSQ[cat] ? WSQ[cat][lv].length : 30; }
+wsOrd = function (sec) { return WSORD[sec === "write" ? "write" : "read"]; };
+var wsGenOld = wsGen;
+wsGen = function (cat, lv, no) {
+  if (!WSQ[cat]) return wsGenOld(cat, lv, no);
+  var L = WSQ[cat][lv], i = (Math.max(1, no) - 1) % L.length, R0 = Math.random, s; Math.random = srand(wsSeed(cat, lv, i + 1));
+  try { s = L[i](); } finally { Math.random = R0; }
+  return { cat: cat, lv: lv, no: i + 1, t: s.t, goal: s.goal, tool: s.tool, secs: s.secs };
+};
+/* results at one level: the last score of every sheet */
+function wsDoneAt(p, cat, lv) { var o = {}; (p.ws || []).forEach(function (x) { if (x.c === cat && x.lv === lv) o[x.no] = x; }); return o; }
+/* the starting level comes from the placement test when there is one, otherwise from the learner's level */
+function wsBase(p, cat) { var P = p.place, k = WSC[cat].sec === "write" ? "w" : "r", l = P && P[k] && +P[k].lv; return l ? { lv: l, by: "מבדק המיפוי" } : { lv: p.level || 1, by: "הדרגה בתוכנה" }; }
+var wsLevelOld = wsLevel;
+wsLevel = function (p, cat) {
+  if (!WSQ[cat]) return wsLevelOld(p, cat);
+  var ws = (p.ws || []).filter(function (x) { return x.c === cat; }), lv, why = [];
+  if (ws.length) {
+    var last = ws[ws.length - 1], D = wsDoneAt(p, cat, last.lv), ks = Object.keys(D), av = avg(ks.map(function (n) { return D[n].sc; })); lv = last.lv;
+    var at = "בדף האחרון (רמה " + last.lv + ") הציון היה " + last.sc + "%";
+    if (last.sc >= 85) { lv++; why.push(at + (last.lv < 5 ? ", ולכן עולים רמה." : ". זו הרמה הגבוהה ביותר.")); }
+    else if (last.sc < 50) { lv--; why.push(at + (last.lv > 1 ? ", ולכן מחזקים ברמה אחת למטה." : ", ולכן נשארים ברמה הזאת.")); }
+    else if (ks.length >= wsNum(cat, last.lv) && av >= 65) { lv++; why.push("כל הדפים ברמה " + last.lv + " הושלמו, והממוצע הוא " + Math.round(av) + "%" + (last.lv < 5 ? ", ולכן עולים רמה." : ".")); }
+    else why.push(at + ", ולכן ממשיכים באותה רמה.");
+  } else {
+    var b = wsBase(p, cat), ev = wsEvidence(p, WSC[cat], cat === "qcomp" ? "comp" : (cat === "qspl" ? "sp" : cat)); lv = b.lv; why.push("ההתחלה היא לפי " + b.by + " (" + b.lv + ").");
+    if (ev.n >= 2 && ev.avg !== null) { var j = ev.avg >= 85 ? 1 : (ev.avg < 50 ? -1 : 0); lv += j; if (j) why.push("בנתונים בתחום (" + ev.lab + ") ההצלחה היא " + ev.avg + "%, ולכן רמה אחת " + (j > 0 ? "למעלה." : "למטה.")); }
+  }
+  return { lv: Math.max(1, Math.min(5, lv)), why: why };
+};
+/* the next sheet at a level: one that was not done yet; otherwise the one with the lowest score */
+function wsNextNo(p, cat, lv) { var D = wsDoneAt(p, cat, lv), n = wsNum(cat, lv), i, b = 1; for (i = 1; i <= n; i++) if (!D[i]) return i; for (i = 2; i <= n; i++) if (D[i].sc < D[b].sc || (D[i].sc === D[b].sc && D[i].t < D[b].t)) b = i; return b; }
+wsOpen = function (cat, lv, no) {
+  cat = WSNEWOF[cat] || cat; var p = cur(), auto = lv === undefined; if (auto) lv = wsLevel(p, cat).lv;
+  if (!no) no = wsNextNo(p, cat, lv);
+  WS = { pid: curId, cat: cat, lv: lv, auto: auto, sheet: wsGen(cat, lv, no), ans: {}, checked: false, res: null, t0: Date.now(), rt: {} };
+  go("wsdo"); window.scrollTo(0, 0);
+};
+/* a task given for an older area is completed by the area that replaced it */
+(function () { var o = taskHook; taskHook = function (kind, ref) { o.apply(this, arguments); if (kind === "ws" && WSQ[ref]) Object.keys(WSNEWOF).forEach(function (k) { if (WSNEWOF[k] === ref) o("ws", k); }); }; })();
+/* learning map: every topic leads to the sheet that fits it; only close matches count as results */
+(function () {
+  var W = { r21: "qmain", r22: "qmain", r14: "qcomp", r15: "qcomp", r17: "qcomp", r18: "qcomp", r20: "qcomp", r23: "qcomp", w1: "", w3: "", w2: "qspl", w4: "qspl", w5: "qspl", w6: "qspl", w7: "qspl", w8: "qspl", w9: "qspl", w10: "qsent", w11: "qsent", w12: "qsent", w13: "qsent", w14: "qsent", w15: "qtxt", w16: "qtxt", w17: "qtxt" }, C = { r21: 1, r17: 1, r20: 1, w9: 1, w12: 1, w13: 1, w15: 1, w17: 1 };
+  Object.keys(LMAP).forEach(function (k) { (LMAP[k].t || []).forEach(function (t) { var q = W[t.id] === undefined ? "qword" : W[t.id]; t.wq = q; if (q && C[t.id]) t.ws = (t.ws || []).concat([q]); }); });
+})();
+/* free writing is checked for its ideas: every group in keys must appear in some form; it is a first check, and the teacher reads the text */
+function wsKeyHits(it, a) { var x = " " + hPlain(String(a || "")).replace(/\s+/g, " ") + " "; return (it.keys || []).map(function (g) { return g.split("|").some(function (w) { return x.indexOf(w) >= 0; }); }); }
+var wsGradeOld = wsGrade;
+wsGrade = function (it, a) {
+  if (it.t === "tag") { a = a || []; var ok = 0; it.a.forEach(function (x, i) { if (a[i] === x) ok++; }); return ok / it.a.length; }
+  if (it.t === "open" && it.keys) { var n = wsWords(a); if (!n) return 0; var h = wsKeyHits(it, a), k = h.filter(Boolean).length / h.length, l = Math.min(1, n / it.min); if (it.max && n > it.max) l *= n > it.max * 1.5 ? 0.6 : 0.8; return Math.round(k * l * 100) / 100; }
+  return wsGradeOld(it, a);
+};
+var wsItemHTMLOld = wsItemHTML;
+wsItemHTML = function (it, gi) {
+  var h = wsItemHTMLOld(it, gi), ch = WS.checked, a = WS.ans[gi], add = "";
+  if (it.t === "tag") {
+    a = a || []; add = '<div class="wstag">' + it.o.map(function (o, i) { return '<div class="wstr' + (ch ? (a[i] === it.a[i] ? " right" : " wrong") : "") + '"><span class="wsts">' + esc(o) + '</span><span class="wstb" role="radiogroup" aria-label="' + esc(o) + '">' + it.L.map(function (l, j) { return '<button class="wsop' + (a[i] === j ? " on" : "") + (ch && it.a[i] === j ? " right" : (ch && a[i] === j ? " wrong" : "")) + '" data-tg="' + gi + '" data-i="' + i + '" data-j="' + j + '" role="radio" aria-checked="' + (a[i] === j) + '"' + (ch ? " disabled" : "") + '>' + esc(l) + '</button>'; }).join("") + '</span></div>'; }).join("") + '</div>';
+    /* the generic explanation line comes last */
+    var k = h.lastIndexOf('<p class="wsx">'); return k >= 0 ? h.slice(0, k) + add + h.slice(k) : h.replace(/<\/div><\/div>$/, add + '</div></div>');
+  }
+  if (it.t === "open") {
+    if (!ch && it.max) add += '<p class="small">עד ' + it.max + ' מילים.</p>';
+    if (!ch && it.chk) add += '<div class="wschk"><b>בודקים לפני שמסיימים:</b>' + it.chk.map(function (c) { return '<label><input type="checkbox"> ' + esc(c) + '</label>'; }).join("") + '</div>';
+    if (ch && it.keys && wsWords(a)) { var H = wsKeyHits(it, a), n = H.filter(Boolean).length; add += '<p class="wsx">' + (n === H.length ? "כל הרעיונות שחיפשנו נמצאים בתשובה." : "בבדיקה האוטומטית נמצאו " + n + " מתוך " + H.length + " רעיונות. משווים לתשובה לדוגמה, ומראים למורה.") + (it.max && wsWords(a) > it.max ? " התשובה ארוכה מן המותר (" + it.max + " מילים)." : "") + '</p>'; }
+    if (add) h = h.replace(/<\/div><\/div>$/, add + '</div></div>');
+  }
+  return h;
+};
+function wsHeadHTML(S) { return S.goal ? '<div class="wsgoal"><p><b>המטרה:</b> ' + esc(S.goal) + '</p><div class="wstool"><b>איך עושים?</b><ol>' + S.tool.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol></div></div>' : ""; }
+var renderWSDoOld = renderWSDo;
+renderWSDo = function () {
+  renderWSDoOld.apply(this, arguments);
+  var S = WS.sheet, hd = document.querySelector(".wshead"), p = cur(); if (!S || !WSQ[S.cat] || !hd) return;
+  var h1 = hd.querySelector("h1"); if (h1) h1.innerHTML = '<span aria-hidden="true">' + WSC[S.cat].ic + '</span> ' + esc(S.t);
+  var eb = hd.querySelector(".eyebrow"); if (eb) eb.textContent = WSC[S.cat].n + " · רמה " + S.lv + " · דף " + S.no + " מתוך " + wsNum(S.cat, S.lv);
+  var pk = document.querySelector(".wslvpick"), D = wsDoneAt(p, S.cat, S.lv), n = wsNum(S.cat, S.lv), h = '<span class="small wsnop">דפים ברמה הזאת:</span>', i;
+  for (i = 1; i <= n; i++) h += '<button class="chip" data-wsno="' + i + '" aria-pressed="' + (i === S.no) + '">דף ' + i + (D[i] ? " · " + D[i].sc + "%" : "") + '</button>';
+  if (pk) { pk.insertAdjacentHTML("beforeend", h); pk.insertAdjacentHTML("afterend", wsHeadHTML(S)); }
+  each("[data-wsno]", function (b) { b.addEventListener("click", function () { wsStopRead(); wsOpen(S.cat, S.lv, +b.getAttribute("data-wsno")); }); });
+  each("[data-tg]", function (b) { b.addEventListener("click", function () {
+    var g = +b.getAttribute("data-tg"), i2 = +b.getAttribute("data-i"), j = +b.getAttribute("data-j"), a = WS.ans[g] = WS.ans[g] || []; a[i2] = j; snd("tick");
+    Array.prototype.forEach.call(b.parentNode.children, function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); });
+  }); });
+};
+var wsPrintHTMLOld = wsPrintHTML;
+wsPrintHTML = function (key) {
+  var S = WS.sheet, h = wsPrintHTMLOld(key); if (!S.goal) return h;
+  h = h.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>' + esc(S.t) + (key ? ' · דף תשובות' : '') + '</h1><p class="ins">' + esc(WSC[S.cat].n) + ' · רמה ' + S.lv + ' · דף ' + S.no + '</p>').replace(/<h2>/, '<div class="st"><b>המטרה:</b> ' + esc(S.goal) + '<br><b>איך עושים?</b> ' + S.tool.map(function (t, i) { return (i + 1) + ". " + esc(t); }).join(" ") + '</div><h2>');
+  var gi = 0; S.secs.forEach(function (s) { s.items.forEach(function (it) { gi++; if (it.t !== "tag") return; var m = '<div class="it"><span>' + gi + '. </span>', k = h.indexOf(m), e = k < 0 ? -1 : h.indexOf('</div>', k); if (e < 0) return; h = h.slice(0, e) + '<table style="width:100%">' + it.o.map(function (o, i) { return '<tr><td>' + esc(o) + '</td>' + it.L.map(function (l, j) { return '<td style="white-space:nowrap">' + (key && it.a[i] === j ? '<span class="ans">● ' + esc(l) + '</span>' : '○ ' + esc(l)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' + h.slice(e); }); });
+  return h;
+};
+var wsPdfBlocksOld = wsPdfBlocks;
+wsPdfBlocks = function (key, S0, A0) {
+  var S = S0 || WS.sheet, B = wsPdfBlocksOld(key, S0, A0), F = !!A0; if (!S.goal) return B;
+  B[0] = B[0].replace(/<h1>[\s\S]*?<\/h1><div class="sub">[\s\S]*?<\/div>/, '<h1>' + esc(S.t) + (key ? ' · דף תשובות' : '') + '</h1><div class="sub">' + esc(WSC[S.cat].n) + ' · רמה ' + S.lv + ' · דף ' + S.no + '</div>');
+  B.splice(1, 0, '<div class="pb" style="border:1.5px solid #d9c9a3;background:#fffaf0;border-radius:10px;padding:8px 14px;font-size:14.5px"><b>המטרה:</b> ' + esc(S.goal) + '<br><b>איך עושים?</b> ' + S.tool.map(function (t, i) { return (i + 1) + ". " + esc(t); }).join(" ") + '</div>');
+  var gi = 0; S.secs.forEach(function (s) { s.items.forEach(function (it) {
+    gi++; if (it.t !== "tag" && !(it.t === "open" && it.max)) return;
+    var m = '<span class="num">' + gi + '</span>'; for (var b = 0; b < B.length; b++) if (B[b].indexOf(m) >= 0) break; if (b >= B.length) return;
+    var add = it.t === "open" ? (key ? "" : '<div class="rd">עד ' + it.max + ' מילים.</div>') : '<table class="mt" style="width:100%">' + it.o.map(function (o, i) { var u = F ? (A0[gi - 1] || [])[i] : null; return '<tr><td>' + esc(o) + '</td>' + it.L.map(function (l, j) { var on = key ? it.a[i] === j : u === j; return '<td style="white-space:nowrap;width:1%"><span class="op' + (on ? (key ? " k" : " u") : "") + '"><i class="bul"></i>' + esc(l) + '</span></td>'; }).join("") + '</tr>'; }).join("") + '</table>';
+    var x = B[b].lastIndexOf('<div class="x">'); B[b] = x >= 0 ? B[b].slice(0, x) + add + B[b].slice(x) : B[b].replace(/<\/div><\/div><\/div>$/, add + '</div></div></div>');
+  }); });
+  return B;
+};
+/* ===== WSQ-END ===== */
+/* ===== MSG-BEGIN: three games about main and secondary: the newspaper editor, the idea tree and the telegram ===== */
+var MSLV = ["צעד ראשון", "קטע קצר", "קטע מידע", "קטע עיוני", "קטע עם עמדה"];
+GAMES.edn = { dom: "comp", n: "עורך העיתון", d: "הכתבה ארוכה מדי לעיתון. מורידים את השורות הטפלות, ובוחרים כותרת.", hello: "במשחק הזה עורכים עיתון. מורידים שורות טפלות ומשאירים את העיקר.", how: "לוחצים על שורה טפלה כדי למחוק אותה, ואז שולחים לדפוס.", col: "#8a4b2d", lv: 1, arc: 1 };
+GAMES.itree = { dom: "comp", n: "עץ הרעיון", d: "הרעיון המרכזי הוא הגזע, משפטים שמסבירים אותו הם ענפים, ופרטים טפלים הם עלים שנושרים.", hello: "במשחק הזה בונים עץ מרעיון. קודם הגזע, אחר כך הענפים.", how: "בוחרים את הרעיון המרכזי, ואז מחליטים על כל משפט: ענף או עלה שנושר.", col: "#2f7d46", lv: 1, arc: 1 };
+GAMES.tgrm = { dom: "comp", n: "המברק", d: "על כל מילה במברק משלמים מטבע. שולחים רק את מה שחייבים כדי שיבינו.", hello: "במשחק הזה שולחים מברק קצר. כל מילה עולה מטבע אחד.", how: "לוחצים על חלקי המשפט שחייבים להיכנס למברק, ואז שולחים.", col: "#2b6c8f", lv: 1, arc: 1 };
+GLV.edn = MSLV; GLV.itree = MSLV; GLV.tgrm = MSLV;
+GLVD.edn = ["קטע של ארבעה משפטים, ובו שורה אחת טפלה.", "סיפור קצר. כתוב כמה שורות צריך להוריד.", "כתבה ארוכה יותר, ובסוף בוחרים כותרת.", "כתבה עיונית. לא כתוב כמה שורות להוריד.", "מאמר עם עמדה. מחליטים לבד מה טפל, ובוחרים כותרת."];
+GLVD.itree = ["קטעים קצרים ומנוקדים.", "קטעים קצרים על טבע ועל חברים.", "קטעי מידע. תשובה צרה מדי או רחבה מדי היא טעות.", "קטעים עיוניים עם דוגמאות.", "קטעים שהרעיון המרכזי שלהם לא כתוב במפורש."];
+GLVD.tgrm = ["מברק של משפט אחד.", "מברק על סיפור קצר.", "מברק על קטע מידע.", "מברק על קטע עיוני, עם תקציב מדויק.", "מברק על מאמר, עם תקציב מדויק."];
+GSCHED.edn = [["קוראים את כל הכתבה.", "לוחצים על שורה שאפשר להוריד. לחיצה נוספת מחזירה אותה.", "לוחצים ׳לדפוס׳. אם נשארה שורה טפלה, יש ניסיון נוסף."], "3–4 כתבות", "5–8 דקות", 1];
+GSCHED.itree = [["קוראים את הקטע.", "בוחרים את הרעיון המרכזי: הוא הגזע.", "על כל משפט מחליטים: ענף שמסביר, או עלה שנושר."], "3 קטעים", "5–8 דקות", 1];
+GSCHED.tgrm = [["קוראים את הקטע.", "בוחרים את החלקים שחייבים להיכנס למברק.", "בודקים כמה מטבעות זה עולה, ושולחים."], "4 מברקים", "4–6 דקות", 1];
+(function () {
+  function f(a, b, id, inner) { return '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gms' + id + '" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="320" height="150" fill="url(#gms' + id + ')"/>' + inner + '</svg>'; }
+  function t(x, y, s, col, tx) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + s + '" fill="' + col + '" font-family="Secular One, Arial" direction="rtl">' + tx + '</text>'; }
+  GART.edn = f("#d9a066", "#8a4b2d", "e", '<g transform="rotate(-4 160 78)"><rect x="82" y="14" width="156" height="128" fill="#fffdf5" stroke="#5a2f1a" stroke-width="2"/>' + t(160, 38, 19, "#3b2412", "חדשות היום") + '<path d="M94 46 H226" stroke="#3b2412" stroke-width="2"/>' + [60, 76, 92, 108, 124].map(function (y, i) { return '<rect x="' + (i === 4 ? 130 : 96) + '" y="' + (y - 5) + '" width="' + (i === 4 ? 94 : 128) + '" height="7" rx="3" fill="' + (i === 2 ? "#e9b0a6" : "#b9ab98") + '"/>'; }).join("") + '<path d="M92 90 H228" stroke="#c0392b" stroke-width="4"/></g><g transform="translate(246 82) rotate(24)"><rect x="-6" y="-50" width="12" height="62" rx="2" fill="#c0392b"/><path d="M-6 12 h12 l-6 14z" fill="#f3d9b1"/></g>');
+  GART.itree = f("#bfe6f2", "#7fc08a", "t", '<path d="M0 128 Q160 112 320 128 V150 H0z" fill="#3f8a4e"/><path d="M150 130 V74 L112 46 M150 88 L204 48 M154 100 L222 86 M150 100 L92 92" stroke="#6b4423" stroke-width="13" stroke-linecap="round" fill="none"/>' + [[106, 38], [210, 40], [230, 82], [82, 88], [154, 30]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" fill="#2f9e5b"/><circle cx="' + (p[0] - 7) + '" cy="' + (p[1] - 7) + '" r="9" fill="#5cc27f"/>'; }).join("") + '<path d="M262 118 q10 -14 22 -4 q-8 12 -22 4z M44 122 q10 -14 22 -4 q-8 12 -22 4z" fill="#e0a13a"/>');
+  GART.tgrm = f("#4a93b8", "#1d4a63", "g", '<g transform="rotate(3 150 76)"><rect x="66" y="26" width="176" height="102" rx="4" fill="#f8efd2" stroke="#c9b27a" stroke-width="2"/>' + t(154, 52, 18, "#1d4a63", "מברק") + [70, 88, 106].map(function (y, i) { return '<rect x="' + (i === 2 ? 148 : 84) + '" y="' + (y - 7) + '" width="' + (i === 2 ? 76 : 140) + '" height="11" rx="2" fill="#fff" stroke="#d8c690"/>'; }).join("") + '</g>' + [[268, 112], [282, 96], [262, 90]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#ffd23f" stroke="#c08a00" stroke-width="2.5"/>'; }).join(""));
+})();
+/* passages for the games: the library's stories where every sentence is labelled, and the short passages */
+function msPass(lv, n) {
+  var out = lv === 0 ? [] : shuffle(mnStories().filter(function (x) { return x.st.lvl === lv + 1; })).slice(0, n).map(function (x) {
+    var st = x.st, m = st.q.filter(function (q) { return q.t === "main" || q.t === "claim"; })[0];
+    return { t: st.title, s: st.s.map(function (s, i) { return { t: nq(s, st), c: x.lab[i] === false, n: x.lab[i] === null }; }), h: m ? { o: m.o, a: m.a } : null };
+  });
+  if (out.length < n) out = shuffle(MTX.filter(function (x) { return x.l === lv + 1; })).slice(0, n).map(function (x) { return { t: x.t, s: x.s.map(function (s) { return { t: s[0], c: s[1] === 0 }; }), h: { o: [x.m].concat(x.mw.slice(0, 2)), a: 0 } }; });
+  return out;
+}
+function msNext() { return '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (GM.i + 1 >= GM.n ? "לסיום" : "הבא") + '</button></div>'; }
+function msFit(sel) { var e = document.querySelector(sel); if (e && e.scrollIntoView) try { e.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (x) {} }
+
+ARI.edn = function () { var lv = GM.ex.lv || 0; GM.items = msPass(lv, lv < 2 ? 4 : 3).map(function (x) { x.cut = []; x.ph = "cut"; if (x.h) x.ho = g5opts(x.h.o[x.h.a], x.h.o.filter(function (o, i) { return i !== x.h.a; })); return x; }); GM.n = GM.items.length; };
+ARR.edn = function () {
+  var it = GM.items[GM.i], lv = GM.ex.lv || 0, need = it.s.filter(function (x) { return x.c; }).length, chk = it.ph !== "cut", h;
+  h = '<div class="gpanel edn"><div class="ednp"><div class="ednt"><span>עיתון סולמאות</span><b>' + (it.ph === "end" && it.ho ? esc(it.ho.opts[it.ho.a]) : esc(it.t)) + '</b></div><div class="ednl">' + it.s.map(function (x, i) {
+    var on = it.cut.indexOf(i) >= 0, cls = "ednr" + (on ? " cut" : ""); if (chk) cls += x.c ? " sec" : (on ? " bad" : "");
+    return '<button class="' + cls + '" data-ed="' + i + '" aria-pressed="' + on + '"' + (chk ? " disabled" : "") + '><span>' + esc(x.t) + '</span>' + (chk && x.c ? '<em>טפל</em>' : "") + '</button>';
+  }).join("") + '</div></div>';
+  if (it.ph === "cut") h += '<p class="ednq" id="ednq">' + (lv < 3 ? "צריך להוריד <b>" + (need === 1 ? "שורה אחת" : need + " שורות") + "</b>. סימנתם: <b>" + it.cut.length + "</b>." : "מורידים כל שורה שהכתבה מובנת גם בלעדיה. סימנתם: <b>" + it.cut.length + "</b>.") + '</p>' + (GM.msg ? gmFb(false, GM.msg) : "") + '<div class="nav-row"><button class="btn primary lg" id="ednok"' + (it.cut.length ? "" : " disabled") + '>לדפוס</button></div>';
+  else if (it.ph === "head") h += gmFb(it.s1 === 1, it.fb) + '<p class="gqq">מה הרעיון המרכזי, שמתאים לכותרת?</p><div class="gopts glong">' + it.ho.opts.map(function (o, i) { var tr = (it.tried || []).indexOf(i) >= 0; return '<button class="gopt' + (tr ? " no" : "") + '" data-eh="' + i + '"' + (tr ? " disabled" : "") + '>' + esc(o) + '</button>'; }).join("") + '</div>' + (GM.msg ? gmFb(false, GM.msg) : "");
+  else h += gmFb(it.sc === 1, (it.ho && it.s2 !== undefined ? "הכתבה יצאה לדפוס. הכותרת: <b>" + esc(it.ho.opts[it.ho.a]) + "</b>." : it.fb)) + msNext();
+  $("main").innerHTML = gmFrame(h + '</div>'); gmBind();
+  each("[data-ed]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-ed"), k = it.cut.indexOf(i); if (k >= 0) it.cut.splice(k, 1); else it.cut.push(i); GM.msg = ""; snd("tick"); var y = window.scrollY; renderGPlay(); window.scrollTo(0, y); var nb = document.querySelector('[data-ed="' + i + '"]'); if (nb) nb.focus({ preventScroll: true }); }); });
+  if ($("ednok")) $("ednok").addEventListener("click", function () {
+    var hit = it.cut.filter(function (i) { return it.s[i].c; }).length, bad = it.cut.filter(function (i) { return !it.s[i].c && !it.s[i].n; }).length, ok = hit === need && !bad;
+    if (!ok && GM.tries === 0) { GM.tries = 1; GM.msg = bad ? "סימנתם שורה חשובה. קוראים בלי השורה: חסר משהו בסיפור?" : "יש עוד שורה שאפשר להוריד."; gmOops(); renderGPlay(); return; }
+    it.s1 = ok ? (GM.tries ? 0.5 : 1) : Math.max(0, Math.round((hit - bad) / need * 2) / 4);
+    it.fb = ok ? "נכון. בלי השורות האלה הכתבה קצרה, והעיקר נשאר." : "השורות הטפלות מסומנות. הכתבה מובנת גם בלעדיהן.";
+    GM.msg = ""; if (lv >= 2 && it.ho) { it.ph = "head"; GM.tries = 0; snd(ok ? "good" : "bad"); } else { it.ph = "end"; it.sc = it.s1; gmCredit(it.sc); if (it.sc === 1) confetti(14); }
+    renderGPlay(); msFit(it.ph === "head" ? ".gopts" : "#gnext");
+  });
+  each("[data-eh]", function (b) { b.addEventListener("click", function () {
+    var i = +b.getAttribute("data-eh");
+    if (i !== it.ho.a && !it.tried) { it.tried = [i]; GM.msg = "הכותרת הזאת מתאימה רק לחלק מן הכתבה, או אומרת דבר שלא נכתב."; gmOops(); renderGPlay(); msFit(".gopts"); return; }
+    it.s2 = i === it.ho.a ? (it.tried ? 0.5 : 1) : 0; it.ph = "end"; GM.msg = ""; it.sc = (it.s1 + it.s2) / 2; gmCredit(it.sc); if (it.sc === 1) confetti(14); renderGPlay(); msFit("#gnext");
+  }); });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+};
+
+ARI.itree = function () { var lv = GM.ex.lv || 0; GM.items = shuffle(MTX.filter(function (x) { return x.l === lv + 1; })).slice(0, 3).map(function (x) { return { x: x, r: g5opts(x.m, x.mw), c: x.s.filter(function (s) { return s[1] !== 2; }).map(function (s) { return { t: s[0], b: s[1] === 1 }; }), k: 0, ph: "root", put: [] }; }); GM.n = GM.items.length; };
+function itrSVG(it) {
+  var P = [[92, 66], [228, 62], [66, 112], [254, 108], [126, 34], [196, 32], [160, 18]], br = it.put.filter(function (p) { return p.b; }).length, lf = it.put.filter(function (p) { return !p.b; }).length, h = '<svg viewBox="0 0 320 190" role="img" aria-label="עץ עם ' + br + ' ענפים"><path d="M0 172 Q160 156 320 172 V190 H0z" fill="#7db86a"/>', i;
+  if (it.ph === "root") return h + '<ellipse cx="160" cy="166" rx="20" ry="8" fill="#6b4423"/><path d="M160 164 V150 q-10 -2 -12 -11 q11 0 12 9 q2 -10 13 -10 q-1 11 -13 12" stroke="#2f7d46" stroke-width="3" fill="#5cc27f"/></svg>';
+  for (i = 0; i < br; i++) h += '<path d="M160 ' + (120 - i * 6) + ' Q' + ((160 + P[i][0]) / 2) + ' ' + (P[i][1] + 26) + ' ' + P[i][0] + ' ' + P[i][1] + '" stroke="#7a4e28" stroke-width="' + (10 - i) + '" stroke-linecap="round" fill="none"/>';
+  h += '<path d="M146 170 Q152 120 153 70 H167 Q168 120 176 170z" fill="#7a4e28"/>';
+  for (i = 0; i < br; i++) h += '<g class="itrl"><circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="23" fill="#2f9e5b"/><circle cx="' + (P[i][0] - 14) + '" cy="' + (P[i][1] + 9) + '" r="15" fill="#3fae6b"/><circle cx="' + (P[i][0] + 8) + '" cy="' + (P[i][1] - 8) + '" r="11" fill="#69cc8d"/></g>';
+  for (i = 0; i < lf; i++) h += '<path transform="translate(' + (36 + i * 34 + (i > 1 ? 150 : 0)) + ' 170) rotate(' + (i * 40 - 20) + ')" d="M0 0 q9 -13 20 -3 q-8 11 -20 3z" fill="#e0a13a"/>';
+  return h + '</svg>';
+}
+ARR.itree = function () {
+  var it = GM.items[GM.i], x = it.x, h = '<div class="gpanel itr"><div class="itrg"><div class="itrt">' + mtPre(x) + '</div><div class="itrs">' + itrSVG(it) + (it.ph !== "root" ? '<p class="itrm"><small>הגזע</small><b>' + esc(x.m) + '</b></p>' : "") + '</div></div>', c = it.c[it.k];
+  if (it.ph === "root") h += '<p class="gqq">מה הרעיון המרכזי? הוא יהיה הגזע.</p><div class="gopts glong">' + it.r.opts.map(function (o, i) { var tr = (it.tried || []).indexOf(i) >= 0; return '<button class="gopt' + (tr ? " no" : "") + '" data-ir="' + i + '"' + (tr ? " disabled" : "") + '>' + esc(o) + '</button>'; }).join("") + '</div>' + (GM.msg ? gmFb(false, GM.msg) : "");
+  else if (it.ph === "put") h += (it.fb ? gmFb(it.fbok, it.fb) : "") + '<p class="itrc">' + esc(c.t) + '</p><div class="nav-row itrb"><button class="btn lg primary" data-ib="1">🌿 ענף: מסביר את הרעיון</button><button class="btn lg" data-ib="0">🍂 עלה: פרט טפל</button></div>';
+  else h += gmFb(it.sc >= 0.99, (it.fb ? it.fb + " " : "") + "העץ גדל עם " + it.c.filter(function (q) { return q.b; }).length + " ענפים. " + (it.hit === it.c.length ? "כל המשפטים במקום הנכון." : it.hit + " משפטים מתוך " + it.c.length + " הונחו נכון.")) + msNext();
+  $("main").innerHTML = gmFrame(h + '</div>'); gmBind();
+  each("[data-ir]", function (b) { b.addEventListener("click", function () {
+    var i = +b.getAttribute("data-ir");
+    if (i !== it.r.a) { it.tried = (it.tried || []).concat(i); if (it.tried.length < 2) { GM.msg = "זה מתאים רק למשפט אחד, או שזה לא נאמר בקטע. מנסים שוב."; gmOops(); renderGPlay(); return; } }
+    it.s1 = i === it.r.a ? (it.tried ? 0.5 : 1) : 0; it.fbok = i === it.r.a; it.fb = it.fbok ? "נכון, זה הגזע." : "הגזע הוא: <b>" + esc(x.m) + "</b>."; it.ph = "put"; it.hit = 0; GM.msg = ""; snd(it.fbok ? "good" : "bad"); renderGPlay(); msFit(".itrb");
+  }); });
+  each("[data-ib]", function (b) { b.addEventListener("click", function () {
+    var v = b.getAttribute("data-ib") === "1", ok = v === c.b; it.put.push(c); if (ok) it.hit++; it.fbok = ok; snd(ok ? "good" : "bad");
+    it.fb = ok ? (v ? "נכון, צמח ענף." : "נכון, זה פרט טפל.") : (c.b ? "זה דווקא ענף: בלי המשפט הזה הרעיון פחות ברור." : "זה עלה שנושר: בלי המשפט הזה הרעיון נשאר שלם.");
+    it.k++; if (it.k >= it.c.length) { it.ph = "end"; it.sc = Math.round((it.s1 + 2 * it.hit / it.c.length) / 3 * 100) / 100; gmCredit(it.sc >= 0.99 ? 1 : it.sc); if (it.sc >= 0.99) confetti(16); }
+    renderGPlay(); msFit(it.ph === "end" ? "#gnext" : ".itrb");
+  }); });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+};
+
+ARI.tgrm = function () { var lv = GM.ex.lv || 0; GM.items = shuffle(MTX.filter(function (x) { return x.l === lv + 1; })).slice(0, 4).map(function (x) { var w = 0; x.tw.forEach(function (c) { if (c[1]) w += wsWords(c[0]); }); return { x: x, on: [], max: w + (lv < 3 ? 2 : 0) }; }); GM.n = GM.items.length; };
+ARR.tgrm = function () {
+  var it = GM.items[GM.i], x = it.x, cost = 0; it.on.forEach(function (i) { cost += wsWords(x.tw[i][0]); });
+  var txt = x.tw.filter(function (c, i) { return it.on.indexOf(i) >= 0; }).map(function (c) { return c[0]; }).join(" "), good = x.tw.filter(function (c) { return c[1]; }).map(function (c) { return c[0]; }).join(" ");
+  var h = '<div class="gpanel tgr">' + mtPre(x) + '<div class="tgrp"><div class="tgrh"><b>מברק</b><span class="tgrc' + (cost > it.max ? " over" : "") + '">🪙 ' + cost + ' מתוך ' + it.max + ' מטבעות</span></div><p class="tgrx">' + (it.done ? esc(good) : (txt ? esc(txt) : "…")) + '</p></div><div class="tgro" role="group" aria-label="חלקי המברק">' + x.tw.map(function (c, i) { var on = it.on.indexOf(i) >= 0, cls = "gopt" + (on ? " on" : ""); if (it.done) cls += c[1] ? " ok" : (on ? " no" : ""); return '<button class="' + cls + '" data-tw="' + i + '" aria-pressed="' + on + '"' + (it.done ? " disabled" : "") + '>' + esc(c[0]) + '</button>'; }).join("") + '</div>' +
+    (it.done ? gmFb(it.sc === 1, (it.sc === 1 ? "מברק מצוין: קצר, והכול מובן." : "כך נראה מברק קצר ומובן. בירוק: מה שחייבים לשלוח.")) + msNext() : (GM.msg ? gmFb(false, GM.msg) : "") + '<div class="nav-row"><button class="btn primary lg" id="tgok"' + (it.on.length ? "" : " disabled") + '>שולחים</button></div>') + '</div>';
+  $("main").innerHTML = gmFrame(h); gmBind();
+  each("[data-tw]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-tw"), k = it.on.indexOf(i); if (k >= 0) it.on.splice(k, 1); else it.on.push(i); GM.msg = ""; snd("tick"); var y = window.scrollY; renderGPlay(); window.scrollTo(0, y); var nb = document.querySelector('[data-tw="' + i + '"]'); if (nb) nb.focus({ preventScroll: true }); }); });
+  if ($("tgok")) $("tgok").addEventListener("click", function () {
+    var miss = 0, ex = 0, need = 0; x.tw.forEach(function (c, i) { var on = it.on.indexOf(i) >= 0; if (c[1]) { need++; if (!on) miss++; } else if (on) ex++; });
+    if ((miss || ex) && !GM.tries) { GM.tries = 1; GM.msg = miss ? "מי שיקבל את המברק לא יבין הכול. מה חסר: מי, מה קרה או איך זה נגמר?" : "המברק מובן, אבל שילמתם על מילים מיותרות."; gmOops(); renderGPlay(); return; }
+    it.done = true; it.sc = !miss && !ex ? (GM.tries ? 0.5 : 1) : Math.max(0, Math.round((need - miss - ex) / need * 2) / 4); GM.msg = ""; gmCredit(it.sc); if (it.sc === 1) confetti(14); renderGPlay(); msFit("#gnext");
+  });
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+};
+/* ===== MSG-END ===== */
+/* ===== GJ-BEGIN: a side-scrolling jumping game for reading. Our own hero (a young goat with a blue scarf) and our own worlds.
+   It runs from right to left, the way Hebrew is read. Five worlds, four stages in each; three reading gates in a stage. No lives and no clock: a fall only brings the kid back. ===== */
+GAMES.gjump = { dom: "flu", n: "מסע הגדי", d: "קופצים, מטפסים ואוספים כוכבים בחמישה עולמות. בכל שער קופצים אל הפנס עם התשובה הנכונה.", hello: "במשחק הזה עוזרים לגדי להגיע לסולם. השערים נפתחים כשקוראים נכון.", how: "חץ שמאלה: קדימה. חץ ימינה: אחורה. חץ למעלה או רווח: קפיצה. במסך מגע יש כפתורים.", col: "#1f7a8c", lv: 1, act: 1, arc: 1 };
+GLV.gjump = ["עולם הכפר", "עולם היער", "עולם ההרים", "עולם הים", "עולם העננים"];
+GLVD.gjump = ["צלילים, חרוזים ומילים עם תמונות.", "אותיות חסרות, אותיות בתחילת מילה והפכים.", "שורשים, משפחות מילים ומשמעות.", "משלימים משפטים, מילות קישור והבנת משפט.", "קוראים קטע קצר בכל שלב: רעיון מרכזי, פרט טפל וכותרת."];
+GSCHED.gjump = [["רצים שמאלה וקופצים מעל הבורות.", "בשער קוראים את השאלה, וקופצים אל הפנס הנכון.", "נפלתם? הגדי חוזר לאותו מקום, ואין פסילה.", "בסוף כל שלב מטפסים בסולם. ההתקדמות נשמרת."], "4 שלבים בכל עולם, 12 שערים", "6–10 דקות", 1];
+GART.gjump = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ggj" x2="0" y2="1"><stop offset="0" stop-color="#7cc9e8"/><stop offset="1" stop-color="#e6f6ee"/></linearGradient></defs><rect width="320" height="150" fill="url(#ggj)"/><path d="M0 96 Q70 60 150 92 T320 80 V150 H0z" fill="#a7d3a0"/><path d="M196 122 H320 V150 H196z M0 122 H118 V150 H0z" fill="#8a5a34"/><path d="M196 116 H320 V126 H196z M0 116 H118 V126 H0z" fill="#58a848"/><g stroke="#d9a02b" stroke-width="6" stroke-linecap="round"><path d="M30 116 V20 M58 116 V20"/><path d="M30 98 H58 M30 78 H58 M30 58 H58 M30 38 H58" stroke-width="5"/></g><g fill="#ffd23f">' + [[126, 62], [148, 46], [172, 42]].map(function (p) { return '<path transform="translate(' + p[0] + ' ' + p[1] + ')" d="M0 -9 L3 -3 L9 -2 L4 3 L6 9 L0 6 L-6 9 L-4 3 L-9 -2 L-3 -3z"/>'; }).join("") + '</g><g transform="translate(206 74)"><ellipse cx="0" cy="8" rx="24" ry="16" fill="#fffaf0" stroke="#5b4636" stroke-width="2"/><path d="M-12 20 l-8 14 M-4 23 l-4 14 M12 21 l10 12 M18 16 l12 10" stroke="#5b4636" stroke-width="5" stroke-linecap="round"/><circle cx="-24" cy="-8" r="13" fill="#fffaf0" stroke="#5b4636" stroke-width="2"/><path d="M-20 -20 q4 -12 12 -12 M-28 -20 q0 -12 6 -15" stroke="#a9855a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-28" cy="-10" r="2.4" fill="#2b2250"/><path d="M-20 3 q8 6 14 0 l2 7 q-10 6 -18 -2z" fill="#2b7fc1"/></g><g transform="translate(262 40)"><circle r="20" fill="#fff3bf" stroke="#d9a02b" stroke-width="3"/><text y="8" text-anchor="middle" font-size="22" fill="#5b3a10" font-family="Secular One, Arial">א</text></g></svg>';
+/* sentence bank for the sea world: [sentence, answer, wrong, wrong, why] */
+var GJS = [
+  ["כשירד גשם, פתחנו את ה_____.", "מטרייה", "מנורה", "מגירה", "מטרייה שומרת מן הגשם."], ["הנגר תיקן את הכיסא ה_____.", "שבור", "טעים", "רעב", "מתקנים דבר שבור."], ["לפני שחוצים כביש, _____ לשני הצדדים.", "מביטים", "מביאים", "מבשלים", "מביטים, כלומר מסתכלים."], ["האורחים היו רעבים, ולכן _____ להם אוכל.", "הגשנו", "הדלקנו", "החלפנו", "לרעבים מגישים אוכל."], ["הספר היה כל כך מעניין, שקראתי אותו ב_____ אחד.", "יום", "ים", "אוטובוס", "הכוונה לזמן קצר."], ["בחורף הלילות _____ והימים קצרים.", "ארוכים", "עגולים", "מתוקים", "ארוכים הוא ההפך מקצרים."], ["הדוור הביא מכתב, אבל הכתובת הייתה _____.", "שגויה", "צלולה", "נמוכה", "כתובת שגויה היא כתובת לא נכונה."], ["כדי לא לשכוח, רשמתי הכול ב_____.", "מחברת", "מטבח", "מגבת", "רושמים במחברת."],
+  ["שכחתי את המעיל, _____ היה לי קר.", "ולכן", "אבל", "או", "ולכן מראה תוצאה."], ["רציתי לשחק בחוץ, _____ ירד גשם.", "אבל", "כי", "ולכן", "אבל מראה ניגוד."], ["סגרנו את החלון, _____ הרוח הייתה חזקה.", "כי", "אבל", "ולכן", "כי נותן סיבה."], ["נצא לדרך _____ שכולם יהיו מוכנים.", "אחרי", "בגלל", "למרות", "קודם מתכוננים, ואז יוצאים."], ["_____ שהיה עייף, הוא סיים את העבודה.", "אף על פי", "מפני", "כדי", "העייפות לא עצרה אותו: זה ניגוד."], ["לקחנו פנס _____ לראות בחושך.", "כדי", "כי", "אבל", "כדי מראה מטרה."], ["_____ תלמד היטב, תצליח במבחן.", "אם", "אבל", "כי", "אם מראה תנאי."], ["לא היה חלב, _____ שתינו תה בלי חלב.", "לכן", "כאשר", "למרות", "לכן מראה תוצאה."],
+  ["אבי נתן ליוסי את הכדור שלו. של מי היה הכדור?", "של אבי", "של יוסי", "של המורה", "אבי נתן את הכדור שלו."], ["משה הגיע אחרי דוד. מי הגיע ראשון?", "דוד", "משה", "שניהם יחד", "משה בא אחרי דוד."], ["כל הילדים חוץ מאלי שתו מיץ. מי לא שתה?", "אלי", "כל הילדים", "אף אחד", "חוץ מאלי פירושו שאלי לא שתה."], ["לא היה אדם שלא חייך. מה קרה?", "כולם חייכו", "אף אחד לא חייך", "אדם אחד חייך", "שתי שלילות: כולם חייכו."], ["הרכבת יוצאת בשמונה. הגענו בשמונה ורבע. מה קרה?", "איחרנו", "הקדמנו", "הגענו בדיוק", "הגענו רבע שעה אחרי היציאה."], ["דן גבוה מרון, ורון גבוה מיוסי. מי הנמוך ביותר?", "יוסי", "רון", "דן", "יוסי נמוך מרון, ורון נמוך מדן."], ["את החלון שבר הכדור שבעט שמעון. מה שבר את החלון?", "הכדור", "שמעון", "הרוח", "הכדור פגע בחלון."], ["לפני שאכל, שטף אבא ידיים. מה היה קודם?", "שטיפת ידיים", "האוכל", "שניהם יחד", "לפני שאכל, הוא שטף."]
+];
+var GJST = [["צליל ראשון", "חרוזים", "מילה ותמונה", "קוראים מילים"], ["האות החסרה", "אותיות בתחילת מילה", "הפכים", "מילה ומשמעות"], ["מוצאים שורש", "משפחות מילים", "פירוש מילים", "שורש ומשמעות"], ["משלימים משפט", "מילות קישור", "מה באמת נאמר?", "הכול יחד"], ["קטע ראשון", "קטע שני", "קטע שלישי", "קטע רביעי"]];
+function gjLm(list, n) {
+  var out = [], seen = {}, g = 0;
+  while (out.length < n && g++ < 14) list.forEach(function (a) {
+    var its = []; try { its = lmpItems(a[0], a[1]); } catch (e) {}
+    shuffle(its).forEach(function (x) {
+      if (out.length >= n || !x || !x.opts || x.flash || x.k === "type" || x.preT || x.preC || x.pre || x.opts.length < (g < 6 ? 3 : 2)) return;
+      var ans = String(x.opts[x.a]), oth = x.opts.map(String).filter(function (o, i) { return i !== x.a; }), all = [ans].concat(oth); if (all.some(function (o) { return /</.test(o) || o.length > 26; })) return;
+      var key = (x.big || x.bigw || x.q) + ans; if (seen[key]) return; seen[key] = 1;
+      var r = g5opts(ans, shuffle(oth).slice(0, 2)); out.push({ q: x.q, big: x.bigw ? '<span class="gqw">' + esc(x.bigw) + '</span>' : (x.big || ""), say: x.say, opts: r.opts, a: r.a, ex: x.ex || "" });
+    });
+  });
+  return out;
+}
+function gjSent(from, n) { return g5pick(GJS.slice(from, from + 8), n).map(function (s) { var r = g5opts(s[1], [s[2], s[3]]); return { q: s[0].indexOf("_") >= 0 ? "איזו מילה חסרה?" : "", big: '<span class="gjsn">' + esc(s[0]) + '</span>', say: s[0].replace("_____", "…"), opts: r.opts, a: r.a, ex: s[4] }; }); }
+function gjPass(x) {
+  var sec = x.s.filter(function (s) { return !s[1]; })[0][0], imp = x.s.filter(function (s) { return s[1]; }).map(function (s) { return s[0]; }), r1 = g5opts(x.m, shuffle(x.mw.slice()).slice(0, 2)), r2 = g5opts(sec, shuffle(imp).slice(0, 2)), r3 = g5opts(x.t, shuffle(x.w.slice()).slice(0, 2));
+  return [{ q: "מה הרעיון המרכזי של הקטע?", pass: x, opts: r1.opts, a: r1.a, ex: "" }, { q: "איזה משפט הוא פרט טפל?", pass: x, opts: r2.opts, a: r2.a, ex: "בלי המשפט הזה הקטע עדיין מובן." }, { q: "איזו כותרת מתאימה לכל הקטע?", pass: x, opts: r3.opts, a: r3.a, ex: "" }];
+}
+function gjItems(w) {
+  if (w === 0) return [].concat(gjLm([["r3", 0], ["r3", 1]], 3), gjLm([["r1", 0], ["r1", 1], ["r1", 2]], 3), gjLm([["r6", 1]], 3), gjLm([["r10", 0], ["r6", 2], ["r9", 0], ["r3", 1]], 3));
+  if (w === 1) return [].concat(gjLm([["r8", 1], ["r8", 2]], 3), gjLm([["r11", 1], ["r11", 0]], 3), gjLm([["r19", 1]], 3), gjLm([["r19", 0], ["r11", 2], ["r5", 1]], 3));
+  if (w === 2) return [].concat(gjLm([["r12", 2], ["r12", 1]], 3), gjLm([["r12", 0], ["r13", 1], ["r12", 1]], 3), gjLm([["r19", 2], ["r19", 0]], 3), gjLm([["r12", 3], ["r13", 2], ["r12", 2]], 3));
+  if (w === 3) { var A = gjSent(0, 4), B = gjSent(8, 4), C = gjSent(16, 4); return A.slice(0, 3).concat(B.slice(0, 3), C.slice(0, 3), [A[3], B[3], C[3]]); }
+  var l = Math.max(2, Math.min(4, (cur() && cur().level) || 2)), out = []; g5pick(MTX.filter(function (x) { return x.l === l; }), 4).forEach(function (x) { out = out.concat(gjPass(x)); }); return out;
+}
+ARI.gjump = function () {
+  var p = cur(), w = GM.ex.lv || 0, sv = p.gjs && p.gjs[w]; GM.items = gjItems(w); GM.n = GM.items.length; GM.ex.w = w; GM.ex.st = 0;
+  if (sv && sv.st > 0 && sv.st < 4) GM.ex.sv = sv;
+};
+function gjSave() { var p = cur(); if (!p) return; p.gjs = p.gjs || {}; if (GM.ex.st >= 4) delete p.gjs[GM.ex.w]; else p.gjs[GM.ex.w] = { st: GM.ex.st, sc: GM.sc, stars: GM.ex.stars || 0 }; persist(curId); }
+function gjMap(w, st) { return '<ol class="gjmap" aria-label="השלבים בעולם">' + GJST[w].map(function (t, i) { return '<li class="' + (i < st ? "done" : (i === st ? "on" : "")) + '"><b>' + (i < st ? "★" : (i + 1)) + '</b><span>' + t + '</span></li>'; }).join("") + '</ol>'; }
+ARR.gjump = function () {
+  var ex = GM.ex, w = ex.w;
+  $("main").innerHTML = gmFrame('<div class="gjbar" id="gjbar" aria-live="polite"></div><div class="gjwrap">' + cgHTML() + '<div class="gjov" id="gjov" hidden></div></div><div class="gjctl"><button class="btn" id="gjback" aria-label="אחורה">▶</button><button class="btn primary" id="gjup">קפיצה ▲</button><button class="btn" id="gjfwd" aria-label="קדימה">◀</button></div>', true);
+  gmBind(); $("gjbar").innerHTML = '<p class="gjq">' + GLV.gjump[w] + '</p>'; gjRun();
+};
+/* one stage: ground, platforms and gates, in tiles. x grows forward (to the left on the screen), y grows up */
+function gjBuild(w, st) {
+  var rnd = srand(17 + w * 97 + st * 31), S = [], stars = [], hay = [], bush = [], gates = [], deco = [], x = -4, y = 0, start = -4, g, k, hard = w + st * 0.5;
+  function R(a, b) { return a + rnd() * (b - a); }
+  function close() { S.push({ x0: start, x1: x, y: y }); }
+  function arc(cx, n, h) { for (var i = 0; i < n; i++) stars.push({ x: cx + (i - (n - 1) / 2) * 0.8, y: y + h + Math.sin(Math.PI * (i + 0.5) / n) * 0.9 }); }
+  function gap(d) { close(); arc(x + d / 2, 3, 1.5); x += d; start = x; }
+  var P = {
+    gap: function () { x += 2.5; gap(R(1.8, 2.2 + Math.min(1, hard * 0.18))); x += 3; },
+    plat: function () { x += 1.5; var a = x + 1.2, h = y + 1.6; S.push({ x0: a, x1: a + 3.2, y: h, thin: 1 }); for (var i = 0; i < 4; i++) stars.push({ x: a + 0.4 + i * 0.8, y: h + 0.7 }); if (hard > 2) { S.push({ x0: a + 4.2, x1: a + 6.4, y: h + 1.3, thin: 1 }); stars.push({ x: a + 5.3, y: h + 2 }); x += 2.5; } x += 5.5; },
+    steps: function () { x += 2; close(); var b = x; [0.5, 1.1, 0.6].forEach(function (h, i) { S.push({ x0: b + 1.3 + i * 3, x1: b + 3.3 + i * 3, y: y + h, thin: 1 }); stars.push({ x: b + 2.3 + i * 3, y: y + h + 0.8 }); }); x += 10.4; start = x; x += 3; },
+    mover: function () { x += 2.5; close(); var d = 5.6, b = x; S.push({ x0: b + 0.3, x1: b + 2.7, y: y, thin: 1, mv: [b + 0.3, b + d - 2.7], ph: 0 }); arc(b + d / 2, 3, 1.6); x += d; start = x; x += 3; },
+    step: function () { x += 2.5; close(); start = x; y = y > 0.5 ? 0 : 1; x += 4; arc(x - 2, 3, 0.8); },
+    hay: function () { x += 2; hay.push({ x: x, y: y, sq: 0 }); for (var i = 0; i < 4; i++) stars.push({ x: x + 0.9 + (i % 2) * 0.8, y: y + 2.8 + (i >> 1) * 0.8 }); x += 4; },
+    bush: function () { x += 1; bush.push({ a: x + 1.5, b: x + 5.5, x: x + 4, y: y, d: -1, r: 0 }); arc(x + 3.5, 3, 1.7); x += 7; }
+  }, pool = ["gap", "plat", "hay", "step"].concat(hard >= 1 ? ["steps", "gap"] : [], hard >= 1.5 ? ["mover"] : [], hard >= 2 ? ["bush"] : []), last = "";
+  x = 5;
+  for (g = 0; g < 4; g++) {
+    var n = g === 3 ? 1 : (w === 0 ? 2 : (w < 3 ? 2 + (st > 1 ? 1 : 0) : 3)), q = [];
+    if (g === 0 && st === 0 && w === 0) q = ["plat", "gap"];
+    while (q.length < n) { k = pool[Math.floor(rnd() * pool.length)]; if (k !== last) { q.push(k); last = k; } }
+    q.forEach(function (k2) { P[k2](); });
+    if (g < 3) { x += 2.5; gates.push({ x0: x, y: y, lan: [x + 1.7, x + 4.9, x + 8.1], door: x + 10.6, open: 0, tried: [], ph: 0 }); x += 13; }
+  }
+  x += 3; var lad = x; x += 12; close();
+  for (k = 0; k < x; k += R(2.5, 5.5)) { var gr = S.filter(function (s) { return !s.thin && s.x0 + 0.6 < k && s.x1 - 0.6 > k; })[0]; if (gr) deco.push({ x: k, y: gr.y, t: Math.floor(rnd() * 3), s: R(0.8, 1.25) }); }
+  return { S: S, stars: stars, hay: hay, bush: bush, gates: gates, deco: deco, lad: lad, end: x };
+}
+var GJTH = [
+  { a: "#8fd0ee", b: "#eaf7ea", h1: "#bfe0b0", h2: "#93c988", g: "#5fae4c", d: "#96653c", d2: "#7f522e" },
+  { a: "#9fd6c6", b: "#eef6d8", h1: "#8fc3a0", h2: "#4f936a", g: "#3f8f4a", d: "#73512f", d2: "#5d3f22" },
+  { a: "#a9c4ea", b: "#f2f0f7", h1: "#c3cbe2", h2: "#93a0c6", g: "#e8f0fa", d: "#7c8299", d2: "#666c84" },
+  { a: "#76c3e6", b: "#fdf0cf", h1: "#5fb3d3", h2: "#3f97bd", g: "#f2d58c", d: "#dcb566", d2: "#c79d4d" },
+  { a: "#8d9be8", b: "#ffe3dc", h1: "#d9d3f5", h2: "#f0e3f3", g: "#ffffff", d: "#dfe3fa", d2: "#c6cdf0" }
+];
+function gjGoat(c, U, t, st) {
+  /* st: run 0..1, air, vy, climb, face (1 forward). Drawn facing left around the feet */
+  c.save(); c.scale(U * (st.face || 1), U); c.lineCap = "round"; c.lineJoin = "round";
+  var sw = st.air ? 0.5 : Math.sin(t * 13) * 0.42 * st.run, bob = st.air ? 0 : Math.abs(Math.sin(t * 13)) * 0.05 * st.run + (st.run < 0.1 ? Math.sin(t * 2.4) * 0.012 : 0); c.translate(0, -bob);
+  if (st.air) c.rotate(Math.max(-0.22, Math.min(0.22, st.vy * 0.018)));
+  c.strokeStyle = "#5b4636"; c.lineWidth = 0.12;
+  [[0.24, sw], [-0.2, -sw]].forEach(function (l) { c.beginPath(); c.moveTo(l[0], -0.4); c.lineTo(l[0] + l[1] * 0.45, -0.05); c.stroke(); });
+  c.fillStyle = "#fffaf0"; c.lineWidth = 0.045; c.beginPath(); c.ellipse(0.04, -0.58, 0.42, 0.27, 0, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(0.42, -0.68); c.quadraticCurveTo(0.58, -0.9 - bob * 2, 0.5, -0.66); c.closePath(); c.fill(); c.stroke();
+  c.lineWidth = 0.12; [[0.3, -sw], [-0.26, sw]].forEach(function (l) { c.beginPath(); c.moveTo(l[0], -0.4); c.lineTo(l[0] + l[1] * 0.45, -0.05); c.stroke(); });
+  c.strokeStyle = "#a9855a"; c.lineWidth = 0.09; c.beginPath(); c.moveTo(-0.33, -1.12); c.quadraticCurveTo(-0.28, -1.34, -0.12, -1.36); c.moveTo(-0.46, -1.13); c.quadraticCurveTo(-0.45, -1.32, -0.33, -1.4); c.stroke();
+  c.strokeStyle = "#5b4636"; c.lineWidth = 0.045; c.beginPath(); c.ellipse(-0.42, -0.93, 0.25, 0.23, 0.2, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(-0.18, -0.98, 0.16, 0.07, 0.5 + (st.air ? -0.5 : 0), 0, 7); c.fill(); c.stroke();
+  c.fillStyle = "#f3c9b8"; c.beginPath(); c.ellipse(-0.6, -0.85, 0.09, 0.07, 0, 0, 7); c.fill();
+  c.fillStyle = "#2b2250"; c.beginPath(); c.arc(-0.48, -0.98, (t % 3.4) < 0.12 ? 0.012 : 0.043, 0, 7); c.fill();
+  c.fillStyle = "#2b7fc1"; c.beginPath(); c.moveTo(-0.4, -0.72); c.quadraticCurveTo(-0.22, -0.62, -0.1, -0.76); c.lineTo(-0.06, -0.64); c.quadraticCurveTo(-0.22, -0.5, -0.4, -0.6); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(-0.1, -0.7); c.quadraticCurveTo(0.14, -0.74 - st.run * 0.12, 0.3, -0.62 - st.run * 0.16 + Math.sin(t * 9) * 0.03); c.lineTo(0.26, -0.52); c.quadraticCurveTo(0.08, -0.58, -0.1, -0.6); c.closePath(); c.fill();
+  c.restore();
+}
+function gjRun() {
+  var ex = GM.ex, w = ex.w, T = GJTH[w], G = cgInit(0.52, 230, Math.max(230, Math.min(470, (window.innerHeight || 800) - gmTopBar() - 250))), c = G.c, W = G.W, H = G.H, U = Math.min(H / 7.6, W / 10.6), base = H - U * 1.7, VW = W / U, t = 0, parts = [], floats = [], hold = true, J, cam = 0, key = { f: 0, b: 0 }, calm = !tpOn(), L = null;
+  var K = { x: 0, y: 0, vx: 0, vy: 0, on: null, face: 1, run: 0, safe: null, coy: 0, buf: 0, climb: 0, hit: 0, bump: 0 };
+  ex.stars = ex.stars || 0;
+  function sx(x) { return W - (x - cam) * U; }
+  function sy(y) { return base - y * U; }
+  function load(st) { L = gjBuild(w, st); K.x = 1; K.y = 0; K.vx = K.vy = 0; K.climb = 0; K.safe = L.S[0]; K.on = L.S[0]; cam = -1.5; ex.gi = 0; ex.J = { K: K, L: L, key: key, jump: jump, step: step, hold: function () { return hold; }, cam: function () { return cam; } }; bar(); }
+  function ov(html, bind) { var o = $("gjov"); if (!o) return; hold = true; key.f = key.b = 0; o.innerHTML = '<div class="gjcard">' + html + '</div>'; o.hidden = false; bind(o); var b = o.querySelector(".btn.primary"); if (b) b.focus({ preventScroll: true }); }
+  function shut() { var o = $("gjov"); if (o) { o.hidden = true; o.innerHTML = ""; } hold = false; var cv = $("cgcv"); if (cv) try { cv.focus({ preventScroll: true }); } catch (e) {} }
+  /* keep the question, the game and the buttons on the screen together */
+  function fit() { var e = $("gjbar"); if (!e) return; try { var y = e.getBoundingClientRect().top + window.pageYOffset - gmTopBar() - 6; if (Math.abs(y - window.pageYOffset) > 8) window.scrollTo({ top: Math.max(0, y), behavior: "auto" }); } catch (x) {} }
+  function item() { return GM.items[ex.st * 3 + ex.gi]; }
+  function gate() { return L.gates[ex.gi]; }
+  function longO(it) { return it.opts.some(function (o) { return hPlain(o).length > 9; }); }
+  function bar() {
+    var e = $("gjbar"), g = gate(), it = g && item(); if (!e) return;
+    var hd = '<span class="gjst">' + GLV.gjump[w] + ' · שלב ' + (ex.st + 1) + '</span><span class="gjst">⭐ ' + ex.stars + '</span>';
+    if (g && g.seen && it) {
+      e.innerHTML = '<div class="gjtop">' + hd + '</div><p class="gjq">' + (it.q || "קוראים ובוחרים:") + (it.say && TTS.ok ? ' <button class="wssay" id="gjsay" aria-label="השמעה">' + IC.speaker + '</button>' : "") + (it.pass ? ' <button class="btn sm" id="gjrd">הקטע שוב</button>' : "") + '</p>' + (it.big ? '<div class="gjbig">' + it.big + '</div>' : "") + (longO(it) ? '<ol class="gjo">' + it.opts.map(function (o, i) { return '<li class="' + (g.open && i === it.a ? "ok" : (g.tried.indexOf(i) >= 0 ? "no" : "")) + '"><b>' + (i + 1) + '</b> ' + esc(o) + '</li>'; }).join("") + '</ol>' : "") + (g.fb ? '<p class="gjfb ' + (g.fbok ? "ok" : "") + '">' + g.fb + '</p>' : "");
+      if ($("gjsay")) $("gjsay").addEventListener("click", function () { gmRead(it.say); });
+      if ($("gjrd")) $("gjrd").addEventListener("click", function () { read(it); });
+    } else e.innerHTML = '<div class="gjtop">' + hd + '</div><p class="gjq">' + (g ? "רצים שמאלה אל השער הבא." : "כל השערים פתוחים. רצים אל הסולם!") + '</p>';
+  }
+  function read(it) { ov('<span class="eyebrow">קוראים, ואז קופצים</span>' + wqP("קטע לקריאה", it.pass.s.map(function (s) { return s[0]; }).join(" ")) + '<div class="nav-row">' + (TTS.ok ? '<button class="btn" id="gjps">' + IC.speaker + 'הקראה</button>' : "") + '<button class="btn primary lg" id="gjgo">קראתי</button></div>', function () { if ($("gjps")) $("gjps").addEventListener("click", function () { gmRead(it.pass.s.map(function (s) { return s[0]; }).join(" ")); }); $("gjgo").addEventListener("click", function () { try { window.speechSynthesis.cancel(); } catch (e) {} snd("tick"); shut(); }); }); }
+  function jump() { if (hold || K.climb) return; K.buf = 0.14; }
+  function doJump(v) { K.vy = v; K.on = null; K.coy = 0; K.buf = 0; }
+  function lantern(i) {
+    var g = gate(), it = item(), px = sx(g.lan[i]), py = sy(g.y + 2.75);
+    if (g.tried.indexOf(i) >= 0) return;
+    if (i === it.a) {
+      var sc = g.tried.length === 0 ? 1 : (g.tried.length === 1 ? 0.5 : 0); g.open = 0.01; g.fbok = 1; g.fb = (sc === 1 ? "נכון! " : "זו התשובה. ") + (it.ex || ""); GM.sc += sc; GM.i = Math.min(GM.n, GM.i + 1); gmCredit(sc); if (sc < 1) snd("good"); gmHudUpdate(); gmSayNow(sc ? GM.say : "השער נפתח. ממשיכים.", "happy"); cgBurst(parts, px, py, ["#ffd23f", "#fff", "#7fe3ff"], 26, 170);
+      var done = ex.gi; bar(); ex.gate = done; setTimeout(function () { if (GM.id === "gjump" && ex.gi === done && ex.J && ex.J.K === K && V.view === "gplay") adv(done); }, 2600);
+    } else { g.tried.push(i); g.fbok = 0; g.fb = g.tried.length > 1 ? "קופצים אל הפנס שמאיר." : "לא בדיוק. קוראים שוב ומנסים פנס אחר."; gmOops(); gmSayNow(GM.say, "think"); cgBurst(parts, px, py, ["#9aa3b2", "#cfd5df"], 12, 90); bar(); }
+  }
+  function adv(done) { if (ex.gi !== done || !L.gates[done].open) return; ex.gi = done + 1; bar(); }
+  function endStage() {
+    ex.st++; gjSave(); snd("win"); confetti(24);
+    if (ex.st >= 4) { ov('<h2>כל הכבוד! סיימתם את ' + GLV.gjump[w] + '</h2>' + gjMap(w, 4) + '<p>אספתם ' + ex.stars + ' כוכבים בדרך.</p><div class="nav-row"><button class="btn primary lg" id="gjgo">לתוצאות</button></div>', function () { $("gjgo").addEventListener("click", function () { GM.i = GM.n; gmFinish(); }); }); return; }
+    intro();
+  }
+  function intro() { ov('<span class="eyebrow">' + GLV.gjump[w] + '</span><h2>שלב ' + (ex.st + 1) + ': ' + GJST[w][ex.st] + '</h2>' + gjMap(w, ex.st) + (ex.st === 0 && w === 0 ? '<p>רצים <b>שמאלה</b>, כמו בקריאה. קופצים עם חץ למעלה, רווח או הכפתור.</p>' : "") + '<div class="nav-row"><button class="btn primary lg" id="gjgo">' + IC.play + 'יוצאים לדרך</button></div>', function () { $("gjgo").addEventListener("click", function () { snd("tick"); load(ex.st); shut(); fit(); }); }); }
+  function step(dt) {
+    var i, s, g = gate(), wish = (key.f ? 1 : 0) - (key.b ? 1 : 0), oldy = K.y;
+    L.S.forEach(function (q) { if (q.mv) { var ox = q.x0, wd = q.x1 - q.x0; q.ph += dt * 0.75; q.x0 = q.mv[0] + (q.mv[1] - q.mv[0]) * (0.5 - 0.5 * Math.cos(q.ph)); q.x1 = q.x0 + wd; if (K.on === q) K.x += q.x0 - ox; } });
+    if (K.climb) { K.climb += dt; K.y = Math.min(4.6, (K.climb - 0.1) * 3) + L.S[L.S.length - 1].y; K.run = 1; if (K.climb > 1.7) { K.climb = 0; hold = true; endStage(); } return; }
+    K.vx += (wish * 5.2 - K.vx) * Math.min(1, dt * (K.on ? 12 : 7)); if (K.bump > 0) { K.bump -= dt; K.vx = -4; } if (Math.abs(K.vx) < 0.05) K.vx = 0; if (wish) K.face = wish; K.run = Math.min(1, Math.abs(K.vx) / 5);
+    K.coy = K.on ? 0.12 : K.coy - dt; K.buf -= dt; if (K.buf > 0 && K.coy > 0) { doJump(10.6); snd("pop"); }
+    if (!K.on) K.vy -= 26 * dt; K.vy = Math.max(-16, K.vy); K.y += K.vy * dt; K.x += K.vx * dt; K.x = Math.max(-3, Math.min(L.end - 1, K.x));
+    for (i = 0; i < L.S.length; i++) { s = L.S[i]; if (s.thin) continue; if (K.y < s.y - 0.25 && K.x + 0.32 > s.x0 && K.x - 0.32 < s.x1) { if (K.x < (s.x0 + s.x1) / 2) K.x = Math.min(K.x, s.x0 - 0.32); else K.x = Math.max(K.x, s.x1 + 0.32); K.vx = 0; } }
+    if (g && !g.open && K.x > g.door - 0.55) { K.x = g.door - 0.55; K.vx = 0; }
+    if (K.on && (K.x + 0.22 < K.on.x0 || K.x - 0.22 > K.on.x1)) { K.on = null; K.vy = 0; }
+    if (!K.on && K.vy <= 0) for (i = 0; i < L.S.length; i++) { s = L.S[i]; if (oldy >= s.y - 0.26 && K.y <= s.y && K.x + 0.22 > s.x0 && K.x - 0.22 < s.x1) { K.y = s.y; K.vy = 0; K.on = s; K.hit = 0; break; } }
+    if (K.on && !K.on.thin) { K.safe = K.on; K.sx = Math.max(K.on.x0 + 0.8, Math.min(K.on.x1 - 0.8, K.x)); }
+    if (K.y < -3.5) { K.x = K.sx === undefined ? 1 : K.sx; K.y = K.safe.y + 0.01; K.vx = K.vy = 0; K.on = K.safe; snd("soft"); cgBurst(parts, sx(K.x), sy(K.y + 0.6), ["#fff", "#cfe8ff"], 14, 90); gmSayNow("לא נורא. מנסים שוב לקפוץ.", "happy"); }
+    L.hay.forEach(function (h) { h.sq = Math.max(0, h.sq - dt * 3); if (K.vy <= 0 && Math.abs(K.x - h.x) < 0.75 && K.y <= h.y + 0.75 && K.y > h.y + 0.2) { K.y = h.y + 0.75; doJump(14); h.sq = 1; snd("pop"); } });
+    L.bush.forEach(function (b) { b.x += b.d * dt * (calm ? 0.8 : 1.4); b.r += b.d * dt * 2; if (b.x < b.a) b.d = 1; if (b.x > b.b) b.d = -1; if (K.bump <= 0 && Math.abs(K.x - b.x) < 0.6 && K.y < b.y + 0.6 && K.y > b.y - 0.3) { K.bump = 0.28; K.vy = 4.5; K.on = null; snd("soft"); gmSayNow("קופצים מעל השיח המתגלגל.", "think"); } });
+    L.stars.forEach(function (q) { if (!q.got && Math.abs(q.x - K.x) < 0.6 && Math.abs(q.y - (K.y + 0.6)) < 0.75) { q.got = 1; ex.stars++; snd("tick"); cgBurst(parts, sx(q.x), sy(q.y), ["#ffd23f", "#fff3bf"], 7, 80); var e = document.querySelectorAll("#gjbar .gjst")[1]; if (e) e.textContent = "⭐ " + ex.stars; } });
+    if (g) {
+      if (!g.seen && K.x > g.x0 - 1.2) { g.seen = 1; bar(); var it = item(); if (it.pass && ex.read !== it.pass.id) { ex.read = it.pass.id; read(it); } }
+      if (g.seen && !g.open && !K.hit && K.vy > 0) for (i = 0; i < item().opts.length; i++) if (Math.abs(K.x - g.lan[i]) < 1.15 && K.y + 1.25 > g.y + 2.2) { K.hit = 1; K.vy = -1; lantern(i); break; }
+      if (g.open && K.x > g.door + 1.5) adv(ex.gi);
+    } else if (K.on && Math.abs(K.x - L.lad) < 0.5) { K.x = L.lad; K.vx = 0; K.climb = 0.01; snd("good"); }
+  }
+  function hill(col, sp, amp, y0, seed) { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (var i = 0; i <= 24; i++) { var X = i / 24 * W, u = (W - X) / U + cam * sp; c.lineTo(X, y0 - amp * (w === 2 ? Math.abs(((u * 0.32 + seed) % 2 + 2) % 2 - 1) * 1.7 : Math.sin(u * 0.55 + seed) * 0.6 + Math.sin(u * 0.23 + seed * 2) * 0.6)); } c.lineTo(W, H); c.closePath(); c.fill(); }
+  function deco(d) {
+    var X = sx(d.x), Y = sy(d.y), s = U * d.s; if (X < -s * 2 || X > W + s * 2) return; c.save(); c.translate(X, Y); c.scale(s, s);
+    if (w === 0) { if (d.t === 0) { c.fillStyle = "#c98f5a"; [-0.5, 0, 0.5].forEach(function (a) { c.fillRect(a - 0.05, -0.55, 0.1, 0.55); }); c.fillRect(-0.7, -0.45, 1.4, 0.09); c.fillRect(-0.7, -0.22, 1.4, 0.09); } else { c.strokeStyle = "#3f8f4a"; c.lineWidth = 0.05; [-0.2, 0.05, 0.28].forEach(function (a, i) { c.beginPath(); c.moveTo(a, 0); c.lineTo(a, -0.35 - i * 0.06); c.stroke(); c.fillStyle = ["#ff7a8a", "#fff", "#ffd23f"][(i + d.t) % 3]; c.beginPath(); c.arc(a, -0.4 - i * 0.06, 0.09, 0, 7); c.fill(); }); } }
+    else if (w === 1) { c.fillStyle = "#6b4a2b"; c.fillRect(-0.09, -0.6, 0.18, 0.6); c.fillStyle = d.t ? "#2f7d46" : "#3b9157"; [[0.75, -0.45], [0.6, -1], [0.42, -1.5]].forEach(function (a) { c.beginPath(); c.moveTo(-a[0], a[1]); c.lineTo(0, a[1] - 0.85); c.lineTo(a[0], a[1]); c.closePath(); c.fill(); }); }
+    else if (w === 2) { c.fillStyle = "#aab2c8"; c.beginPath(); c.moveTo(-0.6, 0); c.lineTo(-0.35, -0.5); c.lineTo(0.1, -0.62); c.lineTo(0.55, 0); c.closePath(); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.moveTo(-0.42, -0.36); c.lineTo(-0.35, -0.5); c.lineTo(0.1, -0.62); c.lineTo(0.27, -0.4); c.quadraticCurveTo(0, -0.28, -0.42, -0.36); c.fill(); }
+    else if (w === 3) { if (d.t) { c.strokeStyle = "#a97a45"; c.lineWidth = 0.13; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0.18, -0.8, 0, -1.5); c.stroke(); c.strokeStyle = "#3f9e5a"; c.lineWidth = 0.12; [[-0.8, -1.3], [0.8, -1.3], [-0.6, -1.85], [0.6, -1.85]].forEach(function (a) { c.beginPath(); c.moveTo(0, -1.5); c.quadraticCurveTo(a[0] * 0.6, a[1] - 0.35, a[0], a[1]); c.stroke(); }); } else { c.fillStyle = "#ff9d7a"; c.beginPath(); c.arc(0, -0.02, 0.2, Math.PI, 0); c.fill(); } }
+    else { c.fillStyle = "rgba(255,255,255,.75)"; [[-0.4, -0.12, 0.25], [0, -0.22, 0.33], [0.4, -0.1, 0.24]].forEach(function (a) { c.beginPath(); c.arc(a[0], a[1], a[2], 0, 7); c.fill(); }); }
+    c.restore();
+  }
+  function star(X, Y, r, f) { c.fillStyle = "#ffd23f"; c.strokeStyle = "#c98a00"; c.lineWidth = 1.5; c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.48 : r; c.lineTo(X + Math.cos(a) * q * f, Y + Math.sin(a) * q); } c.closePath(); c.fill(); c.stroke(); }
+  function draw() {
+    var i, bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, T.a); bg.addColorStop(1, T.b); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.fillStyle = "rgba(255,255,255,.75)"; for (i = 0; i < 4; i++) { var cx = W - (((i * 5.3 - cam * 0.12 + t * 0.06) % (VW + 6)) + VW + 6) % (VW + 6) * U + 2 * U, cy = H * (0.1 + (i % 3) * 0.09); [[-0.6, 0, 0.32], [0, -0.14, 0.44], [0.6, 0, 0.3]].forEach(function (a) { c.beginPath(); c.arc(cx + a[0] * U, cy + a[1] * U, a[2] * U, 0, 7); c.fill(); }); }
+    hill(T.h1, 0.25, U * 0.9, H * 0.56, 1); hill(T.h2, 0.5, U * 0.6, H * 0.72, 3);
+    L.deco.forEach(deco);
+    L.S.forEach(function (s) {
+      var a = sx(s.x1), b = sx(s.x0), y = sy(s.y); if (b < -4 || a > W + 4) return;
+      if (s.thin) { c.fillStyle = w === 4 ? "#fff" : (w === 2 ? "#8f97b0" : "#b07a45"); rr(c, a, y, b - a, U * 0.34, U * 0.14); c.fill(); c.fillStyle = w === 4 ? "#dfe3fa" : (s.mv ? "#ffcf5a" : T.g); rr(c, a, y, b - a, U * 0.13, U * 0.06); c.fill(); if (s.mv) { c.strokeStyle = "rgba(60,50,80,.35)"; c.lineWidth = 2; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(sx(s.mv[0]) , y + U * 0.5); c.lineTo(sx(s.mv[1] + s.x1 - s.x0), y + U * 0.5); c.stroke(); c.setLineDash([]); } return; }
+      c.fillStyle = T.d; c.fillRect(a, y, b - a, H - y); c.fillStyle = T.d2; for (var k = Math.ceil(s.x0); k < s.x1; k += 1.3) { var X = sx(k); if (X > -20 && X < W + 20) { c.beginPath(); c.ellipse(X, y + U * (0.7 + (k * 7 % 3) * 0.24), U * 0.16, U * 0.08, 0, 0, 7); c.fill(); } }
+      c.fillStyle = T.g; rr(c, a - 2, y - 1, b - a + 4, U * 0.26, U * 0.1); c.fill();
+    });
+    L.hay.forEach(function (h) { var X = sx(h.x), Y = sy(h.y), q = 1 - Math.sin(h.sq * Math.PI) * 0.35; c.fillStyle = "#e6b94a"; rr(c, X - U * 0.65, Y - U * 0.75 * q, U * 1.3, U * 0.75 * q, U * 0.14); c.fill(); c.strokeStyle = "#a8761d"; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(X - U * 0.28, Y - U * 0.75 * q); c.lineTo(X - U * 0.28, Y); c.moveTo(X + U * 0.28, Y - U * 0.75 * q); c.lineTo(X + U * 0.28, Y); c.stroke(); });
+    L.stars.forEach(function (q) { if (!q.got) { var X = sx(q.x); if (X > -20 && X < W + 20) star(X, sy(q.y) + Math.sin(t * 3 + q.x) * 2, U * 0.24, 0.55 + 0.45 * Math.abs(Math.cos(t * 2 + q.x))); } });
+    var X0 = sx(L.lad), Y0 = sy(L.S[L.S.length - 1].y); c.strokeStyle = "#d9a02b"; c.lineCap = "round"; c.lineWidth = U * 0.14; c.beginPath(); c.moveTo(X0 - U * 0.42, Y0); c.lineTo(X0 - U * 0.42, -10); c.moveTo(X0 + U * 0.42, Y0); c.lineTo(X0 + U * 0.42, -10); c.stroke(); c.lineWidth = U * 0.11; for (i = 0.4; i < 9; i += 0.62) { c.beginPath(); c.moveTo(X0 - U * 0.42, Y0 - i * U); c.lineTo(X0 + U * 0.42, Y0 - i * U); c.stroke(); }
+    L.gates.forEach(function (g, gi) {
+      var D = sx(g.door), Y = sy(g.y), it = GM.items[ex.st * 3 + gi]; if (D > W + U * 14 || D < -U * 3) return;
+      if (g.open) g.open = Math.min(1, g.open + 0.03);
+      c.fillStyle = "#7a5a3a"; c.fillRect(D - U * 0.16, Y - U * 3.6, U * 0.32, U * 3.6); c.fillStyle = "#5d4329"; rr(c, D - U * 0.4, Y - U * 3.8, U * 0.8, U * 0.32, 5); c.fill();
+      if (g.open < 1) { c.save(); c.globalAlpha = 1 - g.open; c.strokeStyle = "#ffcf5a"; c.lineWidth = 4; for (i = 0; i < 5; i++) { c.beginPath(); c.moveTo(D + U * (0.2 + i * 0.09), Y - g.open * U * 3); c.lineTo(D + U * (0.2 + i * 0.09), Y - U * 3.3 - g.open * U); c.stroke(); } c.restore(); }
+      if (!it) return; var lg = longO(it);
+      it.opts.forEach(function (o, k) {
+        var X = sx(g.lan[k]), bob = Math.sin(t * 1.8 + k * 1.7) * 3, y = sy(g.y + 2.75) + bob, tr = g.tried.indexOf(k) >= 0, ok = g.open && k === it.a, gl = !g.open && g.tried.length > 1 && k === it.a, tw;
+        var fs = Math.round(U * (lg ? 0.66 : (o.length <= 2 ? 0.7 : 0.46))); c.font = fs + "px " + CGF; tw = lg ? 0 : c.measureText(o).width; if (tw > U * 2.7) { fs = Math.max(12, Math.floor(fs * U * 2.7 / tw)); c.font = fs + "px " + CGF; tw = c.measureText(o).width; }
+        var bw = Math.max(U * 1.15, tw + U * 0.44), bh = U * 1.02;
+        c.strokeStyle = "rgba(60,45,30,.55)"; c.lineWidth = 2; c.beginPath(); c.moveTo(X, y - bh / 2); c.lineTo(X, y - bh / 2 - U * 0.5); c.stroke(); c.fillStyle = "#6b4423"; rr(c, X - U * 0.3, y - bh / 2 - U * 0.14, U * 0.6, U * 0.18, 4); c.fill();
+        if (!tr && g.seen) { c.save(); c.shadowColor = ok ? "#5cff9a" : (gl ? "#fff27a" : "#ffd98a"); c.shadowBlur = ok || gl ? 26 : 10; }
+        c.fillStyle = tr ? "#c9cdd6" : (ok ? "#b9f5cd" : (gl ? "#fff27a" : "#fff6d6")); rr(c, X - bw / 2, y - bh / 2, bw, bh, U * 0.26); c.fill(); if (!tr && g.seen) c.restore(); c.strokeStyle = ok ? "#1e8a4a" : (tr ? "#8c93a1" : "#c98a2b"); c.lineWidth = 3; rr(c, X - bw / 2, y - bh / 2, bw, bh, U * 0.26); c.stroke();
+        cgText(c, lg ? String(k + 1) : o, X, y + 1, fs, tr ? "#7b8190" : "#2b2250");
+      });
+    });
+    L.bush.forEach(function (b) { var X = sx(b.x), Y = sy(b.y) - U * 0.38; c.save(); c.translate(X, Y); c.rotate(-b.r); c.strokeStyle = "#8a6a3a"; c.lineWidth = 3; for (i = 0; i < 6; i++) { c.beginPath(); c.ellipse(0, 0, U * 0.38, U * (0.12 + (i % 3) * 0.11), i * 0.6, 0, 7); c.stroke(); } c.restore(); });
+    c.fillStyle = "rgba(30,25,60,.16)"; if (K.on) { c.beginPath(); c.ellipse(sx(K.x), sy(K.y) + 2, U * 0.42, U * 0.08, 0, 0, 7); c.fill(); }
+    c.save(); c.translate(sx(K.x), sy(K.y) + 1); gjGoat(c, U, t, { run: K.run, air: !K.on && !K.climb, vy: K.vy, face: K.face }); c.restore();
+    if (w === 3) { c.fillStyle = "rgba(63,151,189,.55)"; c.beginPath(); c.moveTo(0, H); for (i = 0; i <= 30; i++) c.lineTo(i / 30 * W, H - U * 0.34 + Math.sin(i * 0.9 + t * 2) * 3); c.lineTo(W, H); c.fill(); }
+  }
+  function hb(id, f) { var b = $(id); if (!b) return; b.addEventListener("pointerdown", function (e) { e.preventDefault(); f(1); }); ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { b.addEventListener(n, function () { f(0); }); }); b.addEventListener("contextmenu", function (e) { e.preventDefault(); }); }
+  hb("gjfwd", function (v) { key.f = v && !hold; }); hb("gjback", function (v) { key.b = v && !hold; }); hb("gjup", function (v) { if (v) jump(); });
+  $("gjup").addEventListener("keydown", function (e) { if (e.key === "Enter") jump(); });
+  cgKeys(function (e) { if (hold || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return; if (e.key === "ArrowLeft") { key.f = 1; e.preventDefault(); } else if (e.key === "ArrowRight") { key.b = 1; e.preventDefault(); } else if (e.key === "ArrowUp" || e.key === " ") { e.preventDefault(); if (!e.repeat) jump(); } });
+  if (GM.ku) document.removeEventListener("keyup", GM.ku); GM.ku = window.GJKU = function (e) { if (GM.id !== "gjump" || V.view !== "gplay") { document.removeEventListener("keyup", window.GJKU); return; } if (e.key === "ArrowLeft") key.f = 0; if (e.key === "ArrowRight") key.b = 0; }; document.addEventListener("keyup", GM.ku);
+  G.cv.addEventListener("pointerdown", function () { jump(); });
+  load(ex.st); [90, 520].forEach(function (ms) { setTimeout(function () { if (ex.J && ex.J.K === K && V.view === "gplay" && GM.id === "gjump") fit(); }, ms); });
+  if (ex.sv) { var sv = ex.sv; ex.sv = null; ov('<span class="eyebrow">' + GLV.gjump[w] + '</span><h2>ממשיכים מן השלב ששמרנו?</h2>' + gjMap(w, sv.st) + '<div class="nav-row"><button class="btn primary lg" id="gjcont">ממשיכים משלב ' + (sv.st + 1) + '</button><button class="btn" id="gjnew">מתחילים מחדש</button></div>', function () { $("gjcont").addEventListener("click", function () { ex.st = sv.st; GM.sc = sv.sc; GM.i = sv.st * 3; ex.stars = sv.stars || 0; gmHudUpdate(); intro(); }); $("gjnew").addEventListener("click", function () { intro(); }); }); }
+  else intro();
+  cgLoop("gjump", function (dt) {
+    t += dt; if (!hold) { var n = Math.max(1, Math.ceil(dt / 0.017)), i; for (i = 0; i < n && !hold; i++) step(dt / n); }
+    var g = gate(), tx = g && g.seen && !g.open ? g.x0 + 5.4 - VW / 2 : K.x - VW * 0.34; cam += (Math.max(-3, tx) - cam) * Math.min(1, dt * 4.5);
+    draw(); cgParts(c, parts, dt, 160);
+  });
+}
+/* ===== GJ-END ===== */
+
 start();
 </script>
 
