@@ -223,9 +223,9 @@ function sbSettingsHTML() {
     '<div class="row"><span>זמן לכל מסר</span>' + [5, 8, 12].map(function (x) { return '<button type="button" class="chip" data-stint="' + x + '" aria-pressed="' + (SBSET.msgInt === x) + '">' + x + ' שניות</button>'; }).join("") + '</div></section>' +
     '<section class="card"><h2 style="margin-top:0">ברירות מחדל ללומדים חדשים</h2><p class="small">חל על לומדים שנוצרים מעכשיו. כל לומד יכול לשנות לעצמו בהתאמות.</p>' +
     '<div class="row"><span>מצב רגוע</span>' + tg("calm", "1", d.calm || "1", "פועל") + tg("calm", "0", d.calm || "1", "כבוי") + '</div>' +
-    '<div class="row"><span>קצב במשחקים</span>' + tg("tp", "1", d.tp || "1", "רגיל") + tg("tp", "0", d.tp || "1", "בלי לחץ זמן") + '</div>' +
+    '<div class="row"><span>קצב במשחקים</span>' + tg("tp", "0", d.m27 && d.tp || "0", "בלי לחץ זמן") + tg("tp", "1", d.m27 && d.tp || "0", "עם זמן") + '</div>' +
     '<div class="row"><span>צלילים</span>' + tg("snd", "1", d.snd || "1", "פועלים") + tg("snd", "0", d.snd || "1", "כבויים") + '</div>' +
-    '<div class="row"><span>ניקוד</span>' + tg("nk", "0", d.nk || "0", "בלי ניקוד") + tg("nk", "1", d.nk || "0", "עם ניקוד") + '</div></section>' +
+    '<div class="row"><span>ניקוד</span>' + tg("nk", "a", d.m27 && d.nk || "a", "לפי הרמה") + tg("nk", "1", d.m27 && d.nk || "a", "עם ניקוד") + tg("nk", "0", d.m27 && d.nk || "a", "בלי ניקוד") + '</div></section>' +
     '<div class="nav-row adm-save"><button class="btn primary lg" id="stsave">' + IC.save + 'שמירת ההגדרות</button><span class="small" id="stmsg" role="status"></span></div>';
 }
 function sbSettingsBind(A) {
@@ -241,7 +241,7 @@ function sbSettingsBind(A) {
   mlist();
   $("stmadd").addEventListener("click", function () { if (SBSET.msgs.length >= 12) return; SBSET.msgs.push({ t: "", on: true }); mlist(); var ts = document.querySelectorAll("[data-stm]"); if (ts.length) ts[ts.length - 1].focus(); });
   each("[data-stint]", function (b) { b.addEventListener("click", function () { SBSET.msgInt = +b.getAttribute("data-stint"); each("[data-stint]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
-  each("[data-stk]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-stk"); SBSET.defs[k] = b.getAttribute("data-stv"); each('[data-stk="' + k + '"]', function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
+  each("[data-stk]", function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-stk"); if (!SBSET.defs.m27) { SBSET.defs.m27 = 1; delete SBSET.defs.nk; delete SBSET.defs.tp; } SBSET.defs[k] = b.getAttribute("data-stv"); each('[data-stk="' + k + '"]', function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
   $("stsave").addEventListener("click", function () {
     var val = { msgs: SBSET.msgs.map(function (m) { return { t: String(m.t || "").trim().slice(0, 220), on: m.on !== false }; }).filter(function (m) { return m.t; }), msgInt: SBSET.msgInt, defs: SBSET.defs };
     $("stmsg").textContent = "שומר…";
