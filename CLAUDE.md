@@ -3,7 +3,7 @@
 A Hebrew (RTL) app for reading and writing practice for learners with difficulties. One codebase, two outputs:
 
 - **The site** (GitHub Pages, this repository root, `index.html`) – runs on Supabase.
-- **The Claude version** – a claude.ai artifact, slug `c35c321f-bca3-46b6-9e3a-4a2d8c585ef7`, published from `src/new.html` (plus `three.min.js`).
+- **The Claude version** – a claude.ai artifact, slug `c35c321f-bca3-46b6-9e3a-4a2d8c585ef7`, published from `src/new.html` (plus `three.min.js` and `art/*.webp`).
 
 Talk to the user in Hebrew. Keep answers short.
 
@@ -18,6 +18,8 @@ Talk to the user in Hebrew. Keep answers short.
 - Supabase project id: `uxqbgveeenxwybontxpv`.
 
 - **Look ("LUX")**: white, deep navy `#1B2A63`, mist `#EEF2FB`, a touch of gold; Fredoka headings, Assistant text (reading passages keep their own reading fonts); 3D object pictures. Edit `src/lux.css` and run `python3 lux_apply.py` (pictures in `src/lux/`), never the generated block `LUXCSS` in `new.html`. It must stay the last CSS block. `src/look.js` takes pictures of every screen (`node look.js b`, `PLAY=1` starts games, `CT=only` lists low-contrast text, `DARK=1`). Menu emoji are drawn as line icons by `lxNav()`.
+
+- **Game pictures (toy style)**: every game has a 3D toy picture. Files `art/*.webp` (repository root; also published next to the artifact), loaded by name: `c_<game id>` = card, others = sprites and backgrounds inside the games. Helpers in `new.html`: `artGet artImg toyPut toyBox toyBg toySky toyLand toyMate`; each falls back to the old drawing until its picture is loaded. A new game needs `art/c_<id>.webp` (640x300). Blender sources: `src/art3d/` (`props.py` models, `c2.py` cards, `spr.py` sprites, `conv.py` to webp; paths inside point to `/home/claude/studio`). For local tests link `src/art -> ../art` and `src/supabase/art -> ../../art`, and remove the links before a commit.
 
 ### Conventions inside new.html
 
