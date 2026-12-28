@@ -217,3 +217,18 @@ section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .stpromo.cfable,
 .wsrec { background: var(--surface) !important; color: var(--ink) !important; } .wsrec .small { color: var(--muted) !important; }
 .gstage .gintro, .gintro { gap: 12px; }
 .lmtab tr.lmcur td { background: var(--good-soft); } .apnums span { background: var(--lx) !important; color: var(--ink) !important; border-radius: 16px; }
+
+/* 3D game pictures */
+.gart { position: relative; } .gart3 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .gart3.gone { display: none; } .gart .gbadge { z-index: 1; }
+.gintroart { position: relative; }
+.pzani .an3 { position: static; object-fit: contain; }
+.pzcust { background: var(--surface) !important; border-radius: 28px; box-shadow: none; color: var(--ink); } .pzani { width: 118px; height: 118px; } .pzbub { border: 0; background: var(--lx); color: var(--ink); } .pzwho, .pzord { color: inherit; } .pzwho { color: var(--muted); }
+.pzwork { box-shadow: none; border-radius: 28px; padding: 22px; } .pzpie { background: none; max-width: 400px; }
+.pzmenu { background: var(--lx); color: var(--ink); border: 0; border-radius: 24px; padding: 16px; } .pzmh { color: var(--ink); font-weight: 500; } .pzgh { color: var(--muted); }
+.pztop { box-shadow: none; border: 2px solid transparent; border-radius: 18px; background: var(--surface); color: var(--ink); min-height: 56px; } .pztop:hover { border-color: var(--line); } .pztop[aria-pressed="true"] { background: var(--gold-soft); border-color: #E5AE45; } .pzico { width: 42px; height: 42px; background: none; }
+.pzov3 { position: relative; } .pzov3 .gart3 { position: static; height: auto; object-fit: contain; }
+.st-race #rbox canvas, .st-fish .cgcv { border-radius: 24px !important; }
+@media (max-width: 640px) { .pzani { width: 84px; height: 84px; } .pzwork { padding: 14px; } .pzico { width: 34px; height: 34px; } }
+.pzglow3 { position: absolute; left: 36%; top: 40%; width: 28%; height: 30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 190, 90, .75), rgba(255, 140, 50, 0) 70%); animation: glow .7s ease-in-out infinite alternate; pointer-events: none; }
+:root[data-calm="1"] .pzglow3 { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pzglow3 { animation: none; } }
