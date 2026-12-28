@@ -2991,6 +2991,9 @@ input, select, textarea { border-radius: 16px; }
 :focus-visible { outline: 3px solid #E8833A !important; outline-offset: 2px; }
 /* totals strip: always one calm row */
 .istats { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: clamp(6px, 1.4vw, 14px) !important; }
+.istats .istat:last-child, .istats .istat:last-child:nth-child(odd) { grid-column: auto !important; }
+@media (max-width: 480px) { .istats { gap: 5px !important; } .istats .istat { padding-inline: 2px !important; } .istats .istat span { overflow-wrap: normal; } }
+@media (max-width: 350px) { .istats .istat span { font-size: .66rem; } }
 .istat { background: #CFE3FF !important; color: #1B2840 !important; box-shadow: 0 4px 0 #A9C9F2 !important; border-radius: clamp(16px, 2.4vw, 28px) !important; padding: clamp(10px, 1.6vw, 18px) clamp(4px, 1vw, 12px) !important; min-width: 0; }
 .istat:nth-child(2) { background: #FFE3C7 !important; box-shadow: 0 4px 0 #F2C08F !important; }
 .istat:nth-child(3) { background: #D9F0E4 !important; box-shadow: 0 4px 0 #ADD9C1 !important; }
