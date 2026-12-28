@@ -1926,7 +1926,7 @@ tr.attout td { color: var(--ink2); }
 .flhero h1 { color: #fff; margin: 4px 0; }
 .flhero p { color: #f6e9ee; line-height: 1.7; }
 .flhero .eyebrow { color: #ffc2d1; }
-.flh-art svg { width: 100%; height: auto; border-radius: 16px; display: block; }
+.flh-art { position: relative; aspect-ratio: 640 / 300; border-radius: 16px; overflow: hidden; } .flh-art svg { width: 100%; height: auto; border-radius: 16px; display: block; }
 .flgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: 16px; }
 .flcard { display: grid; text-align: start; padding: 0; border: 3px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 6px 0 var(--line); transition: transform .12s; }
 .flcard:hover { transform: translateY(-3px); border-color: #c2365a; }
@@ -1953,6 +1953,15 @@ tr.attout td { color: var(--ink2); }
 .fl-scene svg { display: block; width: 100%; height: auto; }
 .fl-sub { position: absolute; inset-inline: 6%; bottom: 6%; background: rgba(0, 0, 0, .72); color: #fff; font-weight: 700; font-size: clamp(1rem, 3.4vw, 1.35rem); line-height: 1.5; text-align: center; padding: 6px 12px; border-radius: 10px; animation: flsub .5s ease-out both; }
 .fl-sub.empty { opacity: .5; }
+/* FILM3-BEGIN: the films in 3D toy style (film3d.js) */
+.f3-stage { position: relative; aspect-ratio: 400 / 260; background: #9fd4f5; overflow: hidden; }
+.f3-stage canvas, .fl-scene img, .fl-thumb img, .flc-img img { display: block; width: 100%; height: 100%; aspect-ratio: 400 / 260; object-fit: cover; }
+.f3-box { position: absolute; inset: 0; } .f3-bub { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.f3-b { position: absolute; width: max-content; max-width: 72%; background: #fff; color: #16214F; border-radius: 20px; padding: 6px 16px; font: 600 clamp(1rem, 3.6vw, 1.6rem)/1.35 Fredoka, Rubik, Assistant, Arial, sans-serif; text-align: center; box-shadow: 0 8px 20px -8px rgba(10, 20, 60, .5); }
+.f3-b i { position: absolute; bottom: -10px; width: 20px; height: 13px; margin-left: -10px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.f3-stage + .fl-sub { z-index: 2; bottom: 3%; }
+@media (max-width: 560px) { .f3-stage + .fl-sub { position: static; border-radius: 0; background: #14171f; padding: 8px 10px; } }
+/* FILM3-END */
 @keyframes flsub { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .fl-cap { text-align: center; margin: 4px 0 0; color: var(--ink2); font-weight: 700; }
 .fl-ctl { justify-content: center; }
@@ -17328,7 +17337,7 @@ function admMsg() {
 GAMES.film = { dom: "wx", n: "במאי הסרט", d: "צופים בסרט מצויר, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום.", col: "#c2365a", lv: 1, hello: "במשחק הזה צופים בסרט ומוסיפים לו כתוביות לפי סדר הסיפור.", how: "" };
 GLV.film = ["התחלה, אמצע וסוף", "ארבע סצנות", "חמש סצנות", "מבנה הסיפור", "הבמאי כותב"];
 GLVD.film = ["סרט של 3 סצנות. מסדרים 3 משפטים לפי הסדר.", "סרט של 4 סצנות, ויש משפט אחד מיותר.", "סרט של 5 סצנות, ויש משפט אחד מיותר.", "מסדרים את המשפטים, ומסמנים לכל סצנה את התפקיד שלה בסיפור.", "כותבים בעצמכם את המשפט של הפתרון, ומסמנים את מבנה הסיפור."];
-GSCHED.film = [["צופים בסרט עד הסוף. בכל סצנה יש כמה תמונות שמתחלפות.", "בוחרים משפט, ואז לוחצים על הסצנה שהוא מתאר.", "לוחצים על ׳בדיקה׳.", "בסוף רואים את הסרט עם הכתוביות שלכם."], "3–5 סצנות", "5–7 דקות", 0];
+GSCHED.film = [["צופים בסרט עד הסוף, סצנה אחרי סצנה.", "בוחרים משפט, ואז לוחצים על הסצנה שהוא מתאר.", "לוחצים על ׳בדיקה׳.", "בסוף רואים את הסרט עם הכתוביות שלכם."], "3–5 סצנות", "5–7 דקות", 0];
 var FLROLE = ["פתיחה", "בעיה", "פעולה", "פתרון", "סיום"];
 var FLROLED = { "פתיחה": "מי, איפה ומתי", "בעיה": "מה השתבש", "פעולה": "מה עשו", "פתרון": "איך נפתר", "סיום": "איך זה נגמר" };
 var FILMS = (function () {
@@ -17485,7 +17494,26 @@ var FILMS = (function () {
     ], dis: ["משה הלך לקנות נעליים.", "בחורף ירד שלג בהר."] }
   ];
 })();
-FILMS.forEach(function (F) { F.s.forEach(function (sc) { sc.v = sc.f[sc.f.length - 1]; }); });
+FILMS.forEach(function (F, fi) { F.s.forEach(function (sc, si) { sc.v = sc.f[sc.f.length - 1]; sc.fi = fi; sc.si = si; }); });
+/* FILM3-BEGIN: the films in 3D toy style. The moving scenes come from film3d.js (sources: src/film3d), pictures of them from art/fm<film><scene><shot>.webp.
+   Without WebGL the pictures change one after the other, and without a picture the old drawing is shown. */
+var F3 = { p: null, off: false };
+function f3On() { return !F3.off && r3GL(); }
+function f3Load() {
+  if (window.Film3D) return Promise.resolve(window.Film3D);
+  if (F3.p) return F3.p;
+  F3.p = r3Load().then(function () { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "film3d.js"; s.onload = function () { if (window.Film3D) res(window.Film3D); else rej(new Error("film3d")); }; s.onerror = function () { rej(new Error("film3d")); }; document.head.appendChild(s); }); });
+  F3.p.catch(function () { F3.p = null; });
+  return F3.p;
+}
+function flPic(sc, k) { return '<img src="' + ART.p + 'fm' + sc.fi + sc.si + k + '.webp" alt="" draggable="false" onerror="flOld(this,' + sc.fi + ',' + sc.si + ',' + k + ')">'; }
+function flOld(im, f, s, k) { var d = document.createElement("div"); d.innerHTML = SCN.h.wrap(FILMS[f].s[s].f[k]); if (im.parentNode) im.parentNode.replaceChild(d.firstChild, im); }
+function f3Stage(sc, sub) { return '<div class="fl-scene big"><div class="f3-stage">' + flPic(sc, 0) + '<div class="f3-box" id="f3box"></div></div>' + (sub !== undefined ? '<div class="fl-sub">' + esc(sub) + '</div>' : '') + '</div>'; }
+function f3Play(sc, o) {
+  var box = $("f3box"), fail = function () { F3.off = true; if (GM.id === "film" && document.contains(box)) gmFilm(); };
+  f3Load().then(function (M) { if (!box || !document.contains(box)) return; o.film = sc.fi; o.scene = sc.si; o.lost = fail; try { M.mount(box, o); } catch (x) { M.stop(); fail(); } }, fail);
+}
+/* FILM3-END */
 var FLV = [{ f: 0, sc: [0, 2, 4], dis: 0, lab: false, own: -1 }, { f: 1, sc: [0, 1, 3, 4], dis: 1, lab: false, own: -1 }, { f: 2, sc: [0, 1, 2, 3, 4], dis: 1, lab: false, own: -1 }, { f: 3, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: -1 }, { f: 4, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: 3 }];
 var FLSHOT = 2300;
 function flInit() {
@@ -17495,15 +17523,33 @@ function flInit() {
   GM.ex.own = ""; GM.ex.sel = null; GM.ex.ph = "watch"; GM.ex.cur = 0; GM.ex.shot = 0; GM.ex.auto = true; GM.ex.chk = null; GM.ex.tries = 0; GM.ex.first = null;
   GM.items = scenes; GM.n = scenes.length;
 }
-function flSceneHTML(sc, sub, shot) { var fr = sc.f[Math.min(shot, sc.f.length - 1)]; return '<div class="fl-scene big">' + SCN.h.wrap(fr) + (sub !== undefined ? '<div class="fl-sub' + (sub ? "" : " empty") + '">' + (sub ? esc(sub) : "…") + '</div>' : '') + '</div>'; }
+function flSceneHTML(sc, sub, shot) { return '<div class="fl-scene big">' + flPic(sc, Math.min(shot, sc.f.length - 1)) + (sub !== undefined ? '<div class="fl-sub' + (sub ? "" : " empty") + '">' + (sub ? esc(sub) : "…") + '</div>' : '') + '</div>'; }
 function flShotDots(sc, shot) { return '<span class="fl-dots" aria-label="תמונה ' + (shot + 1) + ' מתוך ' + sc.f.length + '">' + sc.f.map(function (_, i) { return '<i class="' + (i === shot ? "on" : (i < shot ? "done" : "")) + '"></i>'; }).join("") + '</span>'; }
-function flThumb(sc, i) { var n = sc.f.length; return '<div class="fl-thumb fl-ss n' + n + '" aria-hidden="true">' + sc.f.map(function (fr, k) { return '<div class="fl-fr" style="animation-delay:' + (k * 1.4 - n * 1.4).toFixed(1) + 's">' + SCN.h.wrap(fr) + '</div>'; }).join("") + '<span class="fl-n">' + (i + 1) + '</span></div>'; }
+function flThumb(sc, i) { var n = sc.f.length; return '<div class="fl-thumb fl-ss n' + n + '" aria-hidden="true">' + sc.f.map(function (fr, k) { return '<div class="fl-fr" style="animation-delay:' + (k * 1.4 - n * 1.4).toFixed(1) + 's">' + flPic(sc, k) + '</div>'; }).join("") + '<span class="fl-n">' + (i + 1) + '</span></div>'; }
 function flFrame(inner, cap) { return '<div class="fl-frame"><div class="fl-holes" aria-hidden="true"></div><div class="fl-in">' + inner + '</div><div class="fl-holes" aria-hidden="true"></div></div>' + (cap ? '<p class="fl-cap">' + cap + '</p>' : ''); }
+function flWatch3() {
+  var e = GM.ex, S = e.scenes, sc = S[e.cur], end = e.cur === S.length - 1;
+  $("main").innerHTML = gmFrame('<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🎬</span><h2>' + esc(e.F.t) + '</h2></div>' + flFrame(f3Stage(sc), 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length) +
+    '<div class="nav-row fl-ctl"><button class="btn" id="flprev"' + (e.cur ? "" : " disabled") + '>‹ אחורה</button><button class="btn" id="flplay">' + (e.auto ? IC.pause + "עצירה" : IC.play + "הפעלה") + '</button><button class="btn" id="flnext"' + (end ? " disabled" : "") + '>קדימה ›</button></div>' +
+    '<div class="nav-row"><button class="btn primary lg" id="flbuild">' + IC.plus + 'להוסיף כתוביות לסרט</button></div><p class="small">צופים בכל הסצנות. אחר כך מוסיפים לכל סצנה את המשפט שמתאים לה.</p></div>', true); gmBind();
+  function to(i) { clearTimeout(GM.timer); e.cur = i; e.auto = true; e.done = false; e.rs = true; gmFilm(); }
+  $("flprev").addEventListener("click", function () { to(e.cur - 1); });
+  $("flnext").addEventListener("click", function () { to(e.cur + 1); });
+  $("flplay").addEventListener("click", function () { if (e.done || (window.Film3D && Film3D.at && Film3D.at.done)) { to(end ? 0 : e.cur + 1); return; } e.auto = !e.auto; gmFilm(); });
+  $("flbuild").addEventListener("click", function () { e.auto = false; e.done = false; e.rs = true; e.ph = "build"; gmFilm(); });
+  var rs = e.rs; e.rs = false;
+  f3Play(sc, { restart: rs, pause: !e.auto && !e.done, end: function () {
+    if (GM.id !== "film" || GM.ex !== e || e.ph !== "watch") return;
+    if (end) { e.done = true; e.auto = false; var b = $("flplay"); if (b) b.innerHTML = IC.play + "צפייה מההתחלה"; }
+    else GM.timer = setTimeout(function () { if (GM.id === "film" && GM.ex === e && e.ph === "watch" && e.auto) to(e.cur + 1); }, 500);
+  } });
+}
 function gmFilm() {
   var e = GM.ex, L = e.L, S = e.scenes, h = "";
   clearTimeout(GM.timer);
   if (e.ph === "watch") {
     var sc = S[e.cur];
+    if (f3On()) { flWatch3(); return; }
     h = '<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🎬</span><h2>' + esc(e.F.t) + '</h2></div>' + flFrame(flSceneHTML(sc, undefined, e.shot), 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length + ' ' + flShotDots(sc, e.shot)) +
       '<div class="nav-row fl-ctl"><button class="btn" id="flprev"' + (e.cur || e.shot ? "" : " disabled") + '>‹ אחורה</button><button class="btn" id="flplay">' + (e.auto ? IC.pause + "עצירה" : IC.play + "הפעלה") + '</button><button class="btn" id="flnext"' + (e.cur < S.length - 1 || e.shot < sc.f.length - 1 ? "" : " disabled") + '>קדימה ›</button></div>' +
       '<div class="nav-row"><button class="btn primary lg" id="flbuild">' + IC.plus + 'להוסיף כתוביות לסרט</button></div><p class="small">צופים בכל הסצנות. בכל סצנה מתחלפות כמה תמונות. אחר כך מוסיפים לכל סצנה את המשפט שמתאים לה.</p></div>';
@@ -17542,7 +17588,7 @@ function gmFilm() {
     }); });
     each("[data-flr]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-flr"); e.lab[i] = b.getAttribute("data-r"); if (e.chk) e.chk[i] = null; each('[data-flr="' + i + '"]', function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
     var ow = $("flown"); if (ow) ow.addEventListener("input", function () { e.own = ow.value; });
-    $("flwatch").addEventListener("click", function () { e.ph = "watch"; e.cur = 0; e.shot = 0; e.auto = true; gmFilm(); });
+    $("flwatch").addEventListener("click", function () { e.ph = "watch"; e.cur = 0; e.shot = 0; e.auto = true; e.done = false; e.rs = true; gmFilm(); });
     $("flchk").addEventListener("click", function () {
       var miss = S.some(function (_, i) { return i === L.own ? e.own.trim().split(/\s+/).filter(Boolean).length < 3 : e.slot[i] === null; }) || (L.lab && e.lab.some(function (x) { return !x; }));
       if (miss) { $("flmsg").textContent = L.own >= 0 && e.own.trim().split(/\s+/).filter(Boolean).length < 3 ? "כותבים משפט של 3 מילים לפחות בסצנה של הפתרון, וממלאים את כל הסצנות." : "קודם ממלאים את כל הסצנות" + (L.lab ? " ובוחרים תפקיד לכל סצנה." : "."); snd("bad"); return; }
@@ -17571,12 +17617,17 @@ function gmFilm() {
     return;
   }
   var scn = S[e.cur], last = e.shot >= scn.f.length - 1;
-  h = '<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🍿</span><h2>הקרנת בכורה: ' + esc(e.F.t) + '</h2></div><div class="fl-curtain' + (e.cur === 0 && e.shot === 0 ? " open" : "") + '">' + flFrame(flSceneHTML(scn, sub(e.cur), e.shot), (L.lab ? '<b>' + scn.r + '</b> · ' : '') + 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length + ' ' + flShotDots(scn, e.shot)) + '</div><div class="nav-row"><button class="btn" id="flskip">הסצנה הבאה ›</button></div></div>';
+  h = '<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🍿</span><h2>הקרנת בכורה: ' + esc(e.F.t) + '</h2></div><div class="fl-curtain' + (e.cur === 0 && e.shot === 0 ? " open" : "") + '">' + flFrame(f3On() ? f3Stage(scn, sub(e.cur)) : flSceneHTML(scn, sub(e.cur), e.shot), (L.lab ? '<b>' + scn.r + '</b> · ' : '') + 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length + (f3On() ? '' : ' ' + flShotDots(scn, e.shot))) + '</div><div class="nav-row"><button class="btn" id="flskip">הסצנה הבאה ›</button></div></div>';
   $("main").innerHTML = gmFrame(h, true); gmBind();
   var txt = sub(e.cur); if (e.shot === 0 && TTS.ok) gmRead(txt);
   var adv = function () { if (GM.id !== "film" || e.ph !== "show") return; if (e.shot < S[e.cur].f.length - 1) e.shot++; else { e.cur++; e.shot = 0; } gmFilm(); };
   $("flskip").addEventListener("click", function () { clearTimeout(GM.timer); try { window.speechSynthesis.cancel(); } catch (x) {} e.cur++; e.shot = 0; gmFilm(); });
   var minT = Math.max(4500, txt.split(/\s+/).length * 650), per = Math.max(FLSHOT, Math.ceil(minT / scn.f.length));
+  if (f3On()) {
+    var t0 = Date.now(), cu = e.cur;
+    f3Play(scn, { restart: true, cap: window.innerWidth > 560, end: function () { GM.timer = setTimeout(function () { if (GM.id === "film" && GM.ex === e && e.ph === "show" && e.cur === cu) { e.cur++; e.shot = 0; gmFilm(); } }, Math.max(600, minT - (Date.now() - t0))); } });
+    return;
+  }
   GM.timer = setTimeout(adv, last ? per + 800 : per);
 }
 
@@ -17588,7 +17639,7 @@ function renderFilms() {
   h += '<section class="card stpromo"><div><h2>🎥 סטודיו: יוצרים סרט משלכם</h2><p>בוחרים סיפור מהספרייה, ובונים סרט סצנה אחרי סצנה: דמויות, בעלי חיים, חפצים, מבנים, חנויות ורקעים. בסוף מקרינים, ואפשר גם להוריד וידאו.</p></div><button class="btn primary lg" id="gostudio">לסטודיו</button></section>';
   h += '<section class="flgrid">' + FILMS.map(function (F, i) {
     var open = glvOpen(p, "film", i), L = FLV[i];
-    return '<button class="flcard' + (open ? "" : " locked") + '" data-flm="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="flc-img" aria-hidden="true">' + SCN.h.wrap(F.s[0].v) + '<span class="flc-n">שלב ' + (i + 1) + '</span>' + (open ? "" : '<span class="flc-lock">🔒</span>') + '</span><span class="flc-b"><b>' + esc(F.t) + '</b><small>' + GLV.film[i] + ' · ' + L.sc.length + ' סצנות</small><span class="flc-st">' + gmStarHTML(st[i]) + '</span><span class="flc-go">' + (open ? (st[i] ? "צפייה שוב" : "לסרט") : "נפתח אחרי השלב הקודם") + '</span></span></button>';
+    return '<button class="flcard' + (open ? "" : " locked") + '" data-flm="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="flc-img" aria-hidden="true">' + flPic(F.s[[1, 1, 1, 2, 0][i]], 2) + '<span class="flc-n">שלב ' + (i + 1) + '</span>' + (open ? "" : '<span class="flc-lock">🔒</span>') + '</span><span class="flc-b"><b>' + esc(F.t) + '</b><small>' + GLV.film[i] + ' · ' + L.sc.length + ' סצנות</small><span class="flc-st">' + gmStarHTML(st[i]) + '</span><span class="flc-go">' + (open ? (st[i] ? "צפייה שוב" : "לסרט") : "נפתח אחרי השלב הקודם") + '</span></span></button>';
   }).join("") + '</section>';
   $("main").innerHTML = h;
   $("gostudio").addEventListener("click", function () { go("studio"); });

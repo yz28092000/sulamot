@@ -1,0 +1,6 @@
+# joins the parts into ../../film3d.js (loaded by the film game only)
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+s="/* הסרטים בתלת ממד. נבנה מ-src/film3d בעזרת build.py: לא עורכים כאן */\n(()=>{'use strict';\n"
+for f in ('bank','toys','props','engine','films','api'): s+=open(f+'.js',encoding='utf8').read()+"\n"
+open('../../film3d.js','w',encoding='utf8').write(s+"})();\n"); print(len(s))
