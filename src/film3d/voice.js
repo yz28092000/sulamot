@@ -1,6 +1,6 @@
 /* ספריית הקולות: קול מהשרת או הקלטה של התלמיד, עם שינוי גובה. כשאין, קול של המכשיר */
 const VOX={kid:['קול ילדותי','Puck',5,1,1.5],tiny:['קול של ילד קטן','Puck',8,1,1.85],teen:['קול של נער','Puck',2.5,1,1.2],happy:['קול צעיר ונעים','Puck',0,1.04,1.05],man:['קול מבוגר','Charon',0,1,.85],deep:['קול עבה','Charon',-3.5,.96,.5],old:['קול של סבא','Charon',-1.5,.86,.7],funny:['קול מצחיק','Puck',11,1.08,2]};
-const voxOf=id=>{const d=CHARS[id];return!d?'man':d.k==='a'?'funny':d.k==='v'?'deep':['saba','zaken','rav'].includes(id)?'old':d.s<.9?'tiny':d.s<1.05?'kid':d.s<1.22?'teen':'man'};
+const voxOf=id=>{const d=CHARS[id];return!d?'man':d.k==='a'?'funny':d.k==='v'?'deep':['saba','zaken','rav','ohasid','tokea','shamash','watchman','cobbler'].includes(id)?'old':d.s<.9?'tiny':d.s<1.05?'kid':d.s<1.22?'teen':'man'};
 const RFX={0:'הקול שלי, בלי שינוי',5:'ילדותי יותר',9:'מצחיק וגבוה','-4':'עבה יותר'};
 const AU=(()=>{let ctx=null,out=null,cur=new Set(),host=null,limited=false;const buf=new Map(),wait=new Map();
   const C=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();out=ctx.createGain();out.connect(ctx.destination)}return ctx};
