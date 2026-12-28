@@ -17,6 +17,8 @@ Talk to the user in Hebrew. Keep answers short.
 - `supabase/functions/*` – Edge functions (deployed with the Supabase MCP, all `verify_jwt: false`). `supabase/*.sql` – migrations already applied.
 - Supabase project id: `uxqbgveeenxwybontxpv`.
 
+- **Look ("LUX")**: white, deep navy `#1B2A63`, mist `#EEF2FB`, a touch of gold; Fredoka headings, Assistant text (reading passages keep their own reading fonts); 3D object pictures. Edit `src/lux.css` and run `python3 lux_apply.py` (pictures in `src/lux/`), never the generated block `LUXCSS` in `new.html`. It must stay the last CSS block. `src/look.js` takes pictures of every screen (`node look.js b`, `PLAY=1` starts games, `CT=only` lists low-contrast text, `DARK=1`). Menu emoji are drawn as line icons by `lxNav()`.
+
 ### Conventions inside new.html
 
 - Big features live in marked blocks, e.g. `/* ===== RQ-BEGIN … RQ-END ===== */` (3D reading race), `VB` (verbs and grammar), `SIM` (spelling signs), `LMAP` (learning map), `LFORM` (letter-formation sheet), `HOME2` (student dashboard), `READ2` (reading tools), `TSNAP` (teacher snapshot), `DAYS` (study days), `VBWS` (verb worksheets). CSS blocks are marked the same way (`/* BRAND2-BEGIN */`, `HOME2CSS`, …) and sit at the end of the **last** `<style>` block so they win.
