@@ -10,7 +10,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
   await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
   await pg.evaluate(() => { stuScreen(Object.keys(P)[0]); go('films'); }); await pg.waitForTimeout(300);
-  await pg.click('#gostudio'); await pg.waitForTimeout(300);
+  await pg.evaluate(() => { STU2.old = true; go('studio'); }); await pg.waitForTimeout(300);
   if (tag === 'd') await pg.screenshot({ path: '/tmp/st_home.png' });
   console.log(tag, 'assets', await pg.evaluate(() => { const c = {}; Object.values(STA).forEach(a => c[a.cat] = (c[a.cat] || 0) + 1); return JSON.stringify(c) + ' bgs ' + Object.keys(STBG).length; }));
   await pg.locator('[data-stnew]').first().click(); await pg.waitForTimeout(500);

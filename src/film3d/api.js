@@ -8,7 +8,6 @@ function start(){if(!ready){el=document.createElement('canvas');el.setAttribute(
 function fit(){if(!el||!el.parentNode)return;const w=el.parentNode.clientWidth,h=el.parentNode.clientHeight;if(w&&h&&(w!==state.w||h!==state.h)){state.w=w;state.h=h;Dir.size(w,h)}}
 function loop(t){raf=0;if(!state)return;if(!document.contains(el)){stop();return}raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(held)return;fit();if(state.pause){if(!state.draw)return;state.draw=false}Dir.pause(!!state.pause);Dir.tick(dt);Dir.render();if(!Dir.playing&&!state.done){state.done=true;state.end&&state.end()}}
 /* o: film, scene, cap (יש כתובית), pause, end, lost. אותה סצנה בתיבה חדשה ממשיכה מאיפה שהייתה */
-function mount(box,o){start();const same=state&&state.film===o.film&&state.scene===o.scene&&!o.restart;const old=state;state={...o,done:same?old.done:false,draw:true};box.textContent='';box.append(el);state.bub=document.createElement('div');state.bub.className='f3-bub';box.append(state.bub);
+function mount(box,o){start();Studio.close();Dir.use(cbs);const same=state&&state.film===o.film&&state.scene===o.scene&&!o.restart;const old=state;state={...o,done:same?old.done:false,draw:true};box.textContent='';box.append(el);state.bub=document.createElement('div');state.bub.className='f3-bub';box.append(state.bub);
   if(!same){fit();Dir.scene(FILM3[o.film][o.scene])}else fit();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}
 function stop(){state=null;if(raf)cancelAnimationFrame(raf);raf=0;if(ready)Dir.stop();if(el&&el.parentNode)el.remove()}
-window.Film3D={mount,stop,pause(p){if(state){state.pause=p;state.draw=true}},get at(){return state&&{film:state.film,scene:state.scene,done:state.done}},films:FILM3,hold(v){held=v},Dir};

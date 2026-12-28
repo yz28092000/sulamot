@@ -2165,6 +2165,32 @@ tr.attout td { color: var(--ink2); }
 .f3-b i { position: absolute; bottom: -10px; width: 20px; height: 13px; margin-left: -10px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .f3-stage + .fl-sub { z-index: 2; bottom: 3%; }
 @media (max-width: 560px) { .f3-stage + .fl-sub { position: static; border-radius: 0; background: #14171f; padding: 8px 10px; } }
+.s3 { display: grid; gap: 18px; } .s3 .s3i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.s3 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .s3 .btn.navy { background: var(--btn); color: var(--accent-ink); border-color: var(--btn); } .s3 .btn.navy:hover, .s3 .btn.navy:focus { background: var(--btnh); color: var(--accent-ink); }
+.s3 select, .s3 textarea, .s3 input { width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; } .s3 textarea { resize: vertical; line-height: 1.7; }
+.s3 label > span { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 3px; } .s3 canvas[data-pic] { display: block; background: #DBE6FA; border-radius: 15px; }
+.s3hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 340px); gap: 20px; align-items: center; background: var(--lx); border-radius: 36px; padding: 28px 32px; } .s3hero p { max-width: 34em; line-height: 1.7; } .s3hero canvas { width: 100%; height: auto; border-radius: 24px !important; }
+.s3cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; } .s3card > button { width: 100%; border: 0; background: var(--lx); color: var(--ink); border-radius: 22px; padding: 7px 7px 12px; font: inherit; display: grid; gap: 4px; text-align: center; } .s3card canvas { width: 100%; height: auto; } .s3card > button:hover { background: var(--accent-soft); } .s3card .row { margin-top: 6px; justify-content: center; }
+.s3lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; } .s3lib button { text-align: start; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 16px; padding: 10px 14px; font: inherit; display: grid; min-height: 56px; } .s3lib button:hover { border-color: var(--accent); }
+.s3top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .s3top .s3name { flex: 1 1 200px; width: auto; font: 500 1.35rem var(--font-head); }
+.s3main { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } @media (min-width: 980px) { .s3main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } .s3left { position: sticky; top: 12px; } }
+.s3stage { position: relative; aspect-ratio: 16 / 10; border-radius: 26px; overflow: hidden; background: #9FD4F5; container-type: inline-size; } .s3cv, .s3cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s3cap { position: absolute; inset-inline: 0; bottom: 0; padding: 10px 18px 12px; background: rgba(18, 27, 68, .92); color: #fff; font: 600 clamp(1.05rem, 4.2cqw, 1.9rem)/1.4 var(--font-body); text-align: center; } .s3stage .f3-b { font-size: clamp(1.05rem, 4.4cqw, 1.9rem); }
+.s3chip { position: absolute; top: 12px; inset-inline-start: 12px; background: #F2BC4B; color: #1C1A3C; font: 500 1rem var(--font-head); padding: 4px 16px; border-radius: 99px; } .s3fade { position: absolute; inset: 0; background: #10183A; opacity: 0; pointer-events: none; transition: opacity .3s; } .s3fade.on { opacity: 1; }
+.s3card2 { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: #fff; background: rgba(20, 30, 80, .74); padding: 16px; } .s3card2[hidden], .s3cap[hidden], .s3chip[hidden] { display: none; } .s3card2 h2 { color: #fff; font-size: clamp(1.8rem, 9cqw, 4rem); margin: 0; } .s3card2 p { margin: 0; font-size: 1.15rem; } .s3card2 div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.s3ctl { display: none; } .s3under { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .s3msg { margin: 10px 0 0; font-weight: 700; color: var(--warn); } .s3msg:empty { display: none; }
+body.s3cinema { overflow: hidden; } body.s3cinema #stupvbar, body.s3cinema #stugo { display: none; } .s3.cinema .s3left { position: static; } .s3.cinema .s3cin { position: fixed; inset: 0; z-index: 2000; background: #0B1130; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: max(14px, env(safe-area-inset-top)) 0 0; } .s3.cinema .s3stage { aspect-ratio: auto; width: min(100%, calc((100dvh - 100px) * 1.78)); height: 100%; max-height: 125vw; margin: auto; border-radius: 20px; }
+.s3.cinema.recording .s3stage { aspect-ratio: 16 / 10; height: auto; width: min(100%, calc((100dvh - 110px) * 1.6)); max-height: none; } .s3.cinema .s3ctl { display: flex; justify-content: center; gap: 10px; padding: 12px 10px max(16px, env(safe-area-inset-bottom)); } .s3.cinema .s3ctl .btn { background: #24305F; border-color: #24305F; color: #fff; }
+.s3tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .s3tabs button { min-height: 54px; border: 0; border-radius: 20px 20px 0 0; background: var(--accent-soft); color: var(--muted); font: 500 1.1rem/1.15 var(--font-head); padding: 6px 4px; } .s3tabs [aria-selected="true"] { background: var(--lx); color: var(--ink); box-shadow: inset 0 4px 0 #F2BC4B; }
+.s3pan.card { border-start-start-radius: 0; border-start-end-radius: 0; margin: 0; background: var(--lx); display: grid; gap: 12px; } .s3pan > * { margin: 0; min-width: 0; } .s3pan h4 { margin: 14px 0 4px; }
+.s3st { background: var(--surface); border-radius: 22px; padding: 14px; display: grid; gap: 10px; } .s3sth { display: flex; justify-content: space-between; align-items: center; } .s3sth h3 { margin: 0; } .s3info { background: var(--lx); border-radius: 16px; padding: 10px 14px; line-height: 1.7; } .s3info em, .s3lh em { font-style: normal; color: var(--muted); } .s3chk { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .s3chk span { display: inline-flex; gap: 4px; align-items: center; padding: 2px 12px; border-radius: 99px; border: 2px dashed var(--line); color: var(--muted); font-weight: 700; } .s3chk .on { border: 2px solid transparent; background: var(--good-soft); color: var(--good); } .s3help summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 10px 0; }
+.s3row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 10px; } .s3row > * { flex: none; } .s3row.wrap { flex-wrap: wrap; overflow: visible; } .s3pick { border: 3px solid transparent; background: var(--surface); color: var(--ink); border-radius: 20px; padding: 5px; width: 104px; font: 700 .98rem/1.25 var(--font-body); position: relative; } .s3pick canvas { width: 100%; height: auto; margin-bottom: 4px; } .s3pick.pl { width: 140px; } .s3pick[aria-pressed="true"] { border-color: #F2BC4B; } .s3pick[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 8px; inset-inline-start: 8px; width: 28px; height: 28px; border-radius: 50%; background: #F2BC4B; color: #1C1A3C; font: 700 18px/28px Arial; }
+.s3names { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; } .s3names label { display: flex; gap: 8px; align-items: center; } .s3names canvas, .s3vx canvas, .s3lh canvas { width: 44px; height: 44px; flex: none; }
+.s3sc { display: flex; gap: 8px; overflow-x: auto; padding: 4px; } .s3sc button { flex: 1 0 84px; min-height: 58px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 18px; font: inherit; display: grid; place-content: center; justify-items: center; line-height: 1.25; } .s3sc button span { font-size: .85rem; color: var(--muted); } .s3sc [aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--accent-ink); } .s3sc [aria-pressed="true"] span { color: inherit; } .s3sc .s3add { flex: 0 0 74px; border-style: dashed; }
+.s3two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .s3ln { border: 2px solid var(--line); background: var(--surface); border-radius: 20px; margin-bottom: 10px; overflow: hidden; } .s3ln.open { border-color: var(--accent); } .s3lh { display: flex; width: 100%; border: 0; background: none; color: var(--ink); text-align: start; gap: 12px; padding: 9px 12px; align-items: center; min-height: 58px; font: inherit; font-size: 1.08rem; line-height: 1.4; } .s3lh b { flex: 1; font-weight: 600; } .s3 .nr { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--btn); color: var(--accent-ink); display: grid; place-items: center; }
+.s3lb { padding: 4px 12px 14px; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; } .s3lb .w { grid-column: 1 / -1; } .s3ic { display: flex; gap: 8px; justify-content: flex-end; } .s3ic button { width: 48px; height: 46px; border-radius: 14px; border: 2px solid var(--line); background: none; color: var(--ink); display: grid; place-items: center; }
+.s3vx { display: grid; gap: 8px; } .s3vx > div { display: grid; grid-template-columns: 44px minmax(60px, .8fr) minmax(0, 1.2fr) auto; gap: 10px; align-items: center; background: var(--surface); border-radius: 18px; padding: 8px 10px; } .s3dub { background: var(--surface); border-radius: 18px; padding: 10px 14px; margin-bottom: 8px; border-inline-start: 5px solid var(--line); } .s3dub.has { border-color: var(--good); } .s3dub p { margin: 2px 0 8px; font-size: 1.1rem; line-height: 1.5; } .s3dub select { width: auto; min-height: 40px; } .s3 .s3recon { background: #C0392B !important; color: #fff !important; border-color: #C0392B !important; }
+@media (max-width: 560px) { .s3hero { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; } .s3hero canvas { display: none; } .s3tabs button { font-size: .98rem; } .s3vx > div { grid-template-columns: 44px minmax(0, 1fr) auto; } .s3vx select { grid-column: 1 / -1; grid-row: 2; } .s3cards { grid-template-columns: 1fr 1fr; } }
 /* FILM3-END */
 @keyframes flsub { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .fl-cap { text-align: center; margin: 4px 0 0; color: var(--ink2); font-weight: 700; }
@@ -3909,6 +3935,7 @@ function norm(d) {
   d.recs = Array.isArray(d.recs) ? d.recs.filter(function (x) { return x && x.id && x.path; }) : [];
   d.lmp = d.lmp && typeof d.lmp === "object" && !Array.isArray(d.lmp) ? d.lmp : {};
   d.games = Array.isArray(d.games) ? d.games.filter(function (x) { return !x || x.g !== "place"; }) : []; /* the placement test is kept in d.place, not among the games */
+  d.f3s = Array.isArray(d.f3s) ? d.f3s.filter(function (m) { return m && m.id && Array.isArray(m.parts) && m.parts.length && Array.isArray(m.cast) && m.cast.length; }).slice(-20) : [];
   d.mvs = Array.isArray(d.mvs) ? d.mvs.filter(function (m) { return m && m.id && Array.isArray(m.sc); }).slice(-20) : [];
   d.att = Array.isArray(d.att) ? d.att : [];
   d.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.id === "string"; }) : [];
@@ -4515,7 +4542,7 @@ function render(keepScroll) {
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
   else if (v === "recs") renderRecs();
-  else if (v === "studio") renderStudio();
+  else if (v === "studio") renderStudio3();
   else if (v === "stedit") renderStEdit();
   else if (v === "wiz") renderWiz();
   else if (v === "card") renderCard();
@@ -15560,6 +15587,7 @@ var RSTORE = (function () {
     put: function (p, b) { return db("readwrite", function (s) { return s.put(b, p); }); }, get: function (p) { return db("readonly", function (s) { return s.get(p); }).then(function (b) { if (!b) throw new Error("missing"); return b; }); },
     del: function (ps) { return db("readwrite", function (s) { ps.forEach(function (p) { s.delete(p); }); }); } };
 })();
+var S3REC = RSTORE; /* film dubbing stays in this browser, also on the site */
 var RMEM = { b: {}, q: [] };
 function recKeep(p, b) { if (!RMEM.b[p]) RMEM.q.push(p); RMEM.b[p] = b; var sum = 0; for (var i = RMEM.q.length - 1; i >= 0; i--) { var k = RMEM.q[i]; sum += (RMEM.b[k] && RMEM.b[k].size) || 0; if (sum > 80 * 1048576) { delete RMEM.b[k]; RMEM.q.splice(i, 1); } } return b; }
 function recGet(x) { return RMEM.b[x.path] ? Promise.resolve(RMEM.b[x.path]) : RSTORE.get(x.path).then(function (b) { return recKeep(x.path, b); }); }
@@ -17865,13 +17893,13 @@ GART.film = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><de
 function renderFilms() {
   var p = cur(), st = glvGet(p, "film"), tot = st.reduce(function (a, b) { return a + b; }, 0);
   var h = '<section class="flhero"><div class="flh-t"><span class="eyebrow">חדר הסרטים</span><h1>🎬 במאי הסרט</h1><p>צופים בסרט מצויר, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום. בסוף יש הקרנת בכורה עם הכתוביות שלכם.</p><span class="gtot">★ ' + tot + ' כוכבים מתוך 15</span></div><div class="flh-art" aria-hidden="true">' + GART.film + '</div></section>';
-  h += '<section class="card stpromo"><div><h2>🎥 סטודיו: יוצרים סרט משלכם</h2><p>בוחרים סיפור מהספרייה, ובונים סרט סצנה אחרי סצנה: דמויות, בעלי חיים, חפצים, מבנים, חנויות ורקעים. בסוף מקרינים, ואפשר גם להוריד וידאו.</p></div><button class="btn primary lg" id="gostudio">לסטודיו</button></section>';
+  h += '<section class="card stpromo"><div><h2>🎥 אולפן הסרטים: יוצרים סרט משלכם</h2><p>כותבים סיפור או בוחרים סיפור מהספרייה, והדמויות משחקות אותו בתלת ממד: הולכות, יושבות, מצביעות, שמחות ומדברות. אפשר לבחור לכל דמות קול, להקליט דיבוב ולהוריד וידאו.</p></div><button class="btn primary lg" id="gostudio">לאולפן</button></section>';
   h += '<section class="flgrid">' + FILMS.map(function (F, i) {
     var open = glvOpen(p, "film", i), L = FLV[i];
     return '<button class="flcard' + (open ? "" : " locked") + '" data-flm="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="flc-img" aria-hidden="true">' + flPic(F.s[[1, 1, 1, 2, 0][i]], 2) + '<span class="flc-n">שלב ' + (i + 1) + '</span>' + (open ? "" : '<span class="flc-lock">🔒</span>') + '</span><span class="flc-b"><b>' + esc(F.t) + '</b><small>' + GLV.film[i] + ' · ' + L.sc.length + ' סצנות</small><span class="flc-st">' + gmStarHTML(st[i]) + '</span><span class="flc-go">' + (open ? (st[i] ? "צפייה שוב" : "לסרט") : "נפתח אחרי השלב הקודם") + '</span></span></button>';
   }).join("") + '</section>';
   $("main").innerHTML = h;
-  $("gostudio").addEventListener("click", function () { go("studio"); });
+  $("gostudio").addEventListener("click", function () { STU2.old = false; go("studio"); });
   each("[data-flm]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-flm"); if (!glvOpen(cur(), "film", i)) { snd("bad"); return; } gmOpen("film"); GM.ex.lv = i; gmIntro(); }); });
 }
 /* ---------- reading and writing assessment (didactic, structured; not a formal diagnosis) ---------- */
@@ -22198,6 +22226,40 @@ function stCreate(st) {
   p.mvs.push(m); if (p.mvs.length > 20) p.mvs.shift(); persist(curId);
   STU2.pid = m.id; STU2.sc = 0; STU2.sel = null; STU2.undo = []; go("stedit");
 }
+/* ---------- the 3D studio (film3d.js: src/film3d/studio.js); the drawn studio stays below, under STU2.old and on devices without 3D ---------- */
+/* the library for films: stories without women or girls, because the films show characters */
+var S3FEM = /(^|[^א-ת])[ולבהשמכ]{0,2}(נועה|רחל|אמא|אימא|אמו|אימו|סבתא|סבתו|מרים|שרה|לאה|רבקה|חנה|אסתר|יעל|אחות|אחותו|אחותה|אחיות|דודה|ילדה|ילדות|בת|בנות|אישה|נשים|תלמידה|שושנה|רותי|הדס|חוה|תמר|מיכל|דינה|שירה|גברת|שכנה|מורות)(?![א-ת])/;
+var S3LIB = null;
+function s3Library() {
+  if (S3LIB) return S3LIB;
+  var out = [], seen = {};
+  Object.keys(STORY).forEach(function (k) { var s = STORY[k]; if (!s || !s.s || seen[s.title] || S3FEM.test(s.title + " " + s.s.join(" ")) || / היא /.test(s.s[0])) return; seen[s.title] = 1; out.push({ id: k, t: s.title, lvl: s.lvl || 1, s: s.s }); });
+  SGX.forEach(function (x, i) { var c = function (t) { return t.replace(/\{\w:([^}]*)\}/g, "$1"); }, tx = x.s.map(function (a) { return c(a[0]); }); if (seen[x.t] || S3FEM.test(x.t + " " + tx.join(" "))) return; seen[x.t] = 1; var g = []; x.s.forEach(function (a, j) { (g[a[1]] = g[a[1]] || []).push(tx[j]); }); out.push({ id: "sg" + i, t: x.t, lvl: x.l, s: tx, g: g.filter(Boolean) }); });
+  return (S3LIB = out);
+}
+/* a line in a voice of the voice library: ready on the server, or prepared there when make is set. Resolves to sound bytes or null */
+function s3Voice(text, voice, make) {
+  var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }, function () { return null; }); };
+  return cttsHashV(voice, cttsNorm(text)).then(function (h) { return get(SB_CFG.url + "/storage/v1/object/public/tts/" + h.slice(0, 2) + "/" + h + ".wav"); }).then(function (b) {
+    if (b || !make) return b;
+    var body = { text: cttsNorm(text), voice: voice }, s = cttsSay(text); if (s) body.say = s;
+    return SB.cli.functions.invoke("tts", { body: body }).then(function (r) { var d = r && r.data; if (d && d.url) return get(d.url); throw (d && d.error) || "error"; });
+  });
+}
+function renderStudio3() {
+  var p = cur(); if (!p) { go("films"); return; } p.f3s = p.f3s || []; p.mvs = p.mvs || [];
+  if (STU2.old || !f3On()) { renderStudio(); if (f3On()) { var bk = $("stback"); if (bk) { bk.textContent = "‹ לאולפן הסרטים"; bk.addEventListener("click", function () { STU2.old = false; go("studio"); }); } } return; }
+  var id = curId, cloud = typeof cttsActive === "function" && typeof cttsHashV === "function" && cttsActive();
+  $("main").innerHTML = '<div class="crumb"><button class="btn sm" id="s3back">‹ לחדר הסרטים</button></div><div id="s3box"><p class="small" role="status">פותחים את האולפן…</p></div>';
+  $("s3back").addEventListener("click", function () { go("films"); });
+  f3Load().then(function (M) {
+    var box = $("s3box"); if (!box) return;
+    M.studio.open(box, { films: p.f3s, save: function (a) { p.f3s = a; persist(id); }, library: s3Library(), track: function () { useTrack("studio3d"); },
+      voice: cloud ? s3Voice : null, canRec: recCan(), mic: recMaker,
+      recPut: function (r, b) { return S3REC.put("f3/" + r, b); }, recGet: function (r) { return S3REC.get("f3/" + r); }, recDel: function (r) { S3REC.del(["f3/" + r]).catch(function () {}); },
+      saveVideo: saveFile, oldCount: p.mvs.length, old: function () { STU2.old = true; go("studio"); } });
+  }).catch(function () { F3.off = true; if ($("s3box")) renderStudio3(); });
+}
 /* ---------- the studio home ---------- */
 function renderStudio() {
   var p = cur(); if (!p) { go("films"); return; } p.mvs = p.mvs || [];
@@ -22206,7 +22268,7 @@ function renderStudio() {
   if (p.mvs.length) h += '<section class="card"><h2>הסרטים שלי</h2><div class="stmine">' + p.mvs.slice().reverse().map(function (m) { var sc = m.sc[Math.min(1, m.sc.length - 1)]; return '<div class="stmv"><button class="stmvb" data-stopen="' + m.id + '"><span class="stmvt">' + stSceneSvg(sc, true) + '</span><b>' + esc(m.t) + '</b><span class="small">' + m.sc.length + ' סצנות</span></button><div class="row"><button class="btn sm" data-stplay="' + m.id + '">▶ הקרנה</button><button class="btn sm quiet" data-stdel="' + m.id + '">מחיקה</button></div></div>'; }).join("") + '</div></section>';
   h += '<section class="card"><h2>סרט חדש מסיפור בספרייה</h2><p class="small">הסיפורים מתאימים לרמה שלך. כל משפט בסיפור הופך לסצנה, עם הכתובית שלו.</p><div class="ststories">' + sts.map(function (s) { return '<button class="ststory" data-stnew="' + esc(s.id) + '"><span class="lv lv' + s.lvl + '">דרגה ' + s.lvl + '</span><b>' + esc(s.title) + '</b><span class="small">' + s.s.length + ' משפטים</span></button>'; }).join("") + '</div><div class="nav-row"><button class="btn" id="stblank">' + IC.plus + 'סרט ריק, בלי סיפור</button></div></section>';
   $("main").innerHTML = h;
-  $("stback").addEventListener("click", function () { go("films"); });
+  if (!STU2.old || !f3On()) $("stback").addEventListener("click", function () { go("films"); });
   $("stblank").addEventListener("click", function () { stCreate(null); });
   each("[data-stnew]", function (b) { b.addEventListener("click", function () { stCreate(STORY[b.getAttribute("data-stnew")]); }); });
   each("[data-stopen]", function (b) { b.addEventListener("click", function () { STU2.pid = b.getAttribute("data-stopen"); STU2.sc = 0; STU2.sel = null; STU2.undo = []; go("stedit"); }); });
@@ -26496,7 +26558,7 @@ function cttsWarm(t) {
   var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss), oPause = ss.pause.bind(ss), oResume = ss.resume.bind(ss), tok = 0;
   function stopEl() { var a = CTTSX.el; if (a) { a.onplay = a.onended = a.onerror = null; try { a.pause(); } catch (e) {} } CTTS.audio = null; }
   ss.speak = function (u) {
-    if (!cttsActive() || !u || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
+    if (!cttsActive() || !u || u.raw || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
     var my = ++tok, done = false, text = cttsNorm(u.text);
     function fallback() { if (my !== tok || done) return; done = true; stopEl(); oSpeak(u); }
     var direct = CTTSX.direct; CTTSX.direct = false;

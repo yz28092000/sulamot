@@ -16,12 +16,39 @@ const CHARS={
   menachem:{n:'מנחם',k:'p',s:.95,skin:'#f6cda6',hair:'#b5652a',top:'#f2a81d',leg:'#3c4358',kipa:'#23408f',peot:1},
   moshe:{n:'משה',k:'p',s:.98,skin:'#eebb92',hair:'#5b3620',top:'#f8fafe',leg:'#22305e',kipa:'#1b1e2a',peot:1},
   man:{n:'בעל הכלב',k:'p',s:1.25,skin:'#ecb98f',hair:'#7a4a28',top:'#3f5a52',suit:1,leg:'#2d3b38',hat:'#1b1e2a',beard:'#7a4a28'},
+  shmuli:{n:'שמוליק',k:'p',s:.8,skin:'#f7cfa8',hair:'#c98a3a',top:'#5db7f5',leg:'#2a3150',kipa:'#7a2f3c',peot:1},
+  chaim:{n:'חיים',k:'p',s:1.02,skin:'#f3c39c',hair:'#5b3620',top:'#262c3f',vest:1,leg:'#1f2433',cap:'#1b1e2a',peot:1},
+  bar:{n:'בר המצווה',k:'p',s:1.08,skin:'#f0bf97',hair:'#4a2d1c',top:'#262c3f',suit:1,leg:'#262c3f',hat:'#1b1e2a',peot:1},
+  bachur:{n:'הבחור',k:'p',s:1.2,skin:'#eebb92',hair:'#3a2820',top:'#262c3f',suit:1,leg:'#262c3f',hat:'#1b1e2a'},
+  dod:{n:'הדוד',k:'p',s:1.25,skin:'#eab88f',hair:'#6b3f22',top:'#2b4a7a',suit:1,leg:'#22305e',kipa:'#1b1e2a',beard:'#6b3f22'},
+  rav:{n:'הרב',k:'p',s:1.25,skin:'#f0c7a4',hair:'#c9cedb',top:'#1b1e2a',coat:1,leg:'#1b1e2a',hat:'#14161f',beard:'#dfe3ec',glasses:1},
+  hasid:{n:'החסיד',k:'p',s:1.27,skin:'#eebb92',hair:'#7a4a28',top:'#1b1e2a',coat:1,sash:'#2a2f45',leg:'#f4f6fb',hk:'sht',beard:'#7a4a28',peot:1},
+  zaken:{n:'הזקן',k:'p',s:1.15,skin:'#ecc3a0',hair:'#f3f5f9',top:'#5b4636',suit:1,leg:'#4a3a30',hat:'#3a2d24',beard:'#f3f5f9'},
+  doctor:{n:'הרופא',k:'p',s:1.25,skin:'#eab88f',hair:'#3a2820',top:'#f8fafe',coat:1,suit:1,leg:'#3b4663',kipa:'#23408f',beard:'#3a2820',glasses:1,steth:1},
+  baker:{n:'האופה',k:'p',s:1.24,skin:'#f0bf97',hair:'#a4552a',top:'#f8fafe',apron:'#e9edf5',leg:'#4b526a',hk:'chef',beard:'#a4552a'},
+  farmer:{n:'החקלאי',k:'p',s:1.26,skin:'#d99f72',hair:'#5b3620',top:'#e4572e',apron:'#2f6fd1',leg:'#2f6fd1',hk:'straw',beard:'#5b3620'},
+  builder:{n:'הבנאי',k:'p',s:1.26,skin:'#d99f72',hair:'#2b1d18',top:'#ff8a1f',belt:'#ffe14d',leg:'#3b4663',hk:'hard',beard:'#2b1d18'},
+  police:{n:'השוטר',k:'p',s:1.27,skin:'#e8b48a',hair:'#3a2820',top:'#2b57b0',belt:'#1b1e2a',leg:'#1f3a72',cap:'#1f3a72',beard:'#3a2820'},
+  driver:{n:'הנהג',k:'p',s:1.24,skin:'#e3ab80',hair:'#4a2d1c',top:'#a9d3ff',leg:'#22305e',cap:'#2fa566',beard:'#4a2d1c'},
+  carpenter:{n:'הנגר',k:'p',s:1.25,skin:'#eab88f',hair:'#7a4a28',top:'#2fa566',apron:'#a86c32',leg:'#4b3a2a',kipa:'#1b1e2a',beard:'#7a4a28'},
   dog:{n:'הכלב',k:'a',s:1,fur:'#c98a4b',fur2:'#fff3e0',ear:'flop'},
   cat:{n:'החתול',k:'a',s:.8,fur:'#f29a3f',fur2:'#fff6e8',ear:'up'},
   car:{n:'המכונית',k:'v',f:1,col:'#2f7fe0'},
   bus:{n:'האוטובוס',k:'v',col:'#2fa566'},
   fire:{n:'הכבאית',k:'v',f:1,col:'#d8352c'},
   tractor:{n:'הטרקטור',k:'v',col:'#f2a81d'}
+,
+  rabbit:{n:'הארנב',k:'a',s:.72,fur:'#d9d3cc',fur2:'#ffffff',ear:'long'},
+  sheep:{n:'הכבשה',k:'a',f:1,s:1.12,fur:'#f7f4ee',fur2:'#e6d5c3',ear:'side',wool:1},
+  goat:{n:'העז',k:'a',f:1,s:1.12,fur:'#b98a5e',fur2:'#fff3e0',ear:'side',horn:1},
+  cow:{n:'הפרה',k:'a',f:1,s:1.6,fur:'#ffffff',fur2:'#f3b9a8',ear:'side',horn:1,spot:'#3a2d2a'},
+  horse:{n:'הסוס',k:'a',s:1.65,fur:'#a0643a',fur2:'#d9ab7c',ear:'up',mane:'#3a2320'},
+  donkey:{n:'החמור',k:'a',s:1.4,fur:'#9a9490',fur2:'#e6e1da',ear:'long',mane:'#4a4543'},
+  taxi:{n:'המונית',k:'v',f:1,col:'#ffd23f'},
+  police_car:{n:'הניידת',k:'v',f:1,col:'#f4f7fd'},
+  ambulance:{n:'האמבולנס',k:'v',col:'#ffffff'},
+  truck:{n:'המשאית',k:'v',f:1,col:'#7b4fd0'},
+  train:{n:'הרכבת',k:'v',f:1,col:'#d8352c'}
 };
 /* s=גובה ישיבה, c=גובה טיפוס */
 const PLACES={
@@ -32,12 +59,63 @@ const PLACES={
   shop:{n:'החנות',in:'בחנות',spots:{counter:{n:'הדלפק',x:-2.2,z:-1.5},shelf:{n:'המדפים',x:.6,z:-2.7,al:['מדף','מדפים']},fruit:{n:'ארגזי הפירות',x:2.9,z:-1.5,al:['ארגז','ארגזים','פירות']}}},
   beit:{n:'בית המדרש',in:'בבית המדרש',al:['מדרש'],spots:{books:{n:'ארון הספרים',x:-1.3,z:-2.7,al:['ארון']},bench:{n:'הספסל',x:1.6,z:-1,s:.46},stender:{n:'הסטנדר',x:-3,z:-1.1},window:{n:'החלון',x:2.6,z:-2.9}}},
   sea:{n:'שפת הים',in:'על שפת הים',al:['ים','חוף'],out:1,spots:{boat:{n:'הסירה',x:-2.6,z:-2.5,s:.62},rock:{n:'הסלע',x:2.7,z:-.7,s:.5},castle:{n:'ארמון החול',x:.3,z:-.9,al:['ארמון']},palm:{n:'הדקל',x:3.6,z:-2.6}}},
-  field:{n:'הגינה',out:1,spots:{}},
-  yard:{n:'החצר',out:1,spots:{}},
-  schoolst:{n:'הרחוב',out:1,spots:{}},
+  field:{n:'השדה',in:'בשדה',out:1,al:['ערוגה'],spots:{bed:{n:'הערוגה',x:-1.2,z:-1.2},scare:{n:'הדחליל',x:2.2,z:-1.9},fence:{n:'הגדר',x:.6,z:-2.9}}},
+  yard:{n:'הסוכה',in:'בסוכה',out:1,al:['חצר'],spots:{table:{n:'השולחן',x:0,z:-.75},bench:{n:'הספסל',x:3.4,z:-.5,s:.46},house:{n:'הבית',x:-5,z:-3}}},
+  schoolst:{n:'חצר בית הספר',in:'ליד בית הספר',out:1,al:['ספר'],spots:{door:{n:'הדלת',x:.6,z:-2.9},bench:{n:'הספסל',x:-3,z:-.25,s:.46},stop:{n:'התחנה',x:3.6,z:-.4}}},
+  play:{n:'גן המשחקים',in:'בגן המשחקים',out:1,al:['משחקים','מגרש'],spots:{slide:{n:'המגלשה',x:2.6,z:-2.3},swing:{n:'הנדנדה',x:-2.6,z:-1.7,s:.62},sand:{n:'ארגז החול',x:.2,z:-1.2},bench:{n:'הספסל',x:-4.6,z:-.4,s:.46}}},
+  shul:{n:'בית הכנסת',in:'בבית הכנסת',al:['כנסת'],spots:{aron:{n:'ארון הקודש',x:0,z:-2.7,al:['ארון']},bima:{n:'הבימה',x:-2.6,z:-1.2},bench:{n:'הספסל',x:2.5,z:-1,s:.46}}},
   forest:{n:'היער',in:'ביער',out:1,spots:{tree:{n:'העץ',x:2.6,z:-2.7,c:1.95},tent:{n:'האוהל',x:-2.6,z:-2.6},rock:{n:'הסלע',x:-.2,z:-.8,s:.5}}}
 };
-const ITEMS={ball:1,book:1,key:1,basket:1,flower:1,gift:1,pencil:1,apple:1,letter:1,cake:1,umbrella:1,bucket:1,hammer:1,rope:1,phone:1,can:1,shirt:1,strawhat:1,chain:1};
+const TIMES={morning:['בוקר','בבוקר'],noon:['צהריים','בצהריים'],evening:['ערב','בערב'],night:['לילה','בלילה'],cloudy:['יום מעונן','ביום מעונן'],rain:['יום גשום','ביום גשום']};
+const EMO={happy:'שמח',calm:'רגוע',sad:'עצוב',angry:'כועס',scared:'מפחד',worried:'מודאג',surprised:'מופתע',shy:'מתבייש',tired:'עייף'};
+const ITEMS={ball:'כדור',book:'ספר',key:'מפתח',basket:'סל',flower:'פרח',gift:'מתנה',pencil:'עיפרון',apple:'תפוח',letter:'מכתב',cake:'עוגה',umbrella:'מטרייה',bucket:'דלי',hammer:'פטיש',rope:'חבל',phone:'טלפון',can:'משפך',bread:'חלה',cup:'כוס',broom:'מטאטא',balloon:'בלון',bag:'ילקוט',box:'חבילה',shirt:'חולצה',strawhat:'כובע קש',chain:'שרשרת'};
+/* v=[זכר,נקבה], p=מילת יחס, t=סוג היעד, k=מי יכול, w=צורות שמזוהות בכתיבה חופשית */
+const ACTS={
+  stand:{v:['עומד','עומדת'],k:'pa',w:'עומד עמד קם נעמד'},
+  go:{v:['הולך','נוסעת'],vv:['נוסע','נוסעת'],p:'אל',t:'any',k:'pav',w:'הולך הלך ניגש צועד נוסע נסע נוסעת נסעה מתקרב'},
+  run:{v:['רץ','רצה'],p:'אל',t:'any',k:'pa',w:'רץ ממהר מיהר'},
+  enter:{v:['נכנס','נכנסת'],vv:['מגיע','מגיעה'],k:'pav',w:'נכנס בא מגיע הגיע מגיעה הגיעה חוזר חזר'},
+  exit:{v:['יוצא','יוצאת'],vv:['נוסע משם','נוסעת משם'],k:'pav',w:'יוצא יצא עוזב עזב'},
+  sit:{v:['יושב','יושבת'],p:'על',t:'sit',k:'pa',w:'יושב ישב מתיישב התיישב'},
+  point:{v:['מצביע',''],p:'על',t:'any',k:'p',w:'מצביע הצביע מראה הראה'},
+  look:{v:['מסתכל',''],p:'על',t:'any',k:'pa',w:'מסתכל הסתכל מביט הביט רואה ראה'},
+  wave:{v:['מנופף לשלום',''],k:'p',w:'מנופף נופף'},
+  jump:{v:['קופץ',''],k:'pa',w:'קופץ קפץ'},
+  dance:{v:['רוקד',''],k:'p',w:'רוקד רקד'},
+  clap:{v:['מוחא כפיים',''],k:'p',w:'מוחא מחא'},
+  search:{v:['מחפש',''],p:'',t:'item',k:'p',w:'מחפש חיפש'},
+  pick:{v:['מרים',''],p:'את',t:'pick',k:'p',w:'מרים הרים לוקח לקח מוצא מצא'},
+  put:{v:['מניח',''],p:'את',t:'pick',k:'p',w:'מניח הניח שם'},
+  give:{v:['נותן',''],t:'give',k:'p',w:'נותן נתן מוסר מסר מושיט הושיט מביא הביא'},
+  hug:{v:['מחבק',''],p:'את',t:'who',k:'p',w:'מחבק חיבק'},
+  read:{v:['קורא בספר',''],k:'p',w:'קורא קרא לומד למד'},
+  climb:{v:['מטפס',''],p:'על',t:'climb',k:'p',w:'מטפס טיפס עולה עלה'},
+  on:{v:['נמצא',''],p:'על',t:'top',k:'a',w:'נמצא תקוע'},
+  down:{v:['יורד',''],k:'pa',w:'יורד ירד'},
+  fall:{v:['נופל',''],k:'p',w:'נופל נפל'},
+  sleep:{v:['ישן',''],k:'pa',w:'ישן נרדם'},
+  cry:{v:['בוכה',''],k:'p',w:'בוכה בכה התייפח'},
+  laugh:{v:['צוחק',''],k:'p',w:'צוחק צחק חייך מחייך'},
+  eat:{v:['אוכל',''],k:'p',w:'אוכל אכל טועם טעם'},
+  drink:{v:['שותה',''],k:'p',w:'שותה שתה'},
+  pray:{v:['מתפלל',''],k:'p',w:'מתפלל התפלל'},
+  sing:{v:['שר',''],k:'p',w:'שר זימר'},
+  write:{v:['כותב',''],k:'p',w:'כותב כתב מצייר צייר צובע צבע'},
+  phone:{v:['מדבר בטלפון',''],k:'p',w:'מתקשר התקשר טלפן מטלפן'},
+  build:{v:['בונה בפטיש',''],k:'p',w:'בונה בנה מתקן תיקן דופק דפק'},
+  water:{v:['משקה את הצמחים',''],k:'p',w:'משקה השקה'},
+  sow:{v:['שותל',''],k:'p',w:'שותל שתל זורע זרע'},
+  sweep:{v:['מטאטא',''],k:'p',w:'מטאטא טאטא מנקה ניקה'},
+  pet:{v:['מלטף',''],p:'את',t:'who',k:'p',w:'מלטף ליטף'},
+  shake:{v:['לוחץ יד',''],p:'עם',t:'who',k:'p',w:'לוחץ לחץ'},
+  throw:{v:['זורק',''],t:'give',k:'p',w:'זורק זרק'},
+  shiver:{v:['רועד',''],k:'pa',w:'רועד רעד'},
+  hide:{v:['מתחבא',''],p:'מאחורי',t:'any',k:'pa',w:'מתחבא התחבא'},
+  honk:{v:['צופר','צופרת'],k:'v',w:'צופר צפר צופרת צפרה'},
+  stop:{v:['עוצר','עוצרת'],k:'v',w:'עוצר עצר עוצרת עצרה עומדת'}
+};
+const PHRASES={any:['שלום! מה שלומך?','בוא נלך ביחד.','תודה רבה!','אפשר לעזור לך?','סליחה.'],happy:['איזה יופי!','אני כל כך שמח!','הצלחנו!'],sad:['קשה לי עכשיו.','אני עצוב.','חבל מאוד.'],angry:['זה לא הוגן!','אני כועס.','אני צריך רגע להירגע.'],scared:['הצילו!','אני מפחד.','מה זה היה?'],worried:['מה נעשה עכשיו?','איפה זה יכול להיות?'],surprised:['וואו!','לא ציפיתי לזה!'],shy:['אפשר לשחק איתכם?','אני קצת מתבייש.'],tired:['אני עייף.','בוא ננוח קצת.'],calm:['הכול בסדר.','יש לי רעיון.']};
+const L=(c,a,t,e,m,x,i)=>({c,a,t:t||'',e:e||'',m:m||'say',x:x||'',i:i||''}), N=x=>L('_n','','','','say',x);
 
 /* בונה את הצעצועים: דמויות, רכבים, חפצים ותפאורה */
 const T3=THREE, mats=new Map();
@@ -87,6 +165,8 @@ function person(d){
   if(d.vest)tor.add(mesh(G('vest',()=>new T3.LatheGeometry(prof.slice(1,5).map(p=>new T3.Vector2(p[0]+.012,p[1])),32,.35,Math.PI*2-.7)),top,0,0,0,{side:2}));
   if(d.suit){tor.add(mesh(G('shirt',()=>new T3.LatheGeometry([[.214,.24],[.207,.36],[.153,.452],[.1,.5]].map(p=>new T3.Vector2(p[0]+.006,p[1])),16,-.42,.84)),'#ffffff',0,0,0,{side:2}));for(const y of[.08,.17])tor.add(sph(.018,'#cfd5e6',0,y,.238))}
   if(d.apron)tor.add(mesh(G('apron',()=>new T3.LatheGeometry([[.25,-.06],[.247,.05],[.236,.2],[.219,.34]].map(p=>new T3.Vector2(...p)),20,-1,2)),d.apron,0,0,0,{side:2}));
+  if(d.coat){tor.add(mesh(G('coat',()=>new T3.LatheGeometry([[.31,-.3],[.3,-.27],[.262,-.05],[.243,.06]].map(p=>new T3.Vector2(...p)),32)),top,0,0,0,{side:2}));if(d.sash)tor.add(cyl(.246,.25,.07,d.sash,0,.07,0))}
+  if(d.steth)tor.add(rot(mesh(G('ste',()=>new T3.TorusGeometry(.12,.013,8,24,Math.PI)),'#2a2f45',0,.36,.2),-.35,0,Math.PI),sph(.035,'#aab2c6',0,.22,.25));
   if(d.belt){tor.add(cyl(.24,.243,.05,d.belt,0,.09,0));}
   if(d.bag){const b=box(.26,.2,.12,'#8a5a33',-.3,.06,.05);tor.add(b)}
   if(d.peot)for(const s of[-1,1]){tor.add(cap(.012,.12,'#ffffff',s*.17,-.06,.12))}
@@ -100,6 +180,10 @@ function person(d){
   if(d.kipa)H.add(rot(dome(.323,0,.68,d.kipa),-.42));
   if(d.peot)for(const s of[-1,1])H.add(cap(.026,.12,d.hair,s*.292,-.1,.09),sph(.034,d.hair,s*.292,-.2,.1));
   if(d.beard){const b=dome(.318,1.97,Math.PI,d.beard);b.scale.set(1,1.34,1.04);H.add(b);for(const s of[-1,1])H.add(cap(.045,.14,d.beard,s*.277,-.07,.09));const mu=rot(cap(.02,.1,d.beard,0,-.083,.302),0,0,Math.PI/2);H.add(mu)}
+  if(d.hk==='sht')H.add(mesh(G('sht',()=>new T3.TorusGeometry(.27,.115,14,34)),'#6b4226',0,.2,-.01),cyl(.25,.27,.14,'#14161f',0,.24,-.01));if(d.hk==='sht'){H.children[H.children.length-2].rotation.x=Math.PI/2;for(let i=0;i<14;i++)H.add(sph(.06,i%2?'#8a5a34':'#5a3519',Math.cos(i*.449)*.36,.21+(i%3)*.03,Math.sin(i*.449)*.36,1,1.5,1))}
+  if(d.hk==='chef')H.add(cyl(.27,.26,.16,'#ffffff',0,.26,-.01),sph(.2,'#ffffff',-.13,.42,0),sph(.2,'#ffffff',.13,.42,0),sph(.2,'#ffffff',0,.46,-.09),sph(.18,'#ffffff',0,.42,.1));
+  if(d.hk==='hard'){H.add(rot(dome(.35,0,1.4,'#ffc21a'),-.1),rot(cyl(.4,.41,.03,'#eaa900',0,.07,.02),-.08),box(.07,.05,.5,'#eaa900',0,.33,-.02,.02))}
+  if(d.hk==='straw')H.add(cyl(.5,.5,.03,'#f0c45c',0,.17,0),cyl(.2,.28,.2,'#f0c45c',0,.27,0),cyl(.283,.287,.05,'#d8352c',0,.2,0));
   if(d.hat)H.add(cyl(.45,.45,.03,d.hat,0,.17,0),cyl(.25,.3,.25,d.hat,0,.3,0),cyl(.303,.306,.05,'#3b4058',0,.21,0));
   if(d.helmet){const g=dome(.345,0,1.35,d.helmet);H.add(rot(g,-.12),rot(cyl(.43,.43,.03,d.helmet,0,.085,-.03),-.1),box(.12,.14,.05,'#ffffff',0,.2,.3))}
   if(d.cap){H.add(cyl(.33,.31,.13,d.cap,0,.21,-.02),rot(mesh(G('visor',()=>new T3.CylinderGeometry(.3,.3,.025,24,1,false,-1.2,2.4)),'#16233f',0,.15,.1),.12))}
@@ -115,8 +199,12 @@ function animal(d){
   const tail=grp();tail.position.set(0,.08,-.36);tail.add(rot(cap(.045,.3,d.fur,0,.15,-.08),-.5),sph(.055,d.fur2,0,.32,-.17));tor.add(tail);J.tail=tail;
   const head=grp();head.position.set(0,.2,.26);tor.add(head);const H=grp();H.position.y=.14;head.add(H);H.add(sph(.235,d.fur,0,0,0,1.06,.96,1),sph(.12,d.fur2,0,-.075,.15,1.15,.75,.9));
   const f=makeFace(.255,1,d.ear==='up'?'#a35d15':'#7d4f25');f.scale.set(1.06,.96,1.02);H.add(f);
-  for(const s of[-1,1]){if(d.ear==='up'){const e=mesh(G('ear',()=>new T3.ConeGeometry(.095,.19,18)),d.fur,s*.15,.225,0);e.rotation.z=-s*.3;H.add(e)}else{const e=sph(.1,'#8a5a2c',s*.235,.02,0,.5,1.35,.9);e.rotation.z=s*.25;H.add(e)}}
-  tor.add(rot(mesh(G('collar',()=>new T3.TorusGeometry(.15,.025,10,28)),'#d8352c',0,.12,.22),1.1));
+  for(const s of[-1,1]){if(d.ear==='up'){const e=mesh(G('ear',()=>new T3.ConeGeometry(.095,.19,18)),d.fur,s*.15,.225,0);e.rotation.z=-s*.3;H.add(e)}else if(d.ear==='long'){const e=rot(cap(.055,.26,d.fur,s*.1,.33,-.02),-.12,0,-s*.16);H.add(e,rot(cap(.028,.2,'#f3b9a8',s*.105,.33,.03),-.12,0,-s*.16))}else if(d.ear==='side'){const e=sph(.09,d.wool?d.fur2:d.fur,s*.26,.05,0,1.5,.55,.7);e.rotation.z=s*-.25;H.add(e)}else{const e=sph(.1,'#8a5a2c',s*.235,.02,0,.5,1.35,.9);e.rotation.z=s*.25;H.add(e)}}
+  if(d.wool){for(let i=0;i<26;i++){const a=i*2.4,q=(i/25-.5)*.62;tor.add(sph(.105,i%3?'#ffffff':'#f1ede4',Math.cos(a)*.19,.03+Math.sin(a)*.17,q-.05))}for(let i=0;i<7;i++)H.add(sph(.08,'#ffffff',Math.cos(i*.9)*.12,.21,Math.sin(i*.9)*.12-.02))}
+  if(d.horn)for(const s of[-1,1])H.add(rot(mesh(G('horn',()=>new T3.ConeGeometry(.035,.17,12)),'#efe3c8',s*.11,.27,0),-.2,0,-s*.35));
+  if(d.spot)[[.14,.08,.05,.11],[-.16,.03,-.15,.12],[.13,.05,-.25,.1],[-.12,.12,.08,.08]].forEach(([x,y,z,r])=>tor.add(sph(r,d.spot,x,y,z,.7,.9,1.1)));
+  if(d.mane){for(let i=0;i<8;i++)tor.add(sph(.065,d.mane,0,.33-i*.035,.17-i*.035,.6,1.2,1));for(let i=0;i<4;i++)H.add(sph(.06,d.mane,0,.24-i*.05,-.06-i*.055,.7,1,1));H.children[1].scale.set(1.05,1,1.35);H.children[1].position.set(0,-.09,.17)}
+  if(!d.wool&&!d.horn&&!d.mane&&d.ear!=='long')tor.add(rot(mesh(G('collar',()=>new T3.TorusGeometry(.15,.025,10,28)),'#d8352c',0,.12,.22),1.1));
   root.scale.setScalar(d.s);
   return{root,body,tor,head,face:f,J,h:.98*d.s,kind:'a',s:d.s}}
 
@@ -130,6 +218,10 @@ function vehicle(id,d){
   if(id==='fire'){len=1.55;b.add(box(1.95,.8,1,c,-.55,.74,0,.12),box(1,1.05,1,c,.98,.86,0,.16),box(.5,.42,1.04,gl,1.08,1.06,0,.07),box(.06,.42,.8,gl,1.48,1.06,0,.03),box(3.05,.12,1.05,'#ffffff',0,.46,0,.05),box(.24,.14,.5,'#3aa0ff',.95,1.46,0,.06));
     for(const z of[-.16,.16])b.add(box(2.3,.07,.07,'#e9edf5',-.5,1.24,z,.03));for(let i=0;i<8;i++)b.add(box(.06,.06,.36,'#e9edf5',-1.5+i*.28,1.24,0,.02));for(let i=0;i<3;i++)b.add(box(.46,.34,1.03,i%2?'#ffffff':'#ffd23f',-1.2+i*.56,.84,0,.05));lights(1.52);wheel(-.95,.28);wheel(.95,.28);h=1.55}
   if(id==='tractor'){len=1.05;b.add(box(1.2,.42,.6,c,.4,.72,0,.12),box(.62,.3,.8,c,-.42,.62,0,.1),box(.8,.08,.9,c,-.42,1.58,0,.04),cyl(.04,.04,.4,'#3b4058',.6,1.1,.1),box(.3,.1,.42,'#23262f',-.5,.82,0,.04));for(const x of[-.76,-.08])for(const z of[-.36,.36])b.add(cyl(.028,.028,.8,'#3b4058',x,1.18,z));driver(-.45,1.12);b.add(cap(.14,.12,'#2f7fe0',-.47,.9,.12));lights(1);wheel(-.5,.44);wheel(.66,.26);h=1.65}
+  if(id==='taxi'||id==='police_car'){len=1;b.add(box(2,.42,1,c,0,.47,0,.16),box(1.1,.46,.86,gl,-.1,.86,0,.16),box(1.02,.1,.9,c,-.1,1.08,0,.05),box(.08,.4,.9,c,-.05,.86,0,.03),box(2.06,.1,1.04,'#2a2f45',0,.31,0,.05));if(id==='taxi')b.add(box(.4,.16,.3,'#ffffff',-.1,1.2,0,.04),box(2.02,.09,1.02,'#1b1e2a',0,.52,0,.02));else b.add(box(2.02,.16,1.02,'#2b57b0',0,.5,0,.03),box(.16,.12,.24,'#3aa0ff',-.1,1.19,.16,.04),box(.16,.12,.24,'#e8453c',-.1,1.19,-.16,.04));lights(1);wheel(-.6);wheel(.62);h=1.35}
+  if(id==='ambulance'){len=1.35;b.add(box(1.75,1.15,1.05,c,-.42,.95,0,.12),box(.95,.8,1.02,c,.9,.75,0,.18),box(.5,.36,1.05,gl,.86,.95,0,.08),box(.06,.34,.8,gl,1.32,.93,0,.03),box(2.72,.13,1.09,'#e8453c',0,.62,0,.04),box(.5,.14,1.1,'#e8453c',-.5,1.1,0,.03),box(.14,.5,1.1,'#e8453c',-.5,1.1,0,.03),box(.3,.12,.5,'#3aa0ff',.3,1.58,0,.05));lights(1.34);wheel(-.8,.26);wheel(.85,.26);h=1.7}
+  if(id==='truck'){len=1.6;b.add(box(2.1,1.35,1.1,'#f3f5fa',-.5,1.08,0,.08),box(2.14,.2,1.13,c,-.5,.85,0,.04),box(.95,1.1,1.02,c,1.08,.9,0,.16),box(.46,.42,1.06,gl,1.2,1.1,0,.07),box(.06,.42,.82,gl,1.55,1.1,0,.03),box(3.1,.12,.9,'#3b4058',0,.36,0,.04));lights(1.56);wheel(-1.05,.28);wheel(1.02,.28);h=1.8}
+  if(id==='train'){len=2.3;b.add(box(1.5,.7,.95,c,1.1,.85,0,.1),rot(cyl(.4,.4,1.3,c,1.35,1.1,0),0,0,Math.PI/2),cyl(.13,.17,.5,'#23262f',1.75,1.62,0),cyl(.2,.14,.14,'#ffd23f',1.75,1.88,0),box(.75,1.25,1,'#2b57b0',.3,1.15,0,.08),box(.4,.4,1.04,gl,.3,1.4,0,.05),box(.95,.1,1.15,c,.3,1.82,0,.05),box(1.9,.75,.95,'#2fa566',-1.35,.85,0,.08),box(2,.09,1.05,'#ffd23f',-1.35,1.26,0,.03),box(.5,.12,.3,'#23262f',-.25,.5,0,.03));for(let i=0;i<3;i++)b.add(box(.38,.3,1,gl,-1.95+i*.6,.98,0,.05));for(const x of[-2,-.8,.35,1.05,1.75])wheel(x,.24);b.add(sph(.1,'#fff4b8',2.02,1.1,0,.6,1,1));h=1.95}
   return{root,body:b,W,h,len,kind:'v',s:1}}
 
 /* ---------- חפצים ---------- */
@@ -163,13 +255,14 @@ const SKY={morning:['#8fd0f7','#fff0d6','#fff3df',2.5],noon:['#5fb9f2','#dff3ff'
 function makeSet(pid,time){
   const g=grp(),P=PLACES[pid],sk=SKY[time],night=time==='night',cv=document.createElement('canvas');cv.width=4;cv.height=128;const c=cv.getContext('2d'),gr=c.createLinearGradient(0,0,0,128);gr.addColorStop(0,sk[0]);gr.addColorStop(1,sk[1]);c.fillStyle=gr;c.fillRect(0,0,4,128);const bg=new T3.CanvasTexture(cv);bg.colorSpace=T3.SRGBColorSpace;
   const plane=(w,d,col,x,y,z)=>{const m=mesh(new T3.PlaneGeometry(w,d),M(col,{roughness:.85}),x,y,z);m.rotation.x=-Math.PI/2;m.castShadow=false;g.add(m);return m};
+  if(PLX[pid]&&makeSet.extra)PLX[pid](g);
   if(P.out){
-    const roadP=pid==='street'||pid==='schoolst',gc={garden:'#7ed069',field:'#7ed069',yard:'#7ed069',schoolst:'#bfe0a8',street:'#bfe0a8',sea:'#f7dca2',forest:'#6cbf62'}[pid];plane(60,30,gc,0,0,0);
+    const roadP=pid==='street'||pid==='schoolst',gc={garden:'#7ed069',play:'#7ed069',field:'#7ed069',yard:'#7ed069',schoolst:'#bfe0a8',street:'#bfe0a8',sea:'#f7dca2',forest:'#6cbf62'}[pid];plane(60,30,gc,0,0,0);
     if(pid==='sea'){plane(60,14,'#3aa8dd',0,.02,-10.4);plane(60,.5,'#ffffff',0,.025,-3.4)}
     else for(const [x,z,s,q] of[[-9,-13,5,'#8fd47c'],[2,-15,7,'#79c56b'],[11,-13,5,'#8fd47c']])g.add(sph(1,q,x,-1.2,z,s*1.3,s*.75,s*.5));
     if(roadP){plane(60,2.1,'#7a8398',0,.012,-1.45);for(let i=-9;i<10;i++)g.add(box(.7,.02,.09,'#ffffff',i*1.5,.02,-1.45,.008));plane(60,3.1,'#dfe4ee',0,.01,1.15);g.add(box(60,.09,.12,'#ffffff',0,.03,-.36,.03),...(pid==='street'?[house(-1.1,-4.1,'#ffd98a','#d8583c'),house(-4,-4.6,'#a9d3ff','#3f6fc4',1.05),house(5.7,-4.8,'#ffc4b0','#7a5ac0',1.05)]:[]));
       g.add(cyl(.04,.05,1.9,'#3b4058',3.6,.95,-.55),box(.62,.44,.07,'#2b6fc9',3.6,1.85,-.55,.05),box(.34,.2,.09,'#ffffff',3.6,1.87,-.55,.04))}
-    else if(pid==='garden'||pid==='forest')plane(60,1.5,'#efd9a8',0,.012,-1.45);
+    else if(pid==='garden'||pid==='forest'||pid==='play')plane(60,1.5,'#efd9a8',0,.012,-1.45);
     if(pid==='garden'){for(let i=0;i<17;i++)if(Math.abs(-8+i-(-3.6))>.8)g.add(box(.16,.75,.07,'#ffffff',-8+i,.38,-3.5,.03),box(.16,.75,.07,'#ffffff',-7.5+i,.38,-3.5,.03));g.add(box(17,.08,.06,'#ffffff',0,.5,-3.54,.02),box(1.1,1,.1,'#e4572e',-3.6,.5,-3.45,.04),box(.14,1.3,.14,'#ffffff',-4.25,.65,-3.45,.04),box(.14,1.3,.14,'#ffffff',-2.95,.65,-3.45,.04));['#ef5da8','#ffd23f','#7b4fd0','#e4572e','#ffffff','#ef5da8'].forEach((q,i)=>g.add(flower(-.75+i*.36,-2.85-(i%2)*.25,q)))}
     if(pid==='forest'){[[-5,-4,1.2],[-3.6,-5.2,1.4],[-.8,-4.8,1.25],[.9,-5.4,1.5],[4.9,-4.2,1.3],[6.4,-5,1.5],[-6.8,-5,1.5]].forEach(a=>g.add(fir(...a)));const t=mesh(G('tent',()=>new T3.ConeGeometry(1.1,1.5,4)),'#f2a81d',-2.6,.75,-3.1);t.rotation.y=.78;g.add(t,box(.4,.7,.05,'#7a3d12',-2.6,.35,-2.42,.02))}
     if(P.spots.tree)g.add(tree(2.6-.55,-3.05));
@@ -178,9 +271,9 @@ function makeSet(pid,time){
       const q=grp(rot(cyl(.1,.16,2.4,'#b07a42',.12,1.2,0),0,0,-.08));for(let i=0;i<7;i++){const a=i*.9;q.add(rot(sph(.6,'#3fa45a',.2+Math.cos(a)*.5,2.38,Math.sin(a)*.5,1,.13,.32),0,-a,-.35))}g.add(at(q,3.6,0,-3))}
     if(night){const n=new Float32Array(360);for(let i=0;i<120;i++){n[i*3]=(Math.sin(i*91.7)*.5)*40;n[i*3+1]=3+Math.abs(Math.sin(i*37.1))*11;n[i*3+2]=-18}const b=new T3.BufferGeometry();b.setAttribute('position',new T3.BufferAttribute(n,3));g.add(new T3.Points(b,new T3.PointsMaterial({color:'#fff',size:.13})),mesh(G('moon',()=>new T3.SphereGeometry(.9,24,18)),new T3.MeshBasicMaterial({color:'#fff3c4'}),-4.6,6.4,-16))}
     else g.add(cloud(-4.5,5,-12,1.5),cloud(3.2,5.8,-13,1.8),cloud(8,4.8,-12,1.2));
-    if(time==='wet'){const n=new Float32Array(900);for(let i=0;i<300;i++){n[i*3]=(Math.random()-.5)*14;n[i*3+1]=Math.random()*7;n[i*3+2]=-5+Math.random()*7}const b=new T3.BufferGeometry();b.setAttribute('position',new T3.BufferAttribute(n,3));const p=new T3.Points(b,new T3.PointsMaterial({color:'#e8f6ff',size:.07,transparent:true,opacity:.85}));g.add(p);g.rain=p}
+    if(false){const n=new Float32Array(900);for(let i=0;i<300;i++){n[i*3]=(Math.random()-.5)*14;n[i*3+1]=Math.random()*7;n[i*3+2]=-5+Math.random()*7}const b=new T3.BufferGeometry();b.setAttribute('position',new T3.BufferAttribute(n,3));const p=new T3.Points(b,new T3.PointsMaterial({color:'#e8f6ff',size:.07,transparent:true,opacity:.85}));g.add(p);g.rain=p}
   }else{
-    const [wall,fl,skirt]={home:['#ffe2b8','#d9a066','#ffffff'],school:['#d3ecff','#e3c08c','#ffffff'],shop:['#fff0c9','#e6ebf4','#2fa566'],beit:['#f3e3cb','#b9834a','#8a5a33']}[pid];
+    const [wall,fl,skirt]={home:['#ffe2b8','#d9a066','#ffffff'],school:['#d3ecff','#e3c08c','#ffffff'],shop:['#fff0c9','#e6ebf4','#2fa566'],beit:['#f3e3cb','#b9834a','#8a5a33'],shul:['#eef2fb','#c79a63','#8a5a33']}[pid];
     plane(30,14,fl,0,0,2);const w=mesh(new T3.PlaneGeometry(30,9),M(wall,{roughness:.9}),0,4.5,-3.5);g.add(w,box(30,.2,.08,skirt,0,.1,-3.44,.02));for(let i=-9;i<10;i++)plane(.02,14,'#8a5a33',i*1.2,.004,2).material=M('#8a5a33',{transparent:true,opacity:.16});
     const lit=night?'#ffe9b0':sk[0],panel=night||time==='evening'?sk[0]:sk[1];
     if(pid==='home'){const s=grp(box(2.1,.4,.85,'#e4572e',0,.3,0,.12),box(2.1,.7,.26,'#e4572e',0,.72,-.34,.12),box(.26,.6,.88,'#cf4722',-1.05,.42,0,.1),box(.26,.6,.88,'#cf4722',1.05,.42,0,.1),rot(box(.42,.42,.14,'#ffd23f',-.65,.75,-.12,.06),-.25));g.add(at(s,-2.3,0,-1.8),tableM(1.2,-1.7,1.6,'#c98a4b'),at(ITEM3.cake(),1.2,.86,-1.7,0,1.2),win(-.2,2,-3.42,panel),shelf(3.1,-3.2,1.7,2.3,7,['#7a2f3c','#23408f','#2f6b4f','#5b3620','#e5ae45']));const r=mesh(new T3.CircleGeometry(1.7,40),M('#8fb8ff',{roughness:.95}),0,.012,.7);r.rotation.x=-Math.PI/2;r.castShadow=false;g.add(r,cyl(.03,.03,1.5,'#3b4058',-3.95,.75,-2.4),cyl(.18,.34,.36,'#ffe9a8',-3.95,1.6,-2.4))}
@@ -198,6 +291,12 @@ Object.assign(ITEM3,{
   can:()=>grp(cyl(.13,.15,.24,'#2f7fe0',0,0,0),rot(cap(.024,.24,'#2f7fe0',0,.05,.2),.9),cyl(.06,.04,.05,'#8fc4ff',0,.15,.31),rot(mesh(G('ch',()=>new T3.TorusGeometry(.09,.016,8,20,Math.PI)),'#1c5fb5',0,.1,-.08),0,Math.PI/2,0)),
   shirt:()=>grp(box(.3,.3,.07,'#e4572e',0,0,0,.03),box(.56,.11,.07,'#e4572e',0,.09,0,.03),box(.31,.04,.08,'#ffd23f',0,-.04,0,.01)),
   strawhat:()=>grp(cyl(.26,.26,.025,'#f0c45c',0,0,0),cyl(.12,.15,.13,'#f0c45c',0,.07,0),cyl(.152,.153,.03,'#d8352c',0,.03,0)),
+  bread:()=>grp(...[0,1,2,3].map(i=>rot(sph(.085,i%2?'#d98f45':'#c9762e',(i-1.5)*.1,0,0,1.15,.8,1),0,0,i%2?.5:-.5))),
+  cup:()=>grp(cyl(.075,.06,.15,'#a9d3ff',0,.03,0),cyl(.066,.066,.01,'#4aa8ef',0,.1,0)),
+  broom:()=>grp(cap(.02,.95,'#c98a4b',0,.2,0),box(.26,.1,.09,'#d8352c',0,-.3,0,.02),box(.28,.16,.08,'#f0c45c',0,-.42,0,.02)),
+  balloon:()=>grp(cyl(.005,.005,.6,'#ffffff',0,.3,0),sph(.2,'#e8453c',0,.78,0,1,1.18,1),mesh(G('bln',()=>new T3.ConeGeometry(.035,.06,12)),'#e8453c',0,.55,0)),
+  bag:()=>grp(box(.3,.32,.16,'#2f7fe0',0,-.02,0,.06),box(.22,.14,.06,'#ffd23f',0,-.07,.09,.03),rot(mesh(G('bgh',()=>new T3.TorusGeometry(.06,.014,8,18,Math.PI)),'#1c5fb5',0,.15,0),0)),
+  box:()=>grp(box(.36,.28,.3,'#c98a4b',0,0,0,.02),box(.37,.05,.31,'#f0dcb4',0,.03,0,.01),box(.06,.285,.31,'#f0dcb4',0,0,0,.01)),
   chain:()=>{const g=grp();for(let i=0;i<7;i++)g.add(rot(mesh(G('lk',()=>new T3.TorusGeometry(.05,.014,8,18)),['#e4572e','#ffd23f','#2f7fe0','#2fa566'][i%4],(i-3)*.075,-.02*Math.pow(i-3,2)*-.4,0),0,i%2?1.2:0,0));return g}
 });
 const P3={
@@ -224,6 +323,17 @@ const P3={
   tag(){const g=grp(box(1.9,1.05,.12,'#ffd23f',0,0,0,.05),box(1.74,.9,.13,'#fff3bf',0,0,0,.04),rot(mesh(G('tg',()=>new T3.TorusGeometry(.13,.035,10,24)),'#8d97b5',0,.6,0),0,.5,0));g.add(at(txt('טלפון:',512,140,'#16214F',110),0,.22,.075,0,.62),at(txt('050-1234567',640,140,'#16214F',104,1),0,-.17,.075,0,.5));return g}
 };
 function txt(t,w,h,c,px,ltr){const q=document.createElement('canvas');q.width=w;q.height=h;const a=q.getContext('2d');a.fillStyle=c;a.font='600 '+px+'px Fredoka,Rubik,Assistant,Arial';a.textAlign='center';a.textBaseline='middle';a.direction=ltr?'ltr':'rtl';a.fillText(t,w/2,h/2+4);const x=new T3.CanvasTexture(q);x.colorSpace=T3.SRGBColorSpace;return new T3.Mesh(new T3.PlaneGeometry(w/200,h/200),new T3.MeshBasicMaterial({map:x,transparent:true}))}
+/* תפאורה למקומות שנבחרים בסטודיו */
+const PLX={
+  field(g){const s=P3.scarecrow();g.add(P3.fence(),P3.soil(),at(s,2.2,0,-2.2,0,1));for(let i=0;i<9;i++)g.add(at(P3.sprout(),-4+i*.62,.12,i%2?-1.5:-1,0,1.4));for(const[x,z]of[[4.6,-2.6],[5.3,-2.4],[-5.4,-2.7]])g.add(at(P3.sunflower(1.5),x,0,z))},
+  yard(g){g.add(P3.fence(-4.2),house(-6.3,-4.6,'#ffd98a','#d8583c',1.3),at(P3.sukkah(),0,0,-1.55),at(P3.feast(),0,0,-1.75),bench(3.4,-.5))},
+  schoolst(g){g.add(P3.school(.6,-4.4,1.1),tree(-4.4,-3.6,.9),bench(-3,-.25))},
+  play(g){const sl=grp(box(.9,.1,.9,'#ffd23f',0,1.5,0,.03));for(const a of[-1,1])for(const b of[-1,1])sl.add(cap(.05,1.5,'#2f7fe0',a*.4,.8,b*.4));sl.add(rot(box(2.1,.07,.7,'#e4572e',-1.2,.8,0,.03),0,0,.72),rot(box(2.1,.2,.07,'#ffd23f',-1.2,.9,.36,.03),0,0,.72),rot(box(2.1,.2,.07,'#ffd23f',-1.2,.9,-.36,.03),0,0,.72));for(let i=0;i<4;i++)sl.add(rot(cap(.035,.7,'#e9edf5',.52+i*.03,.3+i*.33,0),Math.PI/2));sl.add(rot(mesh(G('rf',()=>new T3.ConeGeometry(.85,.6,4)),'#7b4fd0',0,2.75,0),0,.785,0));for(const a of[-1,1])for(const b of[-1,1])sl.add(cap(.035,.9,'#2f7fe0',a*.4,2,b*.4));g.add(at(sl,3.1,0,-2.7));
+    const sw=grp(cap(.06,2.2,'#e4572e',0,2.25,0));sw.children[0].rotation.z=Math.PI/2;for(const a of[-1,1])for(const b of[-1,1])sw.add(rot(cap(.06,2.2,'#2f7fe0',a*1.15,1.12,b*.42),b*.36));for(const a of[-.27,.27])sw.add(cyl(.012,.012,1.62,'#aab2c6',a,1.42,0));sw.add(box(.62,.06,.3,'#ffd23f',0,.6,0,.02));g.add(at(sw,-2.6,0,-1.7));
+    const sb=grp(cyl(.95,.95,.03,'#f7dca2',0,.1,0));for(let i=0;i<4;i++)sb.add(rot(box(2.1,.2,.14,['#e4572e','#2f7fe0','#ffd23f','#2fa566'][i],Math.sin(i*Math.PI/2)*1,.1,Math.cos(i*Math.PI/2)*1,.04),0,i*Math.PI/2));sb.add(at(ITEM3.bucket(),.3,.22,.1));g.add(at(sb,.2,0,-2.3,0,.85),P3.fence(-4),bench(-4.6,-.4))},
+  shul(g){const a=grp(box(2.2,3,.5,'#96602f',0,1.5,0,.06),box(2.5,.2,.7,'#7d4f25',0,3.05,0,.05),box(2.5,.24,.9,'#7d4f25',0,.12,.1,.05),box(1.5,2,.1,'#2b3f8a',0,1.35,.25,.03),box(.05,2,.12,'#e5ae45',0,1.35,.26,.01),box(1.5,.12,.13,'#e5ae45',0,2.3,.25,.03));for(const s of[-1,1])a.add(cap(.1,2.5,'#c98a4b',s*.95,1.5,.3),sph(.05,'#e5ae45',s*.12,1.35,.34));g.add(at(a,0,0,-3.15));
+    g.add(at(grp(box(1.5,.18,1.1,'#7d4f25',0,.09,0,.04),box(1.1,.8,.6,'#96602f',0,.55,0,.05),rot(box(1.2,.07,.75,'#2b3f8a',0,1.02,.03,.03),.25)),-2.6,0,-1.7),bench(2.5,-1),bench(3.4,-2.2),shelf(-4.6,-3.2,1.5,2.4,9,['#7a2f3c','#4a2d1c','#23305e','#2f4f3f','#8a5a33']),shelf(4.7,-3.2,1.4,2.4,31,['#7a2f3c','#4a2d1c','#23305e','#2f4f3f','#8a5a33']));for(const x of[-1.9,1.9])g.add(cyl(.02,.02,1.2,'#e5ae45',x,3.8,-1.8),sph(.2,'#ffe9a8',x,3.1,-1.8));g.add(cyl(.015,.015,.7,'#e5ae45',0,3.2,-2.5),sph(.1,'#ff9a3c',0,2.8,-2.5))}
+};
 
 /* הבמאי: מקבל תסריט ומזיז את הצעצועים */
 const Dir=(()=>{
@@ -244,9 +354,9 @@ function where(t,a){if(actors[t]&&t!==a?.id){const o=actors[t];return{x:o.x,z:o.
 function floorItem(k,x,y,z){const o=items[k]||(items[k]=ITEM3[k]());o.parent&&o.parent.remove(o);o.position.set(x,y,z);o.rotation.set(0,.4,0);scene.add(o);return o}
 function hold(a,k){if(a.hold&&a.hold!==k)drop(a);const o=items[k]||(items[k]=ITEM3[k]());for(const j in actors)if(actors[j].hold===k)actors[j].hold=null;o.parent&&o.parent.remove(o);o.position.set(0,k==='basket'||k==='bucket'?-.18:0,.06);o.rotation.set(k==='umbrella'?1.2:.9,0,0);a.m.J.rh.add(o);a.hold=k}
 function drop(a){if(a.hold){floorItem(a.hold,a.x+.45,.16,a.z+.25);a.hold=null}}
-function load(pt,cst){clearAll();part=pt;cast=cst;speakers=[];set=makeSet(pt.p,pt.t);scene.add(set.g);scene.background=set.bg;light(pt.t);
+function load(pt,cst){clearAll();part=pt;cast=cst;speakers=[];narr.v=null;narr.until=0;makeSet.extra=1;set=makeSet(pt.p,pt.t);makeSet.extra=0;scene.add(set.g);scene.background=set.bg;light(pt.t);
   const ids=[];for(const l of pt.l)if(l.c!=='_n')for(const q of[l.c,l.t])if(CHARS[q]&&!ids.includes(q)&&cst.some(c=>c.id===q))ids.push(q);
-  const used=ids.filter(i=>set.P.out||CHARS[i].k!=='v'),walkers=used.filter(i=>CHARS[i].k!=='v'),first={};pt.l.forEach(l=>{if(l.c!=='_n'&&!first[l.c])first[l.c]=l});
+  const used=ids.filter(i=>canV(pt.p)||CHARS[i].k!=='v'),walkers=used.filter(i=>CHARS[i].k!=='v'),first={};pt.l.forEach(l=>{if(l.c!=='_n'&&!first[l.c])first[l.c]=l});
   const onIt=walkers.filter(i=>first[i]&&['on','sit'].includes(first[i].a)),slots=walkers.filter(i=>!onIt.includes(i)),n=slots.length,gap=n>3?1.25:1.5;
   let v=0;for(const id of used){const a=add(id,cst.find(c=>c.id===id).n),f=first[id];a.emo=(f&&f.e)||pt.e;
     if(a.k==='v'){a.z=-1.45;a.ry=0;a.slot=-1.3+(v++)*3.4;a.x=a.slot}else{const i=slots.indexOf(id);a.slot=i<0?0:((n-1)/2-i)*gap;a.x=a.slot;a.z=.55+(i%2)*.25}
@@ -254,7 +364,7 @@ function load(pt,cst){clearAll();part=pt;cast=cst;speakers=[];set=makeSet(pt.p,p
     if(f&&(f.a==='on'||f.a==='sit'))perch(a,f.t)}
   /* חפצים שמישהו עומד להרים מחכים במקום הנכון */
   const vp={};for(const l of pt.l){if(['go','run'].includes(l.a))vp[l.c]=l.t;if(l.a==='pick'&&ITEMS[l.t]&&!items[l.t]&&actors[l.c]){const s=spot(vp[l.c]),a=actors[l.c];if(s){const y=s.s?s.s+.13:({table:.92,counter:1.14,fruit:.95,desk:.9}[vp[l.c]]||.15);floorItem(l.t,s.x+.4,y,y>.2?s.z+(s.s?.05:-.3):s.z+.55)}else floorItem(l.t,a.slot+.7,.15,.9)}}
-  for(const k in actors){snap(actors[k])}foc.x=foc.cx=0;foc.y=foc.cy=1.35;foc.w=foc.cw=8.4;update(.001)}
+  for(const k in actors){snap(actors[k])}if(pt.t==='rain'){Object.assign(X,{put:o=>{set.g.add(o);return o},fx:f=>fx.push(f)});rain(X);clouds(X)}foc.x=foc.cx=0;foc.y=foc.cy=1.35;foc.w=foc.cw=8.4;update(.001)}
 function perch(a,t){if(t==='floor'||!spot(t)){if(a.k==='p'){a.pose='sit';a.y=-.42*a.m.s}else a.pose='sitA';return}const s=spot(t);a.x=s.x+(s.s&&Object.values(actors).some(o=>o!==a&&o.on===t)?.7:0);a.on=t;a.z=s.z+(s.c?.1:.1);const h=s.s||s.c;if(a.k==='p'){a.y=h-.42*a.m.s;a.pose='sit'}else{a.y=h+.02;a.pose='sitA'}a.ry=0}
 const ease=(a,b,r,dt)=>a+(b-a)*(1-Math.exp(-r*dt));
 const turn=(a,t)=>{let d=(t-a.ry)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a.ry+d};
@@ -305,9 +415,19 @@ function pose(a,dt){
     if(w==='reach'){q.lax=-2.55+s(t*4)*.12;q.rax=-2.7-s(t*4)*.12;q.lex=q.rex=-.2;q.lay=q.ray=0;q.laz=q.raz=.02;q.hx=-.25;q.by=Math.abs(s(t*2))*.03}
     if(w==='cover'){q.lax=q.rax=-2.35;q.laz=q.raz=.25;q.lex=q.rex=-1.25;q.lay=.3;q.ray=-.3;q.hx=.12;q.tz=s(t*20)*.012}
     if(w==='sing'){q.ll=q.rl=-1.5;q.lk=q.rk=1.4;q.tz=s(clock*2.6)*.1;q.hz=s(clock*2.6)*.12;q.lax=q.rax=-.95;q.lex=q.rex=-.6;q.lay=.35-Math.abs(s(clock*5.2))*.3;q.ray=-q.lay}
+    if(w==='cry'){q.hx=.42;q.tx=.14;q.lax=q.rax=-1.25;q.lex=q.rex=-1.75;q.lay=.42;q.ray=-.42;q.by=Math.abs(s(t*9))*.018;q.hy=0}
+    if(w==='laugh'){q.hx=-.18+s(t*11)*.05;q.by=Math.abs(s(t*11))*.035;q.lax=q.rax=-.6;q.lex=q.rex=-1.7;q.lay=.6;q.ray=-.6;q.tx=s(t*11)*.04}
+    if(w==='eat'||w==='drink'){const c=Math.max(0,s(t*2.6));q.rax=-.75-c*.45;q.rex=-1.35-c*.75;q.ray=-.35;q.hx=w==='drink'?-.18*c:.08*c}
+    if(w==='pray'){q.tx=.1+s(t*3)*.13;q.lax=q.rax=-.85;q.lay=.42;q.ray=-.42;q.lex=q.rex=-1.1;q.hx=.3}
+    if(w==='write'){q.rax=-.95;q.rex=-.8+s(t*8)*.06;q.ray=-.25+s(t*5)*.16;q.lax=-.8;q.lex=-1.1;q.lay=.5;q.hx=.38;q.tx=.12}
+    if(w==='sweep'){q.lax=-.95+s(t*3.4)*.2;q.rax=-.75+s(t*3.4)*.2;q.lay=.5;q.ray=-.35+s(t*3.4)*.35;q.lex=q.rex=-.6;q.tx=.16;q.tz=s(t*3.4)*.08}
+    if(w==='shake'){q.rax=-1.3+s(t*9)*.1;q.rex=-.25;q.ray=-.1}
+    if(w==='throw'){q.rax=-2.6;q.rex=-.7;q.tx=-.12}
+    if(w==='shiver'){q.lax=q.rax=-1;q.lex=q.rex=-1.9;q.lay=.6;q.ray=-.6;q.tz=s(t*38)*.025;q.hx=.15}
+    if(w==='standsing'){q.lax=-.7+s(t*2.5)*.3;q.rax=-.7-s(t*2.5)*.3;q.lex=q.rex=-.6;q.laz=q.raz=.5;q.hx=-.12;q.tz=s(t*2.5)*.07}
     if(a.phone){q.rax=-1.0;q.rex=-2.3;q.ray=-.12;q.raz=.35;q.hz=-.1}
     if(a.carry){q.lax=q.rax=-.95;q.lay=.25;q.ray=-.25;q.lex=q.rex=-.95}
-    else if(a.hold&&!['point','give','wave','climb','jump','clap','dance','sleep','fall','read','crouch','hug','hammer','sow','water','reach','pet'].includes(w)&&!a.phone&&!a.talk){q.rax=Math.min(q.rax,-.62);q.rex=-.95;q.ray=0;if(a.hold==='umbrella'){q.rax=-.9;q.rex=-1.5}}
+    else if(a.hold&&!['point','give','wave','climb','jump','clap','dance','sleep','fall','read','crouch','hug','hammer','sow','water','reach','pet','eat','drink','pray','write','sweep','shake','throw','cry'].includes(w)&&!a.phone&&!a.talk){q.rax=Math.min(q.rax,-.62);q.rex=-.95;q.ray=0;if(a.hold==='umbrella'){q.rax=-.9;q.rex=-1.5}}
     if(a.look!=null&&!a.sp&&w!=='search')q.hy=Math.max(-.95,Math.min(.95,a.look));
     const c=a.cur,rate=a.sp?16:9;for(const k in q)c[k]=c[k]==null?q[k]:ease(c[k],q[k],rate,dt);
     if(a.hold&&items[a.hold])items[a.hold].rotation.x=-(c.rax+c.rex+c.tx);J.la.rotation.set(c.lax,-(-c.lay),-c.laz);J.ra.rotation.set(c.rax,c.ray,c.raz);J.le.rotation.x=c.lex;J.re.rotation.x=c.rex;J.ll.rotation.x=c.ll;J.rl.rotation.x=c.rl;J.lk.rotation.x=c.lk;J.rk.rotation.x=c.rk;
@@ -336,7 +456,7 @@ function aim(a,t){const w=where(t,a);if(!w)return null;const g=Math.atan2(w.x-a.
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function*act(l,a){
   const t=l.t,o=actors[t],T=a.k==='v'?3.4:1.9;
-  if(!['look','point','stand'].includes(l.a))a.look=null;
+  if(!['look','point','stand'].includes(l.a))a.look=null;if(a.phone&&l.a!=='phone'){a.phone=0}
   switch(l.a){
   case'go':yield*goTo(a,t,T);break;
   case'run':yield*goTo(a,t,3.6);break;
@@ -358,22 +478,30 @@ function*act(l,a){
   case'down':if(a.y>.3&&a.k==='p'&&ladder){a.ry=Math.PI*.8;if(!a.carry)a.pose='climb';while(a.y>0){a.y=Math.max(0,a.y-.95*(yield));foc.y=1.4+a.y*.8;foc.x=a.x*.9;foc.w=5}a.pose='stand';scene.remove(ladder);ladder=null;yield*move(a,a.x-.4,.2,1.9)}else{getUp(a);a.z=Math.max(a.z,.4);focus([a],5);yield*wait(1)}break;
   case'fall':getUp(a);focus([a],4.8);a.pose='fall';yield*wait(2);if(!l.x){a.pose='stand';yield*wait(.5)}break;
   case'sleep':focus([a],4.8);a.y=a.on?a.y+.42*a.m.s*(a.k==='p'?1:0):0;a.pose='sleep';yield*wait(2.6);break;
+  case'cry':case'laugh':case'shiver':{const st=a.pose==='sit';if(!st)getUp(a);if(l.a==='cry')a.emo='sad';if(l.a==='laugh')a.emo='happy';if(l.a==='shiver'&&!l.e)a.emo='scared';focus([a],4.2);if(!st)a.pose=l.a;yield*wait(2.3);if(!l.x&&!st)a.pose='stand';break}
+  case'sing':{const st=a.pose==='sit';if(!st)getUp(a);focus([a],4.6);a.pose=st?'sing':'standsing';a.talk=1;yield*wait(2.8);a.talk=0;a.pose=st?'sit':'stand';break}
+  case'eat':case'drink':case'write':case'pray':case'sweep':case'build':case'water':case'sow':{const st=a.pose==='sit',P0=l.a==='build'?'hammer':l.a,it={eat:['apple','cake','bread'].includes(a.hold)?a.hold:'apple',drink:'cup',write:'pencil',pray:'book',sweep:'broom',build:'hammer',water:'can',sow:'basket'}[l.a];if(!st)getUp(a);const bd=(l.a==='water'||l.a==='sow')&&(spot('bed')?'bed':spot('flowers')?'flowers':'');if(bd)yield*goTo(a,bd,T);hold(a,it);focus([a],4.3);if(bd)a.ry=2.4;if(!st||l.a==='eat'||l.a==='drink')a.pose=P0;yield*wait(2.7);if(st)a.pose='sit';else if(!l.x)a.pose='stand';if(bd)a.ry=0;break}
+  case'phone':hold(a,'phone');a.phone=1;focus([a],4);yield*wait(1.2);break;
+  case'pet':if(!o)break;yield*goTo(a,t,T);{const s=Math.sign(o.x-a.x)||1;a.ry=s*1.1;if(o.k==='a'&&o.m.s<1.25&&o.y<.3)a.pose='pet';else a.pose='shake';if(o.k==='a')o.emo='happy';focus([a,o],3.9);yield*wait(2.3);a.pose='stand';a.ry=s*.6}break;
+  case'shake':if(!o)break;yield*goTo(a,t,T);{const s=Math.sign(o.x-a.x)||1;yield*move(a,o.x-s*.86,o.z+.02,1);a.ry=s*1.3;a.pose='shake';if(o.k==='p'&&o.pose==='stand'){o.ry=-s*1.3;o.pose='shake'}focus([a,o],3.8);yield*wait(1.8);a.pose='stand';if(o.pose==='shake')o.pose='stand';a.ry=s*.6;if(o.pose==='stand')o.ry=-s*.6}break;
+  case'throw':if(!o)break;{const it=l.i||'ball';hold(a,it);const s=Math.sign(o.x-a.x)||1;a.ry=s*1.1;focus([a,o],5);if(Math.abs(o.x-a.x)<1.6)yield*move(a,o.x-s*2.1,a.z,T);a.ry=s*1.1;a.pose='throw';yield*wait(.7);a.hold=null;const q=items[it];q.parent&&q.parent.remove(q);scene.add(q);a.pose='give';if(o.k==='p'&&o.pose==='stand'){o.ry=-s*1.1;o.pose='take'}const y1=o.k==='p'?.75*o.m.s:.3;let u=0;while(u<1){u=Math.min(1,u+(yield)/.75);q.position.set(a.x+(o.x-a.x)*u,.95*a.m.s*(1-u)+y1*u+Math.sin(u*Math.PI)*.75,a.z+(o.z+.25-a.z)*u);q.rotation.x=u*7}if(o.k==='p')hold(o,it);else floorItem(it,o.x+s*.3,.15,o.z+.4);yield*wait(.5);a.pose='stand';if(o.pose==='take')o.pose='stand'}break;
+  case'hide':{const w=where(t,a);if(w){yield*move(a,w.x+(w.o?0:.1),w.z-(w.o?.55:.75),T);a.ry=0;focus([a],4.8);if(a.k==='p')a.pose='crouch';yield*wait(1.8);a.pose='stand'}break}
   case'honk':a.honk=1;focus([a],7);cb.honk&&cb.honk();yield*wait(1);a.honk=0;break;
   case'stop':focus([a],8);yield*wait(.9);break;
   default:if(a.pose!=='stand'&&!a.carry)getUp(a);focus([a],4.8);yield*wait(l.x?.3:1.5)}}
 const words=x=>x.trim().split(/\s+/).length;
 function*narrDone(){while(clock<narr.until&&!(narr.v&&narr.v.done))yield;if(narr.v&&narr.v.done)yield*wait(.35)}
-function*say(l,a){yield*narrDone();cb.caption('');const x=l.x.trim(),th=l.m==='think';
+function*say(l,a){yield*narrDone();cb.caption(cb.cc&&cb.cc()?a.n+': '+l.x.trim():'');const x=l.x.trim(),th=l.m==='think';
   if(a.k!=='v'){const near=Object.values(actors).filter(o=>o!==a&&o.k!=='v'&&!o.by&&Math.abs(o.x)<5&&dist(a,o)<4).sort((p,q)=>dist(a,p)-dist(a,q))[0];if(a.pose==='stand'&&near&&!th&&a.y<.3)a.ry=Math.sign(near.x-a.x)*.5;if(near&&!near.sp&&!th)for(const o of Object.values(actors))if(o!==a&&o.k!=='v'&&!o.by&&o.pose!=='sleep'){const g=Math.atan2(a.x-o.x,a.z-o.z)-o.ry;o.look=Math.max(-.8,Math.min(.8,Math.atan2(Math.sin(g),Math.cos(g))))}focus(near&&dist(a,near)<2.4&&!th?[a,near]:[a],3.7);if(a.y>.6)foc.y=a.y+1.2}
-  yield*wait(.35);a[th?'think':'talk']=1;const n=words(x),v=cb.voice&&cb.voice(x,a),len=n*.4+1.5;let t=0;const b={a,x,th,n:0};speakers=[b];
+  yield*wait(.35);a[th?'think':'talk']=1;const n=words(x),v=cb.voice&&cb.voice(x,a,l),len=n*.4+1.5;let t=0;const b={a,x,th,n:0};speakers=[b];
   while(t<(v?len*2.6:len)){t+=yield;b.n=Math.ceil(t/.3);if(v&&v.done&&t>1)break;if(!v&&t>n*.36+.3)a.talk=0}
-  a.talk=a.think=0;yield*wait(.35);speakers=[];if(!['sit','sitA','top','sleep'].includes(a.pose))a.pose='stand'}
+  a.talk=a.think=0;yield*wait(.35);speakers=[];cb.caption('');if(!['sit','sitA','top','sleep'].includes(a.pose))a.pose='stand'}
 function*runPart(pt,cst){load(pt,cst);yield*wait(.7);const ls=pt.l;
   for(let i=0;i<ls.length;i++){const l=ls[i];cb.line&&cb.line(i);
-    if(l.c==='_n'){if(!l.x.trim())continue;yield*narrDone();cb.caption(l.x);narr.v=cb.voice&&cb.voice(l.x,null);narr.until=clock+(words(l.x)*.42+1)*(narr.v?2.2:1);const nx=ls[i+1];if(!nx||nx.c==='_n')yield*narrDone();else yield*wait(Math.min(1.4,words(l.x)*.2));continue}
+    if(l.c==='_n'){if(!l.x.trim())continue;yield*narrDone();cb.caption(l.x);narr.v=cb.voice&&cb.voice(l.x,null,l);narr.until=clock+(words(l.x)*.42+1)*(narr.v?2.2:1);const nx=ls[i+1];if(!nx||nx.c==='_n')yield*narrDone();else yield*wait(Math.min(1.4,words(l.x)*.2));continue}
     const a=actors[l.c];if(!a)continue;a.emo=l.e||pt.e;yield*act(l,a);if(l.x&&l.x.trim())yield*say(l,a);else yield*wait(.25)}
   yield*narrDone();cb.caption('');foc.x=0;foc.w=8;foc.y=1.4;yield*wait(1.1);cb.line&&cb.line(-1)}
-function*film(f,only){const ps=only==null?[0,1,2]:[only];if(only==null){load(f.parts[0],f.cast);cb.part(-1);cb.card('title');yield*wait(2.6);cb.card('')}
+function*film(f,only){const ps=only==null?f.parts.map((p,i)=>i):[only];if(only==null){load(f.parts[0],f.cast);cb.part(-1);cb.card('title');yield*wait(2.6);cb.card('')}
   for(const i of ps){cb.part(i);cb.fade(1);yield*wait(.35);const g=runPart(f.parts[i],f.cast);g.next();cb.fade(0);let r;while(!(r=g.next(yield)).done);}
   cb.part(-1);cb.card(only==null?'end':'done')}
 /* ---------- סצנה של סרט: הגדרה, תפאורה נוספת ומהלך ---------- */
@@ -398,10 +526,10 @@ function tick(dt){dt=Math.min(dt,.05);if(gen&&!paused){const r=gen.next(dt);if(r
 const V=new T3.Vector3();
 function bubbles(){cb.bubble(speakers.map(b=>{const a=b.a;V.set(a.x,a.y+a.m.h*(a.k==='v'?1:1.06)+.06,a.z).project(cam);return{x:(V.x+1)/2,y:(1-V.y)/2,t:b.x,n:b.n,th:b.th,who:a.n}}))}
 const render=()=>R.render(scene,cam);
-function thumb(kind,id,w,h,ctx){const e=kind==='c';if(e){clearAll();set={g:grp(),P:{out:1,spots:{}}};scene.background=new T3.Color('#dbe6fa');const a=add(id,'');a.z=0;a.ry=a.k==='v'?-.5:-.25;a.emo='happy';snap(a);light('noon');clock=1.3;a.ph=0;a.bl=2;pose(a,.01);cam.aspect=w/h;const v=a.k==='v',an=a.k==='a';cam.position.set(0,v?1.5:an?.75:a.m.h*.8,v?7:an?2.9:a.m.s>1.1?3.5:3);cam.lookAt(0,v?.75:an?.48:a.m.h*.7,0)}
-  else{clearAll();set=makeSet(id,'noon');scene.add(set.g);scene.background=set.bg;light('noon');cam.aspect=w/h;cam.position.set(0,2.4,11);cam.lookAt(0,1.6,0)}
+function thumb(kind,id,w,h,ctx){const e=kind==='c';if(e){clearAll();set={g:grp(),P:{out:1,spots:{}}};scene.background=new T3.Color('#dbe6fa');const a=add(id,'');a.z=0;a.ry=a.k==='v'?-.5:-.25;a.emo='happy';snap(a);light('noon');clock=1.3;a.ph=0;a.bl=2;pose(a,.01);cam.aspect=w/h;const v=a.k==='v',an=a.k==='a',q=v?Math.max(.8,a.m.len/1.45):an?a.m.s:1;cam.position.set(0,v?1.5*q:an?.75*q:a.m.h*.8,v?7*q:an?2.9*q:a.m.s>1.1?3.5:3);cam.lookAt(0,v?.75:an?.5*q:a.m.h*.7,0)}
+  else{clearAll();makeSet.extra=1;set=makeSet(id,'noon');makeSet.extra=0;scene.add(set.g);scene.background=set.bg;light('noon');cam.aspect=w/h;cam.position.set(0,2.4,11);cam.lookAt(0,1.6,0)}
   cam.updateProjectionMatrix();R.setPixelRatio(1);R.setSize(w,h,false);render();ctx.drawImage(R.domElement,0,0,w,h)}
-return{init,load,size,tick,render,scene(sc){scn(sc);paused=false;gen=runScn(sc)},thumb,play(f,only){gen=film(f,only);paused=false},stop(){gen=null;paused=false;speakers=[];narr.until=0},get playing(){return!!gen},get paused(){return paused},pause(p){paused=p},dbg:()=>({actors,foc,clock,items})}
+return{init,use(c){cb=c},load,size,tick,render,scene(sc){scn(sc);paused=false;gen=runScn(sc)},thumb,play(f,only){gen=film(f,only);paused=false},stop(){gen=null;paused=false;speakers=[];narr.until=0},get playing(){return!!gen},get paused(){return paused},pause(p){paused=p},dbg:()=>({actors,foc,clock,items})}
 })();
 
 /* 25 הסצנות של "במאי הסרט". הסדר זהה ל-FILMS שבתוכנה */
@@ -479,9 +607,273 @@ function start(){if(!ready){el=document.createElement('canvas');el.setAttribute(
 function fit(){if(!el||!el.parentNode)return;const w=el.parentNode.clientWidth,h=el.parentNode.clientHeight;if(w&&h&&(w!==state.w||h!==state.h)){state.w=w;state.h=h;Dir.size(w,h)}}
 function loop(t){raf=0;if(!state)return;if(!document.contains(el)){stop();return}raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(held)return;fit();if(state.pause){if(!state.draw)return;state.draw=false}Dir.pause(!!state.pause);Dir.tick(dt);Dir.render();if(!Dir.playing&&!state.done){state.done=true;state.end&&state.end()}}
 /* o: film, scene, cap (יש כתובית), pause, end, lost. אותה סצנה בתיבה חדשה ממשיכה מאיפה שהייתה */
-function mount(box,o){start();const same=state&&state.film===o.film&&state.scene===o.scene&&!o.restart;const old=state;state={...o,done:same?old.done:false,draw:true};box.textContent='';box.append(el);state.bub=document.createElement('div');state.bub.className='f3-bub';box.append(state.bub);
+function mount(box,o){start();Studio.close();Dir.use(cbs);const same=state&&state.film===o.film&&state.scene===o.scene&&!o.restart;const old=state;state={...o,done:same?old.done:false,draw:true};box.textContent='';box.append(el);state.bub=document.createElement('div');state.bub.className='f3-bub';box.append(state.bub);
   if(!same){fit();Dir.scene(FILM3[o.film][o.scene])}else fit();last=performance.now();if(!raf)raf=requestAnimationFrame(loop)}
 function stop(){state=null;if(raf)cancelAnimationFrame(raf);raf=0;if(ready)Dir.stop();if(el&&el.parentNode)el.remove()}
-window.Film3D={mount,stop,pause(p){if(state){state.pause=p;state.draw=true}},get at(){return state&&{film:state.film,scene:state.scene,done:state.done}},films:FILM3,hold(v){held=v},Dir};
+
+/* סיפורים מתוך התוכנה. משפטי המספר לקוחים מהסיפור המקורי */
+const STORIES=[
+ {id:'n106',t:'הכבאי והחתול',cast:[['cat'],['fire'],['fireman'],['yossi'],['dani']],parts:[
+  {p:'street',t:'morning',e:'worried',l:[L('cat','on','tree','scared'),N('בבוקר נשמעה צפירה ברחוב.'),L('fire','enter'),N('מכונית כבאים אדומה נסעה מהר אל עץ גבוה.'),L('fire','go','tree'),L('fire','honk','','','say','')]},
+  {p:'street',t:'morning',e:'worried',l:[N('על העץ ישב חתול קטן ולא הצליח לרדת.'),L('cat','on','tree','scared','say','מיאו! מיאו!'),L('yossi','point','cat','worried','say','החתול תקוע על העץ!'),L('fireman','enter','','calm','say','אל דאגה, אני מגיע!'),N('כבאי אחד טיפס בסולם והוריד את החתול בזהירות.'),L('fireman','climb','tree','calm'),L('fireman','pick','cat','happy'),L('fireman','down','','happy')]},
+  {p:'street',t:'noon',e:'happy',l:[L('fire','stop'),L('cat','jump','','happy'),N('כל הילדים מחאו כפיים, כי החתול ניצל.'),L('yossi','clap','','happy','say','כל הכבוד לכבאי!'),L('dani','clap','','happy'),L('fireman','wave','','happy'),L('yossi','stand','','happy','think','גם אני רוצה לעזור לאחרים.')]}]},
+ {id:'key',t:'המפתח האבוד',cast:[['yossi'],['aba'],['bus']],parts:[
+  {p:'street',t:'noon',e:'calm',l:[N('יוסי חזר מבית הספר.'),L('bus','enter'),L('yossi','go','house','calm'),N('הוא חיפש את המפתח בתיק.'),L('yossi','search','key','worried','say','איפה המפתח שלי?')]},
+  {p:'street',t:'noon',e:'worried',l:[N('המפתח לא היה שם.'),L('yossi','stand','','sad','say','אוי, הוא לא כאן.'),N('יוסי נזכר שהניח אותו על הספסל בגינה.'),L('yossi','stand','','surprised','think','הספסל בגינה!'),L('yossi','exit','','happy')]},
+  {p:'garden',t:'evening',e:'happy',l:[N('הוא רץ לגינה ומצא את המפתח.'),L('yossi','run','bench','calm'),L('yossi','pick','key','happy','say','מצאתי!'),L('aba','enter','','happy','say','כל הכבוד, יוסי!'),L('yossi','jump','','happy')]}]},
+ {id:'n204',t:'התלמיד החדש',cast:[['natan','נתן'],['yossi','יעקב'],['dani']],parts:[
+  {p:'school',t:'morning',e:'shy',l:[N('בתחילת השנה הגיע לכיתה תלמיד חדש בשם נתן.'),L('natan','enter','','shy'),N('נתן ישב לבד בהפסקה, כי עוד לא הכיר אף אחד.'),L('natan','sit','chair','sad','think','אני לא מכיר כאן אף אחד.')]},
+  {p:'school',t:'noon',e:'calm',l:[L('natan','sit','chair','sad'),N('יעקב שם לב שנתן עצוב.'),L('yossi','look','natan','worried'),N('הוא ניגש אליו והזמין אותו לשחק איתם בכדור.'),L('yossi','go','natan','happy','say','נתן, בוא לשחק איתנו!'),L('natan','stand','','surprised','say','באמת? בשמחה!')]},
+  {p:'garden',t:'noon',e:'happy',l:[N('מהר מאוד נתן הכיר את כל הילדים.'),L('dani','give','natan','happy','say','הנה הכדור!','ball'),L('natan','jump','','happy'),N('בסוף היום הוא אמר ליעקב:'),L('natan','go','yossi','happy','say','תודה שקראת לי.')]}]},
+ {id:'n105',t:'העיפרון השבור',cast:[['dani','אהרן'],['yossi','שמעון']],parts:[
+  {p:'school',t:'morning',e:'calm',l:[N('בשיעור ציור נשבר לאהרן העיפרון האדום.'),L('dani','stand','','surprised','say','אוי, העיפרון נשבר!'),N('אהרן היה עצוב, כי רצה לצבוע תפוח.'),L('dani','stand','','sad','think','איך אצבע את התפוח?')]},
+  {p:'school',t:'morning',e:'calm',l:[L('dani','stand','','sad'),N('חברו שמעון ראה זאת והושיט לו עיפרון משלו.'),L('yossi','look','dani','worried'),L('yossi','give','dani','happy','say','קח את שלי.','pencil')]},
+  {p:'garden',t:'noon',e:'happy',l:[N('אהרן צבע את התפוח ואמר תודה.'),L('dani','stand','','happy','say','תודה, שמעון!'),N('בהפסקה הם שיחקו יחד בכדור.'),L('yossi','pick','ball','happy'),L('yossi','give','dani','happy','say','תפוס!','ball'),L('dani','jump','','happy')]}]},
+ {id:'mar',t:'השוק',cast:[['yossi','משה'],['aba'],['seller']],parts:[
+  {p:'street',t:'morning',e:'happy',l:[N('ביום שישי בבוקר הלך משה עם אבא לשוק.'),L('aba','enter','','happy'),L('yossi','enter','','happy','say','אבא, אפשר לעזור?'),L('aba','stand','','happy','say','בוודאי!')]},
+  {p:'shop',t:'morning',e:'calm',l:[N('הם קנו חלות, דגים וירקות.'),L('seller','wave','','happy','say','שלום וברוכים הבאים!'),N('משה ביקש לבחור את התפוחים.'),L('yossi','go','fruit','happy'),L('yossi','pick','apple','happy','think','רק את האדומים והיפים.')]},
+  {p:'home',t:'noon',e:'happy',l:[N('הם חזרו הביתה כדי להתכונן לשבת.'),L('yossi','give','aba','happy','say','הנה, אבא!','basket'),L('aba','hug','yossi','happy','say','תודה על העזרה.')]}]},
+ {id:'n206',t:'משלוח מנות לשכן',cast:[['yossi','שמואל'],['natan','אחיו'],['saba','השכן']],parts:[
+  {p:'home',t:'morning',e:'happy',l:[N('בפורים הכינו שמואל ואחיו משלוחי מנות.'),L('yossi','go','table','happy'),L('natan','clap','','happy'),N('הם שמו בכל סל עוגיות, פרי ובקבוק מיץ.'),L('yossi','pick','basket','happy','say','הסל מוכן!')]},
+  {p:'street',t:'noon',e:'calm',l:[N('הם הביאו סל גם לשכן הזקן, כי הוא גר לבד.'),L('saba','go','house','sad'),L('yossi','run','saba','happy'),L('yossi','give','saba','happy','say','פורים שמח!','basket')]},
+  {p:'street',t:'noon',e:'happy',l:[N('השכן התרגש ואמר שהם שימחו אותו מאוד.'),L('saba','stand','','happy','say','שימחתם אותי מאוד!'),L('natan','jump','','happy'),N('שמואל הרגיש שהשמחה של השכן היא החלק הכי יפה בחג.'),L('yossi','stand','','happy','think','זה החלק הכי יפה בחג.')]}]},
+ {id:'fm0',t:'החתול על העץ',cast:[['yossi'],['aba'],['cat']],parts:[
+  {p:'garden',t:'noon',e:'happy',l:[N('יוסי טייל בגינה ליד הבית.'),L('yossi','enter','','happy'),L('yossi','go','flowers','happy'),N('פתאום הוא שמע חתול קטן מיילל על העץ.'),L('cat','on','tree','scared','say','מיאו! מיאו!'),L('yossi','point','cat','surprised','say','יש חתול על העץ!')]},
+  {p:'garden',t:'noon',e:'worried',l:[L('cat','on','tree','scared'),N('יוסי רץ הביתה וקרא לאבא.'),L('yossi','run','gate','worried','say','אבא! אבא!'),L('aba','enter','','calm','say','אני כבר מביא סולם.'),N('אבא הביא סולם והוריד את החתול בזהירות.'),L('aba','climb','tree','calm'),L('aba','pick','cat','happy'),L('aba','down','','happy')]},
+  {p:'garden',t:'noon',e:'happy',l:[L('yossi','go','cat','happy'),N('יוסי ליטף את החתול, וכולם שמחו.'),L('yossi','pet','cat','happy','say','אתה בטוח עכשיו.'),L('aba','clap','','happy'),L('cat','jump','','happy')]}]},
+ {id:'fm1',t:'המטרייה של דני',cast:[['dani'],['moshe'],['bus']],parts:[
+  {p:'street',t:'cloudy',e:'calm',l:[N('בבוקר יצא דני מהבית לבית הספר.'),L('dani','enter','','happy'),L('bus','enter'),N('פתאום השמיים התכסו, והתחיל לרדת גשם.'),L('dani','stand','','surprised','say','אוי, מתחיל גשם!')]},
+  {p:'street',t:'rain',e:'sad',l:[L('moshe','shiver','','sad'),N('בתחנה עמד משה, חבר מהכיתה, בלי מטרייה.'),L('dani','pick','umbrella','calm'),L('dani','go','moshe','happy','say','שלום משה!'),N('דני פתח את המטרייה והזמין את משה להצטרף.'),L('dani','stand','','happy','say','בוא, יש מקום לשנינו!'),L('moshe','stand','','happy','say','תודה, דני!')]},
+  {p:'schoolst',t:'noon',e:'happy',l:[N('הם הגיעו יחד לבית הספר, יבשים ושמחים.'),L('dani','enter','','happy'),L('moshe','enter','','happy'),L('moshe','shake','dani','happy'),L('dani','wave','','happy')]}]},
+ {id:'fm2',t:'הכלב האבוד',cast:[['yaakov'],['dog'],['man'],['car']],parts:[
+  {p:'street',t:'noon',e:'calm',l:[N('אחרי הלימודים הלך יעקב הביתה ברחוב.'),L('dog','sit','floor','sad'),L('car','enter'),L('yaakov','enter','','happy'),N('ליד הספסל ישב כלב קטן ועצוב, ולא היה לידו אף אחד.'),L('yaakov','go','dog','worried','say','הלכת לאיבוד?')]},
+  {p:'street',t:'noon',e:'worried',l:[L('dog','sit','floor','sad'),L('yaakov','pet','dog','worried'),N('על הקולר היה כתוב מספר טלפון, ויעקב התקשר.'),L('yaakov','phone','','calm','say','מצאתי את הכלב שלך!')]},
+  {p:'street',t:'evening',e:'happy',l:[N('בעל הכלב הגיע בריצה וחיבק את הכלב שלו.'),L('man','run','dog','worried'),L('man','pet','dog','happy','say','סוף סוף מצאתי אותך!'),N('הוא הודה ליעקב, והכלב כשכש בזנב.'),L('man','shake','yaakov','happy','say','תודה רבה!'),L('dog','jump','','happy'),L('yaakov','wave','','happy','say','להתראות!')]}]},
+ {id:'fm3',t:'הזרעים של סבא',cast:[['saba'],['menachem'],['tractor']],parts:[
+  {p:'field',t:'morning',e:'happy',l:[N('סבא ומנחם שתלו זרעים בגינה.'),L('saba','sow','','happy','say','שמים זרע אחד בכל גומה.'),L('menachem','water','','happy')]},
+  {p:'field',t:'noon',e:'worried',l:[N('יום אחד באו ציפורים ורצו לאכול את הזרעים.'),L('menachem','point','bed','worried','say','סבא, הציפורים אוכלות את הזרעים!'),N('סבא ומנחם בנו יחד דחליל עם כובע.'),L('saba','go','scare','calm'),L('saba','build','','calm'),L('menachem','clap','','happy')]},
+  {p:'field',t:'noon',e:'happy',l:[N('הציפורים נבהלו ועפו, והנבטים התחילו לגדול.'),L('menachem','look','bed','surprised','say','תראה, הכול צומח!'),N('בסוף הקיץ צמחו בגינה חמניות גבוהות.'),L('saba','hug','menachem','happy','say','עבדנו יחד, והצלחנו.')]}]},
+ {id:'fm4',t:'הסוכה והרוח',cast:[['aba'],['moshe'],['saba']],parts:[
+  {p:'yard',t:'noon',e:'happy',l:[N('לפני החג בנו אבא ומשה סוכה בחצר וקישטו אותה.'),L('aba','build','','happy'),L('moshe','pick','chain','happy','say','איזה יופי של קישוטים!')]},
+  {p:'yard',t:'morning',e:'sad',l:[N('בלילה נשבה רוח חזקה, והקישוטים נפלו.'),L('moshe','look','table','sad','say','אוי, הכול נפל.'),N('בבוקר הביאו אבא ומשה חבל ופטיש.'),L('aba','pick','hammer','calm'),L('moshe','pick','rope','calm'),N('הם תיקנו את הסוכה וקשרו את הקישוטים חזק.'),L('aba','build','','happy','say','עכשיו זה יחזיק.')]},
+  {p:'yard',t:'evening',e:'happy',l:[N('בערב ישבה כל המשפחה בסוכה ושמחה בחג.'),L('saba','enter','','happy','say','חג שמח!'),L('aba','sing','','happy'),L('moshe','dance','','happy')]}]},
+ {id:'n101',t:'המדף החדש',cast:[['aba'],['yossi']],parts:[
+  {p:'home',t:'noon',e:'happy',l:[N('אבא ויוסי בנו יחד מדף לספרים.'),L('aba','enter','','happy','say','היום בונים מדף!'),L('yossi','jump','','happy'),N('אבא מדד את הקיר בעזרת סרגל ארוך.'),L('aba','go','books','calm')]},
+  {p:'home',t:'noon',e:'calm',l:[N('יוסי החזיק את הקרש, כדי שלא יזוז.'),L('yossi','go','books','calm','say','אני מחזיק חזק.'),N('אחר כך אבא חיזק את המדף בברגים.'),L('aba','build','','calm')]},
+  {p:'home',t:'evening',e:'happy',l:[N('יוסי סידר על המדף את הספרים שלו ושמח.'),L('yossi','pick','book','happy'),L('yossi','go','books','happy'),L('yossi','clap','','happy','say','עכשיו יש לספרים מקום.'),L('aba','hug','yossi','happy')]}]}
+];
+
+/* ספריית הקולות: קול מהשרת או הקלטה של התלמיד, עם שינוי גובה. כשאין, קול של המכשיר */
+const VOX={kid:['קול ילדותי','Puck',5,1,1.5],tiny:['קול של ילד קטן','Puck',8,1,1.85],teen:['קול של נער','Puck',2.5,1,1.2],happy:['קול צעיר ונעים','Puck',0,1.04,1.05],man:['קול מבוגר','Charon',0,1,.85],deep:['קול עבה','Charon',-3.5,.96,.5],old:['קול של סבא','Charon',-1.5,.86,.7],funny:['קול מצחיק','Puck',11,1.08,2]};
+const voxOf=id=>{const d=CHARS[id];return!d?'man':d.k==='a'?'funny':d.k==='v'?'deep':['saba','zaken','rav'].includes(id)?'old':d.s<.9?'tiny':d.s<1.05?'kid':d.s<1.22?'teen':'man'};
+const RFX={0:'הקול שלי, בלי שינוי',5:'ילדותי יותר',9:'מצחיק וגבוה','-4':'עבה יותר'};
+const AU=(()=>{let ctx=null,out=null,cur=new Set(),host=null,limited=false;const buf=new Map(),wait=new Map();
+  const C=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();out=ctx.createGain();out.connect(ctx.destination)}return ctx};
+  /* מתיחה בזמן בלי לשנות את הגובה, ואז ניגון מהיר או איטי: כך הגובה משתנה והאורך נשמר */
+  function stretch(b,f){if(Math.abs(f-1)<.01)return b;const sr=b.sampleRate,x=b.getChannelData(0),W=Math.round(sr*.042),H=W>>1,S=Math.round(sr*.011),n=Math.floor(x.length*f),y=new Float32Array(n+W),w=new Float32Array(W);for(let i=0;i<W;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/W);
+    let prev=0;for(let o=0;o+W<n+W;o+=H){let p=Math.round(o/f);if(o){const want=prev+H;let best=-1e9,bi=p;for(let k=-S;k<=S;k+=6){const q=p+k;if(q<0||q+W>=x.length||want+W>=x.length)continue;let c=0;for(let i=0;i<H;i+=5)c+=x[q+i]*x[want+i];if(c>best){best=c;bi=q}}p=bi}if(p<0||p+W>=x.length)break;for(let i=0;i<W;i++)y[o+i]+=x[p+i]*w[i];prev=p}
+    const r=ctx.createBuffer(1,y.length,sr);r.copyToChannel(y,0);return r}
+  const dec=ab=>new Promise((ok,no)=>{const p=C().decodeAudioData(ab,ok,no);p&&p.catch&&p.catch(no)});
+  const keyOf=(x,vox,l)=>l&&l.r?'r|'+l.r+'|'+(l.rf||0):x.trim()+'|'+vox;
+  function prep(x,vox,l,make){const k=keyOf(x,vox,l);if(buf.has(k))return Promise.resolve(buf.get(k));if(wait.has(k))return wait.get(k);if(!C()||!host)return Promise.resolve(null);
+    const V=VOX[vox]||VOX.man,semi=l&&l.r?+(l.rf||0):V[2],tempo=l&&l.r?1:V[3],f=Math.pow(2,semi/12);
+    const src=l&&l.r?host.recGet(l.r).then(b=>b.arrayBuffer()):host.voice?host.voice(x.trim(),V[1],!!make&&!limited).catch(e=>{if(String(e)==='rate_limited')limited=true;return null}):Promise.resolve(null);
+    const p=src.then(ab=>ab?dec(ab):null).then(b=>{wait.delete(k);if(!b)return null;const r={b:stretch(b,f/tempo),f};buf.set(k,r);return r}).catch(()=>{wait.delete(k);return null});wait.set(k,p);return p}
+  function play(r){const c=C();if(c.state==='suspended')c.resume();const s=c.createBufferSource(),h={done:false,dur:r.b.duration/r.f};s.buffer=r.b;s.playbackRate.value=r.f;s.connect(out);s.onended=()=>{h.done=true;cur.delete(s)};s.start();cur.add(s);return h}
+  const syn=window.speechSynthesis;let VO=null;const findV=()=>{VO=syn?.getVoices?.().find(v=>/^(he|iw)/i.test(v.lang))||null};if(syn){findV();syn.addEventListener?.('voiceschanged',findV)}
+  function device(x,vox){if(!VO)return null;const V=VOX[vox]||VOX.man,u=new SpeechSynthesisUtterance(x),h={done:false,u};u.voice=VO;u.lang=VO.lang;u.rate=.92*V[3];u.pitch=V[4];u.raw=true;u.onend=u.onerror=()=>{h.done=true};syn.speak(u);return h}
+  return{set host(h){host=h},prep,play,device,get(x,vox,l){return buf.get(keyOf(x,vox,l))},drop(id){for(const k of buf.keys())if(k.startsWith('r|'+id+'|'))buf.delete(k)},
+    stop(){cur.forEach(s=>{try{s.onended=null;s.stop()}catch(e){}});cur.clear();try{syn?.cancel()}catch(e){}if(ctx&&ctx.state==='suspended')ctx.resume()},
+    pause(p){if(ctx)p?ctx.suspend():ctx.resume();try{p?syn?.pause():syn?.resume()}catch(e){}},wake(){const c=C();if(c&&c.state==='suspended')c.resume()},
+    tap(){const c=C();if(!c||!c.createMediaStreamDestination)return null;const d=c.createMediaStreamDestination();out.connect(d);return{stream:d.stream,off(){try{out.disconnect(d)}catch(e){}}}},
+    get hasDevice(){return!!VO},get limited(){return limited},honk(){const c=C();if(!c)return;[330,415].forEach(q=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.connect(g).connect(out);o.start();o.stop(c.currentTime+.6)})}}})();
+
+/* מסיפור כתוב לתסריט: מזהה מי, איפה, מתי, מה עשו ומה הרגישו, רק מתוך המאגר */
+const canV=p=>PLACES[p].out&&!['yard','field','play'].includes(p);
+const bareW=w=>w.replace(/[\u0591-\u05C7]/g,'').replace(/[^\u05D0-\u05EA]/g,'');
+const preW=w=>{const o=[w];let s=w;while(s.length>2&&'והבלמכש'.includes(s[0])){s=s.slice(1);o.push(s)}return o};
+const hitW=(w,name)=>{const n=name.split(' ').map(bareW),k=n[0].replace(/^ה/,'');return preW(w).some(q=>q===n[0]||(k.length>2&&q===k))};
+const BOYN='דוד יונתן אברהם שמואל אהרן שמעון יצחק ברל מוטי שלמה אריה אלי רפי רפאל גדי אורי יהודה לוי בני אבי מאיר צבי ישראל נחום עמוס ברוך עקיבא הלל יואל זלמן אשר יוסף אליהו ראובן בנימין שלום גבריאל אפרים יאיר איתן'.split(' ');
+const GROWN={הדוור:'postman',הנהג:'driver',הנגר:'carpenter',השומר:'police',השכן:'dod',דודו:'dod',אביו:'aba',סבו:'saba',המוכר:'seller',האופה:'baker',הנחתום:'baker',הסנדלר:'carpenter',השען:'zaken',הזקן:'zaken',ילד:'shmuli',אחיו:'chaim',חבר:'chaim',חברו:'chaim',גור:'dog',הגור:'dog',עיזים:'goat',העיזים:'goat',פרות:'cow',כבשים:'sheep',חתולה:'cat',הקטר:'train'};
+const PL={הלכו:'הלך',הולכים:'הולך',רצו:'',רצים:'רץ',ישבו:'ישב',יושבים:'יושב',נכנסו:'נכנס',הגיעו:'הגיע',באו:'בא',חזרו:'חזר',יצאו:'יצא',קפצו:'קפץ',רקדו:'רקד',שרו:'שר',אכלו:'אכל',שתו:'שתה',בנו:'בנה',תיקנו:'תיקן',ראו:'ראה',הסתכלו:'הסתכל',צחקו:'צחק',בכו:'בכה',מצאו:'מצא',חיפשו:'חיפש',נתנו:'נתן',הביאו:'הביא',לקחו:'לקח',מחאו:'מחא',טיפסו:'טיפס',שתלו:'שתל',ישנו:'ישן',עמדו:'עמד',נופפו:'נופף',חיבקו:'חיבק',כתבו:'כתב',קראו:'קרא',התפללו:'התפלל',נסעו:'נסע',שיחקו:'שיחק',משחקים:'משחק',ירדו:'ירד',שמחים:'שמח',שמחו:'שמח',שיחק:'קפץ',משחק:'קפץ',תפס:'הרים',החזיק:'הרים',דפק:'דופק',בחר:'לקח',הגיש:'נתן',הושיט:'נתן',ניגש:'הלך',צעד:'הלך',מיהר:'רץ',נבהל:'מפחד',פחד:'מפחד',נבהלו:'מפחד',דאג:'מודאג',דואג:'מודאג',הופתע:'מופתע',כעס:'כועס',התבייש:'מתבייש',התאכזב:'עצוב',נעצב:'עצוב',התעייף:'עייף',נרגע:'רגוע',חייך:'צחק',בנתה:'בנה'};
+const sents=t=>{const o=[];let c='',q=false;for(const ch of t.replace(/\r/g,'')){if('"״”“'.includes(ch))q=!q;if(ch==='\n'){if(c.trim())o.push(c.trim());c='';q=false;continue}c+=ch;if(!q&&'.!?'.includes(ch)){if(c.trim())o.push(c.trim());c=''}else if(!q&&'"״”'.includes(ch)&&/[.!?]["״”]$/.test(c)){o.push(c.trim());c=''}}if(c.trim())o.push(c.trim());return o.filter(x=>/[א-ת]/.test(x)&&!/^["״”.!?]+$/.test(x))};
+function Script(film){
+  const MAX=8,has=id=>film.cast.some(c=>c.id===id),add=(id,n)=>{if(has(id))return id;if(film.cast.length>=MAX)return null;film.cast.push({id,n:n||CHARS[id].n,v:voxOf(id)});return id};
+  const kids=['yossi','dani','moshe','yaakov','menachem','natan','chaim','shmuli'];let last=null;
+  /* מילה -> דמות. שם פרטי שאינו במאגר מקבל ילד פנוי מהמאגר */
+  const who=(w,next)=>{const c=film.cast.find(c=>preW(w).some(q=>q===bareW(c.n))||hitW(w,c.n));if(c)return c.id;
+    for(const q of preW(w).slice(0,3)){if(GROWN[q])return add(GROWN[q],q.startsWith('ה')||['אביו','סבו','דודו','אחיו','חברו'].includes(q)?undefined:undefined)}
+    const k=Object.entries(CHARS).find(([id,d])=>preW(w).slice(0,3).includes(bareW(d.n))||(d.n[0]==='ה'&&d.n.length>3&&preW(w).slice(0,3).includes(bareW(d.n).slice(1))));if(k){if(k[0]==='natan'&&last&&!/^(הלך|ישב|רץ|אמר|היה|קם|בא|ראה)/.test(next||''))return null;return add(k[0])}
+    const b=BOYN.find(n=>w===n||w==='ו'+n||w==='ל'+n||w==='של'+n);if(b){const free=kids.find(i=>!has(i));return free?add(free,b):null}return null};
+  const verbOf=(w,c)=>{const kd=CHARS[c]?.k||'p',f=[w];if(/^[וש]/.test(w)&&w.length>2)f.push(w.slice(1));if(/^(וש|כש)/.test(w)&&w.length>3)f.push(w.slice(2));for(let q of f){q=PL[q]??q;for(const[a,d]of Object.entries(ACTS))if(d.k.includes(kd)&&d.w.split(' ').includes(q)&&q!=='שם')return a}return null};
+  const emoOf=w=>{for(const q0 of preW(w)){const q=PL[q0]??q0;const e=Object.entries(EMO).find(([,n])=>n===q);if(e)return e[0]}return''};
+  function line(s,pt){const out=[];let txt=s,x='',m='say',sp=null;
+    const A=txt.match(/^(.*?)\s*[,:]?\s*["״“„]([^"״”]+)["״”]\s*,?\s*(.*)$/),B=!A&&txt.match(/^(.*?\s?(?:אומר|אמר|אמרו|צעק|שאל|קרא|ענה|לחש|חשב|חושב|צועק|שואל|עונה)[^:]{0,24}):\s*(.+)$/);
+    if(A){x=A[2];txt=A[1]+' '+A[3]}else if(B){x=B[2];txt=B[1]}if(x){m=/חשב|חושב|אמר לעצמו|היה אומר לעצמו/.test(txt)?'think':'say';x=x.trim().replace(/,$/,'')}
+    const ws=txt.split(/\s+/).map(bareW).filter(Boolean);let subj=null,acts=[],cur=null,emo='';const seen=[];
+    ws.forEach((w,i)=>{const pv=ws[i-1]||'',id=who(w,ws[i+1]);
+      if(id){seen.push(id);const obj=/^(את|אל|עם|על|ליד|אצל|של|לידו)$/.test(pv)||(w[0]==='ל'&&!bareW(CHARS[id].n).startsWith('ל')&&!film.cast.some(c=>bareW(c.n)===w));if(obj&&cur){cur.who=id;return}if(!subj||!cur){subj=id;if(cur&&!cur.c)cur.c=id;else if(cur&&cur.auto){cur.c=id;cur.auto=0}}else if(cur&&cur.i===i-1&&cur.auto){cur.c=id;cur.auto=0;subj=id}else if(!/^ו/.test(w))cur.who=cur.who||id;else subj=subj||id;return}
+      const e=emoOf(w);if(e){if(cur)cur.e=e;else emo=e;return}
+      const v=pv!=='לא'&&!(x&&/^(קרא|קורא)$/.test(w))?verbOf(w,subj||last||film.cast[0]?.id):null;if(v){cur={a:v,c:subj||last,auto:!subj,i};acts.push(cur);return}
+      const it=Object.entries(ITEMS).find(([,n])=>hitW(w,n)),sp0=Object.entries(PLACES[pt.p].spots).find(([,q])=>hitW(w,q.n)||(q.al||[]).some(n=>hitW(w,n)));if(cur){if(it&&!cur.it)cur.it=it[0];if(sp0&&!cur.sp)cur.sp=sp0[0]}});
+    subj=subj||last;
+    for(const q of acts.slice(0,3)){const c=q.c||subj||film.cast[0]?.id;if(!c||!CHARS[c])continue;if(CHARS[c].k==='v'&&!canV(pt.p))continue;let a=q.a;const l=L(c,a,'',q.e||emo);const T=ACTS[a].t;
+      if(T==='give'){l.t=q.who||film.cast.find(z=>z.id!==c&&CHARS[z.id].k!=='v')?.id||'';l.i=q.it||'gift';if(!l.t)l.a=a='pick',l.t=l.i}
+      else if(T==='item')l.t=q.it||'key';else if(T==='pick'){l.t=q.it||(q.who&&CHARS[q.who].k==='a'?q.who:'');if(!l.t){l.a='stand'}}
+      else if(T==='who'){l.t=q.who||'';if(!l.t)l.a='stand'}else if(T==='climb')l.t='tree';else if(T==='sit')l.t=q.sp&&PLACES[pt.p].spots[q.sp].s?q.sp:Object.entries(PLACES[pt.p].spots).find(([,z])=>z.s)?.[0]||'floor';
+      else if(T){l.t=q.sp||q.who||'';if(!l.t){if(a==='go')l.a='enter';else if(a==='run'||a==='look'||a==='point'||a==='hide')l.t=Object.keys(PLACES[pt.p].spots)[0];else l.a='stand'}}
+      if(l.t===c){l.a='stand';l.t=''}if(l.a==='climb'&&!PLACES[pt.p].spots.tree)l.a='jump',l.t='';out.push(l)}
+    if(x){const c=subj||film.cast.find(z=>CHARS[z.id].k==='p')?.id;const t=out.length&&out[out.length-1].c===c?out[out.length-1]:null;if(c){if(t)t.x=x,t.m=m;else out.push(L(c,CHARS[c].k==='v'?'stop':'stand','',emo,m,x))}}
+    else if(!out.length&&subj&&seen.length)out.push(L(subj,CHARS[subj].k==='v'?'stop':(CHARS[subj].k==='a'?'look':'stand'),CHARS[subj].k==='a'?Object.keys(PLACES[pt.p].spots)[0]:'',emo));
+    else if(!out.length&&emo&&last)out.push(L(last,'stand','',emo));
+    if(subj)last=subj;const hs=t=>/[א-ת]/.test(t||'');if(A){const a=A[1].trim(),z=A[3].trim().replace(/^[,.\s]+/,'');return[...(hs(a)&&a.split(/\s+/).length>2?[N(a.replace(/[,:]*$/,':'))]:[]),...out,...(hs(z)&&z.split(/\s+/).length>3?[N(z)]:[])]}if(B)return txt.split(/\s+/).length<4?out:[N(txt.trim()+':'),...out];return[N(s),...out]}
+  const place=t=>{const ws=t.split(/\s+/).map(bareW);if(/בית הספר|לכיתה|בכיתה|הכיתה|בשיעור/.test(t))return/דרך לבית הספר|ליד בית הספר/.test(t)?'schoolst':'school';if(/בית הכנסת/.test(t))return'shul';if(/בית המדרש|ישיבה/.test(t))return'beit';if(/מטבח|הביתה|בבית|בחדר|במיטה|בסלון|בעליית/.test(t))return'home';if(/חנות|מכולת|שוק|מאפייה|מדף/.test(t))return'shop';if(/סוכה/.test(t))return'yard';if(/שדה|חווה|מטע|כרם|ערוגה|זרעים/.test(t))return'field';if(/יער|הר |מערה|מחנה/.test(t))return'forest';if(/ים |חוף|סירה|דייג|גלים/.test(t))return'sea';if(/תחנה|אוטובוס|רחוב|כביש|שכונה|מכונית|לעיר/.test(t))return'street';if(/משחקים|נדנדה|מגלשה|מגרש/.test(t))return'play';if(/גינה|חצר|עץ|פארק/.test(t))return'garden';return''};
+  const time=t=>/גשם|סערה/.test(t)?'rain':/עננים|מעונן/.test(t)?'cloudy':/לילה|חצות/.test(t)?'night':/ערב/.test(t)&&!/ערב שבת/.test(t)?'evening':/צהריים/.test(t)?'noon':/בוקר|שחר|זריחה/.test(t)?'morning':'';
+  const mood=t=>/שמח|צחק|חייך|תודה|הצליח/.test(t)?'happy':/עצוב|בכה|דמעות|נאנח|התאכזב/.test(t)?'sad':/פחד|נבהל|רעד/.test(t)?'scared':/דאג|חיפש|אבד|לא מצא|שבור|נשבר/.test(t)?'worried':/כעס/.test(t)?'angry':'';
+  return{line,place,time,mood,add,
+    scene(text,pt){const r=[];for(const s of sents(text))r.push(...line(s,pt));return r},
+    set last(v){last=v}}}
+/* סיפור שלם -> סצנות. groups: רשימות משפטים, סצנה לכל רשימה */
+function fromText(title,groups){const film={v:3,t:title,cast:[],nv:'happy',cc:1,parts:[]};let p='garden',t='noon';const all=groups.flat().join(' ');const S=Script(film);p=S.place(groups[0].join(' ')+' ')||S.place(all+' ')||'garden';
+  groups.forEach((g,i)=>{const tx=g.join(' ')+' ';p=S.place(tx)||p;t=S.time(tx)||(t==='rain'?'noon':t);const pt={p,t,e:S.mood(tx)||(i?'calm':'calm'),l:[],txt:g.join(' ')};pt.l=S.scene(tx,pt);film.parts.push(pt)});
+  if(!film.cast.length)film.cast.push({id:'yossi',n:CHARS.yossi.n,v:'kid'});return film}
+const splitStory=ss=>{const n=ss.length,k=Math.max(3,Math.min(5,Math.round(n/2)));const g=Array.from({length:Math.min(k,n)},()=>[]);ss.forEach((s,i)=>g[Math.min(g.length-1,Math.floor(i*g.length/n))].push(s));return g};
+const actsIn=f=>f.parts.reduce((a,p)=>a+p.l.filter(l=>l.c!=='_n').length,0);
+
+/* אולפן הסרטים: התלמיד כותב סיפור או בוחר מהספרייה, והדמויות משחקות אותו */
+const Studio=(()=>{
+let root=null,H=null,U=null,sraf=0,slast=0,T={},jobs=[],sig=0,rec=null,mic=null,saveT=0,vid=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),clone=o=>JSON.parse(JSON.stringify(o)),$=s=>root&&root.querySelector(s),$$=s=>root?[...root.querySelectorAll(s)]:[];
+const uid=()=>Math.random().toString(36).slice(2,10),GR=[['p','אנשים'],['a','בעלי חיים'],['v','כלי תחבורה']];
+const IC={up:'<path d="M6 14l6-6 6 6"/>',down:'<path d="M6 10l6 6 6-6"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',pen:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',plus:'<path d="M12 5v14M5 12h14"/>',ok:'<path d="M5 13l4 4L19 7"/>'},svg=k=>`<svg class="s3i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const opt=(o,v)=>o.map(([k,n])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${esc(n)}</option>`).join('');
+const film=()=>U.film,part=()=>film().parts[U.part],pname=(i,n)=>i===0?'התחלה':i===n-1?'סוף':n>3?'אמצע '+i:'אמצע';
+const nm=id=>film().cast.find(c=>c.id===id)?.n||CHARS[id]?.n||'',vx=id=>id==='_n'?(film().nv||'happy'):(film().cast.find(c=>c.id===id)?.v||voxOf(id));
+function save(){if(!film())return;film().up=Date.now();clearTimeout(saveT);saveT=setTimeout(flush,500)}
+function flush(){clearTimeout(saveT);saveT=0;if(U&&film()&&H){const i=H.films.findIndex(f=>f.id===film().id);if(i<0)H.films.push(film());else H.films[i]=film();H.save(H.films)}}
+/* ---------- תסריט ---------- */
+const ACT=c=>Object.entries(ACTS).filter(([,a])=>a.k.includes(CHARS[c].k)),verb=(c,a)=>{const d=CHARS[c],v=(d.k==='v'&&ACTS[a].vv)||ACTS[a].v;return d.f?v[1]||fem(v[0]):v[0]},fem=v=>({קופץ:'קופצת',מסתכל:'מסתכלת',נמצא:'נמצאת',יורד:'יורדת',ישן:'ישנה',רועד:'רועדת',מתחבא:'מתחבאת'})[v]||v;
+const heN=n=>n.startsWith('ה')&&n.length>3&&!['הלל','הראל','הושע'].includes(n.split(' ')[0]);
+function targets(l,pt){const P=PLACES[pt.p].spots,a=ACTS[l.a],o=[],sp=q=>Object.entries(P).forEach(([k,s])=>q(s)&&o.push([k,s.n])),ch=q=>film().cast.forEach(c=>c.id!==l.c&&q(CHARS[c.id])&&(canV(pt.p)||CHARS[c.id].k!=='v')&&o.push([c.id,c.n])),it=()=>Object.entries(ITEMS).forEach(([k,n])=>o.push([k,'ה'+n]));
+  switch(a.t){case'any':sp(()=>1);ch(()=>1);break;case'sit':sp(s=>s.s);o.push(['floor','הרצפה']);break;case'climb':sp(s=>s.c);break;case'top':sp(s=>s.c||s.s);break;case'who':case'give':ch(d=>d.k!=='v');break;case'item':it();break;case'pick':it();ch(d=>d.k==='a'&&d.s<1.3)}return o}
+function fix(l,pt){if(l.c==='_n')return l;if(!film().cast.some(c=>c.id===l.c))l.c=film().cast[0].id;if(!ACTS[l.a]?.k.includes(CHARS[l.c].k))l.a=CHARS[l.c].k==='v'?'enter':'stand';const t=targets(l,pt);if(!ACTS[l.a].t)l.t='';else if(!t.some(x=>x[0]===l.t))l.t=t[0]?.[0]||'';if((l.a==='give'||l.a==='throw')&&!ITEMS[l.i])l.i='ball';return l}
+function sentence(l,pt){if(l.c==='_n')return l.x?esc(l.x):'<em>כאן כותבים את משפט המספר</em>';const a=ACTS[l.a],d=CHARS[l.c],g=targets(l,pt).find(x=>x[0]===l.t)?.[1];let s=esc(nm(l.c))+' '+verb(l.c,l.a);
+  if(l.a==='give'||l.a==='throw')s+=g?' ל'+esc(heN(g)?g.slice(1):g)+' את ה'+ITEMS[l.i]:' ...';else if(a.t&&g)s+=' '+(l.a==='search'?'את':a.p)+' '+esc(g);
+  if(d.k!=='v'&&l.e)s+=`, ${d.f?'והיא':'והוא'} ${EMO[l.e]}${d.f?({שמח:'ה',עצוב:'ה'}[EMO[l.e]]||''):''}`;s+='.';if(d.k==='v'&&!canV(pt.p))s+=' <em>(כלי תחבורה מופיע רק ברחוב או במקום פתוח)</em>';if(l.x)s+=` <em>${l.m==='think'?'חושב':'אומר'}:</em> „${esc(l.x)}”`;return s}
+/* ---------- תמונות של המאגר ---------- */
+const pic=(k,id,w,h)=>`<canvas data-pic="${k}${id}" width="${w}" height="${h}" aria-hidden="true"></canvas>`;
+const paint=()=>$$('canvas[data-pic]').forEach(c=>{const s=T[c.dataset.pic];if(s)c.getContext('2d').drawImage(s,0,0,c.width,c.height)});
+function thumbs(){const need=[...new Set($$('canvas[data-pic]').map(c=>c.dataset.pic))].filter(k=>!T[k]);if(!need.length||thumbs.on)return;thumbs.on=1;const my=sig;(function next(){if(!root||my!==sig||Dir.playing){thumbs.on=0;return}for(let i=0;i<4&&need.length;i++){const q=need.shift(),k=q[0],c=document.createElement('canvas');c.width=k==='c'?176:240;c.height=k==='c'?176:160;try{Dir.thumb(k,q.slice(1),c.width,c.height,c.getContext('2d'))}catch(e){}T[q]=c}paint();if(need.length)return setTimeout(next,0);thumbs.on=0;fitS(1);preview()})()}
+/* ---------- דף הבית של האולפן ---------- */
+function home(){flush();stop();U={view:'home',lib:U?.lib||0,del:''};const lib=library();
+  root.innerHTML=`<section class="s3hero"><div><h1>אולפן הסרטים</h1><p>כותבים סיפור או בוחרים סיפור מהספרייה, והדמויות משחקות אותו: הולכות, יושבות, מצביעות, שמחות ומדברות.</p><button class="btn primary lg" data-new="blank">${svg('pen')}לכתוב סיפור משלי</button></div>${pic('p','street',240,160)}</section>
+  ${H.films.length?`<section class="card"><h2>הסרטים שלי</h2><div class="s3cards">${H.films.slice().reverse().map(f=>`<div class="s3card"><button data-openf="${f.id}">${pic('p',f.parts[0].p,240,160)}<b>${esc(f.t)}</b><span class="small">${f.parts.length} סצנות</span></button><div class="row"><button class="btn sm" data-playf="${f.id}">${svg('play')}הקרנה</button><button class="btn sm quiet" data-delf="${f.id}">מחיקה</button></div></div>`).join('')}</div></section>`:''}
+  <section class="card"><h2>סיפורים מוכנים להסרטה</h2><p class="small">התסריט כבר כתוב. אפשר לצפות, לשנות מה שרוצים ולהוסיף קולות.</p><div class="s3cards">${STORIES.map(s=>`<div class="s3card"><button data-new="${s.id}">${pic('p',s.parts[Math.min(1,s.parts.length-1)].p,240,160)}<b>${esc(s.t)}</b></button></div>`).join('')}</div></section>
+  <section class="card"><h2>סיפורים מהספרייה</h2><p class="small">בוחרים סיפור, והאולפן מחלק אותו לסצנות ומכין תסריט ראשון. משם ממשיכים לבנות לבד.</p><div class="row s3lv" role="group" aria-label="דרגה">${[0,1,2,3,4,5].map(n=>`<button class="chip" data-lib="${n}" aria-pressed="${n===U.lib}">${n?'דרגה '+n:'הכול'}</button>`).join('')}</div><div class="s3lib">${lib.filter(s=>!U.lib||s.lvl===U.lib).map(s=>`<button data-new="lib:${esc(s.id)}"><b>${esc(s.t)}</b><span class="small">דרגה ${s.lvl}</span></button>`).join('')}</div></section>
+  ${H.oldCount!=null?`<section class="card s3old"><h2>הסטודיו המצויר</h2><p class="small">הסטודיו הקודם, עם הציורים והגרירה, נשאר כאן${H.oldCount?` יחד עם ${H.oldCount===1?'הסרט שבנית בו':H.oldCount+' הסרטים שבנית בו'}`:''}.</p><button class="btn" data-old>לסטודיו המצויר</button></section>`:''}`;
+  thumbs()}
+let LIB=null;function library(){if(LIB&&LIB.src===H.library)return LIB;LIB=H.library.filter(s=>{if(STORIES.some(q=>q.t===s.t))return false;const f=fromText(s.t,splitStory(s.s));const n=f.cast.length;return actsIn(f)>=3&&n}).sort((a,b)=>a.lvl-b.lvl);LIB.src=H.library;return LIB}
+function create(k){let f;if(k==='blank'){f={v:3,t:'הסרט שלי',cast:[{id:'yossi',n:CHARS.yossi.n,v:'kid'},{id:'dani',n:CHARS.dani.n,v:'kid'}],nv:'happy',cc:1,parts:['calm','worried','happy'].map((e,i)=>({p:'garden',t:['morning','noon','evening'][i],e,l:[],txt:''}))}}
+  else if(k.startsWith('lib:')){const s=H.library.find(x=>String(x.id)===k.slice(4));f=fromText(s.t,s.g||splitStory(s.s))}
+  else{const s=STORIES.find(x=>x.id===k);f={v:3,t:s.t,nv:'happy',cc:1,cast:s.cast.map(([id,n])=>({id,n:n||CHARS[id].n,v:voxOf(id)})),parts:clone(s.parts).map(p=>({...p,txt:p.l.filter(l=>l.c==='_n').map(l=>l.x).join(' ')}))}}
+  f.id=uid();while(H.films.length>=20)H.films.shift();H.films.push(f);H.track&&H.track();edit(f,k==='blank'?'story':'script')}
+/* ---------- העורך ---------- */
+function edit(f,tab){U={view:'edit',film:f,tab:tab||'script',part:0,open:-1,msg:'',ask:'',info:{},only:null};
+  root.innerHTML=`<div class="s3top"><button class="btn sm" data-home>‹ הסרטים שלי</button><input class="s3name" data-title maxlength="40" value="${esc(f.t)}" aria-label="שם הסרט"><button class="btn primary lg" data-playall>${svg('play')}הקרנת הסרט</button></div>
+  <div class="s3main"><div class="s3left"><div class="s3cin"><div class="s3stage"><div class="s3cv"></div><div class="f3-bub"></div><div class="s3chip"></div><div class="s3cap" hidden></div><div class="s3fade"></div><div class="s3card2" hidden></div></div><div class="s3ctl"><button class="btn" data-pause>השהיה</button><button class="btn" data-again>מהתחלה</button><button class="btn" data-exit>חזרה לתסריט</button></div></div>
+  <div class="s3under"><button class="btn" data-playpart></button><button class="btn" data-tog="mute"></button><button class="btn" data-tog="cc"></button><button class="btn" data-video>הורדת הסרט כווידאו</button></div><p class="s3msg" role="status"></p><p class="small" id="copied" role="status"></p></div>
+  <div class="s3ed"><div class="s3tabs" role="tablist">${[['story','הסיפור'],['cast','הדמויות'],['script','התסריט'],['voice','קולות ודיבוב']].map(([k,n])=>`<button role="tab" data-tab="${k}">${n}</button>`).join('')}</div><div class="s3pan card"></div></div></div>`;
+  start();Dir.use(scb);$('.s3cv').append(el);state=null;draw();fitS(1);slast=performance.now();if(!sraf)sraf=requestAnimationFrame(sloop);save()}
+const scenes=()=>`<div class="s3sc" role="group" aria-label="הסצנות">${film().parts.map((p,i)=>`<button data-part="${i}" aria-pressed="${i===U.part}"><b>${pname(i,film().parts.length)}</b><span>${PLACES[p.p].n}</span></button>`).join('')}${film().parts.length<8?`<button class="s3add" data-addsc aria-label="להוסיף סצנה">${svg('plus')}<span>סצנה</span></button>`:''}</div>`;
+function draw(){if(!U||U.view!=='edit')return;const f=film();if(U.part>=f.parts.length)U.part=f.parts.length-1;f.parts.forEach(p=>p.l.forEach(l=>fix(l,p)));const pt=part();if(U.open>=pt.l.length)U.open=-1;
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===U.tab));$('[data-playpart]').innerHTML=svg('play')+'רק ה'+pname(U.part,f.parts.length);tog();
+  const sc=$$('.s3row').map(r=>r.scrollLeft),h={story:hStory,cast:hCast,script:hScript,voice:hVoice}[U.tab]();$('.s3pan').innerHTML=h;const rw=$$('.s3row');if(rw.length===sc.length)rw.forEach((r,i)=>r.scrollLeft=sc[i]);$('.s3msg').textContent=U.msg;paint();thumbs();save()}
+const tog=()=>{const m=$('[data-tog=mute]'),c=$('[data-tog=cc]');m.textContent=film().mute?'קול: כבוי':'קול: פועל';m.setAttribute('aria-pressed',!film().mute);c.textContent=film().cc?'כתוביות: מוצגות':'כתוביות: כבויות';c.setAttribute('aria-pressed',!!film().cc)};
+/* לשונית 1: הסיפור */
+function checks(pt,tx){const t=tx||'',n=pt.l;return[['מי?',n.some(l=>l.c!=='_n')],['איפה?',!!Script({cast:[],parts:[]}).place(t+' ')||n.length>0&&U.info[U.part]===undefined],['מתי?',!!Script({cast:[]}).time(t)],['מה קרה?',n.some(l=>l.c!=='_n'&&!['stand','stop'].includes(l.a))]]}
+function hStory(){const f=film();return`<h2>כותבים את הסיפור</h2><p class="small">כותבים משפטים קצרים וברורים: מי, איפה, מה הוא עושה ואיך הוא מרגיש. למשל: <b>בבוקר יוסי הלך אל העץ. הוא היה עצוב. דני אמר: בוא נשחק!</b></p>
+  ${f.parts.map((p,i)=>{const r=U.info[i];return`<div class="s3st"><div class="s3sth"><h3>${pname(i,f.parts.length)}</h3>${f.parts.length>2?`<button class="btn sm quiet" data-delsc="${i}">${U.ask==='sc'+i?'בטוח? לוחצים שוב':'מחיקת הסצנה'}</button>`:''}</div><textarea data-txt="${i}" rows="4" maxlength="900" aria-label="הסיפור: ${pname(i,f.parts.length)}" placeholder="${['איפה ומתי זה קורה? מי נמצא שם?','מה קרה פתאום? מה עשו?','איך זה נגמר? מה הרגישו?'][i===0?0:i===f.parts.length-1?2:1]}">${esc(p.txt||'')}</textarea><div class="row"><button class="btn navy" data-make="${i}">${U.ask==='mk'+i?'להחליף את התסריט של הסצנה? לוחצים שוב':'להפוך לתסריט'}</button></div>${r?`<div class="s3info" role="status">${r}</div>`:''}</div>`}).join('')}
+  <div class="row">${f.parts.length<8?`<button class="btn" data-addsc>${svg('plus')}הוספת סצנה</button>`:''}<button class="btn" data-tab="script">להמשיך לתסריט</button></div>
+  <details class="s3help"><summary>אילו מילים האולפן מבין?</summary><p><b>פעולות:</b> ${[...new Set(Object.values(ACTS).filter(a=>a.k!=='v').map(a=>a.v[0]))].join(', ')}.</p><p><b>רגשות:</b> ${Object.values(EMO).join(', ')}.</p><p><b>חפצים:</b> ${Object.values(ITEMS).join(', ')}.</p><p><b>מקומות:</b> ${Object.values(PLACES).map(p=>p.n).join(', ')}.</p><p>משפט שאין בו פעולה מהרשימה נשאר בסרט, והמספר מקריא אותו.</p></details>`}
+function make(i){const f=film(),p=f.parts[i],tx=(p.txt||'').trim();if(!tx){U.info[i]='קודם כותבים כאן לפחות משפט אחד.';draw();return}if(p.l.length&&U.ask!=='mk'+i&&!p.auto){U.ask='mk'+i;draw();return}U.ask='';const S=Script(f),n0=f.cast.map(c=>c.id),pl=S.place(tx+' '),ti=S.time(tx),mo=S.mood(tx);if(pl)p.p=pl;if(ti)p.t=ti;if(mo)p.e=mo;
+  if(i>0){const pv=f.parts[i-1].l.filter(l=>l.c!=='_n').pop();if(pv)S.last=pv.c}p.l.forEach(l=>l.r&&H.recDel(l.r));p.l=S.scene(tx,p);p.auto=1;const a=p.l.filter(l=>l.c!=='_n'),nw=f.cast.filter(c=>!n0.includes(c.id)&&a.some(l=>l.c===c.id||l.t===c.id));
+  /* דמויות פתיחה שאף אחד לא השתמש בהן מפנות מקום */
+  if(f.parts.every(q=>q.l.length||!q.txt))f.cast=f.cast.filter(c=>f.parts.some(q=>q.l.some(l=>l.c===c.id||l.t===c.id))||!n0.includes(c.id));if(!f.cast.length)f.cast=[{id:'yossi',n:CHARS.yossi.n,v:'kid'}];
+  U.part=i;U.info[i]=(a.length?`<b>מוכן.</b> מה יקרה בסצנה: ${a.map(l=>sentence(l,p)).join(' ')}`:'לא מצאתי פעולה שהאולפן מכיר, ולכן המספר יקריא את המשפטים. אפשר להוסיף מילים כמו הולך, יושב, מצביע או שמח.')+(nw.length?` <br>דמויות חדשות: ${nw.map(c=>esc(c.n)).join(', ')}.`:'')+`<div class="s3chk">${[['מי',a.length],['איפה',pl],['מתי',ti],['מה קרה',a.some(l=>!['stand','stop'].includes(l.a))],['מה הרגישו',a.some(l=>l.e)]].map(([n,v])=>`<span class="${v?'on':''}">${v?svg('ok'):''}${n}${v?'':'?'}</span>`).join('')}</div>`;draw();preview()}
+/* לשונית 2: הדמויות */
+function hCast(){const f=film();return`<h2>מי משחק בסרט?</h2><p class="small">עד 8 דמויות. לוחצים כדי להוסיף או להסיר.</p>${GR.map(([g,n])=>`<h3>${n}</h3><div class="s3row wrap">${Object.entries(CHARS).filter(([id,d])=>d.k===g&&id!=='man').map(([id])=>`<button class="s3pick" data-ch="${id}" aria-pressed="${f.cast.some(c=>c.id===id)}">${pic('c',id,176,176)}${esc(nm(id))}</button>`).join('')}</div>`).join('')}
+  <h3>איך קוראים להם?</h3><div class="s3names">${f.cast.map(c=>`<label>${pic('c',c.id,88,88)}<input data-name="${c.id}" maxlength="14" value="${esc(c.n)}" aria-label="השם של ${CHARS[c.id].n}"></label>`).join('')}</div>`}
+/* לשונית 3: התסריט */
+function hScript(){const f=film(),pt=part();return`${scenes()}<h3>איפה זה קורה?</h3><div class="s3row">${Object.entries(PLACES).map(([k,p])=>`<button class="s3pick pl" data-pl="${k}" aria-pressed="${k===pt.p}">${pic('p',k,240,160)}${p.n}</button>`).join('')}</div>
+  <div class="s3two"><label><span>מתי?</span><select data-pt="t">${opt(Object.entries(TIMES).map(([k,v])=>[k,v[0]]),pt.t)}</select></label><label><span>מה מרגישים בסצנה?</span><select data-pt="e">${opt(Object.entries(EMO),pt.e)}</select></label></div>
+  <h3>מה קורה?</h3><div>${pt.l.map((l,i)=>lineH(l,i,pt)).join('')||'<p>עדיין אין שורות. מוסיפים שורה ראשונה, או כותבים בלשונית ׳הסיפור׳.</p>'}</div>
+  <div class="row"><button class="btn navy" data-add="c">${svg('plus')}מה הדמות עושה</button><button class="btn" data-add="n">${svg('plus')}משפט של המספר</button></div>`}
+function lineH(l,i,pt){const op=U.open===i,n=l.c==='_n',h=`<button class="s3lh" data-open="${i}" aria-expanded="${op}">${n?`<span class="nr">${svg('pen')}</span>`:pic('c',l.c,88,88)}<b data-s="${i}">${sentence(l,pt)}</b>${svg(op?'up':'down')}</button>`;if(!op)return`<div class="s3ln" data-ln="${i}">${h}</div>`;
+  const tools=`<div class="s3ic w"><button data-mv="-1" aria-label="להזיז למעלה">${svg('up')}</button><button data-mv="1" aria-label="להזיז למטה">${svg('down')}</button><button data-del aria-label="למחוק את השורה">${svg('del')}</button></div>`;
+  if(n)return`<div class="s3ln open" data-ln="${i}">${h}<div class="s3lb"><label class="w"><span>מה המספר אומר?</span><textarea data-f="x" rows="2" maxlength="220">${esc(l.x)}</textarea></label>${tools}</div></div>`;
+  const a=ACTS[l.a],tg=targets(l,pt),v=CHARS[l.c].k==='v',gv=l.a==='give'||l.a==='throw';
+  return`<div class="s3ln open" data-ln="${i}">${h}<div class="s3lb"><label><span>מי?</span><select data-f="c">${opt(film().cast.map(c=>[c.id,c.n]),l.c)}</select></label><label><span>מה עושה?</span><select data-f="a">${opt(ACT(l.c).map(([k])=>[k,verb(l.c,k)]),l.a)}</select></label>
+  ${gv?`<label><span>איזה חפץ?</span><select data-f="i">${opt(Object.entries(ITEMS),l.i)}</select></label>`:''}${a.t?`<label><span>${gv?'למי?':(a.p||'את')+' מה?'}</span><select data-f="t">${tg.length?opt(tg,l.t):'<option value="">אין במקום הזה</option>'}</select></label>`:''}
+  ${v?'':`<label><span>מה מרגיש?</span><select data-f="e">${opt([['','כמו הסצנה'],...Object.entries(EMO)],l.e)}</select></label>`}<label><span>אומר או חושב?</span><select data-f="m">${opt([['say','אומר בקול'],['think','חושב בלב']],l.m)}</select></label>
+  <label class="w"><span>המילים שלו</span><input data-f="x" maxlength="120" value="${esc(l.x)}" placeholder="אפשר להשאיר ריק" autocomplete="off"></label><label class="w"><span>משפטים מוכנים</span><select data-ph>${opt([['','לבחור מהרשימה'],...[...(PHRASES[l.e||pt.e]||[]),...PHRASES.any].map(x=>[x,x])],'')}</select></label>${tools}</div></div>`}
+/* לשונית 4: קולות ודיבוב */
+const spoken=()=>film().parts.flatMap((p,i)=>p.l.map((l,j)=>({p:i,j,l})).filter(q=>q.l.x&&q.l.x.trim()));
+function hVoice(){const f=film(),V=Object.entries(VOX).map(([k,v])=>[k,v[0]]),sp=f.cast.filter(c=>f.parts.some(p=>p.l.some(l=>l.c===c.id&&l.x)));let lastP=-1;
+  return`<h2>קולות ודיבוב</h2><p class="small">לכל דמות בוחרים קול מהספרייה. אפשר גם להקליט את עצמכם, ואז הדמות מדברת בקול שלכם.${!AU.hasDevice&&!H.voice?' <b>במכשיר הזה אין קול עברי, ולכן כדאי להקליט.</b>':''}</p>
+  <h3>ספריית הקולות</h3><div class="s3vx">${[['_n','המספר'],...sp.map(c=>[c.id,c.n])].map(([id,n])=>`<div>${id==='_n'?`<span class="nr">${svg('pen')}</span>`:pic('c',id,88,88)}<b>${esc(n)}</b><select data-vx="${id}" aria-label="הקול של ${esc(n)}">${opt(V,vx(id))}</select><button class="btn sm" data-try="${id}">${svg('play')}לשמוע</button></div>`).join('')}</div>
+  <h3>מקליטים דיבוב</h3>${spoken().map(q=>{const k=q.p+'.'+q.j,on=mic&&mic.k===k,h=q.p!==lastP?`<h4>${pname(q.p,f.parts.length)}</h4>`:'';lastP=q.p;return h+`<div class="s3dub${q.l.r?' has':''}"><div><b>${q.l.c==='_n'?'המספר':esc(nm(q.l.c))}${q.l.e?` <span class="small">(${EMO[q.l.e]})</span>`:''}</b><p>${esc(q.l.x)}</p></div><div class="row"><button class="btn sm" data-hear="${k}">${svg('play')}לשמוע</button>${H.canRec?`<button class="btn sm ${on?'s3recon':''}" data-rec="${k}">${svg(on?'stop':'mic')}${on?'סיום ההקלטה':q.l.r?'להקליט שוב':'להקליט'}</button>`:''}${q.l.r?`<select data-rf="${k}" aria-label="שינוי הקול">${opt(Object.entries(RFX),q.l.rf||0)}</select><button class="btn sm quiet" data-unrec="${k}">מחיקת ההקלטה</button>`:''}</div></div>`}).join('')||'<p>עוד אין בתסריט משפטים. מוסיפים מילים לדמויות, ואז מקליטים.</p>'}
+  <p class="small">ההקלטות נשמרות במכשיר הזה בלבד.</p>`}
+const at=k=>{const[p,j]=k.split('.').map(Number);return film().parts[p]?.l[j]};
+async function hear(l){AU.stop();AU.wake();const v=vx(l.c),r=await Promise.race([AU.prep(l.x,v,l,true),new Promise(ok=>setTimeout(()=>ok(null),5000))]);if(r)AU.play(r);else if(l.r)say('ההקלטה לא נמצאה במכשיר הזה. אפשר להקליט שוב.');else if(!AU.device(l.x,v))say('אין קול עברי זמין עכשיו במכשיר הזה. אפשר להקליט בקול שלכם.')}
+const say=t=>{U.msg=t;const m=$('.s3msg');if(m)m.textContent=t};
+async function record(k){if(mic){const M=mic;mic=null;clearTimeout(M.t);const r=await M.m.stop(),l=M.l;if(r.blob&&r.dur>.3){const id=uid();try{await H.recPut(id,r.blob);if(l.r){H.recDel(l.r);AU.drop(l.r)}l.r=id;l.rf=l.rf||0;say('ההקלטה נשמרה.')}catch(e){say('ההקלטה לא נשמרה. מנסים שוב.')}}else say('לא נקלט קול. מנסים שוב, קרוב למיקרופון.');if(U&&U.view==='edit')draw();if(M.k===k)return}
+  AU.stop();const m=H.mic();try{await m.start();mic={k,l:at(k),m,t:setTimeout(()=>record(k),20000)};say('מקליטים. בסוף לוחצים על ׳סיום ההקלטה׳.');draw()}catch(e){say('המיקרופון לא נפתח. מאשרים לדפדפן להשתמש במיקרופון ומנסים שוב.')}}
+/* ---------- הקרנה ---------- */
+function preview(){if(U&&U.view==='edit'&&!Dir.playing&&!thumbs.on){Dir.load(part(),film().cast);const c=$('.s3chip');c.hidden=false;c.textContent=pname(U.part,film().parts.length)}}
+const scb={bubble:b=>{if(vid)vid.b=b[0]||null;state={bub:$('.f3-bub')};bub(b);state=null},cc:()=>!!film()?.cc,capOn:()=>{const c=$('.s3cap');return!!c&&!c.hidden},
+  caption:t=>{const c=$('.s3cap');if(!c)return;const v=film().cc?t:'';c.hidden=!v;c.textContent=v;if(vid)vid.c=v},part:i=>{const c=$('.s3chip');if(!c)return;c.hidden=i<0;c.textContent=i<0?'':pname(i,film().parts.length)},fade:v=>$('.s3fade')?.classList.toggle('on',!!v),
+  card:k=>{const c=$('.s3card2'),f=film();if(!c)return;c.hidden=!k;if(vid)vid.k=k;if(!k)return;if(k==='title')c.innerHTML=`<h2>${esc(f.t)}</h2><p>${f.cast.map(x=>esc(x.n)).join(', ')}</p>`;else{c.innerHTML=`<h2>${k==='end'?'סוף':'סוף הסצנה'}</h2><div><button class="btn primary" data-again>לצפות שוב</button><button class="btn" data-exit>חזרה לתסריט</button></div>`;if(vid)setTimeout(endVid,1200)}},
+  honk:()=>{film().mute||AU.honk()},line(){},voice(x,a,l){if(film().mute||/novoice/.test(location.hash))return null;const v=a?vx(a.id):vx('_n'),r=AU.get(x,v,l);return r?AU.play(r):AU.device(x,v)}};
+async function play(only){const f=film(),ps=only==null?f.parts:[f.parts[only]];if(!ps.some(p=>p.l.length)){say('התסריט עדיין ריק. כותבים סיפור או מוסיפים לפחות שורה אחת.');return}
+  if(mic)await record(mic.k);U.only=only;U.msg='';say('');AU.stop();AU.wake();Dir.stop();sig++;const my=sig;root.classList.add('cinema');document.body.classList.add('s3cinema');$('.s3cap').hidden=true;$('.s3card2').hidden=false;$('.s3card2').innerHTML=`<h2>${esc(f.t)}</h2><p>מכינים את הקולות…</p>`;$('[data-pause]').textContent='השהיה';fitS(1);$('[data-exit]').focus({preventScroll:true});
+  if(!f.mute){const L0=ps.flatMap(p=>p.l).filter(l=>l.x&&l.x.trim());await Promise.race([Promise.all(L0.map(l=>AU.prep(l.x,vx(l.c),l,false))),new Promise(ok=>setTimeout(ok,4500))]);/* משפט חסר מוכן ברקע לפעם הבאה */(async()=>{for(const l of L0){if(AU.limited||!root)break;await AU.prep(l.x,vx(l.c),l,true)}})()}
+  if(my!==sig||!root)return;scb.card('');Dir.play({t:f.t,cast:f.cast,parts:f.parts},only)}
+function exitCin(){if(vid)endVid(true);sig++;AU.stop();Dir.stop();root.classList.remove('cinema');document.body.classList.remove('s3cinema');$('.s3card2').hidden=true;$('.s3cap').hidden=true;$('.s3fade').classList.remove('on');scb.bubble([]);fitS(1);preview();thumbs()}
+/* ---------- קובץ וידאו ---------- */
+function video(){if(!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)){say('הדפדפן הזה לא יכול לשמור וידאו. אפשר להקרין את הסרט מכאן.');return}
+  const cv=document.createElement('canvas');cv.width=1280;cv.height=800;const st=cv.captureStream(30),tap=AU.tap();if(tap)tap.stream.getAudioTracks().forEach(t=>st.addTrack(t));const ty=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));let r;try{r=new MediaRecorder(st,{mimeType:ty,videoBitsPerSecond:5e6})}catch(e){say('שמירת הווידאו לא הצליחה כאן.');return}
+  const ch=[];r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};vid={cv,x:cv.getContext('2d'),r,ch,tap,ty,b:null,c:'',k:'title'};root.classList.add('recording');r.start(500);play(null).then(()=>{if(!Dir.playing&&vid)endVid(true)})}
+function endVid(cancel){const v=vid;if(!v)return;vid=null;root?.classList.remove('recording');v.r.onstop=()=>{v.tap&&v.tap.off();if(cancel===true){say('שמירת הווידאו בוטלה.');return}const t=v.ty.split(';')[0];H.saveVideo((film()?.t||'סרט').replace(/[^\p{L}\p{N} ._-]/gu,'')+(t==='video/mp4'?'.mp4':'.webm'),new Blob(v.ch,{type:t}))};try{v.r.stop()}catch(e){}if(cancel!==true){exitCin();say('הווידאו מוכן. קול של המכשיר לא נשמר בקובץ, רק הקלטות וקולות שהוכנו בשרת.')}}
+function wrapT(x,t,w){const o=[];let c='';for(const q of t.split(/\s+/)){if(c&&x.measureText(c+' '+q).width>w){o.push(c);c=q}else c=c?c+' '+q:q}o.push(c);return o}
+function frame(){const v=vid,x=v.x,W=1280,Ht=800;x.drawImage(el,0,0,W,Ht);x.textAlign='center';x.direction='rtl';x.textBaseline='middle';
+  if(v.k){x.fillStyle='rgba(20,30,80,.72)';x.fillRect(0,0,W,Ht);x.fillStyle='#fff';x.font='600 84px Fredoka,Assistant,Arial';x.fillText(v.k==='title'?film().t:'סוף',W/2,Ht/2,W-80);return}
+  if(v.b){x.font='600 34px Fredoka,Assistant,Arial';const L0=wrapT(x,v.b.t,520),w=Math.max(...L0.map(q=>x.measureText(q).width))+52,h=L0.length*44+24,bx=Math.max(12,Math.min(W-w-12,v.b.x*W-w/2)),by=Math.max(12,v.b.y*Ht-h-26);x.fillStyle='#fff';x.beginPath();x.roundRect(bx,by,w,h,28);x.fill();x.beginPath();const px=Math.max(bx+30,Math.min(bx+w-30,v.b.x*W));x.moveTo(px-14,by+h-1);x.lineTo(px+14,by+h-1);x.lineTo(px,by+h+18);x.fill();x.fillStyle='#16214F';L0.forEach((q,i)=>x.fillText(q,bx+w/2,by+34+i*44))}
+  if(v.c){x.font='600 36px Assistant,Arial';const L0=wrapT(x,v.c,W-140),h=L0.length*48+28;x.fillStyle='rgba(18,27,68,.9)';x.fillRect(0,Ht-h,W,h);x.fillStyle='#fff';L0.forEach((q,i)=>x.fillText(q,W/2,Ht-h+38+i*48))}}
+/* ---------- לולאה ---------- */
+function fitS(f){const b=$('.s3cv');if(!b||!el||el.parentNode!==b)return;const w=b.clientWidth,h=b.clientHeight;if(w&&h&&(f||w!==fitS.w||h!==fitS.h)){fitS.w=w;fitS.h=h;Dir.size(w,h)}}
+function sloop(t){sraf=0;if(!root||!document.contains(root)){close();return}if(!U||U.view!=='edit')return;sraf=requestAnimationFrame(sloop);const dt=Math.min(.05,(t-slast)/1000||0);slast=t;if(held||thumbs.on)return;fitS();Dir.tick(dt);Dir.render();if(vid)frame()}
+function stop(){AU.stop();if(ready)Dir.stop();sig++;if(sraf)cancelAnimationFrame(sraf);sraf=0;if(mic){mic.m.drop();clearTimeout(mic.t);mic=null}document.body.classList.remove('s3cinema');root&&root.classList.remove('cinema','recording');if(vid)endVid(true);if(el&&el.parentNode)el.remove()}
+function close(){if(!H)return;flush();stop();root=null;H=null;U=null}
+/* ---------- לחיצות ---------- */
+function click(e){const b=e.target.closest('button');if(!b||!root.contains(b))return;const d=b.dataset,has=k=>k in d;
+  if(U.view==='home'){if(d.new)create(d.new);else if(d.openf)edit(H.films.find(f=>f.id===d.openf));else if(d.playf){edit(H.films.find(f=>f.id===d.playf));play(null)}else if(d.delf){if(U.del!==d.delf){U.del=d.delf;b.textContent='בטוח? לוחצים שוב';return}const f=H.films.find(x=>x.id===d.delf);f.parts.forEach(p=>p.l.forEach(l=>l.r&&H.recDel(l.r)));H.films.splice(H.films.indexOf(f),1);H.save(H.films);U.film=null;home()}else if(d.lib){U.lib=+d.lib;const y=scrollY;home();scrollTo(0,y)}else if(has('old')){close.old=1;const o=H.old;close();o()}return}
+  const f=film(),pt=part(),ask=U.ask;if(!has('make')&&!has('delsc')&&!has('ch'))U.ask='';
+  if(has('home')){home();scrollTo(0,0)}else if(has('playall')||has('again'))play(has('again')?U.only:null);else if(has('playpart'))play(U.part);else if(has('exit'))exitCin();else if(has('pause')){const p=!Dir.paused;Dir.pause(p);AU.pause(p);b.textContent=p?'המשך':'השהיה'}
+  else if(has('video'))video();else if(d.tog){f[d.tog]=f[d.tog]?0:1;tog();save()}else if(d.tab){U.tab=d.tab;U.open=-1;draw();if(d.tab==='script'&&b.closest('.s3pan'))root.scrollIntoView()}
+  else if(d.part){U.part=+d.part;U.open=-1;draw();preview()}else if(has('addsc')){const q=f.parts[f.parts.length-1],i=f.parts.length-1;f.parts.splice(i,0,{p:q.p,t:q.t,e:'calm',l:[],txt:''});U.part=i;U.open=-1;U.info={};draw();preview()}
+  else if(has('delsc')){if(ask!=='sc'+d.delsc){U.ask='sc'+d.delsc;draw();return}U.ask='';f.parts.splice(+d.delsc,1);U.part=0;U.info={};draw();preview()}else if(has('make'))make(+d.make)
+  else if(d.ch){U.ask='';const i=f.cast.findIndex(c=>c.id===d.ch);U.msg='';if(i<0){if(f.cast.length>=8)U.msg='אפשר עד 8 דמויות בסרט.';else f.cast.push({id:d.ch,n:CHARS[d.ch].n,v:voxOf(d.ch)})}else if(f.cast.length===1)U.msg='צריך לפחות דמות אחת.';else{const n=f.parts.reduce((s,p)=>s+p.l.filter(l=>l.c===d.ch).length,0);if(n&&ask!==d.ch){U.ask=d.ch;U.msg=`${nm(d.ch)}: ${n===1?'שורה אחת':n+' שורות'} בתסריט. לחיצה נוספת תסיר את הדמות ואת השורות שלה.`}else{f.cast.splice(i,1);f.parts.forEach(p=>{p.l=p.l.filter(l=>l.c!==d.ch)})}}draw();preview()}
+  else if(d.pl){pt.p=d.pl;draw();preview()}else if(d.open){U.open=U.open===+d.open?-1:+d.open;draw()}else if(d.add){pt.auto=0;pt.l.push(d.add==='n'?L('_n','','','','say',''):L(f.cast[0].id,CHARS[f.cast[0].id].k==='v'?'enter':'stand'));U.open=pt.l.length-1;draw();preview();$('.s3ln.open')?.scrollIntoView({block:'nearest'})}
+  else if(d.mv){const j=U.open+ +d.mv;if(j<0||j>=pt.l.length)return;[pt.l[U.open],pt.l[j]]=[pt.l[j],pt.l[U.open]];U.open=j;draw();preview()}else if(has('del')){const[q]=pt.l.splice(U.open,1);if(q.r)H.recDel(q.r);U.open=-1;draw();preview()}
+  else if(d.try)hear({c:d.try,x:d.try==='_n'?'פעם אחת קרה דבר מיוחד.':'שלום! אני '+nm(d.try)+'.'});else if(d.hear)hear(at(d.hear));else if(d.rec)record(d.rec);else if(d.unrec){const l=at(d.unrec);H.recDel(l.r);AU.drop(l.r);delete l.r;delete l.rf;draw()}}
+function input(e){const t=e.target,d=t.dataset;if(!U||U.view!=='edit')return;const f=film();if('title'in d)f.t=t.value||'הסרט שלי';else if(d.txt)f.parts[+d.txt].txt=t.value;else if(d.name)f.cast.find(c=>c.id===d.name).n=t.value.trim()||CHARS[d.name].n;else if(d.f==='x'){const l=part().l[U.open];l.x=t.value;part().auto=0;if(l.r){H.recDel(l.r);AU.drop(l.r);delete l.r;delete l.rf}$(`[data-s="${U.open}"]`).innerHTML=sentence(l,part())}else return;save()}
+function change(e){const t=e.target,d=t.dataset;if(!U||U.view!=='edit')return;const pt=part();if(d.pt){pt[d.pt]=t.value;draw();preview()}else if('ph'in d){if(t.value){const l=pt.l[U.open];l.x=t.value;if(l.r){H.recDel(l.r);delete l.r}}draw()}else if(d.vx){if(d.vx==='_n')film().nv=t.value;else film().cast.find(c=>c.id===d.vx).v=t.value;save();hear({c:d.vx,x:d.vx==='_n'?'פעם אחת קרה דבר מיוחד.':'שלום! אני '+nm(d.vx)+'.'})}else if(d.rf){const l=at(d.rf);l.rf=+t.value;save();hear(l)}
+  else if(d.f&&d.f!=='x'){const l=pt.l[U.open];l[d.f]=t.value;pt.auto=0;fix(l,pt);const k=d.f;draw();preview();$(`.s3ln.open [data-f="${k}"]`)?.focus({preventScroll:true})}}
+function key(e){if(e.key==='Escape'&&root&&root.classList.contains('cinema'))exitCin()}
+return{open(box,host){close();root=document.createElement('div');root.className='s3';box.textContent='';box.append(root);H=host;AU.host=host;root.addEventListener('click',click);root.addEventListener('input',input);root.addEventListener('change',change);if(!open.k){document.addEventListener('keydown',key);open.k=1}
+    if(host.pre){host.pre=0}start();state=null;U=null;home()},close,flush,get at(){return U},_t:{edit,play,create,library:()=>library(),make,fromText,splitStory,Script,actsIn,video,exit:exitCin}}
+})();
+
+window.Film3D={lines(){const o={};STORIES.forEach(s=>s.parts.forEach(p=>p.l.forEach(l=>{if(l.x)o[(l.c==='_n'?'Puck':VOX[voxOf(l.c)][1])+'|'+l.x]=1})));return Object.keys(o).map(k=>k.split('|'))},au:AU,lib:{CHARS,PLACES,ACTS,ITEMS},ready:start,canvas:()=>el,studio:Studio,mount,stop,pause(p){if(state){state.pause=p;state.draw=true}},get at(){return state&&{film:state.film,scene:state.scene,done:state.done}},films:FILM3,hold(v){held=v},Dir};
 
 })();

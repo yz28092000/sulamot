@@ -43,7 +43,7 @@ function cttsWarm(t) {
   var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss), oPause = ss.pause.bind(ss), oResume = ss.resume.bind(ss), tok = 0;
   function stopEl() { var a = CTTSX.el; if (a) { a.onplay = a.onended = a.onerror = null; try { a.pause(); } catch (e) {} } CTTS.audio = null; }
   ss.speak = function (u) {
-    if (!cttsActive() || !u || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
+    if (!cttsActive() || !u || u.raw || !/[א-ת]/.test(u.text || "")) return oSpeak(u);
     var my = ++tok, done = false, text = cttsNorm(u.text);
     function fallback() { if (my !== tok || done) return; done = true; stopEl(); oSpeak(u); }
     var direct = CTTSX.direct; CTTSX.direct = false;
