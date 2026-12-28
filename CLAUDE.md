@@ -59,6 +59,7 @@ Artifact: publish `src/new.html` as `index.html` with the artifact tools (`publi
 
 - Never delete or rewrite existing learning content (stories, questions, worksheets) or remove working features; redesigns are visual/additive only.
 - Never overwrite `config.js`, never delete `google6fd5051bddeb7b90.html`, never put a service_role key or other secret in the repo (it is public).
+- **Separation in all texts** (stories, questions, worksheets, games, films): boys and girls may appear together only inside a family (say so: brother, sister, grandchildren). In class, on trips and in play only boys, or only girls. A boys' class has a male teacher (המורה אמר), a girls' class a female teacher (המורה אמרה). When a sentence changes, change its question texts, `OVD`, `FEELQ` and its vowelled entry in `NK`/`NK2` too.
 - Images must not show women or girls over 6; avatars and illustrations use animals and objects.
 - Torah content only from Tanach, Bavli, Yerushalmi, Shulchan Aruch, Rambam; never invent sources; no practical halachic rulings.
 - Ask before sending email for the user. Passwords and one-time codes are entered by the user only.
