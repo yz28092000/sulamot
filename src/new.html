@@ -3167,6 +3167,19 @@ u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: v
 @media (max-width:640px){.sgtrain{grid-template-columns:1fr 1fr;row-gap:24px}.sgtrain[style*="3"] .sgcar:first-child{grid-column:1/-1}.sgcar{min-height:88px}.sgload{font-size:.95rem}.sgwords{font-size:1.2rem}.sgslot b{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.sgtrain.go,.sgcar.bad,.sgtrain.go .sgwh i{animation:none}}
 /* SGCSS-END */
+/* RTCSS-BEGIN */
+.rtg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start;text-align:start}.rttree{position:relative;aspect-ratio:480/420;width:100%;overflow:hidden;border-radius:18px}.rttree svg{display:block;width:100%;height:100%}
+.rtroot{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);background:#f6e3b8;color:#4d2f17;border:3px solid #5f3a1d;border-radius:10px;padding:2px 14px 4px;text-align:center;line-height:1.15;white-space:nowrap}.rtroot small{display:block;font-size:.8rem}.rtroot b{font-size:1.6rem;font-family:var(--font-head),sans-serif}
+.rton{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:700;font-size:1.2rem;background:#1f6a38;border-radius:14px;padding:1px 10px;white-space:nowrap}.rton.new{animation:rtin .5s ease-out both}
+.rtfall{position:absolute;left:62%;top:20%;background:#e8a23a;color:#3a2208;font-weight:700;font-size:1.15rem;padding:6px 16px;border-radius:50% 12px 50% 12px;animation:rtfall 1.7s ease-in forwards}
+.rtgrow{stroke-dasharray:1;animation:rtgrow .5s ease-out both}.rtpop{animation:rtpop .55s .15s ease-out both}
+@keyframes rtin{from{opacity:0}}@keyframes rtgrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes rtpop{from{transform:scale(0)}to{transform:none}}
+@keyframes rtfall{0%{transform:rotate(-8deg)}25%{transform:translate(-34px,60px) rotate(18deg)}50%{transform:translate(20px,130px) rotate(-16deg)}75%{transform:translate(-18px,200px) rotate(14deg);opacity:1}100%{transform:translate(6px,270px) rotate(0);opacity:0}}
+.rtws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.rtw{font:inherit;font-size:1.25rem;font-weight:600;min-height:52px;padding:6px 8px;background:#eef7e9;color:#1d3a22;border:2px solid #7fb574;border-radius:20px 8px 20px 8px;cursor:pointer;user-select:none;-webkit-user-select:none}.rtw:hover{background:#dff0d6}.rtw.drag{position:relative;z-index:5;cursor:grabbing;box-shadow:0 10px 22px rgba(20,50,20,.35);pointer-events:none}
+.rtp .nav-row{margin-top:14px}.rtp .gqq{text-align:start;margin:4px 0}.rtcnt{margin:0;color:#3c5a3c}.rthint{display:flex;flex-wrap:wrap;gap:6px}.rthint span{background:#eef7e9;color:#1d3a22;border-radius:8px;padding:2px 10px}
+@media (max-width:640px){.rtg{grid-template-columns:1fr;gap:10px}.rttree{max-width:360px;margin:auto}.rtws{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rtw{font-size:1.08rem;padding:4px;min-height:48px}.rton{font-size:1rem;padding:1px 7px}.rtroot b{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.rton.new,.rtgrow,.rtpop{animation:none}.rtfall{display:none}}
+/* RTCSS-END */
 
 </style>
 
@@ -7975,6 +7988,7 @@ var STEPS = [
 /* ===== WNEW-BEGIN: "new on the site" notice — every item shows for 24 hours from its time, then disappears by itself.
    Only new exercises or games are announced (not other changes): add a line at the TOP of WNEW with the exact time it went live (ISO with +02:00) and one short sentence. ===== */
 var WNEW = [
+  { at: "2026-12-28T13:07:00+02:00", t: "משחק חדש: עץ השורשים. מילים מאותו שורש נשארות על העץ, והאחרות נושרות." },
   { at: "2026-12-28T12:34:00+02:00", t: "חדש: מבנה סיפור. חמישה משחקים, תרגול במפת הלמידה ודפי עבודה על התחלה, אמצע וסוף, דמויות, זמן, מקום ורגשות." },
   { at: "2026-12-27T13:23:00+02:00", t: "חדש: שישה משחקי הבנה, הסבר קצר לפני כל תרגול במפת הלמידה, ושלוש מילים לפני כל סיפור." },
   { at: "2026-12-27T12:00:00+02:00", t: "חדש: דפי עבודה חדשים בשש קבוצות, שלושה משחקי עיקר וטפל, ומסע הגדי: משחק קפיצות עם 20 שלבי קריאה." },
@@ -23026,6 +23040,110 @@ WSORD.read.splice(2, 0, "qstory");
 })();
 SGX.forEach(function (x) { var n = { "הציפור בחלון": "נתן", "העוגה השרופה": "יונתן", "הגור הרטוב": "הגור", "הספסל בגינה": "הזקן" }[x.t]; if (n) x.n = n; });
 /* ===== SG-END ===== */
+/* ===== RTREE-BEGIN: the root tree. The trunk is the root; words of the family stay and grow a branch, the others fall like leaves =====
+   [root, meaning, family, other words]; RTB[0] plain roots, RTB[1] other words look alike, RTB[2] roots with a letter that disappears */
+var RTB = [[
+  ["כ־ת־ב", "לכתוב", "כתב מכתב כתובת כתיבה כותבים התכתבות", "כובע מחברת עיפרון כתף כתום לוח"],
+  ["ל־מ־ד", "ללמוד", "למד תלמיד לימוד מלמד לומדים תלמוד", "מחברת לחם מדרגה ילד שולחן למעלה"],
+  ["ש־מ־ר", "לשמור", "שומר שמירה משמרת שמורה נשמר שימור", "שמש מטר שמיכה שער מרק שמן"],
+  ["ג־ד־ל", "להיות גדול", "גדול מגדל גידול גדילה הגדיל מגדלים", "גדר גלגל דלת גינה קטן גמל"],
+  ["פ־ת־ח", "לפתוח", "פתח מפתח פתיחה פתוח נפתח פותחן", "דלת מנעול פתק חלון פרח סגור"],
+  ["א־כ־ל", "לאכול", "אוכל אכילה מאכל נאכל אכלתי האכיל", "כלב כף צלחת כיסא רעב כלי"],
+  ["ש־ל־ח", "לשלוח", "שלח שליח משלוח שליחות נשלח שולחים", "חבילה שלג שלט דואר חול לחם"],
+  ["ע־ב־ד", "לעבוד", "עבודה עובד מעבדה עבד עובדים עיבוד", "עבה ערב דבש פועל ענן דבק"],
+  ["ש־א־ל", "לשאול", "שאלה שואל שאלון נשאל שאלות שואלים", "שעון אולם תשובה שעורה לבן מורה"],
+  ["ז־כ־ר", "לזכור", "זוכר זיכרון מזכרת הזכיר תזכורת נזכר", "זית כרית שכח כדור זמר עכבר"]
+], [
+  ["ס־פ־ר", "לספר סיפור או לספור", "סיפור ספרייה סופר ספרון מספר סיפר", "ספסל ספה ספינה ספוג סרט פרח"],
+  ["ש־מ־ע", "לשמוע", "שמיעה שומע שמועה נשמע השמיע משמעת", "שעון שמש שמן מעיל שמיים עשן"],
+  ["ח־ש־ב", "לחשוב ולחשב", "חשבון מחשב מחשבה חושב חישוב נחשב", "חשמל שבת חשוך בשר שובר חבל"],
+  ["ל־ב־ש", "ללבוש", "לבוש תלבושת לובש הלבשה התלבש מלבישים", "שלב לבן בישול כבש לבבות חלב"],
+  ["ק־ש־ר", "לקשור ולחבר", "קשר קשור תקשורת התקשר מקושר קישור", "שקר קיר קשה קרש שקט קשקוש"],
+  ["ס־ד־ר", "לסדר", "סדר סידור מסודר הסדר סדרן סידר", "סרט דרך סדין סרגל סוד סיר"],
+  ["פ־ר־ח", "לפרוח", "פרח פריחה פורח פרחוני הפריח פרחים", "ברח חורף פרה פרי פרק מרפק"],
+  ["ש־ב־ר", "לשבור", "שבר שבור נשבר שבירה שובר נשברה", "בשר שבט שביל שער כשר שבוע"],
+  ["ח־ב־ר", "להיות יחד ולחבר", "חבר חברות חיבור מחובר התחבר מחברת", "בחור חרב חבל חבית חצר ברק"],
+  ["מ־כ־ר", "למכור", "מכר מוכר מכירה נמכר תמכור מוכרים", "כרם מכתב מרק כרית כדור מכונה"]
+], [
+  ["נ־ת־ן", "לתת", "נתן נתינה מתנה נותן מתן נתון", "תנור נר תנין מנורה ענן נתיב"],
+  ["י־ש־ב", "לשבת", "ישב יושב מושב ישיבה תושב התיישב", "שובל שביל ישר שבוע יבש שבט"],
+  ["י־צ־א", "לצאת", "יצא יציאה יוצא מוצא תוצאה הוציא", "מצה עצה ציפור צל ארץ יצירה"],
+  ["ר־א־ה", "לראות", "ראה רואה מראה ראייה נראה תראו", "ראש ארון אור אריה רועה מרק"],
+  ["ע־ל־ה", "לעלות", "עולה עלייה מעלית מעלה העלה נעלה", "עגלה לילה מעיל עולם נעל עלבון"],
+  ["ב־נ־ה", "לבנות", "בנה בונה בניין מבנה בנייה נבנה", "בננה אבן גבינה לבן נהר ענב"],
+  ["ה־ל־כ", "ללכת", "הלך הולך הליכה תהלוכה מהלך הולכים", "לחם כלב מלך כלה לכלוך הילה"],
+  ["ש־ת־ה", "לשתות", "שתה שותה שתייה משתה שותים שתיתי", "שתיל שטיח תה שמות שתיים שישה"],
+  ["ש־ו־ב", "לחזור או להשיב", "שב תשובה השיב משיב תשובות שבים", "שבת שבוע ישב שביל שביתה חשב"],
+  ["ק־ו־מ", "לקום ולהקים", "קם קומה מקום תקומה הקים קימה", "קמח קמט מקל קומץ מים רקמה"]
+]].map(function (g, k) { return g.map(function (x) { return { r: x[0], m: x[1], w: x[2].split(" "), d: x[3].split(" "), k: k }; }); });
+/* g banks, f family words, o other words, c the number of family words is shown, q the root has to be found first */
+var RTCF = [{ g: [0], f: 4, o: 3, c: 1 }, { g: [0], f: 5, o: 4, c: 1 }, { g: [1], f: 5, o: 5, c: 1 }, { g: [2], f: 5, o: 5 }, { g: [1, 2], f: 6, o: 5, q: 1 }];
+GAMES.rtree = { dom: "root", n: "עץ השורשים", d: "הגזע הוא השורש. מילים מאותו שורש נשארות על העץ ומצמיחות ענף, ומילים אחרות נושרות.", hello: "במשחק הזה מגדלים עץ של מילים מאותו שורש.", how: "לוחצים על מילה, או גוררים אותה אל העץ. בוחרים רק מילים שבאות מהשורש שעל הגזע.", col: "#3f8f4f", lv: 1, arc: 1 };
+GLV.rtree = ["שתיל", "עץ צעיר", "מילים דומות", "אות שנעלמת", "הגזע הריק"];
+GLVD.rtree = ["ארבע מילים מן השורש, ושלוש מילים אחרות.", "חמש מילים מן השורש, וארבע מילים אחרות.", "המילים האחרות דומות לשורש. בודקים כל אות.", "לפעמים אות מן השורש נעלמת. חושבים על המשמעות.", "קודם מגלים מה השורש, ואז בונים את העץ."];
+GSCHED.rtree = [["קוראים את השורש שעל הגזע.", "לוחצים על מילה, והיא עולה אל העץ.", "מילה מאותו שורש מצמיחה ענף. מילה אחרת נושרת.", "כשכל המשפחה על העץ, הוא פורח."], "4 עצים", "3–5 דקות", 0];
+function rtWhy(x, w) {
+  if (x.k === 2) return "היא לא קשורה ל״" + x.m + "״.";
+  var n = function (s) { return s.replace(/[ךםןףץ]/g, function (c) { return HFIN[c] || c; }); }, L = n(x.r).split("־"), s = n(w), miss = L.filter(function (c) { return s.indexOf(c) < 0; });
+  if (miss.length) return miss.length === 1 ? "אין בה האות " + miss[0] + " של השורש." : "אין בה האותיות " + miss.join(", ") + " של השורש.";
+  var p = -1, ok = L.every(function (c) { p = s.indexOf(c, p + 1); return p >= 0; });
+  return ok ? "היא לא קשורה ל״" + x.m + "״." : "יש בה אותן אותיות, אבל בסדר אחר.";
+}
+ARI.rtree = function () {
+  var cf = RTCF[GM.ex.lv || 0], pool = []; cf.g.forEach(function (g) { pool = pool.concat(RTB[g]); });
+  GM.items = shuffle(pool.slice()).slice(0, 4).map(function (x) {
+    var f = shuffle(x.w.slice()).slice(0, cf.f), o = shuffle(x.d.slice()).slice(0, cf.o), it = { x: x, cf: cf, need: f.length, c: shuffle(f.map(function (w) { return { w: w, b: 1 }; }).concat(o.map(function (w) { return { w: w, b: 0 }; }))), on: [], off: [], pen: 0 };
+    if (cf.q) { it.rq = g5opts(x.r, shuffle(pool.filter(function (y) { return y !== x; })).slice(0, 2).map(function (y) { return y.r; })); it.rt = []; }
+    return it;
+  });
+  GM.n = GM.items.length;
+};
+var RTP = [[50, 11], [21, 21], [79, 21], [16, 44], [84, 44], [50, 34]];
+function rtTree(it) {
+  var X = function (p) { return p[0] * 4.8; }, Y = function (p) { return p[1] * 4.2; }, n = it.on.length, h = '<svg viewBox="0 0 480 420" aria-hidden="true"><defs><linearGradient id="rtsky" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#f3faec"/></linearGradient><linearGradient id="rtbark"><stop offset="0" stop-color="#6d4322"/><stop offset=".5" stop-color="#94612f"/><stop offset="1" stop-color="#5f3a1d"/></linearGradient></defs><rect width="480" height="420" rx="18" fill="url(#rtsky)"/><path d="M0 372 Q120 350 240 364 T480 366 V402 a18 18 0 0 1 -18 18 H18 a18 18 0 0 1 -18 -18z" fill="#8cc274"/><path d="M0 392 Q150 376 300 390 T480 388 V402 a18 18 0 0 1 -18 18 H18 a18 18 0 0 1 -18 -18z" fill="#74ad5e"/>', S = ["M240 190 Q236 120 240 52", "M236 232 Q190 170 108 96", "M244 232 Q290 170 372 96", "M232 268 Q170 236 84 190", "M248 268 Q310 236 396 190", "M240 210 Q243 180 240 150"], W = [13, 15, 15, 14, 14, 12];
+  S.forEach(function (d, i) { h += '<path d="' + d + '" fill="none" stroke="#7a4e28" stroke-width="' + (i < n ? W[i] : 5) + '" stroke-linecap="round"' + (i < n ? "" : ' opacity=".35"') + (i === n - 1 && it.last === "on" ? ' class="rtgrow" pathLength="1"' : "") + '/>'; });
+  h += '<path d="M196 382 Q216 344 214 262 Q214 214 230 176 H250 Q266 214 266 262 Q264 344 284 382 Q262 374 252 384 Q240 374 228 384 Q216 374 196 382z" fill="url(#rtbark)"/><path d="M228 250 q5 22 -2 44 M254 226 q-6 26 2 50" stroke="#4d2f17" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>';
+  for (var i = 0; i < n; i++) { var x = X(RTP[i]), y = Y(RTP[i]); h += '<g class="' + (i === n - 1 && it.last === "on" ? "rtpop" : "") + '" style="transform-origin:' + x + 'px ' + y + 'px"><ellipse cx="' + (x - 34) + '" cy="' + (y + 8) + '" rx="38" ry="28" fill="#2f8a4a"/><ellipse cx="' + (x + 34) + '" cy="' + (y + 6) + '" rx="40" ry="29" fill="#37994f"/><ellipse cx="' + x + '" cy="' + (y - 9) + '" rx="46" ry="31" fill="#4bb163"/>' + (it.done ? '<circle cx="' + (x - 52) + '" cy="' + (y + 20) + '" r="8" fill="#e8503a"/><circle cx="' + (x + 50) + '" cy="' + (y + 22) + '" r="8" fill="#e8503a"/>' : "") + '</g>'; }
+  it.off.forEach(function (w, i) { h += '<path transform="translate(' + [54, 402, 118, 348, 24, 436][i % 6] + ' ' + (388 + i % 2 * 12) + ') rotate(' + (i * 47 - 20) + ')" d="M-15 0 Q0 -14 15 0 Q0 14 -15 0z M-15 0 H15" fill="#e8a23a" stroke="#a8641a" stroke-width="1.5"/>'; });
+  return h + '</svg>';
+}
+ARR.rtree = function () {
+  var it = GM.items[GM.i], x = it.x, root = it.rq && !it.rok, left = it.need - it.on.length;
+  var h = '<div class="gpanel rtp"><div class="rtg"><div class="rttree' + (it.done ? " done" : "") + '" id="rttree">' + rtTree(it) + '<div class="rtroot"><small>השורש</small><b>' + (root ? "?" : x.r) + '</b></div>' +
+    it.on.map(function (w, i) { return '<span class="rton' + (i === it.on.length - 1 && it.last === "on" ? " new" : "") + '" style="left:' + RTP[i][0] + '%;top:' + RTP[i][1] + '%">' + w + '</span>'; }).join("") + (it.last === "off" ? '<span class="rtfall" aria-hidden="true">' + it.off[it.off.length - 1] + '</span>' : "") + '</div><div class="rtside">';
+  if (root) h += '<p class="gqq">מה השורש של רוב המילים כאן?</p><p class="rthint">' + it.c.map(function (c) { return '<span>' + c.w + '</span>'; }).join(" ") + '</p><div class="gopts">' + it.rq.opts.map(function (o, i) { var tr = it.rt.indexOf(i) >= 0; return '<button class="gopt' + (tr ? " no" : "") + '" type="button" data-rq="' + i + '"' + (tr ? " disabled" : "") + '>' + o + '</button>'; }).join("") + '</div>' + (GM.msg ? gmFb(false, GM.msg) : "");
+  else {
+    h += it.done ? "" : '<p class="gqq">אילו מילים באות מהשורש <b>' + x.r + '</b>?</p><p class="rtcnt">' + (it.cf.c ? (left === 1 ? "נשארה עוד מילה אחת" : "נשארו עוד " + left + " מילים") : "על העץ: " + it.on.length) + '</p><div class="rtws" role="group" aria-label="מילים">' + it.c.map(function (c, i) { return c.u ? "" : '<button class="rtw" type="button" data-rw="' + i + '">' + c.w + '</button>'; }).join("") + '</div>';
+    h += '<div aria-live="polite">' + (GM.msg ? gmFb(!!it.okm, GM.msg) : "") + '</div>' + (it.done ? sgNext() : (it.cf.c ? "" : '<div class="nav-row"><button class="btn" type="button" id="rtend"' + (it.on.length ? "" : " disabled") + '>סיימתי, זו כל המשפחה</button></div>'));
+  }
+  var y = window.scrollY; $("main").innerHTML = gmFrame(h + '</div></div></div>'); gmBind(); window.scrollTo(0, y); it.last = "";
+  if ($("gnext")) $("gnext").addEventListener("click", function () { gmNext(it.sc || 0); });
+  function end(miss) {
+    var fam = it.c.filter(function (c) { return c.b; }); fam.forEach(function (c) { if (!c.u) { c.u = 1; it.on.push(c.w); } });
+    it.done = true; it.sc = Math.max(0, Math.round((it.need - it.off.length - miss.length - it.pen) / it.need * 100) / 100); it.okm = it.sc >= 0.7; var ok = it.sc >= 0.99;
+    GM.msg = (miss.length ? "על העץ חסרו: <b>" + miss.join(", ") + "</b>. " : (ok ? "כל המשפחה על העץ, ושום מילה לא נשרה. " : "כל המשפחה על העץ. ")) + "המשמעות של השורש <b>" + x.r + "</b>: " + x.m + ".";
+    gmCredit(ok ? 1 : it.sc); if (ok) confetti(20); renderGPlay(); msFit("#gnext");
+  }
+  function put(i) {
+    var c = it.c[i]; if (!c || c.u || it.done) return; c.u = 1;
+    if (c.b) { it.on.push(c.w); it.last = "on"; it.okm = 1; GM.msg = "<b>" + c.w + "</b> נשארת על העץ, וצמח ענף."; snd("good"); if (it.cf.c && it.on.length >= it.need) { it.last = "on"; end([]); return; } }
+    else { it.off.push(c.w); it.last = "off"; it.okm = 0; GM.msg = "<b>" + c.w + "</b> נושרת. " + rtWhy(x, c.w); GM.mood = "think"; GM.say = "המילה הזאת נשרה. ממשיכים."; snd("bad"); }
+    renderGPlay(); var f = document.querySelector(".rtw"); if (f) f.focus({ preventScroll: true });
+  }
+  if ($("rtend")) $("rtend").addEventListener("click", function () { end(it.c.filter(function (c) { return c.b && !c.u; }).map(function (c) { return c.w; })); });
+  each("[data-rq]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-rq"); if (i === it.rq.a) { it.rok = 1; GM.msg = ""; snd("good"); } else { it.rt.push(i); it.pen += 1; GM.msg = "מחפשים שלוש אותיות שחוזרות בהרבה מילים."; gmOops(); } renderGPlay(); }); });
+  each("[data-rw]", function (b) {
+    var s = null, i = +b.getAttribute("data-rw"), moved = false;
+    b.addEventListener("click", function () { if (!moved) put(i); moved = false; });
+    b.addEventListener("pointerdown", function (e) { moved = false; if (e.pointerType === "touch" || e.button) return; s = [e.clientX, e.clientY]; b.setPointerCapture(e.pointerId); });
+    b.addEventListener("pointermove", function (e) { if (!s) return; var dx = e.clientX - s[0], dy = e.clientY - s[1]; if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return; moved = true; b.classList.add("drag"); b.style.transform = "translate(" + dx + "px," + dy + "px)"; });
+    b.addEventListener("pointerup", function (e) { if (!s) return; s = null; if (!moved) return; var r = $("rttree").getBoundingClientRect(); b.classList.remove("drag"); b.style.transform = ""; if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) put(i); setTimeout(function () { moved = false; }, 0); });
+    b.addEventListener("pointercancel", function () { s = null; moved = false; b.classList.remove("drag"); b.style.transform = ""; });
+  });
+};
+GART.rtree = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#cfe9f7"/><path d="M0 126 Q160 110 320 126 V150 H0z" fill="#8cc274"/><path d="M160 96 Q120 74 82 56 M160 96 Q200 74 238 56 M160 90 V40" stroke="#7a4e28" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M136 132 Q150 112 150 78 H170 Q170 112 184 132z" fill="#7a4e28"/>' + [[82, 50, "מכתב"], [238, 50, "כתובת"], [160, 28, "כתיבה"]].map(function (q) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="44" ry="21" fill="#37994f"/><text x="' + q[0] + '" y="' + (q[1] + 6) + '" text-anchor="middle" font-size="18" fill="#fff" font-family="Secular One, Arial" direction="rtl">' + q[2] + '</text>'; }).join("") + '<rect x="122" y="98" width="76" height="27" rx="7" fill="#f6e3b8" stroke="#5f3a1d" stroke-width="2.500"/><text x="160" y="118" text-anchor="middle" font-size="18" fill="#4d2f17" font-family="Secular One, Arial" direction="rtl">כ־ת־ב</text><g transform="translate(262 112) rotate(24)"><path d="M-26 0 Q0 -20 26 0 Q0 20 -26 0z" fill="#e8a23a"/><text y="5" text-anchor="middle" font-size="13" fill="#3a2208" font-family="Secular One, Arial" direction="rtl">כובע</text></g></svg>';
+LMAP.r.t.forEach(function (t) { if (t.id === "r12") t.g = ["rtree"].concat(t.g); });
+/* ===== RTREE-END ===== */
 
 start();
 </script>
