@@ -202,7 +202,7 @@ section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh
 .rrsteps li { background: var(--surface); color: var(--ink); } .rrsteps li.on { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
 .pcode, .plcat { color: var(--accent); } .plcat::after { background: var(--line); height: 1px; }
 .lmtag { background: #1F7A4D; border-radius: 10px; font-weight: 600; }
-.h2bi { color: #34406F; } .stk { background: var(--lx); color: var(--muted); } .stk.on { background: var(--gold-soft); box-shadow: none; } .stk.today { outline-color: #E5AE45; }
+.h2bi { color: #34406F; }
 .stage .rhelp, .stage .cghelp, .stage .garcl { color: var(--muted); }
 .fsx, .btn.fsx, button.fsx { background: rgba(22, 33, 79, .92) !important; color: #fff !important; border: 0; border-radius: 14px; }
 .wsheet, .rptbox, .pscard, .rtp, .ednp, .gjcard, .gjbar, .bwbox, .rptprev .card { --bg: #EEF2FB; --lx: #EEF2FB; --surface: #ffffff; --ink: #16214F; --ink2: #34406F; --muted: #4E587F; --line: #DDE4F3; --edge: #DDE4F3; --accent: #1B2A63; --accent-soft: #E3EAF8; --accent-ink: #fff; --btn: #1B2A63; --btnh: #2A3D85; --gold-soft: #FBF1DC; --gold: #7A5410; color: #16214F; }
@@ -261,3 +261,28 @@ section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh
 .sgcar .sgwh::before, .sgcar .sgwh::after, .sgcar::before, .sgcar::after { border-radius: 50%; }
 .sgwh { bottom: -17px; } .sgwh i { width: 32px; height: 32px; background: url(art/whl.webp) center / contain no-repeat; }
 .gart { background: #DCE7FA; } .gintroart { position: relative; aspect-ratio: 640 / 300; background: #DCE7FA; overflow: hidden; }
+
+/* the learner's home: a greeting and the tasks; the personal area */
+body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !important; }
+.shhero { display: flex; align-items: center; gap: 22px; padding: 14px 6px 20px; } .shhero h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; } .shhi { margin: 0; color: var(--muted); font-size: 1.1rem; }
+.shhero .h2avbtn, .shhero .h2ini { background: var(--lx); }
+.simlic { position: relative; overflow: hidden; display: block; flex: none; width: 96px; height: 64px; border-radius: 16px; }
+.shtasks { padding: 26px 28px; } .shhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; } .shhead h2 { margin: 0; font-size: 1.7rem; }
+.shsec { margin: 0; padding: 5px; border-radius: 18px; background: var(--lx); } .shsec button { min-height: 48px; padding: 8px 20px; border-radius: 14px; font-weight: 500; color: var(--ink); } .h2sec.shsec button[aria-pressed="true"] { background: var(--btn); color: var(--accent-ink); }
+.shn { font-size: .85rem; opacity: .85; margin-inline-start: 4px; }
+.shlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .shlist li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 20px; background: var(--lx); }
+.shc { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: #fff; font-weight: 700; }
+.shlist li.ok { background: var(--good-soft); } .shlist li.ok .shc { background: #1F7A4D; border-color: #1F7A4D; } .shlist li.ok b { font-weight: 400; }
+.sht { flex: 1; min-width: 0; display: grid; gap: 2px; } .sht b { font-weight: 500; font-size: 1.12rem; } .shlist .btn { flex: none; min-width: 108px; min-height: 48px; }
+.shnew { display: inline-block; background: #C6281C; color: #fff; border-radius: 8px; padding: 1px 9px; font-size: .82rem; font-weight: 500; } .shdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #E0382A; margin-inline-start: 6px; }
+.shhero .h2avbtn { overflow: visible; } .shhero .h2avbtn > svg, .shhero .h2ini { border-radius: 26px; overflow: hidden; } #shav .mbadge { position: absolute; top: -8px; inset-inline-start: -10px; margin: 0; min-width: 1.8em; height: 1.8em; }
+.shmine { margin-bottom: 18px; }
+.shdone { margin: 0 0 14px; font-size: 1.1rem; color: var(--ink); }
+.sadet dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; } .sadet dl > div { background: var(--lx); border-radius: 18px; padding: 12px 16px; } .sadet dt { color: var(--muted); font-size: .9rem; } .sadet dd { margin: 0; font-weight: 500; }
+.sanums { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; } .sanum { flex: 1 1 120px; background: var(--lx); border-radius: 18px; padding: 12px 16px; display: grid; } .sanum b { font: 500 1.9rem/1.2 var(--font-head); } .sanum span { color: var(--muted); font-size: .9rem; }
+.saweek { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; } .saweek span { margin-inline-end: 6px; } .saweek i { font-style: normal; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--lx); color: var(--muted); } .saweek i.on { background: var(--btn); color: var(--accent-ink); } .saweek i.today { outline: 2px solid #E5AE45; outline-offset: 2px; }
+.saweek i.off { opacity: .55; }
+.saset .rows { display: grid; gap: 14px; } .saset .rows .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .saset .rows .row > span:first-child { min-width: 130px; } .saset .rowhint { flex-basis: 100%; }
+.shmore { margin-top: 26px; } .shmore > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 18px; background: var(--lx); font: 500 1.15rem var(--font-head); list-style: none; margin-bottom: 16px; } .shmore > summary::-webkit-details-marker { display: none; }
+.shgames { padding: 8px 6px 4px; } .shgames h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); } .shgames p { margin: 4px 0 0; color: var(--muted); }
+@media (max-width: 640px) { .shhero { gap: 14px; padding: 6px 2px 14px; } .shtasks { padding: 18px 14px; } .shsec { width: 100%; } .shsec button { flex: 1; padding: 8px 10px; } .shlist li { padding: 12px; gap: 10px; } .sht b { font-size: 1.02rem; } .shc { width: 26px; height: 26px; } .shlist .btn { min-width: 0; padding: 8px 14px; } }

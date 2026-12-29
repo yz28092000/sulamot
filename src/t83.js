@@ -28,7 +28,6 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   await pg.evaluate(() => go('tdash')); await pg.waitForTimeout(500);
   console.log('pace', (await pg.locator('.pacecard').innerText()).replace(/\s+/g, ' ').slice(0, 260));
   if (tag === 'd') await pg.locator('.pacecard').screenshot({ path: 'x_pace.png' });
-  console.log('stickers', await pg.evaluate(() => { curId = Object.keys(P)[0]; return stickHTML(P[curId]).length > 100; }));
   console.log('overflow', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth));
   await pg.close(); }
   console.log('ERRS', errs); await b.close();

@@ -74,8 +74,6 @@ body.stupv .sbbar { display: none !important; }
 .rptbox table { border-collapse: collapse; width: 100%; } .rptbox td, .rptbox th { border: 1px solid #ddd; padding: 5px 8px; } .rptbox h2 { font-size: 1.15rem; margin: 14px 0 4px; }
 .rptbox .ok { color: #17603d; font-weight: 700; } .rptbox .low { color: #8a4b00; font-weight: 700; } .rptbox .down { color: #9b231a; font-weight: 700; } .rptbox .box { border: 1px solid #ddd; border-radius: 10px; padding: 8px 12px; }
 .certlist { padding-inline-start: 18px; display: grid; gap: 6px; } .certlist li span { margin-inline-end: 6px; }
-.stkrow { display: flex; flex-wrap: wrap; gap: 6px; } .stk { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #EEF2F9; color: #838ca8; font-size: .8rem; }
-.stk.on { background: #fff4d1; font-size: 1.3rem; box-shadow: 0 2px 0 #f0c64a; } .stk.today { outline: 2px solid #6296E9; }
 .weekcard p { margin: 6px 0; }
 .pacecard .apst { font-size: .85rem; padding: 2px 10px; }
 /* a short exercise beside each assessment item */
@@ -3373,7 +3371,7 @@ section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh
 .rrsteps li { background: var(--surface); color: var(--ink); } .rrsteps li.on { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
 .pcode, .plcat { color: var(--accent); } .plcat::after { background: var(--line); height: 1px; }
 .lmtag { background: #1F7A4D; border-radius: 10px; font-weight: 600; }
-.h2bi { color: #34406F; } .stk { background: var(--lx); color: var(--muted); } .stk.on { background: var(--gold-soft); box-shadow: none; } .stk.today { outline-color: #E5AE45; }
+.h2bi { color: #34406F; }
 .stage .rhelp, .stage .cghelp, .stage .garcl { color: var(--muted); }
 .fsx, .btn.fsx, button.fsx { background: rgba(22, 33, 79, .92) !important; color: #fff !important; border: 0; border-radius: 14px; }
 .wsheet, .rptbox, .pscard, .rtp, .ednp, .gjcard, .gjbar, .bwbox, .rptprev .card { --bg: #EEF2FB; --lx: #EEF2FB; --surface: #ffffff; --ink: #16214F; --ink2: #34406F; --muted: #4E587F; --line: #DDE4F3; --edge: #DDE4F3; --accent: #1B2A63; --accent-soft: #E3EAF8; --accent-ink: #fff; --btn: #1B2A63; --btnh: #2A3D85; --gold-soft: #FBF1DC; --gold: #7A5410; color: #16214F; }
@@ -3432,6 +3430,31 @@ section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh
 .sgcar .sgwh::before, .sgcar .sgwh::after, .sgcar::before, .sgcar::after { border-radius: 50%; }
 .sgwh { bottom: -17px; } .sgwh i { width: 32px; height: 32px; background: url(art/whl.webp) center / contain no-repeat; }
 .gart { background: #DCE7FA; } .gintroart { position: relative; aspect-ratio: 640 / 300; background: #DCE7FA; overflow: hidden; }
+
+/* the learner's home: a greeting and the tasks; the personal area */
+body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !important; }
+.shhero { display: flex; align-items: center; gap: 22px; padding: 14px 6px 20px; } .shhero h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; } .shhi { margin: 0; color: var(--muted); font-size: 1.1rem; }
+.shhero .h2avbtn, .shhero .h2ini { background: var(--lx); }
+.simlic { position: relative; overflow: hidden; display: block; flex: none; width: 96px; height: 64px; border-radius: 16px; }
+.shtasks { padding: 26px 28px; } .shhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; } .shhead h2 { margin: 0; font-size: 1.7rem; }
+.shsec { margin: 0; padding: 5px; border-radius: 18px; background: var(--lx); } .shsec button { min-height: 48px; padding: 8px 20px; border-radius: 14px; font-weight: 500; color: var(--ink); } .h2sec.shsec button[aria-pressed="true"] { background: var(--btn); color: var(--accent-ink); }
+.shn { font-size: .85rem; opacity: .85; margin-inline-start: 4px; }
+.shlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .shlist li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 20px; background: var(--lx); }
+.shc { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: #fff; font-weight: 700; }
+.shlist li.ok { background: var(--good-soft); } .shlist li.ok .shc { background: #1F7A4D; border-color: #1F7A4D; } .shlist li.ok b { font-weight: 400; }
+.sht { flex: 1; min-width: 0; display: grid; gap: 2px; } .sht b { font-weight: 500; font-size: 1.12rem; } .shlist .btn { flex: none; min-width: 108px; min-height: 48px; }
+.shnew { display: inline-block; background: #C6281C; color: #fff; border-radius: 8px; padding: 1px 9px; font-size: .82rem; font-weight: 500; } .shdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #E0382A; margin-inline-start: 6px; }
+.shhero .h2avbtn { overflow: visible; } .shhero .h2avbtn > svg, .shhero .h2ini { border-radius: 26px; overflow: hidden; } #shav .mbadge { position: absolute; top: -8px; inset-inline-start: -10px; margin: 0; min-width: 1.8em; height: 1.8em; }
+.shmine { margin-bottom: 18px; }
+.shdone { margin: 0 0 14px; font-size: 1.1rem; color: var(--ink); }
+.sadet dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; } .sadet dl > div { background: var(--lx); border-radius: 18px; padding: 12px 16px; } .sadet dt { color: var(--muted); font-size: .9rem; } .sadet dd { margin: 0; font-weight: 500; }
+.sanums { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; } .sanum { flex: 1 1 120px; background: var(--lx); border-radius: 18px; padding: 12px 16px; display: grid; } .sanum b { font: 500 1.9rem/1.2 var(--font-head); } .sanum span { color: var(--muted); font-size: .9rem; }
+.saweek { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; } .saweek span { margin-inline-end: 6px; } .saweek i { font-style: normal; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--lx); color: var(--muted); } .saweek i.on { background: var(--btn); color: var(--accent-ink); } .saweek i.today { outline: 2px solid #E5AE45; outline-offset: 2px; }
+.saweek i.off { opacity: .55; }
+.saset .rows { display: grid; gap: 14px; } .saset .rows .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .saset .rows .row > span:first-child { min-width: 130px; } .saset .rowhint { flex-basis: 100%; }
+.shmore { margin-top: 26px; } .shmore > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 18px; background: var(--lx); font: 500 1.15rem var(--font-head); list-style: none; margin-bottom: 16px; } .shmore > summary::-webkit-details-marker { display: none; }
+.shgames { padding: 8px 6px 4px; } .shgames h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); } .shgames p { margin: 4px 0 0; color: var(--muted); }
+@media (max-width: 640px) { .shhero { gap: 14px; padding: 6px 2px 14px; } .shtasks { padding: 18px 14px; } .shsec { width: 100%; } .shsec button { flex: 1; padding: 8px 10px; } .shlist li { padding: 12px; gap: 10px; } .sht b { font-size: 1.02rem; } .shc { width: 26px; height: 26px; } .shlist .btn { min-width: 0; padding: 8px 14px; } }
 
 /* LUXCSS-END */
 </style>
@@ -4091,7 +4114,7 @@ function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
 /* ---------- header and settings ---------- */
 function goMain() { if (typeof STUPV !== "undefined" && STUPV) { stuScreenEnd(); return; } NAVH = []; if (ROLE === "student") { STU = null; } ROLE = null; curId = null; SEC = null; V.confirm = null; go("intro"); }
 /* clean line icons in the menu instead of emoji (visual only; the words stay) */
-var LXI = { "📚": '<path d="M12 6c-2-1.6-5-2-8-1.6v13C7 17 10 17.400 12 19c2-1.600 5-2 8-1.600v-13C17 4 14 4.400 12 6z"/><path d="M12 6v13"/>', "✍️": '<path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/>', "🎮": '<rect x="3" y="12" width="8" height="8" rx="2"/><rect x="13" y="12" width="8" height="8" rx="2"/><rect x="8" y="3" width="8" height="8" rx="2"/>', "📄": '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>', "🎬": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/>', "📊": '<path d="M5 20v-6M12 20V9M19 20V4"/>', "📜": '<path d="M7 4h11v14a2 2 0 01-2 2H6a2 2 0 01-2-2v-2h10"/><path d="M7 4v12M10.500 8.500h4M10.500 12h4"/>' };
+var LXI = { "🏠": '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>', "👤": '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/>', "📚": '<path d="M12 6c-2-1.6-5-2-8-1.6v13C7 17 10 17.400 12 19c2-1.600 5-2 8-1.600v-13C17 4 14 4.400 12 6z"/><path d="M12 6v13"/>', "✍️": '<path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/>', "🎮": '<rect x="3" y="12" width="8" height="8" rx="2"/><rect x="13" y="12" width="8" height="8" rx="2"/><rect x="8" y="3" width="8" height="8" rx="2"/>', "📄": '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>', "🎬": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/>', "📊": '<path d="M5 20v-6M12 20V9M19 20V4"/>', "📜": '<path d="M7 4h11v14a2 2 0 01-2 2H6a2 2 0 01-2-2v-2h10"/><path d="M7 4v12M10.500 8.500h4M10.500 12h4"/>' };
 function lxNav() {
   each("#hdr .nav button", function (b) {
     var n = b.firstChild; if (!n || n.nodeType !== 3) return;
@@ -4110,6 +4133,7 @@ function renderHeader() {
     if (ROLE === "teacher") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '<button data-a="tdash">ללוח המורה</button>';
     else h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>';
     if (p && ROLE !== "teacher") {
+      if (stuLean()) h += '<button data-a="shome"' + (v === "shome" ? ' aria-current="page"' : "") + '>🏠 היום שלי</button><button data-a="sarea"' + (v === "sarea" ? ' aria-current="page"' : "") + '>👤 האזור שלי</button>';
       if (SEC === "write") h += '<button data-a="wlib"' + (inW ? ' aria-current="page"' : "") + '>✍️ ספריית כתיבה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>🎮 משחקים ותרגילים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button>' + (ROLE === "student" ? "" : '<button data-a="wstats"' + (v === "wstats" ? ' aria-current="page"' : "") + '>📊 דוח כתיבה</button>');
       else h += '<button data-a="lib"' + (inLib ? ' aria-current="page"' : "") + '>📚 ספרייה</button><button data-a="games"' + (inG ? ' aria-current="page"' : "") + '>🎮 משחקים</button><button data-a="ws"' + (inWS ? ' aria-current="page"' : "") + '>📄 דפי עבודה</button><button data-a="films"' + (inF ? ' aria-current="page"' : "") + '>🎬 סרטים</button>' + (ROLE === "student" ? "" : '<button data-a="stats"' + (v === "stats" ? ' aria-current="page"' : "") + '>📊 התקדמות ודוח</button>');
       if (p.sec === "both") h += '<button data-a="swsec" class="navsec">' + (SEC === "write" ? "📚 לקריאה" : "✍️ לכתיבה") + '</button>';
@@ -4127,9 +4151,10 @@ function renderHeader() {
       if (a === "main") { goMain(); return; }
       if (a === "back") { goBack(); return; }
       if (a === "tdash") { curId = null; SEC = null; go("tdash"); }
-      else if (a === "home") { if (ROLE === "student" && cur()) { go(SEC === "write" ? "wpick" : "library"); return; } curId = null; SEC = null; V.confirm = null; go("home"); }
+      else if (a === "home") { if (ROLE === "student" && cur()) { go(stuHome()); return; } curId = null; SEC = null; V.confirm = null; go("home"); }
       else if (a === "switch" && ROLE === "student") { ROLE = null; STU = null; curId = null; SEC = null; SL.step = SL.t ? "sec" : "code"; go(SL.t ? "slogin" : "role"); }
       else if (a === "swsec") secGo(SEC === "write" ? "read" : "write");
+      else if (a === "shome" || a === "sarea") go(a);
       else if (a === "lib") go("library");
       else if (a === "games") go("games");
       else if (a === "films") go("films");
@@ -4149,7 +4174,7 @@ function applySettings() {
   if (set.kt === "1") { try { document.fonts.load("30px KtavYad", "אבג"); } catch (e) {} }
   r.setAttribute("data-calm", set.calm === "0" ? "0" : "1");
   if (set.bg === "auto") r.removeAttribute("data-bg"); else r.setAttribute("data-bg", set.bg);
-  $("settings").hidden = !p;
+  $("settings").hidden = !p || stuLean();
   Array.prototype.forEach.call(document.querySelectorAll("#settings .chip"), function (c) {
     c.setAttribute("aria-pressed", String(set[c.getAttribute("data-set")]) === c.getAttribute("data-v") ? "true" : "false");
   });
@@ -4215,7 +4240,7 @@ function goBack() {
   }
   /* no history left: a teacher previewing a learner returns to the dashboard; otherwise step up to the role's home screen before leaving */
   if (typeof STUPV !== "undefined" && STUPV) { stuScreenEnd(); return; }
-  var home = ROLE === "teacher" && TEACH ? "tdash" : (ROLE === "student" && cur() ? (SEC === "write" ? "wpick" : "library") : null);
+  var home = ROLE === "teacher" && TEACH ? "tdash" : (ROLE === "student" && cur() ? stuHome() : null);
   if (home && V.view !== home) { if (home === "tdash") { curId = null; SEC = null; } V.confirm = null; applySettings(); V.view = home; render(); window.scrollTo(0, 0); return; }
   goMain();
 }
@@ -4235,8 +4260,10 @@ function render(keepScroll) {
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
   var NOCUR = { load: 1, mt: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
-  if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
-  if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
+  if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = stuHome(); else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
+  if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = stuHome();
+  if (V.view === "recs" && ROLE === "student") V.view = stuHome(); /* the recordings folder is the teacher's only */
+  if ((V.view === "shome" || V.view === "sarea") && !stuLean()) V.view = ROLE === "student" ? stuHome() : "home";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
   if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "recs" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
@@ -4259,6 +4286,8 @@ function render(keepScroll) {
   else if (v === "slogin") renderSLogin();
   else if (v === "tdash") renderTDash();
   else if (v === "plan") renderPlan();
+  else if (v === "shome") renderSHome();
+  else if (v === "sarea") renderSArea();
   else if (v === "lmap") renderLmap();
   else if (v === "recs") renderRecs();
   else if (v === "wiz") renderWiz();
@@ -4370,11 +4399,11 @@ function renderLibrary() {
   var done = ST.filter(function (s) { return keysFor(p, s.id) >= (s.q0 || s.q.length); }).length;
   var sc30 = wscore(attsIn(p, now - 30 * 864e5, now + 1));
   var h = h2HTML(p, false);
-  h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
+  if (!stuLean()) h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים שהושלמו</span><b>' + done + '</b><span class="sub">מתוך ' + ST.length + '</span></div>' +
     '<div class="tile"><span class="lab">ציון הבנה ב־30 יום</span><b>' + (sc30 !== null ? pct(sc30) : "—") + '</b><span class="sub">' + (sc30 !== null ? "ציון משוקלל" : "עוד אין נתונים") + '</span></div></div>';
   var rs = recommended(p), rk = keysFor(p, rs.id);
-  if (typeof lmCardHTML === "function") h += lmCardHTML(cur(), "r");
+  if (typeof lmCardHTML === "function" && !stuLean()) h += lmCardHTML(cur(), "r");
   h += '<section class="card soft"><div class="recommend"><div class="txt"><span class="eyebrow">ההמשך המומלץ</span><h2>' + esc(nq(rs.title, rs)) + '</h2>' +
     '<span class="small">דרגה ' + rs.lvl + ' · ' + rs.topic + ' · ' + rs.words + ' מילים · ' + rs.q.length + ' שאלות' + (rk ? ' · נענו ' + rk : "") + '</span></div>' +
     '<button class="btn primary" data-st="' + rs.id + '">' + (rk ? "להמשיך" : "להתחיל לקרוא") + '</button></div>';
@@ -10225,7 +10254,7 @@ G5INIT.errs = function () {
 var TASKK = { game: "משחק", read: "סיפור בספרייה", ws: "דף עבודה", errs: "מחברת הטעויות", place: "מבדק מיפוי", trace: "כתיבת אותיות" };
 function taskTitle(t) {
   var tp = t.lm && typeof lmtTopic === "function" ? lmtTopic(t.lm) : null;
-  if (tp) { var o = t.lm; delete t.lm; var b0 = taskTitle(t); t.lm = o; return b0 + " · נושא: " + tp.n; }
+  if (tp) { var o = t.lm; delete t.lm; var b0 = taskTitle(t); t.lm = o; return b0 + " · נושא: " + tp.n + (o && t.lsc && !t.done && ROLE === "teacher" ? " · חוזר על התרגיל (" + t.lsc + "%)" : ""); }
   if (t.k === "game") return GAMES[t.ref] ? "משחק: " + GAMES[t.ref].n : "משחק";
   if (t.k === "ws") return "דף עבודה: " + ((WSC[t.ref] || {}).n || "");
   if (t.k === "read") return "לקרוא סיפור בספרייה ולענות על השאלות";
@@ -10233,12 +10262,17 @@ function taskTitle(t) {
   if (t.k === "place") return "מבדק מיפוי קצר";
   return TASKK[t.k] || "משימה";
 }
+var LMPASS = 95; /* the owner's rule: below 95% the learner repeats the exercise of the learning map next time */
 function taskHook(kind, ref) {
   var p = cur(); if (!p) return; planNorm(p);
   var hit = false;
   p.tasks.forEach(function (t) {
     if (t.done) return;
     var m = (t.k === kind && (!t.ref || t.ref === ref)) || (t.k === "errs" && kind === "game" && ref === "errs") || (t.k === "place" && kind === "game" && ref === "place") || (t.k === "trace" && kind === "game" && ref === "trace");
+    if (m && t.lm && (kind === "game" || kind === "ws")) { /* a task of the learning map is done only at LMPASS; below it the learner repeats it next time */
+      var rs = (kind === "ws" ? p.ws : p.games) || [], la = rs[rs.length - 1], sc = la && (la.g || la.c) === ref && typeof la.sc === "number" ? la.sc : null;
+      if (sc !== null && sc < LMPASS) { t.rep = Date.now(); t.lsc = Math.round(sc); hit = true; return; }
+    }
     if (m) { t.done = Date.now(); hit = true; }
   });
   if (hit) persist(curId);
@@ -10301,6 +10335,7 @@ function taskStripBind() {
   each("[data-tskerr]", function (b) { b.addEventListener("click", function () { gmOpen("errs"); }); });
 }
 function taskStripInject() {
+  if (stuLean()) return; /* a learner sees the tasks on the home screen only */
   var h = taskStripHTML(), m = $("main"); if (!h || !m) return;
   var anchor = m.querySelector(".gwelcome") || m.firstElementChild;
   if (anchor && anchor.classList && anchor.classList.contains("gwelcome")) anchor.insertAdjacentHTML("afterend", h); else m.insertAdjacentHTML("afterbegin", h);
@@ -14458,7 +14493,7 @@ function plSend(p, lad) {
   [ft, plNext(p, lad, 0), plNext(p, lad, 1)].forEach(function (t) { if (t && topics.length < 2 && topics.indexOf(t) < 0 && lmEval(p, t).st !== "done") topics.push(t); });
   topics.forEach(function (t) {
     var its = lmtItems(t), gs = its.filter(function (x) { return x.k === "game"; }).slice(0, 2), ws = its.filter(function (x) { return x.k === "ws"; }).slice(0, 1);
-    gs.concat(ws).forEach(function (x) { if (p.tasks.some(function (y) { return !y.done && y.k === x.k && y.ref === x.ref; })) return; p.tasks.push({ id: uid(), k: x.k, ref: x.ref, t: now, due: now + 7 * PD }); n++; });
+    gs.concat(ws).forEach(function (x) { if (p.tasks.some(function (y) { return !y.done && y.k === x.k && y.ref === x.ref; })) return; p.tasks.push({ id: uid(), k: x.k, ref: x.ref, t: now, due: now + 7 * PD, lm: t.id }); n++; });
   });
   persist(curId); return n;
 }
@@ -15531,9 +15566,6 @@ function recTapEnd() {
 function recTapHTML() { return recTapOk() ? '<p class="small rectap"><label><input type="checkbox" id="rectap"' + (recTapOn() ? " checked" : "") + '> לשמור גם את הקול בתיקיית ההקלטות (באישור ההורים)</label> <span id="rectapm" role="status"></span></p>' : ""; }
 document.addEventListener("change", function (e) { if (e.target && e.target.id === "rectap") { try { localStorage.setItem("slm_recsave", e.target.checked ? "1" : "0"); } catch (x) {} } });
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-recs]"); if (b && cur()) { snd("tick"); go("recs"); } });
-(function () {
-  var oH = h2HTML; h2HTML = function (p, w) { var h = oH(p, w); if (recBlocked()) return h; var n = (p.recs || []).length; return h + '<section class="card plhome"><div><h2>🎙️ ההקלטות שלי</h2><p class="small">' + (n ? n + " הקלטות בתיקייה. שומעים איך התקדמתם." : "מקליטים סיפור או שיר, ושומעים איך מתקדמים.") + '</p></div><div class="lmacts"><button class="btn" data-recs="1">לתיקייה שלי</button></div></section>'; };
-})();
 /* ===== RECS-END ===== */
 
 /* ===== INBOX-BEGIN: "דורש תשומת לב" — one list for the teacher, by urgency, built from the same metrics as the card;
@@ -15760,15 +15792,17 @@ var H2BADGES = [
 function h2Badges(p, S) { return H2BADGES.map(function (b) { var r = b.f(p, S); return { b: b, cur: r[0], goal: r[1], ok: r[0] >= r[1] }; }); }
 function h2Tasks(p, S, w) {
   var today = S.a.filter(function (x) { return h2Day(x.t) === S.todayK; }), has = function (k) { return today.some(function (x) { return x.k === k || (k === "read" && x.k === "att"); }); };
-  var both = p.sec === "both", R0 = { n: "לקרוא סיפור אחד", ok: has("read"), act: "story" }, W0 = { n: "לכתוב קטע אחד", ok: has("write"), act: "wpick" };
-  var t = (both ? [R0, W0] : [w ? W0 : R0]).concat([{ n: "לשחק משחק אחד", ok: has("game"), act: "games" }]);
-  (both ? ["r", "w"] : [w ? "w" : "r"]).forEach(function (k) {
+  var both = p.sec === "both" && !stuLean(), lean = stuLean(), R0 = { n: "לקרוא סיפור אחד", ok: has("read"), act: "story" }, W0 = { n: "לכתוב קטע אחד", ok: has("write"), act: "wpick" };
+  var t = (both ? [R0, W0] : [w ? W0 : R0]).concat([{ n: "לשחק משחק אחד", ok: lean ? today.some(function (x) { return x.k === "game" && x.g !== "place" && gmInLad(x.g, w ? "w" : "r"); }) : has("game"), act: "games" }]);
+  if (lean) { var stp = stuStepTask(p, w ? "w" : "r"); if (stp) t.push(stp); }
+  else (both ? ["r", "w"] : [w ? "w" : "r"]).forEach(function (k) {
     var nx = typeof lmNext === "function" ? lmNext(p, k) : null, g = nx && lmGames(nx)[0];
     if (nx && g) t.push({ n: (both ? (k === "w" ? "בכתיבה, " : "בקריאה, ") + "השלב הבא: " : "השלב הבא במסלול: ") + nx.n, ok: today.some(function (x) { return x.k === "game" && nx.g.indexOf(x.g) >= 0; }), act: "g:" + g });
   });
   /* a worksheet at the learner's own level: the recommended area, opened at the level wsLevel picks */
   try {
-    var wsec = w ? "write" : "read", rc = typeof wsRecommend === "function" ? wsRecommend(p, wsec) : null;
+    var wsec = w ? "write" : "read", rc = typeof wsRecommend === "function" ? wsRecommend(p, wsec) : null, ltp = lean && stuTopic(p, w ? "w" : "r");
+    if (rc && ltp && ltp.wq && WSC[ltp.wq] && WSC[ltp.wq].sec === wsec) rc = { c: ltp.wq };
     if (rc && WSC[rc.c]) {
       var wl = wsLevel(p, rc.c).lv;
       t.push({ n: "למלא דף עבודה: " + WSC[rc.c].n + " (רמה " + wl + ")", ok: (p.ws || []).some(function (x) { return x.t && h2Day(x.t) === S.todayK && WSC[x.c] && WSC[x.c].sec === wsec; }), act: "ws:" + rc.c });
@@ -15777,6 +15811,7 @@ function h2Tasks(p, S, w) {
   return t;
 }
 function h2HTML(p, w) {
+  if (stuLean()) return "";
   var S = h2Stats(p), B = h2Badges(p, S), T = h2Tasks(p, S, w), got = B.filter(function (x) { return x.ok; }).length, hr = new Date().getHours();
   var hi = hr < 12 ? "בוקר טוב" : hr < 17 ? "צהריים טובים" : "ערב טוב";
   var av = avSVG(p) || '<span class="h2ini">' + esc(p.name.trim().charAt(0)) + '</span>';
@@ -16911,7 +16946,7 @@ function studentIn(t, pid) {
   ROLE = "student"; STU = { tid: t.id, code: t.code, tn: t.n, pid: pid, n: p.name };
   if (!isGuest(pid)) lsSet("slm_stu", JSON.stringify(STU));
   SEC = secOf(p); curId = pid; applySettings(); attMark(pid);
-  go(SEC === "write" ? "wpick" : "library");
+  go(stuHome());
 }
 /* a guest learner: a fresh profile that lives only in memory, for this visit only */
 function guestIn(sec) {
@@ -18131,7 +18166,7 @@ function renderWPick() {
   var mine = (p.custom || []).filter(function (c) { return c.s && c.s.length; });
   var list = V.wl === "mine" ? mine : ST.filter(function (s) { return V.wl === 0 || s.lvl === V.wl; });
   var h = h2HTML(p, true) +
-    lmCardHTML(cur(), "w") + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' + '<section class="card simlink wizlink"><span class="simlic" aria-hidden="true">' + GART.wiz + '</span><div><h2>כותבים בשלבים</h2><p class="small">כותבים סיפור משלך: מתכננים פתיחה, אמצע וסוף, בוחרים יעד, כותבים, ובסוף בודקים. המורה מקבל ובודק.</p></div><button class="btn primary" data-wizgo="1">' + (cur() && cur().wiz && cur().wiz.st > 0 && cur().wiz.st < 5 ? "להמשיך לכתוב" : "להתחיל לכתוב") + '</button></section>' +
+    (stuLean() ? "" : lmCardHTML(cur(), "w")) + '<section class="card simlink"><span class="simlic" aria-hidden="true">' + GART.sim + '</span><div><h2>סימנים לכתיב</h2><p class="small">לו או לא? עם או אם? כל המשפחה באל״ף, וגשם ומים בטי״ת. סימנים קבועים שעוזרים לבחור את האות הנכונה.</p></div><button class="btn primary" data-simgo="1">לדף הסימנים ולתרגול</button></section>' + '<section class="card simlink wizlink"><span class="simlic" aria-hidden="true">' + GART.wiz + '</span><div><h2>כותבים בשלבים</h2><p class="small">כותבים סיפור משלך: מתכננים פתיחה, אמצע וסוף, בוחרים יעד, כותבים, ובסוף בודקים. המורה מקבל ובודק.</p></div><button class="btn primary" data-wizgo="1">' + (cur() && cur().wiz && cur().wiz.st > 0 && cur().wiz.st < 5 ? "להמשיך לכתוב" : "להתחיל לכתוב") + '</button></section>' +
     '<section class="card wmanlink wphlink"><div><h2>📷 בדיקת דף מהמחברת</h2><p class="small">מצלמים דף שכבר נכתב, ומקבלים מפת שגיאות ובדיקה של כל כללי הכתיבה.</p></div><button class="btn primary" id="wphgo0">צילום דף</button></section>' +
     '<section class="card wmanlink"><div><h2>כתבת בספר או במחברת?</h2><p class="small">אפשר למלא את התוצאות ידנית, בלי צילום. הן נשמרות בדוח הכתיבה ובנוכחות.</p></div><button class="btn" id="wmango">' + IC.plus + 'הזנה ידנית</button></section>' +
     '<section class="card"><h2>1. בוחרים קטע</h2><div class="row" role="group" aria-label="סינון קטעים">' +
@@ -19173,7 +19208,7 @@ function renderRpt() {
   });
 }
 
-/* ---------- 3. weekly route, certificates and stickers ---------- */
+/* ---------- 3. weekly route and certificates ---------- */
 function wkRoute(p) {
   if (!p || !(p.goals || []).some(function (g) { return g.auto && !g.closed; })) return false;
   p.auto = p.auto || {}; if (p.auto.noweek) return false;
@@ -19192,14 +19227,6 @@ function certHTML(p, c) {
     '<div>' + slmLogo("full") + '</div><h1 style="font-size:34pt;margin:0;color:#4a3fa0">תעודת הצטיינות</h1><p style="font-size:18pt;margin:0">מוענקת בשמחה ל</p><p style="font-size:30pt;font-weight:800;margin:0">' + esc(pubName(p)) + '</p>' +
     '<p style="font-size:18pt;margin:0">' + esc(c.x) + '</p><p style="font-size:14pt;margin:0">כל הכבוד על ההתמדה וההשקעה! ממשיכים לעלות בסולם.</p><p class="small">' + fmtD(c.t) + '</p></div>';
   return prDoc("תעודה " + p.name, b);
-}
-function stickHTML(p) {
-  var now = new Date(), y = now.getFullYear(), m = now.getMonth(), n = new Date(y, m + 1, 0).getDate(), dd = {};
-  var from = new Date(y, m, 1).getTime();
-  [p.reads, p.games, p.writes, p.aloud, p.atts, p.ws].forEach(function (a) { (a || []).forEach(function (x) { if (x && x.t >= from) dd[new Date(x.t).getDate()] = 1; }); });
-  var got = Object.keys(dd).length, ic = ["⭐", "🌟", "🏅", "🎈", "🍎", "🌈", "📚", "✏️"];
-  var cells = ""; for (var i = 1; i <= n; i++) cells += '<span class="stk' + (dd[i] ? ' on' : '') + (i === now.getDate() ? ' today' : '') + '" title="' + i + '">' + (dd[i] ? ic[i % ic.length] : i) + '</span>';
-  return '<section class="card stkcard"><h2>המדבקות שלי החודש</h2><p class="small">' + (got ? "אספת " + got + " מדבקות. כל יום של תרגול מוסיף מדבקה." : "כל יום של תרגול מוסיף מדבקה. בוא נתחיל!") + '</p><div class="stkrow" role="img" aria-label="' + got + ' ימי תרגול החודש">' + cells + '</div></section>';
 }
 
 /* ---------- 4. this week, for parents and staff ---------- */
@@ -19300,17 +19327,6 @@ function paceHTML() {
       } catch (e) {}
     };
   }
-  var oRender = render;
-  render = function () {
-    oRender.apply(this, arguments);
-    try {
-      if ((V.view === "library" || V.view === "wpick") && ROLE !== "teacher" && curId && P[curId] && !$("stkx")) {
-        var m = $("main"), w = document.createElement("div"); w.id = "stkx"; w.innerHTML = stickHTML(P[curId]);
-        var hr = m.querySelector(".h2row") || m.querySelector(".h2hero"), after = m.querySelector(".sbann-wrap");
-        if (hr && hr.parentNode === m) m.insertBefore(w, hr.nextSibling); else if (after && after.nextSibling) m.insertBefore(w, after.nextSibling); else m.insertBefore(w, m.firstChild);
-      }
-    } catch (e) {}
-  };
 })();
 
 /* ---------- 6. a large worksheet bank to print, by category and level ---------- */
@@ -19510,6 +19526,7 @@ function srIndex() {
       add("תלמיד", "המסך של " + x.name, "פתיחת המסך של התלמיד במכשיר הזה", x.name, function () { stuScreen(id); });
     });
   } else if (p) {
+    if (stuLean()) { add("מסך", "המשימות של היום", "", "בית משימות", function () { go("shome"); }); add("מסך", "האזור שלי", "המשימות שלי, פרטים, הישגים והתאמות קריאה", "משימות הישגים התאמות הגדרות ניקוד", function () { go("sarea"); }); }
     add("מסך", SEC === "write" ? "ספריית כתיבה" : "ספרייה", "", "סיפורים", function () { go(SEC === "write" ? "wpick" : "library"); });
     add("מסך", "משחקים", "", "משחק", function () { go("games"); });
     add("מסך", "דפי עבודה", "", "דף עבודה", function () { go("worksheets"); });
@@ -19525,7 +19542,7 @@ function srIndex() {
     });
   });
   /* games */
-  if (stu && p) Object.keys(GAMES).forEach(function (k) { var g = GAMES[k]; if (g && g.n) add("משחק", g.n, g.d || "", g.how || "", function () { gmOpen(k); }); });
+  if (stu && p) (stuLean() ? stuGamesAll(p) : Object.keys(GAMES)).forEach(function (k) { var g = GAMES[k]; if (g && g.n) add("משחק", g.n, g.d || "", g.how || "", function () { gmOpen(k); }); });
   /* worksheet topics */
   Object.keys(WSC).filter(function (k) { return !WSC[k].old; }).forEach(function (k) {
     var c = WSC[k];
@@ -19621,7 +19638,7 @@ function stuScreen(id) {
   STUPV = { tab: TD.tab };
   ROLE = "student"; STU = { tid: TEACH.id, code: TEACH.code, tn: TEACH.n, pid: id, n: p.name, pv: 1 };
   SEC = secOf(p); curId = id; applySettings(); try { attMark(id); } catch (e) {}
-  NAVH = []; go(SEC === "write" ? "wpick" : "library"); window.scrollTo(0, 0);
+  NAVH = []; go(stuHome()); window.scrollTo(0, 0);
 }
 function stuScreenEnd() {
   if (!STUPV) return; var tab = STUPV.tab; STUPV = null;
@@ -19669,7 +19686,7 @@ function stugoEnsure() {
    Folding panels: every panel with a heading can be closed to its title
    and opened again. The choice is remembered on this device, per screen.
    ===================================================================== */
-var FOLD = { st: {}, skip: { read: 1, ask: 1, sum: 1, gplay: 1, wsdo: 1, wdo: 1, rprobe: 1, wprobe: 1, sbauth: 1, load: 1, intro: 1, sbsub: 1, sbwait: 1, role: 1, tlogin: 1, slogin: 1, home: 1 }, t: null };
+var FOLD = { st: {}, skip: { read: 1, ask: 1, sum: 1, gplay: 1, wsdo: 1, wdo: 1, rprobe: 1, wprobe: 1, sbauth: 1, load: 1, intro: 1, sbsub: 1, sbwait: 1, role: 1, tlogin: 1, slogin: 1, home: 1, shome: 1, sarea: 1 }, t: null };
 try { FOLD.st = JSON.parse(localStorage.getItem("slm_fold") || "{}") || {}; } catch (e) { FOLD.st = {}; }
 function foldSave() { try { localStorage.setItem("slm_fold", JSON.stringify(FOLD.st)); } catch (e) {} }
 function foldKey(h) { return (V.view === "sbadmin" ? "sbadmin:" + (SB && SB.admTab || "") : (V.view === "tdash" ? "tdash:" + (TD.tab || "") : V.view)) + "|" + String(h.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
@@ -23098,6 +23115,201 @@ ARR.rtree = function () {
 GART.rtree = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#cfe9f7"/><path d="M0 126 Q160 110 320 126 V150 H0z" fill="#8cc274"/><path d="M160 96 Q120 74 82 56 M160 96 Q200 74 238 56 M160 90 V40" stroke="#7a4e28" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M136 132 Q150 112 150 78 H170 Q170 112 184 132z" fill="#7a4e28"/>' + [[82, 50, "מכתב"], [238, 50, "כתובת"], [160, 28, "כתיבה"]].map(function (q) { return '<ellipse cx="' + q[0] + '" cy="' + q[1] + '" rx="44" ry="21" fill="#37994f"/><text x="' + q[0] + '" y="' + (q[1] + 6) + '" text-anchor="middle" font-size="18" fill="#fff" font-family="Secular One, Arial" direction="rtl">' + q[2] + '</text>'; }).join("") + '<rect x="122" y="98" width="76" height="27" rx="7" fill="#f6e3b8" stroke="#5f3a1d" stroke-width="2.500"/><text x="160" y="118" text-anchor="middle" font-size="18" fill="#4d2f17" font-family="Secular One, Arial" direction="rtl">כ־ת־ב</text><g transform="translate(262 112) rotate(24)"><path d="M-26 0 Q0 -20 26 0 Q0 20 -26 0z" fill="#e8a23a"/><text y="5" text-anchor="middle" font-size="13" fill="#3a2208" font-family="Secular One, Arial" direction="rtl">כובע</text></g></svg>';
 LMAP.r.t.forEach(function (t) { if (t.id === "r12") t.g = ["rtree"].concat(t.g); });
 /* ===== RTREE-END ===== */
+
+/* ===== SHOME-BEGIN: the learner's side. Home = greeting + the tasks of today only; a personal area with the tasks of the teacher; only the games of what is learned now.
+   A guest (isGuest) and the teacher keep everything open. ===== */
+function stuLean() { return ROLE === "student" && !!curId && !!P[curId] && !isGuest(curId); }
+function stuHome() { return stuLean() ? "shome" : (SEC === "write" ? "wpick" : "library"); }
+function stuLad() { return SEC === "write" ? "w" : "r"; }
+/* does a game belong to a ladder */
+var GMLADX = { r: { r14: ["tfz"], r15: ["gjump"], r17: ["eroom"] }, w: { w12: ["ssent"], w14: ["scomb"] } }; /* games that are in no topic of the map */
+function lmGamesX(lad, t) { return lmGames(t).concat((GMLADX[lad] || {})[t.id] || []).filter(function (g) { return GAMES[g]; }); }
+function gmInLad(g, lad) {
+  if (!GAMES[g]) return false;
+  if (LMAP[lad].t.some(function (t) { return lmGamesX(lad, t).indexOf(g) >= 0; })) return true;
+  var d = GDSEC[GAMES[g].dom]; return !d || d === "both" || d === (lad === "w" ? "write" : "read");
+}
+/* the topic the learner is on now: by the mapping test, and without one by the level and the results */
+function stuTopic(p, lad) { return stuStep(p, lad).t; }
+function stuTopic0(p, lad) {
+  var r = p.place && p.place.v === 2 && p.place[lad], t = r && r.tp ? LMAP[lad].t.filter(function (x) { return x.id === r.tp; })[0] : null;
+  if (t && lmEval(p, t).st !== "done") return t;
+  return plNext(p, lad, 0) || lmSorted(lad).slice(-1)[0].t;
+}
+/* the one exercise of the learning map the learner is on: { t: topic, g: game, sc: last result, ok, today }.
+   It stays the same until a result of LMPASS or more, and moves on only on another day. Kept in p.set.nxs */
+function stuStep(p, lad) {
+  p.set = p.set || {}; var N = p.set.nxs = p.set.nxs || {}, c = N[lad], td = h2Day(Date.now()), look = function (c) {
+    var t = LMAP[lad].t.filter(function (x) { return x.id === c.t; })[0]; if (!t || !GAMES[c.g]) return null;
+    var a = (p.games || []).filter(function (x) { return x.g === c.g && x.t >= c.at && typeof x.sc === "number"; }), l = a[a.length - 1], w = a.filter(function (x) { return x.sc >= LMPASS; })[0];
+    return { t: t, g: c.g, sc: l ? Math.round(l.sc) : null, ok: !!w, okDay: w ? h2Day(w.t) : 0, today: !!l && h2Day(l.t) === td };
+  };
+  var S = c && look(c), man = S && ((p.set.lmap || {})[S.t.id] === 1);
+  if (S && !man && (!S.ok || S.okDay === td)) return S;
+  /* the next one: in the topic of now, a game not passed yet; then the next topics */
+  var best = {}; (p.games || []).forEach(function (x) { if (typeof x.sc === "number") best[x.g] = Math.max(best[x.g] || 0, x.sc); });
+  var t0 = stuTopic0(p, lad), ts = [t0], i, x, pick = null; for (i = 0; i < 40 && (x = plNext(p, lad, i)); i++) if (ts.indexOf(x) < 0) ts.push(x);
+  ts.some(function (t) { var g = lmGames(t).filter(function (g) { return !(best[g] >= LMPASS); })[0]; if (g) pick = { t: t.id, g: g, at: Date.now() }; return !!pick; });
+  if (!pick) pick = { t: t0.id, g: lmGames(t0)[0], at: Date.now() };
+  N[lad] = pick; persist(curId);
+  return look(pick);
+}
+/* the row of the learning map in the tasks of today; none while the teacher's own task from the map is open, so there is never more than one */
+function stuStepTask(p, lad) {
+  if (stuMapTask(p, lad).cur) return null;
+  var s = stuStep(p, lad), again = !s.ok && s.sc !== null;
+  return { n: (again && !s.today ? "חוזרים על התרגיל: " : "השלב הבא במסלול: ") + s.t.n, ok: s.ok || s.today, act: "g:" + s.g, map: 1,
+    sub: again ? (s.today ? "נעשה היום: " + s.sc + "%. חוזרים עליו בפעם הבאה" : "בפעם הקודמת: " + s.sc + "%. עוברים הלאה מ־" + LMPASS + "%") : (s.ok ? "עבר בהצלחה. השלב הבא יחכה בפעם הבאה" : "משחק: " + GAMES[s.g].n) };
+}
+/* tasks from the map that the teacher sent open one at a time: cur = the one to show, rest = how many wait after it */
+function stuMapTask(p, lad) {
+  planNorm(p); var td = h2Day(Date.now()), a = p.tasks.filter(function (t) { return t.lm && taskLad(t).indexOf(lad) >= 0; }), open = a.filter(function (t) { return !t.done; });
+  var cur = a.filter(function (t) { return t.done && h2Day(t.done) === td; }).pop() || open[0] || null;
+  return { cur: cur, rest: open.filter(function (t) { return t !== cur; }) };
+}
+function stuHid(p) { var o = {}; ["r", "w"].forEach(function (l) { if (secHas(p, l === "w" ? "write" : "read")) stuMapTask(p, l).rest.forEach(function (t) { o[t.id] = 1; }); }); return o; }
+/* now = the topic itself; more = the same stage, up to the level of the topic; sent = what the teacher sent */
+function stuGames(p, lad) {
+  var t = stuTopic(p, lad), used = {}, take = function (a) { return a.filter(function (g) { if (used[g] || !GAMES[g] || GAMES[g].hid) return false; used[g] = 1; return true; }); };
+  planNorm(p);
+  var sent = take(p.tasks.filter(function (x) { return !x.done && x.k === "game" && taskLad(x).indexOf(lad) >= 0 && stuMapTask(p, lad).rest.indexOf(x) < 0; }).map(function (x) { return x.ref; }));
+  var now = take(lmGamesX(lad, t)), ts = LMAP[lad].t.filter(function (x) { return x.s === t.s && x.id !== t.id && lmLv(x) <= lmLv(t); });
+  var more = take(ts.reduce(function (a, x) { return a.concat(lmGamesX(lad, x)); }, []));
+  if (now.length + more.length < 3) { var nx = plNext(p, lad, 1); if (nx && nx.id !== t.id) { ts.push(nx); more = more.concat(take(lmGamesX(lad, nx))); } }
+  return { t: t, ts: [t].concat(ts), sent: sent, now: now, more: more };
+}
+function stuGamesAll(p) {
+  var o = []; ["r", "w"].forEach(function (l) { if (!secHas(p, l === "w" ? "write" : "read")) return; var G2 = stuGames(p, l); G2.sent.concat(G2.now, G2.more).forEach(function (g) { if (o.indexOf(g) < 0) o.push(g); }); });
+  return o;
+}
+/* which ladder a task of the teacher belongs to ("rw" = both) */
+function taskLad(t) {
+  var p = cur(), one = p && p.sec !== "both" ? (p.sec === "write" ? "w" : "r") : ""; if (one) return one;
+  if (t.lm) return String(t.lm).charAt(0) === "w" ? "w" : "r";
+  if (t.k === "read") return "r";
+  if (t.k === "write" || t.k === "trace") return "w";
+  if (t.k === "ws") return WSC[t.ref] ? (WSC[t.ref].sec === "write" ? "w" : "r") : "rw";
+  if (t.k === "game" && GAMES[t.ref]) { var a = gmInLad(t.ref, "r"), b = gmInLad(t.ref, "w"); return a && !b ? "r" : (b && !a ? "w" : "rw"); }
+  return "rw";
+}
+/* "המשימות שלי" (personal area): what the teacher sent, and the errors notebook, in one ladder */
+function stuMine(p, lad) {
+  planNorm(p);
+  var MT1 = stuMapTask(p, lad), hid = {}; MT1.rest.forEach(function (t) { hid[t.id] = 1; });
+  var today = h2Day(Date.now()), now = Date.now(), fresh = stuFresh(p), out = p.tasks.filter(function (t) { return !hid[t.id] && taskLad(t).indexOf(lad) >= 0 && (!t.done || h2Day(t.done) === today); }).sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15); }).map(function (t) {
+    var late = !t.done && t.due && t.due < now - PD / 2, lv = taskLvLabel(t), rt = !t.done && t.rep && h2Day(t.rep) === today;
+    if (!t.done && t.rep) return { id: t.id, n: (rt ? "" : "חוזרים על התרגיל. ") + taskTitle(t), nw: false, sub: rt ? "נעשה היום: " + t.lsc + "%. חוזרים עליו בפעם הבאה" : "בפעם הקודמת: " + t.lsc + "%. עוברים הלאה מ־" + LMPASS + "%", ok: rt, at: 'data-tsk="' + esc(t.id) + '"' };
+    if (t === MT1.cur && MT1.rest.length) lv = [lv, "אחריה עוד " + MT1.rest.length + " במסלול"].filter(Boolean).join(" · ");
+    return { id: t.id, n: taskTitle(t), nw: fresh.indexOf(t.id) >= 0 || !!SAF.ids[t.id] && !t.done, sub: [lv, t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : ""].filter(Boolean).join(" · "), late: late, ok: !!t.done, at: 'data-tsk="' + esc(t.id) + '"' };
+  });
+  var due = errStats(p).due.length;
+  if (due && !p.tasks.some(function (t) { return !t.done && t.k === "errs"; })) out.push({ n: "מחברת הטעויות", sub: due === 1 ? "מילה אחת מחכה לחזרה" : due + " מילים מחכות לחזרה", ok: false, at: 'data-tskerr="1"' });
+  return out;
+}
+/* "המשימות של היום" (home screen) */
+function stuToday(p, lad) { return h2Tasks(p, h2Stats(p), lad === "w").map(function (t) { return { n: t.n, sub: t.sub || "", ok: t.ok, at: 'data-h2t="' + esc(t.act) + '"' }; }); }
+/* new tasks: open tasks the learner has not seen yet in the personal area. Seen ids are kept in p.set.tsn */
+var SAF = { ids: {} };
+function stuFresh(p) { planNorm(p); var sn = (p.set && p.set.tsn) || [], hid = stuHid(p); return p.tasks.filter(function (t) { return !t.done && !hid[t.id] && sn.indexOf(t.id) < 0; }).map(function (t) { return t.id; }); }
+function stuSeen(p, lad) {
+  var ids = stuFresh(p).filter(function (id) { return taskLad(p.tasks.filter(function (t) { return t.id === id; })[0]).indexOf(lad) >= 0; }); if (!ids.length) return;
+  ids.forEach(function (id) { SAF.ids[id] = 1; });
+  p.set.tsn = (p.set.tsn || []).filter(function (id) { return p.tasks.some(function (t) { return t.id === id && !t.done; }); }).concat(ids); persist(curId);
+}
+/* the red number, like the one of a new message */
+function stuBadge() {
+  if (!stuLean()) return; var n = stuFresh(cur()).length, lab = n === 1 ? "משימה חדשה" : n + " משימות חדשות";
+  each('#hdr [data-a="sarea"], #shav', function (b) {
+    var x = b.querySelector(".mbadge"); if (!n) { if (x) x.remove(); b.setAttribute("aria-label", b.id ? "לאזור שלי" : "האזור שלי"); return; }
+    if (!x) { x = document.createElement("span"); x.className = "mbadge"; b.appendChild(x); }
+    x.textContent = n; b.title = lab; b.setAttribute("aria-label", "האזור שלי, " + lab);
+  });
+}
+/* tasks that arrived while the learner is inside */
+function stuTasksIn(p, list) {
+  planNorm(p); var add = (list || []).filter(function (t) { return t && t.id && !t.done && t.t > Date.now() - 30 * PD && !p.tasks.some(function (x) { return x.id === t.id; }); }); if (!add.length) return 0;
+  p.tasks = p.tasks.concat(add); persist(curId);
+  if (V.view === "sarea" || V.view === "shome") { var y = window.scrollY; render(true); window.scrollTo(0, y); } else stuBadge();
+  var t = document.createElement("div"); t.className = "h2toast"; t.setAttribute("role", "status");
+  t.innerHTML = '<span class="h2bi">✉</span><div><b>' + (add.length === 1 ? "משימה חדשה מהמורה" : add.length + " משימות חדשות מהמורה") + '</b><span>מחכה לך באזור שלי</span></div>';
+  document.body.appendChild(t); setTimeout(function () { t.classList.add("show"); }, 30); setTimeout(function () { t.classList.remove("show"); setTimeout(function () { t.remove(); }, 400); }, 5000);
+  return add.length;
+}
+function stuListHTML(L, lead) {
+  var first = lead; L = L.filter(function (x) { return !x.ok; }).concat(L.filter(function (x) { return x.ok; }));
+  return '<ul class="shlist">' + L.map(function (x) {
+    var c = "btn"; if (!x.ok && first) { c += " primary"; first = false; }
+    return '<li class="' + (x.ok ? "ok" : "") + '"><span class="shc" aria-hidden="true">' + (x.ok ? "✓" : "") + '</span><span class="sht"><b>' + esc(x.n) + (x.nw ? ' <span class="shnew">חדש</span>' : '') + '</b>' + (x.sub ? '<span class="small' + (x.late ? " tslate" : "") + '">' + esc(x.sub) + '</span>' : '') + '</span>' + (x.ok ? '<span class="small">בוצע</span>' : '<button class="' + c + '" ' + x.at + ' aria-label="להתחיל: ' + esc(x.n) + '">להתחיל</button>') + '</li>';
+  }).join("") + '</ul>';
+}
+function stuDone(a) { return a.filter(function (x) { return x.ok; }).length; }
+/* a card of tasks with the reading/writing switch */
+function stuCardHTML(p, title, fn, empty, cls) {
+  var lad = stuLad(), T = { r: secHas(p, "read") ? fn(p, "r") : [], w: secHas(p, "write") ? fn(p, "w") : [] }, L = T[lad], ot = lad === "w" ? "r" : "w", nm = { r: "קריאה", w: "כתיבה" };
+  var tab = function (k, sec, ic) { var nw = T[k].some(function (x) { return x.nw; }); return '<button type="button" data-h2sec="' + sec + '" aria-pressed="' + (lad === k) + '">' + ic + ' ' + nm[k] + (T[k].length ? ' <span class="shn">' + stuDone(T[k]) + '/' + T[k].length + '</span>' : '') + (nw && k !== lad ? '<span class="shdot" title="משימה חדשה"></span>' : '') + '</button>'; };
+  return '<section class="card shtasks ' + cls + '"><div class="shhead"><h2>' + title + (p.sec === "both" || !L.length ? '' : ' <span class="h2cnt">' + stuDone(L) + '/' + L.length + '</span>') + '</h2>' +
+    (p.sec === "both" ? '<div class="h2sec shsec" role="group" aria-label="קריאה או כתיבה">' + tab("r", "read", "📚") + tab("w", "write", "✍️") + '</div>' : '') + '</div>' +
+    (!L.length ? '<p class="shdone">' + empty + '</p>' : (stuDone(L) === L.length ? '<p class="shdone">כל הכבוד! סיימת הכול ב' + nm[lad] + '.' + (p.sec === "both" && stuDone(T[ot]) < T[ot].length ? ' אפשר לעבור גם ל' + nm[ot] + '.' : '') + '</p>' : '') + stuListHTML(L, true)) + '</section>';
+}
+function stuHi() { var hr = new Date().getHours(); return hr < 12 ? "בוקר טוב" : hr < 17 ? "צהריים טובים" : "ערב טוב"; }
+function stuAv(p) { return avSVG(p) || '<span class="h2ini">' + esc(p.name.trim().charAt(0)) + '</span>'; }
+function renderSHome() {
+  var p = cur(); SAF.ids = {};
+  $("main").innerHTML = '<section class="shhero"><button class="h2avbtn" id="shav" aria-label="לאזור שלי">' + stuAv(p) + '</button><div><p class="shhi">' + stuHi() + '</p><h1>שלום ' + esc(p.name) + '</h1></div></section>' +
+    stuCardHTML(p, "המשימות של היום", stuToday, "", "shtoday");
+  $("shav").addEventListener("click", function () { go("sarea"); });
+  h2Bind(p, stuLad() === "w"); stuBadge();
+}
+/* the personal area: the tasks of the teacher, details, achievements, reading adaptations, and the learner's own things. No certificates here (they are the teacher's) */
+function renderSArea() {
+  var p = cur(), S = h2Stats(p), B = h2Badges(p, S), got = B.filter(function (x) { return x.ok; }).length, dn = ["א", "ב", "ג", "ד", "ה", "ו", "ש"], lads = ["r", "w"].filter(function (k) { return secHas(p, k === "w" ? "write" : "read"); });
+  var det = [["שם", p.name], ["מורה", STU && STU.tn], ["כיתה", p.cls], ["מוסד", p.inst], ["סולם", secLabel(p)], ["דרגה", p.level + (LEVELS[p.level - 1] ? " · " + LEVELS[p.level - 1].name : "")], ["ימי לימוד", sdTxt(p)]].concat(lads.map(function (k) { return [lads.length > 1 ? (k === "w" ? "עכשיו בכתיבה" : "עכשיו בקריאה") : "לומדים עכשיו", stuTopic(p, k).n]; })).filter(function (x) { return x[1]; });
+  var stories = ST.filter(function (s) { return keysFor(p, s.id) >= (s.q0 || s.q.length); }).length, num = function (v, l) { return '<div class="sanum"><b>' + v + '</b><span>' + l + '</span></div>'; };
+  $("main").innerHTML = '<section class="shhero"><button class="h2avbtn" id="h2av" aria-label="החלפת דמות">' + stuAv(p) + '<span class="h2edit">החלפה</span></button><div><p class="shhi">האזור שלי</p><h1>' + esc(p.name) + '</h1></div></section>' +
+    stuCardHTML(p, "המשימות שלי", stuMine, "אין משימות חדשות מהמורה.", "shmine") +
+    '<section class="card sadet"><h2>הפרטים שלי</h2><dl>' + det.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(String(x[1])) + '</dd></div>'; }).join("") + '</dl></section>' +
+    '<section class="card saach"><h2>ההישגים שלי <span class="h2cnt">' + got + '/' + B.length + '</span></h2><div class="sanums">' + num(S.pts, "נקודות") + num(S.streak, "ימים ברצף") + (secHas(p, "read") ? num(stories, "סיפורים שהושלמו") + num(keyCount(p), "שלבים שעלית") : "") + (secHas(p, "write") ? num((p.writes || []).length, "תרגילי כתיבה") : "") + '</div>' +
+    '<div class="saweek" aria-label="השבוע שלי: ' + S.wkOn + ' ימי למידה"><span>השבוע שלי</span>' + S.wk.map(function (d, i) { return '<i class="' + (d.on ? "on" : "") + (d.today ? " today" : "") + (d.sd ? "" : " off") + '">' + dn[i] + '</i>'; }).join("") + '<span class="small">' + Math.min(S.wkOn, S.goal) + ' מתוך ' + S.goal + ' ימי לימוד</span></div>' +
+    '<div class="h2bgrid">' + B.map(function (x) { return '<div class="h2b' + (x.ok ? " ok" : "") + '"><span class="h2bi" aria-hidden="true">' + x.b.ic + '</span><b>' + x.b.n + '</b><span class="small">' + (x.ok ? esc(x.b.d) : x.cur + '/' + x.goal) + '</span></div>'; }).join("") + '</div></section>' +
+    '<section class="card saset"><h2>התאמות קריאה</h2><div class="rows">' + document.querySelector("#settings .rows").innerHTML + '</div></section>' +
+    lads.map(function (k, i) { return stuExtra(p, k === "w"); }).join("") +
+    '<section class="card plhome"><div><h2>המסלול שלי</h2><p class="small">כל הנושאים בסולם, ומה כבר למדת.</p></div><div class="lmacts">' + lads.map(function (k) { return '<button class="btn" data-lmopen="' + k + '">' + LMAP[k].n + '</button>'; }).join("") + '</div></section>';
+  /* the chips press the original ones, so there is one place that saves the choice */
+  var sync = function () { each("#main .saset .chip", function (c) { var o = document.querySelector('#settings .chip[data-set="' + c.getAttribute("data-set") + '"][data-v="' + c.getAttribute("data-v") + '"]'); if (o) c.setAttribute("aria-pressed", o.getAttribute("aria-pressed")); }); };
+  each("#main .saset .chip", function (c) { c.addEventListener("click", function () { var o = document.querySelector('#settings .chip[data-set="' + c.getAttribute("data-set") + '"][data-v="' + c.getAttribute("data-v") + '"]'); if (o) o.click(); sync(); }); });
+  applySettings(); sync(); taskStripBind(); h2Bind(p, stuLad() === "w"); stuSeen(p, stuLad());
+}
+/* the cards other parts added to the old dashboard (mapping, the teacher's notes) live in the personal area */
+var stuExtra;
+(function () {
+  var chain = h2HTML;
+  h2HTML = function () { return stuLean() ? "" : chain.apply(this, arguments); };
+  stuExtra = function (p, w) { return chain(p, w); };
+  var oHd = renderHeader; renderHeader = function () { oHd.apply(this, arguments); try { stuBadge(); } catch (e) {} };
+  var oG = renderGames;
+  renderGames = function () { if (stuLean()) renderStuGames(); else oG.apply(this, arguments); };
+  /* in the learner's map, practice opens only for what is learned now */
+  var oL = renderLmap;
+  renderLmap = function () {
+    oL.apply(this, arguments);
+    if (!stuLean()) return;
+    var p = cur(), k = V.lmk || (secOf(p) === "write" ? "w" : "r"), ids = stuGames(p, k).ts.map(function (t) { return t.id; }), so = lmSorted(k), nx = lmNext(p, k); if (nx) ids.push(nx.id);
+    each("#main .lmtab tbody tr:not(.lmstage)", function (tr, i) { var x = so[i], c = tr.querySelector("td.lmacts"); if (x && c && ids.indexOf(x.t.id) < 0) c.innerHTML = '<span class="small">בהמשך המסלול</span>'; });
+  };
+})();
+function renderStuGames() {
+  var p = cur(), lad = stuLad(), G2 = stuGames(p, lad);
+  var card = function (k) {
+    var g = GAMES[k], inf = gmInfo(p, k), lvt = "";
+    if (g.lv) lvt = '<span class="gsm">' + glvGet(p, k).filter(function (x) { return x >= 1; }).length + ' מתוך 5 שלבים</span>';
+    return '<button class="gcard" data-g="' + k + '" style="--gc:' + g.col + '" aria-label="' + esc(g.n) + '"><span class="gart" aria-hidden="true">' + (GART[k] || "") + '</span><span class="gbody"><span class="gtt">' + g.n + '</span><span class="gds">' + g.d + '</span><span class="gmeta">' + (inf.n ? gmStarHTML(gmStars(inf.best)) : '<span class="gsm">משחק חדש!</span>') + lvt + '</span><span class="gplay">' + (inf.n ? "עוד פעם" : "שחקו") + '</span></span></button>';
+  };
+  var sec = function (t, a) { return a.length ? '<section class="gdom"><h2 class="gribbon">' + esc(t) + '</h2><div class="gcards">' + a.map(card).join("") + '</div></section>' : ""; };
+  $("main").innerHTML = '<section class="shgames"><span class="small">לומדים עכשיו</span><h1>' + esc(G2.t.n) + '</h1><p>' + esc(G2.t.d) + '</p></section>' +
+    sec("המורה שלח לך", G2.sent) + sec("המשחקים שלך עכשיו", G2.now) + (G2.more.length > 6 ? '<details class="shmore"><summary>עוד משחקים באותו תחום <span class="h2cnt">' + G2.more.length + '</span></summary><div class="gcards">' + G2.more.map(card).join("") + '</div></details>' : sec("עוד משחקים באותו תחום", G2.more));
+  each("[data-g]", function (b) { b.addEventListener("click", function () { gmOpen(b.getAttribute("data-g")); }); });
+}
+/* ===== SHOME-END ===== */
 
 /* a toy picture on the card of every game */
 Object.keys(GAMES).forEach(function (k) { GART[k] = artImg("c_" + k); });

@@ -18,11 +18,11 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   // learner with both: screen
   const id = await pg.evaluate(() => Object.keys(P).find(k => P[k].sec === 'both'));
   await pg.evaluate(id => { stuScreen(id); }, id); await pg.waitForTimeout(400);
-  console.log('view', await pg.evaluate(() => V.view + ' SEC ' + SEC), 'nav switch', await pg.locator('[data-a="swsec"]').innerText(), 'hero switch', await pg.locator('.h2sec button').count());
-  console.log('tasks', (await pg.locator('.h2tasks li').allInnerTexts()).map(x => x.replace(/\s+/g, ' ')).join(' / '));
+  console.log('view', await pg.evaluate(() => V.view + ' SEC ' + SEC), 'nav switch', await pg.locator('[data-a="swsec"]').textContent(), 'hero switch', await pg.locator('.h2sec button').count());
+  console.log('tasks', (await pg.locator('.shlist li').allInnerTexts()).map(x => x.replace(/\s+/g, ' ')).join(' / '));
   await pg.screenshot({ path: '/tmp/both_read.png' });
-  await pg.click('[data-a="swsec"]'); await pg.waitForTimeout(300);
-  console.log('after switch', await pg.evaluate(() => V.view + ' SEC ' + SEC + ' last ' + cur().set.lastSec), 'nav', await pg.locator('[data-a="swsec"]').innerText());
+  await pg.click('[data-h2sec="write"]'); await pg.waitForTimeout(300);
+  console.log('after switch', await pg.evaluate(() => V.view + ' SEC ' + SEC + ' last ' + cur().set.lastSec), 'nav', await pg.locator('[data-a="swsec"]').textContent());
   await pg.screenshot({ path: '/tmp/both_write.png' });
   await pg.click('[data-h2sec="read"]'); await pg.waitForTimeout(300);
   console.log('hero switch back', await pg.evaluate(() => V.view + ' SEC ' + SEC));

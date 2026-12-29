@@ -31,9 +31,9 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
  await pg.evaluate(id=>planGo(id), id); await pg.waitForTimeout(300);
  console.log('kpi', await pg.evaluate(()=>[...document.querySelectorAll('.tskpi div')].map(x=>x.innerText.replace(/\n/g,' ')).join(' | ')));
  // home meter
- await pg.evaluate(id=>stuScreen(id), id); await pg.waitForTimeout(300);
- console.log('meter', await pg.evaluate(()=>document.querySelector('.h2num').textContent), 'off rungs', await pg.locator('.h2rungs i.off').count());
- await pg.locator('.h2hero').screenshot({path:`sd_home_${tag}.png`});
+ await pg.evaluate(id=>{ stuScreen(id); go('sarea'); }, id); await pg.waitForTimeout(300);
+ console.log('meter', await pg.evaluate(()=>document.querySelector('.saweek').textContent), 'off rungs', await pg.locator('.saweek i.off').count());
+ await pg.locator('.saach').screenshot({path:`sd_home_${tag}.png`});
  // settings chevron
  await pg.evaluate(()=>{ startStory(recommended(cur()).id); }); await pg.waitForTimeout(200);
  const st = pg.locator('#settings'); console.log('settings visible', await st.isVisible(), 'chev', await pg.locator('#settings .setchev').count());

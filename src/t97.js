@@ -22,7 +22,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
  await pg.click('[data-lmk="w"]'); await pg.waitForTimeout(200); await pg.screenshot({path:`lm_w_${tag}.png`,fullPage:true});
  console.log('w next', await pg.evaluate(()=>document.querySelector('.lmnext h2').textContent));
  await pg.click('.lmnext [data-lmg]'); await pg.waitForTimeout(300); console.log('play from map', await pg.evaluate(()=>V.view+'/'+GM.id+'/'+ROLE));
- await pg.evaluate(()=>{ gmStop(); SEC='read'; go('library'); }); await pg.waitForTimeout(300); console.log('lib card', await pg.locator('.lmmini').count());
+ await pg.evaluate(()=>{ gmStop(); SEC='read'; go('sarea'); }); await pg.waitForTimeout(300);
  if (await pg.locator('.lmmini').count()) await pg.locator('.lmmini').screenshot({path:`lm_card_${tag}.png`});
  await pg.click('[data-lmopen]'); await pg.waitForTimeout(300); console.log('student map', await pg.evaluate(()=>V.view), 'checkboxes', await pg.locator('[data-lmm]').count());
  console.log('ERRS', e); await b.close();})();

@@ -2,7 +2,7 @@
    One row per visit to a screen in usage_log: time on the screen, buttons, where in the exercise, finished or not.
    Never recorded: typed text, answers, names of learners, the content of messages and assessments, IP address. */
 var ULG = { s: null, q: [], t: null, tok: "", seen: 0 };
-Object.assign(SBV, { plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
+Object.assign(SBV, { shome: "המשימות של היום (בית התלמיד)", sarea: "האזור שלי (תלמיד)", plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
 var ULG_EX = { gplay: 1, ask: 1, wsdo: 1, wdo: 1, wiz: 1, read: 1, rprobe: 1, wprobe: 1 }, ULG_SENS = { sbmsg: 1, sbfb: 1, card: 1, recs: 1 };
 function ulgWhere() {
   var v = V.view, d = "", pos = "";
@@ -208,3 +208,14 @@ function ulaWho(SS, A) {
   st.textContent = "#ulabox{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}#ulabox>*{margin:0}.ulafind{margin:0;padding-inline-start:1.2em;display:grid;gap:8px;line-height:1.6}.ulases{display:block}.ulases summary{cursor:pointer;line-height:1.6}.ulapath{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:0}.ulapath li{border-inline-start:3px solid var(--line);padding:0 16px 14px 0;padding-inline:16px 0;position:relative;line-height:1.6}.ulapath li::before{content:'';position:absolute;inset-inline-start:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--btn)}.ulapath li.end::before{background:#F2BC4B}.ulatag{display:inline-block;border-radius:99px;padding:0 10px;font-size:.85rem;font-weight:700;background:var(--lx);color:var(--ink)}.ulatag.ok{background:var(--good-soft);color:var(--good)}.ulatag.no{background:#FDECEA;color:#8C2A1E}.ulatag.end{background:#F2BC4B;color:#1C1A3C}.ulaacts{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}.ulaacts span{border:1px solid var(--line);border-radius:10px;padding:1px 9px;font-size:.9rem}.ulaacts .rg{border-color:#B45309;color:#8A3F06}.ulaacts .ulaer{border-color:#C0392B;color:#8C2A1E;overflow-wrap:anywhere}";
   document.head.appendChild(st);
 })();
+
+/* ---------- tasks the teacher sent from another device, while the learner is inside (once a minute) ---------- */
+function stuTaskPoll() {
+  if (!SB.on || SB.ro || !SB.cli || !SB.user || document.hidden || !stuLean() || (typeof SHARED === "object" && SHARED[curId])) return;
+  var id = curId;
+  return SB.cli.from("user_data").select("v").eq("owner_id", SB.user.id).eq("k", LSKEY + "#" + id).then(function (r) {
+    var v = r && !r.error && r.data && r.data[0] && r.data[0].v;
+    if (v && curId === id && stuLean() && V.view !== "gplay") stuTasksIn(P[id], v.tasks);
+  }, function () {});
+}
+setInterval(stuTaskPoll, 60000);

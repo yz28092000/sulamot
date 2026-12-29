@@ -29,9 +29,9 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   await pg.click('[data-lmto]'); await pg.waitForTimeout(100);
   console.log(tag, 'tasks', await pg.evaluate(() => Object.keys(P).map(id => P[id].name + ':' + P[id].tasks.length).join(' ')));
   // learner side
-  await pg.evaluate(() => { stuScreen(Object.keys(P)[2]); }); await pg.waitForTimeout(500);
-  const strip = await pg.locator('.tstrip').count() ? (await pg.locator('.tstrip').innerText()).replace(/\s+/g, ' ').slice(0, 300) : 'none';
+  await pg.evaluate(() => { stuScreen(Object.keys(P)[2]); go('sarea'); }); await pg.waitForTimeout(500);
+  const strip = await pg.locator('.shmine').count() ? (await pg.locator('.shmine').innerText()).replace(/\s+/g, ' ').slice(0, 300) : 'none';
   console.log(tag, 'learner strip', strip);
-  if (tag === 'd') { await pg.locator('.tstrip').scrollIntoViewIfNeeded(); await pg.locator('.tstrip').screenshot({ path: '/tmp/lmt_strip.png' }); }
+  if (tag === 'd') { await pg.locator('.shmine').scrollIntoViewIfNeeded(); await pg.locator('.shmine').screenshot({ path: '/tmp/lmt_strip.png' }); }
   await pg.close(); }
   console.log('ERRS', errs); await b.close(); })();
