@@ -1,7 +1,40 @@
 /* ---------- sharing a learner with other staff ----------
    The learner stays with the teacher who created it. Staff it is shared with see it in their class,
    marked as shared, and their changes are saved back to the owner's row through update_shared_learner. */
-SB.share = { ok: false, rows: {}, t: {} };
+SB.share = { ok: false, rows: {}, t: {}, mine: {}, base: {} };
+/* ---------- several people work on one learner: a three-way merge, so nobody overwrites what another one added ----------
+   base = the last state both sides knew, loc = here (changed in place), srv = the server now. Lists of records are merged one by one (by id, or by time and kind). */
+function sbMKey(x) { return x.id ? "i" + x.id : "t" + x.t + "|" + (x.g || x.c || x.sid || x.s || "") + "|" + (x.q === undefined ? "" : x.q); }
+function sbMList(a) { return Array.isArray(a) && a.every(function (x) { return x && typeof x === "object" && !Array.isArray(x) && (x.id || x.t); }); }
+/* the server returns the keys of an object in another order, so objects are compared with sorted keys */
+function sbCanon(v) { return JSON.stringify(v, function (k, x) { if (!x || typeof x !== "object" || Array.isArray(x)) return x; var o = {}; Object.keys(x).sort().forEach(function (y) { o[y] = x[y]; }); return o; }); }
+function sbMerge3(base, loc, srv) {
+  var ch = false, J = sbCanon, obj = function (x) { return x && typeof x === "object" && !Array.isArray(x); }; base = obj(base) ? base : {};
+  Object.keys(Object.assign({}, loc, srv)).forEach(function (k) {
+    var b = base[k], l = loc[k], s = srv[k]; if (J(l) === J(s) || J(s) === J(b)) return; /* the server did not change it */
+    if (J(l) === J(b)) { if (s === undefined) delete loc[k]; else loc[k] = s; ch = true; return; }
+    if (sbMList(l) && sbMList(s) && (b === undefined || sbMList(b)) && (l.length || s.length)) {
+      var B = {}, S = {}, L = {}, add = 0; (b || []).forEach(function (x) { B[sbMKey(x)] = J(x); }); s.forEach(function (x) { S[sbMKey(x)] = x; }); l.forEach(function (x) { L[sbMKey(x)] = 1; });
+      for (var i = l.length - 1; i >= 0; i--) { var q = sbMKey(l[i]), y = S[q]; if (!y) { if (B[q] !== undefined) { l.splice(i, 1); ch = true; } } else if (J(y) !== J(l[i]) && B[q] !== J(y)) { if (B[q] === J(l[i])) Object.keys(l[i]).forEach(function (z) { if (!(z in y)) delete l[i][z]; }); if (B[q] === J(l[i]) || B[q] === undefined) Object.assign(l[i], y); else sbMerge3(JSON.parse(B[q]), l[i], y); ch = true; } }
+      s.forEach(function (x) { var q = sbMKey(x); if (!L[q] && B[q] === undefined) { l.push(x); add = 1; ch = true; } });
+      if (add && l.every(function (x) { return x.t; })) l.sort(function (x, y) { return x.t - y.t; });
+    } else if (obj(l) && obj(s)) { if (sbMerge3(b, l, s)) ch = true; }
+  });
+  return ch;
+}
+function sbNormed(v) { return norm(JSON.parse(typeof v === "string" ? v : JSON.stringify(v))); }
+/* brings in what others changed. ids: which learners (none = all the shared ones). Resolves to the ids that changed */
+function sbSharePull(ids) {
+  if (!SB.on || SB.ro || !SB.user || !SB.share.ok) return Promise.resolve([]);
+  var want = function (id) { return !ids || ids.indexOf(id) >= 0; }, out = [], me = SB.user.id, mk = Object.keys(SB.share.mine).filter(function (k) { return want(k.split("#")[1]) && P[k.split("#")[1]] && !SHARED[k.split("#")[1]]; }), jobs = [];
+  if (Object.keys(SHARED).some(want)) jobs.push(SB.cli.rpc("my_shared_learners").then(function (r) {
+    if (r.error) throw r.error; (r.data || []).forEach(function (x) { var id = String(x.k).split("#")[1]; if (!SHARED[id] || !P[id] || !x.v || !want(id)) return; var v = sbNormed(x.v), b = SB.share.base[id]; SB.share.base[id] = JSON.stringify(v); if (sbMerge3(b ? JSON.parse(b) : v, P[id], v)) out.push(id); });
+  }));
+  if (mk.length) jobs.push(SB.cli.from("user_data").select("k,v").eq("owner_id", me).in("k", mk).then(function (r) {
+    if (r.error) throw r.error; (r.data || []).forEach(function (x) { var id = x.k.split("#")[1], raw = JSON.stringify(x.v); if (!P[id] || !x.v || !SB.last[x.k] || SB.last[x.k] === raw || sbCanon(JSON.parse(SB.last[x.k])) === sbCanon(x.v)) return; var ch = sbMerge3(sbNormed(SB.last[x.k]), P[id], sbNormed(x.v)); SB.last[x.k] = raw; if (ch) out.push(id); });
+  }));
+  return Promise.all(jobs).then(function () { return out; });
+}
 function sbShareKey(id) { return "kx-class-" + SB.user.id + "#" + id; }
 function sbShareLoad() {
   if (!SB.on || !SB.user) return Promise.resolve();
@@ -10,8 +43,9 @@ function sbShareLoad() {
     SB.share.ok = true;
     (r.data || []).forEach(function (x) {
       var id = String(x.k).split("#")[1]; if (!id || !x.v || P[id] && !SHARED[id]) return;
-      P[id] = norm(JSON.parse(JSON.stringify(x.v))); SHARED[id] = { owner: x.owner_id, k: x.k, by: x.owner_name || "", bj: x.owner_job || "" };
+      P[id] = norm(JSON.parse(JSON.stringify(x.v))); SHARED[id] = { owner: x.owner_id, k: x.k, by: x.owner_name || "", bj: x.owner_job || "" }; SB.share.base[id] = JSON.stringify(P[id]);
     });
+    SB.cli.from("learner_shares").select("k").eq("owner_id", SB.user.id).then(function (q) { ((q && q.data) || []).forEach(function (x) { SB.share.mine[x.k] = 1; }); }, function () {});
     try { paRebuild(); } catch (e) {}
     if (V.view === "tdash") renderTDash();
   }, function () { SB.share.ok = false; });
@@ -21,7 +55,7 @@ function sbSharePush(id) {
   clearTimeout(SB.share.t[id]);
   SB.share.t[id] = setTimeout(function () {
     sbStat("saving");
-    SB.cli.rpc("update_shared_learner", { p_owner: s.owner, p_k: s.k, p_v: P[id] }).then(function (r) { sbStat(r.error || r.data === false ? "err" : "ok"); }, function () { sbStat("err"); });
+    sbSharePull([id]).then(function () { if (!P[id] || !SHARED[id]) return; var j = JSON.stringify(P[id]); return SB.cli.rpc("update_shared_learner", { p_owner: s.owner, p_k: s.k, p_v: JSON.parse(j) }).then(function (r) { var bad = r.error || r.data === false; if (!bad) SB.share.base[id] = j; sbStat(bad ? "err" : "ok"); }); }).then(null, function () { sbStat("err"); });
   }, 900);
 }
 (function () {
@@ -71,8 +105,37 @@ function sbShareBind(id) {
       if (r.error) { m.textContent = "ההוספה נכשלה: " + (r.error.message || ""); return; }
       if (r.data === "not_found") { m.textContent = "לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור."; return; }
       if (r.data === "self") { m.textContent = "זה המייל שלך."; return; }
-      m.textContent = (r.data || em) + " נוסף/ה לצוות."; $("she").value = ""; list();
+      SB.share.mine[k] = 1; m.textContent = (r.data || em) + " נוסף/ה לצוות."; $("she").value = ""; list();
     }, function () { m.textContent = "ההוספה נכשלה."; });
   });
   list();
 }
+/* the owner's own save of a learner that others work on: first bring in their changes */
+(function () {
+  var o = sbFlush;
+  sbFlush = function () {
+    var a = arguments, me = this; if (!SB.on || SB.ro || SB.busy || !SB.user || !Object.keys(SB.share.mine).length || !Object.keys(SB.q).length) return o.apply(me, a);
+    return sbSharePull(Object.keys(SB.share.mine).map(function (k) { return k.split("#")[1]; })).then(function (c) { if (!c.length) return; c.forEach(function (id) { persist(id); }); return new Promise(function (ok) { setTimeout(ok, 800); }); }).then(null, function () {}).then(function () { return o.apply(me, a); });
+  };
+})();
+/* once a minute, while staff look at the dashboard: what the others sent or changed */
+function sbShareTick() {
+  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan", "card"].indexOf(V.view) < 0) return Promise.resolve();
+  var n0 = 0, cnt = function () { return matIds().reduce(function (a, id) { return a + matIn(id).filter(function (m) { return !m.sn; }).length; }, 0); }; n0 = cnt();
+  return sbSharePull().then(function (c) { if (!c.length) return; c.forEach(function (id) { if (!SHARED[id]) persist(id); });
+    var ae = document.activeElement, busy = $("matbox") || ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName); if (V.view === "tdash" && TD.tab === "stu" && !TD.edit && !busy) { var y = window.scrollY; tStu(); window.scrollTo(0, y); }
+    if (cnt() > n0) { var t = document.createElement("div"); t.className = "h2toast show"; t.setAttribute("role", "status"); t.innerHTML = '<span class="h2bi">✉</span><div><b>התקבל חומר חדש</b><span>מחכה בלוח, בלשונית התלמידים</span></div>'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
+  }, function () {});
+}
+setInterval(sbShareTick, 60000);
+/* the staff of a learner, for the material tab */
+matTeam = function (id, cb) {
+  if (!SB.on || !SB.share.ok || !SB.user) { cb(null); return; } var sh = SHARED[id], owner = sh ? sh.owner : SB.user.id, k = sh ? sh.k : sbShareKey(id);
+  SB.cli.rpc("learner_team", { p_owner: owner, p_k: k }).then(function (r) { cb(r.error ? [] : r.data || [], !sh); }, function () { cb([], !sh); });
+};
+matTeam.add = function (id, em, cb) {
+  var k = sbShareKey(id); sbFlush().then(function () { return SB.cli.rpc("share_learner", { p_k: k, p_email: em }); }).then(function (r) {
+    if (r.error) return cb("ההוספה נכשלה. מנסים שוב בעוד רגע."); if (r.data === "not_found") return cb("לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור."); if (r.data === "self") return cb("זה המייל שלך.");
+    SB.share.mine[k] = 1; cb((r.data || em) + " נוסף/ה לצוות.", 1);
+  }, function () { cb("ההוספה נכשלה."); });
+};

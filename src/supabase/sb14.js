@@ -51,6 +51,7 @@ function ulgFlush(bye) {
 function ulgLabel(el) {
   if (ULG_SENS[V.view] || el.closest("#asmform,.asm-form,.asm-rep,[data-private]")) return "כפתור במסך";
   if (V.view === "tdash" && TD.tab === "asm") return "כפתור במסך";
+  if (el.closest("#rwown")) return "מטלה מהצוות"; if (el.matches("[data-rwgo]")) return "על מה לעבוד: תלמיד"; if (el.matches("[data-tsk]")) { var ot = ((cur() || {}).tasks || []).filter(function (x) { return x.id === el.getAttribute("data-tsk"); })[0]; if (ot && ot.k === "own") return "מטלה מהצוות"; } /* the words of a home task are not recorded */
   if (el.matches("[data-openf],[data-playf]")) return "פתיחת סרט שלי"; if (el.matches(".mkitems [data-sel]")) return "בחירת פריט על הבמה"; if (el.matches(".s3lh")) return "שורה בתסריט";
   var t = "";
   if (el.matches("input,select,textarea")) { var lb = el.closest("label") || (el.id && document.querySelector('label[for="' + el.id + '"]')); t = "שדה: " + ((lb && (lb.querySelector("span") || lb).textContent) || el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.type || ""); }
