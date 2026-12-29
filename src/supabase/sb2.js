@@ -570,7 +570,7 @@ function sbDev() { var ua = navigator.userAgent || ""; if (/iPad|Tablet/i.test(u
 function sbTrack(view) {
   if (!SB.cli || SB.ro || !view || view === "load") return;
   var d = null;
-  try { if (view === "gplay" && GM && GAMES[GM.id]) d = GAMES[GM.id].n; else if ((view === "read" || view === "ask" || view === "sum") && G && STORY[G.sid]) d = STORY[G.sid].title; } catch (e) {}
+  try { if (view === "gplay" && GM && GAMES[GM.id]) d = GAMES[GM.id].n; else if ((view === "read" || view === "ask" || view === "sum") && G && STORY[G.sid]) d = ST.indexOf(STORY[G.sid]) >= 0 ? STORY[G.sid].title : "קטע אישי"; } catch (e) {}
   var key = view + "|" + (d || "") + "|" + (SB.on ? 1 : 0); if (key === SBU.last) return; SBU.last = key;
   var r = { sid: sbSid(), view: view, detail: d, dev: sbDev(), role: ROLE || (SB.on ? "account" : "guest") };
   if (SB.on && SB.user) r.user_id = SB.user.id;
