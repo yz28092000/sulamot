@@ -37,7 +37,7 @@ const ONLY = process.argv[2] || '';
   // learner
   await pg.evaluate(() => { stuScreen(Object.keys(P)[1]); }); await pg.waitForTimeout(500); await check('L:home');
   if (!ONLY || ONLY === 'l') {
-  for (const v of ['library', 'games', 'worksheets', 'films', 'studio', 'wpick', 'wiz', 'lmap', 'lform', 'wsfolder', 'me', 'intro']) { await pg.evaluate(v => { try { go(v); } catch (e) { console.error('go ' + v + ' ' + e.message); } }, v); await check('L:' + v); }
+  for (const v of ['library', 'games', 'worksheets', 'films', 'wpick', 'wiz', 'lmap', 'lform', 'wsfolder', 'me', 'intro']) { await pg.evaluate(v => { try { go(v); } catch (e) { console.error('go ' + v + ' ' + e.message); } }, v); await check('L:' + v); }
   await pg.evaluate(() => startStory(Object.keys(STORY)[3])); await check('L:read');
   await pg.evaluate(() => { const b = document.getElementById('toq'); if (b) b.click(); }); await check('L:after-read');
   }

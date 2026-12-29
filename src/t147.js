@@ -1,4 +1,4 @@
-// היוצר הצעיר: start page, theme suggestions, every catalog item, drag, actions, weather, lines, dubbing, scenes, undo, cinema, saving, norm
+// הסרטים שלי: start page, theme suggestions, every catalog item, drag, actions, weather, lines, dubbing, scenes, undo, cinema, saving, norm
 const { chromium } = require('playwright'); const fs = require('fs');
 const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
 const D = process.argv[2] || '/tmp/t147', modes = (process.argv[3] || 'd,m').split(','); fs.mkdirSync(D, { recursive: true });
@@ -11,11 +11,15 @@ const D = process.argv[2] || '/tmp/t147', modes = (process.argv[3] || 'd,m').spl
     await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' })); await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
     await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700); await mockUp(pg, 'משה', 'm@t.com', 'secret1', 'teacher');
     await pg.evaluate(() => teacherIn(sbTeacher())); await pg.waitForTimeout(300); await pg.fill('#tdn', 'דני'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
-    await pg.evaluate(() => { const id = Object.keys(P)[0]; planGo(id); stuScreen(id); cur().mvs = [{ id: 'old', sc: [] }]; go('films'); }); await pg.waitForTimeout(400); await pg.click('#gostudio'); await pg.waitForSelector('.s3mk'); await pg.waitForTimeout(3500);
+    await pg.evaluate(() => { const id = Object.keys(P)[0]; planGo(id); stuScreen(id); cur().mvs = [{ id: 'old', sc: [] }]; go('films'); }); await pg.waitForTimeout(400); await pg.screenshot({ path: `${D}/${mode}_room.png`, fullPage: true }); await pg.click('[data-flk=my]'); await pg.waitForSelector('[data-mgo]'); await pg.waitForTimeout(500);
     const shot = (n, f) => pg.screenshot({ path: `${D}/${mode}_${n}.png`, fullPage: f !== false }), F = fn => pg.evaluate(fn), film = () => F(() => JSON.parse(JSON.stringify(Film3D.studio.at.film)));
-    await shot('home'); await pg.click('[data-mk]'); await pg.waitForTimeout(300); await pg.click('[data-idea="חיפוש אוצר במדבר"]'); await pg.fill('[data-mpl="0"]', 'יוסי ודני יוצאים לדרך עם מפה.'); await pg.fill('[data-mpl="1"]', 'הם הולכים לאיבוד.'); await pg.fill('[data-mpl="2"]', 'הרועה עוזר להם והם מוצאים את האוצר.'); await shot('start');
+    await pg.click('[data-idea="חיפוש אוצר במדבר"]'); await pg.fill('[data-mpl="0"]', 'בבוקר יוסי הלך עם גמל. הוא היה שמח. דני רץ אל יוסי ואמר: "מצאתי מפה!"'); await pg.fill('[data-mpl="1"]', 'פתאום התחילה סערה. דני רעד. יוסי היה עצוב.'); await pg.fill('[data-mpl="2"]', 'הרועה בא ונתן ליוסי מפתח. דני רקד. יוסי אמר: תודה!'); await shot('start');
     await pg.click('[data-mgo]'); await pg.waitForSelector('.mkgrid [data-as]'); await pg.waitForTimeout(3500); await shot('empty');
     let f = await film(); if (f.parts.length !== 3 || f.parts[0].p !== 'desert') bad.push(mode + ' start ' + f.parts.map(p => p.p));
+    console.log(f.parts.map(p => p.p + '/' + p.t + '/' + p.wx + ': ' + p.it.map(i => [i.n || i.k, i.act, i.emo, i.an, i.to ? 'to' : '', i.hold].filter(Boolean).join(' ')).join(' ; ') + ' || ' + p.l.map(l => (l.c === '_n' ? 'N' : 'C') + ':' + l.x).join(' | ')).join('\n'));
+    if (f.parts.some(p => !p.it.length || !p.l.length)) bad.push(mode + ' story not built'); for (const n of [1, 2]) { await pg.click(`[data-msc="${n}"]`); await pg.waitForTimeout(500); await shot('built' + n, false); } await pg.click('[data-msc="0"]');
+    await pg.click('.s3tabs [data-tab=story]'); await pg.click('[data-build]'); await pg.waitForTimeout(500); await shot('story'); await pg.click('.s3tabs [data-tab=lib]');
+    await F(() => { const p = Film3D.studio.at.film.parts[0]; p.it = []; p.l = []; }); await pg.click('[data-msc="1"]'); await pg.click('[data-msc="0"]');
     const add = async (q, k) => { await pg.fill('[data-mq]', q); await pg.waitForTimeout(100); await pg.click(`[data-as="${k}"]`); await pg.waitForTimeout(200); };
     await add('יוסי', 'c:yossi'); await add('רועה', 'c:shepherd'); await add('גמל', 'e:🐪'); await add('כותרת', 't:title'); await add('בית כנסת', 'b:shul'); await pg.fill('[data-mq]', '');
     f = await film(); if (f.parts[0].it.length !== 5) bad.push(mode + ' items ' + f.parts[0].it.length);
@@ -27,7 +31,7 @@ const D = process.argv[2] || '/tmp/t147', modes = (process.argv[3] || 'd,m').spl
     if (!(await pg.locator(`[data-sel="${id}"][aria-pressed=true]`).count())) await pg.click(`[data-sel="${id}"]`);
     pg.setDefaultTimeout(9000);
     await pg.selectOption('[data-mf=act]', 'wave'); await pg.selectOption('[data-mf=emo]', 'happy'); await pg.selectOption('[data-mf=an]', 'left'); await pg.selectOption('[data-mf=to]', f.parts[0].it[1].id); await pg.selectOption('[data-mf=w]', 'e'); await pg.selectOption('[data-mf=hold]', '🗺️'); await pg.fill('[data-mnm]', 'אורי');
-    for (const t of ['big', 'small', 'turn', 'up', 'down', 'back', 'front', 'dup', 'del']) { await pg.click(`[data-mt=${t}]`); await pg.waitForTimeout(60); }
+    for (const t of ['big', 'small', 'turn', 'up', 'down', 'dup', 'del']) { await pg.click(`[data-mt=${t}]`); await pg.waitForTimeout(60); }
     f = await film(); if (f.parts[0].it.length !== 5 || f.parts[0].it[0].n !== 'אורי') bad.push(mode + ' tools');
     await pg.click('[data-undo]'); if ((await film()).parts[0].it.length !== 6) bad.push(mode + ' undo'); await pg.click('[data-undo]');
     await pg.click(`[data-sel="${id}"]`); await pg.waitForTimeout(500); await shot('edit');
@@ -36,7 +40,6 @@ const D = process.argv[2] || '/tmp/t147', modes = (process.argv[3] || 'd,m').spl
     // lines
     await pg.click('[data-mt=say]'); await pg.fill('[data-lx] >> nth=0', 'שלום! איפה האוצר?'); await pg.click('[data-ladd=_n]'); await pg.fill('[data-lx] >> nth=1', 'פעם אחת יצא אורי לדרך.'); await pg.click('[data-j="1"] [data-lmv="-1"]'); await pg.waitForTimeout(200); await shot('say');
     await pg.click('.s3tabs [data-tab=voice]'); await pg.waitForTimeout(400); await pg.locator('[data-rec]').first().click(); await pg.waitForTimeout(1500); await pg.locator('[data-rec]').first().click(); await pg.waitForTimeout(900); await pg.selectOption('.s3vx [data-vx] >> nth=1', 'tiny'); await shot('voice'); f = await film(); if (!f.parts[0].l[0].r) bad.push(mode + ' no recording'); if (!Object.values(f.vs).includes('tiny')) bad.push(mode + ' voice');
-    await pg.click('.s3tabs [data-tab=idea]'); await shot('idea');
     // scenes
     await pg.click('[data-mscdup]'); await pg.click('[data-mscdel]'); await pg.click('[data-mscdel]'); await pg.click('[data-msc="1"]'); await pg.click('[data-mscadd]'); f = await film(); if (f.parts.length !== 4) bad.push(mode + ' scenes ' + f.parts.length); await pg.click('[data-msc="0"]');
     const w2 = await F(() => document.documentElement.scrollWidth - innerWidth); if (w2 > 1) bad.push(mode + ' wide edit ' + w2);

@@ -2126,11 +2126,6 @@ tr.attout td { color: var(--ink2); }
 .mtn { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 @media (max-width: 700px) { .mgrid { grid-template-columns: minmax(0, 1fr); } }
 /* story movie */
-.flhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 320px); gap: 18px; align-items: center; background: linear-gradient(135deg, #151F30, #7a1d3a); color: #fff; border-radius: 28px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 8px 0 rgba(0, 0, 0, .2); }
-.flhero h1 { color: #fff; margin: 4px 0; }
-.flhero p { color: #f6e9ee; line-height: 1.7; }
-.flhero .eyebrow { color: #ffc2d1; }
-.flh-art { position: relative; aspect-ratio: 640 / 300; border-radius: 16px; overflow: hidden; } .flh-art svg { width: 100%; height: auto; border-radius: 16px; display: block; }
 .flgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: 16px; }
 .flcard { display: grid; text-align: start; padding: 0; border: 3px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: 0 6px 0 var(--line); transition: transform .12s; }
 .flcard:hover { transform: translateY(-3px); border-color: #c2365a; }
@@ -2145,7 +2140,6 @@ tr.attout td { color: var(--ink2); }
 .flc-b small { color: var(--muted); }
 .flc-go { justify-self: start; margin-top: 4px; background: #c2365a; color: #fff; font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: .9rem; }
 .flcard.locked .flc-go { background: var(--line); color: var(--ink2); }
-@media (max-width: 640px) { .flhero { grid-template-columns: minmax(0, 1fr); } }
 .fl-panel { gap: 12px; }
 .fl-head { display: flex; align-items: center; gap: 10px; }
 .fl-head h2 { margin: 0; }
@@ -2165,13 +2159,14 @@ tr.attout td { color: var(--ink2); }
 .f3-b i { position: absolute; bottom: -10px; width: 20px; height: 13px; margin-left: -10px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .f3-stage + .fl-sub { z-index: 2; bottom: 3%; }
 @media (max-width: 560px) { .f3-stage + .fl-sub { position: static; border-radius: 0; background: #14171f; padding: 8px 10px; } }
+.flroom { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } .flroom > h1 { margin: 0; } .flnote { margin: 0 0 14px; max-width: 46em; line-height: 1.7; }
+.flpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .flpick button { border: 4px solid transparent; border-radius: 30px; background: var(--lx); color: var(--ink); font: inherit; padding: 8px 8px 16px; display: grid; gap: 4px; justify-items: center; align-content: start; text-align: center; } .flpick img { width: 100%; aspect-ratio: 640 / 300; object-fit: cover; border-radius: 22px; margin-bottom: 6px; } .flpick b { font: 500 clamp(1.15rem, 2.4vw, 1.6rem)/1.2 var(--font-head); } .flpick span { color: var(--muted); padding-inline: 8px; } .flpick button:hover { background: var(--accent-soft); } .flpick [aria-pressed="true"] { border-color: #F2BC4B; background: var(--surface); }
+.flroom.edit > h1, .flroom.edit > .flpick { display: none; } @media (max-width: 640px) { .flpick { gap: 8px; } .flpick button { border-radius: 20px; padding: 5px 5px 12px; border-width: 3px; } .flpick img { border-radius: 14px; aspect-ratio: 4 / 3; } .flpick span { display: none; } }
 .s3 { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } .s3 .s3i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .s3 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .s3 .btn.navy { background: var(--btn); color: var(--accent-ink); border-color: var(--btn); } .s3 .btn.navy:hover, .s3 .btn.navy:focus { background: var(--btnh); color: var(--accent-ink); }
 .s3 select, .s3 textarea, .s3 input { width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; } .s3 textarea { resize: vertical; line-height: 1.7; }
 .s3 label > span { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 3px; } .s3 canvas[data-p3] { display: block; background: #DBE6FA; border-radius: 15px; }
-.s3hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 340px); gap: 20px; align-items: center; background: var(--lx); border-radius: 36px; padding: 28px 32px; } .s3hero p { max-width: 34em; line-height: 1.7; } .s3hero canvas { width: 100%; height: auto; border-radius: 24px !important; }
 .s3cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; } .s3card > button { width: 100%; border: 0; background: var(--lx); color: var(--ink); border-radius: 22px; padding: 7px 7px 12px; font: inherit; display: grid; gap: 4px; text-align: center; } .s3card canvas { width: 100%; height: auto; } .s3card > button:hover { background: var(--accent-soft); } .s3card .row { margin-top: 6px; justify-content: center; }
-.s3lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; } .s3lib button { text-align: start; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 16px; padding: 10px 14px; font: inherit; display: grid; min-height: 56px; } .s3lib button:hover { border-color: var(--accent); }
 .s3top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .s3top .s3name { flex: 1 1 200px; width: auto; font: 500 1.35rem var(--font-head); }
 .s3main { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } @media (min-width: 980px) { .s3main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; } .s3left { position: sticky; top: 12px; } }
 .s3stage { position: relative; aspect-ratio: 16 / 10; border-radius: 26px; overflow: hidden; background: #9FD4F5; container-type: inline-size; } .s3cv, .s3cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -2181,28 +2176,27 @@ tr.attout td { color: var(--ink2); }
 .s3ctl { display: none; } .s3under { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; } .s3msg { margin: 10px 0 0; font-weight: 700; color: var(--warn); } .s3msg:empty { display: none; }
 body.s3cinema { overflow: hidden; } body.s3cinema #stupvbar, body.s3cinema #stugo { display: none; } .s3.cinema .s3left { position: static; } .s3.cinema .s3cin { position: fixed; inset: 0; z-index: 2000; background: #0B1130; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: max(14px, env(safe-area-inset-top)) 0 0; } .s3.cinema .s3stage { aspect-ratio: auto; width: min(100%, calc((100dvh - 100px) * 1.78)); height: 100%; max-height: 125vw; margin: auto; border-radius: 20px; }
 .s3.cinema.recording .s3stage { aspect-ratio: 16 / 10; height: auto; width: min(100%, calc((100dvh - 110px) * 1.6)); max-height: none; } .s3.cinema .s3ctl { display: flex; justify-content: center; gap: 10px; padding: 12px 10px max(16px, env(safe-area-inset-bottom)); } .s3.cinema .s3ctl .btn { background: #24305F; border-color: #24305F; color: #fff; }
-.s3tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .s3tabs button { min-height: 54px; border: 0; border-radius: 20px 20px 0 0; background: var(--accent-soft); color: var(--muted); font: 500 1.1rem/1.15 var(--font-head); padding: 6px 4px; } .s3tabs [aria-selected="true"] { background: var(--lx); color: var(--ink); box-shadow: inset 0 4px 0 #F2BC4B; }
+.s3tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; } .s3tabs button { min-height: 54px; border: 0; border-radius: 20px 20px 0 0; background: var(--accent-soft); color: var(--muted); font: 500 1.1rem/1.15 var(--font-head); padding: 6px 4px; } .s3tabs [aria-selected="true"] { background: var(--lx); color: var(--ink); box-shadow: inset 0 4px 0 #F2BC4B; }
 .s3pan.card { border-start-start-radius: 0; border-start-end-radius: 0; margin: 0; background: var(--lx); display: grid; gap: 12px; } .s3pan > * { margin: 0; min-width: 0; } .s3pan h4 { margin: 14px 0 4px; }
-.s3st { background: var(--surface); border-radius: 22px; padding: 14px; display: grid; gap: 10px; } .s3sth { display: flex; justify-content: space-between; align-items: center; } .s3sth h3 { margin: 0; } .s3info { background: var(--lx); border-radius: 16px; padding: 10px 14px; line-height: 1.7; } .s3info em, .s3lh em { font-style: normal; color: var(--muted); } .s3chk { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .s3chk span { display: inline-flex; gap: 4px; align-items: center; padding: 2px 12px; border-radius: 99px; border: 2px dashed var(--line); color: var(--muted); font-weight: 700; } .s3chk .on { border: 2px solid transparent; background: var(--good-soft); color: var(--good); } .s3help summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 10px 0; }
+ .s3info { background: var(--lx); border-radius: 16px; padding: 10px 14px; line-height: 1.7; } .s3info em, .s3lh em { font-style: normal; color: var(--muted); } .s3help summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 10px 0; }
 .s3row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 10px; } .s3row > * { flex: none; } .s3row.wrap { flex-wrap: wrap; overflow: visible; } .s3pick { border: 3px solid transparent; background: var(--surface); color: var(--ink); border-radius: 20px; padding: 5px; width: 104px; font: 700 .98rem/1.25 var(--font-body); position: relative; } .s3pick canvas { width: 100%; height: auto; margin-bottom: 4px; } .s3pick.pl { width: 140px; } .s3pick[aria-pressed="true"] { border-color: #F2BC4B; } .s3pick[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 8px; inset-inline-start: 8px; width: 28px; height: 28px; border-radius: 50%; background: #F2BC4B; color: #1C1A3C; font: 700 18px/28px Arial; }
 .s3names { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; } .s3names label { display: flex; gap: 8px; align-items: center; } .s3names canvas, .s3vx canvas, .s3lh canvas { width: 44px; height: 44px; flex: none; }
 .s3sc { display: flex; gap: 8px; overflow-x: auto; padding: 4px; } .s3sc button { flex: 1 0 84px; min-height: 58px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 18px; font: inherit; display: grid; place-content: center; justify-items: center; line-height: 1.25; } .s3sc button span { font-size: .85rem; color: var(--muted); } .s3sc [aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--accent-ink); } .s3sc [aria-pressed="true"] span { color: inherit; } .s3sc .s3add { flex: 0 0 74px; border-style: dashed; }
 .s3two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .s3ln { border: 2px solid var(--line); background: var(--surface); border-radius: 20px; margin-bottom: 10px; overflow: hidden; } .s3ln.open { border-color: var(--accent); } .s3lh { display: flex; width: 100%; border: 0; background: none; color: var(--ink); text-align: start; gap: 12px; padding: 9px 12px; align-items: center; min-height: 58px; font: inherit; font-size: 1.08rem; line-height: 1.4; } .s3lh b { flex: 1; font-weight: 600; } .s3 .nr { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--btn); color: var(--accent-ink); display: grid; place-items: center; }
 .s3lb { padding: 4px 12px 14px; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; } .s3lb .w { grid-column: 1 / -1; } .s3ic { display: flex; gap: 8px; justify-content: flex-end; } .s3ic button { width: 48px; height: 46px; border-radius: 14px; border: 2px solid var(--line); background: none; color: var(--ink); display: grid; place-items: center; }
 .s3vx { display: grid; gap: 8px; } .s3vx > div { display: grid; grid-template-columns: 44px minmax(60px, .8fr) minmax(0, 1.2fr) auto; gap: 10px; align-items: center; background: var(--surface); border-radius: 18px; padding: 8px 10px; } .s3dub { background: var(--surface); border-radius: 18px; padding: 10px 14px; margin-bottom: 8px; border-inline-start: 5px solid var(--line); } .s3dub.has { border-color: var(--good); } .s3dub p { margin: 2px 0 8px; font-size: 1.1rem; line-height: 1.5; } .s3dub select { width: auto; min-height: 40px; } .s3 .s3recon { background: #C0392B !important; color: #fff !important; border-color: #C0392B !important; }
-@media (max-width: 560px) { .s3hero { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; } .s3hero canvas { display: none; } .s3tabs button { font-size: .98rem; } .s3vx > div { grid-template-columns: 44px minmax(0, 1fr) auto; } .s3vx select { grid-column: 1 / -1; grid-row: 2; } .s3cards { grid-template-columns: 1fr 1fr; } }
-/* the young creator (src/film3d/maker.js) */
-.s3mk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 420px); gap: 22px; align-items: center; background: #1B2A63; color: #fff; border-radius: 36px; padding: 28px 32px; } .s3mk h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 6px; } .s3mk p { margin: 0 0 16px; max-width: 34em; line-height: 1.7; color: #E3E9FA; } .s3 .s3mk .btn { background: #F2BC4B; border-color: #F2BC4B; color: #1C1A3C; } .s3 .s3mk .btn:hover, .s3 .s3mk .btn:focus { background: #FFD27A; border-color: #FFD27A; color: #1C1A3C; }
-.s3mkp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .s3 .s3mkp canvas[data-p3] { width: 100%; height: auto; background: #31437F; border-radius: 22px; } .s3em { display: block; width: 100%; aspect-ratio: 1; background-repeat: no-repeat; } .s3mkp .s3em { background-color: #31437F; border-radius: 22px; }
-.s3hero.mkr { grid-template-columns: minmax(0, 1fr); background: #1B2A63; color: #fff; } .s3hero.mkr h1 { color: #fff; } .s3hero.mkr p { color: #E3E9FA; margin: 0; } .s3 .card.mkst { display: grid; gap: 14px; } .mkst > * { margin: 0; } .mkid, .mkch { display: flex; flex-wrap: wrap; gap: 8px; } .mkpl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; } .s3 .chip { min-height: 44px; }
-.mkback { justify-self: start; } .mkidea { margin: 0 0 10px; background: var(--lx); border-radius: 16px; padding: 10px 16px; } .mkidea[hidden], .mkhint[hidden] { display: none; } .mkscx { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .mkhint { position: absolute; inset-inline: 10%; top: 34%; text-align: center; background: rgba(27, 42, 99, .88); color: #fff; border-radius: 20px; padding: 14px 18px; font-weight: 700; pointer-events: none; } .s3.cinema .mkhint, .s3.cinema .mkidea { display: none; }
+@media (max-width: 560px) { .s3tabs button { font-size: .98rem; } .s3vx > div { grid-template-columns: 44px minmax(0, 1fr) auto; } .s3vx select { grid-column: 1 / -1; grid-row: 2; } .s3cards { grid-template-columns: 1fr 1fr; } }
+/* the learner's own films (src/film3d/maker.js) */
+ .s3em { display: block; width: 100%; aspect-ratio: 1; background-repeat: no-repeat; }
+ .s3 .card.mkst { display: grid; gap: 14px; } .mkst > * { margin: 0; } .mkid, .mkch { display: flex; flex-wrap: wrap; gap: 8px; } .mkpl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; } .s3 .chip { min-height: 44px; }
+.mkback { justify-self: start; }.mkhint[hidden] { display: none; } .mkscx { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .mkhint { position: absolute; inset-inline: 10%; top: 34%; text-align: center; background: rgba(27, 42, 99, .88); color: #fff; border-radius: 20px; padding: 14px 18px; font-weight: 700; pointer-events: none; }.s3.cinema .mkhint { display: none; }
 .s3main.mkr .s3cv { touch-action: none; cursor: grab; } .s3main.mkr .s3cv:active { cursor: grabbing; }
 .mkitems { display: flex; gap: 8px; overflow-x: auto; padding: 10px 4px 6px; } .mkitems button { flex: none; width: 82px; border: 3px solid transparent; border-radius: 18px; background: var(--lx); color: var(--ink); font: 700 .85rem/1.2 var(--font-body); padding: 5px; display: grid; justify-items: center; gap: 3px; } .mkitems button span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mkitems [aria-pressed="true"] { border-color: #F2BC4B; background: var(--surface); } .s3 .mkitems canvas, .mkitems .s3em { width: 46px; height: 46px; object-fit: cover; }
 .mktool { display: grid; gap: 12px; } .mktool:not(:empty) { margin-top: 8px; } .mkno { margin: 0; color: var(--muted); } .mkh { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: center; } .s3 .mkh canvas, .mkh .s3em { width: 62px; height: 62px; object-fit: cover; } .mkf { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .mkt { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; } .mkt button { min-height: 58px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); font: 700 .85rem/1.15 var(--font-body); display: grid; place-content: center; justify-items: center; gap: 3px; padding: 4px; } .mkt button:hover { border-color: var(--accent); }
 .mkcats { display: flex; gap: 8px; flex-wrap: wrap; } .mkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; max-height: 62vh; overflow-y: auto; padding: 4px; } .mkgrid.bgs { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .mkas { border: 3px solid transparent; border-radius: 20px; background: var(--surface); color: var(--ink); font: 700 .92rem/1.2 var(--font-body); padding: 6px 6px 9px; display: grid; gap: 5px; align-content: start; justify-items: center; text-align: center; } .mkas:hover { border-color: var(--line); } .mkas[aria-pressed="true"] { border-color: #F2BC4B; } .s3 .mkas canvas { width: 100%; height: auto; } .mkas .s3em { width: 84%; }
 .mkln { background: var(--surface); border-radius: 20px; padding: 14px; display: grid; gap: 10px; } .s3 button:disabled { opacity: .4; cursor: default; } .s3vx .s3em, .s3dub .s3em { width: 44px; }
-@media (max-width: 760px) { .s3mk { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; border-radius: 28px; } .s3mkp { grid-template-columns: repeat(6, 1fr); gap: 6px; } .s3 .s3mkp > * { border-radius: 14px !important; } .mkcats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .mkcats .chip { flex: none; } }
+@media (max-width: 760px) { .s3 .s3mkp > * { border-radius: 14px !important; } .mkcats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .mkcats .chip { flex: none; } }
 @media (max-width: 979px) { .s3:not(.cinema) .s3main.mkr .s3cin { position: sticky; top: 0; z-index: 5; background: var(--bg, #fff); } }
 /* FILM3-END */
 @keyframes flsub { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -2776,8 +2770,6 @@ input, select, textarea { border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
 /* ERCSS-END */
 /* STCSS-BEGIN */
-.stpromo { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(135deg, #1F3D6E, #3A70C8); color: #fff; border: 0; }
-.stpromo h2 { color: #fff; margin: 0 0 4px; } .stpromo p { margin: 0; max-width: 46rem; opacity: .92; }
 /* STCSS-END */
 /* RCCDCSS-BEGIN: the race countdown, big in the middle of the track */
 .rbox { position: relative; }
@@ -3532,8 +3524,6 @@ body:has([data-a="wlib"][aria-current="page"]) .h2hero::after { background-image
 .wscard { border-top: 1px solid var(--line) !important; padding: 22px 24px; } .wsc-ic { background: var(--lx) !important; border-radius: 16px !important; }
 .wsheet { background: var(--surface); color: var(--ink); border: 1px solid var(--line) !important; border-radius: 32px !important; box-shadow: none !important; padding: 32px; } 
 .wsgoal { background: var(--lx) !important; border: 0 !important; border-radius: 20px !important; }
-.flhero { background: var(--lx) !important; color: var(--ink); border-radius: 36px !important; box-shadow: none !important; padding: 30px 36px; } .flhero h1 { color: var(--ink); } .flhero p { color: var(--muted); }
-.stpromo { background: var(--surface) !important; color: var(--ink) !important; } .stpromo h2 { color: var(--ink) !important; } .stpromo p { color: var(--muted) !important; }
 
 /* teacher */
 .adm-tabs { border-bottom: 1px solid var(--line) !important; gap: 4px 24px; }
@@ -3550,12 +3540,12 @@ body:has([data-a="wlib"][aria-current="page"]) .h2hero::after { background-image
   .sbwel .sbauth-logos { order: -2; } .intro-hero .slm-full { order: -2; }
   .h2hero { grid-template-columns: 1fr; padding: 24px 22px; } .h2who, .h2stats { grid-column: 1; grid-row: auto; }
   .adm-head { background-size: auto 60%; background-position: 14px 90%; padding: 22px 24px !important; }
-  .nav { gap: 2px 18px; } .wshero, .flhero, .gwelcome { padding: 24px 22px !important; }
+  .nav { gap: 2px 18px; } .wshero, .gwelcome { padding: 24px 22px !important; }
 }
 @media (max-width: 640px) { .istats { padding: 14px 2px; } .gwelcome .gwm { height: 130px !important; width: 150px !important; } .wsheet { padding: 18px 16px; border-radius: 24px !important; } .rolemini { padding: 8px 16px; } .adm-head { background-image: none; } }
 
 /* second pass */
-section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .stpromo.cfable, .cfable > .cardh, .cfable > :has(.cardh):not(.cardh) { padding-inline-end: 56px !important; }
+section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh, .cfable > :has(.cardh):not(.cardh) { padding-inline-end: 56px !important; }
 .cardtg { border: 0; background: var(--lx); color: var(--accent); border-radius: 12px; } .cardtg:hover, .cardtg:focus-visible { background: var(--accent-soft); }
 #admbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; } #admbody > * { margin-block: 0 !important; }
 #stupvbar { background: #F6E3B6; color: #3A2806; } #stupvbar .btn { background: #fff; color: #16214F; }
@@ -4323,7 +4313,7 @@ function renderHeader() {
   var h = '<div class="brand"><span class="slm-badge">' + slmLogo("h") + '</span><span><span class="brand-sub">' + (SEC === "write" ? "סולם לכתיבה" : (SEC === "read" ? "סולם לקריאה" : "עולים שלב אחר שלב בקריאה ובכתיבה")) + '</span></span></div>';
   if (SEC) {
     var inW = v === "wpick" || v === "wdo" || v === "wsum" || v === "wphoto";
-    var inF = v === "films" || v === "studio" || (v === "gplay" && GM.id === "film"), inWS = v === "worksheets" || v === "wsdo";
+    var inF = v === "films" || (v === "gplay" && GM.id === "film"), inWS = v === "worksheets" || v === "wsdo";
     var inG = v === "games" || (v === "gplay" && GM.id !== "film");
     var inLib = v === "library" || v === "read" || v === "ask" || v === "sum" || v === "add" || v === "cm";
     if (ROLE === "teacher") h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '<button data-a="tdash">ללוח המורה</button>';
@@ -4471,7 +4461,7 @@ function render(keepScroll) {
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = SEC === "write" ? "wpick" : "library"; else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = SEC === "write" ? "wpick" : "library";
   if (V.view === "tdash" && (ROLE !== "teacher" || !TEACH)) V.view = "tlogin";
-  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "recs" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "studio" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
+  if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats" && V.view !== "me" && V.view !== "rprobe" && V.view !== "wprobe" && V.view !== "wk" && V.view !== "rpt" && V.view !== "wsprint" && V.view !== "wstats" && V.view !== "worksheets" && V.view !== "wsdo" && V.view !== "mt" && V.view !== "lmap" && V.view !== "recs" && V.view !== "wphoto" && V.view !== "wman" && V.view !== "card" && V.view !== "cardrep" && V.view !== "wrev" && V.view !== "lform" && V.view !== "wsfolder" && V.view !== "admin" && V.view !== "load" && V.view !== "intro" && V.view !== "role" && V.view !== "tlogin" && V.view !== "slogin" && V.view !== "reg") V.view = "tdash";
   document.documentElement.setAttribute("data-role", ROLE || "");
   var sfr = document.getElementById("sfreg"); if (sfr) sfr.hidden = isRegistered();
   if (!(V.view === "ask" && keepScroll)) stopSpeech();
@@ -4494,7 +4484,6 @@ function render(keepScroll) {
   else if (v === "plan") renderPlan();
   else if (v === "lmap") renderLmap();
   else if (v === "recs") renderRecs();
-  else if (v === "studio") renderStudio3();
   else if (v === "wiz") renderWiz();
   else if (v === "card") renderCard();
   else if (v === "cardrep") renderCardRep();
@@ -6747,7 +6736,7 @@ function gmTrail() {
   for (var i = 0; i < GM.n; i++) h += '<i class="' + (i < GM.i ? "done" : (i === GM.i ? "cur" : "")) + '">' + (i < GM.i ? "★" : i + 1) + '</i>';
   return h + '</div>';
 }
-function gmCrumb() { var g = GAMES[GM.id]; return '<div class="crumb"><button class="btn quiet sm" id="gback">' + (GM.id === "film" ? "‹ לחדר הסרטים" : (GM.id === "lmp" ? "‹ למפת הלמידה" : "‹ למשחקים")) + '</button><span class="eyebrow">' + GDOM[g.dom] + '</span><b>' + g.n + '</b></div>'; }
+function gmCrumb() { var g = GAMES[GM.id]; return '<div class="crumb"><button class="btn quiet sm" id="gback">' + (GM.id === "film" ? "‹ לסרטים" : (GM.id === "lmp" ? "‹ למפת הלמידה" : "‹ למשחקים")) + '</button><span class="eyebrow">' + GDOM[g.dom] + '</span><b>' + g.n + '</b></div>'; }
 function gmFrame(inner, noTrail) { return gmCrumb() + '<section class="stage st-' + GM.id + '" style="--gc:' + GAMES[GM.id].col + '">' + gmHud() + (noTrail ? "" : gmTrail()) + inner + '</section>'; }
 
 /* ---------- game speed (per learner, per game) ---------- */
@@ -8600,7 +8589,7 @@ function introFeat() {
     ["✏️", "כתיבה שלב אחר שלב", "צורת האותיות, כתיב והבעה בכתב, עם בדיקת המורה.", "#ff4f8b"],
     ["🎮", n.g + " משחקים מדורגים", "שלבים וכוכבים, ותרגול שלא נמאס.", "#ff8a1f"],
     ["📄", "דפי עבודה מוכנים", n.ws + " סוגי דפים לכל רמה, להדפסה או למחשב.", "#0f9d8a"],
-    ["🎬", "סטודיו סרטים", "בונים סרט מסיפור, עם כתוביות מוקראות.", "#5a3ac8"],
+    ["🎬", "סרטים", "סרטי מבנה סיפור, סרטים מסיפורי הספרייה וסרטים שהתלמיד יוצר.", "#5a3ac8"],
     ["🧭", "הצעד הבא, אוטומטית", "מפת למידה ומשימות יומיות לפי הרמה של כל לומד.", "#5b5bd6"],
     ["📊", "דוחות ברורים", "למורה, להורים ולמוסד: מה השתפר ומה לחזק.", "#b45309"],
     ["📜", "מעלות התורה", "פינת בית מדרש לשיעורי גמרא, עם צורת הדף.", "#7b1e22"]
@@ -17541,169 +17530,52 @@ function admMsg() {
 }
 
 /* ---------- game: the story movie (animated scenes, the learner adds the subtitles in story order) ---------- */
-GAMES.film = { dom: "wx", n: "במאי הסרט", d: "צופים בסרט מצויר, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום.", col: "#c2365a", lv: 1, hello: "במשחק הזה צופים בסרט ומוסיפים לו כתוביות לפי סדר הסיפור.", how: "" };
+GAMES.film = { dom: "wx", n: "במאי הסרט", d: "צופים בסרט, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום.", col: "#c2365a", lv: 1, hello: "במשחק הזה צופים בסרט ומוסיפים לו כתוביות לפי סדר הסיפור.", how: "" };
 GLV.film = ["התחלה, אמצע וסוף", "ארבע סצנות", "חמש סצנות", "מבנה הסיפור", "הבמאי כותב"];
 GLVD.film = ["סרט של 3 סצנות. מסדרים 3 משפטים לפי הסדר.", "סרט של 4 סצנות, ויש משפט אחד מיותר.", "סרט של 5 סצנות, ויש משפט אחד מיותר.", "מסדרים את המשפטים, ומסמנים לכל סצנה את התפקיד שלה בסיפור.", "כותבים בעצמכם את המשפט של הפתרון, ומסמנים את מבנה הסיפור."];
 GSCHED.film = [["צופים בסרט עד הסוף, סצנה אחרי סצנה.", "בוחרים משפט, ואז לוחצים על הסצנה שהוא מתאר.", "לוחצים על ׳בדיקה׳.", "בסוף רואים את הסרט עם הכתוביות שלכם."], "3–5 סצנות", "5–7 דקות", 0];
 var FLROLE = ["פתיחה", "בעיה", "פעולה", "פתרון", "סיום"];
 var FLROLED = { "פתיחה": "מי, איפה ומתי", "בעיה": "מה השתבש", "פעולה": "מה עשו", "פתרון": "איך נפתר", "סיום": "איך זה נגמר" };
-var FILMS = (function () {
-  var H = SCN.h, E = H.E;
-  function g(cls, inner) { return '<g class="' + cls + '">' + inner + '</g>'; }
-  function bub(x, y, t, w) { w = w || (t.length * 9 + 26); return g("a-pop", '<rect x="' + (x - w / 2) + '" y="' + (y - 20) + '" width="' + w + '" height="30" rx="12" fill="#fff" stroke="#2b2250" stroke-width="2"/><path d="M' + (x - 6) + ' ' + (y + 10) + ' l6 10 l6 -10z" fill="#fff" stroke="#2b2250" stroke-width="2"/><rect x="' + (x - 7) + '" y="' + (y + 7) + '" width="14" height="4" fill="#fff"/><text x="' + x + '" y="' + (y + 1) + '" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2250" direction="rtl" style="font-family:Rubik,Arial,sans-serif">' + t + '</text>'); }
-  function umb(x, y) { return '<path d="M' + (x - 38) + ' ' + y + ' Q' + x + ' ' + (y - 40) + ' ' + (x + 38) + ' ' + y + 'Z" fill="#3c7dd9"/><path d="M' + x + ' ' + (y - 26) + ' V' + (y + 50) + '" stroke="#333" stroke-width="3"/>'; }
-  function hearts(x, y) { return g("a-float", E("❤️", x, y, 22) + E("💛", x + 34, y + 14, 18)); }
-  function wind(y) { return g("a-wind", '<path d="M20 ' + y + ' q60 -20 120 0 t120 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M60 ' + (y + 30) + ' q60 -20 120 0 t100 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>'); }
-  function school(x, s) { s = s || 1; return '<g transform="translate(' + x + ' 200) scale(' + s + ') translate(' + (-x) + ' -200)">' + H.building(x, 200, 130, 110, "#d6c6a8") + '<rect x="' + (x + 30) + '" y="96" width="70" height="16" rx="4" fill="#3c7dd9"/><text x="' + (x + 65) + '" y="109" font-size="11" text-anchor="middle" fill="#fff" direction="rtl" style="font-family:Rubik,Arial,sans-serif">בית ספר</text></g>'; }
-  function ladder(x1, y1, x2, y2) { var s = '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + ' M' + (x1 + 20) + ' ' + y1 + ' L' + (x2 + 20) + ' ' + y2 + '" stroke="#a8743f" stroke-width="6"/>'; for (var i = 1; i < 6; i++) { var t = i / 6, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; s += '<path d="M' + x + ' ' + y + ' h20" stroke="#a8743f" stroke-width="5"/>'; } return s; }
-  function soil(x1, x2) { return '<path d="M' + x1 + ' 226 H' + x2 + '" stroke="#7a4b2a" stroke-width="10" stroke-linecap="round"/>'; }
-  function seeds(xs) { return xs.map(function (x) { return '<circle cx="' + x + '" cy="221" r="3" fill="#5a3418"/>'; }).join(""); }
-  function can(x, y) { return '<path d="M' + x + ' ' + y + ' h26 v20 h-26z" fill="#6c8fb0"/><path d="M' + (x + 26) + ' ' + (y + 4) + ' l18 -10" stroke="#6c8fb0" stroke-width="5"/>' + g("a-rain", E("💧", x + 50, y + 8, 12) + E("💧", x + 56, y + 22, 12)); }
-  function puddle(x, w) { return '<ellipse cx="' + x + '" cy="232" rx="' + w + '" ry="5" fill="#9fc3e0"/>'; }
-  function hut(x) { return H.house(x, 200, 110, 80, "#f4d9a6"); }
-  function bowl(x) { return '<ellipse cx="' + x + '" cy="232" rx="16" ry="6" fill="#3c7dd9"/><ellipse cx="' + x + '" cy="229" rx="12" ry="3" fill="#fff"/>'; }
-  var day = function () { return H.sky("day") + H.ground("grass"); };
-  return [
+var FILMS = [
     { t: "החתול על העץ", s: [
-      { x: "יוסי טייל בגינה ליד הבית.", r: "פתיחה", f: [
-        function () { return day() + hut(20) + H.tree(320, 205, 1.1) + g("a-walk", H.boy(100, 236, .9)) + E("🌷", 170, 232, 20); },
-        function () { return day() + hut(-40) + H.tree(320, 205, 1.1) + E("🌷", 120, 232, 20) + E("🌼", 260, 234, 20) + g("a-float", E("🦋", 220, 120, 20)) + g("a-walk", H.boy(190, 236, 1)); },
-        function () { return day() + H.tree(290, 210, 1.5) + E("🌼", 90, 234, 20) + g("a-walk", H.boy(200, 236, 1)); }
-      ] },
-      { x: "פתאום הוא שמע חתול קטן מיילל על העץ.", r: "בעיה", f: [
-        function () { return day() + H.tree(290, 210, 1.5) + H.boy(180, 236, 1) + bub(270, 70, "מיאו! מיאו!"); },
-        function () { return H.sky("day") + '<rect x="0" y="0" width="400" height="260" fill="#3f9e3a" opacity=".25"/><path d="M0 170 Q200 140 400 180" stroke="#8a5a33" stroke-width="18" fill="none"/>' + '<circle cx="80" cy="60" r="60" fill="#3f9e3a"/><circle cx="330" cy="50" r="70" fill="#3f9e3a"/>' + g("a-shake", E("🐈", 200, 160, 70)) + g("a-pop", E("❓", 260, 90, 30)); },
-        function () { return day() + H.tree(290, 210, 1.5) + E("🐈", 290, 100, 30) + H.boy(170, 236, 1, { reach: 1 }) + g("a-pop", E("❗", 170, 70, 28)); }
-      ] },
-      { x: "יוסי רץ הביתה וקרא לאבא.", r: "פעולה", f: [
-        function () { return day() + hut(30) + H.tree(340, 205, 1) + g("a-walkl", H.boy(230, 236, 1)); },
-        function () { return day() + H.house(110, 200, 170, 110, "#f4d9a6") + H.boy(250, 236, 1) + bub(250, 70, "אבא! אבא!"); },
-        function () { return day() + H.house(60, 200, 150, 100, "#f4d9a6") + H.boy(300, 236, .95) + g("a-walk", H.man(200, 236, 1, { hold: "🪜", reach: 1 })); }
-      ] },
-      { x: "אבא הביא סולם והוריד את החתול בזהירות.", r: "פתרון", f: [
-        function () { return day() + H.tree(260, 210, 1.6) + E("🐈", 262, 105, 30) + g("a-pop", ladder(150, 236, 215, 110)) + H.man(110, 236, .9) + H.boy(40, 236, .8); },
-        function () { return day() + H.tree(260, 210, 1.6) + E("🐈", 262, 105, 30) + ladder(150, 236, 215, 110) + g("a-climb", H.man(178, 215, .75, { reach: 1 })) + H.boy(60, 236, .8); },
-        function () { return day() + H.tree(260, 210, 1.6) + ladder(150, 236, 215, 110) + H.man(198, 175, .7, { reach: 1, hold: "🐈" }) + H.boy(60, 236, .8) + g("a-pop", E("✨", 240, 100, 20)); }
-      ] },
-      { x: "יוסי ליטף את החתול, וכולם שמחו.", r: "סיום", f: [
-        function () { return day() + H.tree(340, 205, 1) + H.man(230, 236, 1, { reach: 1, hold: "🐈" }) + H.boy(150, 236, 1, { reach: 1 }); },
-        function () { return day() + H.tree(340, 205, 1) + H.man(250, 236, 1) + H.boy(170, 236, 1, { hold: "🐈", reach: 1 }) + hearts(160, 100); },
-        function () { return day() + hut(10) + bowl(220) + g("a-walk", E("🐈", 250, 236, 34)) + H.man(330, 236, .9) + H.boy(150, 236, .9) + hearts(220, 120); }
-      ] }
-    ], dis: ["יוסי אכל ארוחת בוקר במטבח.", "החתול ישן כל היום במיטה."] },
-    { t: "המטרייה של דני", s: [
-      { x: "בבוקר יצא דני מהבית לבית הספר.", r: "פתיחה", f: [
-        function () { return H.sky("morning") + H.ground("street", 200) + H.house(60, 196, 140, 96, "#f4d9a6") + H.boy(130, 236, .95, { hold: "🎒" }); },
-        function () { return H.sky("morning") + H.ground("street", 200) + H.house(-60, 196, 140, 96, "#f4d9a6") + H.tree(330, 200, .8) + g("a-walk", H.boy(200, 236, 1, { hold: "🎒" })); },
-        function () { return H.sky("morning") + school(300, .55) + H.ground("street", 200) + g("a-walk", H.boy(140, 236, 1, { hold: "🎒" })); }
-      ] },
-      { x: "פתאום השמיים התכסו, והתחיל לרדת גשם.", r: "בעיה", f: [
-        function () { return H.sky("cloudy") + H.ground("street", 200) + H.boy(200, 236, 1) + g("a-pop", E("☁️", 260, 70, 50)); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(14)) + H.ground("street", 200) + H.boy(200, 236, 1) + g("a-pop", E("❗", 200, 70, 26)); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(60)) + H.ground("street", 200) + puddle(120, 30) + puddle(300, 24) + H.boy(200, 236, 1) + g("a-pop", E("☔", 260, 120, 30)); }
-      ] },
-      { x: "בתחנה עמד משה, חבר מהכיתה, בלי מטרייה.", r: "פעולה", f: [
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(40)) + H.ground("street", 200) + '<rect x="250" y="120" width="8" height="80" fill="#555"/><rect x="236" y="110" width="40" height="16" rx="3" fill="#1f8a4c"/>' + g("a-shake", H.boy(290, 236, .95)) + E("💧", 300, 120, 14); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(40)) + H.ground("street", 200) + '<rect x="250" y="120" width="8" height="80" fill="#555"/><rect x="236" y="110" width="40" height="16" rx="3" fill="#1f8a4c"/>' + H.boy(290, 236, .95) + g("a-walk", H.boy(150, 236, 1) + umb(150, 130)); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(30)) + H.ground("street", 200) + H.boy(250, 236, 1) + H.boy(160, 236, 1) + umb(160, 130) + bub(160, 60, "שלום משה!"); }
-      ] },
-      { x: "דני פתח את המטרייה והזמין את משה להצטרף.", r: "פתרון", f: [
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(30)) + H.ground("street", 200) + H.boy(160, 236, 1) + H.boy(250, 236, 1) + umb(160, 130) + bub(160, 60, "בוא, יש מקום!"); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(40)) + H.ground("street", 200) + H.boy(175, 236, 1) + H.boy(225, 236, 1) + g("a-pop", umb(200, 128)); },
-        function () { return H.sky("rain") + g("a-rain", H.rainLines(40)) + H.ground("street", 200) + puddle(80, 30) + g("a-walk", H.boy(185, 236, 1) + H.boy(235, 236, 1) + umb(210, 128)); }
-      ] },
-      { x: "הם הגיעו יחד לבית הספר, יבשים ושמחים.", r: "סיום", f: [
-        function () { return H.sky("cloudy") + g("a-pop", H.rainbow(200, 200, 150)) + H.ground("street", 200) + H.boy(180, 236, 1) + H.boy(230, 236, 1); },
-        function () { return H.sky("day") + school(220) + H.ground("street", 200) + g("a-walk", H.boy(150, 236, 1) + H.boy(200, 236, 1)); },
-        function () { return H.sky("day") + school(140, 1.2) + H.ground("street", 200) + H.boy(170, 236, 1) + H.boy(240, 236, 1) + hearts(200, 70); }
-      ] }
-    ], dis: ["דני שיחק בכדור בהפסקה.", "המורה כתב על הלוח."] },
-    { t: "הכלב האבוד", s: [
-      { x: "אחרי הלימודים הלך יעקב הביתה ברחוב.", r: "פתיחה", f: [
-        function () { return H.sky("day") + school(140, 1.1) + H.ground("street", 200) + g("a-walk", H.boy(200, 236, 1, { hold: "🎒" })); },
-        function () { return H.sky("day") + H.skyline(170) + H.ground("street", 196) + g("a-walk", H.boy(230, 236, 1, { hold: "🎒" })); },
-        function () { return H.sky("day") + H.skyline(170) + H.ground("street", 196) + H.shop(220, 196, 170, 110, "#3c7dd9", "מכולת", "#ffd23f") + H.bench(80, 214) + g("a-walk", H.boy(170, 236, 1, { hold: "🎒" })); }
-      ] },
-      { x: "ליד הספסל ישב כלב קטן ועצוב, ולא היה לידו אף אחד.", r: "בעיה", f: [
-        function () { return H.sky("cloudy") + H.skyline(170) + H.ground("street", 196) + H.bench(200, 214) + E("🐕", 200, 226, 44) + g("a-float", E("💧", 222, 188, 14)); },
-        function () { return H.sky("cloudy") + H.skyline(170) + H.ground("street", 196) + H.bench(140, 214) + E("🐕", 140, 226, 44) + H.boy(300, 236, .95) + g("a-pop", E("❓", 300, 80, 26)); },
-        function () { return H.sky("cloudy") + H.ground("street", 196) + H.bench(170, 214) + E("🐕", 170, 230, 56) + g("a-walk", H.boy(260, 236, .95, { reach: 1 })); }
-      ] },
-      { x: "על הקולר היה כתוב מספר טלפון, ויעקב התקשר.", r: "פעולה", f: [
-        function () { return '<rect width="400" height="260" fill="#f2e2c2"/><circle cx="200" cy="130" r="90" fill="#c98f4a"/><path d="M110 120 Q200 170 290 120" stroke="#d63f22" stroke-width="16" fill="none"/>' + g("a-pop", '<rect x="150" y="150" width="100" height="50" rx="10" fill="#ffd23f" stroke="#8a6a20" stroke-width="3"/><text x="200" y="171" font-size="14" text-anchor="middle" fill="#2b2250" direction="rtl" style="font-family:Rubik,Arial,sans-serif">טלפון:</text><text x="200" y="190" font-size="14" text-anchor="middle" fill="#2b2250" style="font-family:Rubik,Arial,sans-serif">050-1234567</text>'); },
-        function () { return H.sky("cloudy") + H.ground("street", 196) + E("🐕", 150, 230, 48) + H.boy(240, 236, 1, { hold: "📞", reach: 1 }) + bub(240, 66, "מצאתי את הכלב שלך!"); },
-        function () { return H.sky("cloudy") + H.ground("street", 196) + H.bench(200, 214) + E("🐕", 160, 230, 40) + H.boy(240, 236, .95) + g("a-pop", E("⏳", 300, 100, 26)); }
-      ] },
-      { x: "בעל הכלב הגיע בריצה וחיבק את הכלב שלו.", r: "פתרון", f: [
-        function () { return H.sky("day") + H.skyline(170) + H.ground("street", 196) + g("a-walkl", H.man(90, 236, .7)) + E("🐕", 250, 230, 40) + H.boy(320, 236, .95); },
-        function () { return H.sky("day") + H.skyline(170) + H.ground("street", 196) + H.man(150, 236, 1) + g("a-bounce", E("🐕", 210, 232, 44)) + H.boy(300, 236, 1); },
-        function () { return H.sky("day") + H.ground("street", 196) + H.man(180, 236, 1, { reach: 1 }) + E("🐕", 220, 200, 40) + H.boy(310, 236, .95) + hearts(200, 90); }
-      ] },
-      { x: "הוא הודה ליעקב, והכלב כשכש בזנב.", r: "סיום", f: [
-        function () { return H.sky("day") + H.ground("street", 196) + H.man(160, 236, 1, { reach: 1 }) + H.boy(250, 236, 1) + bub(160, 62, "תודה רבה!"); },
-        function () { return H.sky("day") + H.ground("street", 196) + H.man(160, 236, 1) + H.boy(250, 236, 1) + g("a-bounce", E("🐕", 205, 232, 40)) + hearts(200, 100); },
-        function () { return H.sky("evening") + H.skyline(170) + H.ground("street", 196) + g("a-walkl", H.man(90, 236, .8) + E("🐕", 130, 232, 34)) + H.boy(300, 236, 1, { reach: 1 }) + bub(300, 70, "להתראות!"); }
-      ] }
-    ], dis: ["יעקב קנה לחם במכולת.", "הכלב רדף אחרי חתול."] },
-    { t: "הזרעים של סבא", s: [
-      { x: "סבא ומנחם שתלו זרעים בגינה.", r: "פתיחה", f: [
-        function () { return H.sky("morning") + H.ground("grass") + H.fence(10, 390, 196) + soil(60, 340) + H.man(150, 236, 1, { old: 1, hold: "🧺", reach: 1 }) + H.boy(260, 236, .9); },
-        function () { return H.sky("morning") + H.ground("grass") + H.fence(10, 390, 196) + soil(60, 340) + g("a-pop", seeds([100, 140, 180, 220])) + H.boy(260, 236, .9, { reach: 1 }) + H.man(60, 236, .9, { old: 1 }); },
-        function () { return H.sky("morning") + H.ground("grass") + H.fence(10, 390, 196) + soil(60, 340) + seeds([100, 140, 180, 220]) + H.man(280, 236, .9, { old: 1, reach: 1 }) + can(300, 140); }
-      ] },
-      { x: "יום אחד באו ציפורים ורצו לאכול את הזרעים.", r: "בעיה", f: [
-        function () { return H.sky("day") + H.ground("grass") + soil(60, 340) + seeds([100, 140, 180, 220]) + g("a-fly", E("🐦", 300, 80, 26) + E("🐦", 340, 110, 22) + E("🐦", 260, 60, 22)); },
-        function () { return H.sky("day") + H.ground("grass") + soil(60, 340) + seeds([100, 180]) + g("a-bounce", E("🐦", 140, 214, 24) + E("🐦", 220, 214, 24) + E("🐦", 260, 214, 22)); },
-        function () { return H.sky("day") + H.ground("grass") + soil(60, 340) + E("🐦", 140, 214, 24) + E("🐦", 220, 214, 24) + H.boy(330, 236, .9, { reach: 1 }) + g("a-pop", E("❗", 330, 80, 26)); }
-      ] },
-      { x: "סבא ומנחם בנו יחד דחליל עם כובע.", r: "פעולה", f: [
-        function () { return H.sky("day") + H.ground("grass") + g("a-pop", E("🪵", 170, 226, 34) + E("👕", 220, 226, 30) + E("👒", 270, 226, 30)) + H.man(90, 236, .95, { old: 1 }) + H.boy(340, 236, .85); },
-        function () { return H.sky("day") + H.ground("grass") + '<path d="M220 236 V156 M190 178 H250" stroke="#8a5a33" stroke-width="5"/>' + H.man(120, 236, 1, { old: 1, hold: "🔨", reach: 1 }) + H.boy(320, 236, .9, { hold: "👕" }); },
-        function () { return H.sky("day") + H.ground("grass") + g("a-pop", H.scarecrow(220, 236)) + H.man(120, 236, 1, { old: 1 }) + H.boy(320, 236, .9) + g("a-pop", E("👍", 320, 100, 24)); }
-      ] },
-      { x: "הציפורים נבהלו ועפו, והנבטים התחילו לגדול.", r: "פתרון", f: [
-        function () { return H.sky("day") + H.ground("grass") + H.scarecrow(230, 236) + soil(40, 180) + E("🐦", 100, 214, 24) + E("🐦", 150, 214, 22) + g("a-pop", E("❗", 125, 170, 22)); },
-        function () { return H.sky("day") + H.ground("grass") + H.scarecrow(230, 236) + soil(40, 180) + g("a-flyaway", E("🐦", 100, 200, 24) + E("🐦", 150, 196, 22)); },
-        function () { return H.sky("day") + H.ground("grass") + H.scarecrow(330, 236) + soil(40, 300) + [70, 120, 170, 220, 270].map(function (x) { return g("a-grow", E("🌱", x, 224, 28)); }).join(""); }
-      ] },
-      { x: "בסוף הקיץ צמחו בגינה חמניות גבוהות.", r: "סיום", f: [
-        function () { return H.sky("day") + H.ground("grass") + soil(40, 340) + [70, 130, 190, 250, 310].map(function (x) { return g("a-grow", E("🌿", x, 220, 34)); }).join(""); },
-        function () { return H.sky("day") + H.ground("grass") + [70, 130, 190, 250, 310].map(function (x) { return '<path d="M' + x + ' 230 V150" stroke="#3f8a3a" stroke-width="5"/>' + g("a-pop", E("🌼", x, 156, 26)); }).join(""); },
-        function () { return H.sky("day") + H.ground("grass") + [60, 120, 180, 240, 300, 350].map(function (x, i) { return E("🌻", x, 200 - (i % 2) * 14, 40); }).join("") + H.man(140, 252, .8, { old: 1 }) + H.boy(220, 252, .75) + hearts(190, 60); }
-      ] }
-    ], dis: ["סבא קרא עיתון בבוקר.", "בגינה היה ספסל ירוק."] },
-    { t: "הסוכה והרוח", s: [
-      { x: "לפני החג בנו אבא ומשה סוכה בחצר וקישטו אותה.", r: "פתיחה", f: [
-        function () { return H.sky("day") + H.ground("grass") + '<rect x="90" y="80" width="10" height="130" fill="#c9b48a"/><rect x="300" y="80" width="10" height="130" fill="#c9b48a"/>' + g("a-pop", '<rect x="100" y="90" width="90" height="120" fill="#f4ead2" stroke="#c9b48a" stroke-width="3"/>') + H.man(240, 236, .9, { hold: "🔨", reach: 1 }); },
-        function () { return H.sky("day") + H.ground("grass") + H.sukkah(90, 210, 220, 130, false) + H.man(140, 236, .8) + H.boy(250, 236, .75, { hold: "⛓️", reach: 1 }); },
-        function () { return H.sky("day") + H.ground("grass") + H.sukkah(90, 210, 220, 130, true) + g("a-pop", E("🍎", 130, 128, 20) + E("🍐", 190, 132, 20) + E("⭐", 250, 128, 20)) + H.man(150, 236, .8) + H.boy(250, 236, .75); }
-      ] },
-      { x: "בלילה נשבה רוח חזקה, והקישוטים נפלו.", r: "בעיה", f: [
-        function () { return H.sky("night") + H.ground("grass") + H.sukkah(90, 210, 220, 130, true) + E("🍎", 130, 128, 20) + E("🍐", 190, 132, 20) + E("⭐", 250, 128, 20); },
-        function () { return H.sky("night") + H.ground("grass") + H.sukkah(90, 210, 220, 130, true) + wind(90) + g("a-shake", E("🍎", 130, 128, 20) + E("🍐", 190, 132, 20) + E("⭐", 250, 128, 20)); },
-        function () { return H.sky("night") + H.ground("grass") + H.sukkah(90, 210, 220, 130, false) + wind(70) + g("a-fall", E("🍎", 140, 160, 20) + E("🍐", 200, 170, 20) + E("⭐", 250, 150, 20)); }
-      ] },
-      { x: "בבוקר הביאו אבא ומשה חבל ופטיש.", r: "פעולה", f: [
-        function () { return H.sky("morning") + H.ground("grass") + H.sukkah(170, 210, 200, 120, false) + E("🍎", 210, 228, 18) + E("⭐", 260, 230, 18) + H.boy(90, 236, .9) + g("a-pop", E("❗", 90, 80, 26)); },
-        function () { return H.sky("morning") + H.ground("grass") + hut(10) + g("a-walk", H.man(170, 236, .95, { hold: "🔨", reach: 1 })) + H.boy(260, 236, .85); },
-        function () { return H.sky("morning") + H.ground("grass") + H.sukkah(170, 210, 200, 120, false) + g("a-walk", H.man(110, 236, .9, { hold: "🔨", reach: 1 }) + H.boy(60, 236, .8, { hold: "🪢" })); }
-      ] },
-      { x: "הם תיקנו את הסוכה וקשרו את הקישוטים חזק.", r: "פתרון", f: [
-        function () { return H.sky("day") + H.ground("grass") + H.sukkah(120, 210, 220, 130, false) + H.man(100, 236, .9, { hold: "🔨", reach: 1 }) + g("a-pop", E("✨", 125, 150, 20)); },
-        function () { return H.sky("day") + H.ground("grass") + H.sukkah(90, 210, 220, 130, true) + H.boy(200, 236, .8, { hold: "🪢", reach: 1 }) + g("a-pop", E("🍎", 150, 128, 20)); },
-        function () { return H.sky("day") + H.ground("grass") + H.sukkah(90, 210, 220, 130, true) + E("🍎", 130, 128, 20) + E("🍐", 190, 132, 20) + E("⭐", 250, 128, 20) + H.man(340, 236, .8) + H.boy(50, 236, .75) + g("a-pop", E("👍", 340, 100, 24)); }
-      ] },
-      { x: "בערב ישבה כל המשפחה בסוכה ושמחה בחג.", r: "סיום", f: [
-        function () { return H.sky("evening") + H.ground("grass") + H.sukkah(70, 212, 260, 140, true) + g("a-pop", H.table(200, 170, 160, "#ffffff") + E("🕯️", 170, 168, 22) + E("🍇", 230, 168, 22)); },
-        function () { return H.sky("evening") + H.ground("grass") + H.sukkah(70, 212, 260, 140, true) + H.table(200, 170, 160, "#ffffff") + E("🕯️", 170, 168, 22) + E("🍇", 230, 168, 22) + g("a-walk", H.man(110, 236, .8) + H.man(150, 236, .75, { old: 1 })) + H.boy(290, 236, .75); },
-        function () { return H.sky("night") + H.ground("grass") + H.sukkah(70, 212, 260, 140, true) + H.table(200, 170, 160, "#ffffff") + E("🕯️", 170, 168, 22) + E("🍇", 230, 168, 22) + H.man(110, 236, .8) + H.man(150, 236, .75, { old: 1 }) + H.boy(250, 236, .7) + H.boy(290, 236, .7) + hearts(200, 50); }
-      ] }
-    ], dis: ["משה הלך לקנות נעליים.", "בחורף ירד שלג בהר."] }
-  ];
-})();
-FILMS.forEach(function (F, fi) { F.s.forEach(function (sc, si) { sc.v = sc.f[sc.f.length - 1]; sc.fi = fi; sc.si = si; }); });
+    { x: "יוסי טייל בגינה ליד הבית.", r: "פתיחה" },
+    { x: "פתאום הוא שמע חתול קטן מיילל על העץ.", r: "בעיה" },
+    { x: "יוסי רץ הביתה וקרא לאבא.", r: "פעולה" },
+    { x: "אבא הביא סולם והוריד את החתול בזהירות.", r: "פתרון" },
+    { x: "יוסי ליטף את החתול, וכולם שמחו.", r: "סיום" }
+  ], dis: ["יוסי אכל ארוחת בוקר במטבח.", "החתול ישן כל היום במיטה."] },
+  { t: "המטרייה של דני", s: [
+    { x: "בבוקר יצא דני מהבית לבית הספר.", r: "פתיחה" },
+    { x: "פתאום השמיים התכסו, והתחיל לרדת גשם.", r: "בעיה" },
+    { x: "בתחנה עמד משה, חבר מהכיתה, בלי מטרייה.", r: "פעולה" },
+    { x: "דני פתח את המטרייה והזמין את משה להצטרף.", r: "פתרון" },
+    { x: "הם הגיעו יחד לבית הספר, יבשים ושמחים.", r: "סיום" }
+  ], dis: ["דני שיחק בכדור בהפסקה.", "המורה כתב על הלוח."] },
+  { t: "הכלב האבוד", s: [
+    { x: "אחרי הלימודים הלך יעקב הביתה ברחוב.", r: "פתיחה" },
+    { x: "ליד הספסל ישב כלב קטן ועצוב, ולא היה לידו אף אחד.", r: "בעיה" },
+    { x: "על הקולר היה כתוב מספר טלפון, ויעקב התקשר.", r: "פעולה" },
+    { x: "בעל הכלב הגיע בריצה וחיבק את הכלב שלו.", r: "פתרון" },
+    { x: "הוא הודה ליעקב, והכלב כשכש בזנב.", r: "סיום" }
+  ], dis: ["יעקב קנה לחם במכולת.", "הכלב רדף אחרי חתול."] },
+  { t: "הזרעים של סבא", s: [
+    { x: "סבא ומנחם שתלו זרעים בגינה.", r: "פתיחה" },
+    { x: "יום אחד באו ציפורים ורצו לאכול את הזרעים.", r: "בעיה" },
+    { x: "סבא ומנחם בנו יחד דחליל עם כובע.", r: "פעולה" },
+    { x: "הציפורים נבהלו ועפו, והנבטים התחילו לגדול.", r: "פתרון" },
+    { x: "בסוף הקיץ צמחו בגינה חמניות גבוהות.", r: "סיום" }
+  ], dis: ["סבא קרא עיתון בבוקר.", "בגינה היה ספסל ירוק."] },
+  { t: "הסוכה והרוח", s: [
+    { x: "לפני החג בנו אבא ומשה סוכה בחצר וקישטו אותה.", r: "פתיחה" },
+    { x: "בלילה נשבה רוח חזקה, והקישוטים נפלו.", r: "בעיה" },
+    { x: "בבוקר הביאו אבא ומשה חבל ופטיש.", r: "פעולה" },
+    { x: "הם תיקנו את הסוכה וקשרו את הקישוטים חזק.", r: "פתרון" },
+    { x: "בערב ישבה כל המשפחה בסוכה ושמחה בחג.", r: "סיום" }
+  ], dis: ["משה הלך לקנות נעליים.", "בחורף ירד שלג בהר."] }
+];
+FILMS.forEach(function (F, fi) { F.s.forEach(function (sc, si) { sc.fi = fi; sc.si = si; }); });
 /* FILM3-BEGIN: the films in 3D toy style. The moving scenes come from film3d.js (sources: src/film3d), pictures of them from art/fm<film><scene><shot>.webp.
-   Without WebGL the pictures change one after the other, and without a picture the old drawing is shown. */
+   Without WebGL the pictures change one after the other. */
 var F3 = { p: null, off: false };
 function f3On() { return !F3.off && r3GL(); }
 function f3Load() {
@@ -17713,8 +17585,7 @@ function f3Load() {
   F3.p.catch(function () { F3.p = null; });
   return F3.p;
 }
-function flPic(sc, k) { return '<img src="' + ART.p + 'fm' + sc.fi + sc.si + k + '.webp" alt="" draggable="false" onerror="flOld(this,' + sc.fi + ',' + sc.si + ',' + k + ')">'; }
-function flOld(im, f, s, k) { var d = document.createElement("div"); d.innerHTML = SCN.h.wrap(FILMS[f].s[s].f[k]); if (im.parentNode) im.parentNode.replaceChild(d.firstChild, im); }
+function flPic(sc, k) { return '<img src="' + ART.p + 'fm' + sc.fi + sc.si + k + '.webp" alt="" draggable="false" onerror="this.remove()">'; }
 function f3Stage(sc, sub) { return '<div class="fl-scene big"><div class="f3-stage">' + flPic(sc, 0) + '<div class="f3-box" id="f3box"></div></div>' + (sub !== undefined ? '<div class="fl-sub">' + esc(sub) + '</div>' : '') + '</div>'; }
 function f3Play(sc, o) {
   var box = $("f3box"), fail = function () { F3.off = true; if (GM.id === "film" && document.contains(box)) gmFilm(); };
@@ -17722,7 +17593,7 @@ function f3Play(sc, o) {
 }
 /* FILM3-END */
 var FLV = [{ f: 0, sc: [0, 2, 4], dis: 0, lab: false, own: -1 }, { f: 1, sc: [0, 1, 3, 4], dis: 1, lab: false, own: -1 }, { f: 2, sc: [0, 1, 2, 3, 4], dis: 1, lab: false, own: -1 }, { f: 3, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: -1 }, { f: 4, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: 3 }];
-var FLSHOT = 2300;
+var FLSHOT = 2300, FLN = 3; /* FLN: pictures in a scene */
 function flInit() {
   var L = FLV[GM.ex.lv || 0], F = FILMS[L.f], scenes = L.sc.map(function (i) { return F.s[i]; });
   var bank = scenes.map(function (x, i) { return { x: x.x, k: i }; }).filter(function (b) { return b.k !== L.own; }).concat(F.dis.slice(0, L.dis).map(function (d) { return { x: d, k: -1 }; }));
@@ -17730,9 +17601,9 @@ function flInit() {
   GM.ex.own = ""; GM.ex.sel = null; GM.ex.ph = "watch"; GM.ex.cur = 0; GM.ex.shot = 0; GM.ex.auto = true; GM.ex.chk = null; GM.ex.tries = 0; GM.ex.first = null;
   GM.items = scenes; GM.n = scenes.length;
 }
-function flSceneHTML(sc, sub, shot) { return '<div class="fl-scene big">' + flPic(sc, Math.min(shot, sc.f.length - 1)) + (sub !== undefined ? '<div class="fl-sub' + (sub ? "" : " empty") + '">' + (sub ? esc(sub) : "…") + '</div>' : '') + '</div>'; }
-function flShotDots(sc, shot) { return '<span class="fl-dots" aria-label="תמונה ' + (shot + 1) + ' מתוך ' + sc.f.length + '">' + sc.f.map(function (_, i) { return '<i class="' + (i === shot ? "on" : (i < shot ? "done" : "")) + '"></i>'; }).join("") + '</span>'; }
-function flThumb(sc, i) { var n = sc.f.length; return '<div class="fl-thumb fl-ss n' + n + '" aria-hidden="true">' + sc.f.map(function (fr, k) { return '<div class="fl-fr" style="animation-delay:' + (k * 1.4 - n * 1.4).toFixed(1) + 's">' + flPic(sc, k) + '</div>'; }).join("") + '<span class="fl-n">' + (i + 1) + '</span></div>'; }
+function flSceneHTML(sc, sub, shot) { return '<div class="fl-scene big">' + flPic(sc, Math.min(shot, FLN - 1)) + (sub !== undefined ? '<div class="fl-sub' + (sub ? "" : " empty") + '">' + (sub ? esc(sub) : "…") + '</div>' : '') + '</div>'; }
+function flShotDots(sc, shot) { return '<span class="fl-dots" aria-label="תמונה ' + (shot + 1) + ' מתוך ' + FLN + '">' + [0, 1, 2].map(function (_, i) { return '<i class="' + (i === shot ? "on" : (i < shot ? "done" : "")) + '"></i>'; }).join("") + '</span>'; }
+function flThumb(sc, i) { var n = FLN; return '<div class="fl-thumb fl-ss n' + n + '" aria-hidden="true">' + [0, 1, 2].map(function (fr, k) { return '<div class="fl-fr" style="animation-delay:' + (k * 1.4 - n * 1.4).toFixed(1) + 's">' + flPic(sc, k) + '</div>'; }).join("") + '<span class="fl-n">' + (i + 1) + '</span></div>'; }
 function flFrame(inner, cap) { return '<div class="fl-frame"><div class="fl-holes" aria-hidden="true"></div><div class="fl-in">' + inner + '</div><div class="fl-holes" aria-hidden="true"></div></div>' + (cap ? '<p class="fl-cap">' + cap + '</p>' : ''); }
 function flWatch3() {
   var e = GM.ex, S = e.scenes, sc = S[e.cur], end = e.cur === S.length - 1;
@@ -17758,19 +17629,19 @@ function gmFilm() {
     var sc = S[e.cur];
     if (f3On()) { flWatch3(); return; }
     h = '<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🎬</span><h2>' + esc(e.F.t) + '</h2></div>' + flFrame(flSceneHTML(sc, undefined, e.shot), 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length + ' ' + flShotDots(sc, e.shot)) +
-      '<div class="nav-row fl-ctl"><button class="btn" id="flprev"' + (e.cur || e.shot ? "" : " disabled") + '>‹ אחורה</button><button class="btn" id="flplay">' + (e.auto ? IC.pause + "עצירה" : IC.play + "הפעלה") + '</button><button class="btn" id="flnext"' + (e.cur < S.length - 1 || e.shot < sc.f.length - 1 ? "" : " disabled") + '>קדימה ›</button></div>' +
+      '<div class="nav-row fl-ctl"><button class="btn" id="flprev"' + (e.cur || e.shot ? "" : " disabled") + '>‹ אחורה</button><button class="btn" id="flplay">' + (e.auto ? IC.pause + "עצירה" : IC.play + "הפעלה") + '</button><button class="btn" id="flnext"' + (e.cur < S.length - 1 || e.shot < FLN - 1 ? "" : " disabled") + '>קדימה ›</button></div>' +
       '<div class="nav-row"><button class="btn primary lg" id="flbuild">' + IC.plus + 'להוסיף כתוביות לסרט</button></div><p class="small">צופים בכל הסצנות. בכל סצנה מתחלפות כמה תמונות. אחר כך מוסיפים לכל סצנה את המשפט שמתאים לה.</p></div>';
     $("main").innerHTML = gmFrame(h, true); gmBind();
     function step(d) {
-      if (d > 0) { if (e.shot < S[e.cur].f.length - 1) e.shot++; else if (e.cur < S.length - 1) { e.cur++; e.shot = 0; } else return false; }
-      else { if (e.shot > 0) e.shot--; else if (e.cur > 0) { e.cur--; e.shot = S[e.cur].f.length - 1; } }
+      if (d > 0) { if (e.shot < FLN - 1) e.shot++; else if (e.cur < S.length - 1) { e.cur++; e.shot = 0; } else return false; }
+      else { if (e.shot > 0) e.shot--; else if (e.cur > 0) { e.cur--; e.shot = FLN - 1; } }
       return true;
     }
     $("flprev").addEventListener("click", function () { e.auto = false; step(-1); gmFilm(); });
     $("flnext").addEventListener("click", function () { e.auto = false; step(1); gmFilm(); });
-    $("flplay").addEventListener("click", function () { e.auto = !e.auto; if (e.auto && e.cur === S.length - 1 && e.shot === S[e.cur].f.length - 1) { e.cur = 0; e.shot = 0; } gmFilm(); });
+    $("flplay").addEventListener("click", function () { e.auto = !e.auto; if (e.auto && e.cur === S.length - 1 && e.shot === FLN - 1) { e.cur = 0; e.shot = 0; } gmFilm(); });
     $("flbuild").addEventListener("click", function () { e.auto = false; e.ph = "build"; gmFilm(); });
-    if (e.auto) GM.timer = setTimeout(function () { if (GM.id !== "film" || e.ph !== "watch") return; if (!step(1)) e.auto = false; gmFilm(); }, e.shot === S[e.cur].f.length - 1 ? FLSHOT + 900 : FLSHOT);
+    if (e.auto) GM.timer = setTimeout(function () { if (GM.id !== "film" || e.ph !== "watch") return; if (!step(1)) e.auto = false; gmFilm(); }, e.shot === FLN - 1 ? FLSHOT + 900 : FLSHOT);
     return;
   }
   if (e.ph === "build") {
@@ -17823,13 +17694,13 @@ function gmFilm() {
     $("flfin").addEventListener("click", function () { gmFinish(); });
     return;
   }
-  var scn = S[e.cur], last = e.shot >= scn.f.length - 1;
+  var scn = S[e.cur], last = e.shot >= FLN - 1;
   h = '<div class="gpanel fl-panel"><div class="fl-head"><span class="fl-clap" aria-hidden="true">🍿</span><h2>הקרנת בכורה: ' + esc(e.F.t) + '</h2></div><div class="fl-curtain' + (e.cur === 0 && e.shot === 0 ? " open" : "") + '">' + flFrame(f3On() ? f3Stage(scn, sub(e.cur)) : flSceneHTML(scn, sub(e.cur), e.shot), (L.lab ? '<b>' + scn.r + '</b> · ' : '') + 'סצנה ' + (e.cur + 1) + ' מתוך ' + S.length + (f3On() ? '' : ' ' + flShotDots(scn, e.shot))) + '</div><div class="nav-row"><button class="btn" id="flskip">הסצנה הבאה ›</button></div></div>';
   $("main").innerHTML = gmFrame(h, true); gmBind();
   var txt = sub(e.cur); if (e.shot === 0 && TTS.ok) gmRead(txt);
-  var adv = function () { if (GM.id !== "film" || e.ph !== "show") return; if (e.shot < S[e.cur].f.length - 1) e.shot++; else { e.cur++; e.shot = 0; } gmFilm(); };
+  var adv = function () { if (GM.id !== "film" || e.ph !== "show") return; if (e.shot < FLN - 1) e.shot++; else { e.cur++; e.shot = 0; } gmFilm(); };
   $("flskip").addEventListener("click", function () { clearTimeout(GM.timer); try { window.speechSynthesis.cancel(); } catch (x) {} e.cur++; e.shot = 0; gmFilm(); });
-  var minT = Math.max(4500, txt.split(/\s+/).length * 650), per = Math.max(FLSHOT, Math.ceil(minT / scn.f.length));
+  var minT = Math.max(4500, txt.split(/\s+/).length * 650), per = Math.max(FLSHOT, Math.ceil(minT / FLN));
   if (f3On()) {
     var t0 = Date.now(), cu = e.cur;
     f3Play(scn, { restart: true, cap: window.innerWidth > 560, end: function () { GM.timer = setTimeout(function () { if (GM.id === "film" && GM.ex === e && e.ph === "show" && e.cur === cu) { e.cur++; e.shot = 0; gmFilm(); } }, Math.max(600, minT - (Date.now() - t0))); } });
@@ -17839,17 +17710,21 @@ function gmFilm() {
 }
 
 GART.film = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gflm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a8c"/><stop offset="1" stop-color="#7a1d3a"/></linearGradient></defs><rect width="320" height="150" fill="url(#gflm)"/><rect x="40" y="30" width="240" height="96" rx="10" fill="#17141f"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<rect x="' + (48 + i * 23) + '" y="36" width="12" height="8" rx="2" fill="#f3eee2"/><rect x="' + (48 + i * 23) + '" y="112" width="12" height="8" rx="2" fill="#f3eee2"/>'; }).join("") + '<rect x="54" y="50" width="100" height="56" rx="4" fill="#8fd3ff"/><rect x="166" y="50" width="100" height="56" rx="4" fill="#ffc59a"/><rect x="54" y="92" width="100" height="14" fill="#5fb045"/><rect x="166" y="92" width="100" height="14" fill="#5fb045"/><text x="104" y="88" font-size="26" text-anchor="middle">🐈</text><text x="216" y="88" font-size="26" text-anchor="middle">☂️</text><rect x="70" y="128" width="180" height="14" rx="7" fill="#fff" opacity=".9"/><text x="268" y="26" font-size="30">🎬</text></svg>';
-/* the movie room: a separate page next to the games */
+/* the films screen: three parts and nothing else. st = story structure, lib = films of library stories, my = the learner's own films (lib and my: film3d.js, src/film3d/studio.js, maker.js) */
+var FLK = "st";
+var FLKS = [["st", "מבנה סיפור", "צופים בסרט ומתאימים משפט לכל סצנה", "c_film"], ["lib", "סיפורים מהספרייה", "בוחרים סיפור, והוא הופך לסרט", "flm_lib"], ["my", "הסרטים שלי", "יוצרים סיפור וסרט לבד", "flm_my"]];
 function renderFilms() {
-  var p = cur(), st = glvGet(p, "film"), tot = st.reduce(function (a, b) { return a + b; }, 0);
-  var h = '<section class="flhero"><div class="flh-t"><span class="eyebrow">חדר הסרטים</span><h1>🎬 במאי הסרט</h1><p>צופים בסרט מצויר, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום. בסוף יש הקרנת בכורה עם הכתוביות שלכם.</p><span class="gtot">★ ' + tot + ' כוכבים מתוך 15</span></div><div class="flh-art" aria-hidden="true">' + GART.film + '</div></section>';
-  h += '<section class="card stpromo"><div><h2>🎥 אולפן הסרטים: יוצרים סרט משלכם</h2><p>כותבים סיפור או בוחרים סיפור מהספרייה, והדמויות משחקות אותו בתלת ממד: הולכות, יושבות, מצביעות, שמחות ומדברות. אפשר לבחור לכל דמות קול, להקליט דיבוב ולהוריד וידאו. ומי שמתקדם נכנס אל <b>היוצר הצעיר</b> ובונה סרט שלם מאפס.</p></div><button class="btn primary lg" id="gostudio">לאולפן</button></section>';
-  h += '<section class="flgrid">' + FILMS.map(function (F, i) {
+  var p = cur(); if (!p) return;
+  $("main").innerHTML = '<div class="flroom"><h1>סרטים</h1><div class="flpick" role="group" aria-label="איזה סרט?">' + FLKS.map(function (k) { return '<button data-flk="' + k[0] + '" aria-pressed="' + (k[0] === FLK) + '"><img src="' + ART.p + k[3] + '.webp" alt="" onerror="this.remove()"><b>' + k[1] + '</b><span>' + k[2] + '</span></button>'; }).join("") + '</div><div id="flbody"></div></div>';
+  each("[data-flk]", function (b) { b.addEventListener("click", function () { FLK = b.getAttribute("data-flk"); renderFilms(); var n = document.querySelector('[data-flk="' + FLK + '"]'); if (n) n.focus({ preventScroll: true }); }); });
+  if (FLK === "st") flStruct(p); else flStudio(p);
+}
+function flStruct(p) {
+  var st = glvGet(p, "film");
+  $("flbody").innerHTML = '<p class="flnote">מתאימים לכל סצנה את המשפט שלה לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום. בסוף רואים את הסרט עם הכתוביות שלכם.</p><section class="flgrid">' + FILMS.map(function (F, i) {
     var open = glvOpen(p, "film", i), L = FLV[i];
     return '<button class="flcard' + (open ? "" : " locked") + '" data-flm="' + i + '"' + (open ? "" : ' aria-disabled="true"') + '><span class="flc-img" aria-hidden="true">' + flPic(F.s[[1, 1, 1, 2, 0][i]], 2) + '<span class="flc-n">שלב ' + (i + 1) + '</span>' + (open ? "" : '<span class="flc-lock">🔒</span>') + '</span><span class="flc-b"><b>' + esc(F.t) + '</b><small>' + GLV.film[i] + ' · ' + L.sc.length + ' סצנות</small><span class="flc-st">' + gmStarHTML(st[i]) + '</span><span class="flc-go">' + (open ? (st[i] ? "צפייה שוב" : "לסרט") : "נפתח אחרי השלב הקודם") + '</span></span></button>';
   }).join("") + '</section>';
-  $("main").innerHTML = h;
-  $("gostudio").addEventListener("click", function () { go("studio"); });
   each("[data-flm]", function (b) { b.addEventListener("click", function () { var i = +b.getAttribute("data-flm"); if (!glvOpen(cur(), "film", i)) { snd("bad"); return; } gmOpen("film"); GM.ex.lv = i; gmIntro(); }); });
 }
 /* ---------- reading and writing assessment (didactic, structured; not a formal diagnosis) ---------- */
@@ -19867,7 +19742,7 @@ function srIndex() {
     add("מסך", SEC === "write" ? "ספריית כתיבה" : "ספרייה", "", "סיפורים", function () { go(SEC === "write" ? "wpick" : "library"); });
     add("מסך", "משחקים", "", "משחק", function () { go("games"); });
     add("מסך", "דפי עבודה", "", "דף עבודה", function () { go("worksheets"); });
-    add("מסך", "סרטונים", "", "סרט סרטון", function () { go("films"); });
+    add("מסך", "סרטים", "", "סרט סרטון סרטונים מבנה סיפור הסרטים שלי", function () { go("films"); });
   }
   /* stories */
   var seen = {};
@@ -21883,7 +21758,7 @@ function wrevStatsHTML(p, list) {
 })();
 /* ===== WREV-END ===== */
 /* ===== STUDIO-BEGIN ===== the film studio; everything in it is in film3d.js (sources: src/film3d) */
-/* ---------- the 3D studio and "היוצר הצעיר" (film3d.js: src/film3d/studio.js, maker.js) ---------- */
+/* ---------- the films of library stories and the learner's own films (film3d.js: src/film3d/studio.js, maker.js) ---------- */
 /* the library for films: stories without women or girls, because the films show characters */
 var S3FEM = /(^|[^א-ת])[ולבהשמכ]{0,2}(נועה|רחל|אמא|אימא|אמו|אימו|סבתא|סבתו|מרים|שרה|לאה|רבקה|חנה|אסתר|יעל|אחות|אחותו|אחותה|אחיות|דודה|ילדה|ילדות|בת|בנות|אישה|נשים|תלמידה|שושנה|רותי|הדס|חוה|תמר|מיכל|דינה|שירה|גברת|שכנה|מורות)(?![א-ת])/;
 var S3LIB = null;
@@ -21903,20 +21778,17 @@ function s3Voice(text, voice, make) {
     return SB.cli.functions.invoke("tts", { body: body }).then(function (r) { var d = r && r.data; if (d && d.url) return get(d.url); throw (d && d.error) || "error"; });
   });
 }
-function renderStudio3() {
-  var p = cur(); if (!p) { go("films"); return; } p.f3s = p.f3s || [];
-  var crumb = '<div class="crumb"><button class="btn sm" id="s3back">‹ לחדר הסרטים</button></div>';
-  if (!f3On()) { $("main").innerHTML = crumb + '<section class="card"><h1>אולפן הסרטים</h1><p>המכשיר או הדפדפן הזה לא מציג תלת ממד, ולכן האולפן לא נפתח כאן. מנסים בדפדפן מעודכן או במכשיר אחר. הסרטים שכבר נוצרו שמורים.</p></section>'; $("s3back").addEventListener("click", function () { go("films"); }); return; }
-  var id = curId, cloud = typeof cttsActive === "function" && typeof cttsHashV === "function" && cttsActive();
-  $("main").innerHTML = crumb + '<div id="s3box"><p class="small" role="status">פותחים את האולפן…</p></div>';
-  $("s3back").addEventListener("click", function () { go("films"); });
+function flStudio(p) {
+  var box = $("flbody"), id = curId, cloud = typeof cttsActive === "function" && typeof cttsHashV === "function" && cttsActive(); p.f3s = p.f3s || [];
+  if (!f3On()) { box.innerHTML = '<section class="card"><p>המכשיר או הדפדפן הזה לא מציג תלת ממד, ולכן הסרטים האלה לא נפתחים כאן. מנסים בדפדפן מעודכן או במכשיר אחר. הסרטים שכבר נוצרו שמורים.</p></section>'; return; }
+  box.innerHTML = '<p class="small" role="status">פותחים את הסרטים…</p>';
   f3Load().then(function (M) {
-    var box = $("s3box"); if (!box) return;
-    M.studio.open(box, { films: p.f3s, save: function (a) { p.f3s = a; persist(id); }, library: s3Library(), track: function () { useTrack("studio3d"); },
+    if (!document.contains(box)) return;
+    M.studio.open(box, { mode: FLK, view: function (v) { var r = document.querySelector(".flroom"); if (r) r.classList.toggle("edit", v === "edit"); }, films: p.f3s, save: function (a) { p.f3s = a; persist(id); }, library: s3Library(), track: function () { useTrack("studio3d"); },
       voice: cloud ? s3Voice : null, canRec: recCan(), mic: recMaker,
       recPut: function (r, b) { return S3REC.put("f3/" + r, b); }, recGet: function (r) { return S3REC.get("f3/" + r); }, recDel: function (r) { S3REC.del(["f3/" + r]).catch(function () {}); },
       saveVideo: saveFile });
-  }).catch(function () { F3.off = true; if ($("s3box")) renderStudio3(); });
+  }).catch(function () { F3.off = true; if (document.contains(box)) flStudio(p); });
 }
 /* ===== STUDIO-END ===== */
 

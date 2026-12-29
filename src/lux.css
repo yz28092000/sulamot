@@ -149,8 +149,6 @@ body:has([data-a="wlib"][aria-current="page"]) .h2hero::after { background-image
 .wscard { border-top: 1px solid var(--line) !important; padding: 22px 24px; } .wsc-ic { background: var(--lx) !important; border-radius: 16px !important; }
 .wsheet { background: var(--surface); color: var(--ink); border: 1px solid var(--line) !important; border-radius: 32px !important; box-shadow: none !important; padding: 32px; } 
 .wsgoal { background: var(--lx) !important; border: 0 !important; border-radius: 20px !important; }
-.flhero { background: var(--lx) !important; color: var(--ink); border-radius: 36px !important; box-shadow: none !important; padding: 30px 36px; } .flhero h1 { color: var(--ink); } .flhero p { color: var(--muted); }
-.stpromo { background: var(--surface) !important; color: var(--ink) !important; } .stpromo h2 { color: var(--ink) !important; } .stpromo p { color: var(--muted) !important; }
 
 /* teacher */
 .adm-tabs { border-bottom: 1px solid var(--line) !important; gap: 4px 24px; }
@@ -167,12 +165,12 @@ body:has([data-a="wlib"][aria-current="page"]) .h2hero::after { background-image
   .sbwel .sbauth-logos { order: -2; } .intro-hero .slm-full { order: -2; }
   .h2hero { grid-template-columns: 1fr; padding: 24px 22px; } .h2who, .h2stats { grid-column: 1; grid-row: auto; }
   .adm-head { background-size: auto 60%; background-position: 14px 90%; padding: 22px 24px !important; }
-  .nav { gap: 2px 18px; } .wshero, .flhero, .gwelcome { padding: 24px 22px !important; }
+  .nav { gap: 2px 18px; } .wshero, .gwelcome { padding: 24px 22px !important; }
 }
 @media (max-width: 640px) { .istats { padding: 14px 2px; } .gwelcome .gwm { height: 130px !important; width: 150px !important; } .wsheet { padding: 18px 16px; border-radius: 24px !important; } .rolemini { padding: 8px 16px; } .adm-head { background-image: none; } }
 
 /* second pass */
-section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .stpromo.cfable, .cfable > .cardh, .cfable > :has(.cardh):not(.cardh) { padding-inline-end: 56px !important; }
+section.card.cfable:has(> .btn), .plhub.cfable, .plhome.cfable, .cfable > .cardh, .cfable > :has(.cardh):not(.cardh) { padding-inline-end: 56px !important; }
 .cardtg { border: 0; background: var(--lx); color: var(--accent); border-radius: 12px; } .cardtg:hover, .cardtg:focus-visible { background: var(--accent-soft); }
 #admbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; } #admbody > * { margin-block: 0 !important; }
 #stupvbar { background: #F6E3B6; color: #3A2806; } #stupvbar .btn { background: #fff; color: #16214F; }
