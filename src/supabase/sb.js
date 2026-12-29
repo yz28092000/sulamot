@@ -233,7 +233,7 @@ function renderSbAdmin() {
     $("sbamail").addEventListener("click", function () { copyText(A.users.map(function (u) { return u.email; }).join(", "), $("copied")); var c = $("copied"); if (c) c.textContent = "כל הכתובות הועתקו."; });
     $("sbacsv").addEventListener("click", function () {
       var qq = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }, em = {}; A.users.forEach(function (u) { em[u.id] = u; });
-      var rows = [["חשבון", "אימייל", "תלמיד", "סולם", "דרגה", "פעילות אחרונה", "קריאות", "משחקים", "תרגילי כתיבה", "דפי עבודה", "ממוצע דפי עבודה"]].concat(A.learners.map(function (x) { var u = em[x.owner] || {}, ws = x.p.ws || []; return [u.full_name, u.email, x.p.name, x.p.sec === "write" ? "כתיבה" : "קריאה", x.p.level, x.last ? new Date(x.last).toLocaleDateString("he-IL") : "", (x.p.reads || []).length, (x.p.games || []).length, (x.p.writes || []).length, ws.length, ws.length ? Math.round(avg(ws.map(function (w) { return w.sc; }))) + "%" : ""]; }));
+      var rows = [["חשבון", "אימייל", "תלמיד", "סולם", "דרגה", "פעילות אחרונה", "קריאות", "משחקים", "תרגילי כתיבה", "דפי עבודה", "הצלחה בדפי עבודה (סולם כללי)"]].concat(A.learners.map(function (x) { var u = em[x.owner] || {}, ws = x.p.ws || []; return [u.full_name, u.email, x.p.name, x.p.sec === "write" ? "כתיבה" : "קריאה", x.p.level, x.last ? new Date(x.last).toLocaleDateString("he-IL") : "", (x.p.reads || []).length, (x.p.games || []).length, (x.p.writes || []).length, ws.length, ws.length ? gsAvg(ws.map(function (w) { return gsRec(w, x.p); })) + "%" : ""]; }));
       saveFile("סולמאות-כל-התלמידים-" + new Date().toISOString().slice(0, 10) + ".csv", "﻿" + rows.map(function (r) { return r.map(qq).join(","); }).join("\r\n"));
     });
   }
@@ -253,7 +253,7 @@ function sbLearnersHTML(L) {
   L = L.slice().sort(function (a, b) { return b.last - a.last; });
   return '<div class="tscroll"><table class="rgtable sbinner"><thead><tr><th>תלמיד</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>דפי עבודה</th><th></th></tr></thead><tbody>' + L.map(function (x) {
     var p = x.p, ws = p.ws || [];
-    return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td>' + p.level + '</td><td>' + (x.last ? new Date(x.last).toLocaleDateString("he-IL") : "—") + '</td><td>' + (p.reads || []).length + '</td><td>' + (p.games || []).length + '</td><td>' + ws.length + (ws.length ? ' · ' + Math.round(avg(ws.map(function (w) { return w.sc; }))) + '%' : '') + '</td><td><button class="btn sm primary" data-sbv="' + esc(x.k) + '" data-sbo="' + esc(x.owner) + '">' + IC.chart + 'דוח מלא</button></td></tr>';
+    return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td>' + p.level + '</td><td>' + (x.last ? new Date(x.last).toLocaleDateString("he-IL") : "—") + '</td><td>' + (p.reads || []).length + '</td><td>' + (p.games || []).length + '</td><td>' + ws.length + (ws.length ? ' · ' + gsAvg(ws.map(function (w) { return gsRec(w, p); })) + '%' : '') + '</td><td><button class="btn sm primary" data-sbv="' + esc(x.k) + '" data-sbo="' + esc(x.owner) + '">' + IC.chart + 'דוח מלא</button></td></tr>';
   }).join("") + '</tbody></table></div>';
 }
 function sbView(x) {

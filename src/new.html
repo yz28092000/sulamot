@@ -3999,11 +3999,19 @@ function bindTtsBar(items) {
 function scoreOf(n) { return n === 0 ? 1 : (n === 1 ? 0.5 : 0.25); }
 function attsIn(p, a, b) { return p.atts.filter(function (x) { return STORY[x.s] && x.t >= a && x.t < b; }); }
 function readsIn(p, a, b) { return p.reads.filter(function (x) { return STORY[x.s] && x.t >= a && x.t < b; }); }
-function wscore(list) {
-  var s = 0, w = 0;
-  list.forEach(function (a) { var wt = LW[STORY[a.s].lvl] || 1; s += scoreOf(a.n) * wt; w += wt; });
-  return w ? s / w : null;
-}
+/* ---------- the general success scale (owner's rule) ----------
+   Every level is a fifth of the scale: a full success in level 1 is 20%, in level 2 40%, 3 = 60%, 4 = 80%, 5 = 100%; the success inside
+   the level fills its own fifth (50% in level 3 = 50%). It is worked out from the saved results, so it holds for all learners and for old results.
+   Used in every average and report. Raw stay: the result of one exercise, the 95% rule, accuracy in reading aloud and in spelling, goals, and all decisions about levels. */
+function gsPc(lv, s) { lv = Math.max(1, Math.min(5, Math.round(+lv) || 1)); return (lv - 1) * 20 + Math.max(0, Math.min(100, +s || 0)) * 0.2; }
+function gsAtt(a, first) { return gsPc((STORY[a.s] || {}).lvl, first ? (a.n === 0 ? 100 : 0) : scoreOf(a.n) * 100); }
+function gsRec(x, p) { return gsPc(x.lv || (p && x.g ? dLv(p, gDom(x.g) || "cp") : (p && p.level) || 1), x.sc); }
+function gsWr(w, p) { return gsPc((STORY[w.sid] || {}).lvl || (p ? dLv(p, "sp") : 1), w.acc); }
+function gsAvg(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
+var GSNOTE = "האחוזים הם בסולם כללי: כל דרגה היא 20%. הצלחה מלאה בדרגה 1 היא 20%, בדרגה 2 40%, בדרגה 3 60%, בדרגה 4 80% ובדרגה 5 100%.";
+function wscore(list) { return list.length ? list.reduce(function (s, a) { return s + gsAtt(a); }, 0) / list.length / 100 : null; }
+/* success inside one level, only for the advice about changing the level */
+function wraw(list) { return list.length ? list.reduce(function (s, a) { return s + scoreOf(a.n); }, 0) / list.length : null; }
 function planeScores(list) {
   var g = {}, out = {};
   list.forEach(function (a) { (g[a.p] = g[a.p] || []).push(a); });
@@ -4037,7 +4045,7 @@ function rec(p) {
   var L = dLv(p, "cp");
   var list = p.atts.filter(function (a) { return STORY[a.s] && STORY[a.s].lvl === L; }).slice(-8);
   if (list.length < 8) return { dir: "none", n: list.length };
-  var sc = wscore(list);
+  var sc = wraw(list);
   if (sc >= 0.8 && L < LEVELS.length) return { dir: "up", sc: sc };
   if (sc < 0.45 && L > 1) return { dir: "down", sc: sc };
   return { dir: "stay", sc: sc };
@@ -4065,8 +4073,8 @@ function periodRange(k) {
 function deltaWords(c, pr, nc, np) {
   if (c === null || pr === null || nc < 3 || np < 3) return null;
   var d = Math.round((c - pr) * 100);
-  if (d >= 8) return { cls: "up", t: "שיפור של " + d + " נקודות", d: d };
-  if (d <= -8) return { cls: "down", t: "ירידה של " + Math.abs(d) + " נקודות", d: d };
+  if (d >= 3) return { cls: "up", t: "שיפור של " + d + " נקודות", d: d };
+  if (d <= -3) return { cls: "down", t: "ירידה של " + Math.abs(d) + " נקודות", d: d };
   return { cls: "same", t: "יציב (שינוי של " + (d > 0 ? "+" : "") + d + " נקודות)", d: d };
 }
 function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
@@ -4077,14 +4085,14 @@ function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
   out.push("בתקופה נקראו " + Object.keys(stories).length + " סיפורים. הושלמו " + A.length + " שאלות, ומהן " + first + " נענו נכון בניסיון הראשון.");
   var sc = wscore(A), psc = PA ? wscore(PA) : null;
   if (sc !== null) {
-    var t = "ציון ההבנה המשוקלל הוא " + pct(sc) + ". הציון נותן משקל גדול יותר לדרגות קשות ולתשובות נכונות בניסיון ראשון.";
+    var t = "ציון ההבנה הכללי הוא " + pct(sc) + ". " + GSNOTE;
     var dw = deltaWords(sc, psc, A.length, PA ? PA.length : 0);
     if (dw) t += " לעומת התקופה הקודמת: " + dw.t + ".";
     else if (rng.k !== "a") t += " אין מספיק נתונים בתקופה הקודמת כדי להשוות.";
     out.push(t);
   }
   var arr = PLANE_ORDER.filter(function (k) { return planes[k] && planes[k].n >= 3; }).map(function (k) { return { k: k, sc: planes[k].sc }; }).sort(function (a, b) { return a.sc - b.sc; });
-  if (arr.length >= 2 && arr[arr.length - 1].sc - arr[0].sc >= 0.1) {
+  if (arr.length >= 2 && arr[arr.length - 1].sc - arr[0].sc >= 0.03) {
     var b = arr[arr.length - 1], w = arr[0];
     out.push("המישור החזק ביותר בתקופה: " + PLANES[b.k] + " (" + pct(b.sc) + "). המישור שכדאי לחזק: " + PLANES[w.k] + " (" + pct(w.sc) + "). " + PLANE_TIP[w.k]);
   } else if (arr.length < 2) {
@@ -4119,8 +4127,8 @@ function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
   var al = (p.aloud || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to && x.n >= 5; });
   if (al.length) out.push("בקריאה בקול (" + al.length + " פעמים) הדיוק הממוצע שזוהה הוא " + pct(avg(al.map(function (x) { return x.acc; }))) + ". הנתון מבוסס על זיהוי דיבור אוטומטי, ולכן הוא מקורב.");
   var r = rec(p);
-  if (r.dir === "up") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לנסות סיפורים בדרגה " + (dLv(p, "cp") + 1) + ".");
-  else if (r.dir === "down") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לחזור לדרגה " + (dLv(p, "cp") - 1) + " ולבנות ביטחון.");
+  if (r.dir === "up") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " ההצלחה בתוך הדרגה היא " + pct(r.sc) + ". אפשר לנסות סיפורים בדרגה " + (dLv(p, "cp") + 1) + ".");
+  else if (r.dir === "down") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " ההצלחה בתוך הדרגה היא " + pct(r.sc) + ". אפשר לחזור לדרגה " + (dLv(p, "cp") - 1) + " ולבנות ביטחון.");
   else if (r.dir === "stay") out.push("הדרגה הנוכחית (" + dLv(p, "cp") + ") מתאימה. כדאי להמשיך בה.");
   else out.push("כדי להמליץ על דרגה נדרשות 8 תשובות בדרגה הנוכחית. עד עכשיו יש " + r.n + ".");
   return out;
@@ -4417,7 +4425,7 @@ function renderLibrary() {
   var h = h2HTML(p, false);
   if (!stuLean()) h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים שהושלמו</span><b>' + done + '</b><span class="sub">מתוך ' + ST.length + '</span></div>' +
-    '<div class="tile"><span class="lab">ציון הבנה ב־30 יום</span><b>' + (sc30 !== null ? pct(sc30) : "—") + '</b><span class="sub">' + (sc30 !== null ? "ציון משוקלל" : "עוד אין נתונים") + '</span></div></div>';
+    '<div class="tile"><span class="lab">ציון הבנה ב־30 יום</span><b>' + (sc30 !== null ? pct(sc30) : "—") + '</b><span class="sub">' + (sc30 !== null ? "סולם כללי, כל דרגה 20%" : "עוד אין נתונים") + '</span></div></div>';
   var rs = recommended(p), rk = keysFor(p, rs.id);
   if (typeof lmCardHTML === "function" && !stuLean()) h += lmCardHTML(cur(), "r");
   h += '<section class="card soft"><div class="recommend"><div class="txt"><span class="eyebrow">ההמשך המומלץ</span><h2>' + esc(nq(rs.title, rs)) + '</h2>' +
@@ -4425,8 +4433,8 @@ function renderLibrary() {
     '<button class="btn primary" data-st="' + rs.id + '">' + (rk ? "להמשיך" : "להתחיל לקרוא") + '</button></div>';
   if (p.atts.length === 0) h += '<p class="small">איך זה עובד: קוראים את הקטע בקצב אישי (אפשר גם להקשיב), עונים על השאלות, ועולים שלב על כל תשובה נכונה.</p>';
   if (stuLean()) r = { dir: "none" }; /* changing the level is the teacher's, from the plan */
-  if (r.dir === "up") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' הציון המשוקלל הוא ' + pct(r.sc) + '. אפשר לנסות דרגה ' + (p.level + 1) + '.</div>';
-  else if (r.dir === "down") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' הציון המשוקלל הוא ' + pct(r.sc) + '. אפשר לחזור לדרגה ' + (p.level - 1) + ' ולהרגיש בטוחים יותר.</div>';
+  if (r.dir === "up") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' ההצלחה בתוך הדרגה היא ' + pct(r.sc) + '. אפשר לנסות דרגה ' + (p.level + 1) + '.</div>';
+  else if (r.dir === "down") h += '<div class="tip">ב־8 התשובות האחרונות בדרגה ' + p.level + ' ההצלחה בתוך הדרגה היא ' + pct(r.sc) + '. אפשר לחזור לדרגה ' + (p.level - 1) + ' ולהרגיש בטוחים יותר.</div>';
   h += '</section>';
   if (stuLean()) h += '<section class="card lvlcard"><h2 class="lvlh">סיפורים בדרגה ' + stuLv(p, "r") + ' · ' + LEVELS[stuLv(p, "r") - 1].name + '</h2><div class="filters">' +
     '<div class="row"><span>נושא</span><button class="chip" data-ft="all" aria-pressed="' + (V.ft === "all") + '">הכול</button>' +
@@ -5629,10 +5637,10 @@ function renderStats() {
     '<p class="small">הנתונים מיועדים לתרגול ולמעקב אישי, ואינם אבחון. כשיש מעט תשובות בתקופה, הציון מצביע על כיוון ולא על מסקנה.</p></section>';
   var dOverall = deltaWords(sc, psc, A.length, PA ? PA.length : 0);
   h += '<div class="tiles">' +
-    '<div class="tile"><span class="lab">ציון הבנה משוקלל</span><b>' + (sc !== null ? pct(sc) : "—") + '</b><span class="sub">' + (dOverall ? '<span class="dl ' + dOverall.cls + '">' + dOverall.t + '</span>' : (rng.k === "a" ? "כל הנתונים" : "אין מספיק נתונים להשוואה")) + '</span></div>' +
+    '<div class="tile"><span class="lab">ציון הבנה כללי</span><b>' + (sc !== null ? pct(sc) : "—") + '</b><span class="sub">' + (dOverall ? '<span class="dl ' + dOverall.cls + '">' + dOverall.t + '</span>' : (rng.k === "a" ? "כל הנתונים" : "אין מספיק נתונים להשוואה")) + '</span></div>' +
     '<div class="tile"><span class="lab">קצב קריאה</span><b>' + (fl ? fl.wpm : "—") + '</b><span class="sub">' + (fl ? 'מילים בדקה' + (fl.src === "silent" ? ' (בקירוב)' : '') + (pfl ? " · קודם: " + pfl.wpm : "") + '<br>' + FLSRC[fl.src] : 'אין עדיין מדידה. מקליטים קריאה בקול או קוראים עם הדגשה') + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים</span><b>' + Object.keys(stories).length + '</b><span class="sub">נקראו בתקופה</span></div>' +
-    '<div class="tile"><span class="lab">נכון בניסיון ראשון</span><b>' + (A.length ? pct(firstOk / A.length) : "—") + '</b><span class="sub">' + firstOk + ' מתוך ' + A.length + ' שאלות</span></div>' + alTile + '</div>';
+    '<div class="tile"><span class="lab">נכון בניסיון ראשון</span><b>' + (A.length ? firstOk + '/' + A.length : "—") + '</b><span class="sub">שאלות</span></div>' + alTile + '</div>';
   h += '<section class="card"><h2>מישורי הבנה</h2><div class="two" style="align-items:center">' + '<div>' + radarSVG(planes, pplanes) + '<div class="legend"><span>התקופה הנוכחית</span>' + (pplanes ? '<span class="p">התקופה הקודמת</span>' : "") + '</div></div><div style="display:grid;gap:14px">';
   PLANE_ORDER.forEach(function (k) {
     var c = planes[k], pv = pplanes ? pplanes[k] : null;
@@ -5653,7 +5661,7 @@ function renderStats() {
     var s = b.length ? wscore(b) : null, lbl = new Date(base + ix * size).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" });
     h += '<div class="cb"><span class="v">' + (s !== null ? pct(s) : "") + '</span><div class="area">' + (s !== null ? '<div class="col" style="height:' + Math.max(2, Math.round(s * 100)) + '%"></div>' : '<div class="none"></div>') + '</div><span class="d">' + lbl + '</span></div>';
   });
-  h += '</div><p class="small">כל עמודה היא ציון הבנה משוקלל לתקופה קצרה. מקום ריק אומר שלא נענו שאלות באותה תקופה.</p></section>';
+  h += '</div><p class="small">כל עמודה היא ציון ההבנה הכללי לתקופה קצרה. ' + GSNOTE + ' מקום ריק אומר שלא נענו שאלות באותה תקופה.</p></section>';
   var rows = Object.keys(stories).map(function (sid) {
     var sa = A.filter(function (a) { return a.s === sid; }), sr = R.filter(function (r) { return r.s === sid; });
     var last = sr.length ? sr[sr.length - 1] : null;
@@ -8727,8 +8735,8 @@ function admOverview() {
   ids.forEach(function (id) {
     var p = PA[id];
     [p.reads, p.games, p.writes].forEach(function (a) { a.forEach(function (x) { if (x.t >= now - 30 * D) acts++; if (x.t >= dayKey(now) - 13 * D) { var k = dayKey(x.t); days[k] = (days[k] || 0) + 1; } }); });
-    p.atts.forEach(function (a) { if (a.t >= now - 30 * D) { fn++; if (a.n === 0) ft++; } });
-    p.games.forEach(function (g) { if (!GAMES[g.g]) return; var o = gp[g.g] = gp[g.g] || { n: 0, s: 0 }; o.n++; o.s += g.sc || 0; var dd = GAMES[g.g].dom, q = dom[dd] = dom[dd] || { n: 0, s: 0 }; q.n++; q.s += g.sc || 0; });
+    p.atts.forEach(function (a) { if (a.t >= now - 30 * D && STORY[a.s]) { fn++; ft += gsAtt(a, 1); } });
+    p.games.forEach(function (g) { if (!GAMES[g.g]) return; var o = gp[g.g] = gp[g.g] || { n: 0, s: 0 }; o.n++; o.s += gsRec(g, p); var dd = GAMES[g.g].dom, q = dom[dd] = dom[dd] || { n: 0, s: 0 }; q.n++; q.s += gsRec(g, p); });
   });
   var u30 = usageSum(30);
   var tiles = [
@@ -8738,14 +8746,14 @@ function admOverview() {
     ["ממתינים לקישור", regs.length - sent, regs.length - sent ? "כדאי לשלוח" : "הכול נשלח", "#ff8a1f"],
     ["לומדים פעילים", active, "מתוך " + ids.length + " לומדים, ב־30 יום", "#27a8ff"],
     ["פעילויות ב־30 יום", acts, "קריאות, משחקים ותרגילי כתיבה", "#ff4f8b"],
-    ["הבנה בניסיון ראשון", fn ? Math.round(ft / fn * 100) + "%" : "—", fn ? fn + " שאלות ב־30 יום" : "עוד אין תשובות", "#e0a100"]
+    ["הצלחה בהבנה", fn ? Math.round(ft / fn) + "%" : "—", fn ? fn + " שאלות ב־30 יום" : "עוד אין תשובות", "#e0a100"]
   ];
   var h = '<section class="adm-kpis">' + tiles.map(function (t) { return '<div class="kpi" style="--kc:' + t[3] + '"><span class="kpl">' + t[0] + '</span><b class="kpv">' + t[1] + '</b><span class="kps">' + t[2] + '</span></div>'; }).join("") + '</section>';
   var weeks = []; var w0 = dayKey(now - new Date(now).getDay() * D);
   for (var i = 7; i >= 0; i--) { var a = w0 - i * 7 * D, b = a + 7 * D, c = regs.filter(function (x) { return x.r.t >= a && x.r.t < b; }).length; weeks.push({ l: new Date(a).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" }), v: c, tip: "שבוע מ־" + fmtD(a) + ": " + c + " נרשמים" }); }
   var dl = []; for (i = 13; i >= 0; i--) { var k = dayKey(now) - i * D; dl.push({ l: new Date(k).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" }), v: days[k] || 0, tip: fmtD(k) + ": " + (days[k] || 0) + " פעילויות" }); }
-  var gl = Object.keys(gp).sort(function (x, y) { return gp[y].n - gp[x].n; }).slice(0, 8).map(function (k) { return { l: GAMES[k].n, v: gp[k].n, txt: gp[k].n + " פעמים · " + Math.round(gp[k].s / gp[k].n * 100) + "%" }; });
-  var dm = Object.keys(GDOM).filter(function (k) { return dom[k]; }).map(function (k) { var v = Math.round(dom[k].s / dom[k].n * 100); return { l: GDOM[k], v: v, txt: v + "% · " + dom[k].n + " משחקים" }; });
+  var gl = Object.keys(gp).sort(function (x, y) { return gp[y].n - gp[x].n; }).slice(0, 8).map(function (k) { return { l: GAMES[k].n, v: gp[k].n, txt: gp[k].n + " פעמים · " + Math.round(gp[k].s / gp[k].n) + "%" }; });
+  var dm = Object.keys(GDOM).filter(function (k) { return dom[k]; }).map(function (k) { var v = Math.round(dom[k].s / dom[k].n); return { l: GDOM[k], v: v, txt: v + "% · " + dom[k].n + " משחקים" }; });
   h += '<section class="adm-grid"><div class="card"><h2>נרשמים לפי שבוע</h2><p class="small">8 השבועות האחרונים. מצביעים על עמודה כדי לראות את המספר.</p>' + vbars(weeks, "נרשמים לפי שבוע") + '</div>' +
     '<div class="card"><h2>פעילות יומית</h2><p class="small">קריאות, משחקים ותרגילי כתיבה ב־14 הימים האחרונים.</p>' + vbars(dl, "פעילות יומית") + '</div>' +
     '<div class="card"><h2>המשחקים הפופולריים</h2><p class="small">כמה פעמים שיחקו, וממוצע ההצלחה.</p>' + hbars(gl) + '</div>' +
@@ -8914,7 +8922,7 @@ function admUsers() {
     [["all", "כל הלומדים (" + Object.keys(PA).length + ")"], ["read", "סולם לקריאה (" + secUsersA("read").length + ")"], ["write", "סולם לכתיבה (" + secUsersA("write").length + ")"]].map(function (f) { return '<button class="chip" data-adlf="' + f[0] + '" aria-pressed="' + (ADM.lf === f[0]) + '">' + f[1] + '</button>'; }).join("") + '</div></div>';
   if (!ids.length) h += '<p>' + (Object.keys(PA).length ? "אין לומדים שמתאימים לחיפוש." : "עוד אין לומדים בתוכנה.") + '</p>';
   else h += '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>פעולות</th></tr></thead><tbody>' + ids.map(function (id) {
-    var p = PA[id], ft = p.atts.length ? Math.round(p.atts.filter(function (a) { return a.n === 0; }).length / p.atts.length * 100) + "% הבנה" : "", ws = p.writes.filter(function (w) { return typeof w.acc === "number"; }), wa = ws.length ? Math.round(ws.reduce(function (s, w) { return s + w.acc; }, 0) / ws.length) + "% דיוק" : "", ga = p.games.length ? Math.round(p.games.reduce(function (s, g) { return s + (g.sc || 0); }, 0) / p.games.length * 100) + "% משחקים" : "";
+    var p = PA[id], st = tStats(p), ft = st.ft !== null ? st.ft + "% הבנה" : "", wa = st.wa !== null ? st.wa + "% כתיב" : "", ga = st.ga !== null ? st.ga + "% משחקים" : "";
     var conf = ADM.confirm === "u:" + id;
     return '<tr><td>' + esc(p.name) + (PAT[id] ? '<br><small class="small">המורה: ' + esc(PAT[id]) + '</small>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([ft, wa, ga].filter(Boolean).join(" · ") || "—") + '</td><td class="adacts">' +
       (conf ? '<span>למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו?</span> <button class="btn sm" data-aduy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-adno="1">ביטול</button>' :
@@ -9068,11 +9076,9 @@ function admReports() {
 function admRange() { return ADM.per ? Date.now() - ADM.per * 86400000 : 0; }
 function admLearnerRows() {
   return Object.keys(PA).map(function (id) {
-    var p = PA[id], ws = p.writes.filter(function (w) { return typeof w.acc === "number"; });
+    var p = PA[id], st = tStats(p);
     return { name: p.name, sec: secLabel(p), level: p.level, last: lastAct(p), reads: p.reads.length, games: p.games.length, writes: p.writes.length,
-      comp: p.atts.length ? Math.round(p.atts.filter(function (a) { return a.n === 0; }).length / p.atts.length * 100) : null,
-      acc: ws.length ? Math.round(ws.reduce(function (s, w) { return s + w.acc; }, 0) / ws.length) : null,
-      gsc: p.games.length ? Math.round(p.games.reduce(function (s, g) { return s + (g.sc || 0); }, 0) / p.games.length * 100) : null };
+      comp: st.ft, acc: st.wa, gsc: st.ga };
   }).sort(function (a, b) { return b.last - a.last; });
 }
 function admSummaryText() {
@@ -9088,20 +9094,20 @@ function admMakeReport(kind) {
   var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }, csv = function (head, rows) { return "﻿" + head.map(q).join(",") + "\n" + rows.map(function (r) { return r.map(q).join(","); }).join("\n"); };
   var date = new Date().toISOString().slice(0, 10), L = admLearnerRows(), regs = admAllRegs(), u = usageSum(ADM.per);
   if (kind === "regs") return saveFile("נרשמים-סולמאות-" + date + ".csv", csv(["שם", "אימייל", "טלפון", "תאריך הרשמה", "קישור נשלח"], regs.map(function (x) { return [x.r.n, x.r.e, x.r.p, fmtD(x.r.t), x.r.sent ? fmtD(x.r.sent) : "לא"]; })));
-  if (kind === "users") return saveFile("לומדים-סולמאות-" + date + ".csv", csv(["שם", "סולם", "דרגה", "פעילות אחרונה", "קריאות", "משחקים", "תרגילי כתיבה", "הבנה בניסיון ראשון %", "דיוק כתיבה %", "הצלחה במשחקים %"], L.map(function (r) { return [r.name, r.sec, r.level, fmtD(r.last), r.reads, r.games, r.writes, r.comp, r.acc, r.gsc]; })));
+  if (kind === "users") return saveFile("לומדים-סולמאות-" + date + ".csv", csv(["שם", "סולם", "דרגה", "פעילות אחרונה", "קריאות", "משחקים", "תרגילי כתיבה", "הצלחה בהבנה % (סולם כללי)", "הצלחה בכתיב % (סולם כללי)", "הצלחה במשחקים % (סולם כללי)"], L.map(function (r) { return [r.name, r.sec, r.level, fmtD(r.last), r.reads, r.games, r.writes, r.comp, r.acc, r.gsc]; })));
   if (kind === "use") {
     var ks = Object.keys(u.perDay).sort(), fk = Object.keys(u.feat).sort(function (a, b) { return u.feat[b] - u.feat[a]; });
     return saveFile("כניסות-ושימוש-סולמאות-" + date + ".csv", csv(["סוג", "פריט", "מספר"], ks.map(function (k) { return ["כניסות ביום", k, u.perDay[k]]; }).concat(fk.map(function (f) { return ["שימוש", featName(f), u.feat[f]]; }))));
   }
-  var gp = {}; Object.keys(PA).forEach(function (id) { PA[id].games.forEach(function (g) { if (!GAMES[g.g]) return; var o = gp[g.g] = gp[g.g] || { n: 0, s: 0 }; o.n++; o.s += g.sc || 0; }); });
+  var gp = {}; Object.keys(PA).forEach(function (id) { PA[id].games.forEach(function (g) { if (!GAMES[g.g]) return; var o = gp[g.g] = gp[g.g] || { n: 0, s: 0 }; o.n++; o.s += gsRec(g, PA[id]); }); });
   var css = "body{font-family:Arial,sans-serif;direction:rtl;max-width:900px;margin:24px auto;padding:0 16px;color:#222}h1{color:#4b2fd6;margin:0}h2{color:#4b2fd6;border-bottom:2px solid #e7e2f3;padding-bottom:4px;margin-top:28px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:right}th{background:#f3efff}.k{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.k div{border:1px solid #e7e2f3;border-radius:10px;padding:10px}.k b{display:block;font-size:26px;color:#4b2fd6}.bar{background:#7a4dff;height:10px;border-radius:5px;display:inline-block;vertical-align:middle;margin-inline-start:6px}.meta{color:#666}";
   var mx = Math.max.apply(null, Object.keys(u.feat).map(function (f) { return u.feat[f]; }).concat([1]));
   var h = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דוח ניהול סולמאות</title><style>' + css + '</style></head><body><h1>סולמאות · דוח ניהול</h1><p class="meta">תקופה: ' + APER[ADM.per] + ' · הופק ב־' + new Date().toLocaleDateString("he-IL") + '</p>' +
     '<h2>סיכום</h2><div class="k"><div>כניסות לתוכנה<b>' + u.visits + '</b></div><div>משתמשים שנכנסו<b>' + u.users + '</b></div><div>נרשמים<b>' + regs.length + '</b></div><div>קישורים שנשלחו<b>' + regs.filter(function (x) { return x.r.sent; }).length + '</b></div><div>לומדים<b>' + L.length + '</b></div><div>לומדים פעילים בתקופה<b>' + L.filter(function (r) { return r.last >= admRange(); }).length + '</b></div></div>' +
     '<h2>שימוש בחלקי התוכנה</h2><table><tr><th>חלק בתוכנה</th><th>מספר פעמים</th></tr>' + Object.keys(u.feat).filter(function (f) { return f !== "home"; }).sort(function (a, b) { return u.feat[b] - u.feat[a]; }).map(function (f) { return '<tr><td>' + esc(featName(f)) + '</td><td>' + u.feat[f] + '<span class="bar" style="width:' + Math.round(u.feat[f] / mx * 160) + 'px"></span></td></tr>'; }).join("") + '</table>' +
     '<h2>כניסות לפי יום</h2><table><tr><th>תאריך</th><th>כניסות</th></tr>' + Object.keys(u.perDay).sort().reverse().map(function (k) { return '<tr><td>' + k.split("-").reverse().join(".") + '</td><td>' + u.perDay[k] + '</td></tr>'; }).join("") + '</table>' +
-    '<h2>משחקים</h2><table><tr><th>משחק</th><th>פעמים</th><th>הצלחה ממוצעת</th></tr>' + Object.keys(gp).sort(function (a, b) { return gp[b].n - gp[a].n; }).map(function (k) { return '<tr><td>' + esc(GAMES[k].n) + '</td><td>' + gp[k].n + '</td><td>' + Math.round(gp[k].s / gp[k].n * 100) + '%</td></tr>'; }).join("") + '</table>' +
-    '<h2>לומדים</h2><table><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הבנה</th><th>דיוק כתיבה</th></tr>' + L.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + r.sec + '</td><td>' + r.level + '</td><td>' + fmtD(r.last) + '</td><td>' + r.reads + '</td><td>' + r.games + '</td><td>' + r.writes + '</td><td>' + (r.comp === null ? "—" : r.comp + "%") + '</td><td>' + (r.acc === null ? "—" : r.acc + "%") + '</td></tr>'; }).join("") + '</table>' +
+    '<h2>משחקים</h2><p>' + GSNOTE + '</p><table><tr><th>משחק</th><th>פעמים</th><th>הצלחה ממוצעת</th></tr>' + Object.keys(gp).sort(function (a, b) { return gp[b].n - gp[a].n; }).map(function (k) { return '<tr><td>' + esc(GAMES[k].n) + '</td><td>' + gp[k].n + '</td><td>' + Math.round(gp[k].s / gp[k].n) + '%</td></tr>'; }).join("") + '</table>' +
+    '<h2>לומדים</h2><table><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה בהבנה</th><th>הצלחה בכתיב</th></tr>' + L.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + r.sec + '</td><td>' + r.level + '</td><td>' + fmtD(r.last) + '</td><td>' + r.reads + '</td><td>' + r.games + '</td><td>' + r.writes + '</td><td>' + (r.comp === null ? "—" : r.comp + "%") + '</td><td>' + (r.acc === null ? "—" : r.acc + "%") + '</td></tr>'; }).join("") + '</table>' +
     '<h2>נרשמים</h2><table><tr><th>שם</th><th>אימייל</th><th>טלפון</th><th>תאריך</th><th>קישור</th></tr>' + regs.map(function (x) { return '<tr><td>' + esc(x.r.n || "") + '</td><td dir="ltr">' + esc(x.r.e || "") + '</td><td dir="ltr">' + esc(x.r.p || "") + '</td><td>' + fmtD(x.r.t) + '</td><td>' + (x.r.sent ? "נשלח" : "ממתין") + '</td></tr>'; }).join("") + '</table>' +
     '<p style="margin-top:28px;font-size:.85rem;color:#666;text-align:center">' + CREDIT + '</p></body></html>';
   saveFile("דוח-ניהול-סולמאות-" + date + ".html", h);
@@ -14171,11 +14177,11 @@ function lmGames(t) { return t.g.filter(function (g) { return GAMES[g] && !GAMES
 /* what the learner already did on a topic, and its status */
 function lmEval(p, t) {
   var rs = [];
-  (p.games || []).forEach(function (r) { if (t.g.indexOf(r.g) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t }); });
-  (p.ws || []).forEach(function (r) { if (t.ws.indexOf(r.c) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t, w: 1 }); });
+  (p.games || []).forEach(function (r) { if (t.g.indexOf(r.g) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t, l: r.lv }); });
+  (p.ws || []).forEach(function (r) { if (t.ws.indexOf(r.c) >= 0 && typeof r.sc === "number") rs.push({ s: r.sc, t: r.t, w: 1, l: r.lv }); });
   var lpr = p.lmp && p.lmp[t.id]; if (lpr && lpr.h) lpr.h.forEach(function (r) { if (r.lv >= 2) rs.push({ s: r.sc, t: r.t, lp: 1 }); });
-  if (t.wr) (p.writes || []).forEach(function (r) { if (r.acc === null || r.acc === undefined) return; rs.push({ s: t.wr === "cf" ? (r.cf && r.cf.length ? 55 : 100) : r.acc, t: r.t }); });
-  if (t.rd) (p.reads || []).forEach(function (r) { rs.push({ s: 80, t: r.t, rd: 1 }); });
+  if (t.wr) (p.writes || []).forEach(function (r) { if (r.acc === null || r.acc === undefined) return; rs.push({ s: t.wr === "cf" ? (r.cf && r.cf.length ? 55 : 100) : r.acc, t: r.t, l: (STORY[r.sid] || {}).lvl }); });
+  if (t.rd) (p.reads || []).forEach(function (r) { rs.push({ s: 80, t: r.t, rd: 1, l: (STORY[r.s] || {}).lvl }); });
   rs.sort(function (a, b) { return a.t - b.t; });
   var last = rs.slice(-3), av = last.length ? Math.round(last.reduce(function (a, b) { return a + b.s; }, 0) / last.length) : null;
   var lf = null;
@@ -14183,7 +14189,7 @@ function lmEval(p, t) {
   var m = ((p.set && p.set.lmap) || {})[t.id], auto = rs.length >= 2 && av >= 80 || rs.some(function (r) { return r.w && r.s >= 90; }) || !!(lf && lf.r >= 0.9) || (typeof plKnown === "function" && plKnown(p, t)) || !!(lpr && lpr.done && !(lpr.h && lpr.h.length && lpr.h[lpr.h.length - 1].sc < 60));
   if (lf && !rs.length) rs.push({ s: Math.round(lf.r * 100), t: Date.now() });
   var st = m === 1 ? "done" : (m === 0 ? (rs.length ? "prog" : "none") : (auto ? "done" : (rs.length ? "prog" : "none")));
-  return { n: rs.length, av: av, st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0, lf: lf };
+  return { n: rs.length, av: av, gs: av === null ? null : gsAvg(last.map(function (x) { return gsPc(x.l || tDlv(t.id), x.s); })), st: st, manual: m === 0 || m === 1, auto: auto, lastT: rs.length ? rs[rs.length - 1].t : 0, lf: lf };
 }
 /* topics are grouped by the learner's levels 1–5 (not by school grade); the next step starts at the learner's own level */
 var LMGRLV = { "גן": 1, "גן חובה": 1, "גן–א": 1, "א": 1, "א–ב": 2, "א–ג": 2, "ב": 2, "ב–ג": 3, "ב–ד": 3, "ג": 3, "ג–ד": 4, "ג–ה": 4, "ה–ו ומעלה": 5 };
@@ -14225,7 +14231,7 @@ function renderLmap() {
     if (dm !== lastL) { lastL = dm; h += '<tr class="lmstage"><th colspan="' + (can ? 7 : 6) + '">' + PDOM[dm].n + (can ? ' <span class="lmmetag">' + (rw === 6 ? "שולט" : "דרגה " + rw) + '</span>' : '') + '</th></tr>'; }
     var stl = { done: "נלמד", prog: "בתהליך", none: "עוד לא" }[e.st], isNx = nx && nx.id === t.id;
     h += '<tr class="lm-' + e.st + (isNx ? ' lmcur' : '') + '"><td>' + (i + 1) + '</td><td><b>' + esc(t.n) + '</b><br><span class="small">' + esc(t.d) + '</span></td><td><span class="small">' + esc(L.st[t.s]) + '</span></td>' +
-      '<td>' + (e.lf ? 'דף מעקב: ' + e.lf.m + '/' + e.lf.all + ' שולטים<br>' : '') + (e.n && !(e.lf && e.n === 1) ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.av + '%' : '') : (e.lf ? '' : '<span class="small">עוד לא תרגל</span>')) + '</td>' +
+      '<td>' + (e.lf ? 'דף מעקב: ' + e.lf.m + '/' + e.lf.all + ' שולטים<br>' : '') + (e.n && !(e.lf && e.n === 1) ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.gs + '%' : '') : (e.lf ? '' : '<span class="small">עוד לא תרגל</span>')) + '</td>' +
       '<td><span class="lmst lmst-' + e.st + '">' + (e.st === "done" ? "✓ " : "") + stl + '</span>' + (e.manual ? '<br><span class="small">סומן ידנית</span>' : (e.auto ? '<br><span class="small">לפי התוצאות</span>' : '')) + '</td>' +
       (can ? '<td><label class="lmchk"><input type="checkbox" data-lmm="' + t.id + '"' + (e.st === "done" ? " checked" : "") + ' aria-label="' + esc(t.n) + ' נלמד"></label>' + (e.manual ? '<button class="linkbtn small" data-lmr="' + t.id + '">אוטומטי</button>' : '') + '</td>' : '') +
       '<td class="lmacts">' + lmActs(t, p, false) + '</td></tr>';
@@ -15009,7 +15015,7 @@ function cdCompAt(p, from, to, first) {
   at.forEach(function (a) { if (order.indexOf(a.s) < 0) order.push(a.s); });
   var pick = first ? order.slice(0, 5) : order.slice(-5); if (!pick.length) return null;
   var A = at.filter(function (a) { return pick.indexOf(a.s) >= 0; }); if (A.length < 3) return null;
-  return { v: Math.round(A.filter(function (a) { return a.n === 0; }).length / A.length * 100), src: (first ? "5 הסיפורים הראשונים" : "ניסיון ראשון ב־" + pick.length + " הסיפורים האחרונים"), t: Math.max.apply(null, A.map(function (a) { return a.t; })) };
+  return { v: gsAvg(A.map(function (a) { return gsAtt(a, 1); })), raw: Math.round(A.filter(function (a) { return a.n === 0; }).length / A.length * 100), src: (first ? "5 הסיפורים הראשונים" : "סולם כללי, " + pick.length + " הסיפורים האחרונים"), t: Math.max.apply(null, A.map(function (a) { return a.t; })) };
 }
 function cdSpellAt(p, from, to, first) {
   var w = (p.writes || []).filter(function (x) { return x.t >= from && x.t < to && typeof x.acc === "number" && x.man !== "wait"; });
@@ -15047,7 +15053,7 @@ function cdFocus(p, M) {
   var c = [];
   if (M.spell.cur && M.spell.cur.v < 85) c.push({ k: "spell", v: M.spell.cur.v, t: "דיוק בכתיב (" + M.spell.cur.v + "%)" });
   if (M.hand && M.hand.cur && M.hand.cur.v < 60) c.push({ k: "hand", v: M.hand.cur.v, t: "כללי כתיבה ביד (" + M.hand.cur.v + "%)" });
-  if (M.comp.cur && M.comp.cur.v < 70) { var weak = tsPlanes(p).filter(function (r) { return r.cnt >= 3 && r.pc !== null; }).sort(function (a, b) { return a.pc - b.pc; })[0]; c.push({ k: "comp", v: M.comp.cur.v, t: "הבנת הנקרא" + (weak ? ", בעיקר " + weak.n : "") + " (" + M.comp.cur.v + "%)" }); }
+  if (M.comp.cur && M.comp.cur.raw < 70) { var weak = tsPlanes(p).filter(function (r) { return r.cnt >= 3 && r.pc !== null; }).sort(function (a, b) { return a.raw - b.raw; })[0]; c.push({ k: "comp", v: M.comp.cur.raw, t: "הבנת הנקרא" + (weak ? ", בעיקר " + weak.n : "") + " (" + M.comp.cur.v + "%)" }); }
   if (M.acc.cur && M.acc.cur.v < 90) c.push({ k: "acc", v: M.acc.cur.v, t: "דיוק בקריאה (" + M.acc.cur.v + "%)" });
   if (M.pace.base && M.pace.d !== null && M.pace.d < -3) c.push({ k: "pace", v: 0, t: "קצב הקריאה ירד מאז תחילת השנה" });
   c.sort(function (a, b) { return a.v - b.v; });
@@ -15070,7 +15076,7 @@ function cdTopics(p) {
   var inTask = function (id) { return (p.tasks || []).some(function (x) { return !x.done && x.lm === id; }); };
   return '<div class="tscroll"><table class="rgtable cdtab"><thead><tr><th>נושא</th><th>סולם</th><th>מצב</th><th>הצלחה</th><th>פעילויות</th></tr></thead><tbody>' + rows.map(function (r) {
     var st = r.next && r.e.st === "none" ? '<span class="cdnext">הנושא הבא</span>' : ({ done: '<span class="cdok">✓ נלמד</span>', prog: '<span class="cdprog">בתהליך</span>', none: "עוד לא" })[r.e.st];
-    return '<tr' + (r.e.st === "prog" ? ' class="cdrowp"' : '') + '><td>' + esc(r.t.n) + (inTask(r.t.id) ? ' <span class="small">· במשימות</span>' : '') + '</td><td>' + (r.k === "w" ? "כתיבה" : "קריאה") + '</td><td>' + st + '</td><td>' + (r.e.av === null ? "—" : r.e.av + "%") + '</td><td>' + r.e.n + '</td></tr>';
+    return '<tr' + (r.e.st === "prog" ? ' class="cdrowp"' : '') + '><td>' + esc(r.t.n) + (inTask(r.t.id) ? ' <span class="small">· במשימות</span>' : '') + '</td><td>' + (r.k === "w" ? "כתיבה" : "קריאה") + '</td><td>' + st + '</td><td>' + (r.e.av === null ? "—" : r.e.gs + "%") + '</td><td>' + r.e.n + '</td></tr>';
   }).join("") + '</tbody></table></div>';
 }
 function cdMonths(p, n) {
@@ -15143,7 +15149,7 @@ function renderCardRep() {
   var h;
   if (!staff) {
     var good = [], ups = []; if (M.pace.cur) good.push(first + " קורא היום " + M.pace.cur.v + " מילים בדקה" + (M.pace.d > 2 ? ", " + M.pace.d + " יותר מתחילת השנה" : "") + ".");
-    if (M.comp.cur) good.push(M.comp.cur.v >= 70 ? "הוא מבין היטב את מה שהוא קורא." : "אנחנו עובדים יחד על הבנת הנקרא.");
+    if (M.comp.cur) good.push(M.comp.cur.raw >= 70 ? "הוא מבין היטב את מה שהוא קורא." : "אנחנו עובדים יחד על הבנת הנקרא.");
     if (M.spell.cur) good.push(M.spell.cur.v >= 85 ? "גם בכתיבה הוא מדייק." : "בכתיבה אנחנו מתרגלים כתיב נכון.");
     h = '<h1>' + esc(first) + ': מה למדנו החודש</h1><p class="cdrp">' + esc(good.join(" ") || "עוד מעט יהיו כאן נתונים ראשונים.") + '</p>' +
       '<p class="cdrp"><b>במה אפשר לעזור בבית:</b> לקרוא יחד 10 דקות ביום' + (M.spell.cur && M.spell.cur.v < 85 ? ", ולשים לב יחד לכתיב של מילים קשות" : "") + '. מילה טובה על המאמץ עוזרת מאוד.</p>' +
@@ -15756,14 +15762,14 @@ function tsWeeks(p, n) {
     var at = (p.atts || []).filter(function (x) { return x.t >= a && x.t < b; });
     var pr = (p.games || []).concat(p.ws || []).filter(function (x) { return x.t >= a && x.t < b && typeof x.sc === "number"; });
     var d = new Date(b - 864e5);
-    out.push({ lab: d.getDate() + "." + (d.getMonth() + 1), c: at.length ? Math.round(at.filter(function (x) { return x.n === 0; }).length / at.length * 100) : null, cn: at.length, g: pr.length ? Math.round(pr.reduce(function (s, x) { return s + x.sc; }, 0) / pr.length) : null, gn: pr.length });
+    out.push({ lab: d.getDate() + "." + (d.getMonth() + 1), c: gsAvg(at.map(function (x) { return gsAtt(x, 1); })), cn: at.length, g: gsAvg(pr.map(function (x) { return gsRec(x, p); })), gn: pr.length });
   }
   return out;
 }
 function tsPlanes(p) {
   return Object.keys(PLANES).map(function (k) {
     var a = (p.atts || []).filter(function (x) { return x.p === k; }), ok = a.filter(function (x) { return x.n === 0; }).length;
-    return { k: k, n: PLANES[k], cnt: a.length, pc: a.length ? Math.round(ok / a.length * 100) : null, m: a.length ? Math.round(a.reduce(function (s, x) { return s + (x.m || 0); }, 0) / a.length / 1000) : null };
+    return { k: k, n: PLANES[k], cnt: a.length, pc: gsAvg(a.map(function (x) { return gsAtt(x, 1); })), raw: a.length ? Math.round(ok / a.length * 100) : null, m: a.length ? Math.round(a.reduce(function (s, x) { return s + (x.m || 0); }, 0) / a.length / 1000) : null };
   });
 }
 function tsLine(W8) {
@@ -15772,7 +15778,7 @@ function tsLine(W8) {
   var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" class="tschart" role="img" aria-label="אחוז הצלחה לפי שבוע">';
   [0, 25, 50, 75, 100].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="tsgrid"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" class="tsax" text-anchor="end">' + v + '%</text>'; });
   W8.forEach(function (d, i) { s += '<text x="' + x(i) + '" y="' + (h - 8) + '" class="tsax" text-anchor="middle">' + d.lab + '</text>'; });
-  [["c", "#3730a3", "הבנת הנקרא (בניסיון ראשון)"], ["g", "#12b0a1", "משחקים ודפי עבודה"]].forEach(function (sr) {
+  [["c", "#3730a3", "הבנת הנקרא"], ["g", "#12b0a1", "משחקים ודפי עבודה"]].forEach(function (sr) {
     var pts = W8.map(function (d, i) { return d[sr[0]] === null ? null : [x(i), y(d[sr[0]]), d[sr[0]], d[sr[0] + "n"], d.lab]; });
     var seg = "", path = "";
     pts.forEach(function (p) { if (!p) { if (seg) path += seg; seg = ""; return; } seg += (seg ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); });
@@ -15784,19 +15790,19 @@ function tsLine(W8) {
 }
 function tsBars(PL) {
   return '<div class="tsbars">' + PL.map(function (r) {
-    var cls = r.pc === null ? "none" : r.pc >= 75 ? "hi" : r.pc >= 50 ? "mid" : "lo", tag = r.pc === null ? "אין נתונים" : r.pc >= 75 ? "חוזק" : r.pc >= 50 ? "בדרך" : "לחיזוק";
+    var cls = r.pc === null ? "none" : r.raw >= 75 ? "hi" : r.raw >= 50 ? "mid" : "lo", tag = r.pc === null ? "אין נתונים" : r.raw >= 75 ? "חוזק" : r.raw >= 50 ? "בדרך" : "לחיזוק";
     return '<div class="tsbar tsb-' + cls + '"><span class="tsbn">' + r.n + '</span><span class="tsbt"><i style="width:' + (r.pc || 0) + '%"></i></span><span class="tsbv">' + (r.pc === null ? "—" : r.pc + "%") + '</span><span class="tsbtag">' + tag + '</span><span class="small tsbc">' + r.cnt + ' שאלות' + (r.m ? ' · ' + r.m + ' שנ׳ לשאלה' : '') + '</span></div>';
   }).join("") + '</div>';
 }
 function tsSnapHTML(p) {
   var W8 = tsWeeks(p, 8), PL = tsPlanes(p), has = PL.filter(function (r) { return r.pc !== null && r.cnt >= 2; });
-  var sorted = has.slice().sort(function (a, b) { return b.pc - a.pc; }), strong = sorted.slice(0, 2).filter(function (r) { return r.pc >= 60; }), weak = sorted.slice().reverse().slice(0, 2).filter(function (r) { return r.pc < 75 && strong.indexOf(r) < 0; });
-  var at = p.atts || [], first = at.length ? Math.round(at.filter(function (x) { return x.n === 0; }).length / at.length * 100) : null;
-  var pr = (p.games || []).concat(p.ws || []).filter(function (x) { return typeof x.sc === "number"; }), prAv = pr.length ? Math.round(pr.reduce(function (s, x) { return s + x.sc; }, 0) / pr.length) : null;
+  var sorted = has.slice().sort(function (a, b) { return b.raw - a.raw; }), strong = sorted.slice(0, 2).filter(function (r) { return r.raw >= 60; }), weak = sorted.slice().reverse().slice(0, 2).filter(function (r) { return r.raw < 75 && strong.indexOf(r) < 0; });
+  var at = p.atts || [], SS = tStats(p), first = SS.ft;
+  var pr = (p.games || []).concat(p.ws || []).filter(function (x) { return typeof x.sc === "number"; }), prAv = gsAvg(pr.sort(function (a, b) { return a.t - b.t; }).slice(-30).map(function (x) { return gsRec(x, p); }));
   var tm = at.filter(function (x) { return x.m; }), tAv = tm.length ? Math.round(tm.reduce(function (s, x) { return s + x.m; }, 0) / tm.length / 1000) : null;
   var act = function (r) { var g = (TSPLG[r.k] || []).filter(function (x) { return GAMES[x]; })[0]; return g ? '<button class="btn sm" data-tsg="' + g + '">תרגול: ' + esc(GAMES[g].n) + '</button>' : ''; };
-  return '<section class="card tsnap" id="tsnap"><div class="tshead"><div><h2>תמונת מצב: ' + esc(p.name) + '</h2><p class="small">מבוסס על כל התשובות, המשחקים ודפי העבודה. מתעדכן לבד.</p></div><button class="btn" id="tspdf">ייצוא ל־PDF</button></div>' +
-    '<div class="tskpi"><div><b>' + (first === null ? "—" : first + "%") + '</b><span>הבנה בניסיון ראשון</span></div><div><b>' + (prAv === null ? "—" : prAv + "%") + '</b><span>ממוצע במשחקים ובדפים</span></div><div><b>' + at.length + '</b><span>שאלות הבנה שנענו</span></div><div><b>' + (tAv === null ? "—" : tAv + " שנ׳") + '</b><span>זמן ממוצע לשאלה</span></div>' + (function () { var a = sdAttend(p, 30); return a ? '<div><b>' + (a.pc === null ? "—" : a.pc + "%") + '</b><span>נוכחות ב־30 יום (' + a.ok + '/' + a.tot + ')</span><span class="small">ימים ' + sdTxt(p) + '</span></div>' : ''; })() + '</div>' +
+  return '<section class="card tsnap" id="tsnap"><div class="tshead"><div><h2>תמונת מצב: ' + esc(p.name) + '</h2><p class="small">מבוסס על התשובות, המשחקים ודפי העבודה. מתעדכן לבד. ' + GSNOTE + '</p></div><button class="btn" id="tspdf">ייצוא ל־PDF</button></div>' +
+    '<div class="tskpi"><div><b>' + (first === null ? "—" : first + "%") + '</b><span>הצלחה בהבנה</span></div><div><b>' + (prAv === null ? "—" : prAv + "%") + '</b><span>ממוצע במשחקים ובדפים</span></div><div><b>' + at.length + '</b><span>שאלות הבנה שנענו</span></div><div><b>' + (tAv === null ? "—" : tAv + " שנ׳") + '</b><span>זמן ממוצע לשאלה</span></div>' + (function () { var a = sdAttend(p, 30); return a ? '<div><b>' + (a.pc === null ? "—" : a.pc + "%") + '</b><span>נוכחות ב־30 יום (' + a.ok + '/' + a.tot + ')</span><span class="small">ימים ' + sdTxt(p) + '</span></div>' : ''; })() + '</div>' +
     '<div class="tsgrid2"><div class="tsbox"><h3>אחוז הצלחה לאורך זמן</h3><div class="tsleg"><span><i style="background:#3730a3"></i>הבנת הנקרא</span><span><i style="background:#12b0a1"></i>משחקים ודפי עבודה</span></div>' + tsLine(W8) + '</div>' +
     '<div class="tsbox"><h3>פרופיל מיומנויות הבנה</h3>' + tsBars(PL) + '</div></div>' +
     '<div class="tsgrid2"><div class="tsbox tsgood"><h3>תחומי חוזק</h3>' + (strong.length ? '<ul>' + strong.map(function (r) { return '<li><b>' + r.n + '</b> · ' + r.pc + '%</li>'; }).join("") + '</ul>' : '<p class="small">עוד אין מספיק נתונים.</p>') + '</div>' +
@@ -15942,7 +15948,7 @@ function wsGrade(it, a) {
 function wsRungs(lv) { var h = '<span class="wsrung" role="img" aria-label="רמה ' + lv + ' מתוך 5">'; for (var i = 1; i <= 5; i++) h += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return h + '</span>'; }
 function renderWSBank() {
   var p = cur(), sec = SEC === "write" ? "write" : "read", rec = wsRecommend(p, sec), rl = wsLevel(p, rec.c), C = WSC[rec.c], done = (p.ws || []).filter(function (x) { return WSC[x.c] && WSC[x.c].sec === sec; });
-  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>לכל דף מטרה אחת, הסבר קצר איך עושים, ותרגילים שנבנים זה על זה. ' + (stuLean() ? 'הדפים בדרגה שנקבעה לך' : 'הרמה נקבעת לפי המבדק והתוצאות') + ', ודף לא חוזר עד שמסיימים את כל הדפים ברמה.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע ' + Math.round(avg(done.map(function (x) { return x.sc; }))) + '%.' : 'עוד לא הושלמו דפים. ' + (stuLean() ? '' : 'בתחום שעוד לא תרגלת מתחילים לפי דרגת הקריאה (' + p.level + ').')) + '</p></div>' +
+  var h = '<section class="wshero"><div><span class="eyebrow">מאגר דפי העבודה</span><h1>דפי עבודה מותאמים</h1><p>לכל דף מטרה אחת, הסבר קצר איך עושים, ותרגילים שנבנים זה על זה. ' + (stuLean() ? 'הדפים בדרגה שנקבעה לך' : 'הרמה נקבעת לפי המבדק והתוצאות') + ', ודף לא חוזר עד שמסיימים את כל הדפים ברמה.</p><p class="small">' + (done.length ? 'עד עכשיו הושלמו ' + done.length + ' דפים, בממוצע כללי ' + gsAvg(done.map(function (x) { return gsRec(x, p); })) + '%.' : 'עוד לא הושלמו דפים. ' + (stuLean() ? '' : 'בתחום שעוד לא תרגלת מתחילים לפי דרגת הקריאה (' + p.level + ').')) + '</p></div>' +
     '<div class="wsrec" style="--wc:' + C.col + '"><span class="wsrec-t">הדף הבא שלך</span><b><span aria-hidden="true">' + C.ic + '</span> ' + C.n + '</b><span>רמה ' + rl.lv + ': ' + WSLV[rl.lv - 1] + ' ' + wsRungs(rl.lv) + '</span><span class="small">' + esc(rec.why) + '</span><button class="btn primary lg" id="wsrec">' + IC.play + 'פותחים את הדף</button></div></section>';
   h += '<section class="wsgrid">' + (stuLean() ? stuCats(p, sec) : wsOrd(sec)).map(function (k) {
     var c = WSC[k], l = wsLevel(p, k), my = (p.ws || []).filter(function (x) { return x.c === k; }), last = my[my.length - 1];
@@ -16093,8 +16099,8 @@ function wsPrintHTML(key) {
 }
 function wsStatsHTML(p, rng, sec) {
   var L = (p.ws || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to && WSC[x.c] && WSC[x.c].sec === sec; });
-  var tiles = WSORD[sec].map(function (k) { var l = L.filter(function (x) { return x.c === k; }); return '<div class="tile"><span class="lab">' + WSC[k].n + '</span><b>' + (l.length ? Math.round(avg(l.map(function (x) { return x.sc; }))) + "%" : "—") + '</b><span class="sub">' + (l.length ? l.length + " דפים · עכשיו ברמה " + wsLevel(p, k).lv : "רמה מומלצת: " + wsLevel(p, k).lv) + '</span></div>'; }).join("");
-  return '<section class="card"><h2>דפי עבודה</h2><p class="small">הרמה בכל תחום נקבעת אוטומטית לפי הנתונים, ומתעדכנת אחרי כל דף.</p><div class="tiles">' + tiles + '</div>' + (L.length ? '<div class="tbl"><table><thead><tr><th>תאריך</th><th>תחום</th><th>רמה</th><th>ציון</th><th>זמן</th><th>קריאה בהקלטה</th></tr></thead><tbody>' + L.slice().reverse().slice(0, 12).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + WSC[x.c].n + '</td><td>' + x.lv + '</td><td>' + x.sc + '%</td><td>' + fmt(x.ms) + '</td><td>' + (x.rd ? 'דיוק ' + x.rd.acc + '% · ' + x.rd.er + ' טעויות · ' + x.rd.wpm + ' מילים בדקה' + (x.rd.w && x.rd.w.length ? '<br><span class="small">טעויות: ' + x.rd.w.map(esc).join(', ') + '</span>' : '') : '—') + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<p class="small">לא הושלמו דפי עבודה בתקופה הזאת.</p>') + '<div class="nav-row"><button class="btn" data-wsgo="1">' + IC.book + 'למאגר דפי העבודה</button></div></section>';
+  var tiles = WSORD[sec].map(function (k) { var l = L.filter(function (x) { return x.c === k; }); return '<div class="tile"><span class="lab">' + WSC[k].n + '</span><b>' + (l.length ? gsAvg(l.map(function (x) { return gsRec(x, p); })) + "%" : "—") + '</b><span class="sub">' + (l.length ? l.length + " דפים · עכשיו ברמה " + wsLevel(p, k).lv : "רמה מומלצת: " + wsLevel(p, k).lv) + '</span></div>'; }).join("");
+  return '<section class="card"><h2>דפי עבודה</h2><p class="small">הרמה נקבעת לפי הדרגה של התלמיד בכל נושא. ' + GSNOTE + '</p><div class="tiles">' + tiles + '</div>' + (L.length ? '<div class="tbl"><table><thead><tr><th>תאריך</th><th>תחום</th><th>רמה</th><th>ציון</th><th>זמן</th><th>קריאה בהקלטה</th></tr></thead><tbody>' + L.slice().reverse().slice(0, 12).map(function (x) { return '<tr><td>' + new Date(x.t).toLocaleDateString("he-IL") + '</td><td>' + WSC[x.c].n + '</td><td>' + x.lv + '</td><td>' + x.sc + '%</td><td>' + fmt(x.ms) + '</td><td>' + (x.rd ? 'דיוק ' + x.rd.acc + '% · ' + x.rd.er + ' טעויות · ' + x.rd.wpm + ' מילים בדקה' + (x.rd.w && x.rd.w.length ? '<br><span class="small">טעויות: ' + x.rd.w.map(esc).join(', ') + '</span>' : '') : '—') + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<p class="small">לא הושלמו דפי עבודה בתקופה הזאת.</p>') + '<div class="nav-row"><button class="btn" data-wsgo="1">' + IC.book + 'למאגר דפי העבודה</button></div></section>';
 }
 
 /* ---------- worksheet download as a Word file (.docx) with both logos in the page header ---------- */
@@ -16818,11 +16824,10 @@ function renderTDash() {
   var tbk = document.querySelector('#hdr [data-a="back"]'); if (tbk) tbk.hidden = !(TDH.length || TD.tab !== "stu" || TD.edit);
   tMsgBadge(); var mi = $("tdmsgic"); if (mi) mi.addEventListener("click", function () { if (TD.tab !== "msg") TDH.push(TD.tab); TD.tab = "msg"; renderTDash(); });
 }
-function tStats(p) {
-  var ft = p.atts.length ? Math.round(p.atts.filter(function (a) { return a.n === 0; }).length / p.atts.length * 100) : null;
-  var ws = p.writes.filter(function (w) { return typeof w.acc === "number"; }), wa = ws.length ? Math.round(ws.reduce(function (s, w) { return s + w.acc; }, 0) / ws.length) : null;
-  var ga = p.games.length ? Math.round(p.games.reduce(function (s, g) { return s + (g.sc || 0); }, 0) / p.games.length) : null;
-  return { ft: ft, wa: wa, ga: ga };
+function tStats(p) { /* the last 30 results of every kind, in the general scale */
+  return { ft: gsAvg(p.atts.filter(function (a) { return STORY[a.s]; }).slice(-30).map(function (a) { return gsAtt(a, 1); })),
+    wa: gsAvg(p.writes.filter(function (w) { return typeof w.acc === "number"; }).slice(-30).map(function (w) { return gsWr(w, p); })),
+    ga: gsAvg(p.games.filter(function (g) { return typeof g.sc === "number"; }).slice(-30).map(function (g) { return gsRec(g, p); })) };
 }
 function tStu() {
   try { pcEnsure(); if (!TD.pcok) { TD.pcok = 1; pcEnsureAll().then(function (n) { if (n && V.view === "tdash" && (TD.tab === "stu" || TD.tab === "code")) (TD.tab === "code" ? tCodeTab : tStu)(); }); } } catch (e) {}
@@ -16832,16 +16837,16 @@ function tStu() {
   ids.forEach(function (id) { var s = tStats(P[id]); if (s.ft !== null) fts.push(s.ft); if (s.wa !== null) was.push(s.wa); });
   function av(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) + "%" : "—"; }
   var a = TD.add, h = '<section class="tiles tdtiles"><div class="tile"><span class="lab">תלמידים</span><b>' + ids.length + '</b><span class="sub">' + ids.filter(function (id) { return secHas(P[id], "read"); }).length + ' בקריאה · ' + ids.filter(function (id) { return secHas(P[id], "write"); }).length + ' בכתיבה</span></div>' +
-    '<div class="tile"><span class="lab">פעילים ב־30 יום</span><b>' + act + '</b><span class="sub">מתוך ' + ids.length + '</span></div><div class="tile"><span class="lab">הבנה בניסיון ראשון</span><b>' + av(fts) + '</b><span class="sub">ממוצע הכיתה</span></div><div class="tile"><span class="lab">דיוק בכתיבה</span><b>' + av(was) + '</b><span class="sub">ממוצע הכיתה</span></div></section>';
+    '<div class="tile"><span class="lab">פעילים ב־30 יום</span><b>' + act + '</b><span class="sub">מתוך ' + ids.length + '</span></div><div class="tile"><span class="lab">הצלחה בהבנה</span><b>' + av(fts) + '</b><span class="sub">ממוצע הכיתה</span></div><div class="tile"><span class="lab">הצלחה בכתיב</span><b>' + av(was) + '</b><span class="sub">ממוצע הכיתה</span></div></section>';
   h += '<section class="card"><h2>הוספת תלמיד</h2><form id="tdadd" class="tdadd" novalidate>' + nmFields("td", null) + orgFields("tda", a) +
     '<div class="row"><span>סולם</span><button type="button" class="chip" data-tds="read" aria-pressed="' + (a.sec === "read") + '">קריאה</button><button type="button" class="chip" data-tds="write" aria-pressed="' + (a.sec === "write") + '">כתיבה</button><button type="button" class="chip" data-tds="both" aria-pressed="' + (a.sec === "both") + '">קריאה וכתיבה</button></div>' +
     '<div class="row"><span>דרגה</span>' + [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="chip" data-tdl="' + l + '" aria-pressed="' + (a.lv === l) + '">' + l + '</button>'; }).join("") + '</div>' +
     '<div class="nav-row"><button class="btn primary" type="submit">' + IC.plus + 'הוספה</button></div><p class="small" id="tdmsg" role="status">' + esc(TD.msg) + '</p></form>' + (ISOWN ? '<p class="small">יש לך לומדים מגרסה קודמת של התוכנה? <button class="linkbtn" id="tdimp">ייבוא הלומדים לכיתה הזאת</button></p>' : '') + '</section>';
   if (!ids.length) h += '<section class="card"><p>עוד אין תלמידים. מוסיפים תלמיד בטופס למעלה, ואז התלמיד נכנס ב׳כניסת תלמידים׳ עם קוד הכיתה <b>' + esc(TEACH.code) + '</b>.</p></section>';
-  else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
+  else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2><p class="small">' + GSNOTE + '</p>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
     if (TD.edit === id) return orgEditRow(id);
-    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% כתיב" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdcard="' + esc(id) + '">כרטיס</button> <button class="btn sm" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }) + '</tbody></table></div></section>';
@@ -17538,17 +17543,17 @@ function aPlan(a, sc, tier) {
 function aLearnerData(id) {
   var p = PA[id]; if (!p) return null;
   var rs = p.reads.filter(function (r) { return r.w && r.ms; }), wpm = rs.length ? Math.round(rs.reduce(function (s, r) { return s + r.w / (r.ms / 60000); }, 0) / rs.length) : null;
-  var ft = p.atts.length ? Math.round(p.atts.filter(function (x) { return x.n === 0; }).length / p.atts.length * 100) : null;
+  var ft = tStats(p).ft;
   var ws = p.writes.filter(function (w) { return typeof w.acc === "number"; }), acc = ws.length ? Math.round(ws.reduce(function (s, w) { return s + w.acc; }, 0) / ws.length) : null;
   var cf = {}; p.writes.forEach(function (w) { Object.keys(w.cf || {}).forEach(function (k) { cf[k] = (cf[k] || 0) + w.cf[k]; }); });
-  var gd = {}; p.games.forEach(function (g) { if (!GAMES[g.g]) return; var d = GAMES[g.g].dom, o = gd[d] = gd[d] || { n: 0, s: 0 }; o.n++; o.s += g.sc || 0; });
+  var gd = {}; p.games.forEach(function (g) { if (!GAMES[g.g]) return; var d = GAMES[g.g].dom, o = gd[d] = gd[d] || { n: 0, s: 0 }; o.n++; o.s += gsRec(g, p); });
   var L = [];
   L.push("סולם: " + secLabel(p) + ", דרגה " + p.level + ".");
   if (wpm !== null) L.push("קצב קריאה ממוצע בתוכנה: כ־" + wpm + " מילים בדקה, ב־" + rs.length + " קריאות.");
-  if (ft !== null) L.push("תשובות נכונות בניסיון ראשון בשאלות הבנה: " + ft + "% (" + p.atts.length + " שאלות).");
+  if (ft !== null) L.push("הצלחה בשאלות הבנה, בסולם הכללי: " + ft + "% (" + p.atts.length + " שאלות).");
   if (acc !== null) L.push("דיוק ממוצע בתרגילי כתיבה: " + acc + "% (" + ws.length + " תרגילים).");
   var ck = Object.keys(cf).sort(function (x, y) { return cf[y] - cf[x]; }).slice(0, 4); if (ck.length) L.push("בלבולי אותיות נפוצים בכתיבה: " + ck.map(function (k) { return k + " (" + cf[k] + ")"; }).join(", ") + ".");
-  Object.keys(gd).forEach(function (d) { L.push("משחקי " + GDOM[d] + ": " + Math.round(gd[d].s / gd[d].n * 100) + "% הצלחה ב־" + gd[d].n + " משחקים."); });
+  Object.keys(gd).forEach(function (d) { L.push("משחקי " + GDOM[d] + ": " + Math.round(gd[d].s / gd[d].n) + "% הצלחה בסולם הכללי, ב־" + gd[d].n + " משחקים."); });
   return L;
 }
 /* storage */

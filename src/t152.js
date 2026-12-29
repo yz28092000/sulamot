@@ -1,0 +1,18 @@
+/* the general success scale: level 1 = 20% ... level 5 = 100%, for old and new results of all learners */
+const { chromium } = require('playwright'); const fs = require('fs');
+const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
+(async () => { const b = await chromium.launch(); const errs = [], bad = [], OUT = process.env.OUT || '/tmp'; const ok = (c, m) => { if (!c) bad.push(m); };
+  const pg = await b.newPage({ viewport: { width: 1280, height: 900 } }); pg.on('pageerror', e => errs.push(e.message)); await pg.addInitScript(() => { window.__autoApprove = true; });
+  await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' })); await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
+  await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700); await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
+  for (let l = 1; l <= 5; l++) { await pg.fill('#tdn', 'תלמיד' + 'אבגדה'[l - 1]); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(250); }
+  const R = await pg.evaluate(() => { const o = [], now = Date.now(); Object.keys(P).sort((a, b) => P[a].name.localeCompare(P[b].name, 'he')).forEach((id, i) => { const p = P[id], l = i + 1, s = ST.filter(x => x.lvl === l); p.level = l; p.sec = 'both';
+      for (let k = 0; k < 12; k++) { p.atts.push({ s: s[k % 3].id, q: k, p: ['find', 'why', 'main'][k % 3], n: 0, m: 9000, t: now - k * 1e7 }); p.games.push({ g: 'detective', sc: 100, lv: l, t: now - k * 1e7 }); p.writes.push({ sid: s[0].id, acc: 100, t: now - k * 1e7, m: 'dict', ti: 'x' }); p.ws = p.ws || []; p.ws.push({ c: 'qcomp', lv: l, no: 1, sc: 100, t: now - k * 1e7 }); }
+      const S = tStats(p); o.push([S.ft, S.wa, S.ga, Math.round(wscore(p.atts) * 100), rec(p).dir]); }); return o; });
+  console.log(JSON.stringify(R)); R.forEach((x, i) => x.slice(0, 4).forEach(v => ok(v === (i + 1) * 20, 'level ' + (i + 1) + ' ' + v))); ok(R[2][4] === 'up' && R[4][4] === 'stay', 'advice is raw');
+  ok(await pg.evaluate(() => gsPc(3, 50) === 50 && gsPc(1, 0) === 0 && gsPc(2, 0) === 20 && gsPc(5, 100) === 100), 'inside a level');
+  await pg.evaluate(() => { TD.tab = 'stu'; renderTDash(); }); await pg.waitForTimeout(200); console.log((await pg.locator('.orgtable').innerText()).replace(/\s+/g, ' ').slice(0, 500)); await pg.screenshot({ path: OUT + '/gs_dash.png', fullPage: true });
+  await pg.evaluate(() => { planGo(Object.keys(P)[1]); }); await pg.waitForTimeout(300); console.log((await pg.locator('#tsnap').innerText()).replace(/\s+/g, ' ')); ok(/חוזק/.test(await pg.locator('.tsbars').innerText()), 'strength is raw'); await pg.locator('#tsnap').screenshot({ path: OUT + '/gs_snap.png' });
+  for (const v of ['stats', 'card', 'wstats', 'rpt']) { await pg.evaluate(v => { SEC = 'read'; V.period = 'a'; go(v); }, v); await pg.waitForTimeout(200); console.log(v, (await pg.locator('#main').innerText()).replace(/\s+/g, ' ').slice(0, 700)); if (v === 'stats') await pg.screenshot({ path: OUT + '/gs_stats.png', fullPage: true }); }
+  const big = await pg.evaluate(() => { const o = []; try { ISOWN = true; ADM.tab = 'ov'; } catch (e) {} const L = admLearnerRows(); L.forEach(r => [r.comp, r.acc, r.gsc].forEach(v => { if (v > 100) o.push(v); })); return [o, L.map(r => r.gsc)]; }); console.log(JSON.stringify(big)); ok(!big[0].length, 'over 100');
+  console.log('BAD', bad, 'ERRS', errs); await b.close(); })();
