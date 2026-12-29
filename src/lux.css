@@ -286,3 +286,7 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .shmore { margin-top: 26px; } .shmore > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 18px; background: var(--lx); font: 500 1.15rem var(--font-head); list-style: none; margin-bottom: 16px; } .shmore > summary::-webkit-details-marker { display: none; }
 .shgames { padding: 8px 6px 4px; } .shgames h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); } .shgames p { margin: 4px 0 0; color: var(--muted); }
 @media (max-width: 640px) { .shhero { gap: 14px; padding: 6px 2px 14px; } .shtasks { padding: 18px 14px; } .shsec { width: 100%; } .shsec button { flex: 1; padding: 8px 10px; } .shlist li { padding: 12px; gap: 10px; } .sht b { font-size: 1.02rem; } .shc { width: 26px; height: 26px; } .shlist .btn { min-width: 0; padding: 8px 14px; } }
+
+/* worksheets on a phone: long choices stay inside the page */
+.wsib, .wsit > div { min-width: 0; } .wsmr select { max-width: 100%; }
+@media (max-width: 640px) { .wsmr select { flex: 1 1 100%; min-width: 0; width: 100%; } .wstb { flex-wrap: wrap; } .wsheet { min-width: 0; grid-template-columns: minmax(0, 1fr); } }
