@@ -3514,14 +3514,23 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .sbfor3, .sbsh3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .sbfor3 > div { background: var(--surface); border-radius: 24px; padding: 20px 22px; } .sbfor3 h3 { margin: 0 0 6px; font-size: 1.2rem; } .sbfor3 p { margin: 0; color: var(--muted); }
 .sbsh3 figure { margin: 0; } .sbsh3 img { width: 100%; height: auto; aspect-ratio: 900 / 640; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid var(--line); display: block; background: var(--surface); } .sbsh3 figcaption { margin-top: 10px; font-family: var(--font-head); font-weight: 500; }
 .sbend { justify-content: center; margin-top: 22px; }
-.sbtry { max-width: 860px !important; } .trygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 6px 0 14px; }
-.trycard { font: inherit; color: var(--ink); text-align: start; background: var(--lx); border: 1px solid transparent; border-radius: 22px; padding: 0 0 16px; overflow: hidden; cursor: pointer; display: grid; gap: 4px; align-content: start; } .trycard img { width: 100%; height: auto; display: block; margin-bottom: 8px; } .trycard b { font-family: var(--font-head); font-weight: 500; font-size: 1.25rem; padding: 0 18px; } .trycard span { color: var(--muted); padding: 0 18px; } .trycard:hover { border-color: var(--accent); } .trycard:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
-.tryleft { font-weight: 600; color: var(--accent); margin: 6px 0 0; }
-@media (max-width: 760px) { .sbfor3, .sbsh3 { grid-template-columns: 1fr; } } @media (max-width: 520px) { .trygrid { gap: 12px; } .trycard b { font-size: 1.08rem; padding: 0 12px; } .trycard span { font-size: .92rem; padding: 0 12px; } }
+@media (max-width: 760px) { .sbfor3, .sbsh3 { grid-template-columns: 1fr; } }
 .ezwrap { display: grid; gap: 18px; margin-bottom: 18px; } .ezwrap > .card { margin: 0 !important; } #main:has(> .ezwrap) > #foldbar, #main:has(.eztop) > #foldbar { display: none; }
 .ezrd #tstop:disabled, .ezrd .ttsbar .ts { display: none !important; }
 #demobar #demoup { background: var(--reward) !important; color: #16214F !important; border-color: transparent !important; }
 @media (max-width: 640px) { .orgtable.ezt th:nth-child(2), .orgtable.ezt th:nth-child(4), .orgtable.ezt th:nth-child(8), .orgtable.ezt td:nth-child(2), .orgtable.ezt td:nth-child(4), .orgtable.ezt td:nth-child(8) { display: none; } .orgtable.ezt { min-width: 0 !important; } .ezbox > summary { flex-wrap: nowrap; } .ezbox > summary .small { flex: 1; } }
+
+/* FRONT: the main screen */
+.frhead { padding: 18px 0 20px; } .frhead h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; margin: 0; } .frhead p { margin: 8px 0 0; font-size: 1.2rem; color: var(--muted); }
+.frgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .frgl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.frt, .frg { font: inherit; color: var(--ink); text-align: start; background: var(--lx); border: 1px solid transparent; border-radius: 24px; padding: 0 0 18px; overflow: hidden; cursor: pointer; display: grid; gap: 4px; align-content: start; }
+.frt img, .frg img { width: 100%; height: auto; aspect-ratio: 640 / 300; object-fit: cover; display: block; margin-bottom: 8px; } .frt b, .frg b { font-family: var(--font-head); font-weight: 500; padding: 0 20px; } .frt b { font-size: 1.45rem; } .frt span { padding: 0 20px; color: var(--muted); } .frg { padding-bottom: 14px; border-radius: 20px; } .frg b { padding: 0 14px; font-size: 1.08rem; }
+.frt:hover, .frg:hover { border-color: var(--accent); } .frt:focus-visible, .frg:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
+.frlv { margin: 24px 0 0; align-items: center; } .frgames { margin-top: 34px; } .frgh { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; } .frgh h2 { margin: 0; font-size: 1.6rem; } .frabout { text-align: center; margin: 34px 0 8px; } .frabout .linkbtn { min-height: 44px; }
+.frin { display: flex; gap: 8px; margin-inline-start: auto; } .frin .btn { white-space: nowrap; }
+.frlog h1 { margin: 0 0 6px; font-size: 1.9rem; } .frlog input { font-size: 1.5rem !important; } .frsug { display: grid; gap: 8px; margin: 10px 0 0; } .frsug .slname { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; } #frmsg:empty { display: none; }
+:root[data-guest="1"] .plhub, :root[data-guest="1"] .lmmini, :root[data-role="student"]:not([data-pv]) .sbbar, body:has(.frlog) .sbbar, body:has(.frgrid) #settings { display: none !important; }
+@media (max-width: 760px) { .frgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .frgl { grid-template-columns: 1fr 1fr; gap: 12px; } .frt b { font-size: 1.12rem; padding: 0 12px; } .frt span { font-size: .92rem; padding: 0 12px; } .frin { width: 100%; margin: 0; } .frin .btn { flex: 1; } }
 
 /* LUXCSS-END */
 </style>
@@ -4301,7 +4310,7 @@ function go(view) {
 }
 function goBack() {
   /* on the site's sign-in, sign-up and password forms, back returns to the welcome screen */
-  if (V.view === "sbauth" && typeof SB !== "undefined" && SB.mode && SB.mode !== "welcome") { SB.mode = "welcome"; SB.msg = ""; render(); window.scrollTo(0, 0); return; }
+  if (V.view === "sbauth" && typeof SB !== "undefined" && SB.mode && SB.mode !== "welcome" && SB.mode !== "in") { SB.mode = "welcome"; SB.msg = ""; render(); window.scrollTo(0, 0); return; }
   /* the teacher dashboard: back returns to the previous tab (or closes an open form); on the first tab it stays, so the teacher never drops out of the dashboard */
   if (V.view === "tdash" && ROLE === "teacher") {
     if (TD.edit) { TD.edit = null; TD.confirm = null; renderTDash(); window.scrollTo(0, 0); return; }
@@ -4331,7 +4340,7 @@ function goBack() {
     if (window.top !== window || !history.pushState) return;
     history.replaceState({ slm: 0 }, ""); history.pushState({ slm: 1 }, "");
     window.addEventListener("popstate", function () {
-      if (V.view === "intro" || V.view === "load") { history.back(); return; }
+      if (V.view === "front" || V.view === "load") { history.back(); return; }
       goBack(); history.pushState({ slm: 1 }, "");
     });
   } catch (e) {}
@@ -4362,7 +4371,8 @@ function render(keepScroll) {
   m.className = "page" + (v === "read" || v === "wdo" || v === "wiz" ? " rdwide" : "") + ((v === "sum" || v === "picker" || v === "add" || v === "cm" || v === "wsum" || v === "gplay") ? " narrow" : "");
   if (v === "load") m.innerHTML = '<div class="card"><h2>טוען…</h2><p class="small">מחפש את המשתמשים השמורים.</p></div>';
   else if (v === "home") { m.className = "page"; renderHome(); }
-  else if (v === "role") renderRole();
+  else if (v === "role") { frontGo(); return; }
+  else if (v === "front") renderFront();
   else if (v === "tlogin") renderTLogin();
   else if (v === "slogin") renderSLogin();
   else if (v === "tdash") renderTDash();
@@ -4480,7 +4490,7 @@ function renderLibrary() {
   var done = ST.filter(function (s) { return keysFor(p, s.id) >= (s.q0 || s.q.length); }).length;
   var sc30 = wscore(attsIn(p, now - 30 * 864e5, now + 1));
   var h = h2HTML(p, false);
-  if (!stuLean()) h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
+  if (!stuLean() && !frOn()) h += '<div class="tiles"><div class="tile"><span class="lab">שלבים שעלית</span><b>' + keyCount(p) + '</b><span class="sub">מתוך ' + totalQ() + '</span></div>' +
     '<div class="tile"><span class="lab">סיפורים שהושלמו</span><b>' + done + '</b><span class="sub">מתוך ' + ST.length + '</span></div>' +
     '<div class="tile"><span class="lab">ציון הבנה ב־30 יום</span><b>' + (sc30 !== null ? pct(sc30) : "—") + '</b><span class="sub">' + (sc30 !== null ? "סולם כללי, כל דרגה 20%" : "עוד אין נתונים") + '</span></div></div>';
   var rs = recommended(p), rk = keysFor(p, rs.id);
@@ -9000,7 +9010,7 @@ function admSettings() {
   var c = CFG, d = c.defs || {};
   function tg(key, val, cur, txt) { return '<button class="chip" data-cfk="' + key + '" data-cfv="' + val + '" aria-pressed="' + (String(cur) === String(val)) + '">' + txt + '</button>'; }
   var h = '<section class="adm-grid">' +
-    '<div class="card"><h2>מסך פתיחה והרשמה</h2><div class="row"><span>מסך ׳ברוכים הבאים׳ למבקרים חדשים</span>' + tg("intro", true, c.intro !== false, "מוצג") + tg("intro", false, c.intro !== false, "מוסתר") + '</div><div class="row"><span>הרשמה</span>' + tg("regOpen", true, c.regOpen !== false, "פתוחה") + tg("regOpen", false, c.regOpen !== false, "סגורה") + '</div><div class="row"><span>כניסה לתוכנה</span>' + tg("reqReg", false, c.reqReg === true, "פתוחה לכולם") + tg("reqReg", true, c.reqReg === true, "רק לנרשמים") + '</div><p class="small">׳רק לנרשמים׳: מי שלא נרשם רואה רק את מסך הפתיחה, וכפתור הכניסה מוביל להרשמה. אם גם ההרשמה סגורה, משתמשים חדשים לא יוכלו להיכנס.</p></div>' +
+    '<div class="card"><h2>מסך פתיחה והרשמה</h2><div class="row"><span>מסך ׳ברוכים הבאים׳ למבקרים חדשים</span>' + tg("intro", true, c.intro !== false, "מוצג") + tg("intro", false, c.intro !== false, "מוסתר") + '</div><div class="row"><span>הרשמה</span>' + tg("regOpen", true, c.regOpen !== false, "פתוחה") + tg("regOpen", false, c.regOpen !== false, "סגורה") + '</div><p class="small">המסך הראשי פתוח לכולם, גם בלי הרשמה.</p></div>' +
     '<div class="card cfmsgs"><h2>הודעות במסך הבית</h2><p class="small">ההודעות מתחלפות אחת אחרי השנייה בראש מסך הבית ובמסך הכניסה. אפשר להוסיף כמה הודעות, להסתיר הודעה זמנית או למחוק אותה.</p><div id="cfmlist"></div><div class="nav-row"><button class="btn sm" id="cfmadd">' + IC.plus + 'הוספת הודעה</button></div>' +
     '<div class="row"><span>זמן לכל הודעה</span>' + [5, 8, 12].map(function (x) { return '<button class="chip" data-cfint="' + x + '" aria-pressed="' + ((c.msgInt || 8) === x) + '">' + x + ' שניות</button>'; }).join("") + '</div></div>' +
     '<div class="card"><h2>ברירות מחדל ללומדים חדשים</h2><p class="small">חל על לומדים שנוצרים מעכשיו. כל לומד יכול לשנות לעצמו בהתאמות.</p>' +
@@ -16739,9 +16749,9 @@ function pcEnsure() {
 }
 /* every learner's code in every class: { code: { t: teacher, pid } } */
 function pcClass(tid) {
-  if (mode === "db" && DBX) return DBX.collection("classes/" + tid + "/p").get().then(function (s) { return s.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, pc: x.pc || "" }; }); }, function () { return []; });
+  if (mode === "db" && DBX) return DBX.collection("classes/" + tid + "/p").get().then(function (s) { return s.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, pc: x.pc || "", n: x.name || "", f: x.full || "" }; }); }, function () { return []; });
   var m = {}; try { m = JSON.parse(localStorage.getItem("kx-class-" + tid) || "{}") || {}; } catch (e) {}
-  return Promise.resolve(Object.keys(m).map(function (k) { return { id: k, pc: (m[k] && m[k].pc) || "" }; }));
+  return Promise.resolve(Object.keys(m).map(function (k) { return { id: k, pc: (m[k] && m[k].pc) || "", n: (m[k] && m[k].name) || "", f: (m[k] && m[k].full) || "" }; }));
 }
 function pcIndex() {
   return teachersAll().then(function (ts) {
@@ -24287,6 +24297,116 @@ function ezRead() {
 }
 (function () { var o = renderRead; renderRead = function () { var r = o.apply(this, arguments); try { ezRead(); } catch (e) {} return r; }; })();
 /* ===== EASY-END ===== */
+/* ===== FRONT-BEGIN: the main screen (owner's decision). It is the learners' screen, open to everybody and without signing in:
+   stories, games, writing, worksheets and films, every level open; nothing is saved. At the side: "כניסת תלמידים" (the learner writes
+   his name and gets his own screen with his tasks) and "כניסת מורים" (everything the teachers have). ===== */
+var FR = { id: null, p: null, code: false, ready: false, msg: "" };
+gateOn = function () { return false; }; /* the main screen is open to everybody (owner's decision); the teachers' side has its own password */
+function frOn() { return ROLE === "student" && !!curId && isGuest(curId); }
+function frStu(v) { try { if (v) sessionStorage.setItem("fr_stu", v); else sessionStorage.removeItem("fr_stu"); } catch (e) {} }
+function frontGo() {
+  if (typeof STUPV !== "undefined" && STUPV) { stuScreenEnd(); return; }
+  if (typeof DEMO !== "undefined" && DEMO.on) { demoEnd(); return; }
+  if (CUNSUB) { try { CUNSUB(); } catch (e) {} CUNSUB = null; }
+  if (TEACH) tSession(null); frStu(null); FR.ready = false;
+  if (!FR.p) { FR.id = "gst" + Date.now().toString(36); FR.p = newProfile("אורח", 1); FR.p.sec = "both"; }
+  P[FR.id] = FR.p; if (PA !== P) PA[FR.id] = FR.p;
+  ROLE = "student"; STU = { tid: "", code: "", tn: "", pid: FR.id, n: FR.p.name }; curId = FR.id; SEC = "read"; V.confirm = null; SL.t = null;
+  applySettings(); NAVH = []; V.view = "front"; render(); window.scrollTo(0, 0);
+}
+goMain = function () { frontGo(); };
+function frTeach() {
+  if (window.SB_CFG) { if (SB.on) { teacherIn(sbTeacher()); return; } ROLE = null; curId = null; SEC = null; SB.mode = "in"; SB.msg = ""; SB.ok = ""; go("sbauth"); window.scrollTo(0, 0); return; }
+  ROLE = null; curId = null; SEC = null; TL.mode = "in"; TL.msg = ""; go("tlogin"); window.scrollTo(0, 0);
+}
+function frStudents() { ROLE = null; STU = null; curId = null; SEC = null; FR.code = false; FR.msg = ""; FR.ready = false; $("main").innerHTML = ""; go("slogin"); window.scrollTo(0, 0); }
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("[data-frhome]")) frontGo(); });
+var FRT = [
+  ["read", "library", "flm_lib", "סיפורים", function (n) { return n.st + " סיפורים, עם הקראה ושאלות"; }],
+  ["read", "games", "c_race", "משחקי קריאה", function () { return "מירוצים, חידות ומשחקי מילים"; }],
+  ["write", "games", "c_soccer", "משחקי כתיבה", function () { return "כתיב, משפטים ודקדוק"; }],
+  ["write", "wpick", "c_trace", "תרגילי כתיבה", function () { return "העתקה, הכתבה וכתיבה חופשית"; }],
+  ["read", "worksheets", "c_plan", "דפי עבודה", function (n) { return n.ws + " דפים, למחשב או להדפסה"; }],
+  ["read", "films", "flm_my", "סרטים", function () { return "צופים בסרט או יוצרים סרט לבד"; }]
+];
+var FRG = ["pizza", "gjump", "race", "rhyme", "detective", "snake", "eroom", "rtree"];
+function renderFront() {
+  var p = cur(), n = introNums(), gs = FRG.filter(function (k) { return GAMES[k] && !GAMES[k].hid; });
+  $("main").innerHTML = '<section class="frhead"><h1>מה לומדים היום?</h1><p>הכול פתוח. בוחרים ומתחילים.</p></section>' +
+    '<section class="frgrid" aria-label="מה יש כאן">' + FRT.map(function (t, i) { return '<button type="button" class="frt" data-frt="' + i + '"><img src="' + ART.p + t[2] + '.webp" alt="" width="640" height="300"><b>' + t[3] + '</b><span>' + t[4](n) + '</span></button>'; }).join("") + '</section>' +
+    '<div class="row frlv" role="group" aria-label="הדרגה"><span>דרגה</span>' + [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="chip" data-frl="' + l + '" aria-pressed="' + (p.level === l) + '">' + l + '</button>'; }).join("") + '<span class="small">1 היא הקלה ביותר. הסיפורים והתרגילים מתאימים לדרגה.</span></div>' +
+    '<section class="frgames"><div class="frgh"><h2>משחקים להתחיל איתם</h2><button type="button" class="btn" data-frt="1">לכל המשחקים</button></div><div class="frgl">' + gs.map(function (k) { return '<button type="button" class="frg" data-frg="' + k + '"><img src="' + ART.p + 'c_' + k + '.webp" alt="" width="640" height="300" loading="lazy"><b>' + esc(GAMES[k].n) + '</b></button>'; }).join("") + '</div></section>' +
+    (window.SB_CFG && SB.on ? '' : '<p class="frabout"><button type="button" class="linkbtn" id="frabout">למורים ולהורים: מה יש בסולמאות ואיך מצטרפים</button></p>');
+  each("[data-frt]", function (b) { b.addEventListener("click", function () { var t = FRT[+b.getAttribute("data-frt")]; SEC = t[0]; go(t[1]); window.scrollTo(0, 0); }); });
+  each("[data-frg]", function (b) { b.addEventListener("click", function () { var g = b.getAttribute("data-frg"); SEC = GDSEC[GAMES[g].dom] === "write" ? "write" : "read"; gmOpen(g); window.scrollTo(0, 0); }); });
+  each("[data-frl]", function (b) { b.addEventListener("click", function () { p.level = +b.getAttribute("data-frl"); each("[data-frl]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); snd("tick"); }); });
+  if ($("frabout")) $("frabout").addEventListener("click", function () { if (window.SB_CFG) { ROLE = null; curId = null; SEC = null; SB.mode = "welcome"; go("sbauth"); } else go("intro"); window.scrollTo(0, 0); });
+}
+(function () {
+  var h = stuHome; stuHome = function () { return frOn() ? "front" : h.apply(this, arguments); };
+  var g = glvOpen; glvOpen = function (p) { return (FR.p && p === FR.p) || g.apply(this, arguments); }; /* for a guest every stage is open */
+  var d = h2HTML; h2HTML = function () { return frOn() ? "" : d.apply(this, arguments); };
+  var s = studentIn; studentIn = function (t, pid) { if (!isGuest(pid)) frStu(pid); return s.apply(this, arguments); };
+  var f = finishLoad; finishLoad = function () { f.apply(this, arguments); frontGo(); };
+  /* the header of the main screen: the way back to it, and the two entrances */
+  var r = renderHeader; renderHeader = function () {
+    r.apply(this, arguments); var hd = $("hdr"), on = frOn(); document.documentElement.setAttribute("data-guest", on ? "1" : "0"); if (!on || !hd) return;
+    ['[data-a="switch"]', ".user", ".sbbar"].forEach(function (q) { var e = hd.querySelector(q); if (e) e.remove(); });
+    var nav = hd.querySelector(".nav"), bk = nav && nav.querySelector('[data-a="back"]'), m = document.createElement("button");
+    if (V.view === "front" && bk) bk.remove();
+    m.type = "button"; m.textContent = "🏠 ראשי"; if (V.view === "front") m.setAttribute("aria-current", "page"); m.addEventListener("click", frontGo);
+    if (nav) nav.insertBefore(m, V.view === "front" || !bk ? nav.firstChild : bk.nextSibling);
+    var w = document.createElement("div"); w.className = "frin"; w.innerHTML = '<button type="button" class="btn primary" id="frstu">כניסת תלמידים</button><button type="button" class="btn" id="frtea">כניסת מורים</button>';
+    hd.appendChild(w); $("frstu").addEventListener("click", frStudents); $("frtea").addEventListener("click", frTeach);
+  };
+  /* a learner who leaves goes back to the main screen */
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest('#hdr [data-a="switch"]'); if (!b || ROLE !== "student" || (typeof STUPV !== "undefined" && STUPV)) return; e.stopPropagation(); e.preventDefault(); frontGo(); }, true);
+})();
+/* ---------- the learners' entrance: writing the name ---------- */
+function frNorm(s) { return String(s || "").replace(/[\u0591-\u05C7.,'"׳״\-]/g, "").replace(/\s+/g, " ").trim(); }
+/* the learners known on this device: on the site, those of the account that is signed in; in the Claude version, of all the classes */
+function frLoad() {
+  if (window.SB_CFG) {
+    if (!SB.on) return Promise.resolve(null);
+    var t = sbTeacher(); return new Promise(function (ok) { classLoad(t.id, function () { var fin = function () { ok(Object.keys(P).filter(function (id) { return !FOREIGN[id] && !isGuest(id); }).map(function (id) { return { t: t, pid: id, n: P[id].name, f: P[id].full, p: P[id] }; })); }; Promise.resolve(sbShareLoad()).then(fin, fin); }); });
+  }
+  return teachersAll().then(function (ts) { return Promise.all(ts.map(function (t) { return pcClass(t.id).then(function (L) { return L.map(function (x) { return { t: { id: t.id, n: t.n, code: t.code }, pid: x.id, n: x.n, f: x.f }; }); }); })); }).then(function (r) { return [].concat.apply([], r); }, function () { return []; });
+}
+function frFind(L, q, start) {
+  q = frNorm(q); if (!q) return [];
+  return L.filter(function (x) { var n = frNorm(x.n), f = frNorm(x.f); return start ? n.indexOf(q) === 0 || (f && f.indexOf(q) === 0) : n === q || f === q || n.split(" ")[0] === q; });
+}
+var frOldLogin = renderSLogin;
+renderSLogin = function () {
+  if (FR.code) { SL.step = "pc"; frOldLogin(); return; }
+  if (FR.ready && document.querySelector("#main .frlog")) return; /* a refresh in the background must not wipe what is being written */
+  FR.ready = true;
+  var L = [], head = '<section class="card tlog frlog"><h1>כניסת תלמידים</h1>';
+  function enter(x) { SL.t = x.t; ROLE = null; if (P[x.pid]) { studentIn(x.t, x.pid); window.scrollTo(0, 0); return; } classLoad(x.t.id, function () { if (P[x.pid]) { studentIn(x.t, x.pid); window.scrollTo(0, 0); } else $("frmsg").textContent = "לא הצלחנו לפתוח את המסך. מנסים שוב."; }); }
+  $("main").innerHTML = head + '<p role="status">טוען…</p></section>';
+  frLoad().then(function (r) {
+    if (V.view !== "slogin") return;
+    if (!r || !r.length) {
+      $("main").innerHTML = head + '<p>' + (r ? 'עוד אין תלמידים ברשימה. המורה מוסיף אותם בכניסת מורים.' : 'כדי שכל תלמיד ייכנס בשם שלו, מורה או הורה מתחברים פעם אחת במכשיר הזה. אחרי זה מספיק לכתוב את השם.') + '</p><div class="nav-row"><button type="button" class="btn primary" id="frt2">כניסת מורים</button><button type="button" class="btn" id="frb2">למסך הראשי</button></div></section>';
+      $("frt2").addEventListener("click", frTeach); $("frb2").addEventListener("click", frontGo); return;
+    }
+    L = r;
+    $("main").innerHTML = head + '<form id="frform" novalidate><label class="field"><span>איך קוראים לך?</span><input id="frname" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="frmsg"></label><div class="frsug" id="frsug"></div><p id="frmsg" role="status">' + esc(FR.msg) + '</p><button class="btn primary lg" type="submit">כניסה</button></form><p class="small"><button type="button" class="linkbtn" id="frcode">יש לי קוד אישי</button></p></section>';
+    var i = $("frname"); i.focus();
+    function show(A) {
+      $("frsug").innerHTML = A.slice(0, 8).map(function (x) { var k = L.indexOf(x); return '<button type="button" class="slname" data-frp="' + k + '"><span class="avatar" aria-hidden="true">' + ((x.p && avSVG(x.p)) || esc(String(x.n || "?").trim().charAt(0))) + '</span><b>' + esc(x.n) + '</b></button>'; }).join("");
+      each("[data-frp]", function (b) { b.addEventListener("click", function () { enter(L[+b.getAttribute("data-frp")]); }); });
+    }
+    i.addEventListener("input", function () { $("frmsg").textContent = ""; show(frNorm(i.value).length >= 2 ? frFind(L, i.value, 1) : []); });
+    $("frform").addEventListener("submit", function (e) {
+      e.preventDefault(); var A = frFind(L, i.value); if (!A.length) A = frFind(L, i.value, 1);
+      if (A.length === 1) { enter(A[0]); return; }
+      show(A); $("frmsg").textContent = A.length ? "יש כמה תלמידים בשם הזה. לוחצים על השם שלך." : frNorm(i.value) ? "לא מצאנו את השם הזה. בודקים את האיות, או מבקשים עזרה מהמורה." : "כותבים את השם."; if (!A.length) i.focus();
+    });
+    $("frcode").addEventListener("click", function () { FR.code = true; if (window.SB_CFG) SL.t = sbTeacher(); renderSLogin(); });
+  });
+};
+/* ===== FRONT-END ===== */
 
 /* a toy picture on the card of every game */
 Object.keys(GAMES).forEach(function (k) { GART[k] = artImg("c_" + k); });

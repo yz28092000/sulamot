@@ -2,7 +2,7 @@
 var CTTS = { on: true, ready: false, voice: "Puck", cache: {}, audio: null, err: "" };
 var CTTSV = [["Kore", "קול נשי, רגוע"], ["Aoede", "קול נשי, חם"], ["Leda", "קול נשי, צעיר"], ["Zephyr", "קול נשי, בהיר"], ["Puck", "קול גברי, עליז"], ["Charon", "קול גברי, רציני"], ["Orus", "קול גברי, יציב"], ["Fenrir", "קול גברי, נמרץ"]];
 try { CTTS.on = localStorage.getItem("slm_tts_cloud") !== "0"; CTTS.voice = localStorage.getItem("slm_tts_cv") || "Puck"; } catch (e) {}
-function cttsActive() { return !!(CTTS.on && CTTS.ready && window.SB_CFG && SB.on && SB.cli); }
+function cttsActive() { return !!(CTTS.on && window.SB_CFG && SB.cli && (SB.on ? CTTS.ready : frOn())); /* a guest hears the recordings that are ready */ }
 function cttsInit() {
   if (!SB.cli || CTTS.asked) return; CTTS.asked = true;
   SB.cli.functions.invoke("tts", { body: { ping: 1 } }).then(function (r) { CTTS.ready = !!(r && r.data && r.data.on); try { updateTtsUi(); } catch (e) {} }, function () {});
@@ -34,7 +34,7 @@ function cttsEl() {
   document.addEventListener("pointerdown", wake, true);
 })();
 function cttsWarm(t) {
-  if (CTTSX.limited || CTTSX.warm >= 1 || !SB.cli) return;
+  if (!SB.on || CTTSX.limited || CTTSX.warm >= 1 || !SB.cli) return;
   CTTSX.warm++;
   cttsUrl(t).then(function () { CTTSX.warm--; cttsHash(t).then(function (h) { delete CTTSX.miss[h]; }, function () {}); }, function (e) { CTTSX.warm--; if (String(e) === "rate_limited") CTTSX.limited = true; });
 }

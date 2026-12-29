@@ -1,4 +1,4 @@
-/* simple screens (EASY) and the taste without signing up */
+/* simple screens (EASY) of the teacher and of reading */
 const { chromium } = require('playwright'); const fs = require('fs');
 const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mockUp[^\n]*/)[0].replace('async function mockUp', 'global.mockUp = async function'));
 (async () => { const b = await chromium.launch(); const errs = [], bad = [], OUT = process.env.OUT || '/tmp'; const ok = (c, m) => { if (!c) bad.push(m); };
@@ -7,14 +7,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
     await pg.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ path: 'supabase/mocksb.js', contentType: 'application/javascript' })); await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
     const shot = n => pg.screenshot({ path: `${OUT}/ez_${tag}_${n}.png` }), full = n => pg.screenshot({ path: `${OUT}/ez_${tag}_${n}.png`, fullPage: true });
     const info = n => pg.evaluate(() => [(document.documentElement.scrollHeight / innerHeight).toFixed(1), [...document.querySelectorAll('button,a,select,input,textarea')].filter(e => e.offsetParent && !e.closest('details:not([open]) > :not(summary)')).length, document.documentElement.scrollWidth <= innerWidth + 1]).then(x => { console.log(tag, n, 'screens', x[0], 'controls', x[1]); ok(x[2], tag + ' wide ' + n); return x; });
-    await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(900); await info('welcome'); await full('welcome');
-    for (const k of ['story', 'game', 'ws', 'dash']) {
-      await pg.locator('[data-sbm="try"]').first().click(); await pg.waitForTimeout(250); if (k === 'story') { await info('try'); await full('try'); }
-      await pg.click('[data-try="' + k + '"]'); await pg.waitForTimeout(k === 'story' || k === 'game' ? 600 : 1500); const v = await pg.evaluate(() => V.view); console.log(tag, 'try', k, v); ok(v === { story: 'read', game: 'gplay', ws: 'wsprint', dash: 'tdash' }[k], tag + ' try ' + k + ' ' + v); await shot('try_' + k); await info('try ' + k);
-      if (k === 'ws') { ok(/עוד 5 דפים/.test(await pg.locator('.tryleft').innerText()), 'left 5'); await pg.locator('[data-prp^="S"]').first().click(); await pg.waitForTimeout(700); ok(/עוד 4 דפים/.test(await pg.locator('.tryleft').innerText()), 'left 4'); }
-      if (k === 'game') { await pg.click('#demoup'); await pg.waitForTimeout(900); ok(await pg.evaluate(() => SB.mode) === 'up', 'to sign up'); await pg.evaluate(() => { SB.mode = 'welcome'; render(); }); }
-      else { await pg.click('#demoout'); await pg.waitForTimeout(900); ok(await pg.locator('.sbtry').count() === 1, 'back to the choice ' + k); await pg.click('[data-sbm="welcome"]'); }
-    }
+    await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(900); 
     await mockUp(pg, 'דוד מורה', 'dudi@example.com', 'abc12345', 'teacher'); await pg.waitForTimeout(600);
     await info('dash0'); await full('dash0'); ok(await pg.locator('.ezst li').count() === 3, 'steps');
     await pg.fill('#tdn', 'שמעון'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(400); await info('dash1'); await full('dash1'); ok(await pg.locator('.orgtable').isVisible(), 'list');

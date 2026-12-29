@@ -64,6 +64,13 @@ function sbTeacher() {
   if (!m[id]) { m[id] = { n: sbName(), h: "", code: tCode(), t: Date.now(), e: SB.user.email }; lsSet("slm_teachers", JSON.stringify(m)); }
   return { id: id, n: m[id].n, code: m[id].code };
 }
+/* a device that is already signed in opens on the main screen; a teacher or a learner who only refreshed the page stays where he was */
+function frEnter() {
+  var t = sbTeacher(), boot = SB.boot, stu = null; SB.boot = false; try { stu = sessionStorage.getItem("fr_stu"); } catch (e) {}
+  if (!boot || tSaved()) { teacherIn(t); return; }
+  if (!stu) { frontGo(); return; }
+  SL.t = t; ROLE = null; classLoad(t.id, function () { if (P[stu]) studentIn(t, stu); else Promise.resolve(sbShareLoad()).then(function () { if (P[stu]) studentIn(t, stu); else frontGo(); }, frontGo); });
+}
 function sbEnter(user) {
   SB.user = user; SB.admin = String(user.email || "").toLowerCase() === String(SB_CFG.admin).toLowerCase(); SB.msg = ""; SB.ok = ""; SB.wait = null;
   V.view = "load"; render();
@@ -75,7 +82,7 @@ function sbEnter(user) {
     return sbLoad().then(function () {
       SB.on = true; SB.wait = null; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
       try { useStart(); } catch (e) {} try { cfgLoad(); } catch (e) {}
-      teacherIn(sbTeacher()); sbMsgPoll(); sbCfgLoad(); try { sbShareLoad(); } catch (e) {} try { sbAiInit(); } catch (e) {}
+      frEnter(); sbMsgPoll(); sbCfgLoad(); try { sbShareLoad(); } catch (e) {} try { sbAiInit(); } catch (e) {}
     });
   }).then(null, function (e) { SB.msg = "לא הצלחתי לטעון את הנתונים מהשרת. בודקים את החיבור לאינטרנט ונכנסים שוב. (" + ((e && e.message) || "") + ")"; SB.cli.auth.signOut(); SB.user = null; SB.wait = null; V.view = "sbauth"; render(); });
 }
@@ -94,7 +101,7 @@ function sbLogout() {
     SB.on = false; SB.ro = false; if (typeof SBAI !== "undefined" && SBAI.on) { SMP = null; SBAI.on = false; SBAI.asked = false; } SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; SBA.items = SBA.items.filter(function (x) { return x.public_too; }); SBA.all = null; SBSET = null; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     try { if (typeof e2eForget === "function") e2eForget(); } catch (x) {}
-    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = SB.bye || "יצאת מהחשבון."; SB.bye = ""; V.view = "sbauth"; render();
+    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = SB.bye || "יצאת מהחשבון."; SB.bye = ""; frontGo();
   };
   clearTimeout(SB.t); var tf = typeof sbTrackFlush === "function" ? sbTrackFlush() : Promise.resolve(); Promise.all([sbFlush(), tf]).then(go2, go2);
 }
@@ -133,7 +140,7 @@ function renderSbAuth() {
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "התחברות", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
     (md === "in" && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
-    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-sbm="welcome">‹ חזרה למסך הפתיחה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-frhome="1">חזרה למסך הראשי</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
   if ($("sbgg")) $("sbgg").addEventListener("click", function () {
@@ -299,6 +306,6 @@ function sbStart() {
   SB.cli.auth.getSession().then(function (r) {
     var s = r && r.data && r.data.session;
     if (SB.joinTok) { V.view = "sbauth"; render(); return; }
-    if (s && SB.mode !== "reset") sbEnter(s.user); else if (SB.mode !== "reset") { V.view = "sbauth"; render(); }
-  }, function () { V.view = "sbauth"; render(); });
+    if (s && SB.mode !== "reset") { SB.boot = true; sbEnter(s.user); } else if (SB.mode === "up") { V.view = "sbauth"; render(); } else if (SB.mode !== "reset") frontGo();
+  }, function () { frontGo(); });
 }

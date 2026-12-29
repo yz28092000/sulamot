@@ -24,7 +24,7 @@ rep('\nstart();\n</script>', '\n'+sb+'\nif (window.SB_CFG) sbStart(); else start
 rep('function render(keepScroll) {\n', '''function render(keepScroll) {
   if (window.SB_CFG && V.view !== "load" && !(typeof DEMO !== "undefined" && DEMO.on)) {
     if (!SB.on && SB.wait && V.view !== "sbfb") V.view = "sbwait";
-    else if (!SB.on && V.view !== "sbauth" && V.view !== "sbfb") V.view = "sbauth";
+    else if (!SB.on && ["sbauth", "sbfb", "front", "slogin", "role"].indexOf(V.view) < 0 && !frOn()) V.view = "sbauth";
     else if (SB.on && V.view === "sbauth") V.view = "role";
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";

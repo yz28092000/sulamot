@@ -14,7 +14,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   await pg.evaluate(() => { teacherOut(); }); await pg.waitForTimeout(300);
   await pg.evaluate(() => go('slogin')); await pg.waitForTimeout(300);
   if (tag === 'd') await pg.screenshot({ path: '/tmp/gst1.png' }); else await pg.screenshot({ path: '/tmp/gst1m.png', fullPage: true });
-  await pg.click('[data-gst="read"]'); await pg.waitForTimeout(600);
+  await pg.evaluate(() => guestIn('read')); await pg.waitForTimeout(600);
   console.log(tag, 'view', await pg.evaluate(() => V.view + ' ' + ROLE + ' ' + curId + ' ' + cur().name));
   // do something that saves
   await pg.evaluate(() => { cur().reads.push({ t: Date.now(), id: 'x', sc: 90 }); persist(curId); lsWrite(); }); await pg.waitForTimeout(900);
@@ -22,7 +22,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   const after = await pg.evaluate(() => JSON.stringify(JSON.parse(Storage.prototype.getItem.call(localStorage, '__mockdb')).user_data.map(r => r.k)));
   const lsHasGuest = await pg.evaluate(() => Object.keys(localStorage).some(k => /gst/.test(localStorage.getItem(k) || '')));
   console.log(tag, 'db', before, after, after.indexOf('gst') < 0, 'ls guest', lsHasGuest, 'stu saved', await pg.evaluate(() => lsGet('slm_stu')));
-  await pg.click('[data-a="switch"]'); await pg.waitForTimeout(400);
+  await pg.click('#frstu'); await pg.waitForTimeout(400);
   console.log(tag, 'after exit', await pg.evaluate(() => V.view + ' guests ' + Object.keys(P).filter(isGuest).length));
   await pg.close(); }
   console.log('ERRS', errs); await b.close();

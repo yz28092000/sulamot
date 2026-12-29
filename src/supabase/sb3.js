@@ -7,7 +7,7 @@
 
 /* ---------- 1. config and announcements ---------- */
 var SBA = { items: [], all: null, loaded: false, edit: null, msg: "", busy: false };
-var SBA_VIEWS = { sbauth: 1, sbwait: 1, role: 1, tdash: 1, library: 1, picker: 1, wpick: 1, intro: 1 };
+var SBA_VIEWS = { sbauth: 1, sbwait: 1, role: 1, tdash: 1, library: 1, picker: 1, wpick: 1, intro: 1, front: 1 };
 function sbCfgLoad() {
   if (!SB.cli) return Promise.resolve();
   var a = SB.cli.from("app_config").select("key,value").eq("key", "app").then(function (r) {
@@ -80,7 +80,7 @@ function sbAnnInject() {
   /* registration, sign-in and password forms open clean, without announcements */
   if (V.view === "sbauth" && SB.mode && SB.mode !== "welcome") return;
   var m = $("main"); if (!m || m.querySelector(".sbann-wrap")) return;
-  var ticker = (V.view === "sbauth" || V.view === "tdash" || V.view === "library" || V.view === "picker" || V.view === "wpick" || V.view === "sbwait") && !m.querySelector("#hmsgs") ? homeMsgsHTML() : "";
+  var ticker = (V.view === "sbauth" || V.view === "front" || V.view === "tdash" || V.view === "library" || V.view === "picker" || V.view === "wpick" || V.view === "sbwait") && !m.querySelector("#hmsgs") ? homeMsgsHTML() : "";
   var h = ticker + sbAnnHTML(); if (!h) return;
   var w = document.createElement("div"); w.className = "sbann-wrap"; w.innerHTML = h;
   m.insertBefore(w, m.firstChild);
