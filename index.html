@@ -3681,6 +3681,10 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .matwrap { display: grid; gap: 16px; } .matl2 { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; } .matit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .matit .jlr { flex: 1 1 220px; min-width: 0; } .matl li > span { min-width: 0; }
 .matbox { width: min(760px, 94vw); max-width: 94vw; } .matbox img { max-width: 100%; max-height: 66vh; display: block; margin: 0 auto; border-radius: 12px; } .matbox audio { width: 100%; margin-bottom: 14px; }
 .matl .shnew { justify-self: start; width: fit-content; display: inline-block; }
+.matwho { margin: 4px 0; } .matok { font-size: .85rem; font-weight: 600; padding: 2px 12px; border-radius: 999px; background: #DDF2E6; color: #17603B; } .matmail { padding: 12px 16px; border-radius: 18px; background: var(--lx); } .matmail p { margin: 4px 0; } .cdbody#cdteam { padding: 0; }
+.thera { display: grid; gap: 18px; } .thl, .thi { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; } .thl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px; border-radius: 20px; background: var(--lx); } .thl li > div { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; } .thl .shnew { justify-self: start; width: fit-content; }
+.thw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .thi li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 14px; border-radius: 16px; background: var(--surface); } #thsend > .thi li { background: var(--lx); } .thi li > span:first-child { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; } .thb { display: flex; flex-wrap: wrap; gap: 6px; } .thdue { max-width: 220px; } #thsend { gap: 10px; } #thsend .rwd { margin: 0; }
+.matbox p:has(> .btn) { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; } .matbox .nav-row { gap: 10px; }
 
 /* LUXCSS-END */
 </style>
@@ -10726,7 +10730,7 @@ function renderPlan() {
   h += '<section class="card" id="pllog"><h2>' + (par ? "היומן של הצוות" : "יומן שיעורים") + '</h2>' + roleLogFormHTML(p, now) + roleLogListHTML(p) + '</section>';
 
   /* sharing with other staff (only where accounts exist) */
-  h += '<section class="card" id="plshare"><h2>הצוות של ' + esc(p.name) + '</h2>' + (typeof sbShareHTML === "function" ? sbShareHTML(curId) : '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת באתר, כשכל אחת נכנסת עם החשבון שלה.</p>') + '</section>';
+  h += '<section class="card" id="plshare"><h2>הצוות של ' + esc(p.name) + '</h2>' + (matWho() ? '<div class="nav-row"><button class="btn primary" data-matgo="1">מטפלים, הקלטות וקבצים</button></div>' : '') + (typeof sbShareHTML === "function" ? sbShareHTML(curId) : '<p class="small">אפשר לשתף לומד עם מורת השילוב, הקלינאית או המחנכת באתר, כשכל אחת נכנסת עם החשבון שלה.</p>') + '</section>';
 
   $("main").innerHTML = h;
   PL.msg = "";
@@ -15365,6 +15369,7 @@ function renderCard() {
   var p = cur(); if (!p) { go(ROLE === "teacher" ? "tdash" : "home"); return; }
   var M = cdMetrics(p), tabs = [["sum", "סיכום לפי נושאים"], ["read", "קריאה"], ["write", "כתיבה"], ["goals", "מטרות ומשימות"], ["hist", "היסטוריה"]];
   if (!secHas(p, "write")) tabs = tabs.filter(function (t) { return t[0] !== "write"; });
+  if (matWho()) tabs.push(["team", "צוות ומטפלים"]); else if (CD.tab === "team") CD.tab = "sum";
   var body = CD.tab === "read" ? '<h2>' + MNAME.pace + ' לפי חודשים</h2>' + cdPaceChart(p) + '<p class="small">עמודה מסומנת היא חודש שהיה בו מבדק קריאה. ' + MNAME.acc + ': ' + (M.acc.cur ? M.acc.cur.v + "%" : "—") + ' · ' + MNAME.comp + ': ' + (M.comp.cur ? M.comp.cur.v + "%" : "—") + '</p>'
     : CD.tab === "write" ? '<h2>כתיבה: הבדיקות האחרונות</h2>' + cdWrites(p)
     : CD.tab === "goals" ? '<h2>מטרות</h2>' + cdGoalsHTML(p)
@@ -15372,11 +15377,12 @@ function renderCard() {
     : '<h2>ההתקדמות לפי נושאים במפת הלמידה</h2>' + cdTopics(p);
   $("main").innerHTML = '<div class="crumb"><button class="btn quiet sm" id="cdback">‹ ' + (ROLE === "teacher" ? "ללוח המורה" : "חזרה") + '</button></div>' +
     '<section class="card cdhead"><div class="cdwho"><span class="cdav" aria-hidden="true">' + esc(String(p.name || "?").charAt(0)) + '</span><div><h1>' + esc(p.name) + '</h1><span class="small">' + esc(secLabel(p)) + ' · רמה ' + (p.level || 1) + '</span></div></div>' +
-    '<div class="cdacts"><button class="btn" data-cdrep="parent">דוח להורים</button><button class="btn" data-cdrep="staff">דוח לצוות</button><button class="btn" data-recs="1">🎙️ הקלטות (' + (p.recs || []).length + ')</button>' + (matWho() ? '<button class="btn" data-matgo="1">שליחת חומר למטפלים</button>' : '') + '<button class="btn" id="cdplan">תוכנית ומטרות</button></div></section>' +
-    cdTiles(M) + '<div class="cdfocus" role="note"><b>מה לחזק עכשיו:</b> ' + esc(cdFocus(p, M)) + '</div>' +
+    '<div class="cdacts"><button class="btn" data-cdrep="parent">דוח להורים</button><button class="btn" data-cdrep="staff">דוח לצוות</button><button class="btn" data-recs="1">🎙️ הקלטות (' + (p.recs || []).length + ')</button>' + (matWho() ? '<button class="btn" data-matgo="1">צוות ומטפלים</button>' : '') + '<button class="btn" id="cdplan">תוכנית ומטרות</button></div></section>' +
+    (CD.tab === "team" ? '' : cdTiles(M) + '<div class="cdfocus" role="note"><b>מה לחזק עכשיו:</b> ' + esc(cdFocus(p, M)) + '</div>') +
     '<div class="cdtabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="chip" data-cdt="' + t[0] + '" aria-selected="' + (CD.tab === t[0]) + '" aria-pressed="' + (CD.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div>' +
-    '<section class="card cdbody" role="tabpanel">' + body + '</section>' +
-    '<p class="small cdnote">כל מספר מגיע ממקור קבוע אחד, ואותו מספר מופיע בכרטיס, ברשימת "דורש תשומת לב" ובדוחות. ' + MNAME.pace + ' ו' + MNAME.acc + ': מבדק הקריאה האחרון, ואם אין, ההקלטות של 30 הימים האחרונים. ' + MNAME.comp + ': ניסיון ראשון ב־5 הסיפורים האחרונים. ' + MNAME.spell + ': הכתיבה האחרונה שנבדקה.</p>';
+    (CD.tab === "team" ? '<div class="cdbody" role="tabpanel" id="cdteam"></div>' : '<section class="card cdbody" role="tabpanel">' + body + '</section>') +
+    (CD.tab === "team" ? '' : '<p class="small cdnote">כל מספר מגיע ממקור קבוע אחד, ואותו מספר מופיע בכרטיס, ברשימת "דורש תשומת לב" ובדוחות. ' + MNAME.pace + ' ו' + MNAME.acc + ': מבדק הקריאה האחרון, ואם אין, ההקלטות של 30 הימים האחרונים. ' + MNAME.comp + ': ניסיון ראשון ב־5 הסיפורים האחרונים. ' + MNAME.spell + ': הכתיבה האחרונה שנבדקה.</p>');
+  if (CD.tab === "team") tMats();
   $("cdback").addEventListener("click", function () { go(ROLE === "teacher" ? "tdash" : "home"); });
   $("cdplan").addEventListener("click", function () { planGo(curId); });
   each("[data-cdt]", function (b) { b.addEventListener("click", function () { CD.tab = b.getAttribute("data-cdt"); renderCard(); }); });
@@ -19761,7 +19767,7 @@ document.addEventListener("click", function (e) {
 /* the "students' screen" button on the teacher dashboard. The dashboard is also redrawn directly (tabs, saves, data
    arriving from the server), not only through render(), so the button is put back whenever the page content changes. */
 function stugoEnsure() {
-  if (V.view !== "tdash" || ROLE !== "teacher" || $("stugo")) return;
+  if (V.view !== "tdash" || ROLE !== "teacher" || $("stugo") || isThera()) return;
   var m = $("main"); if (!m) return;
   var head = m.querySelector(".adm-head"), w = document.createElement("div");
   w.className = "nav-row stugo"; w.innerHTML = '<button class="btn primary" id="stugo">מסך התלמידים</button>';
@@ -24066,7 +24072,7 @@ var RWST = { 3: "לחיזוק", 2: "בתהליך", 1: "טוב", 0: "אין עד�
 function rwRowHTML(p, x, can) {
   var a = x.a, pk = can ? rwPick(p, a, x.next) : [];
   return '<li class="rwr rws' + x.st + '"><div class="rwh"><b>' + esc(a.n) + '</b><span class="rwst">' + RWST[x.st] + (x.mk ? ' · סימון ידני' : '') + '</span></div>' +
-    (x.why.length ? '<ul class="rwwhy">' + x.why.map(function (w) { return '<li>' + esc(w.t) + '</li>'; }).join("") + '</ul>' : '<p class="small">' + ((a.g || []).length || (a.k || []).length ? 'שולחים תרגול או ממלאים הערכה, והמצב יתעדכן.' : 'התחום הזה לא נמדד במשחקים. מסמנים לפי מה שרואים במפגש, או ממלאים הערכה.') + '</p>') +
+    (x.why.length ? '<ul class="rwwhy">' + x.why.map(function (w) { return '<li>' + esc(w.t) + '</li>'; }).join("") + '</ul>' : '<p class="small">' + ((a.g || []).length || (a.k || []).length ? (isThera() ? 'עוד אין נתונים. שולחים תרגול או עובדים עליו יחד, והמצב יתעדכן.' : 'שולחים תרגול או ממלאים הערכה, והמצב יתעדכן.') : 'התחום הזה לא נמדד במשחקים. מסמנים לפי מה שרואים במפגש' + (isThera() ? '.' : ', או ממלאים הערכה.')) + '</p>') +
     (x.next && x.st !== 1 ? '<p><b>הנושא הבא:</b> ' + esc(x.next.n) + '. ' + esc(x.next.d) + '</p>' : '') + (x.log ? '<p class="small">עבדו על זה במפגש ב־' + fmtD(x.log) + '</p>' : '') +
     (can ? '<div class="rwact">' + (pk.length ? '<button class="btn sm' + (x.st === 3 ? ' primary' : '') + '" data-rwsend="' + a.id + '" aria-label="שליחת תרגול: ' + esc(a.n) + '">שליחת תרגול</button><span class="small">' + esc(pk.map(function (i) { return i.n; }).join(" · ")) + '</span>' : '<span class="small">התרגול כבר נשלח</span>') +
       '<span class="rwmk" role="group" aria-label="סימון ידני: ' + esc(a.n) + '"><span class="small">מה ראיתי במפגש:</span>' + [["w", "לחיזוק"], ["g", "טוב"]].map(function (m) { return '<button type="button" class="chip" data-rwm="' + a.id + ':' + m[0] + '" aria-pressed="' + !!(x.mk && x.mk.v === m[0]) + '">' + m[1] + '</button>'; }).join("") + '</span></div>' : '') + '</li>';
@@ -24116,10 +24122,10 @@ function rwFileHTML(p) { var r = rwLines(p); return r && r.L.length ? '<h2>על 
 
 /* ===== MATS-BEGIN: material the staff sends to the therapists of a learner. To the speech therapist: recordings of reading (p.recs). To the occupational therapist:
    photos of the handwriting (p.pgs, kept like the recordings by RSTORE) and a written summary of the way of writing (matForm). p.mats = what was sent:
-   {id, t, to: role, k: "rec"|"page"|"form", ref, n, note, by, L: lines of the summary, sn: when it was opened}. Dashboard tab "חומרים לצוות"; the receiver sees a card in the dashboard and in the plan. ===== */
-var MATR = { slp: ["rec"], ot: ["form", "page"] }, MATN = { rec: "הקלטת קריאה", page: "צילום של הכתב", form: "תיעוד צורת הכתיבה" }, PGLIM = 100;
+   {id, t, to: role, k: "rec"|"page"|"form", ref, n, note, by, L: lines of the summary, sn: when it was opened}. The sender: the tab "צוות ומטפלים" of the learner's card (tMats). The receiver: renderThera, the whole page of a therapist. ===== */
+var MATR = { slp: ["rec", "doc"], ot: ["form", "page", "doc"] }, MATN = { rec: "הקלטת קריאה", page: "צילום של הכתב", form: "תיעוד צורת הכתיבה", doc: "קובץ" }, PGLIM = 100;
 var MAT = { id: "", sel: {}, msg: "", good: 0, busy: "", del: "", url: {}, note: {} }, matTeam = null; /* matTeam(id, cb): the staff of the learner, only where accounts exist (sb5.js) */
-function matNorm(p) { p.pgs = Array.isArray(p.pgs) ? p.pgs.filter(function (x) { return x && x.id && x.path; }) : []; p.mats = Array.isArray(p.mats) ? p.mats.filter(function (x) { return x && x.id && MATR[x.to]; }) : []; p.recs = p.recs || []; return p; }
+function matNorm(p) { p.fls = Array.isArray(p.fls) ? p.fls.filter(function (x) { return x && x.id && x.path; }) : []; p.pgs = Array.isArray(p.pgs) ? p.pgs.filter(function (x) { return x && x.id && x.path; }) : []; p.mats = Array.isArray(p.mats) ? p.mats.filter(function (x) { return x && x.id && MATR[x.to]; }) : []; p.recs = p.recs || []; return p; }
 (function () { var o = norm; norm = function () { return matNorm(o.apply(this, arguments)); }; var q = recPurge; recPurge = function (p) { q(p); var a = ((p && p.pgs) || []).map(function (x) { return x.path; }); if (a.length) try { RSTORE.del(a).then(null, function () {}); } catch (e) {} }; })();
 function pgSave(pid, blob, o) {
   var p = P[pid], m = String((blob && blob.type) || "").split(";")[0], ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[m];
@@ -24142,7 +24148,7 @@ function matForm(p, id) {
 function matIds() { return Object.keys(P).filter(function (id) { return !(FOREIGN && FOREIGN[id]) && !isGuest(id); }).sort(function (a, b) { return String(P[a].name).localeCompare(String(P[b].name), "he"); }); }
 function matWho() { return ROLE === "teacher" && !!JOBS[myJob() || "teacher"] && !isParent(); }
 /* ---------- opening: a recording plays, a photo and a summary open in a window ---------- */
-function matGet(p, m) { return (m.k === "rec" ? p.recs : m.k === "page" ? p.pgs : []).filter(function (x) { return x.id === m.ref; })[0] || null; }
+function matGet(p, m) { return (m.k === "rec" ? p.recs : m.k === "page" ? p.pgs : m.k === "doc" ? p.fls : []).filter(function (x) { return x.id === m.ref; })[0] || null; }
 function matBox(title, body, end) {
   var o = $("matbox"); if (o) o.remove(); var d = document.createElement("dialog"); d.id = "matbox"; d.className = "rwown matbox"; d.setAttribute("aria-labelledby", "matboxt"); d.setAttribute("data-private", "1");
   d.innerHTML = '<h2 id="matboxt">' + esc(title) + '</h2>' + body + '<div class="nav-row"><button class="btn primary" id="matboxx">סגירה</button></div>'; document.body.appendChild(d);
@@ -24163,7 +24169,7 @@ function matOpen(id, mid, say) {
   var seen = function () { if (m.to === myJob() && !m.sn) { m.sn = Date.now(); persist(id); if (V.view === "tdash" || V.view === "plan") rwRe(); } };
   if (m.k === "form") { matBox(MATN.form + " · " + p.name + " · " + fmtD(m.t), '<ul>' + (m.L || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul><p class="small">נאסף מהבדיקות בתוכנה. זה לא אבחון.</p>'); seen(); return; }
   var x = matGet(p, m); if (!x) { say("הקובץ הזה הוסר מהתיקייה של התלמיד."); return; }
-  matShow(x, m.k, say).then(function (ok) { if (ok) seen(); });
+  (m.k === "doc" ? flShow(x, say) : matShow(x, m.k, say)).then(function (ok) { if (ok) seen(); });
 }
 /* ---------- what was received ---------- */
 function matIn(id) { var j = myJob(); return ((P[id] && P[id].mats) || []).filter(function (m) { return m.to === j; }).sort(function (a, b) { return b.t - a.t; }); }
@@ -24175,62 +24181,157 @@ function matInHTML(id) { /* id: one learner (plan); none: everything that is new
   return '<section class="card jbox rwcard matin j-' + myJob() + '" data-private="1"><h2>' + (id ? 'חומר שהתקבל' : 'חומר חדש שהתקבל <span class="mbadge">' + L.length + '</span>') + '</h2><ul class="pllist matl">' + L.slice(0, 20).map(function (x) { return matRow(x[0], x[1], !id); }).join("") + '</ul><p class="small matsay" role="status"></p></section>';
 }
 document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-matopen]"); if (!b || ROLE !== "teacher") return; var a = b.getAttribute("data-matopen").split("|"), s = (b.closest("section") || document).querySelector(".matsay"); matOpen(a[0], a[1], function (t) { if (s) s.textContent = t; }); });
-/* ---------- the tab of the dashboard ---------- */
-function tMats() {
-  var h = $("admbody"); if (!h) return; var ids = matIds(); if (!P[MAT.id] || ids.indexOf(MAT.id) < 0) { MAT.id = ids[0] || ""; MAT.sel = {}; } var id = MAT.id, p = id && matNorm(P[id]);
-  if (!p) { h.innerHTML = '<section class="card"><h2>חומרים לצוות</h2><p>מוסיפים קודם תלמיד בלשונית "התלמידים שלי".</p></section>'; return; }
-  var cb = function (k, x, lab, extra) { return '<li class="matit"><label class="jlr"><input type="checkbox" data-matc="' + k + '|' + esc(x.id) + '"' + (MAT.sel[k + "|" + x.id] ? ' checked' : '') + '> <span>' + lab + '</span></label>' + (extra || '') + '</li>'; };
-  var foot = function (r) { return '<p class="small" data-matteam="' + r + '"></p><div data-matadd="' + r + '" hidden></div><label class="field"><span>הערה למטפל (לא חובה)</span><input data-matnote="' + r + '" maxlength="300" value="' + esc(MAT.note[r] || "") + '"></label><div class="nav-row"><button class="btn primary" data-matsend="' + r + '">שליחה ל' + (r === "slp" ? 'קלינאי/ת תקשורת' : 'מרפא/ה בעיסוק') + '</button></div>'; };
-  var rec = p.recs.slice().sort(function (a, b) { return (a.k === "story" ? 0 : 1) - (b.k === "story" ? 0 : 1) || b.t - a.t; }), pg = p.pgs.slice().sort(function (a, b) { return b.t - a.t; }), F = matForm(p, id), all = MAT.all;
-  var o = '<div data-private="1" class="matwrap"><section class="card"><h2>חומרים לצוות</h2><p class="small">שולחים לקלינאי הקלטות קריאה, ולמרפא בעיסוק תיעוד וצילום של הכתב. רק מי ששייך לצוות של התלמיד יכול לפתוח אותם.</p><label class="field"><span>תלמיד</span><select id="matst">' + ids.map(function (i) { return '<option value="' + esc(i) + '"' + (i === id ? ' selected' : '') + '>' + esc(P[i].name) + '</option>'; }).join("") + '</select></label>' + (MAT.msg ? '<p class="' + (MAT.good ? 'recgood' : 'fb') + '" role="status">' + esc(MAT.msg) + '</p>' : '') + '<p class="small matsay" role="status"></p></section>';
-  o += '<section class="card jbox j-slp"><h2>לקלינאי/ת תקשורת: הקלטות קריאה</h2>' + (rec.length ? '<ul class="matl2">' + rec.slice(0, all ? 200 : 8).map(function (x) { return cb("rec", x, esc(x.n) + ' <span class="small">' + fmtD(x.t) + (x.d ? ' · ' + recSec(x.d) : '') + '</span>', '<button class="btn sm quiet" data-matplay="rec|' + esc(x.id) + '" aria-label="השמעה: ' + esc(x.n) + '">השמעה</button>'); }).join("") + '</ul>' : '<p>עוד אין הקלטות של ' + esc(p.name) + '.</p>') + '<div class="nav-row"><button class="btn" id="matrec">הקלטה חדשה או העלאת קובץ</button></div>' + foot("slp") + '</section>';
-  o += '<section class="card jbox j-ot"><h2>למרפא/ה בעיסוק: הכתיבה</h2><h3>תיעוד צורת הכתיבה</h3>' + (F.length ? '<label class="jlr"><input type="checkbox" data-matc="form|now"' + (MAT.sel["form|now"] ? ' checked' : '') + '> <span>לצרף את התיעוד</span></label><details class="rwd"><summary><b>מה כתוב בתיעוד</b></summary><ul>' + F.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul></details>' : '<p class="small">עוד אין נתונים. התיעוד נבנה מבדיקת דף מצולם, מדף המעקב של האותיות ומההערכה.</p>') +
-    '<h3>צילום הכתב</h3>' + (pg.length ? '<ul class="matl2">' + pg.slice(0, all ? 200 : 8).map(function (x) { return cb("page", x, esc(x.n) + ' <span class="small">' + fmtD(x.t) + '</span>', '<button class="btn sm quiet" data-matplay="page|' + esc(x.id) + '" aria-label="הצגה: ' + esc(x.n) + '">הצגה</button>' + (MAT.del === x.id ? '<button class="btn sm" data-matdy="' + esc(x.id) + '">כן, למחוק</button><button class="btn sm quiet" data-matdn="1">ביטול</button>' : '<button class="btn sm quiet" data-matdel="' + esc(x.id) + '" aria-label="מחיקה: ' + esc(x.n) + '">מחיקה</button>')); }).join("") + '</ul>' : '<p class="small">עוד אין צילומים.</p>') +
-    '<div class="nav-row"><label class="btn matup" tabindex="0" role="button">📷 צילום<input type="file" id="matcam" accept="image/*" capture="environment" class="vh" tabindex="-1"' + (MAT.busy ? ' disabled' : '') + '></label><label class="btn matup" tabindex="0" role="button">העלאת תמונה<input type="file" id="matfile" accept="image/*" multiple class="vh" tabindex="-1"' + (MAT.busy ? ' disabled' : '') + '></label></div><p class="small">' + (RSTORE.local ? 'הצילומים נשמרים רק בדפדפן הזה.' : 'הצילומים נשמרים בתיקייה פרטית.') + ' שומרים צילום של תלמיד רק באישור ההורים, ובלי פנים בתמונה.</p>' + foot("ot") + '</section>';
-  if (!all && (rec.length > 8 || pg.length > 8)) o += '<p><button class="btn quiet" id="matall">הצגת כל החומר</button></p>';
-  var S = p.mats.slice().sort(function (a, b) { return b.t - a.t; });
-  if (S.length) o += '<section class="card"><h2>מה כבר נשלח</h2><ul class="pllist">' + S.slice(0, 30).map(function (m) { return '<li><span><b>' + MATN[m.k] + '</b> ' + jobTag(m.to) + '<span class="small">' + (m.n ? esc(m.n) + ' · ' : '') + fmtD(m.t) + ' · ' + (m.sn ? 'נפתח ב־' + fmtD(m.sn) : 'עוד לא נפתח') + '</span></span><button class="btn sm quiet" data-matrm="' + esc(m.id) + '" aria-label="ביטול השליחה: ' + MATN[m.k] + '">ביטול השליחה</button></li>'; }).join("") + '</ul></section>';
-  h.innerHTML = o + '</div>'; MAT.msg = ""; matBind(p, id);
+/* ---------- documents (PDF or picture): p.fls = {id, t, n, m, path, by, fr}; fr = the therapist a teacher uploaded it for. A therapist's own file can be sent to the learner as a task (k: "file") ---------- */
+var FLM = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, FLLIM = 100;
+function flSave(pid, f, o) {
+  var p = P[pid], m = String(f.type || "").split(";")[0]; if (!m && /\.pdf$/i.test(f.name || "")) m = "application/pdf"; if (!p || recBlocked()) return Promise.reject(new Error("bad")); matNorm(p);
+  if (!FLM[m]) return Promise.reject(new Error("type")); if (f.size > RMAX) return Promise.reject(new Error("big")); if (p.fls.length >= FLLIM) return Promise.reject(new Error("full"));
+  var b = new Blob([f], { type: m }), rid = uid() + Math.random().toString(36).slice(2, 6), x = { id: rid, t: Date.now(), n: String(f.name || "קובץ").replace(/\.[^.]+$/, "").trim().slice(0, 80) || "קובץ", m: m, sz: b.size, path: RSTORE.path(pid, rid, FLM[m]), by: { j: myJob(), n: myName() } }; if (o && o.fr) x.fr = o.fr;
+  return RSTORE.put(x.path, b, m).then(function () { recKeep(x.path, b); if (!P[pid]) { RSTORE.del([x.path]); return null; } matNorm(P[pid]).fls.push(x); persist(pid); return x; });
 }
-function matSay(t, ok) { MAT.msg = t; MAT.good = ok ? 1 : 0; if (V.view === "tdash" && TD.tab === "mats") { var y = window.scrollY; tMats(); if (ok) window.scrollTo(0, 0); else window.scrollTo(0, y); } }
+function flErr(e) { var m = e && e.message; return m === "type" ? "אפשר להעלות קובץ PDF או תמונה (JPG, PNG). קובץ Word שומרים קודם כ־PDF." : m === "big" ? "הקובץ גדול מ־25 מגה." : m === "full" ? "התיקייה מלאה. מוחקים קובץ ישן ומנסים שוב." : "ההעלאה לא הצליחה. בודקים את החיבור ומנסים שוב."; }
+function flBody(x, u) { return x.m === "application/pdf" ? '<p><a class="btn primary" href="' + u + '" target="_blank" rel="noopener">פתיחת הקובץ</a> <button class="btn" data-fldl="1">הורדה</button></p>' : '<img src="' + u + '" alt="' + esc(x.n) + '"><p><button class="btn sm" data-fldl="1">הורדה</button></p>'; }
+function flShow(x, say, more) {
+  return recGet(x).then(function (b) {
+    var u = URL.createObjectURL(b.type && !/octet/.test(b.type) ? b : new Blob([b], { type: x.m })), d = matBox(x.n, flBody(x, u), function () { setTimeout(function () { URL.revokeObjectURL(u); }, 60000); });
+    d.querySelector("[data-fldl]").addEventListener("click", function () { saveFile(x.n.replace(/[^\u05d0-\u05eaA-Za-z0-9 ._-]/g, " ") + "." + x.path.split(".").pop(), b); }); if (more) more(d); return true;
+  }, function (e) { say(matErr(e, true)); return false; });
+}
+TASKK.file = "דף עבודה";
+(function () {
+  var o = taskTitle; taskTitle = function (t) { return t.k === "file" ? "דף עבודה: " + (t.tx || "קובץ") : o.apply(this, arguments); };
+  var op = taskOpen; taskOpen = function (t) {
+    if (t.k !== "file") return op.apply(this, arguments); var p = cur(), x = p && (p.fls || []).filter(function (y) { return y.id === t.ref; })[0], say = function (m) { matBox(taskTitle(t), "<p>" + esc(m) + "</p>"); };
+    if (!x) { say("הקובץ הזה כבר לא נמצא. אפשר לבקש שישלחו אותו שוב."); return; }
+    flShow(x, say, function (d) { var b = document.createElement("button"); b.className = "btn primary"; b.id = "fldone"; b.textContent = "עשיתי"; var c = $("matboxx"); c.textContent = "אחר כך"; c.className = "btn quiet"; c.parentNode.insertBefore(b, c); b.addEventListener("click", function () { t.done = Date.now(); persist(curId); snd("good"); c.click(); render(true); }); });
+  };
+  var q = recPurge; recPurge = function (p) { q(p); var a = ((p && p.fls) || []).map(function (x) { return x.path; }); if (a.length) try { RSTORE.del(a).then(null, function () {}); } catch (e) {} };
+  var f = rwFit; rwFit = function (p, it) { return it.k === "file" || f(p, it); };
+})();
+/* ---------- the learner's card, tab "צוות ומטפלים": the e-mail of every therapist, what is sent to them, and what they sent to the learner ---------- */
+var MATT = { slp: { n: "קלינאי/ת תקשורת", em: "המייל של קלינאי/ת התקשורת" }, ot: { n: "מרפא/ה בעיסוק", em: "המייל של המרפא/ה בעיסוק" } };
+function matRowSel(k, x, r, extra) { var key = k + "|" + x.id + (r ? "|" + r : ""); return '<li class="matit"><label class="jlr"><input type="checkbox" data-matc="' + esc(key) + '"' + (MAT.sel[key] ? ' checked' : '') + '> <span>' + esc(x.n) + ' <span class="small">' + fmtD(x.t) + (x.d ? ' · ' + recSec(x.d) : '') + '</span></span></label><button class="btn sm quiet" data-matplay="' + k + '|' + esc(x.id) + '" aria-label="' + (k === "rec" ? 'השמעה: ' : 'הצגה: ') + esc(x.n) + '">' + (k === "rec" ? 'השמעה' : 'הצגה') + '</button>' + (extra ? (MAT.del === x.id ? '<button class="btn sm" data-matdy="' + k + '|' + esc(x.id) + '">כן, למחוק</button><button class="btn sm quiet" data-matdn="1">ביטול</button>' : '<button class="btn sm quiet" data-matdel="' + esc(x.id) + '" aria-label="מחיקה: ' + esc(x.n) + '">מחיקה</button>') : '') + '</li>'; }
+function matUp(id, txt, acc, more) { return '<label class="btn matup" tabindex="0" role="button">' + txt + '<input type="file" ' + id + ' accept="' + acc + '" class="vh" tabindex="-1"' + (more || '') + (MAT.busy ? ' disabled' : '') + '></label>'; }
+function tMats() {
+  var h = $("cdteam"), p = cur(); if (!h || !p) return; matNorm(p); if (MAT.id !== curId) { MAT.id = curId; MAT.sel = {}; MAT.note = {}; MAT.del = ""; MAT.all = 0; MAT.team = null; }
+  var id = curId, by = function (a, b) { return b.t - a.t; }, all = MAT.all ? 200 : 6, rec = p.recs.slice().sort(function (a, b) { return (a.k === "story" ? 0 : 1) - (b.k === "story" ? 0 : 1) || b.t - a.t; }), pg = p.pgs.slice().sort(by), F = matForm(p, id), more = rec.length > 6 || pg.length > 6;
+  var li = function (L, f, none) { return L.length ? '<ul class="matl2">' + L.slice(0, all).map(f).join("") + '</ul>' : '<p class="small">' + none + '</p>'; };
+  var tail = function (r) {
+    var D = p.fls.filter(function (x) { return x.fr === r; }).sort(by), S = p.mats.filter(function (m) { return m.to === r; }).sort(by), T = (p.tasks || []).filter(function (t) { return t.by && t.by.j === r; }).sort(by); if (D.length > 6) more = true;
+    return '<h3>קבצים</h3>' + li(D, function (x) { return matRowSel("doc", x, r, 1); }, "מסמך, דוח או דף עבודה שרוצים להעביר.") + '<div class="nav-row">' + matUp('data-matdoc="' + r + '"', "העלאת קובץ (PDF או תמונה)", "application/pdf,image/jpeg,image/png,image/webp,.pdf", " multiple") + '</div>' +
+      '<label class="field"><span>הערה (לא חובה)</span><input data-matnote="' + r + '" maxlength="300" value="' + esc(MAT.note[r] || "") + '"></label><div class="nav-row"><button class="btn primary" data-matsend="' + r + '">שליחה ל' + MATT[r].n + '</button><span class="small matsay" role="status">' + (MAT.msg && MAT.mr === r ? esc(MAT.msg) : '') + '</span></div>' +
+      (S.length ? '<details class="rwd"' + (MAT.mr === r ? ' open' : '') + '><summary><b>מה כבר נשלח</b> <span class="small">' + S.length + '</span></summary><ul class="pllist">' + S.slice(0, 30).map(function (m) { return '<li><span><b>' + MATN[m.k] + '</b><span class="small">' + (m.n ? esc(m.n) + ' · ' : '') + fmtD(m.t) + ' · ' + (m.sn ? 'נפתח ב־' + fmtD(m.sn) : 'עוד לא נפתח') + '</span></span><button class="btn sm quiet" data-matrm="' + esc(m.id) + '" aria-label="ביטול השליחה: ' + MATN[m.k] + '">ביטול</button></li>'; }).join("") + '</ul></details>' : '') +
+      (T.length ? '<details class="rwd"><summary><b>מה נשלח משם לתלמיד</b> <span class="small">' + T.length + '</span></summary><ul class="pllist">' + T.slice(0, 20).map(function (t) { return '<li><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + thState(p, t) + '</span></span></li>'; }).join("") + '</ul></details>' : '');
+  };
+  var em = function (r) { return '<div class="matmail" data-matteam="' + r + '"><p class="small">טוען…</p></div>'; };
+  var o = '<div data-private="1" class="matwrap"><section class="card jbox j-slp"><h2>קלינאי/ת תקשורת</h2>' + em("slp") + '<h3>הקלטות קריאה</h3>' + li(rec, function (x) { return matRowSel("rec", x); }, "עוד אין הקלטות.") + '<div class="nav-row"><button class="btn" id="matrec">הקלטה עכשיו</button>' + matUp('id="mataud"', "העלאת הקלטה", "audio/*,.mp3,.m4a,.wav,.ogg,.aac,.amr") + '</div>' + tail("slp") + '</section>' +
+    '<section class="card jbox j-ot"><h2>מרפא/ה בעיסוק</h2>' + em("ot") + '<h3>תיעוד צורת הכתיבה</h3>' + (F.length ? '<label class="jlr"><input type="checkbox" data-matc="form|now"' + (MAT.sel["form|now"] ? ' checked' : '') + '> <span>לצרף את התיעוד</span></label><details class="rwd"><summary><b>מה כתוב בתיעוד</b></summary><ul>' + F.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul></details>' : '<p class="small">עוד אין נתונים. התיעוד נבנה מבדיקת דף מצולם, מדף המעקב של האותיות ומההערכה.</p>') +
+    '<h3>צילום הכתב</h3>' + li(pg, function (x) { return matRowSel("page", x, "", 1); }, "עוד אין צילומים.") + '<div class="nav-row">' + matUp('id="matcam"', "📷 צילום", "image/*", ' capture="environment"') + matUp('id="matfile"', "העלאת תמונה", "image/*", " multiple") + '</div>' + tail("ot") + '</section>' +
+    (more && !MAT.all ? '<p><button class="btn quiet" id="matall">הצגת כל החומר</button></p>' : '') + '<p class="small">' + (RSTORE.local ? 'הקבצים נשמרים רק בדפדפן הזה.' : 'הקבצים נשמרים בתיקייה פרטית, ורק הצוות של התלמיד יכול לפתוח אותם.') + ' שומרים הקלטה או צילום של תלמיד רק באישור ההורים, ובלי פנים בתמונה.</p>' +
+    (typeof sbShareHTML === "function" ? '<section class="card"><h2>כל הצוות של ' + esc(p.name) + '</h2>' + sbShareHTML(id) + '</section>' : '') + '</div>';
+  h.innerHTML = o; MAT.msg = ""; matBind(p, id); if (typeof sbShareBind === "function") sbShareBind(id);
+}
+function matSay(t, r) { MAT.msg = t; MAT.mr = r; matRe(); }
+function matRe() { if (V.view !== "card" || CD.tab !== "team") return; var y = window.scrollY; tMats(); window.scrollTo(0, y); }
+function upKeys(root) { Array.prototype.forEach.call((root || document).querySelectorAll(".matup"), function (l) { l.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }); }); }
 function matBind(p, id) {
-  var re = function () { var y = window.scrollY; tMats(); window.scrollTo(0, y); }, say = function (t) { var e = document.querySelector(".matwrap .matsay"); if (e) { e.textContent = t; e.scrollIntoView({ block: "center" }); } };
-  $("matst").addEventListener("change", function () { MAT.id = this.value; MAT.sel = {}; MAT.note = {}; MAT.del = ""; MAT.all = 0; tMats(); });
+  var on = function (i, f) { if ($(i)) $(i).addEventListener("change", f); }, busy = function (r) { MAT.busy = 1; var s = $("cdteam").querySelector(".j-" + r + " .matsay"); if (s) s.textContent = "שומר…"; };
   each("[data-matc]", function (c) { c.addEventListener("change", function () { var k = c.getAttribute("data-matc"); if (c.checked) MAT.sel[k] = 1; else delete MAT.sel[k]; }); });
   each("[data-matnote]", function (i) { i.addEventListener("input", function () { MAT.note[i.getAttribute("data-matnote")] = i.value; }); });
-  each("[data-matplay]", function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-matplay").split("|"), x = matGet(p, { k: a[0], ref: a[1] }); if (x) matShow(x, a[0], say); }); });
-  if ($("matall")) $("matall").addEventListener("click", function () { MAT.all = 1; re(); });
-  $("matrec").addEventListener("click", function () { curId = id; SEC = secOf(p); RCF.kind = "story"; go("recs"); });
-  each(".matup", function (l) { l.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }); });
-  each("#matcam,#matfile", function (f) { f.addEventListener("change", function () {
-    var fs = Array.prototype.slice.call(this.files || []).filter(function (x) { return /^image\//.test(x.type) || !x.type; }).slice(0, 6), n = fs.length, ok = 0; if (!n) return; MAT.busy = 1; say("שומר את הצילום…");
-    var one = function () { if (--n) return; MAT.busy = ""; matSay(ok ? (ok === 1 ? "הצילום נשמר ומסומן לשליחה." : ok + " צילומים נשמרו ומסומנים לשליחה.") : "השמירה לא הצליחה. בודקים את החיבור ואת סוג הקובץ, ומנסים שוב.", ok); };
-    fs.forEach(function (x) { wphShrink(x, function (b) { if (!b) { one(); return; } var keep = curId; curId = id; var q = pgSave(id, b, { title: "דף כתיבה" }); curId = keep; q.then(function (y) { if (y) { ok++; if (MAT.id === id) MAT.sel["page|" + y.id] = 1; } one(); }, one); }); });
-  }); });
-  each("[data-matdel]", function (b) { b.addEventListener("click", function () { MAT.del = b.getAttribute("data-matdel"); re(); }); }); each("[data-matdn]", function (b) { b.addEventListener("click", function () { MAT.del = ""; re(); }); });
-  each("[data-matdy]", function (b) { b.addEventListener("click", function () { var x = matGet(p, { k: "page", ref: b.getAttribute("data-matdy") }); MAT.del = ""; if (!x) { re(); return; } b.disabled = true;
-    RSTORE.del([x.path]).then(function () { delete RMEM.b[x.path]; delete MAT.sel["page|" + x.id]; p.pgs = p.pgs.filter(function (y) { return y !== x; }); p.mats = p.mats.filter(function (m) { return m.ref !== x.id; }); persist(id); matSay("הצילום נמחק.", 1); }, function () { matSay("המחיקה לא הצליחה. מנסים שוב."); }); }); });
-  each("[data-matrm]", function (b) { b.addEventListener("click", function () { p.mats = p.mats.filter(function (m) { return m.id !== b.getAttribute("data-matrm"); }); persist(id); re(); }); });
+  each("[data-matplay]", function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-matplay").split("|"), x = matGet(p, { k: a[0], ref: a[1] }), s = b.closest("section").querySelector(".matsay"), say = function (t) { if (s) s.textContent = t; }; if (x) (a[0] === "doc" ? flShow(x, say) : matShow(x, a[0], say)); }); });
+  if ($("matall")) $("matall").addEventListener("click", function () { MAT.all = 1; matRe(); });
+  $("matrec").addEventListener("click", function () { RCF.kind = "story"; go("recs"); }); upKeys($("cdteam"));
+  /* several files one after the other; save(file) -> Promise(saved item) */
+  var many = function (fs, r, k, save, fail) { var ok = 0, bad = "", i = 0; if (!fs.length) return; busy(r); var one = function () { if (i >= fs.length) { MAT.busy = ""; matSay((ok ? (ok === 1 ? "הקובץ נשמר ומסומן לשליחה." : ok + " קבצים נשמרו ומסומנים לשליחה.") : "") + (bad ? " " + bad : ""), r); return; } var f = fs[i++]; save(f).then(function (y) { if (y) { ok++; if (MAT.id === id) MAT.sel[k + "|" + y.id + (k === "doc" ? "|" + r : "")] = 1; } one(); }, function (e) { bad = fail(e); one(); }); }; one(); };
+  var files = function (el, n) { var a = Array.prototype.slice.call(el.files || []).slice(0, n); el.value = ""; return a; }, pic = function (f) { return new Promise(function (ok, no) { wphShrink(f, function (b) { if (!b) { no(new Error("type")); return; } pgSave(id, b, { title: "דף כתיבה" }).then(ok, no); }); }); };
+  each("#matcam,#matfile", function (f) { f.addEventListener("change", function () { many(files(f, 6), "ot", "page", pic, function (e) { return e && e.message === "type" ? "אחת התמונות לא נפתחה. מנסים תמונה אחרת." : flErr(e); }); }); });
+  on("mataud", function () { many(files(this, 1), "slp", "rec", function (f) { var ext = (String(f.name).split(".").pop() || "").toLowerCase(), m = /^audio\//.test(f.type) ? f.type : REXT[ext]; if (!m || !f.size) return Promise.reject(new Error("aud")); if (f.size > RMAX) return Promise.reject(new Error("big")); return recSave(id, new Blob([f], { type: m }), { kind: "story", src: "up", ext: REXT[ext] ? ext : "", title: String(f.name).replace(/\.[^.]+$/, "") }); }, function (e) { return e && e.message === "aud" ? "זה לא קובץ שמע. בוחרים MP3, M4A, WAV או OGG." : flErr(e); }); });
+  each("[data-matdoc]", function (f) { f.addEventListener("change", function () { var r = f.getAttribute("data-matdoc"); many(files(f, 6), r, "doc", function (x) { return flSave(id, x, { fr: r }); }, flErr); }); });
+  each("[data-matdel]", function (b) { b.addEventListener("click", function () { MAT.del = b.getAttribute("data-matdel"); matRe(); }); }); each("[data-matdn]", function (b) { b.addEventListener("click", function () { MAT.del = ""; matRe(); }); });
+  each("[data-matdy]", function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-matdy").split("|"), x = matGet(p, { k: a[0], ref: a[1] }), r = b.closest(".j-slp") ? "slp" : "ot"; MAT.del = ""; if (!x) { matRe(); return; } b.disabled = true; flDel(p, id, a[0], x).then(function () { Object.keys(MAT.sel).forEach(function (k) { if (k.split("|")[1] === x.id) delete MAT.sel[k]; }); matSay("הקובץ נמחק.", r); }, function () { matSay("המחיקה לא הצליחה. מנסים שוב.", r); }); }); });
+  each("[data-matrm]", function (b) { b.addEventListener("click", function () { var m = p.mats.filter(function (y) { return y.id === b.getAttribute("data-matrm"); })[0]; p.mats = p.mats.filter(function (y) { return y !== m; }); persist(id); matSay("השליחה בוטלה.", m && m.to); }); });
   each("[data-matsend]", function (b) { b.addEventListener("click", function () {
-    var r = b.getAttribute("data-matsend"), ks = Object.keys(MAT.sel).filter(function (k) { return MATR[r].indexOf(k.split("|")[0]) >= 0; }), n = 0, note = (MAT.note[r] || "").trim().slice(0, 300); if (!ks.length) { say(r === "slp" ? "מסמנים לפחות הקלטה אחת." : "מסמנים את התיעוד או צילום אחד לפחות."); return; }
-    ks.forEach(function (k) { var a = k.split("|"), x = matGet(p, { k: a[0], ref: a[1] }); if (a[0] !== "form" && !x) return; var m = { id: uid() + Math.random().toString(36).slice(2, 6), t: Date.now(), to: r, k: a[0], by: { j: myJob(), n: myName() } }; if (x) { m.ref = x.id; m.n = x.n; } else m.L = matForm(p, id); if (note) m.note = note; p.mats.push(m); n++; delete MAT.sel[k]; });
+    var r = b.getAttribute("data-matsend"), n = 0, note = (MAT.note[r] || "").trim().slice(0, 300), ks = Object.keys(MAT.sel).filter(function (k) { var a = k.split("|"); return a[0] === "doc" ? a[2] === r : MATR[r].indexOf(a[0]) >= 0; }); if (!ks.length) { matSay(r === "slp" ? "מסמנים קודם הקלטה או קובץ." : "מסמנים קודם תיעוד, צילום או קובץ.", r); return; }
+    ks.forEach(function (k) { var a = k.split("|"), x = matGet(p, { k: a[0], ref: a[1] }); delete MAT.sel[k]; if (a[0] !== "form" && !x) return; var m = { id: uid() + Math.random().toString(36).slice(2, 6), t: Date.now(), to: r, k: a[0], by: { j: myJob(), n: myName() } }; if (x) { m.ref = x.id; m.n = x.n; } else m.L = matForm(p, id); if (note) m.note = note; p.mats.push(m); n++; });
     if (p.mats.length > 150) p.mats.splice(0, p.mats.length - 150); persist(id); MAT.note[r] = ""; snd("good");
-    var none = MAT.team && MAT.team.id === id && !MAT.team.L.some(function (x) { return x.job === r; });
-    matSay((n === 1 ? "החומר נשלח ל" : n + " פריטים נשלחו ל") + JOBS[r].n + " של " + p.name + "." + (none ? " עוד אין איש צוות כזה אצל התלמיד. החומר יחכה עד שמוסיפים אותו לצוות." : ""), 1);
+    var none = MAT.team && !MAT.team.some(function (x) { return x.job === r; }); matSay((n === 1 ? "נשלח." : "נשלחו " + n + " פריטים.") + (none ? " החומר יחכה עד שהמטפל יצורף עם המייל שלו." : ""), r);
   }); });
-  var team = function (L, own) { if (MAT.id !== id) return; MAT.team = L ? { id: id, L: L } : null;
-    each("[data-matteam]", function (e) { var r = e.getAttribute("data-matteam"), who = (L || []).filter(function (x) { return x.job === r; }), ad = document.querySelector('[data-matadd="' + r + '"]');
-      e.textContent = !L ? "כדי שהחומר יגיע למטפל, הוא צריך להיכנס לאתר עם חשבון משלו." : who.length ? "יגיע אל: " + who.map(function (x) { return x.name || x.email; }).join(", ") : "עוד אין " + JOBS[r].n + " בצוות של " + p.name + "." + (own ? "" : " מי שיצר את התלמיד יכול להוסיף.");
-      if (L && !who.length && own && ad) { ad.hidden = false; ad.innerHTML = '<div class="plrow"><label class="field"><span>המייל של ' + JOBS[r].n + '</span><input type="email" dir="ltr" autocomplete="off"></label><button class="btn" type="button">הוספה לצוות</button></div><p class="small" role="status"></p>';
-        ad.querySelector("button").addEventListener("click", function () { var em = ad.querySelector("input").value.trim(), s = ad.querySelector("p"); if (!em) return; s.textContent = "מוסיף…"; matTeam.add(id, em, function (t, ok) { s.textContent = t; if (ok) matTeam(id, team); }); }); } else if (ad) ad.hidden = true; }); };
-  if (matTeam) matTeam(id, team); else team(null);
+  matTeamShow(p, id);
 }
-window.TDX = window.TDX || []; window.TDX.push({ id: "mats", n: "📤 חומרים לצוות", at: 1, show: matWho, fn: tMats });
+function flDel(p, id, k, x) { return RSTORE.del([x.path]).then(function () { delete RMEM.b[x.path]; var f = k === "page" ? "pgs" : "fls"; p[f] = p[f].filter(function (y) { return y !== x && y.id !== x.id; }); p.mats = p.mats.filter(function (m) { return m.ref !== x.id; }); if (k === "doc") p.tasks = (p.tasks || []).filter(function (t) { return !(t.k === "file" && t.ref === x.id && !t.done); }); persist(id); }); }
+/* the e-mail of the therapist: whoever has an account joins the learner's staff; an address without an account is kept and tried again when the card opens */
+function matTeamShow(p, id) {
+  var draw = function (L, own) { if (MAT.id !== id || !$("cdteam")) return; MAT.team = L || null;
+    each("[data-matteam]", function (e) { var r = e.getAttribute("data-matteam"), who = (L || []).filter(function (x) { return x.job === r; }), keep = (p.tem || {})[r] || "";
+      if (!L) { e.innerHTML = '<p class="small">החיבור למטפל לפי מייל עובד באתר, כשלכל אחד יש חשבון.</p>'; return; }
+      e.innerHTML = who.map(function (x) { return '<p class="matwho"><b>' + esc(x.name || x.email) + '</b>' + (x.email ? ' <span class="small" dir="ltr">' + esc(x.email) + '</span>' : '') + ' <span class="matok">מחובר/ת</span></p>'; }).join("") +
+        (own && !who.length ? '<form class="plrow"><label class="field"><span>' + MATT[r].em + '</span><input type="email" dir="ltr" autocomplete="off" inputmode="email" value="' + esc(keep) + '"></label><button class="btn" type="submit">שמירה</button></form>' : !who.length ? '<p class="small">עוד לא צורף/ה. מי שיצר את התלמיד יכול להוסיף.</p>' : '') + '<p class="small" role="status">' + (keep && !who.length ? 'המייל שמור. החיבור ייווצר אחרי שהמטפל יירשם לאתר עם המייל הזה ויקבל אישור.' : '') + '</p>';
+      var f = e.querySelector("form"); if (f) f.addEventListener("submit", function (ev) { ev.preventDefault(); var em = f.querySelector("input").value.trim(), s = e.querySelector('[role="status"]'); if (!/^\S+@\S+\.\S+$/.test(em)) { s.textContent = "כותבים כתובת מייל מלאה."; return; } s.textContent = "שומר…";
+        matTeam.add(id, em, function (t, ok, nf) { if (ok || nf) { p.tem = p.tem || {}; if (ok) delete p.tem[r]; else p.tem[r] = em; persist(id); } if (!ok) { if (nf) matTeamShow(p, id); else s.textContent = t; return; } matTeam(id, function (L2, o2) { draw(L2, o2); if (typeof sbShareBind === "function") sbShareBind(id); if (!(L2 || []).some(function (x) { return x.job === r; })) { var z = document.querySelector('[data-matteam="' + r + '"] [role="status"]'); if (z) z.textContent = "נוסף לצוות, אבל בחשבון הזה מוגדר תפקיד אחר. המטפל משנה את התפקיד באזור האישי שלו, והחומר יופיע אצלו."; } }); }); }); });
+  };
+  if (!matTeam) { draw(null); return; }
+  matTeam(id, function (L, own) { draw(L, own); if (!own || !L || !p.tem) return;
+    Object.keys(p.tem).forEach(function (r) { var k = id + r; if (MAT.tried === k || L.some(function (x) { return x.job === r; })) return; MAT.tried = k; matTeam.add(id, p.tem[r], function (t, ok) { if (!ok) return; delete p.tem[r]; persist(id); matTeam(id, draw); }); });
+  });
+}
+/* ---------- the page of a speech therapist or an occupational therapist (owner's decision): only the reports of the learners that were shared, and sending. Nothing else. ---------- */
+var TH = { id: "", open: {}, msg: "", due: "", rep: 1, busy: "", del: "" };
+function isThera() { return ROLE === "teacher" && !!MATT[myJob()] && !RL.pick; }
+function thState(p, t) { var g = !t.done ? null : (t.k === "game" ? p.games : t.k === "ws" ? p.ws : []).filter(function (x) { return (x.g || x.c) === t.ref && x.t >= t.t && typeof x.sc === "number"; }).slice(-1)[0]; return t.done ? "בוצע ב־" + fmtD(t.done) + (g ? " · הצלחה בתרגיל: " + Math.round(g.sc) + "%" : "") : "עוד לא בוצע" + (t.due ? " · עד " + fmtD(t.due) : ""); }
+function thOpen(id) { TH.id = id; TH.msg = ""; TH.del = ""; TH.open = {}; curId = id; SEC = secOf(P[id]); try { applySettings(); } catch (e) {} TD.tab = "stu"; go("tdash"); window.scrollTo(0, 0); }
+function thList(j) {
+  var ids = matIds().sort(function (a, b) { return lastAct(P[b]) - lastAct(P[a]); });
+  return matInHTML() + '<section class="card"><h2>התלמידים</h2>' + (ids.length ? '<ul class="thl">' + ids.map(function (id) {
+    var p = matNorm(P[id]), W = rwAll(p, id, j).filter(function (x) { return x.st === 3; }), nw = matIn(id).filter(function (m) { return !m.sn; }).length, s = typeof SHARED === "object" && SHARED[id];
+    return '<li><div><b>' + esc(p.name) + '</b>' + (nw ? ' <span class="shnew">חומר חדש</span>' : '') + '<span class="small">' + (s && s.by ? 'מאת ' + esc(s.by) + ' · ' : '') + (lastAct(p) ? 'פעילות אחרונה: ' + fmtD(lastAct(p)) : 'עוד לא תרגל') + '</span>' + (W.length ? '<span class="thw">לחיזוק: ' + W.slice(0, 3).map(function (y) { return '<span class="jar">' + esc(y.a.n) + '</span>'; }).join(" ") + '</span>' : '') + '</div><button class="btn primary" data-thgo="' + esc(id) + '" aria-label="דוח ושליחה: ' + esc(p.name) + '">דוח ושליחה</button></li>'; }).join("") + '</ul>'
+    : '<p>עוד אין תלמידים. כשמורה כותב את המייל שלך בכרטיס של תלמיד, התלמיד מופיע כאן עם הדוח שלו.</p>') + (!matTeam ? '<form id="thadd" class="plrow"><label class="field"><span>הוספת תלמיד</span><input id="thn" maxlength="40"></label><button class="btn" type="submit">הוספה</button></form>' : '') + '</section>';
+}
+function thWork(id, j) {
+  var p = matNorm(P[id]), A = rwAreas(j), miss = A.some(function (a) { return a.w; }) && !secHas(p, "write"), L = p.fls.filter(function (x) { return x.by && x.by.j === j && !x.fr; }).sort(function (a, b) { return b.t - a.t; }), T = (p.tasks || []).filter(function (t) { return t.by && t.by.j === j; }).sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0) || b.t - a.t; });
+  var sent = function (it) { return rwOpen(p, it); }, sb = function (it) { var s = sent(it); return '<button class="btn sm' + (s ? '' : ' primary') + '" data-ths="' + esc(rwKey(it)) + '"' + (s ? ' disabled' : '') + ' aria-label="שליחה לתלמיד: ' + esc(it.n) + '">' + (s ? 'נשלח' : 'שליחה') + '</button>'; };
+  var h = '<div class="crumb"><button class="btn quiet sm" id="thback">‹ לכל התלמידים</button></div><section class="card cdhead"><div class="cdwho"><span class="cdav" aria-hidden="true">' + esc(String(p.name || "?").charAt(0)) + '</span><div><h1>' + esc(p.name) + '</h1><span class="small">' + esc(secLabel(p)) + '</span></div></div><div class="cdacts">' +
+    (secHas(p, "read") ? '<button class="btn" data-threp="stats">דוח קריאה מלא</button>' : '') + (secHas(p, "write") ? '<button class="btn" data-threp="wstats">דוח כתיבה מלא</button>' : '') + '</div></section>';
+  h += rwFocusHTML(p, id) + matInHTML(id);
+  h += '<section class="card jbox rwcard j-' + j + '" id="thsend"><h2>חומרי טיפול ושליחה</h2><p class="small">כל חומר אפשר לפתוח לעבודה משותפת בטיפול, או לשלוח לתלמיד כמשימה. בשני המקרים התוצאה נכנסת לדוח.</p><p class="recgood" id="thmsg" role="status"' + (TH.msg ? '' : ' hidden') + '>' + esc(TH.msg) + '</p>' +
+    (miss ? '<p class="rwnote">התלמיד רשום רק בסולם הקריאה, ולכן תרגילי הכתיבה סגורים. <button class="btn sm" id="thwr">פתיחת סולם הכתיבה</button></p>' : '') +
+    '<label class="field thdue"><span>לבצע עד</span><input type="date" id="thdue" value="' + (TH.due || ymdIn(Date.now() + 7 * PD)) + '"></label>' +
+    A.map(function (a) { var I = rwItems(a, p); if (!I.length) return ''; return '<details class="rwd" data-thd="' + a.id + '"' + (TH.open[a.id] ? ' open' : '') + '><summary><b>' + esc(a.n) + '</b> <span class="small">' + (I.length === 1 ? 'חומר אחד' : I.length + ' חומרים') + '</span></summary><ul class="thi">' + I.map(function (x) { var k = esc(rwKey(x)); return '<li><span>' + (x.k === "own" ? '<span class="small">מטלה לבית</span> ' : '') + esc(x.n) + '</span><span class="thb">' + (x.k === "own" ? '' : '<button class="btn sm" data-thw="' + k + '" aria-label="עבודה יחד עכשיו: ' + esc(x.n) + '">לעבוד יחד</button>') + (x.k === "ws" ? '<button class="btn sm" data-thp="' + esc(x.ref) + '" aria-label="הדפסה: ' + esc(x.n) + '">הדפסה</button>' : '') + sb(x) + '</span></li>'; }).join("") + '</ul></details>'; }).join("") +
+    '<h3>הקבצים שלי</h3>' + (L.length ? '<ul class="thi">' + L.map(function (x) { return '<li><span>' + esc(x.n) + ' <span class="small">' + fmtD(x.t) + '</span></span><span class="thb"><button class="btn sm" data-thf="' + esc(x.id) + '" aria-label="פתיחה: ' + esc(x.n) + '">פתיחה</button>' + sb({ k: "file", ref: x.id, n: x.n }) + (TH.del === x.id ? '<button class="btn sm" data-thfy="' + esc(x.id) + '">כן, למחוק</button><button class="btn sm quiet" data-thfn="1">ביטול</button>' : '<button class="btn sm quiet" data-thfx="' + esc(x.id) + '" aria-label="מחיקה: ' + esc(x.n) + '">מחיקה</button>') + '</span></li>'; }).join("") + '</ul>' : '<p class="small">דף עבודה או דף תרגול משלך: פותחים אותו בטיפול, או שולחים אותו לתלמיד.</p>') +
+    '<div class="nav-row">' + matUp('id="thfile"', "העלאת קובץ (PDF או תמונה)", "application/pdf,image/jpeg,image/png,image/webp,.pdf", " multiple") + '</div><form id="thown" class="plrow"><label class="field"><span>מטלה במילים שלך</span><input id="tht" maxlength="160"></label><button class="btn" type="submit">שליחה</button></form></section>';
+  h += '<section class="card" data-private="1"><h2>מה שלחתי</h2>' + (T.length ? '<ul class="pllist">' + T.slice(0, 30).map(function (t) { return '<li><span><b>' + esc(taskTitle(t)) + '</b><span class="small">' + thState(p, t) + '</span></span>' + (t.done ? '' : '<button class="btn sm quiet" data-thx="' + esc(t.id) + '" aria-label="ביטול: ' + esc(taskTitle(t)) + '">ביטול</button>') + '</li>'; }).join("") + '</ul>' : '<p class="small">עוד לא נשלחו משימות.</p>') + '</section>';
+  return h;
+}
+function renderThera() {
+  var j = myJob(), id = TH.id && P[TH.id] ? TH.id : ""; TH.id = id; if (id) curId = id;
+  $("main").innerHTML = '<div id="admbody" class="thera">' + (id ? thWork(id, j) : '<section class="adm-head"><div><h1>שלום, ' + esc(TEACH.n) + '</h1><p class="small">' + esc(JOBS[j].n) + '</p></div><div class="nav-row"><button class="btn sm" id="tdme">האזור האישי</button><button class="btn quiet sm" id="tdout">יציאה</button></div></section>' + thList(j)) + '</div>';
+  var msg = function (t) { TH.msg = t; rwRe(); TH.msg = ""; }, due = function () { return $("thdue") ? ymdOut($("thdue").value) : Date.now() + 7 * PD; };
+  if ($("tdme")) $("tdme").addEventListener("click", meGo); if ($("tdout")) $("tdout").addEventListener("click", teacherOut);
+  each("[data-thgo]", function (b) { b.addEventListener("click", function () { thOpen(b.getAttribute("data-thgo")); }); });
+  if ($("thadd")) $("thadd").addEventListener("submit", function (e) { e.preventDefault(); var n = $("thn").value.trim(); if (!n) return; var i = uid(); P[i] = newProfile(n, 1); P[i].sec = "both"; uiLearnerDefaults(P[i]); P[i].pc = pcNew(pcUsed()); persist(i); paRebuild(); renderThera(); });
+  if (!id) return; var p = P[id];
+  $("thback").addEventListener("click", function () { TH.id = ""; curId = null; go("tdash"); window.scrollTo(0, 0); });
+  each("[data-threp]", function (b) { b.addEventListener("click", function () { var v = b.getAttribute("data-threp"); SEC = v === "wstats" ? "write" : "read"; applySettings(); go(v); }); });
+  if ($("thwr")) $("thwr").addEventListener("click", function () { p.sec = "both"; persist(id); msg("סולם הכתיבה נפתח לתלמיד."); });
+  $("thdue").addEventListener("change", function () { TH.due = this.value; }); each("[data-thd]", function (d) { d.addEventListener("toggle", function () { TH.open[d.getAttribute("data-thd")] = d.open; }); }); upKeys($("thsend"));
+  var send = function (it) { if (it && rwAdd(p, it, due())) { persist(id); snd("good"); msg("נשלח לתלמיד: " + taskTitle(it) + "."); } else msg("המשימה הזאת כבר מחכה לתלמיד."); }, file = function (i) { return p.fls.filter(function (x) { return x.id === i; })[0]; };
+  each("[data-ths]", function (b) { b.addEventListener("click", function () { var it = rwParse(b.getAttribute("data-ths")); if (it && it.k === "file") it.tx = (file(it.ref) || {}).n; send(it); }); });
+  $("thown").addEventListener("submit", function (e) { e.preventDefault(); var t = $("tht").value.trim(); if (!t) { $("tht").focus(); return; } send({ k: "own", tx: t }); });
+  each("[data-thx]", function (b) { b.addEventListener("click", function () { p.tasks = p.tasks.filter(function (t) { return t.id !== b.getAttribute("data-thx"); }); persist(id); msg("המשימה בוטלה."); }); });
+  /* together now: the learner's own screen, so the result is saved for the learner */
+  each("[data-thw]", function (b) { b.addEventListener("click", function () { var it = rwParse(b.getAttribute("data-thw")); stuScreen(id); taskOpen(Object.assign({ t: Date.now() }, it)); }); });
+  each("[data-thp]", function (b) { b.addEventListener("click", function () { var c = b.getAttribute("data-thp"), S = wsGen(c, wsLevel(p, c).lv, ((p.wsn || {})[c] || 0) + 1), m = $("thmsg"); m.hidden = false; m.textContent = "מכין קובץ להדפסה…"; b.disabled = true; wsPdfMake(false, S, null).then(function (pdf) { b.disabled = false; m.textContent = "הקובץ מוכן."; saveFile("דף-עבודה-" + WSC[c].n.replace(/\s+/g, "-") + "-רמה-" + S.lv + ".pdf", pdf); }, function () { b.disabled = false; m.textContent = "לא הצלחתי להכין את הקובץ. בודקים את החיבור ומנסים שוב."; }); }); });
+  each("[data-thf]", function (b) { b.addEventListener("click", function () { var x = file(b.getAttribute("data-thf")); if (x) flShow(x, msg); }); });
+  each("[data-thfx]", function (b) { b.addEventListener("click", function () { TH.del = b.getAttribute("data-thfx"); rwRe(); }); }); each("[data-thfn]", function (b) { b.addEventListener("click", function () { TH.del = ""; rwRe(); }); });
+  each("[data-thfy]", function (b) { b.addEventListener("click", function () { var x = file(b.getAttribute("data-thfy")); TH.del = ""; if (!x) return; b.disabled = true; flDel(p, id, "doc", x).then(function () { msg("הקובץ נמחק."); }, function () { msg("המחיקה לא הצליחה. מנסים שוב."); }); }); });
+  $("thfile").addEventListener("change", function () { var fs = Array.prototype.slice.call(this.files || []).slice(0, 6), n = 0, bad = "", i = 0; this.value = ""; if (!fs.length) return; $("thmsg").hidden = false; $("thmsg").textContent = "מעלה…"; var one = function () { if (i >= fs.length) { if (V.view === "tdash" && TH.id === id) msg((n ? (n === 1 ? "הקובץ נשמר." : n + " קבצים נשמרו.") : "") + (bad ? " " + bad : "")); return; } flSave(id, fs[i++]).then(function () { n++; one(); }, function (e) { bad = flErr(e); one(); }); }; one(); });
+}
 (function () {
+  var oT = renderTDash; renderTDash = function () { if (TEACH && isThera()) { paRebuild(); try { if (!ASM.list) asmLoad(); } catch (e) {} renderThera(); applySettings(); return; } return oT.apply(this, arguments); };
+  var oS = tStu; tStu = function () { if (TEACH && isThera()) { if (V.view === "tdash") renderThera(); return; } var r = oS.apply(this, arguments), h = $("admbody"), c = h && h.querySelector(".matin"); if (c) h.insertBefore(c, h.firstChild); return r; };
+  /* a therapist has no plan and no card: every way to them leads to the learner's page */
+  var oR = render; render = function () { if (isThera() && (V.view === "plan" || V.view === "card" || V.view === "group" || V.view === "lmap" || V.view === "wsprint" || V.view === "mt")) { if ((V.view === "plan" || V.view === "card") && P[curId]) TH.id = curId; V.view = "tdash"; } return oR.apply(this, arguments); };
   var oD = roleDashHTML; roleDashHTML = function () { return (RL.pick ? '' : matInHTML()) + oD.apply(this, arguments); };
-  var oP = renderPlan; renderPlan = function () { var r = oP.apply(this, arguments); if (cur() && V.view === "plan" && ROLE === "teacher") { var h = matInHTML(curId), e = $("rwfocus"); if (h && e) e.insertAdjacentHTML("afterend", h); } return r; };
-  var oT = tStu; tStu = function () { var r = oT.apply(this, arguments), h = $("admbody"), c = h && h.querySelector(".matin"); if (c) h.insertBefore(c, h.firstChild); return r; }; /* what is new comes first */
-  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-matgo]"); if (!b || !cur()) return; MAT.id = curId; MAT.sel = {}; TD.tab = "mats"; go("tdash"); });
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-matgo]"); if (!b || !cur()) return; CD.tab = "team"; go("card"); });
 })();
 /* ===== MATS-END ===== */
 
@@ -25932,11 +26033,11 @@ function sbShareBind(id) {
 })();
 /* once a minute, while staff look at the dashboard: what the others sent or changed */
 function sbShareTick() {
-  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan", "card"].indexOf(V.view) < 0) return Promise.resolve();
+  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan"].indexOf(V.view) < 0 && !(V.view === "card" && CD.tab !== "team")) return Promise.resolve();
   var n0 = 0, cnt = function () { return matIds().reduce(function (a, id) { return a + matIn(id).filter(function (m) { return !m.sn; }).length; }, 0); }; n0 = cnt();
   return sbSharePull().then(function (c) { if (!c.length) return; c.forEach(function (id) { if (!SHARED[id]) persist(id); });
     var ae = document.activeElement, busy = $("matbox") || ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName); if (V.view === "tdash" && TD.tab === "stu" && !TD.edit && !busy) { var y = window.scrollY; tStu(); window.scrollTo(0, y); }
-    if (cnt() > n0) { var t = document.createElement("div"); t.className = "h2toast show"; t.setAttribute("role", "status"); t.innerHTML = '<span class="h2bi">✉</span><div><b>התקבל חומר חדש</b><span>מחכה בלוח, בלשונית התלמידים</span></div>'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
+    if (cnt() > n0) { var t = document.createElement("div"); t.className = "h2toast show"; t.setAttribute("role", "status"); t.innerHTML = '<span class="h2bi">✉</span><div><b>התקבל חומר חדש</b><span>מחכה ברשימת התלמידים</span></div>'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
   }, function () {});
 }
 setInterval(sbShareTick, 60000);
@@ -25947,7 +26048,7 @@ matTeam = function (id, cb) {
 };
 matTeam.add = function (id, em, cb) {
   var k = sbShareKey(id); sbFlush().then(function () { return SB.cli.rpc("share_learner", { p_k: k, p_email: em }); }).then(function (r) {
-    if (r.error) return cb("ההוספה נכשלה. מנסים שוב בעוד רגע."); if (r.data === "not_found") return cb("לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור."); if (r.data === "self") return cb("זה המייל שלך.");
+    if (r.error) return cb("ההוספה נכשלה. מנסים שוב בעוד רגע."); if (r.data === "not_found") return cb("לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור.", 0, 1); if (r.data === "self") return cb("זה המייל שלך.");
     SB.share.mine[k] = 1; cb((r.data || em) + " נוסף/ה לצוות.", 1);
   }, function () { cb("ההוספה נכשלה."); });
 };

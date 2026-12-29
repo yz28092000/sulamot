@@ -120,11 +120,11 @@ function sbShareBind(id) {
 })();
 /* once a minute, while staff look at the dashboard: what the others sent or changed */
 function sbShareTick() {
-  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan", "card"].indexOf(V.view) < 0) return Promise.resolve();
+  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan"].indexOf(V.view) < 0 && !(V.view === "card" && CD.tab !== "team")) return Promise.resolve();
   var n0 = 0, cnt = function () { return matIds().reduce(function (a, id) { return a + matIn(id).filter(function (m) { return !m.sn; }).length; }, 0); }; n0 = cnt();
   return sbSharePull().then(function (c) { if (!c.length) return; c.forEach(function (id) { if (!SHARED[id]) persist(id); });
     var ae = document.activeElement, busy = $("matbox") || ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName); if (V.view === "tdash" && TD.tab === "stu" && !TD.edit && !busy) { var y = window.scrollY; tStu(); window.scrollTo(0, y); }
-    if (cnt() > n0) { var t = document.createElement("div"); t.className = "h2toast show"; t.setAttribute("role", "status"); t.innerHTML = '<span class="h2bi">✉</span><div><b>התקבל חומר חדש</b><span>מחכה בלוח, בלשונית התלמידים</span></div>'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
+    if (cnt() > n0) { var t = document.createElement("div"); t.className = "h2toast show"; t.setAttribute("role", "status"); t.innerHTML = '<span class="h2bi">✉</span><div><b>התקבל חומר חדש</b><span>מחכה ברשימת התלמידים</span></div>'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000); }
   }, function () {});
 }
 setInterval(sbShareTick, 60000);
@@ -135,7 +135,7 @@ matTeam = function (id, cb) {
 };
 matTeam.add = function (id, em, cb) {
   var k = sbShareKey(id); sbFlush().then(function () { return SB.cli.rpc("share_learner", { p_k: k, p_email: em }); }).then(function (r) {
-    if (r.error) return cb("ההוספה נכשלה. מנסים שוב בעוד רגע."); if (r.data === "not_found") return cb("לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור."); if (r.data === "self") return cb("זה המייל שלך.");
+    if (r.error) return cb("ההוספה נכשלה. מנסים שוב בעוד רגע."); if (r.data === "not_found") return cb("לא נמצא חשבון מאושר עם המייל הזה. מי שמצטרף צריך להירשם לאתר ולקבל אישור.", 0, 1); if (r.data === "self") return cb("זה המייל שלך.");
     SB.share.mine[k] = 1; cb((r.data || em) + " נוסף/ה לצוות.", 1);
   }, function () { cb("ההוספה נכשלה."); });
 };
