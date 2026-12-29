@@ -40,5 +40,5 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   console.log('report', (await pg.locator('.wrevrep').innerText()).replace(/\s+/g, ' ').slice(0, 300));
   console.log('practice', (await pg.locator('section.card:has(h2:text("מה כדאי לתרגל"))').innerText()).replace(/\s+/g, ' ').slice(0, 300));
   await pg.locator('.wrevrep').screenshot({ path: '/tmp/wrev_rep.png' });
-  await pg.evaluate(id => { stuScreen(id); }, id); await pg.waitForTimeout(600); console.log('learner card', (await pg.locator('.wrevme').innerText()).replace(/\s+/g, ' ')); await pg.locator('.wrevme').screenshot({ path: '/tmp/wrev_me.png' });
+  await pg.evaluate(id => { stuScreen(id); go('sarea'); }, id); await pg.waitForTimeout(600); console.log('learner card', (await pg.locator('.wrevme').innerText()).replace(/\s+/g, ' ')); await pg.locator('.wrevme').screenshot({ path: '/tmp/wrev_me.png' });
   console.log('ERRS', errs); await b.close(); })();

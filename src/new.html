@@ -3460,6 +3460,12 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .wsib, .wsit > div { min-width: 0; } .wsmr select { max-width: 100%; }
 @media (max-width: 640px) { .wsmr select { flex: 1 1 100%; min-width: 0; width: 100%; } .wstb { flex-wrap: wrap; } .wsheet { min-width: 0; grid-template-columns: minmax(0, 1fr); } }
 
+/* a level for every subject (teacher's plan), and the end of the mapping test */
+.pds { display: grid; gap: 10px; margin: 10px 0 14px; } .pdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 20px; background: var(--lx); }
+.pdn { display: grid; gap: 2px; flex: 1 1 240px; min-width: 0; } .pdn b { font-weight: 500; font-size: 1.12rem; } .pdl { display: flex; flex-wrap: wrap; gap: 6px; } .pdl .chip { min-width: 44px; min-height: 44px; }
+.plplan .plsum { margin-top: 18px; } .plplan .plsum h3 { margin: 0; }
+.plnx ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; } .plnx li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 18px; border-radius: 18px; background: var(--lx); } .plnx li b { font-weight: 500; }
+
 /* LUXCSS-END */
 </style>
 
@@ -3608,7 +3614,7 @@ function nq(s, st) {
   var v = (st && st.nk && st.nk[s]) || NK[s] || s; return m === "2" ? nkPart(v) : v;
 }
 /* vowels: "1" full, "2" only on hard words, "0" none, "a" by the learner's level: full in 1-2, hard words in 3, none from 4 */
-function nkMode(p) { var k = p.set.nk; if (k === "a" || k === undefined) k = p.level <= 2 ? "1" : (p.level === 3 ? "2" : "0"); return k; }
+function nkMode(p) { var k = p.set.nk; if (k === "a" || k === undefined) { var l = dHas(p) && p.sec !== "write" ? Math.min(dLv(p, "wd"), dLv(p, "fl")) : p.level; k = l <= 2 ? "1" : (l === 3 ? "2" : "0"); } return k; } /* vowels by how well the learner reads words, not by comprehension */
 var HARDW = null;
 function nkHard() {
   if (HARDW) return HARDW; var f = {}; HARDW = {};
@@ -3687,6 +3693,7 @@ function lsCur(v) {
 function norm(d) {
   d = d && typeof d === "object" ? d : {};
   d.name = typeof d.name === "string" && d.name ? d.name : "ללא שם";
+  if (d.dl && typeof d.dl === "object" && !Array.isArray(d.dl)) Object.keys(d.dl).forEach(function (k) { var v = d.dl[k]; if (!(v >= 1 && v <= 6 && v === Math.round(v))) delete d.dl[k]; }); else delete d.dl;
   d.level = (d.level >= 1 && d.level <= 5 && d.level === Math.round(d.level)) ? d.level : 1;
   d.created = d.created || Date.now();
   d.atts = Array.isArray(d.atts) ? d.atts : [];
@@ -4027,11 +4034,12 @@ function keysFor(p, sid) { var seen = {}; p.atts.forEach(function (a) { if (a.s 
 function keyCount(p) { var n = 0; ST.forEach(function (s) { n += keysFor(p, s.id); }); return n; }
 function totalQ() { return ST.reduce(function (n, s) { return n + s.q.length; }, 0); }
 function rec(p) {
-  var list = p.atts.filter(function (a) { return STORY[a.s] && STORY[a.s].lvl === p.level; }).slice(-8);
+  var L = dLv(p, "cp");
+  var list = p.atts.filter(function (a) { return STORY[a.s] && STORY[a.s].lvl === L; }).slice(-8);
   if (list.length < 8) return { dir: "none", n: list.length };
   var sc = wscore(list);
-  if (sc >= 0.8 && p.level < LEVELS.length) return { dir: "up", sc: sc };
-  if (sc < 0.45 && p.level > 1) return { dir: "down", sc: sc };
+  if (sc >= 0.8 && L < LEVELS.length) return { dir: "up", sc: sc };
+  if (sc < 0.45 && L > 1) return { dir: "down", sc: sc };
   return { dir: "stay", sc: sc };
 }
 function recommended(p) {
@@ -4039,7 +4047,7 @@ function recommended(p) {
     var L0 = ST.filter(function (s) { return s.lvl === stuLv(p, "r"); }), lt = {}; (p.reads || []).forEach(function (x) { lt[x.s] = x.t; });
     var k0 = function (s) { return keysFor(p, s.id); }; if (L0.length) return L0.filter(function (s) { return !k0(s); })[0] || L0.filter(function (s) { return k0(s) < (s.q0 || s.q.length); })[0] || L0.slice().sort(function (a, b) { return (lt[a.id] || 0) - (lt[b.id] || 0); })[0];
   }
-  var order = [p.level]; if (p.level < LEVELS.length) order.push(p.level + 1); if (p.level > 1) order.push(p.level - 1);
+  var L = dLv(p, "cp"), order = [L]; if (L < LEVELS.length) order.push(L + 1); if (L > 1) order.push(L - 1);
   for (var i = 0; i < order.length; i++) {
     var pool = ST.filter(function (s) { return s.lvl === order[i] && keysFor(p, s.id) < (s.q0 || s.q.length); });
     var fresh = pool.filter(function (s) { return keysFor(p, s.id) === 0; });
@@ -4111,9 +4119,9 @@ function buildSummary(p, A, PA, R, PR, planes, pplanes, rng) {
   var al = (p.aloud || []).filter(function (x) { return x.t >= rng.from && x.t < rng.to && x.n >= 5; });
   if (al.length) out.push("בקריאה בקול (" + al.length + " פעמים) הדיוק הממוצע שזוהה הוא " + pct(avg(al.map(function (x) { return x.acc; }))) + ". הנתון מבוסס על זיהוי דיבור אוטומטי, ולכן הוא מקורב.");
   var r = rec(p);
-  if (r.dir === "up") out.push("ב־8 התשובות האחרונות בדרגה " + p.level + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לנסות סיפורים בדרגה " + (p.level + 1) + ".");
-  else if (r.dir === "down") out.push("ב־8 התשובות האחרונות בדרגה " + p.level + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לחזור לדרגה " + (p.level - 1) + " ולבנות ביטחון.");
-  else if (r.dir === "stay") out.push("הדרגה הנוכחית (" + p.level + ") מתאימה. כדאי להמשיך בה.");
+  if (r.dir === "up") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לנסות סיפורים בדרגה " + (dLv(p, "cp") + 1) + ".");
+  else if (r.dir === "down") out.push("ב־8 התשובות האחרונות בדרגה " + dLv(p, "cp") + " הציון המשוקלל הוא " + pct(r.sc) + ". אפשר לחזור לדרגה " + (dLv(p, "cp") - 1) + " ולבנות ביטחון.");
+  else if (r.dir === "stay") out.push("הדרגה הנוכחית (" + dLv(p, "cp") + ") מתאימה. כדאי להמשיך בה.");
   else out.push("כדי להמליץ על דרגה נדרשות 8 תשובות בדרגה הנוכחית. עד עכשיו יש " + r.n + ".");
   return out;
 }
@@ -4148,7 +4156,7 @@ function renderHeader() {
       h += '<button data-a="switch">' + (ROLE === "student" ? "יציאה" : "החלפת משתמש") + '</button>';
     }
     h += '</nav>';
-    if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? 'דרגה ' + p.level + ' · ' + (p.writes || []).length + ' תרגילים' : 'דרגה ' + p.level + ' · ' + keyCount(p) + ' שלבים') + '</span></span></div>';
+    if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? (stuLean() ? '' : 'דרגה ' + p.level + ' · ') + (p.writes || []).length + ' תרגילים' : (stuLean() ? '' : 'דרגה ' + p.level + ' · ') + keyCount(p) + ' שלבים') + '</span></span></div>';
   }
   else if (v !== "intro" && v !== "load" && !(v === "sbauth" && typeof SB !== "undefined" && (!SB.mode || SB.mode === "welcome"))) h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
   $("hdr").innerHTML = h;
@@ -4498,6 +4506,7 @@ function renderRead() {
   $("main").innerHTML = '<div class="crumb"><button class="btn quiet sm" id="tolib">חזרה לספרייה</button></div>' +
     '<article class="card"><div><span class="lv lv' + st.lvl + '">דרגה ' + st.lvl + ' · ' + LEVELS[st.lvl - 1].name + '</span> <span class="topic">' + esc(st.topic) + ' · ' + st.words + ' מילים</span></div><h1 style="font-size:1.9rem">' + esc(nq(st.title, st)) + '</h1>' + RSP.b +
     '<p class="small">קרא בקצב שלך. אפשר להקשיב לקטע, למשפט אחד בכל פעם, ולקרוא בקול ולקבל משוב. כשסיימת, ' + (hasQ ? "עוברים לשאלות." : "לוחצים על הכפתור למטה.") + '</p><div class="stgrid" data-picw="1"><div class="stmain">' + ttsBarHTML() + passageHTML(st, null, true) + focusNav() + micHTML() + '</div>' + RSP.p + '</div>' +
+    (stuLean() && st.lvl > Math.min(dLv(cur(), "wd"), dLv(cur(), "fl")) && TTS.ok ? '<p class="tip">אפשר ללחוץ על ״הקראת הקטע״, להקשיב ולעקוב בעיניים, ואז לענות על השאלות.</p>' : '') +
     '<section class="thbox" id="thbox"></section><section class="rrbox" id="rrbox" aria-live="polite"></section>' +
     '<div class="nav-row"><span class="sp"></span><button class="btn primary" id="toq">' + (hasQ ? "סיימתי לקרוא, לשאלות" : "סיימתי לקרוא") + '</button></div></article>';
   bindPassage(st); bindFocusNav(st); rrPaint(); thPaint();
@@ -6529,12 +6538,12 @@ function gmInfo(p, id) {
   return { n: l.length, last: l.length ? l[l.length - 1].sc : null, best: l.length ? Math.max.apply(null, l.map(function (x) { return x.sc; })) : null };
 }
 function gmPickStories(min, max) {
-  var p = cur(); if (p.level >= 4) max += 3;
-  var a = ST.filter(function (s) { return s.lvl === p.level && s.s.length >= min && s.s.length <= max; });
+  var p = cur(); if (gLv() >= 4) max += 3;
+  var a = ST.filter(function (s) { return s.lvl === gLv() && s.s.length >= min && s.s.length <= max; });
   if (a.length < 3) a = ST.filter(function (s) { return s.s.length >= min && s.s.length <= max; });
   return shuffle(a.slice());
 }
-function gmRoots() { var a = ROOTS.filter(function (r) { return r.l <= cur().level; }); return a.length >= 8 ? a : ROOTS.slice(); }
+function gmRoots() { var a = ROOTS.filter(function (r) { return r.l <= gLv(); }); return a.length >= 8 ? a : ROOTS.slice(); }
 
 /* ---------- frame: stage, hud, trail ---------- */
 function gmHeartsHTML() { var h = ""; for (var i = 0; i < 3; i++) h += '<b class="' + (i < GM.lives ? "" : "off") + '">♥</b>'; return '<span class="hhearts" role="img" aria-label="' + GM.lives + ' לבבות">' + h + '</span>'; }
@@ -6669,7 +6678,7 @@ function gmBegin() {
     GM.st = gmPickStories(3, 6)[0]; GM.n = 1; GM.ex.ph = "set"; p.set.gw = GM.ex.wpm; persist(curId);
   } else if (id === "flash") {
     GM.n = 10; GM.items = shuffle(gmWordPool().slice()).slice(0, 10);
-    GM.ex.ms = Math.round((p.level === 1 ? 1500 : (p.level === 2 ? 1100 : (p.level === 3 ? 800 : (p.level === 4 ? 650 : 520)))) * (ex.sp || 1) * (tpOn() ? 1 : 1.5)); GM.ex.min = GM.ex.ms; GM.ex.stage = "ready";
+    GM.ex.ms = Math.round([1500, 1100, 800, 650, 520][gLv("flash") - 1] * (ex.sp || 1) * (tpOn() ? 1 : 1.5)); GM.ex.min = GM.ex.ms; GM.ex.stage = "ready";
   } else if (id === "root") {
     var items = []; shuffle(gmRoots().slice()).slice(0, 8).forEach(function (r) { items.push({ root: r, word: r.w[Math.floor(Math.random() * r.w.length)] }); });
     GM.items = items; GM.n = items.length; GM.ex.hint = false; GM.ex.garden = [];
@@ -6714,7 +6723,7 @@ function gmFinish() {
     GM.saved = true;
     var pc = Math.round(GM.sc / GM.n * 100);
     p.games = p.games || [];
-    if (GM.id !== "place" && GM.id !== "lmp") p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: p.level, x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
+    if (GM.id !== "place" && GM.id !== "lmp") p.games.push({ g: GM.id, t: Date.now(), sc: pc, n: GM.n, ms: Date.now() - GM.t0, lv: gLv(), x: GAMES[GM.id].lv ? GM.ex.lv + 1 : (GM.id === "flash" ? GM.ex.min : (GM.id === "lantern" ? GM.ex.wpm : 0)) });
     if (GAMES[GM.id].lv) { var la = glvGet(p, GM.id); la[GM.ex.lv] = Math.max(la[GM.ex.lv], gmStars(pc)); }
     if (p.games.length > 300) p.games.splice(0, p.games.length - 300);
     if (GM.id === "place") plcFinish(p);
@@ -6850,7 +6859,7 @@ function gmLanternRun(words) {
 
 /* 4. word flash arcade */
 function gmWordPool() {
-  var pool = [], seen = {}, lv = cur().level;
+  var pool = [], seen = {}, lv = gLv();
   function add(w) { w = plain(w).replace(/[^א-ת]/g, ""); if (w.length >= 3 && w.length <= (lv === 1 ? 4 : (lv >= 4 ? 8 : 6)) && !seen[w]) { seen[w] = 1; pool.push(w); } }
   ROOTS.forEach(function (r) { r.w.forEach(add); });
   ST.filter(function (s) { return s.lvl === lv; }).forEach(function (s) { s.s.join(" ").split(/\s+/).forEach(add); });
@@ -7045,7 +7054,7 @@ var GLVD = {
 };
 var LOCKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function glvGet(p, id) { p.glv = p.glv || {}; var a = p.glv[id]; if (!a || a.length !== 5) a = p.glv[id] = [0, 0, 0, 0, 0]; return a; }
-function glvOpen(p, id, k) { return k === 0 || glvGet(p, id)[k - 1] >= 2 || glvGet(p, id)[k] >= 1 || k <= Math.min(4, (p.level || 1) - 1); } /* the next level opens from 70% (two stars) */
+function glvOpen(p, id, k) { return k === 0 || glvGet(p, id)[k - 1] >= 2 || glvGet(p, id)[k] >= 1 || k <= Math.min(4, gLv(id, p) - 1); } /* the next level opens from 70% (two stars) */
 function glvTop(p, id) { var k = 0; while (k < 4 && glvOpen(p, id, k + 1)) k++; return k; }
 function glvMapHTML(id) {
   var p = cur(), a = glvGet(p, id), h = '<ol class="lvmap">';
@@ -7968,7 +7977,7 @@ function crInit() {
   var lv = GM.ex.lv, cf = CRCFG[lv], p = cur(), pool = [];
   ST.forEach(function (st) { st.s.forEach(function (s) { var w = nq(s, st).split(/\s+/).filter(Boolean); if (w.length >= cf.a && w.length <= cf.b && w.join(" ").length <= 48) pool.push({ w: w, lvl: st.lvl }); }); });
   if (pool.length < 3) ST.forEach(function (st) { st.s.forEach(function (s) { var w = nq(s, st).split(/\s+/).filter(Boolean); if (w.length >= 3 && w.length <= 9 && w.join(" ").length <= 60) pool.push({ w: w, lvl: st.lvl }); }); });
-  var mine = pool.filter(function (x) { return x.lvl === p.level; }); if (mine.length >= 3) pool = mine;
+  var mine = pool.filter(function (x) { return x.lvl === gLv(); }); if (mine.length >= 3) pool = mine;
   GM.items = shuffle(pool).slice(0, 3); GM.n = GM.items.length; CR = { lv: lv, cf: cf }; crNew();
 }
 function crNew() { var it = GM.items[GM.i]; CR.placed = []; CR.pile = shuffle(it.w.map(function (w) { return { w: w }; })); CR.hook = null; CR.drop = null; CR.err = 0; CR.miss = 0; CR.done = false; CR.sc = 0; CR.phase = Math.random() * 6; }
@@ -8907,7 +8916,7 @@ function admUsers() {
   else h += '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>פעולות</th></tr></thead><tbody>' + ids.map(function (id) {
     var p = PA[id], ft = p.atts.length ? Math.round(p.atts.filter(function (a) { return a.n === 0; }).length / p.atts.length * 100) + "% הבנה" : "", ws = p.writes.filter(function (w) { return typeof w.acc === "number"; }), wa = ws.length ? Math.round(ws.reduce(function (s, w) { return s + w.acc; }, 0) / ws.length) + "% דיוק" : "", ga = p.games.length ? Math.round(p.games.reduce(function (s, g) { return s + (g.sc || 0); }, 0) / p.games.length * 100) + "% משחקים" : "";
     var conf = ADM.confirm === "u:" + id;
-    return '<tr><td>' + esc(p.name) + (PAT[id] ? '<br><small class="small">המורה: ' + esc(PAT[id]) + '</small>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([ft, wa, ga].filter(Boolean).join(" · ") || "—") + '</td><td class="adacts">' +
+    return '<tr><td>' + esc(p.name) + (PAT[id] ? '<br><small class="small">המורה: ' + esc(PAT[id]) + '</small>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([ft, wa, ga].filter(Boolean).join(" · ") || "—") + '</td><td class="adacts">' +
       (conf ? '<span>למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו?</span> <button class="btn sm" data-aduy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-adno="1">ביטול</button>' :
         '<button class="btn sm primary" data-adrep="' + esc(id) + '">לדוח</button> <button class="btn sm" data-adasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-adud="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }).join("") + '</tbody></table></div>';
@@ -9574,7 +9583,7 @@ function arOthers(r, n, tricky) {
 function arMark(w, r) { var p = arPos(w, r) || []; return w.split("").map(function (ch, i) { return p.indexOf(i) >= 0 ? '<b class="arrl">' + esc(ch) + '</b>' : esc(ch); }).join(""); }
 /* story questions, grouped so each story is read once */
 function arQs(types, n, maxLen, per) {
-  var lv = cur().level;
+  var lv = gLv();
   function col(all) {
     var g = [];
     ST.forEach(function (st) {
@@ -10281,7 +10290,7 @@ function taskHook(kind, ref) {
   var hit = false;
   p.tasks.forEach(function (t) {
     if (t.done) return;
-    var m = (t.k === kind && (!t.ref || t.ref === ref)) || (t.k === "errs" && kind === "game" && ref === "errs") || (t.k === "place" && kind === "game" && ref === "place") || (t.k === "trace" && kind === "game" && ref === "trace");
+    var m = (t.k === kind && (!t.ref || t.ref === ref)) || (t.k === "errs" && kind === "game" && ref === "errs") || (t.k === "place" && kind === "game" && ref === "place" && plTaskDone(p, t)) || (t.k === "trace" && kind === "game" && ref === "trace");
     if (m && t.lm && (kind === "game" || kind === "ws")) { /* a task of the learning map is done only at LMPASS; below it the learner repeats it next time */
       var rs = (kind === "ws" ? p.ws : p.games) || [], la = rs[rs.length - 1], sc = la && (la.g || la.c) === ref && typeof la.sc === "number" ? la.sc : null;
       if (sc !== null && sc < LMPASS) { t.rep = Date.now(); t.lsc = Math.round(sc); hit = true; return; }
@@ -10308,13 +10317,13 @@ function taskStoryLv(p) { var mx = 1; ST.forEach(function (s) { if (s.lvl > mx) 
 function taskLvLabel(t) {
   var p = cur(); if (!p) return "";
   if (t.k === "game" && GAMES[t.ref] && GAMES[t.ref].lv && GLV[t.ref]) return "שלב " + (glvTop(p, t.ref) + 1) + ": " + GLV[t.ref][glvTop(p, t.ref)];
-  if (t.k === "game" && TLVMAP[t.ref]) return t.ref === "eroom" ? "רמה: " + ERLV[TLVMAP.eroom[(p.level || 1) - 1]][0] : "לוח " + TFZS[TLVMAP.tfz[(p.level || 1) - 1]][0];
+  if (t.k === "game" && TLVMAP[t.ref]) return t.ref === "eroom" ? "רמה: " + ERLV[TLVMAP.eroom[gLv("eroom", p) - 1]][0] : "לוח " + TFZS[TLVMAP.tfz[gLv("tfz", p) - 1]][0];
   if (t.k === "ws" && WSC[t.ref]) { var l = wsLevel(p, t.ref).lv; return "רמה " + l + " · " + WSLV[l - 1]; }
   if (t.k === "read") return "דרגה " + taskStoryLv(p);
   return "";
 }
 function taskOpen(t) {
-  var p = cur(), L = (p && p.level) || 1;
+  var p = cur(), L = t.k === "game" ? gLv(t.ref, p) : 1;
   if (t.k === "game" && GAMES[t.ref]) {
     gmOpen(t.ref); GM.ex.tlv = 1;
     if (GAMES[t.ref].lv && GLV[t.ref]) GM.ex.lv = glvTop(p, t.ref);
@@ -10432,8 +10441,7 @@ function renderPlan() {
   if (typeof roleToolboxHTML === "function") h += roleToolboxHTML(p);
 
   /* placement */
-  h += (p.place && p.place.v === 2) ? plPlanHTML(p, par) : '<section class="card"><h2>מבדק מיפוי</h2>' + (p.place ? '<p>נעשה ב־' + fmtD(p.place.t) + '. הדרגה שהומלצה: <b>' + p.place.rec + '</b>.</p><div class="plparts">' + Object.keys(PLPART).map(function (k) { var v = p.place.parts[k]; return v === undefined ? "" : '<span><b>' + v + '%</b>' + PLPART[k] + '</span>'; }).join("") + '</div>' : '<p>עוד לא נעשה. יש מיפוי קריאה ומיפוי כתיבה נפרדים, כל אחד בערך 8 דקות. המבדק מסתגל לתשובות ולמהירות שלהן, וקובע דרגה, שלב וחומר מותאם. התלמיד יכול לעשות אותו גם לבד ממסך המשחקים.</p>') +
-    (par ? '' : '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div>') + '</section>';
+  h += plPlanHTML(p, par);
   h += apSecHTML(p, par);
 
   /* goals */
@@ -11227,7 +11235,7 @@ var SSBANK = ["דני אוכל תפוח.", "הכלב רץ מהר.", "אבא קו
 function ssPool(a, b) {
   var out = [];
   SSBANK.forEach(function (s) { var w = ssWords(s); if (w.length >= a && w.length <= b) out.push({ s: s, w: w, end: (/[?!]$/.exec(s) || ["."])[0], st: "" }); });
-  var me = (cur() && cur().level) || 1;
+  var me = gLv();
   ST.forEach(function (st) { if ((st.lvl || 1) > me + 1) return; st.s.forEach(function (s) {
     if (/[–—\-:;]/.test(s)) return;
     var w = ssWords(s); if (w.length < a || w.length > b) return;
@@ -12335,7 +12343,7 @@ function rqLmIcon(k) {
 /* settings: kept on the learner so the teacher sets them once */
 function rqSet(p) {
   p.set = p.set || {};
-  var s = p.set.rq || {}, d = { lv: p.level <= 2 ? 1 : (p.level === 3 ? 2 : 3), st: 5, sk: [], len: "any", opt: 3, tr: "m", pace: 0, big: 0 };
+  var s = p.set.rq || {}, d = { lv: dLv(p, "cp") <= 2 ? 1 : (dLv(p, "cp") === 3 ? 2 : 3), st: 5, sk: [], len: "any", opt: 3, tr: "m", pace: 0, big: 0 };
   Object.keys(d).forEach(function (k) { if (s[k] === undefined) s[k] = d[k]; });
   p.set.rq = s; return s;
 }
@@ -13261,7 +13269,7 @@ function mnStories() {
   return out;
 }
 ARI.mine = function () {
-  var cf = MNCF[GM.ex.lv], all = mnStories(), lv = cur().level, mine = all.filter(function (x) { return x.st.lvl === lv; }); GM.ex.cf = cf;
+  var cf = MNCF[GM.ex.lv], all = mnStories(), lv = gLv(), mine = all.filter(function (x) { return x.st.lvl === lv; }); GM.ex.cf = cf;
   var pick = shuffle((mine.length >= cf.s ? mine : all).slice()).slice(0, cf.s), items = [];
   pick.forEach(function (x) { x.lab.forEach(function (l, k) { if (l !== null) items.push({ st: x.st, k: k, lab: l, hint: x.hint }); }); });
   GM.items = items; GM.n = items.length;
@@ -13788,7 +13796,7 @@ function wsEvidence(p, C, cat) {
   return { n: v.length, avg: v.length ? Math.round(avg(v)) : null, lab: lab.join(", ") };
 }
 function wsLevel(p, cat) {
-  if (!isGuest(curId)) { var slv = stuLv(p, WSC[cat] && WSC[cat].sec === "write" ? "w" : "r"); return { lv: Math.max(1, Math.min(5, slv)), why: ["הרמה נקבעת לפי הדרגה שנקבעה לתלמיד (" + slv + ")."] }; }
+  if (!isGuest(curId)) { var cd = PDCAT[cat] || (WSC[cat] && WSC[cat].sec === "write" ? "sp" : "cp"), slv = cat === "qword" && dRaw(p, "ph") < 4 ? 1 : dLv(p, cd); return { lv: slv, why: ["הרמה נקבעת לפי הדרגה בנושא ״" + PDOM[cd].n + "״ (" + slv + ")."] }; }
   var C = WSC[cat], ws = (p.ws || []).filter(function (x) { return x.c === cat; }), base = WSB[p.level] || 1, lv, why = [];
   if (ws.length) {
     var last = ws[ws.length - 1]; lv = last.lv + (last.sc >= 85 ? 1 : (last.sc < 50 ? -1 : 0));
@@ -13803,7 +13811,7 @@ function wsLevel(p, cat) {
 }
 function wsScore(p, cat) { var ws = (p.ws || []).filter(function (x) { return x.c === cat; }).slice(-2); if (ws.length) return avg(ws.map(function (x) { return x.sc; })); var ev = wsEvidence(p, WSC[cat], cat); return ev.avg; }
 function wsRecommend(p, sec) {
-  if (stuLean() && p === cur()) { var ltp = stuTopic(p, sec === "write" ? "w" : "r"), ck = stuCats(p, sec); return { c: ltp.wq && ck.indexOf(ltp.wq) >= 0 ? ltp.wq : ck[0], why: "זה הנושא שלומדים עכשיו: " + ltp.n + "." }; }
+  if (stuLean() && p === cur()) return stuWs(p, sec === "write" ? "w" : "r");
   var cats = wsOrd(sec, p), best = null, bs = 999, i;
   for (i = 0; i < cats.length; i++) { var s = wsScore(p, cats[i]); if (s !== null && s < 80 && s < bs) { bs = s; best = cats[i]; } }
   if (best) return { c: best, why: "זה התחום שבו ההצלחה הכי נמוכה כרגע (" + Math.round(bs) + "%), ולכן כדאי לחזק אותו." };
@@ -14064,7 +14072,7 @@ ARI.psfix = function () {
 };
 ARR.psfix = gmQ;
 ARI.psok = function () {
-  var p = cur(), maxD = p && p.level >= 3 ? 3 : (p && p.level >= 2 ? 2 : 1);
+  var maxD = Math.min(3, gLv());
   GM.items = g5pick(psPool(maxD), 10).map(function (x, i) {
     var good = i % 2 === 0, sol = good ? x.s : gpick(psBad(x)), o = ["👍 עוזר", "👎 לא עוזר"];
     return { q: "הפתרון הזה עוזר לפתור את הבעיה?", pre: psCardHTML(x) + '<div class="pssol"><small>הפתרון</small><b>' + esc(sol) + '</b></div>', say: x.p + " " + sol, opts: o, a: good ? 0 : 1, long: 1, ex: good ? psWhy(x) : "זה לא פותר את הבעיה. פתרון שעוזר: <b>" + esc(x.s) + "</b>" };
@@ -14180,12 +14188,13 @@ function lmEval(p, t) {
 /* topics are grouped by the learner's levels 1–5 (not by school grade); the next step starts at the learner's own level */
 var LMGRLV = { "גן": 1, "גן חובה": 1, "גן–א": 1, "א": 1, "א–ב": 2, "א–ג": 2, "ב": 2, "ב–ג": 3, "ב–ד": 3, "ג": 3, "ג–ד": 4, "ג–ה": 4, "ה–ו ומעלה": 5 };
 function lmLv(t) { return t.L || LMGRLV[t.gr] || 3; }
-function lmSorted(k) { return LMAP[k].t.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return lmLv(a.t) - lmLv(b.t) || a.i - b.i; }); }
+function lmSorted(k) { return LMAP[k].t.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return PDL[k].indexOf(tDom(a.t.id)) - PDL[k].indexOf(tDom(b.t.id)) || tDlv(a.t.id) - tDlv(b.t.id) || a.i - b.i; }); } /* by subject, and inside it by level */
 function lmNext(p, k, skip) {
-  var me = Math.max(1, Math.min(5, p.level || 1)), all = lmSorted(k), open = all.filter(function (x) { return lmEval(p, x.t).st !== "done"; });
-  var up = open.filter(function (x) { return lmLv(x.t) >= me; }), down = open.filter(function (x) { return lmLv(x.t) < me; });
-  var out = up.concat(down);
-  return out[skip || 0] ? out[skip || 0].t : null;
+  /* one topic of every open subject, the weakest subject first; then the rest */
+  var out = dOpen(p, k).map(function (d) { return dTopics(p, d)[0]; });
+  dOpen(p, k).forEach(function (d) { dTopics(p, d).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); });
+  if (!out.length) lmSorted(k).forEach(function (x) { if (lmEval(p, x.t).st !== "done") out.push(x.t); });
+  return out[skip || 0] || null;
 }
 function lmCanMark() { return ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv); }
 function lmActs(t, p, big) {
@@ -14203,17 +14212,17 @@ function renderLmap() {
   var nx = lmNext(p, k), nx2 = lmNext(p, k, 1);
   var who = can ? "של " + esc(p.name) : "שלי";
   var h = '<div class="crumb"><button class="btn sm" id="lmback">‹ ' + (ROLE === "teacher" ? "לתוכנית של " + esc(p.name) : "חזרה") + '</button><span class="sp"></span><button class="btn sm" id="lmprint">הדפסה</button></div>' +
-    '<section class="adm-head"><div><h1>מפת הלמידה ' + who + '</h1><p class="small">כל הנושאים מחולקים לפי רמות 1 עד 5. השלב הבא מתחיל ברמה של התלמיד. מה שכבר נעשה בתוכנה מתמלא לבד' + (can ? ', ואפשר גם לסמן ידנית מה כבר נלמד.' : '.') + '</p></div></section>' +
+    '<section class="adm-head"><div><h1>מפת הלמידה ' + who + '</h1><p class="small">הנושאים מסודרים לפי תחומים, ובכל תחום השלב הבא מתחיל בדרגה של התלמיד באותו תחום. מה שכבר נעשה בתוכנה מתמלא לבד' + (can ? ', ואפשר גם לסמן ידנית מה כבר נלמד.' : '.') + '</p></div></section>' +
     '<div class="lmtabs" role="tablist">' + ["r", "w"].map(function (x) { return '<button role="tab" class="chip" data-lmk="' + x + '" aria-selected="' + (x === k) + '" aria-pressed="' + (x === k) + '">' + LMAP[x].n + '</button>'; }).join("") + '</div>' +
     (k === "w" ? '<p><button class="btn" data-lmlf="1">דף מעקב עיצוב אותיות</button></p>' : '') +
     '<div class="lmbar" aria-label="התקדמות"><div style="width:' + Math.round(done / L.t.length * 100) + '%"></div><span>' + done + ' מתוך ' + L.t.length + ' נושאים נלמדו</span></div>';
-  if (nx) h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>' + esc(nx.n) + '</h2><p>' + esc(nx.d) + ' <span class="small">(רמה ' + lmLv(nx) + ' · ' + L.st[nx.s] + ')</span></p><div class="lmacts">' + lmActs(nx, p, true) + '</div>' + (nx2 ? '<p class="small lmafter">ואחר כך: <b>' + esc(nx2.n) + '</b></p>' : '') + '</section>';
+  if (nx) h += '<section class="card lmnext"><span class="lmtag">השלב הבא</span><h2>' + esc(nx.n) + '</h2><p>' + esc(nx.d) + ' <span class="small">(' + PDOM[tDom(nx.id)].n + ')</span></p><div class="lmacts">' + lmActs(nx, p, true) + '</div>' + (nx2 ? '<p class="small lmafter">ואחר כך: <b>' + esc(nx2.n) + '</b></p>' : '') + '</section>';
   else h += '<section class="card lmnext lmall"><h2>כל הנושאים בסולם נלמדו!</h2><p>אפשר לחזור לכל נושא מהטבלה ולתרגל שוב.</p></section>';
   h += '<section class="card"><div class="lmtwrap"><table class="lmtab"><thead><tr><th>#</th><th>נושא</th><th>תחום</th><th>מה כבר נעשה</th><th>מצב</th>' + (can ? '<th>נלמד</th>' : '') + '<th>לתרגול</th></tr></thead><tbody>';
-  var lastL = -1, me = Math.max(1, Math.min(5, p.level || 1));
+  var lastL = "";
   lmSorted(k).forEach(function (x) {
-    var t = x.t, i = x.i, e = ev[i], lv = lmLv(t);
-    if (lv !== lastL) { lastL = lv; h += '<tr class="lmstage' + (lv === me ? " lmme" : "") + '"><th colspan="' + (can ? 7 : 6) + '">רמה ' + lv + ': ' + LEVELS[lv - 1].name + (lv === me ? ' <span class="lmmetag">הרמה ' + (can ? "של " + esc(p.name) : "שלי") + '</span>' : (lv < me ? ' <span class="small">מתחת לרמה: לחזרה לפי הצורך</span>' : "")) + '</th></tr>'; }
+    var t = x.t, i = x.i, e = ev[i], dm = tDom(t.id), rw = dRaw(p, dm);
+    if (dm !== lastL) { lastL = dm; h += '<tr class="lmstage"><th colspan="' + (can ? 7 : 6) + '">' + PDOM[dm].n + (can ? ' <span class="lmmetag">' + (rw === 6 ? "שולט" : "דרגה " + rw) + '</span>' : '') + '</th></tr>'; }
     var stl = { done: "נלמד", prog: "בתהליך", none: "עוד לא" }[e.st], isNx = nx && nx.id === t.id;
     h += '<tr class="lm-' + e.st + (isNx ? ' lmcur' : '') + '"><td>' + (i + 1) + '</td><td><b>' + esc(t.n) + '</b><br><span class="small">' + esc(t.d) + '</span></td><td><span class="small">' + esc(L.st[t.s]) + '</span></td>' +
       '<td>' + (e.lf ? 'דף מעקב: ' + e.lf.m + '/' + e.lf.all + ' שולטים<br>' : '') + (e.n && !(e.lf && e.n === 1) ? e.n + ' תרגולים' + (e.av !== null ? ' · הצלחה ' + e.av + '%' : '') : (e.lf ? '' : '<span class="small">עוד לא תרגל</span>')) + '</td>' +
@@ -14247,9 +14256,7 @@ document.addEventListener("click", function (e) {
 });
 /* ===== LMAP-END ===== */
 /* ===== PLC-BEGIN: מבדק מיפוי — מיפוי קריאה ומיפוי כתיבה בנפרד, לפי חמשת השלבים של מפת הלמידה.
-   מסתגל: מתחילים בשלב 2 (או 3 למי שכבר מתקדם), עולים מהר כשהתשובות נכונות ומהירות, יורדים לשלב שמתחת כשקשה,
-   ועוצרים בשלב שעוד צריך ללמוד. זמן התגובה נמדד: תשובה נכונה ואיטית נחשבת "במאמץ", והיא משפיעה על הדרגה.
-   בסוף: דרגה, שלב, ומה כבר שולט, ומפת הלמידה מתמלאת לפי המבדק. ממנה נבנה "החומר שלי" המותאם.
+   כאן השאלות והמסך של המבדק. המנוע, הדרגה לכל נושא והתצוגה למורה נמצאים בבלוק PDOM.
    התלמיד יכול לעשות אותו לבד (ממסך המשחקים ומדף הבית), והמורה עדיין שולח אותו כמשימה כמו קודם. ===== */
 var PLC_PASS = 67;
 var PLLET = [["ד", "דָּלֶת", ["ר", "ך", "ה"]], ["ב", "בֵּית", ["כ", "נ", "פ"]], ["ח", "חֵית", ["ה", "ת", "ג"]], ["ס", "סָמֶךְ", ["ם", "ט", "מ"]], ["ע", "עַיִן", ["צ", "ש", "ט"]], ["ג", "גִּימֶל", ["נ", "ז", "ו"]], ["ז", "זַיִן", ["ו", "ן", "ג"]], ["ט", "טֵית", ["מ", "ס", "ע"]]];
@@ -14278,9 +14285,6 @@ var PLORDER = [["הילד אכל תפוח אדום.", "אכל הילד אדום 
 var PLPUNCT = [["מה שמך", "?"], ["הלכתי לגן ושיחקתי בכדור", "."], ["איפה שמת את המפתחות", "?"], ["היום אני לומד בבית", "."]];
 var PLOPEN = [["החתול שלי", "אני רוצה לספר על החתול שלי, מיצי.", "לכן הוא ישן הרבה.", "בסוף כולנו הלכנו הביתה.", "וגם הוא אוהב חלב."], ["הטיול השנתי", "בשבוע שעבר יצאנו לטיול השנתי בגליל.", "ואז אכלנו כריכים.", "לכן לקחתי כובע.", "זה היה סוף הטיול."], ["איך מכינים סלט", "בפסקה הזאת אסביר איך מכינים סלט ירקות.", "אחר כך מוסיפים מלח.", "בסוף אוכלים אותו.", "ולכן הוא טעים."]];
 var PLREASON = [["כדאי לקרוא ספרים בחופשה.", "כי קריאה מעשירה את אוצר המילים.", "אני קורא ספרים.", "החופשה מתחילה מחר.", "יש ספרים עבים ודקים."], ["חשוב לשתות מים ביום חם.", "כי הגוף מאבד מים כשחם.", "אני אוהב מיץ.", "ביום חם יש שמש.", "המים נמצאים במקרר."]];
-/* the level the learner starts at, by the first topic not yet mastered */
-var PLLV = { r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, r8: 1, r9: 1, r10: 1, r11: 2, r12: 2, r13: 2, r14: 2, r15: 2, r16: 2, r17: 2, r18: 3, r19: 3, r20: 3, r21: 3, r23: 3, r22: 4,
-  w1: 1, w2: 1, w3: 1, w4: 1, w5: 1, w6: 2, w7: 2, w8: 2, w9: 2, w10: 2, w11: 2, w12: 3, w13: 3, w14: 3, w15: 4, w16: 4, w17: 4 };
 var PLLADN = { r: "מיפוי קריאה", w: "מיפוי כתיבה" };
 function plMC(q, ans, others, ex) { var r = g5opts(ans, others); var it = { q: q, opts: r.opts, a: r.a }; for (var k in ex || {}) it[k] = ex[k]; return it; }
 function plTag(lad, g, s, tp, it) { it.lad = lad; it.g = g; it.s = s; it.tp = tp; it.auto = 0; it.sc = 0; return it; }
@@ -14296,70 +14300,6 @@ function plUnpItem() {
   var x = shuffle(PLUNP)[0], same = PLUNP.filter(function (y) { return y !== x && y[0].charAt(0) === x[0].charAt(0); }), rest = shuffle(PLUNP.filter(function (y) { return y !== x && same.indexOf(y) < 0; }));
   var d = shuffle(same).concat(rest).slice(0, 3).map(function (y) { return y[1]; });
   return plMC("קוראים את המילה ובוחרים את התמונה המתאימה:", x[1], d, { bigw: x[0], emo: 1 });
-}
-function plBuild(lad) {
-  var g = [[], [], [], [], [], []], L = PLLET[Math.floor(Math.random() * PLLET.length)], F = PLFIN[Math.floor(Math.random() * PLFIN.length)];
-  if (lad === "r") {
-    g[0] = [plTag("r", 0, 0, "r1", plOne("rhyme")), plTag("r", 0, 0, "r2", plOne("syl")), plTag("r", 0, 0, "r3", plOne("sound"))];
-    g[1] = [plTag("r", 1, 1, "r4", plMC("איזו מהאותיות היא " + L[1] + "?", L[0], L[2], { letters: 1, say: L[1] })),
-      plTag("r", 1, 1, "r5", plMC("מה הצורה הסופית של האות " + F[0] + "? (כך היא נכתבת בסוף מילה)", F[1], F[2], { letters: 1 })),
-      plTag("r", 1, 1, "r6", plOne("pic"))];
-    g[2] = [plTag("r", 2, 2, "r10", plOne("pic")), plTag("r", 2, 2, "r11", plOne("pref")), plTag("r", 2, 2, "r12", plRootItem())];
-    var fl = shuffle(PLFLU)[0];
-    g[3] = [plTag("r", 3, 3, "r15", { k: "flu", text: fl[0], q: fl[1], opts: g5opts(fl[2], fl.slice(3, 6)).opts, ans: fl[2] }), plTag("r", 3, 3, "r16", plUnpItem())];
-    g[3][0].a = g[3][0].opts.indexOf(fl[2]);
-    var fd = shuffle(PLFIND)[0];
-    g[4] = [plTag("r", 4, 4, "r17", plMC(fd[1], fd[2], fd.slice(3, 6), { preT: fd[0], long: 1 })), plTag("r", 4, 4, "r20", plOne("infer")), plTag("r", 4, 4, "r21", plOne("title"))];
-    var ar = shuffle(PLARG)[0];
-    g[5] = [plTag("r", 5, 4, "r22", plMC(ar[1], ar[2], ar.slice(3, 6), { preT: ar[0], long: 1 }))];
-  } else {
-    g[0] = shuffle(PLTYPE).slice(0, 2).map(function (x) { return plTag("w", 0, 0, "w2", { k: "type", w: x[0], emo: x[1], say: x[0] }); });
-    var sp = shuffle(PLSPACE)[0], fw = shuffle(PLFINW)[0], ah = shuffle(PLAHUY)[0];
-    g[1] = [plTag("w", 1, 1, "w3", plMC("באיזה משפט יש רווח נכון בין המילים?", sp[0], sp.slice(1), { long: 1 })),
-      plTag("w", 1, 1, "w4", plMC("איזו מילה כתובה נכון?", fw[0], fw.slice(1))),
-      plTag("w", 1, 1, "w5", plMC("איזו מילה מתאימה לתמונה וכתובה נכון?", ah[0], ah.slice(2), { big: '<span class="gemo xl">' + ah[1] + '</span>' }))];
-    var spl = shuffle(PLSPELL)[0];
-    g[2] = [plTag("w", 2, 2, "w6", plOne("homo")), plTag("w", 2, 2, "w9", plMC("באיזו מילה יש שגיאת כתיב?", spl[0], spl.slice(1))), plTag("w", 2, 2, "w10", plOne("vtime"))];
-    var od = shuffle(PLORDER)[0], pu = shuffle(PLPUNCT)[0];
-    g[3] = [plTag("w", 3, 3, "w12", plMC("איזה משפט מסודר נכון?", od[0], od.slice(1), { long: 1 })),
-      plTag("w", 3, 3, "w13", plMC("איזה סימן מתאים בסוף המשפט?", pu[1], [".", "?", ","].filter(function (c) { return c !== pu[1]; }), { bigw: pu[0] + " ___", letters: 1 })),
-      plTag("w", 3, 3, "w14", plOne("conn"))];
-    var op = shuffle(PLOPEN)[0];
-    g[4] = [plTag("w", 4, 4, "w15", plMC("איזה משפט מתאים לפתוח פסקה על הנושא: <b>" + op[0] + "</b>?", op[1], op.slice(2), { long: 1 })),
-      plTag("w", 4, 4, "w15", { k: "free", topic: shuffle(PLANT)[0], val: "" })];
-    var rs = shuffle(PLREASON)[0];
-    g[5] = [plTag("w", 5, 4, "w17", plMC("הטענה: <b>" + rs[0] + "</b> איזה משפט הוא נימוק לטענה?", rs[1], rs.slice(2), { long: 1 }))];
-  }
-  return g;
-}
-/* adaptive start: a learner who already showed stage 4 or more (or is at level 3 and up) starts at stage 3;
-   the stages below wait, and come in only if the first stage tested is hard */
-G5INIT.place = function () {
-  var lad = GM.ex.plp === "w" ? "w" : "r", g = plBuild(lad), p = cur(), prev = p && p.place && p.place.v === 2 && p.place[lad];
-  var B = (prev ? (prev.s < 0 || prev.s >= 3) : (p && p.level >= 3)) ? 2 : 1;
-  GM.ex.pls = { lad: lad, held: g, B: B, low: B, fails: 0, quick: false };
-  GM.items = [].concat.apply([], g.slice(B)); GM.n = GM.items.length;
-};
-function plAvg(a) { return a.length ? Math.round(a.reduce(function (s, x) { return s + (x.sc || 0); }, 0) / a.length * 100) : null; }
-/* the test adapts while it runs:
-   - inside a stage: two quick right answers end the stage as passed; two wrong ones end it as hard;
-     after a stage passed quickly and without mistakes, one quick right answer is enough for the next stage;
-   - after a stage: go up, or, if it was hard, go down to the stage below (if it was skipped) and stop going up */
-function plGroupEnd(it) {
-  var S = GM.ex.pls, at = GM.items.indexOf(it), same = GM.items.filter(function (x) { return x.g === it.g; }), k = same.indexOf(it) + 1, done = same.slice(0, k);
-  var full = function (x) { return (x.sc || 0) >= 1; }, zero = function (x) { return !(x.sc > 0); };
-  var early = k < same.length && it.k !== "free" && ((k === 1 && S.quick && full(it)) || (k === 2 && done.every(full)) || (k === 2 && done.every(zero)));
-  if (early) { GM.items = GM.items.filter(function (x, i) { return i <= at || x.g !== it.g; }); same = done; }
-  else if (k < same.length) return;
-  var sc = plAvg(same);
-  if (sc >= PLC_PASS) { S.quick = same.every(function (x) { return full(x) && x.spd === "f"; }); return; }
-  S.quick = false; S.fails++;
-  var lowFail = it.g === S.low && it.g > 0 && S.held[it.g - 1] && S.held[it.g - 1].length && it.g <= S.B;
-  var stop = lowFail || it.g <= 1 || it.g >= 4 || sc < 34 || S.fails >= 2;
-  if (!stop) return;
-  GM.items = GM.items.slice(0, at + 1);
-  if (lowFail) { GM.items = GM.items.concat(S.held[it.g - 1]); S.low = it.g - 1; S.B = it.g - 1; }
-  GM.n = GM.items.length;
 }
 /* response time: a right answer that took long counts as "right with effort" */
 function plSpeed(it) {
@@ -14380,10 +14320,10 @@ function plFreeScore(t) {
   if (w.length && !w.some(function (x) { return hPlain(x).replace(/[^א-ת]/g, "").length > 11; })) s += 10;
   return Math.min(100, s) / 100;
 }
-function plDone(it) { if (it.k !== "flu" && it.k !== "free") { it.rt = Date.now() - it.t0; if (!it.idk) plSpeed(it); } else it.spd = "n"; snd("tick"); GM.mood = "happy"; GM.say = gpick(["ממשיכים.", "יופי, הלאה.", "עונים בשקט, בלי למהר.", "תודה, ממשיכים לשאלה הבאה."]); plGroupEnd(it); gmNext(it.sc || 0); }
+function plDone(it) { if (it.k !== "flu" && it.k !== "free") { it.rt = Date.now() - it.t0; if (!it.idk) plSpeed(it); } else it.spd = "n"; snd("tick"); GM.mood = "happy"; GM.say = gpick(["ממשיכים.", "יופי, הלאה.", "עונים בשקט, בלי למהר.", "תודה, ממשיכים לשאלה הבאה."]); plStep(it); gmNext(it.sc || 0); }
 function plHead(it) {
-  var pc = Math.round(GM.i / Math.max(1, GM.n) * 100);
-  return '<div class="plchead"><span class="pltag">' + PLLADN[it.lad] + '</span><div class="plbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div><span class="small">שאלה ' + (GM.i + 1) + ' מתוך ' + GM.n + '</span></div>';
+  var S = GM.ex.pls, sn = S.all - S.todo.length, pc = Math.round((sn - 1) / S.all * 100 + Math.min(4, GM.items.filter(function (x) { return x.d === it.d; }).indexOf(it)) / 5 * 100 / S.all);
+  return '<div class="plchead"><span class="pltag">' + PDOM[it.d].n + '</span><div class="plbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div><span class="small">נושא ' + sn + ' מתוך ' + S.all + '</span></div>';
 }
 function plIdk() { return '<button class="btn quiet sm plidk" id="plidk">לא יודע, ממשיכים</button>'; }
 function gmPlace() {
@@ -14414,8 +14354,8 @@ function gmPlace() {
   each("[data-po]", function (b) { b.addEventListener("click", function () {
     var i = +b.getAttribute("data-po"); it.ans = i;
     if (it.k === "flu") {
-      var wc = it.text.split(/\s+/).length, wpm = Math.round(wc / Math.max(0.05, (it.ms || 60000) / 60000)); it.wpm = Math.min(400, wpm);
-      it.sc = i !== it.a ? 0 : (wpm >= 60 ? 1 : (wpm >= 40 ? 0.67 : (wpm >= 25 ? 0.4 : 0.25)));
+      var wc = it.text.split(/\s+/).length, wpm = Math.round(wc / Math.max(0.05, (it.ms || 60000) / 60000)); it.wpm = Math.min(400, wpm); it.fast = wpm > 350 ? 1 : 0; /* so fast that the passage was probably not read */
+      it.sc = i !== it.a ? 0 : (it.fast ? 0.5 : (wpm >= it.nm ? 1 : (wpm >= it.nm * 0.65 ? 0.5 : 0.2)));
     } else it.sc = i === it.a ? 1 : 0;
     plDone(it);
   }); });
@@ -14425,122 +14365,10 @@ function gmPlace() {
   if (ta) { var upd = function () { it.val = ta.value; $("plwc").textContent = ta.value.trim().split(/\s+/).filter(Boolean).length; }; upd(); ta.addEventListener("input", upd); $("plok").addEventListener("click", function () { if (!ta.value.trim()) { ta.focus(); return; } it.val = ta.value.trim(); it.sc = plFreeScore(it.val); plDone(it); }); }
   if ($("plidk")) $("plidk").addEventListener("click", function () { it.sc = 0; it.idk = 1; if (it.k === "flu" && !it.ms) it.ms = Date.now() - it.t0; plDone(it); });
 }
-function plcFinish(p) {
-  var lad = GM.ex.plp === "w" ? "w" : "r", items = GM.items.filter(function (x) { return x.lad === lad; });
-  var gs = [0, 1, 2, 3, 4, 5].map(function (g) { return plAvg(items.filter(function (x) { return x.g === g; })); });
-  var F = -1; for (var g = 0; g <= 5; g++) if (gs[g] !== null && gs[g] < PLC_PASS) { F = g; break; }
-  var order = LMAP[lad].t.map(function (t) { return t.id; }), tp = null, sF = 5;
-  if (F >= 0) {
-    var miss = items.filter(function (x) { return x.g === F && (x.sc || 0) < 1; }).sort(function (a, b) { return order.indexOf(a.tp) - order.indexOf(b.tp); });
-    tp = miss.length ? miss[0].tp : items.filter(function (x) { return x.g === F; })[0].tp;
-    sF = items.filter(function (x) { return x.g === F; })[0].s;
-  }
-  var lv = tp ? PLLV[tp] : 5, kn = [];
-  var right = items.filter(function (x) { return x.sc > 0 && x.k !== "free" && x.k !== "flu"; }), slow = right.filter(function (x) { return x.spd === "s"; }).length;
-  var rts = items.filter(function (x) { return x.rt && x.rt < 180000; }).map(function (x) { return x.rt; });
-  var adj = right.length >= 4 && slow / right.length >= 0.5 && lv > 1 ? 1 : 0; lv -= adj;
-  LMAP[lad].t.forEach(function (t) { if (t.s < sF && kn.indexOf(t.id) < 0) kn.push(t.id); });
-  items.forEach(function (x) { if ((x.sc || 0) >= 1 && kn.indexOf(x.tp) < 0 && !items.some(function (y) { return y.tp === x.tp && (y.sc || 0) < 1; })) kn.push(x.tp); });
-  if (F >= 0) kn = kn.filter(function (id) { return id !== tp; });
-  var flu = items.filter(function (x) { return x.k === "flu"; })[0], fr = items.filter(function (x) { return x.k === "free"; })[0];
-  var old = p.place && p.place.v === 2 ? p.place : { v: 2, v1: p.place || null };
-  old[lad] = { t: Date.now(), lv: lv, F: F, s: F >= 0 ? sF : -1, tp: tp, gs: gs, kn: kn, self: GM.ex.plself ? 1 : 0,
-    it: items.map(function (x) { return { tp: x.tp, g: x.g, sc: Math.round((x.sc || 0) * 100) / 100, v: x.val ? String(x.val).slice(0, 80) : undefined }; }),
-    wpm: flu && flu.ans === flu.a ? flu.wpm : null, slow: slow, right: right.length, adj: adj, B: GM.ex.pls ? GM.ex.pls.low : 1,
-    rt: rts.length ? Math.round(rts.reduce(function (a, b) { return a + b; }, 0) / rts.length / 100) / 10 : null, txt: fr && fr.val ? String(fr.val).slice(0, 1500) : "" };
-  old.t = Date.now(); old.rec = lv; old.parts = old.parts || {};
-  if (lad === "r") { if (gs[0] !== null) old.parts.pa = gs[0]; var dd = [gs[1], gs[2]].filter(function (x) { return x !== null; }); if (dd.length) old.parts.dec = Math.round(dd.reduce(function (a, b) { return a + b; }, 0) / dd.length); if (gs[4] !== null) old.parts.comp = gs[4]; }
-  else { var ss = [gs[1], gs[2]].filter(function (x) { return x !== null; }); if (ss.length) old.parts.sp = Math.round(ss.reduce(function (a, b) { return a + b; }, 0) / ss.length); }
-  p.place = old;
-  var main = p.sec === "write" ? "w" : (p.sec === "read" ? "r" : null);
-  if (main === lad) p.level = lv;
-  else if (!main) { var a = [old.r && old.r.lv, old.w && old.w.lv].filter(function (x) { return x >= 1; }); p.level = Math.min.apply(null, a); }
-}
-function plKnown(p, t) { var r = p && p.place && p.place.v === 2 && p.place[t.id.charAt(0)]; return !!(r && r.kn && r.kn.indexOf(t.id) >= 0); }
-function plNext(p, lad, skip) { var r = p.place && p.place[lad], keep = p.level; if (r) p.level = r.lv; var t = lmNext(p, lad, skip); p.level = keep; return t; }
-function plStageList(p, lad) {
-  var r = p.place[lad], st = LMAP[lad].st;
-  return '<ol class="plstages">' + st.map(function (n, s) {
-    var g = s, v = r.gs[g], cls, lab;
-    if (v !== null && v !== undefined) { cls = v >= 90 ? "ok" : (v >= PLC_PASS ? "ok ef" : "no"); lab = v >= 90 ? "שולט" : (v >= PLC_PASS ? "מצליח במאמץ" : "לתרגל"); }
-    else if (r.s < 0 || s < r.s) { cls = "ok as"; lab = "שולט"; }
-    else { cls = "na"; lab = "בהמשך"; }
-    if (r.s === s) { cls += " cur"; lab = "מתחילים כאן"; }
-    return '<li class="' + cls + '"><b>' + (s + 1) + '</b><span>' + esc(n) + '</span><em>' + lab + '</em></li>';
-  }).join("") + '</ol>';
-}
-function plMatHTML(p, lad, teacher) {
-  var r = p.place[lad], ft = r.tp ? LMAP[lad].t.filter(function (t) { return t.id === r.tp; })[0] : null;
-  if (ft && lmEval(p, ft).st === "done") ft = null;
-  var a = ft || plNext(p, lad, 0), b = plNext(p, lad, 0); if (b === a) b = plNext(p, lad, 1);
-  var h = '<div class="plmat"><h3>' + (teacher ? "החומר המותאם" : "החומר שלי") + '</h3>';
-  [a, b].forEach(function (t, i) { if (!t) return; h += '<div class="plmt' + (i ? "" : " first") + '"><span class="lmtag">' + (i ? "אחר כך" : "מתחילים כאן") + '</span><b>' + esc(t.n) + '</b><p class="small">' + esc(t.d) + '</p><div class="lmacts">' + lmActs(t, p, !i) + '</div></div>'; });
-  if (!a) h += '<p>כל הנושאים בסולם הזה כבר שולטים. אפשר לבחור כל נושא במפת הלמידה ולהעמיק.</p>';
-  if (lad === "r") h += '<div class="plmt"><span class="lmtag">קריאה</span><b>סיפור בדרגה ' + r.lv + '</b><p class="small">' + esc(LEVELS[r.lv - 1].desc) + '</p><div class="lmacts"><button class="btn" data-plstory="1">לסיפור מתאים</button></div></div>';
-  return h + '</div>';
-}
-function plSumHTML(p, lad, mode) {
-  var r = p.place && p.place.v === 2 && p.place[lad]; if (!r) return "";
-  var st = r.s >= 0 ? LMAP[lad].st[r.s] : "כל השלבים", tn = r.tp ? (LMAP[lad].t.filter(function (t) { return t.id === r.tp; })[0] || {}).n : "";
-  var tag = mode === "end" ? "section" : "div";
-  var h = '<' + tag + ' class="card plsum" data-plad="' + lad + '"><div class="plsumh"><span class="pltag">' + PLLADN[lad] + '</span><span class="small">' + fmtD(r.t) + (r.self ? " · נעשה לבד" : "") + '</span></div>' +
-    '<h2>המלצה: דרגה ' + r.lv + ' · ' + LEVELS[r.lv - 1].name + '</h2>' + (mode === "teacher" ? '<p class="small plrec">זו המלצה למורה, ולא אבחון. המבדק קצר ועוד לא הושווה למבחן מוכר, ולכן כדאי לבדוק את התוצאה מול מה שרואים בשיעור. אפשר לשנות את הדרגה בכל רגע.</p>' : '<p class="small plrec">זו נקודת התחלה. המורה יכול לשנות אותה.</p>') + '<p class="plwhere">' + (r.s >= 0 ? 'שלב ' + (r.s + 1) + ' מתוך 5: <b>' + esc(st) + '</b>' + (tn ? '. הנושא הראשון לתרגול: <b>' + esc(tn) + '</b>.' : '.') : '<b>כל חמשת השלבים בסולם הצליחו.</b> ממשיכים בדרגה 5 ובעיון.') + '</p>' + plStageList(p, lad);
-  var info = [];
-  if (lad === "r" && r.wpm) info.push("קצב קריאה שקטה בקטע: " + r.wpm + " מילים בדקה");
-  if (r.rt) info.push("זמן תגובה ממוצע: " + r.rt + " שניות לשאלה");
-  if (r.slow) info.push(r.slow + " מתוך " + r.right + " התשובות הנכונות היו איטיות (נכון, אבל במאמץ)");
-  if (info.length) h += '<p class="small pltime">' + info.join(" · ") + '.</p>';
-  if (r.adj) h += '<p class="small pladj">הדרגה הותאמה לפי מהירות התגובה: רוב התשובות היו נכונות אבל איטיות, ולכן מתחילים דרגה אחת למטה כדי לבנות שטף וביטחון.</p>';
-  if (mode === "teacher" && r.txt) h += '<details class="pltxt"><summary>מה התלמיד כתב בכתיבה החופשית</summary><p dir="rtl">' + esc(r.txt) + '</p></details>';
-  if (mode === "teacher") { var wr = r.it.filter(function (x) { return x.v; }).map(function (x) { return esc(x.v); }); if (wr.length && lad === "w") h += '<p class="small">מילים שהוקלדו: ' + wr.join(" · ") + '</p>'; }
-  h += plMatHTML(p, lad, mode === "teacher");
-  if (mode === "teacher") h += '<div class="nav-row"><button class="btn" data-plsend="' + lad + '">שליחת החומר המותאם למשימות של התלמיד</button><button class="btn quiet" data-lmgoto="' + lad + '">מפת הלמידה</button></div>';
-  return h + '</' + tag + '>';
-}
-function plPlanHTML(p, par) {
-  var labs = p.sec === "write" ? ["w", "r"] : ["r", "w"], h = '<section class="card plplan"><h2>מבדק מיפוי</h2><p class="small">מיפוי קריאה ומיפוי כתיבה נפרדים, כל אחד בערך 8 דקות. התלמיד יכול לעשות אותם גם לבד ממסך המשחקים.</p>';
-  labs.forEach(function (lad) { if (p.place[lad]) h += plSumHTML(p, lad, par ? "home" : "teacher"); else if (p.sec === "both" || (lad === "r") === (p.sec !== "write")) h += '<p class="plnone">' + PLLADN[lad] + ': עוד לא נעשה.</p>'; });
-  if (!par) h += '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div>';
-  return h + '</section>';
-}
-function plSend(p, lad) {
-  var now = Date.now(), n = 0, r = p.place[lad], ft = r && r.tp ? LMAP[lad].t.filter(function (t) { return t.id === r.tp; })[0] : null, topics = [];
-  [ft, plNext(p, lad, 0), plNext(p, lad, 1)].forEach(function (t) { if (t && topics.length < 2 && topics.indexOf(t) < 0 && lmEval(p, t).st !== "done") topics.push(t); });
-  topics.forEach(function (t) {
-    var its = lmtItems(t), gs = its.filter(function (x) { return x.k === "game"; }).slice(0, 2), ws = its.filter(function (x) { return x.k === "ws"; }).slice(0, 1);
-    gs.concat(ws).forEach(function (x) { if (p.tasks.some(function (y) { return !y.done && y.k === x.k && y.ref === x.ref; })) return; p.tasks.push({ id: uid(), k: x.k, ref: x.ref, t: now, due: now + 7 * PD, lm: t.id }); n++; });
-  });
-  persist(curId); return n;
-}
-function plcEnd() {
-  var p = cur(), lad = GM.ex.plp === "w" ? "w" : "r", other = lad === "r" ? "w" : "r", g = GAMES.place;
-  var canOther = p.sec === "both" || !p.place[other];
-  $("main").innerHTML = gmCrumb() + '<section class="stage st-place" style="--gc:' + g.col + '"><div class="gpanel gend plend"><div class="gendowl" aria-hidden="true">' + owlSvg("cheer") + '</div><h2>סיימת את ' + PLLADN[lad] + '!</h2><p>תודה. כך יודעים מאיפה כדאי לך להתחיל. הנה מה שיצא, והחומר שמתאים לך.</p></div>' + plSumHTML(p, lad, "end") +
-    '<div class="nav-row plendnav">' + (canOther ? '<button class="btn" data-plgo="' + other + '">עכשיו ' + PLLADN[other] + '</button>' : '') + '<button class="btn primary" id="plhome">לדף הבית</button></div></section>';
-  gmBind(); confetti(24); snd("win"); if (typeof renderHeader === "function") try { renderHeader(); } catch (e) {}
-  $("plhome").addEventListener("click", function () { go("home"); });
-}
-function plOptsHTML() {
-  var p = cur(); if (!GM.ex.plp) GM.ex.plp = (typeof SEC !== "undefined" && SEC === "write") || (p && p.sec === "write") ? "w" : "r";
-  var r = GM.ex.plp === "r";
-  GAMES.place.d = r ? "מיפוי קריאה: צלילים ואותיות, קריאת מילים, שטף והבנת הנקרא. בסוף יודעים באיזו דרגה ובאיזה שלב להתחיל." : "מיפוי כתיבה: אותיות וכללי כתיבה, כתיב נכון, בניית משפט וכתיבת פסקה. בסוף יודעים באיזו דרגה ובאיזה שלב להתחיל.";
-  GSCHED.place = r ? [["בוחרים אותיות ומילים, וקוראים מילים עם ניקוד ובלי ניקוד.", "קוראים קטע קצר בקצב הרגיל ועונים על שאלה.", "קוראים קטעים קצרים ועונים על שאלות הבנה."], "עד 12 שאלות", "6–10 דקות"]
-    : [["בוחרים מילים ומשפטים שכתובים נכון.", "מסדרים משפט, בוחרים סימן פיסוק ומילת קישור.", "כותבים שלושה משפטים על נושא."], "עד 12 שאלות", "6–10 דקות"];
-  return '<div class="row plpick" role="group" aria-label="איזה מיפוי"><span>מה ממפים</span>' + ["r", "w"].map(function (k) { return '<button class="chip" data-plp="' + k + '" aria-pressed="' + (GM.ex.plp === k) + '">' + PLLADN[k] + '</button>'; }).join("") + '</div><p class="small">זה לא מבחן. אם לא יודעים, לוחצים ״לא יודע״ וממשיכים. המבדק נעצר לבד כשמגיעים לשלב שעוד צריך ללמוד.</p>';
-}
+function plKnown(p, t) { var d = tDom(t.id); if (d && dHas(p) && p.place && p.place.d && p.place.d[d]) return tDlv(t.id) < dRaw(p, d); var r = p && p.place && p.place.v === 2 && p.place[t.id.charAt(0)]; return !!(r && r.kn && r.kn.indexOf(t.id) >= 0); }
+function plNext(p, lad, skip) { return lmNext(p, lad, skip); }
 function plOptsBind() { each("[data-plp]", function (b) { b.addEventListener("click", function () { GM.ex.plp = b.getAttribute("data-plp"); snd("tick"); gmIntro(); }); }); }
 function plOpen(lad, self) { gmOpen("place"); GM.ex.plp = lad; if (self) GM.ex.plself = 1; gmIntro(); }
-/* the learner's own entry: a card in the games hub and on the home page */
-function plEntryHTML(p, lad, home) {
-  if (!p || (ROLE === "teacher" && !(typeof STU !== "undefined" && STU && STU.pv))) return "";
-  var r = p.place && p.place.v === 2 && p.place[lad];
-  if (r && home) {
-    var t = r.tp ? LMAP[lad].t.filter(function (x) { return x.id === r.tp; })[0] : null; if (!t || lmEval(p, t).st === "done") t = plNext(p, lad, 0);
-    return '<section class="card plhome"><div><span class="lmtag">לפי ' + PLLADN[lad] + '</span><h2>החומר שלי' + (t ? ': ' + esc(t.n) : '') + '</h2><p class="small">דרגה ' + r.lv + (r.s >= 0 ? ' · שלב ' + (r.s + 1) + ': ' + esc(LMAP[lad].st[r.s]) : '') + '</p></div><div class="lmacts">' + (t ? lmActs(t, p, true) : '') + '<button class="btn quiet" data-plgo="' + lad + '">מבדק חוזר</button></div></section>';
-  }
-  if (r) return '<section class="card plhub"><div><h2>' + PLLADN[lad] + '</h2><p class="small">עשית ב־' + fmtD(r.t) + ': דרגה ' + r.lv + (r.s >= 0 ? ', שלב ' + (r.s + 1) : '') + '. אפשר לעשות שוב אחרי כמה שבועות של תרגול.</p></div><div class="lmacts"><button class="btn" data-plgo="' + lad + '">מבדק חוזר</button></div><details class="plres"><summary>התוצאות והחומר שלי</summary>' + plSumHTML(p, lad, "home") + '</details></section>';
-  return '<section class="card plhub plnew"><div><h2>' + PLLADN[lad] + ': מאיפה כדאי לי להתחיל?</h2><p class="small">כמה שאלות קצרות, בערך 8 דקות. בסוף תקבל דרגה, שלב וחומר שמתאים לך.</p></div><div class="lmacts"><button class="btn primary" data-plgo="' + lad + '">להתחיל ' + PLLADN[lad] + '</button></div></section>';
-}
 (function () {
   var oG = renderGames;
   renderGames = function () {
@@ -15808,7 +15636,7 @@ function h2Badges(p, S) { return H2BADGES.map(function (b) { var r = b.f(p, S); 
 function h2Tasks(p, S, w) {
   var today = S.a.filter(function (x) { return h2Day(x.t) === S.todayK; }), has = function (k) { return today.some(function (x) { return x.k === k || (k === "read" && x.k === "att"); }); };
   var both = p.sec === "both" && !stuLean(), lean = stuLean(), R0 = { n: "לקרוא סיפור אחד", ok: has("read"), act: "story" }, W0 = { n: "לכתוב קטע אחד", ok: has("write"), act: "wpick" };
-  var t = (both ? [R0, W0] : [w ? W0 : R0]).concat([{ n: "לשחק משחק אחד", ok: lean ? today.some(function (x) { return x.k === "game" && x.g !== "place" && gmInLad(x.g, w ? "w" : "r"); }) : has("game"), act: "games" }]);
+  var t = (both ? [R0, W0] : [w ? W0 : R0]).concat(lean && !w && dLv(p, "fl") < dLv(p, "cp") ? [{ n: "לקרוא בקול קטע קצר", sub: "קטע בדרגה שמתאימה לשטף שלך", act: "aloud", ok: (p.aloud || []).some(function (x) { return h2Day(x.t) === S.todayK; }) || (p.reads || []).some(function (x) { return h2Day(x.t) === S.todayK && STORY[x.s] && STORY[x.s].lvl === dLv(p, "fl"); }) }] : [{ n: "לשחק משחק אחד", ok: lean ? today.some(function (x) { return x.k === "game" && x.g !== "place" && gmInLad(x.g, w ? "w" : "r"); }) : has("game"), act: "games" }]);
   if (lean) { var stp = stuStepTask(p, w ? "w" : "r"); if (stp) t.push(stp); }
   else (both ? ["r", "w"] : [w ? "w" : "r"]).forEach(function (k) {
     var nx = typeof lmNext === "function" ? lmNext(p, k) : null, g = nx && lmGames(nx)[0];
@@ -15816,8 +15644,7 @@ function h2Tasks(p, S, w) {
   });
   /* a worksheet at the learner's own level: the recommended area, opened at the level wsLevel picks */
   try {
-    var wsec = w ? "write" : "read", rc = typeof wsRecommend === "function" ? wsRecommend(p, wsec) : null, ltp = lean && stuTopic(p, w ? "w" : "r");
-    if (rc && ltp && ltp.wq && WSC[ltp.wq] && WSC[ltp.wq].sec === wsec) rc = { c: ltp.wq };
+    var wsec = w ? "write" : "read", rc = typeof wsRecommend === "function" ? wsRecommend(p, wsec) : null;
     if (rc && WSC[rc.c]) {
       var wl = wsLevel(p, rc.c).lv;
       t.push({ n: "למלא דף עבודה: " + WSC[rc.c].n + " (רמה " + wl + ")", ok: (p.ws || []).some(function (x) { return x.t && h2Day(x.t) === S.todayK && WSC[x.c] && WSC[x.c].sec === wsec; }), act: "ws:" + rc.c });
@@ -15854,6 +15681,7 @@ function h2Bind(p, w) {
     b.addEventListener("click", function () {
       var a = b.getAttribute("data-h2t"); snd("tick");
       if (a === "story") { var s = taskStory(p) || recommended(p); if (s) startStory(s.id); }
+      else if (a === "aloud") { var al = stuAloud(p); if (al) startStory(al.id); }
       else if (a.indexOf("g:") === 0) gmOpen(a.slice(2));
       else if (a.indexOf("ws:") === 0) { if (WSC[a.slice(3)]) wsOpen(a.slice(3)); else go("worksheets"); }
       else go(a);
@@ -17013,7 +16841,7 @@ function tStu() {
   else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
     if (TD.edit === id) return orgEditRow(id);
-    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% דיוק" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdcard="' + esc(id) + '">כרטיס</button> <button class="btn sm" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }) + '</tbody></table></div></section>';
@@ -19867,7 +19695,7 @@ function orgBind() {
 /* levels 4 and 5: the title and inference games take their items from the learner's own level */
 (function () {
   if (typeof G5INIT !== "object") return;
-  function hi() { var p = cur(); return p && p.level >= 4 ? p.level : 0; }
+  function hi() { var l = cur() ? gLv(GM.id === "infer" ? "infer" : "title") : 0; return l >= 4 ? l : 0; }
   var oT = G5INIT.title, oI = G5INIT.infer;
   G5INIT.title = function () {
     var lv = hi(); if (!lv || GM.id !== "title") return oT.apply(this, arguments);
@@ -22199,7 +22027,7 @@ function gjItems(w) {
   if (w === 1) return [].concat(gjLm([["r8", 1], ["r8", 2]], 3), gjLm([["r11", 1], ["r11", 0]], 3), gjLm([["r19", 1]], 3), gjLm([["r19", 0], ["r11", 2], ["r5", 1]], 3));
   if (w === 2) return [].concat(gjLm([["r12", 2], ["r12", 1]], 3), gjLm([["r12", 0], ["r13", 1], ["r12", 1]], 3), gjLm([["r19", 2], ["r19", 0]], 3), gjLm([["r12", 3], ["r13", 2], ["r12", 2]], 3));
   if (w === 3) { var A = gjSent(0, 4), B = gjSent(8, 4), C = gjSent(16, 4); return A.slice(0, 3).concat(B.slice(0, 3), C.slice(0, 3), [A[3], B[3], C[3]]); }
-  var l = Math.max(2, Math.min(4, (cur() && cur().level) || 2)), out = []; g5pick(MTX.filter(function (x) { return x.l === l; }), 4).forEach(function (x) { out = out.concat(gjPass(x)); }); return out;
+  var l = Math.max(2, Math.min(4, cur() ? dLv(cur(), "cp") : 2)), out = []; g5pick(MTX.filter(function (x) { return x.l === l; }), 4).forEach(function (x) { out = out.concat(gjPass(x)); }); return out;
 }
 ARI.gjump = function () {
   var p = cur(), w = GM.ex.lv || 0, sv = p.gjs && p.gjs[w]; GM.items = gjItems(w); GM.n = GM.items.length; GM.ex.w = w; GM.ex.st = 0;
@@ -22987,7 +22815,6 @@ TCH.r25 = ["שואלים על הסיפור ארבע שאלות: מי? מתי? א
 (function () {
   var A = LMAP.r.t, at = A.map(function (t) { return t.id; }).indexOf("r18") + 1;
   A.splice(at, 0, { id: "r24", s: 4, gr: "ב–ד", n: "מבנה הסיפור: התחלה, אמצע וסוף", d: "מזהים את חלקי הסיפור: פתיחה, בעיה, מה עשו וסוף.", g: ["strain", "smiss", "sbuild", "film"], ws: ["qstory"], wq: "qstory" }, { id: "r25", s: 4, gr: "ב–ד", n: "דמויות, זמן, מקום ורגשות", d: "מי בסיפור, מתי ואיפה הוא קורה, ומה הדמויות מרגישות.", g: ["spaint", "sfeel", "feelg"], ws: ["qstory"], wq: "qstory" });
-  PLLV.r24 = 2; PLLV.r25 = 2;
   LMAP.w.t.forEach(function (t) { if (t.id === "w16") t.g = (t.g || []).concat(["sbuild"]); });
 })();
 
@@ -23403,22 +23230,243 @@ var WQC2 = {
 });
 /* ===== WSQ2-END ===== */
 
+/* ===== PDOM-BEGIN: a level for every subject. Reading: sounds and letters, words, fluency, comprehension. Writing: spelling, sentence, text.
+   p.dl[subject] = 1..5, or 6 = mastered (skill subjects only). p.level is only their rounded average, for lists and reports;
+   p.dlb = the p.level that belongs to p.dl: if p.level was changed elsewhere, that general level holds for all subjects.
+   lv = the level at which each topic of the learning map is learned. ===== */
+var PDOM = {
+  ph: { lad: "r", n: "צלילים ואותיות", sk: 1, lv: { r1: 1, r2: 1, r3: 2, r4: 3, r5: 3, r6: 4, r7: 4, r8: 5, r9: 5 } },
+  wd: { lad: "r", n: "קריאת מילים", sk: 1, lv: { r10: 1, r11: 2, r12: 3, r13: 4, r19: 5 } },
+  fl: { lad: "r", n: "שטף קריאה", lv: { r14: 1, r15: 3, r16: 4 } },
+  cp: { lad: "r", n: "הבנת הנקרא", lv: { r17: 1, r18: 2, r24: 2, r25: 3, r23: 3, r20: 4, r21: 4, r22: 5 } },
+  sp: { lad: "w", n: "כתיב", sk: 1, lv: { w1: 1, w2: 1, w3: 1, w4: 2, w5: 2, w6: 3, w7: 3, w8: 4, w9: 5 } },
+  sn: { lad: "w", n: "משפט ופיסוק", sk: 1, lv: { w12: 1, w13: 2, w10: 2, w11: 3, w14: 4 } },
+  tx: { lad: "w", n: "כתיבת טקסט", lv: { w15: 2, w16: 3, w17: 5 } }
+};
+var PDL = { r: ["ph", "wd", "fl", "cp"], w: ["sp", "sn", "tx"] };
+var PDCAT = { qword: "wd", qcomp: "cp", qmain: "cp", qstory: "cp", qspl: "sp", qsent: "sn", qtxt: "tx", pa: "ph", al: "ph", dec: "wd", root: "wd", vr: "wd", voc: "wd", flu: "fl", comp: "cp", ps: "cp", sp: "sp", spell: "sn", vw: "sn", wx: "tx" };
+function tDom(id) { for (var d in PDOM) if (PDOM[d].lv[id]) return d; return ""; }
+function tDlv(id) { var d = tDom(id); return d ? PDOM[d].lv[id] : 3; }
+/* the general level in one ladder, for a learner without levels by subject (older mapping tests had one level for each ladder) */
+function dBase(p, lad) {
+  var L = Math.max(1, Math.min(LEVELS.length, p.level || 1)), pl = p.place && p.place.v === 2 ? p.place : null; if (!pl || p.sec !== "both" || !pl[lad]) return L;
+  var a = [pl.r && pl.r.lv, pl.w && pl.w.lv].filter(function (x) { return x >= 1; });
+  return Math.min.apply(null, a) === L ? pl[lad].lv : L;
+}
+function dHas(p) { return !!(p && p.dl && p.dlb === p.level); }
+function dRaw(p, d) { if (dHas(p) && p.dl[d]) return p.dl[d]; var L = dBase(p, PDOM[d].lad); return d === "ph" ? (L >= 2 ? 6 : 1) : L; }
+function dLv(p, d) { return Math.min(5, dRaw(p, d)); }
+function dLads(p) { return ["r", "w"].filter(function (l) { return secHas(p, l === "w" ? "write" : "read"); }); }
+function dSet(p, upd) {
+  var m = {}, k, a = []; for (k in PDOM) m[k] = dRaw(p, k);
+  for (k in upd) { m[k] = Math.max(1, Math.min(PDOM[k].sk ? 6 : 5, upd[k])); if (p.set && p.set.nxs) delete p.set.nxs[PDOM[k].lad]; } /* the exercise of today is chosen again */
+  p.dl = m; dLads(p).forEach(function (l) { PDL[l].forEach(function (d) { a.push(Math.min(5, m[d])); }); });
+  p.level = Math.max(1, Math.floor(a.reduce(function (x, y) { return x + y; }, 0) / a.length)); p.dlb = p.level;
+}
+function dTxt(p, lad) { return dHas(p) ? (lad ? [lad] : dLads(p)).map(function (l) { return PDL[l].map(function (d) { return PDOM[d].n + " " + (p.dl[d] === 6 ? "✓" : p.dl[d]); }).join(" · "); }).join(" · ") : ""; }
+/* the open topics of a subject: from its level up, and only then what is below it */
+function dTopics(p, d) {
+  if (dRaw(p, d) === 6) return []; var lv = dLv(p, d), L = PDOM[d].lv, a = LMAP[PDOM[d].lad].t.filter(function (t) { return L[t.id] && lmEval(p, t).st !== "done"; });
+  var s = function (x, y) { return L[x.id] - L[y.id]; }, hi = a.filter(function (t) { return L[t.id] >= lv; }).sort(s), lo = a.filter(function (t) { return L[t.id] < lv; }).sort(function (x, y) { return s(y, x); });
+  return hi.concat(lo);
+}
+/* the subjects that still have something to learn, the weakest first */
+function dOpen(p, lad) { return PDL[lad].filter(function (d) { return dTopics(p, d).length; }).sort(function (a, b) { return dRaw(p, a) - dRaw(p, b) || PDL[lad].indexOf(a) - PDL[lad].indexOf(b); }); }
+/* the subject of a game, and the level the learner plays it at */
+function gDom(id) { var k = GAMES[id] && GAMES[id].dom, w = SEC === "write"; return { pa: "ph", al: "ph", dec: "wd", root: w ? "sp" : "wd", flu: "fl", comp: "cp", sp: "sp", spell: "sp", gr: w ? "sn" : "wd", wx: "tx" }[k] || ""; }
+function gLv(id, p) { p = p || cur(); if (!p) return 1; var d = gDom(id || GM.id); return d ? dLv(p, d) : (p.level || 1); }
+/* ---------- the questions of the mapping test: PLB[subject](level) returns [topic, item] pairs, three or more ---------- */
+var PLNIK = [["באיזו הברה שומעים אִי?", "בִּ", ["בַּ", "בֹּ", "בֶּ"]], ["באיזו הברה שומעים אוֹ?", "לוֹ", ["לוּ", "לִי", "לָ"]], ["באיזו הברה שומעים אוּ?", "מוּ", ["מוֹ", "מִי", "מֶ"]], ["באיזו הברה שומעים אֶה?", "סֶ", ["סָ", "סוּ", "סִי"]]];
+var PLTWO = [["באיזו מילה האות ב נשמעת כמו ו?", "כֶּלֶב", ["בַּיִת", "בּוֹר", "בָּנָנָה"]], ["באיזו מילה האות פ נשמעת כמו בהתחלה של פִּיל?", "פָּרָה", ["כַּף", "סֵפֶר", "עָפָר"]], ["באיזו מילה האות ש נשמעת כמו ס?", "שָׂדֶה", ["שֶׁמֶשׁ", "שָׁלוֹם", "רֹאשׁ"]], ["באיזו מילה האות כ נשמעת כמו ח?", "מֶלֶךְ", ["כּוֹס", "כַּדּוּר", "סֻכָּר"]], ["איזו אות נשמעת בדרך כלל כמו ט?", "ת", ["ס", "צ", "ד"]], ["איזו אות יכולה להישמע כמו ק?", "כּ", ["ח", "ג", "ט"]]];
+var PLPARSE = [["וכשהגענו", "ובזמן שאנחנו הגענו", ["ובגלל שהם הגיעו", "ולפני שהגיע", "וכמו שהגעתי"]], ["ספריהם", "הספרים שלהם", ["הספר שלו", "הספרים שלנו", "הסופרים"]], ["שמחברתך", "שהמחברת שלך", ["שהמחברות שלהם", "שחיברת", "מן המחברת"]], ["ומביתנו", "ומן הבית שלנו", ["ובבית שלהם", "ואל הבית שלי", "וכמו הבתים"]], ["כשנפגשתם", "בזמן שאתם נפגשתם", ["בגלל שנפגשנו", "כדי שתיפגשו", "אחרי שנפגשו"]]];
+var PLVOC = [["הוא <b>היסס</b> לפני שענה.", "לא היה בטוח", ["מיהר", "כעס", "שכח"]], ["הדרך הייתה <b>מפרכת</b>, וכולם הגיעו בלי כוח.", "קשה ומעייפת", ["קצרה ונעימה", "חדשה", "ישרה"]], ["<b>לפיכך</b> החליטו לדחות את הטיול.", "לכן", ["אבל", "למרות זאת", "בינתיים"]], ["ההסבר שלו היה <b>תמציתי</b>: שני משפטים, וזהו.", "קצר ומכיל את העיקר", ["ארוך ומפורט", "לא נכון", "מצחיק"]], ["הוא <b>דחה</b> את ההצעה ואמר: לא, תודה.", "לא הסכים לה", ["קיבל אותה", "שכח אותה", "שמח בה"]]];
+var PLSP4 = [["אתמול _____ לי דבר מוזר.", "קרה", ["קרא", "כרה", "קרע"]], ["נתתי _____ את המפתח.", "לו", ["לא", "לוא", "להו"]], ["הלכתי לשוק _____ אבא.", "עם", ["אם", "אים", "עים"]], ["המורה _____ את השמות בקול.", "קרא", ["קרה", "כרא", "קרע"]], ["_____ תרצה, נצא מוקדם.", "אם", ["עם", "אים", "הם"]]];
+var PLSP5 = [["הוא _____ על הטעות.", "הצטער", ["התצער", "הצתער", "הצטאר"]], ["הכול _____ בסוף.", "הסתדר", ["התסדר", "הסטדר", "הסתדער"]], ["יש כמה _____ לפתור את זה.", "אפשרויות", ["אפשרותות", "אפשרוויות", "אפשריות"]], ["זו הייתה _____ קשה.", "החלטה", ["החלתה", "הכלטה", "החלטא"]], ["כתוב _____ פעם אחת בעמוד.", "לפחות", ["לפכות", "לפחוט", "לפאחות"]]];
+var PLSN4 = [["קבוצת הילדים _____ לדרך.", "יצאה", ["יצאו", "יצא", "יוצאים"]], ["מחירי הדירה _____ השנה.", "עלו", ["עלה", "עלתה", "עולה"]], ["_____ שירד גשם, יצאנו לטיול.", "אף על פי", ["מפני", "כדי", "לכן"]], ["בכיתה יש _____ חלונות.", "שלושה", ["שלוש", "שלשת", "שלושת"]], ["התמונה נפלה, _____ המסמר היה רופף.", "כי", ["לכן", "אבל", "כדי"]]];
+var PLSN5 = [["איזה משפט ברור, ויש לו רק פירוש אחד?", "יוסי אמר לדן: ״טעית״.", ["יוסי אמר לדן שהוא טעה.", "הוא אמר לו שהוא טעה.", "יוסי אמר לדן על הטעות שלו."]], ["איזה משפט בנוי נכון?", "הוא אוהב לקרוא, לכתוב ולצייר.", ["הוא אוהב לקרוא, לכתוב וציור.", "הוא אוהב קריאה, לכתוב ולצייר.", "הוא אוהב לקרוא, כתיבה וציור."]], ["איפה הפיסוק נכון?", "כשהגענו, כבר היה חשוך.", ["כשהגענו כבר, היה חשוך.", "כשהגענו כבר היה, חשוך.", "כשהגענו. כבר היה, חשוך"]], ["איזה משפט מחבר נכון את שני הרעיונות: התוכנית יקרה, וכדאי לאשר אותה?", "אף שהתוכנית יקרה, כדאי לאשר אותה.", ["התוכנית יקרה, ולכן כדאי לאשר אותה.", "כדאי לאשר את התוכנית כדי שתהיה יקרה.", "התוכנית יקרה או כדאי לאשר אותה."]]];
+var PLTX1 = [["הכוס נפלה. _____ עכשיו הרצפה נקייה.", "ניגבנו את המים.", ["הכוס כחולה.", "יש לנו חתול.", "אני אוהב מיץ."]], ["דני שתל זרע. _____ עכשיו יש פרח.", "הוא השקה אותו כל יום.", ["הזרע קטן.", "דני גר בעיר.", "הפרח נבל."]], ["היה קר. _____ עכשיו נעים לנו.", "הדלקנו תנור.", ["החלון פתוח.", "אתמול אכלנו מרק.", "קר בחוץ."]]];
+var PLTX3 = [["איזה משפט לא שייך לפסקה? ״הספרייה היא מקום טוב ללמוד בו. שקט שם. אחי אוהב גלידה. והספרן עוזר למצוא ספר.״", "אחי אוהב גלידה.", ["שקט שם.", "הספרן עוזר למצוא ספר.", "הספרייה היא מקום טוב ללמוד בו."]], ["איזו מילה מתאימה? ״קודם שוטפים את הירקות. _____ חותכים אותם.״", "אחר כך", ["לפני כן", "למרות זאת", "אתמול"]], ["איזה סיום מתאים לפסקה על יתרונות ההליכה?", "לכן כדאי ללכת ברגל בכל יום.", ["נעליים קונים בחנות.", "ראשית, ההליכה בריאה.", "אתמול ירד גשם."]]];
+var PLTX5 = [["הטענה: כדאי ללמוד עם חבר. איזו תשובה מתמודדת עם הטענה ש״עם חבר מתבזבז זמן״?", "אומנם לפעמים מדברים, אבל אפשר לקבוע זמן להפסקה, והשאר הוא לימוד.", ["חברים הם דבר חשוב מאוד.", "מי שאומר זאת פשוט לא אוהב חברים.", "אני לומד עם חבר בכל יום."]], ["איזה ניסוח מציג דעה אחרת בכבוד?", "יש הסבורים שהילדים זקוקים ליותר מנוחה.", ["יש עצלנים שלא רוצים ללמוד.", "אף אחד רציני לא חושב כך.", "הדעה האחרת מצחיקה."]], ["איזה סיכום נאמן וקצר יותר לקטע על מפות: ״מפה משמיטה רוב הפרטים, ומראה רק את מה שנחוץ לדרך״?", "מפה מציגה רק מה שנחוץ, ולכן היא מועילה.", ["מפות הן שקר.", "יש מפות של כבישים.", "אני אוהב מפות, והן יפות."]]];
+function plB3(tp, bank, ex) { return shuffle(bank).slice(0, 3).map(function (x) { return [tp, plMC(x[0], x[1], x[2], ex || { long: 1 })]; }); }
+function plGen(tp, id, n) { var o = [], seen = {}, i, x, k; for (i = 0; i < 12 && o.length < (n || 3); i++) { x = plOne(id); k = String(x.bigw || "") + "|" + String(x.big || "") + "|" + String(x.q || "") + "|" + String(x.preC || x.preT || x.pre || ""); if (!seen[k]) { seen[k] = 1; o.push([tp, x]); } } return o; }
+/* stories for the test: at the level, first those the learner did not read, never one twice in a test */
+function plStories(l, ok) { var p = cur(), rd = {}, us = GM.ex.pls.used; (p.reads || []).forEach(function (x) { rd[x.s] = 1; }); var a = shuffle(ST.filter(function (s) { return s.lvl === l && !us[s.id] && ok(s); })); return a.filter(function (s) { return !rd[s.id]; }).concat(a.filter(function (s) { return rd[s.id]; })); }
+function plQs(s, ts) { return s.q.filter(function (q) { return ts.indexOf(q.t) >= 0 && Array.isArray(q.o) && q.o.length >= 3 && typeof q.a === "number"; }); }
+var PLWPM = [0, 30, 45, 60, 80, 100], PLWN = [0, 26, 34, 48, 62, 75];
+function plFluItem(l) {
+  var cut = function (s) { var n = 0, i = 0; while (i < s.s.length && n < PLWN[l]) n += s.s[i++].split(/\s+/).length; return i; };
+  var fit = function (s) { var c = cut(s); return plQs(s, ["find", "why"]).filter(function (q) { return q.ev && q.ev.length && Math.max.apply(null, q.ev) < c; })[0]; };
+  var s = plStories(l, fit)[0] || ST.filter(function (x) { return x.lvl === l && fit(x); })[0], q = fit(s), c = cut(s); GM.ex.pls.used[s.id] = 1;
+  return { k: "flu", text: s.s.slice(0, c).map(function (x) { return nq(x, s); }).join(" "), q: nq(q.q, s), opts: q.o.map(function (o) { return nq(o, s); }), a: q.a, nm: PLWPM[l] };
+}
+function plCpItems(l) {
+  var out = [], T1 = ["find", "why", "order"], T2 = ["main", "claim", "eval", "intent", "arg", "why"], L = plStories(l, function (s) { return plQs(s, T1).length && plQs(s, T2).length; }).slice(0, 2);
+  L.forEach(function (s, i) {
+    GM.ex.pls.used[s.id] = 1; var a = plQs(s, T1)[0], b = plQs(s, T2).filter(function (q) { return q !== a; })[0], tx = s.s.map(function (x) { return nq(x, s); }).join(" ");
+    [a, i ? null : b].forEach(function (q) { if (!q) return; out.push([{ find: "r17", why: "r20", order: "r18", main: "r21", claim: "r22", arg: "r22", eval: "r22", intent: "r22" }[q.t], plMC(esc(nq(q.q, s)), esc(nq(q.o[q.a], s)), q.o.filter(function (x, k) { return k !== q.a; }).map(function (x) { return esc(nq(x, s)); }), { preT: tx, long: 1, say: s.s.join(" ") })]); });
+  });
+  return out;
+}
+var PLB = {
+  ph: function (l) {
+    if (l === 1) return plGen("r1", "rhyme", 1).concat(plGen("r2", "syl", 2));
+    if (l === 2) return plGen("r3", "sound", 3);
+    if (l === 3) { var L = shuffle(PLLET), F = shuffle(PLFIN)[0]; return [["r4", plMC("איזו מהאותיות היא " + L[0][1] + "?", L[0][0], L[0][2], { letters: 1, say: L[0][1] })], ["r5", plMC("מה הצורה הסופית של האות " + F[0] + "? (כך היא נכתבת בסוף מילה)", F[1], F[2], { letters: 1 })], ["r4", plMC("איזו מהאותיות היא " + L[1][1] + "?", L[1][0], L[1][2], { letters: 1, say: L[1][1] })]]; }
+    if (l === 4) return plB3("r6", PLNIK, { letters: 1 });
+    return plB3("r9", PLTWO, { long: 0 });
+  },
+  wd: function (l) {
+    if (l === 1) return plGen("r10", "pic", 3);
+    if (l === 2) return plGen("r11", "pref", 2).concat([["r11", plUnpItem()]]);
+    if (l === 3) return [["r12", plRootItem()], ["r12", plRootItem()], ["r12", plRootItem()]];
+    if (l === 4) return shuffle(PLPARSE).slice(0, 3).map(function (x) { return ["r13", plMC("מה פירוש המילה?", x[1], x[2], { bigw: x[0], long: 1 })]; });
+    return shuffle(PLVOC).slice(0, 3).map(function (x) { return ["r19", plMC("מה פירוש המילה המודגשת? " + x[0], x[1], x[2], { long: 1 })]; });
+  },
+  fl: function (l) { return [["r15", plFluItem(l)]]; },
+  cp: plCpItems,
+  sp: function (l) {
+    if (l === 1) return shuffle(PLTYPE).slice(0, 3).map(function (x) { return ["w2", { k: "type", w: x[0], emo: x[1], say: x[0] }]; });
+    if (l === 2) { var a = shuffle(PLFINW), h = shuffle(PLAHUY)[0]; return [["w4", plMC("איזו מילה כתובה נכון?", a[0][0], a[0].slice(1))], ["w5", plMC("איזו מילה מתאימה לתמונה וכתובה נכון?", h[0], h.slice(2), { big: '<span class="gemo xl">' + h[1] + '</span>' })], ["w4", plMC("איזו מילה כתובה נכון?", a[1][0], a[1].slice(1))]]; }
+    if (l === 3) { var s = shuffle(PLSPELL); return plGen("w6", "homo", 1).concat([["w6", plMC("באיזו מילה יש שגיאת כתיב?", s[0][0], s[0].slice(1))], ["w6", plMC("באיזו מילה יש שגיאת כתיב?", s[1][0], s[1].slice(1))]]); }
+    return plB3(l === 4 ? "w8" : "w9", l === 4 ? PLSP4 : PLSP5, {});
+  },
+  sn: function (l) {
+    if (l === 1) return shuffle(PLORDER).slice(0, 3).map(function (x) { return ["w12", plMC("איזה משפט מסודר נכון?", x[0], x.slice(1), { long: 1 })]; });
+    if (l === 2) return shuffle(PLPUNCT).slice(0, 2).map(function (x) { return ["w13", plMC("איזה סימן מתאים בסוף המשפט?", x[1], [".", "?", ","].filter(function (c) { return c !== x[1]; }), { bigw: x[0] + " ___", letters: 1 })]; }).concat(plGen("w10", "vtime", 1));
+    if (l === 3) return plGen("w14", "conn", 3);
+    return plB3("w11", l === 4 ? PLSN4 : PLSN5, { long: l === 5 ? 1 : 0 });
+  },
+  tx: function (l) {
+    if (l === 1) return plB3("w15", PLTX1);
+    if (l === 2) return shuffle(PLOPEN).slice(0, 3).map(function (x) { return ["w15", plMC("איזה משפט מתאים לפתוח פסקה על הנושא: <b>" + x[0] + "</b>?", x[1], x.slice(2), { long: 1 })]; });
+    if (l === 3) return plB3("w16", PLTX3);
+    if (l === 4) return shuffle(PLREASON).slice(0, 2).map(function (x) { return ["w17", plMC("הטענה: <b>" + x[0] + "</b> איזה משפט הוא נימוק לטענה?", x[1], x.slice(2), { long: 1 })]; }).concat(shuffle(PLARG).slice(0, 1).map(function (x) { return ["w17", plMC(x[1], x[2], x.slice(3, 6), { preT: x[0], long: 1 })]; }));
+    return plB3("w17", PLTX5);
+  }
+};
+/* ---------- one test for the whole ladder, that finds a level in every subject separately ----------
+   In each subject it starts near the level the learner has; two right answers end a level as passed (a third question decides a tie), then up or
+   down until the border between what passed and what was hard is found. Difficulty in one subject never stops the others. Every finished subject is saved at once,
+   so a test that was left in the middle goes on from the next subject. */
+function plRun(p, lad) { var r = p && p.place && p.place.run; return r && r.lad === lad && Date.now() - r.t < 3 * PD ? r : null; }
+G5INIT.place = function () {
+  var p = cur(), lad = GM.ex.plp === "w" ? "w" : "r", run = plRun(p, lad);
+  if (!run) { run = { lad: lad, t: Date.now(), done: [] }; if (!p.place || p.place.v !== 2) p.place = { v: 2, v1: p.place || null }; p.place.run = run; }
+  GM.items = []; GM.ex.pls = { lad: lad, todo: PDL[lad].filter(function (d) { return run.done.indexOf(d) < 0; }), all: PDL[lad].length, used: {}, d: "" };
+  plSubject(); GM.n = GM.items.length;
+};
+function plSubject() {
+  var S = GM.ex.pls, p = cur(); S.d = S.todo.shift(); S.got = {}; S.lo = 0; S.hi = 6;
+  S.l = S.d === "ph" ? (!dHas(p) && dRaw(p, "ph") === 6 ? 4 : Math.min(4, dLv(p, "ph"))) : Math.min(4, dLv(p, S.d)); plLevel(S.l);
+}
+function plLevel(l) { var S = GM.ex.pls; S.l = l; S.got[l] = { n: 0, ok: 0, half: 0, pool: PLB[S.d](l) }; plPush(); }
+function plPush() { var S = GM.ex.pls, g = S.got[S.l], x = g.pool.shift(); x[1].auto = 0; x[1].sc = 0; x[1].lad = S.lad; x[1].tp = x[0]; x[1].d = S.d; x[1].l = S.l; GM.items.push(x[1]); GM.n = GM.items.length; }
+function plStep(it) {
+  var S = GM.ex.pls, g = S.got[S.l], p = cur(), sk = PDOM[S.d].sk, end = 0;
+  if (it.k === "free") { S.free = it; plSave(p, S, S.lvFree); return; }
+  g.n++; if (it.sc >= 0.8) g.ok++; else if (it.sc >= 0.4) g.half++;
+  var one = S.d === "fl", pass = one ? g.ok > 0 : g.ok >= 2, fail = one ? !pass : (g.n >= 2 && g.n - g.ok >= 2);
+  if (!pass && !fail) { if (g.pool.length) { plPush(); return; } fail = true; }
+  /* lo = the highest level that passed, hi = the lowest that was hard; a clean pass jumps two levels, so few questions are needed */
+  if (pass) S.lo = Math.max(S.lo, S.l); else S.hi = Math.min(S.hi, S.l);
+  if (S.hi - S.lo > 1) { plLevel(S.hi === 6 ? Math.min(5, S.lo + (g.ok === g.n ? 2 : 1)) : (S.lo ? S.lo + 1 : S.hi - 1)); return; }
+  end = S.hi === 6 && !sk ? 5 : S.hi;
+  /* end = the lowest level that was hard. A skill is learned at that level; in fluency, comprehension and text the learner works there only if part of it succeeded */
+  var h = S.got[end]; if (!sk && h && end > 1 && !(one ? h.half : h.ok) && !(end === 5 && S.lo === 5)) end--;
+  if (S.d === "tx") { S.lvFree = end; GM.items.push({ k: "free", topic: shuffle(PLANT)[0], val: "", lad: S.lad, tp: "w15", d: "tx", l: 0, sc: 0, auto: 0 }); GM.n = GM.items.length; return; }
+  plSave(p, S, end);
+}
+function plSave(p, S, lv) {
+  var a = GM.items.filter(function (x) { return x.d === S.d; }), f = S.free, up = {}, rt = a.filter(function (x) { return x.rt && x.rt < 180000; }).map(function (x) { return x.rt; });
+  if (f && !f.idk && f.sc < 0.4 && lv > 2) lv = 2;
+  if (!p.place || p.place.v !== 2) p.place = { v: 2 }; p.place.d = p.place.d || {};
+  var fl = a.filter(function (x) { return x.k === "flu" && x.l === Math.min(5, lv); })[0] || a.filter(function (x) { return x.k === "flu"; })[0], qs = a.filter(function (x) { return x.k !== "free"; });
+  p.place.d[S.d] = { t: Date.now(), lv: lv, n: qs.length, ok: qs.filter(function (x) { return x.sc >= 0.8; }).length, slow: qs.filter(function (x) { return x.spd === "s"; }).length, self: GM.ex.plself ? 1 : 0,
+    it: a.map(function (x) { return { tp: x.tp, l: x.l, sc: Math.round((x.sc || 0) * 100) / 100, v: x.val ? String(x.val).slice(0, 80) : undefined }; }), rt: rt.length ? Math.round(rt.reduce(function (x, y) { return x + y; }, 0) / rt.length / 100) / 10 : null };
+  if (fl) { p.place.d[S.d].wpm = fl.wpm || null; if (fl.fast) p.place.d[S.d].fast = 1; }
+  if (f && f.val) p.place.d.tx.txt = String(f.val).slice(0, 1500);
+  up[S.d] = lv; dSet(p, up);
+  var run = p.place.run; if (run) { run.done.push(S.d); run.t = Date.now(); } persist(curId);
+  if (S.todo.length) { plSubject(); GM.ex.plnew = 1; }
+}
+function plcFinish(p) { var lad = GM.ex.plp === "w" ? "w" : "r"; p.place.t = Date.now(); p.place.rec = p.level; p.place.fin = p.place.fin || {}; p.place.fin[lad] = Date.now(); delete p.place.run; }
+/* a mapping task of the teacher is done only when every ladder of the learner was mapped after it was sent */
+function plTaskDone(p, t, lad) { var f = (p.place && p.place.fin) || {}; return (lad ? [lad] : dLads(p)).every(function (l) { return f[l] > t.t; }); }
+/* ---------- what the teacher sees: a level for every subject, that can be changed ---------- */
+function plSubsHTML(p, lad, edit) {
+  var D = (p.place && p.place.d) || {}, has = dHas(p);
+  return '<div class="pds">' + PDL[lad].map(function (d) {
+    var r = dRaw(p, d), x = D[d], man = has && x && x.lv !== r, src = x && !man ? "לפי המבדק מ־" + fmtD(x.t) + (d === "fl" ? "" : ": " + x.ok + " מתוך " + x.n + " נכון") : (man ? "שונתה ידנית. במבדק: " + (x.lv === 6 ? "שולט" : x.lv) : (has && p.dlm && p.dlm[d] ? "נקבעה ידנית" : "עוד לא נבדק. כרגע לפי הדרגה הכללית")), t = dTopics(p, d)[0];
+    var more = []; if (x) { if (x.wpm) more.push(x.wpm + " מילים בדקה בקריאה שקטה"); if (x.fast) more.push("הקריאה הייתה מהירה מאוד, וכדאי לבדוק בקריאה בקול"); if (x.slow) more.push(x.slow + " תשובות נכונות אבל איטיות"); }
+    return '<div class="pdr"><div class="pdn"><b>' + PDOM[d].n + '</b><span class="small">' + src + (more.length ? ". " + more.join(". ") : "") + '</span>' + (t ? '<span class="small">עכשיו: ' + esc(t.n) + '</span>' : (r === 6 ? '<span class="small">שולט בנושא</span>' : '')) + '</div><div class="pdl" role="group" aria-label="דרגה ב' + PDOM[d].n + '">' +
+      (edit ? [1, 2, 3, 4, 5].concat(PDOM[d].sk ? [6] : []).map(function (v) { return '<button class="chip" data-pdd="' + d + '" data-pdv="' + v + '" aria-pressed="' + (r === v) + '"' + (v === 6 ? '>שולט' : ' aria-label="דרגה ' + v + '">' + v) + '</button>'; }).join("") : '<b>' + (r === 6 ? "שולט" : "דרגה " + r) + '</b>') + '</div></div>';
+  }).join("") + '</div>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-pdd]"), p = cur(); if (!b || !p || ROLE === "student") return;
+  var d = b.getAttribute("data-pdd"), u = {}; u[d] = +b.getAttribute("data-pdv"); dSet(p, u); p.dlm = p.dlm || {}; p.dlm[d] = Date.now(); persist(curId); snd("tick");
+  var y = window.scrollY; renderPlan(); window.scrollTo(0, y); var f = document.querySelector('[data-pdd="' + d + '"][aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
+});
+function plSumHTML(p, lad, mode) {
+  var D = (p.place && p.place.d) || {}, T = mode === "teacher", any = PDL[lad].some(function (d) { return D[d]; }), h = '<div class="plsum" data-plad="' + lad + '"><h3>' + (lad === "w" ? "כתיבה" : "קריאה") + '</h3>' + plSubsHTML(p, lad, T);
+  if (T && any) h += '<p class="small plrec">המבדק נותן המלצה למורה, ולא אבחון. הוא קצר ועוד לא הושווה למבחן מוכר, ולכן כדאי לבדוק את התוצאה מול מה שרואים בשיעור ולשנות דרגה כשצריך.</p>';
+  if (T && lad === "w" && D.tx && D.tx.txt) h += '<details class="pltxt"><summary>מה התלמיד כתב בכתיבה החופשית</summary><p dir="rtl">' + esc(D.tx.txt) + '</p></details>';
+  if (T && lad === "w" && D.sp) { var wr = D.sp.it.filter(function (x) { return x.v; }).map(function (x) { return esc(x.v); }); if (wr.length) h += '<p class="small">מילים שהוקלדו: ' + wr.join(" · ") + '</p>'; }
+  if (T) h += '<div class="nav-row"><button class="btn" data-plsend="' + lad + '">שליחת החומר המותאם למשימות של התלמיד</button><button class="btn quiet" data-lmgoto="' + lad + '">מפת הלמידה</button></div>';
+  return h + '</div>';
+}
+function plPlanHTML(p, par) {
+  var h = '<section class="card plplan"><h2>מיפוי ודרגה בכל נושא</h2><p class="small">' + (par ? 'הדרגה נקבעת לכל נושא בנפרד.' : 'מבדק אחד לקריאה ומבדק אחד לכתיבה. כל אחד קובע דרגה לכל נושא בנפרד, והמשימות, הסיפורים, המשחקים ודפי העבודה מתעדכנים לפיה. אפשר לשנות כל דרגה בלחיצה.') + '</p>';
+  (p.sec === "write" ? ["w", "r"] : ["r", "w"]).filter(function (l) { return dLads(p).indexOf(l) >= 0; }).forEach(function (l) { h += plSumHTML(p, l, par ? "home" : "teacher"); });
+  if (!par) h += '<div class="nav-row"><button class="btn" id="plplace">' + (p.tasks.some(function (t) { return t.k === "place" && !t.done; }) ? "המבדק כבר נשלח לתלמיד" : "שליחת מבדק לתלמיד") + '</button></div>';
+  return h + '</section>';
+}
+/* what the learner sees at the end: what comes next in every subject, without numbers */
+function plNextHTML(p, lad) { var a = PDL[lad].map(function (d) { var t = dTopics(p, d)[0]; return '<li><b>' + PDOM[d].n + '</b><span>' + (t ? esc(t.n) : "יודעים היטב") + '</span></li>'; }); return '<div class="card plnx"><h2>מה לומדים עכשיו בכל נושא</h2><ul>' + a.join("") + '</ul><p class="small">המשימות, הסיפורים והמשחקים כבר התעדכנו.</p></div>'; }
+function plcEnd() {
+  var p = cur(), lad = GM.ex.plp === "w" ? "w" : "r", other = lad === "r" ? "w" : "r", canOther = p.sec === "both";
+  $("main").innerHTML = gmCrumb() + '<section class="stage st-place" style="--gc:' + GAMES.place.col + '"><div class="gpanel gend plend"><div class="gendowl" aria-hidden="true">' + owlSvg("cheer") + '</div><h2>סיימת את ' + PLLADN[lad] + '!</h2><p>תודה. עכשיו יודעים מה מתאים לך בכל נושא.</p></div>' + plNextHTML(p, lad) +
+    '<div class="nav-row plendnav">' + (canOther ? '<button class="btn" data-plgo="' + other + '">עכשיו ' + PLLADN[other] + '</button>' : '') + '<button class="btn primary" id="plhome">לדף הבית</button></div></section>';
+  gmBind(); confetti(24); snd("win"); try { renderHeader(); } catch (e) {}
+  $("plhome").addEventListener("click", function () { go("home"); });
+}
+function plOptsHTML() {
+  var p = cur(); if (!GM.ex.plp) GM.ex.plp = SEC === "write" || (p && p.sec === "write") ? "w" : "r";
+  var r = GM.ex.plp === "r", run = plRun(p, GM.ex.plp);
+  GAMES.place.d = r ? "מבדק אחד שבודק ארבעה נושאים: צלילים ואותיות, קריאת מילים, שטף והבנת הנקרא. לכל נושא נקבעת דרגה משלו." : "מבדק אחד שבודק שלושה נושאים: כתיב, משפט ופיסוק וכתיבת טקסט. לכל נושא נקבעת דרגה משלו.";
+  GSCHED.place = r ? [["בוחרים צלילים, אותיות ומילים.", "קוראים קטע קצר בקצב הרגיל ועונים על שאלה.", "קוראים קטע או מקשיבים לו, ועונים על שאלות הבנה."], "25 שאלות, פחות או יותר", "20 דקות"]
+    : [["כותבים מילים ובוחרים מילים שכתובות נכון.", "מסדרים משפט ובוחרים סימן פיסוק ומילת קישור.", "בוחרים משפטים לפסקה, וכותבים שלושה משפטים."], "20 שאלות, פחות או יותר", "15 דקות"];
+  return (p && p.sec === "both" || !stuLean() ? '<div class="row plpick" role="group" aria-label="איזה מיפוי"><span>מה ממפים</span>' + ["r", "w"].map(function (k) { return '<button class="chip" data-plp="' + k + '" aria-pressed="' + (GM.ex.plp === k) + '">' + PLLADN[k] + '</button>'; }).join("") + '</div>' : '') +
+    (run && run.done.length ? '<p class="tip">ממשיכים מהמקום שעצרתם: נשארו ' + (PDL[GM.ex.plp].length - run.done.length) + ' נושאים.</p>' : '') + '<p class="small">זה לא מבחן. אם לא יודעים, לוחצים ״לא יודע״ וממשיכים. אפשר לעצור אחרי כל נושא ולהמשיך אחר כך.</p>';
+}
+function plEntryHTML(p, lad, home) {
+  if (!p || (ROLE === "teacher" && !(STU && STU.pv))) return "";
+  var D = (p.place && p.place.d) || {}, done = PDL[lad].filter(function (d) { return D[d]; }).length, run = plRun(p, lad), t = lmNext(p, lad, 0);
+  if (run && run.done.length) return '<section class="card plhub plnew"><div><h2>' + PLLADN[lad] + ': ממשיכים</h2><p class="small">סיימת ' + run.done.length + ' מתוך ' + PDL[lad].length + ' נושאים.</p></div><div class="lmacts"><button class="btn primary" data-plgo="' + lad + '">להמשיך</button></div></section>';
+  if (done) return '<section class="card ' + (home ? "plhome" : "plhub") + '"><div><h2>' + PLLADN[lad] + '</h2><p class="small">' + (t ? 'לומדים עכשיו: ' + esc(t.n) + '. ' : '') + 'אפשר לעשות שוב אחרי כמה שבועות של תרגול.</p></div><div class="lmacts"><button class="btn quiet" data-plgo="' + lad + '">מבדק חוזר</button></div></section>';
+  return '<section class="card plhub plnew"><div><h2>' + PLLADN[lad] + ': מאיפה כדאי לי להתחיל?</h2><p class="small">מבדק אחד, בערך 20 דקות. הוא בודק כל נושא בנפרד, ואפשר לעשות הפסקה באמצע.</p></div><div class="lmacts"><button class="btn primary" data-plgo="' + lad + '">להתחיל ' + PLLADN[lad] + '</button></div></section>';
+}
+function plSend(p, lad) {
+  var now = Date.now(), n = 0;
+  [lmNext(p, lad, 0), lmNext(p, lad, 1)].forEach(function (t) {
+    if (!t) return; var its = lmtItems(t);
+    its.filter(function (x) { return x.k === "game"; }).slice(0, 2).concat(its.filter(function (x) { return x.k === "ws"; }).slice(0, 1)).forEach(function (x) { if (p.tasks.some(function (y) { return !y.done && y.k === x.k && y.ref === x.ref; })) return; p.tasks.push({ id: uid(), k: x.k, ref: x.ref, t: now, due: now + 7 * PD, lm: t.id }); n++; });
+  });
+  persist(curId); return n;
+}
+/* ===== PDOM-END ===== */
+
 /* ===== SHOME-BEGIN: the learner's side. Home = greeting + the tasks of today only; a personal area with the tasks of the teacher; only the games of what is learned now.
    A guest (isGuest) and the teacher keep everything open. ===== */
 function stuLean() { return ROLE === "student" && !!curId && !!P[curId] && !isGuest(curId); }
 function stuHome() { return stuLean() ? "shome" : (SEC === "write" ? "wpick" : "library"); }
 function stuLad() { return SEC === "write" ? "w" : "r"; }
-/* the level that was set for the learner in one ladder. A learner of both ladders can have a different level in each by the
-   mapping test; a level the teacher wrote afterwards (p.level is no longer the lower of the two) wins */
-function stuLv(p, lad) {
-  var L = Math.max(1, Math.min(LEVELS.length, p.level || 1)), pl = p.place && p.place.v === 2 ? p.place : null; if (!pl || p.sec !== "both" || !pl[lad]) return L;
-  var a = [pl.r && pl.r.lv, pl.w && pl.w.lv].filter(function (x) { return x >= 1; });
-  return Math.min.apply(null, a) === L ? pl[lad].lv : L;
-}
+/* the level of the stories (comprehension), and of the passages for writing (spelling) */
+function stuLv(p, lad) { return dLv(p, lad === "w" ? "sp" : "cp"); }
 /* the kinds of worksheets that fit the level: those of map topics up to it, of the topic of now, and what the teacher sent */
 function stuCats(p, sec) {
-  var lad = sec === "write" ? "w" : "r", lv = stuLv(p, lad), o = {}; planNorm(p);
-  LMAP[lad].t.forEach(function (t) { if (t.wq && lmLv(t) <= lv) o[t.wq] = 1; });
+  var lad = sec === "write" ? "w" : "r", o = lad === "w" ? { qspl: 1, qsent: 1 } : { qcomp: 1 }; planNorm(p);
+  LMAP[lad].t.forEach(function (t) { var d = tDom(t.id); if (t.wq && d && tDlv(t.id) <= dLv(p, d)) o[t.wq] = 1; });
   var t0 = stuTopic(p, lad); if (t0.wq) o[t0.wq] = 1; p.tasks.forEach(function (t) { if (!t.done && t.k === "ws") o[t.ref] = 1; });
   var a = Object.keys(WSC).filter(function (k) { return o[k] && !WSC[k].old && WSC[k].sec === sec; }); return a.length ? a : wsOrd(sec).filter(function (k) { return !WSC[k].old; });
 }
@@ -23432,11 +23480,16 @@ function gmInLad(g, lad) {
 }
 /* the topic the learner is on now: by the mapping test, and without one by the level and the results */
 function stuTopic(p, lad) { return stuStep(p, lad).t; }
-function stuTopic0(p, lad) {
-  var r = p.place && p.place.v === 2 && p.place[lad], t = r && r.tp ? LMAP[lad].t.filter(function (x) { return x.id === r.tp; })[0] : null;
-  if (t && lmEval(p, t).st !== "done") return t;
-  return plNext(p, lad, 0) || lmSorted(lad).slice(-1)[0].t;
+/* today's worksheet comes from another subject than the exercise of the map, so every day has more than one subject */
+function stuWs(p, lad) {
+  var d0 = tDom(stuTopic(p, lad).id), ck = stuCats(p, lad === "w" ? "write" : "read"), ds = PDL[lad].filter(function (d) { return d !== d0 && d !== "fl"; }).sort(function (a, b) { return dRaw(p, a) - dRaw(p, b); }), c = "", t = null;
+  if (lad === "r") ds = d0 === "cp" ? ["ph", "wd"] : ["cp"];
+  ds.some(function (d) { t = dTopics(p, d)[0]; if (t && t.wq && ck.indexOf(t.wq) >= 0) c = t.wq; return !!c; });
+  if (!c) { t = stuTopic(p, lad); c = t.wq && ck.indexOf(t.wq) >= 0 ? t.wq : ck[0]; }
+  return { c: c, why: t ? "זה הנושא שלומדים עכשיו: " + t.n + "." : "" };
 }
+/* a story for reading aloud, in the level of fluency */
+function stuAloud(p) { var rd = {}, a = ST.filter(function (s) { return s.lvl === dLv(p, "fl"); }); (p.reads || []).forEach(function (x) { rd[x.s] = x.t; }); return shuffle(a).sort(function (x, y) { return (rd[x.id] || 0) - (rd[y.id] || 0); })[0]; }
 /* the one exercise of the learning map the learner is on: { t: topic, g: game, sc: last result, ok, today }.
    It stays the same until a result of LMPASS or more, and moves on only on another day. Kept in p.set.nxs */
 function stuStep(p, lad) {
@@ -23447,11 +23500,12 @@ function stuStep(p, lad) {
   };
   var S = c && look(c), man = S && ((p.set.lmap || {})[S.t.id] === 1);
   if (S && !man && (!S.ok || S.okDay === td)) return S;
-  /* the next one: in the topic of now, a game not passed yet; then the next topics */
-  var best = {}; (p.games || []).forEach(function (x) { if (typeof x.sc === "number") best[x.g] = Math.max(best[x.g] || 0, x.sc); });
-  var t0 = stuTopic0(p, lad), ts = [t0], i, x, pick = null; for (i = 0; i < 40 && (x = plNext(p, lad, i)); i++) if (ts.indexOf(x) < 0) ts.push(x);
-  ts.some(function (t) { var g = lmGames(t).filter(function (g) { return !(best[g] >= LMPASS); })[0]; if (g) pick = { t: t.id, g: g, at: Date.now() }; return !!pick; });
-  if (!pick) pick = { t: t0.id, g: lmGames(t0)[0], at: Date.now() };
+  /* the next one: two exercises in the weakest subject, and the third in one of the others */
+  var best = {}, n = N[lad + "n"] || 0, ds = dOpen(p, lad), at = Date.now(), pick = null; (p.games || []).forEach(function (x) { if (typeof x.sc === "number") best[x.g] = Math.max(best[x.g] || 0, x.sc); });
+  if (n % 3 === 2 && ds.length > 1) { var k = 1 + Math.floor(n / 3) % (ds.length - 1); ds = [ds[k]].concat(ds.filter(function (d, i) { return i !== k; })); }
+  ds.some(function (d) { return dTopics(p, d).some(function (t) { var g = lmGames(t).filter(function (g) { return !(best[g] >= LMPASS); })[0]; if (g) pick = { t: t.id, g: g, at: at }; return !!pick; }); });
+  if (!pick) { var t0 = lmNext(p, lad, 0) || lmSorted(lad).slice(-1)[0].t; pick = { t: t0.id, g: lmGames(t0)[0], at: at }; }
+  N[lad + "n"] = n + 1;
   N[lad] = pick; persist(curId);
   return look(pick);
 }
@@ -23469,18 +23523,18 @@ function stuMapTask(p, lad) {
   return { cur: cur, rest: open.filter(function (t) { return t !== cur; }) };
 }
 function stuHid(p) { var o = {}; ["r", "w"].forEach(function (l) { if (secHas(p, l === "w" ? "write" : "read")) stuMapTask(p, l).rest.forEach(function (t) { o[t.id] = 1; }); }); return o; }
-/* now = the topic itself; more = the same stage, up to the level of the topic; sent = what the teacher sent */
+/* now = the topic of the exercise; subs = the topic of now in every other subject; more = what is below it in the subjects; sent = what the teacher sent */
 function stuGames(p, lad) {
-  var t = stuTopic(p, lad), used = {}, take = function (a) { return a.filter(function (g) { if (used[g] || !GAMES[g] || GAMES[g].hid) return false; used[g] = 1; return true; }); };
+  var t = stuTopic(p, lad), d0 = tDom(t.id), used = {}, ts = [t], take = function (a) { return a.filter(function (g) { if (used[g] || !GAMES[g] || GAMES[g].hid) return false; used[g] = 1; return true; }); };
   planNorm(p);
   var sent = take(p.tasks.filter(function (x) { return !x.done && x.k === "game" && taskLad(x).indexOf(lad) >= 0 && stuMapTask(p, lad).rest.indexOf(x) < 0; }).map(function (x) { return x.ref; }));
-  var now = take(lmGamesX(lad, t)), ts = LMAP[lad].t.filter(function (x) { return x.s === t.s && x.id !== t.id && lmLv(x) <= lmLv(t); });
-  var more = take(ts.reduce(function (a, x) { return a.concat(lmGamesX(lad, x)); }, []));
-  if (now.length + more.length < 3) { var nx = plNext(p, lad, 1); if (nx && nx.id !== t.id) { ts.push(nx); more = more.concat(take(lmGamesX(lad, nx))); } }
-  return { t: t, ts: [t].concat(ts), sent: sent, now: now, more: more };
+  var now = take(lmGamesX(lad, t)), subs = [];
+  dOpen(p, lad).forEach(function (d) { if (d === d0) return; var x = dTopics(p, d)[0]; ts.push(x); subs.push({ d: d, t: x, g: take(lmGamesX(lad, x)) }); });
+  var more = take(LMAP[lad].t.reduce(function (a, x) { var d = tDom(x.id); if (ts.indexOf(x) >= 0 || !d || dRaw(p, d) === 6 || tDlv(x.id) > dLv(p, d) || tDlv(x.id) < dLv(p, d) - 1) return a; ts.push(x); return a.concat(lmGamesX(lad, x)); }, []));
+  return { t: t, ts: ts, sent: sent, now: now, subs: subs, more: more };
 }
 function stuGamesAll(p) {
-  var o = []; ["r", "w"].forEach(function (l) { if (!secHas(p, l === "w" ? "write" : "read")) return; var G2 = stuGames(p, l); G2.sent.concat(G2.now, G2.more).forEach(function (g) { if (o.indexOf(g) < 0) o.push(g); }); });
+  var o = []; dLads(p).forEach(function (l) { var G2 = stuGames(p, l); G2.sent.concat(G2.now, G2.subs.reduce(function (a, x) { return a.concat(x.g); }, []), G2.more).forEach(function (g) { if (o.indexOf(g) < 0) o.push(g); }); });
   return o;
 }
 /* which ladder a task of the teacher belongs to ("rw" = both) */
@@ -23501,7 +23555,7 @@ function stuMine(p, lad) {
     var late = !t.done && t.due && t.due < now - PD / 2, lv = taskLvLabel(t), rt = !t.done && t.rep && h2Day(t.rep) === today;
     if (!t.done && t.rep) return { id: t.id, n: (rt ? "" : "חוזרים על התרגיל. ") + taskTitle(t), nw: false, sub: rt ? "נעשה היום: " + t.lsc + "%. חוזרים עליו בפעם הבאה" : "בפעם הקודמת: " + t.lsc + "%. עוברים הלאה מ־" + LMPASS + "%", ok: rt, at: 'data-tsk="' + esc(t.id) + '"' };
     if (t === MT1.cur && MT1.rest.length) lv = [lv, "אחריה עוד " + MT1.rest.length + " במסלול"].filter(Boolean).join(" · ");
-    return { id: t.id, n: taskTitle(t), nw: fresh.indexOf(t.id) >= 0 || !!SAF.ids[t.id] && !t.done, sub: [lv, t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : ""].filter(Boolean).join(" · "), late: late, ok: !!t.done, at: 'data-tsk="' + esc(t.id) + '"' };
+    return { id: t.id, n: taskTitle(t), nw: fresh.indexOf(t.id) >= 0 || !!SAF.ids[t.id] && !t.done, sub: [lv, t.due ? (late ? "היה צריך עד " : "עד ") + fmtD(t.due) : ""].filter(Boolean).join(" · "), late: late, ok: !!t.done || t.k === "place" && plTaskDone(p, t, lad), at: 'data-tsk="' + esc(t.id) + '"' };
   });
   var due = errStats(p).due.length;
   if (due && !p.tasks.some(function (t) { return !t.done && t.k === "errs"; })) out.push({ n: "מחברת הטעויות", sub: due === 1 ? "מילה אחת מחכה לחזרה" : due + " מילים מחכות לחזרה", ok: false, at: 'data-tskerr="1"' });
@@ -23564,7 +23618,7 @@ function renderSHome() {
 /* the personal area: the tasks of the teacher, details, achievements, reading adaptations, and the learner's own things. No certificates here (they are the teacher's) */
 function renderSArea() {
   var p = cur(), S = h2Stats(p), B = h2Badges(p, S), got = B.filter(function (x) { return x.ok; }).length, dn = ["א", "ב", "ג", "ד", "ה", "ו", "ש"], lads = ["r", "w"].filter(function (k) { return secHas(p, k === "w" ? "write" : "read"); });
-  var det = [["שם", p.name], ["מורה", STU && STU.tn], ["כיתה", p.cls], ["מוסד", p.inst], ["סולם", secLabel(p)], ["דרגה", p.level + (LEVELS[p.level - 1] ? " · " + LEVELS[p.level - 1].name : "")], ["ימי לימוד", sdTxt(p)]].concat(lads.map(function (k) { return [lads.length > 1 ? (k === "w" ? "עכשיו בכתיבה" : "עכשיו בקריאה") : "לומדים עכשיו", stuTopic(p, k).n]; })).filter(function (x) { return x[1]; });
+  var det = [["שם", p.name], ["מורה", STU && STU.tn], ["כיתה", p.cls], ["מוסד", p.inst], ["סולם", secLabel(p)], ["ימי לימוד", sdTxt(p)]].concat(lads.map(function (k) { return [lads.length > 1 ? (k === "w" ? "עכשיו בכתיבה" : "עכשיו בקריאה") : "לומדים עכשיו", stuTopic(p, k).n]; })).filter(function (x) { return x[1]; });
   var stories = ST.filter(function (s) { return keysFor(p, s.id) >= (s.q0 || s.q.length); }).length, num = function (v, l) { return '<div class="sanum"><b>' + v + '</b><span>' + l + '</span></div>'; };
   $("main").innerHTML = '<section class="shhero"><button class="h2avbtn" id="h2av" aria-label="החלפת דמות">' + stuAv(p) + '<span class="h2edit">החלפה</span></button><div><p class="shhi">האזור שלי</p><h1>' + esc(p.name) + '</h1></div></section>' +
     stuCardHTML(p, "המשימות שלי", stuMine, "אין משימות חדשות מהמורה.", "shmine") +
@@ -23607,7 +23661,7 @@ function renderStuGames() {
   };
   var sec = function (t, a) { return a.length ? '<section class="gdom"><h2 class="gribbon">' + esc(t) + '</h2><div class="gcards">' + a.map(card).join("") + '</div></section>' : ""; };
   $("main").innerHTML = '<section class="shgames"><span class="small">לומדים עכשיו</span><h1>' + esc(G2.t.n) + '</h1><p>' + esc(G2.t.d) + '</p></section>' +
-    sec("המורה שלח לך", G2.sent) + sec("המשחקים שלך עכשיו", G2.now) + (G2.more.length > 6 ? '<details class="shmore"><summary>עוד משחקים באותו תחום <span class="h2cnt">' + G2.more.length + '</span></summary><div class="gcards">' + G2.more.map(card).join("") + '</div></details>' : sec("עוד משחקים באותו תחום", G2.more));
+    sec("המורה שלח לך", G2.sent) + sec("המשחקים שלך עכשיו", G2.now) + G2.subs.map(function (x) { return sec(PDOM[x.d].n + ": " + x.t.n, x.g); }).join("") + (G2.more.length > 6 ? '<details class="shmore"><summary>עוד משחקים לחזרה <span class="h2cnt">' + G2.more.length + '</span></summary><div class="gcards">' + G2.more.map(card).join("") + '</div></details>' : sec("עוד משחקים לחזרה", G2.more));
   each("[data-g]", function (b) { b.addEventListener("click", function () { gmOpen(b.getAttribute("data-g")); }); });
 }
 /* ===== SHOME-END ===== */
