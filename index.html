@@ -3735,6 +3735,8 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .frlog h1 { margin: 0 0 6px; font-size: 1.9rem; } .frlog input { font-size: 1.5rem !important; } .frsug { display: grid; gap: 8px; margin: 10px 0 0; } .frsug .slname { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; } #frmsg:empty { display: none; }
 :root[data-guest="1"] .plhub, :root[data-guest="1"] .lmmini, :root[data-role="student"]:not([data-pv]) .sbbar, body:has(.frlog) .sbbar, body:has(.frgrid) #settings { display: none !important; }
 @media (max-width: 760px) { .frgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .frgl { grid-template-columns: 1fr 1fr; gap: 12px; } .frt b { font-size: 1.12rem; padding: 0 12px; } .frt span { font-size: .92rem; padding: 0 12px; } .frin { width: 100%; margin: 0; } .frin .btn { flex: 1; } }
+.sbwel-btns { grid-template-columns: 1fr 1fr !important; } .sbwel-btn.reg { grid-column: 1 / -1; }
+body:has(.sbwel) .sbbar { display: none !important; } #rmcode { letter-spacing: .18em; text-align: center; } .pctag { white-space: nowrap; }
 
 /* LUXCSS-END */
 </style>
@@ -3989,6 +3991,7 @@ function norm(d) {
   d.pace = Array.isArray(d.pace) ? d.pace.filter(function (x) { return x && x.wpm > 0; }).slice(-200) : [];
   d.full = typeof d.full === "string" ? d.full.slice(0, 60) : "";
   d.pc = typeof d.pc === "string" && /^[א-ת][0-9]{2}$/.test(d.pc) ? d.pc : "";
+  if (!/^[0-9]{6}$/.test(d.hc || "")) delete d.hc;
   d.wsf = Array.isArray(d.wsf) ? d.wsf.filter(function (x) { return x && x.S && x.c; }).slice(-30) : [];
   d.days = Array.isArray(d.days) ? d.days.filter(function (x, i, a) { return x === (x | 0) && x >= 0 && x <= 6 && a.indexOf(x) === i; }).sort() : [];
   d.lmin = Math.max(0, Math.min(240, Math.round(+d.lmin || 0))); d.ltimer = !!d.ltimer;
@@ -4441,7 +4444,7 @@ function renderHeader() {
     h += '</nav>';
     if (p) h += '<div class="user"><span class="avatar" aria-hidden="true">' + (avSVG(p) || esc(p.name.trim().charAt(0))) + '</span><span><span class="user-name">' + esc(p.name) + '</span><br><span class="small">' + (SEC === "write" ? (stuLean() ? '' : 'דרגה ' + p.level + ' · ') + (p.writes || []).length + ' תרגילים' : (stuLean() ? '' : 'דרגה ' + p.level + ' · ') + keyCount(p) + ' שלבים') + '</span></span></div>';
   }
-  else if (v !== "intro" && v !== "load" && !(v === "sbauth" && typeof SB !== "undefined" && (!SB.mode || SB.mode === "welcome"))) h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
+  else if (v !== "intro" && v !== "door" && v !== "load" && !(v === "sbauth" && typeof SB !== "undefined" && (!SB.mode || SB.mode === "welcome"))) h += '<nav class="nav" aria-label="ראשי">' + '<button data-a="back" class="navhome" aria-label="חזרה למסך הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>חזרה</button>' + '</nav>';
   if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="auto" title="' + esc(SB.user.email || "") + '">' + esc(String(sbName() || "").trim().split(/\s+/)[0]) + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול <span class="mbadge" id="sbadmb"' + (SB.pendN ? '' : ' hidden') + '>' + (SB.pendN || '') + '</span></button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
   $("hdr").innerHTML = h;
   if ($("sbout")) $("sbout").addEventListener("click", sbLogout);
@@ -4553,7 +4556,7 @@ function goBack() {
     if (window.top !== window || !history.pushState) return;
     history.replaceState({ slm: 0 }, ""); history.pushState({ slm: 1 }, "");
     window.addEventListener("popstate", function () {
-      if (V.view === "front" || V.view === "load") { history.back(); return; }
+      if (V.view === "door" || V.view === "load") { history.back(); return; }
       goBack(); history.pushState({ slm: 1 }, "");
     });
   } catch (e) {}
@@ -4561,7 +4564,7 @@ function goBack() {
 function render(keepScroll) {
   if (window.SB_CFG && V.view !== "load" && !(typeof DEMO !== "undefined" && DEMO.on)) {
     if (!SB.on && SB.wait && V.view !== "sbfb") V.view = "sbwait";
-    else if (!SB.on && ["sbauth", "sbfb", "front", "slogin", "role"].indexOf(V.view) < 0 && !frOn()) V.view = "sbauth";
+    else if (!SB.on && ["sbauth", "sbfb", "door", "front", "slogin", "role"].indexOf(V.view) < 0 && !frOn() && !RM.on) V.view = "sbauth";
     else if (SB.on && V.view === "sbauth") V.view = "role";
     if (V.view === "admin") V.view = SB.admin ? "sbadmin" : "role";
     if (V.view === "sbadmin" && !SB.admin) V.view = "role";
@@ -4571,7 +4574,7 @@ function render(keepScroll) {
   }
   if (ROLE !== "student" || !isGuest(curId)) Object.keys(P).forEach(function (k) { if (isGuest(k)) { delete P[k]; if (typeof PA === "object") delete PA[k]; } });
   if (V.view !== "load" && V.view !== "intro" && V.view !== "reg" && V.view !== "admin" && gateOn()) { SEC = null; curId = null; V.view = "intro"; }
-  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, mt: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1 };
+  var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1, mt: 1, wsprint: 1, picker: 1, home: 1, intro: 1, regs: 1, reg: 1, admin: 1, role: 1, tlogin: 1, slogin: 1, tdash: 1, group: 1, me: 1, door: 1 };
   if (!NOCUR[V.view] && !cur()) V.view = SEC ? "picker" : "home";
   if (V.view === "home" || V.view === "picker") { if (ROLE === "student" && cur()) V.view = stuHome(); else if (ROLE === "teacher" && TEACH) V.view = "tdash"; else V.view = "role"; }
   if (ROLE === "student" && (V.view === "stats" || V.view === "wstats")) V.view = stuHome();
@@ -4594,7 +4597,8 @@ function render(keepScroll) {
   m.className = "page" + (v === "read" || v === "wdo" || v === "wiz" ? " rdwide" : "") + ((v === "sum" || v === "picker" || v === "add" || v === "cm" || v === "wsum" || v === "gplay") ? " narrow" : "");
   if (v === "load") m.innerHTML = '<div class="card"><h2>טוען…</h2><p class="small">מחפש את המשתמשים השמורים.</p></div>';
   else if (v === "home") { m.className = "page"; renderHome(); }
-  else if (v === "role") { frontGo(); return; }
+  else if (v === "role") { doorGo(); return; }
+  else if (v === "door") renderDoor();
   else if (v === "front") renderFront();
   else if (v === "tlogin") renderTLogin();
   else if (v === "slogin") renderSLogin();
@@ -16969,9 +16973,15 @@ function pcNorm(v) {
 }
 function pcNew(used) { for (var i = 0; i < 500; i++) { var c = PCL.charAt(Math.floor(Math.random() * PCL.length)) + String(10 + Math.floor(Math.random() * 90)); if (!used[c]) return c; } return PCL.charAt(0) + String(Date.now() % 90 + 10); }
 function pcUsed() { var u = {}; Object.keys(P).forEach(function (id) { if (P[id].pc) u[P[id].pc] = 1; }); return u; }
+/* on the site the code has six digits (p.hc): with it and the name a learner enters from any computer. The old short code still works on a device where the teacher is signed in */
+function hcNew() { var a = new Uint32Array(1), u = {}; Object.keys(P).forEach(function (id) { if (P[id].hc) u[P[id].hc] = 1; }); for (;;) { crypto.getRandomValues(a); if (a[0] >= 4294000000) continue; var c = String(a[0] % 1000000); while (c.length < 6) c = "0" + c; if (!u[c] && !/^(.)\1+$/.test(c) && "0123456789876543210".indexOf(c) < 0) return c; } }
+function hcTxt(c) { return c ? c.slice(0, 3) + " " + c.slice(3) : ""; }
+function myCode(p) { return window.SB_CFG && p.hc ? hcTxt(p.hc) : p.pc || ""; }
+function hcEnsure() { if (!window.SB_CFG || typeof SB === "undefined" || !SB.on || SB.ro || (typeof DEMO !== "undefined" && DEMO.on)) return; Object.keys(P).forEach(function (id) { if (FOREIGN[id] || (typeof SHARED === "object" && SHARED[id]) || P[id].hc || isGuest(id)) return; P[id].hc = hcNew(); persist(id); }); }
 /* the teacher's own learners all get a code; only the changed ones are saved */
 function pcEnsure() {
   if (typeof TEACH === "undefined" || !TEACH) return 0;
+  hcEnsure();
   var used = pcUsed(), n = 0;
   Object.keys(P).forEach(function (id) { if (FOREIGN[id] || P[id].pc) return; var c = pcNew(used); used[c] = 1; P[id].pc = c; persist(id); n++; });
   return n;
@@ -17001,27 +17011,27 @@ function pcEnsureAll() {
     return n;
   }, function () { return pcEnsure(); });
 }
-function pcFind(code) { var c = pcNorm(code); return Object.keys(P).filter(function (id) { return P[id].pc && P[id].pc === c; })[0] || null; }
+function pcFind(code) { var c = pcNorm(code); return Object.keys(P).filter(function (id) { return (P[id].pc && P[id].pc === c) || (P[id].hc && P[id].hc === c); })[0] || null; }
 /* the teacher's list of codes: a table, a new code for one learner, and cards to print and cut */
 function pcCardHTML() {
   pcEnsure();
   var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
   if (!ids.length) return '<section class="card"><h2>הקודים האישיים</h2><p class="small">כשמוסיפים תלמידים, כל אחד מקבל כאן קוד אישי.</p></section>';
   return '<section class="card pccard"><div class="adm-tools"><h2 style="margin:0">הקודים האישיים של התלמידים</h2><button class="btn sm" id="pcprint">הדפסת כרטיסי קוד</button></div>' +
-    '<p class="small">כל תלמיד נכנס רק עם הקוד האישי שלו, וכך אי אפשר להיכנס לחשבון של תלמיד אחר. כשנכנסים מלוח המורה, בוחרים לפי השם כמו קודם.</p>' +
+    '<p class="small">' + (window.SB_CFG ? 'עם השם והקוד התלמיד נכנס מכל מחשב, גם מהבית: "כניסת תלמידים" במסך הכניסה. במכשיר שהמורה מחובר בו מספיק השם. נותנים את הקוד רק לתלמיד ולהורים. קוד חדש מבטל את הקודם וסוגר כניסה פתוחה.' : 'כל תלמיד נכנס רק עם הקוד האישי שלו, וכך אי אפשר להיכנס לחשבון של תלמיד אחר. כשנכנסים מלוח המורה, בוחרים לפי השם כמו קודם.') + '</p>' +
     '<div class="pctwrap"><table class="pctab"><thead><tr><th>תלמיד</th><th>סולם</th><th>קוד אישי</th><th></th></tr></thead><tbody>' + ids.map(function (id) {
-      var p = P[id]; return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td><b class="pcode">' + esc(p.pc) + '</b></td><td><button class="btn sm quiet" data-pcnew="' + esc(id) + '">קוד חדש</button></td></tr>';
+      var p = P[id]; return '<tr><td>' + esc(p.name) + '</td><td>' + secLabel(p) + '</td><td><b class="pcode" dir="ltr">' + esc(myCode(p)) + '</b></td><td><button class="btn sm quiet" data-pcnew="' + esc(id) + '">קוד חדש</button></td></tr>';
     }).join("") + '</tbody></table></div><p class="small" id="pcmsg" role="status"></p></section>';
 }
 function pcBind() {
   each("[data-pcnew]", function (b) { b.addEventListener("click", function () {
     var id = b.getAttribute("data-pcnew"), p = P[id]; if (!p || !confirm("לתת ל" + p.name + " קוד חדש? הקוד הישן יפסיק לעבוד.")) return;
-    pcIndex().then(function (idx) { return idx; }, function () { return {}; }).then(function (idx) { var used = pcUsed(); Object.keys(idx).forEach(function (c) { used[c] = 1; }); p.pc = pcNew(used); persist(id); tCodeTab(); var m = $("pcmsg"); if (m) m.textContent = "הקוד החדש של " + p.name + ": " + p.pc + "."; });
+    pcIndex().then(function (idx) { return idx; }, function () { return {}; }).then(function (idx) { var used = pcUsed(); Object.keys(idx).forEach(function (c) { used[c] = 1; }); if (window.SB_CFG && p.hc) p.hc = hcNew(); else p.pc = pcNew(used); persist(id); tCodeTab(); var m = $("pcmsg"); if (m) m.textContent = "הקוד החדש של " + p.name + ": " + myCode(p) + "."; });
   }); });
   if ($("pcprint")) $("pcprint").addEventListener("click", function () {
     var ids = Object.keys(P).filter(function (id) { return !FOREIGN[id] && P[id].pc; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
-    var body = '<div class="cards">' + ids.map(function (id) { var p = P[id]; return '<div class="c"><div class="lg">' + slmLogo("full") + '</div><div class="n">' + esc(pubName(p)) + '</div><div class="row"><span>הקוד שלי לכניסה</span><b class="me">' + esc(p.pc) + '</b></div></div>'; }).join("") + '</div>';
-    prPrint('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>כרטיסי קוד</title><style>body{font-family:Arial,sans-serif;margin:10mm}.cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:2px dashed #6396E9;border-radius:12px;padding:10px 14px;break-inside:avoid}.lg svg{height:38px;width:auto}.n{font-size:20px;font-weight:700;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:3px 0}.row b{font-size:22px;letter-spacing:2px}.me{color:#2F6FD6;font-size:30px}</style></head><body>' + body + '</body></html>', "כרטיסי קוד");
+    var body = '<div class="cards">' + ids.map(function (id) { var p = P[id]; return '<div class="c"><div class="lg">' + slmLogo("full") + '</div><div class="n">' + esc(pubName(p)) + '</div><div class="row"><span>הקוד שלי לכניסה</span><b class="me" dir="ltr">' + esc(myCode(p)) + '</b></div>' + (window.SB_CFG ? '<div class="ad">נכנסים ל־<span dir="ltr">yz28092000.github.io/sulamot</span>, לוחצים על "כניסת תלמידים", וכותבים את השם <b>' + esc(p.name.split(" ")[0]) + '</b> ואת הקוד.</div>' : '') + '</div>'; }).join("") + '</div>';
+    prPrint('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>כרטיסי קוד</title><style>body{font-family:Arial,sans-serif;margin:10mm}.cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.c{border:2px dashed #6396E9;border-radius:12px;padding:10px 14px;break-inside:avoid}.lg svg{height:38px;width:auto}.n{font-size:20px;font-weight:700;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:3px 0}.row b{font-size:22px;letter-spacing:2px}.me{color:#2F6FD6;font-size:30px}.ad{font-size:12px;color:#333;margin-top:6px}</style></head><body>' + body + '</body></html>', "כרטיסי קוד");
   });
 }
 /* ===== PCODE-END ===== */
@@ -17145,7 +17155,7 @@ function tStu() {
   else h += '<section class="card"><h2>התלמידים, הדוחות וההערכות</h2><p class="small">' + GSNOTE + '</p>' + orgFilterHTML(ids) + '<div class="tscroll"><table class="rgtable orgtable"><thead><tr><th>שם</th><th>סולם</th><th>דרגה</th><th>פעילות אחרונה</th><th>קריאות</th><th>משחקים</th><th>כתיבה</th><th>הצלחה</th><th>הערכות</th><th>פעולות</th></tr></thead><tbody>' + orgRows(ids, function (id) {
     var p = P[id], s = tStats(p), na = (ASM.list || []).filter(function (x) { return x.a && x.a.learner === id; }).length, conf = TD.confirm === id;
     if (TD.edit === id) return orgEditRow(id);
-    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" title="הקוד האישי לכניסה">' + esc(p.pc) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% כתיב" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
+    return '<tr><td><button class="linkbtn" data-tded="' + esc(id) + '" title="עריכת הפרטים והשיוך">' + esc(p.name) + '</button>' + (sdOf(p) ? '<br><span class="small sdtag">ימים ' + sdTxt(p) + '</span>' : '') + (p.pc && !FOREIGN[id] ? ' <span class="pctag" dir="ltr" title="הקוד האישי לכניסה">' + esc(myCode(p)) + '</span>' : '') + (typeof SHARED === "object" && SHARED[id] ? ' <span class="shtag">משותף</span>' : '') + '</td><td>' + secLabel(p) + '</td><td>' + p.level + (dHas(p) ? '<br><span class="small sdtag">' + dTxt(p) + '</span>' : '') + '</td><td>' + fmtD(lastAct(p)) + '</td><td>' + p.reads.length + '</td><td>' + p.games.length + '</td><td>' + p.writes.length + '</td><td>' + ([s.ft !== null ? s.ft + "% הבנה" : "", s.wa !== null ? s.wa + "% כתיב" : "", s.ga !== null ? s.ga + "% משחקים" : ""].filter(Boolean).join(" · ") || "—") + '</td><td>' + (na || "—") + '</td><td class="adacts">' +
       (conf ? 'למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? <button class="btn sm" data-tdy="' + esc(id) + '">כן, למחוק</button> <button class="btn sm quiet" data-tdno="1">ביטול</button>'
         : '<button class="btn sm primary" data-tdcard="' + esc(id) + '">כרטיס</button> <button class="btn sm" data-tdrep="' + esc(id) + '">דוח</button> <button class="btn sm" data-tdplan="' + esc(id) + '">תוכנית</button> <button class="btn sm" data-tdasm="' + esc(id) + '">הערכה</button> <button class="btn sm quiet addel" data-tddel="' + esc(id) + '">מחיקה</button>') + '</td></tr>';
   }) + '</tbody></table></div></section>';
@@ -17156,8 +17166,8 @@ function tStu() {
     e.preventDefault(); var nm = nmCompose($("tdn").value, $("tdl").value, $("tdf").value), n = nm.name;
     if (!n) { $("tdmsg").textContent = "כותבים את השם הפרטי של התלמיד."; $("tdn").focus(); return; }
     var og = orgRead("tda"); if (og.err) { $("tdmsg").textContent = og.err; return; }
-    var id = uid(), keep = SEC; SEC = TD.add.sec === "write" ? "write" : "read"; P[id] = newProfile(n, TD.add.lv); SEC = keep; P[id].sec = TD.add.sec === "both" ? "both" : P[id].sec; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); P[id].full = nm.full; P[id].pc = pcNew(pcUsed()); persist(id); paRebuild();
-    TD.msg = n + " נוסף לכיתה. הקוד האישי: " + P[id].pc + "."; tStu(); var i = $("tdn"); if (i) i.focus();
+    var id = uid(), keep = SEC; SEC = TD.add.sec === "write" ? "write" : "read"; P[id] = newProfile(n, TD.add.lv); SEC = keep; P[id].sec = TD.add.sec === "both" ? "both" : P[id].sec; Object.assign(P[id], og.v); Object.assign(TD.add, og.v); uiLearnerDefaults(P[id]); P[id].full = nm.full; P[id].pc = pcNew(pcUsed()); hcEnsure(); persist(id); paRebuild();
+    TD.msg = n + " נוסף לכיתה. הקוד האישי: " + myCode(P[id]) + "."; tStu(); var i = $("tdn"); if (i) i.focus();
   });
   if ($("tdimp")) $("tdimp").addEventListener("click", tImport);
   each("[data-tdrep]", function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-tdrep"), p = P[id]; if (!p) return; SEC = secOf(p); curId = id; applySettings(); go(SEC === "write" ? "wstats" : "stats"); }); });
@@ -19749,7 +19759,7 @@ function srOpen() {
 document.addEventListener("keydown", function (e) {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   var t = e.target; if (t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable)) return;
-  if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "intro") return;
+  if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "door" || V.view === "intro") return;
   e.preventDefault(); srOpen();
 });
 (function () {
@@ -19757,7 +19767,7 @@ document.addEventListener("keydown", function (e) {
   renderHeader = function () {
     o.apply(this, arguments);
     try {
-      if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "intro" || V.view === "sbwait") return;
+      if (!V.view || V.view === "load" || V.view === "sbauth" || V.view === "door" || V.view === "intro" || V.view === "sbwait") return;
       var hdr = $("hdr"); if (!hdr || $("hsrch")) return;
       var b = document.createElement("button"); b.id = "hsrch"; b.className = "hsrch"; b.type = "button"; b.setAttribute("aria-label", "חיפוש באתר");
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>חיפוש</span>';
@@ -24543,13 +24553,28 @@ function frontGo() {
   ROLE = "student"; STU = { tid: "", code: "", tn: "", pid: FR.id, n: FR.p.name }; curId = FR.id; SEC = "read"; V.confirm = null; SL.t = null;
   applySettings(); NAVH = []; V.view = "front"; render(); window.scrollTo(0, 0);
 }
-goMain = function () { frontGo(); };
+/* the entrance: the first screen for everybody (the site has its own, fuller version in sb15.js) */
+function doorGo() {
+  if (typeof STUPV !== "undefined" && STUPV) { stuScreenEnd(); return; }
+  if (typeof DEMO !== "undefined" && DEMO.on) { demoEnd(); return; }
+  if (CUNSUB) { try { CUNSUB(); } catch (e) {} CUNSUB = null; }
+  if (TEACH) tSession(null); frStu(null); FR.ready = false; ROLE = null; STU = null; curId = null; SEC = null; SL.t = null; V.confirm = null; applySettings(); NAVH = []; V.view = "door"; render(); window.scrollTo(0, 0);
+}
+function doorBtns(more) {
+  var b = function (c, a, t, s) { return '<button type="button" class="sbwel-btn ' + c + '" data-door="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>'; };
+  return '<div class="sbwel-btns">' + b("up try", "try", "לנסות עכשיו", "כל הסיפורים, המשחקים ודפי העבודה. בלי הרשמה") + b("in", "stu", "כניסת תלמידים", "למסך האישי ולמשימות") + b("in", "tea", "כניסת מורים", "גם להורים ולמטפלים שיש להם חשבון") + (more || "") + '</div>';
+}
+function doorBind() { each("[data-door]", function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-door"); (a === "try" ? frontGo : a === "stu" ? frStudents : frTeach)(); }); }); }
+function renderDoor() {
+  $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>כל תלמיד מתקדם בקריאה, בקצב שלו</h1><p class="sbwel-lead">סיפורים, משחקים ודפי עבודה מוכנים, ברמה של כל תלמיד.</p>' + doorBtns() + '</section><div class="sbpitch">' + introPitchHTML(false) + '</div>'; doorBind();
+}
+goMain = function () { doorGo(); };
 function frTeach() {
   if (window.SB_CFG) { if (SB.on) { teacherIn(sbTeacher()); return; } ROLE = null; curId = null; SEC = null; SB.mode = "in"; SB.msg = ""; SB.ok = ""; go("sbauth"); window.scrollTo(0, 0); return; }
   ROLE = null; curId = null; SEC = null; TL.mode = "in"; TL.msg = ""; go("tlogin"); window.scrollTo(0, 0);
 }
 function frStudents() { ROLE = null; STU = null; curId = null; SEC = null; FR.code = false; FR.msg = ""; FR.ready = false; $("main").innerHTML = ""; go("slogin"); window.scrollTo(0, 0); }
-document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("[data-frhome]")) frontGo(); });
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("[data-frhome]")) doorGo(); });
 var FRT = [
   ["read", "library", "flm_lib", "סיפורים", function (n) { return n.st + " סיפורים, עם הקראה ושאלות"; }],
   ["read", "games", "c_race", "משחקי קריאה", function () { return "מירוצים, חידות ומשחקי מילים"; }],
@@ -24565,31 +24590,29 @@ function renderFront() {
     '<section class="frgrid" aria-label="מה יש כאן">' + FRT.map(function (t, i) { return '<button type="button" class="frt" data-frt="' + i + '"><img src="' + ART.p + t[2] + '.webp" alt="" width="640" height="300"><b>' + t[3] + '</b><span>' + t[4](n) + '</span></button>'; }).join("") + '</section>' +
     '<div class="row frlv" role="group" aria-label="הדרגה"><span>דרגה</span>' + [1, 2, 3, 4, 5].map(function (l) { return '<button type="button" class="chip" data-frl="' + l + '" aria-pressed="' + (p.level === l) + '">' + l + '</button>'; }).join("") + '<span class="small">1 היא הקלה ביותר. הסיפורים והתרגילים מתאימים לדרגה.</span></div>' +
     '<section class="frgames"><div class="frgh"><h2>משחקים להתחיל איתם</h2><button type="button" class="btn" data-frt="1">לכל המשחקים</button></div><div class="frgl">' + gs.map(function (k) { return '<button type="button" class="frg" data-frg="' + k + '"><img src="' + ART.p + 'c_' + k + '.webp" alt="" width="640" height="300" loading="lazy"><b>' + esc(GAMES[k].n) + '</b></button>'; }).join("") + '</div></section>' +
-    (window.SB_CFG && SB.on ? '' : '<p class="frabout"><button type="button" class="linkbtn" id="frabout">למורים ולהורים: מה יש בסולמאות ואיך מצטרפים</button></p>');
+    '';
   each("[data-frt]", function (b) { b.addEventListener("click", function () { var t = FRT[+b.getAttribute("data-frt")]; SEC = t[0]; go(t[1]); window.scrollTo(0, 0); }); });
   each("[data-frg]", function (b) { b.addEventListener("click", function () { var g = b.getAttribute("data-frg"); SEC = GDSEC[GAMES[g].dom] === "write" ? "write" : "read"; gmOpen(g); window.scrollTo(0, 0); }); });
   each("[data-frl]", function (b) { b.addEventListener("click", function () { p.level = +b.getAttribute("data-frl"); each("[data-frl]", function (x) { x.setAttribute("aria-pressed", String(x === b)); }); snd("tick"); }); });
-  if ($("frabout")) $("frabout").addEventListener("click", function () { if (window.SB_CFG) { ROLE = null; curId = null; SEC = null; SB.mode = "welcome"; go("sbauth"); } else go("intro"); window.scrollTo(0, 0); });
 }
 (function () {
   var h = stuHome; stuHome = function () { return frOn() ? "front" : h.apply(this, arguments); };
   var g = glvOpen; glvOpen = function (p) { return (FR.p && p === FR.p) || g.apply(this, arguments); }; /* for a guest every stage is open */
   var d = h2HTML; h2HTML = function () { return frOn() ? "" : d.apply(this, arguments); };
   var s = studentIn; studentIn = function (t, pid) { if (!isGuest(pid)) frStu(pid); return s.apply(this, arguments); };
-  var f = finishLoad; finishLoad = function () { f.apply(this, arguments); frontGo(); };
+  var f = finishLoad; finishLoad = function () { f.apply(this, arguments); doorGo(); };
   /* the header of the main screen: the way back to it, and the two entrances */
   var r = renderHeader; renderHeader = function () {
     r.apply(this, arguments); var hd = $("hdr"), on = frOn(); document.documentElement.setAttribute("data-guest", on ? "1" : "0"); if (!on || !hd) return;
     ['[data-a="switch"]', ".user", ".sbbar"].forEach(function (q) { var e = hd.querySelector(q); if (e) e.remove(); });
     var nav = hd.querySelector(".nav"), bk = nav && nav.querySelector('[data-a="back"]'), m = document.createElement("button");
-    if (V.view === "front" && bk) bk.remove();
-    m.type = "button"; m.textContent = "🏠 ראשי"; if (V.view === "front") m.setAttribute("aria-current", "page"); m.addEventListener("click", frontGo);
+        m.type = "button"; m.textContent = "🏠 ראשי"; if (V.view === "front") m.setAttribute("aria-current", "page"); m.addEventListener("click", frontGo);
     if (nav) nav.insertBefore(m, V.view === "front" || !bk ? nav.firstChild : bk.nextSibling);
     var w = document.createElement("div"); w.className = "frin"; w.innerHTML = '<button type="button" class="btn primary" id="frstu">כניסת תלמידים</button><button type="button" class="btn" id="frtea">כניסת מורים</button>';
     hd.appendChild(w); $("frstu").addEventListener("click", frStudents); $("frtea").addEventListener("click", frTeach);
   };
   /* a learner who leaves goes back to the main screen */
-  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest('#hdr [data-a="switch"]'); if (!b || ROLE !== "student" || (typeof STUPV !== "undefined" && STUPV)) return; e.stopPropagation(); e.preventDefault(); frontGo(); }, true);
+  document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest('#hdr [data-a="switch"]'); if (!b || ROLE !== "student" || (typeof STUPV !== "undefined" && STUPV)) return; e.stopPropagation(); e.preventDefault(); doorGo(); }, true);
 })();
 /* ---------- the learners' entrance: writing the name ---------- */
 function frNorm(s) { return String(s || "").replace(/[\u0591-\u05C7.,'"׳״\-]/g, "").replace(/\s+/g, " ").trim(); }
@@ -24616,8 +24639,8 @@ renderSLogin = function () {
   frLoad().then(function (r) {
     if (V.view !== "slogin") return;
     if (!r || !r.length) {
-      $("main").innerHTML = head + '<p>' + (r ? 'עוד אין תלמידים ברשימה. המורה מוסיף אותם בכניסת מורים.' : 'כדי שכל תלמיד ייכנס בשם שלו, מורה או הורה מתחברים פעם אחת במכשיר הזה. אחרי זה מספיק לכתוב את השם.') + '</p><div class="nav-row"><button type="button" class="btn primary" id="frt2">כניסת מורים</button><button type="button" class="btn" id="frb2">למסך הראשי</button></div></section>';
-      $("frt2").addEventListener("click", frTeach); $("frb2").addEventListener("click", frontGo); return;
+      $("main").innerHTML = head + '<p>' + (r ? 'עוד אין תלמידים ברשימה. המורה מוסיף אותם בכניסת מורים.' : 'כדי שכל תלמיד ייכנס בשם שלו, מורה או הורה מתחברים פעם אחת במכשיר הזה. אחרי זה מספיק לכתוב את השם.') + '</p><div class="nav-row"><button type="button" class="btn primary" id="frt2">כניסת מורים</button><button type="button" class="btn" id="frb2">חזרה</button></div></section>';
+      $("frt2").addEventListener("click", frTeach); $("frb2").addEventListener("click", doorGo); return;
     }
     L = r;
     $("main").innerHTML = head + '<form id="frform" novalidate><label class="field"><span>איך קוראים לך?</span><input id="frname" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="frmsg"></label><div class="frsug" id="frsug"></div><p id="frmsg" role="status">' + esc(FR.msg) + '</p><button class="btn primary lg" type="submit">כניסה</button></form><p class="small"><button type="button" class="linkbtn" id="frcode">יש לי קוד אישי</button></p></section>';
@@ -24689,10 +24712,10 @@ function sbAll(build) {
 }
 function sbClearLocal() { var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && SBSYNC.test(k)) ks.push(k); } ks.forEach(function (k) { LSO.rm.call(localStorage, k); }); }
 function sbLoad() {
-  return sbAll(function () { return SB.cli.from("user_data").select("k,v").eq("owner_id", SB.user.id).order("k"); }).then(function (rows) {
-    sbClearLocal(); SB.last = {}; var maps = {};
+  return sbAll(function () { return SB.cli.from("user_data").select("k,v,updated_at").eq("owner_id", SB.user.id).order("k"); }).then(function (rows) {
+    sbClearLocal(); SB.last = {}; SB.vers = {}; var maps = {};
     rows.forEach(function (r) {
-      SB.last[r.k] = JSON.stringify(r.v);
+      SB.last[r.k] = JSON.stringify(r.v); SB.vers[r.k] = r.updated_at;
       var ok = sbOwnerKey(r.k);
       if (ok !== r.k) { (maps[ok] = maps[ok] || {})[r.k.slice(ok.length + 1)] = r.v; }
       else if (r.v && typeof r.v.__s === "string") LSO.set.call(localStorage, r.k, r.v.__s);
@@ -24710,8 +24733,8 @@ function sbTeacher() {
 function frEnter() {
   var t = sbTeacher(), boot = SB.boot, stu = null; SB.boot = false; try { stu = sessionStorage.getItem("fr_stu"); } catch (e) {}
   if (!boot || tSaved()) { teacherIn(t); return; }
-  if (!stu) { frontGo(); return; }
-  SL.t = t; ROLE = null; classLoad(t.id, function () { if (P[stu]) studentIn(t, stu); else Promise.resolve(sbShareLoad()).then(function () { if (P[stu]) studentIn(t, stu); else frontGo(); }, frontGo); });
+  if (!stu) { doorGo(); return; }
+  SL.t = t; ROLE = null; classLoad(t.id, function () { if (P[stu]) studentIn(t, stu); else Promise.resolve(sbShareLoad()).then(function () { if (P[stu]) studentIn(t, stu); else doorGo(); }, doorGo); });
 }
 function sbEnter(user) {
   SB.user = user; SB.admin = String(user.email || "").toLowerCase() === String(SB_CFG.admin).toLowerCase(); SB.msg = ""; SB.ok = ""; SB.wait = null;
@@ -24743,7 +24766,7 @@ function sbLogout() {
     SB.on = false; SB.ro = false; if (typeof SBAI !== "undefined" && SBAI.on) { SMP = null; SBAI.on = false; SBAI.asked = false; } SB.prev = null; SB.adm = null; SB.admTab = null; SB.unread = 0; SBA.items = SBA.items.filter(function (x) { return x.public_too; }); SBA.all = null; SBSET = null; sbClearLocal(); SB.last = {};
     try { tSession(null); } catch (e) {} ROLE = null; STU = null; P = {}; PA = P; curId = null; SEC = null; NAVH = [];
     try { if (typeof e2eForget === "function") e2eForget(); } catch (x) {}
-    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = SB.bye || "יצאת מהחשבון."; SB.bye = ""; frontGo();
+    SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "welcome"; SB.ok = SB.bye || "יצאת מהחשבון."; SB.bye = ""; doorGo();
   };
   clearTimeout(SB.t); var tf = typeof sbTrackFlush === "function" ? sbTrackFlush() : Promise.resolve(); Promise.all([sbFlush(), tf]).then(go2, go2);
 }
@@ -24782,7 +24805,7 @@ function renderSbAuth() {
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "התחברות", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
     (md === "in" && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
-    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-frhome="1">חזרה למסך הראשי</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-frhome="1">חזרה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
   if ($("sbgg")) $("sbgg").addEventListener("click", function () {
@@ -24948,8 +24971,8 @@ function sbStart() {
   SB.cli.auth.getSession().then(function (r) {
     var s = r && r.data && r.data.session;
     if (SB.joinTok) { V.view = "sbauth"; render(); return; }
-    if (s && SB.mode !== "reset") { SB.boot = true; sbEnter(s.user); } else if (SB.mode === "up") { V.view = "sbauth"; render(); } else if (SB.mode !== "reset") frontGo();
-  }, function () { frontGo(); });
+    if (s && SB.mode !== "reset") { SB.boot = true; sbEnter(s.user); } else if (SB.mode === "up") { V.view = "sbauth"; render(); } else if (SB.mode !== "reset" && !rmBoot()) doorGo();
+  }, function () { doorGo(); });
 }
 
 /* =====================================================================
@@ -25659,7 +25682,7 @@ function sbUseReport(A, S, accs) {
 
 /* ---------- 1. config and announcements ---------- */
 var SBA = { items: [], all: null, loaded: false, edit: null, msg: "", busy: false };
-var SBA_VIEWS = { sbauth: 1, sbwait: 1, role: 1, tdash: 1, library: 1, picker: 1, wpick: 1, intro: 1, front: 1 };
+var SBA_VIEWS = { sbauth: 1, sbwait: 1, role: 1, tdash: 1, library: 1, picker: 1, wpick: 1, intro: 1, front: 1, door: 1 };
 function sbCfgLoad() {
   if (!SB.cli) return Promise.resolve();
   var a = SB.cli.from("app_config").select("key,value").eq("key", "app").then(function (r) {
@@ -25732,7 +25755,7 @@ function sbAnnInject() {
   /* registration, sign-in and password forms open clean, without announcements */
   if (V.view === "sbauth" && SB.mode && SB.mode !== "welcome") return;
   var m = $("main"); if (!m || m.querySelector(".sbann-wrap")) return;
-  var ticker = (V.view === "sbauth" || V.view === "front" || V.view === "tdash" || V.view === "library" || V.view === "picker" || V.view === "wpick" || V.view === "sbwait") && !m.querySelector("#hmsgs") ? homeMsgsHTML() : "";
+  var ticker = (V.view === "sbauth" || V.view === "front" || V.view === "door" || V.view === "tdash" || V.view === "library" || V.view === "picker" || V.view === "wpick" || V.view === "sbwait") && !m.querySelector("#hmsgs") ? homeMsgsHTML() : "";
   var h = ticker + sbAnnHTML(); if (!h) return;
   var w = document.createElement("div"); w.className = "sbann-wrap"; w.innerHTML = h;
   m.insertBefore(w, m.firstChild);
@@ -26247,16 +26270,22 @@ function sbMerge3(base, loc, srv) {
 function sbNormed(v) { return norm(JSON.parse(typeof v === "string" ? v : JSON.stringify(v))); }
 /* brings in what others changed. ids: which learners (none = all the shared ones). Resolves to the ids that changed */
 function sbSharePull(ids) {
-  if (!SB.on || SB.ro || !SB.user || !SB.share.ok) return Promise.resolve([]);
-  var want = function (id) { return !ids || ids.indexOf(id) >= 0; }, out = [], me = SB.user.id, mk = Object.keys(SB.share.mine).filter(function (k) { return want(k.split("#")[1]) && P[k.split("#")[1]] && !SHARED[k.split("#")[1]]; }), jobs = [];
-  if (Object.keys(SHARED).some(want)) jobs.push(SB.cli.rpc("my_shared_learners").then(function (r) {
+  if (!SB.on || SB.ro || !SB.user) return Promise.resolve([]);
+  var want = function (id) { return !ids || ids.indexOf(id) >= 0; }, out = [], me = SB.user.id, mk = sbMineIds().filter(want).map(sbShareKey), jobs = [];
+  if (SB.share.ok && Object.keys(SHARED).some(want)) jobs.push(SB.cli.rpc("my_shared_learners").then(function (r) {
     if (r.error) throw r.error; (r.data || []).forEach(function (x) { var id = String(x.k).split("#")[1]; if (!SHARED[id] || !P[id] || !x.v || !want(id)) return; var v = sbNormed(x.v), b = SB.share.base[id]; SB.share.base[id] = JSON.stringify(v); if (sbMerge3(b ? JSON.parse(b) : v, P[id], v)) out.push(id); });
   }));
-  if (mk.length) jobs.push(SB.cli.from("user_data").select("k,v").eq("owner_id", me).in("k", mk).then(function (r) {
-    if (r.error) throw r.error; (r.data || []).forEach(function (x) { var id = x.k.split("#")[1], raw = JSON.stringify(x.v); if (!P[id] || !x.v || !SB.last[x.k] || SB.last[x.k] === raw || sbCanon(JSON.parse(SB.last[x.k])) === sbCanon(x.v)) return; var ch = sbMerge3(sbNormed(SB.last[x.k]), P[id], sbNormed(x.v)); SB.last[x.k] = raw; if (ch) out.push(id); });
+  /* first only the times; the records themselves only where something was saved since */
+  if (mk.length) jobs.push(SB.cli.from("user_data").select("k,updated_at").eq("owner_id", me).like("k", "kx-class-%#%").limit(1000).then(function (r) {
+    if (r.error) throw r.error; SB.vers = SB.vers || {}; var nk = (r.data || []).filter(function (x) { return mk.indexOf(x.k) >= 0 && (!x.updated_at || SB.vers[x.k] !== x.updated_at); }).map(function (x) { return x.k; }), ps = []; for (var i = 0; i < nk.length; i += 40) ps.push(SB.cli.from("user_data").select("k,v,updated_at").eq("owner_id", me).in("k", nk.slice(i, i + 40)));
+    return Promise.all(ps).then(function (a) { var o = { data: [] }; a.forEach(function (x) { if (x.error) throw x.error; o.data = o.data.concat(x.data || []); }); return o; });
+  }).then(function (r) {
+    (r.data || []).forEach(function (x) { SB.vers[x.k] = x.updated_at; }); (r.data || []).forEach(function (x) { var id = x.k.split("#")[1], raw = JSON.stringify(x.v); if (!P[id] || !x.v || !SB.last[x.k] || SB.last[x.k] === raw || sbCanon(JSON.parse(SB.last[x.k])) === sbCanon(x.v)) return; var ch = sbMerge3(sbNormed(SB.last[x.k]), P[id], sbNormed(x.v)); SB.last[x.k] = raw; if (ch) out.push(id); });
   }));
   return Promise.all(jobs).then(function () { return out; });
 }
+/* my learners that somebody else may save: shared with staff, or with a code to enter from another computer */
+function sbMineIds() { return Object.keys(P).filter(function (id) { return !SHARED[id] && !FOREIGN[id] && !isGuest(id) && (P[id].hc || SB.share.mine[sbShareKey(id)]); }); }
 function sbShareKey(id) { return "kx-class-" + SB.user.id + "#" + id; }
 function sbShareLoad() {
   if (!SB.on || !SB.user) return Promise.resolve();
@@ -26336,13 +26365,13 @@ function sbShareBind(id) {
 (function () {
   var o = sbFlush;
   sbFlush = function () {
-    var a = arguments, me = this; if (!SB.on || SB.ro || SB.busy || !SB.user || !Object.keys(SB.share.mine).length || !Object.keys(SB.q).length) return o.apply(me, a);
-    return sbSharePull(Object.keys(SB.share.mine).map(function (k) { return k.split("#")[1]; })).then(function (c) { if (!c.length) return; c.forEach(function (id) { persist(id); }); return new Promise(function (ok) { setTimeout(ok, 800); }); }).then(null, function () {}).then(function () { return o.apply(me, a); });
+    var a = arguments, me = this; if (!SB.on || SB.ro || SB.busy || !SB.user || !sbMineIds().length || !Object.keys(SB.q).length) return o.apply(me, a);
+    return sbSharePull(sbMineIds()).then(function (c) { if (!c.length) return; c.forEach(function (id) { persist(id); }); return new Promise(function (ok) { setTimeout(ok, 800); }); }).then(null, function () {}).then(function () { return o.apply(me, a); });
   };
 })();
 /* once a minute, while staff look at the dashboard: what the others sent or changed */
 function sbShareTick() {
-  if (!SB.on || document.hidden || ROLE !== "teacher" || !SB.share.ok || ["tdash", "plan"].indexOf(V.view) < 0 && !(V.view === "card" && CD.tab !== "team")) return Promise.resolve();
+  if (!SB.on || document.hidden || ROLE !== "teacher" || ["tdash", "plan"].indexOf(V.view) < 0 && !(V.view === "card" && CD.tab !== "team")) return Promise.resolve();
   var n0 = 0, cnt = function () { return matIds().reduce(function (a, id) { return a + matIn(id).filter(function (m) { return !m.sn; }).length; }, 0); }; n0 = cnt();
   return sbSharePull().then(function (c) { if (!c.length) return; c.forEach(function (id) { if (!SHARED[id]) persist(id); });
     var ae = document.activeElement, busy = $("matbox") || ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName); if (V.view === "tdash" && TD.tab === "stu" && !TD.edit && !busy) { var y = window.scrollY; tStu(); window.scrollTo(0, y); }
@@ -27697,7 +27726,7 @@ function sbAdmTts() {
    One row per visit to a screen in usage_log: time on the screen, buttons, where in the exercise, finished or not.
    Never recorded: typed text, answers, names of learners, the content of messages and assessments, IP address. */
 var ULG = { s: null, q: [], t: null, tok: "", seen: 0 };
-Object.assign(SBV, { front: "מסך ראשי", shome: "המשימות של היום (בית התלמיד)", sarea: "האזור שלי (תלמיד)", plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
+Object.assign(SBV, { door: "מסך הכניסה", front: "מסך ראשי", shome: "המשימות של היום (בית התלמיד)", sarea: "האזור שלי (תלמיד)", plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
 var ULG_EX = { gplay: 1, ask: 1, wsdo: 1, wdo: 1, wiz: 1, read: 1, rprobe: 1, wprobe: 1 }, ULG_SENS = { sbmsg: 1, sbfb: 1, card: 1, recs: 1 };
 function ulgWhere() {
   var v = V.view, d = "", pos = "";
@@ -27918,11 +27947,11 @@ setInterval(stuTaskPoll, 60000);
 
 /* =====================================================================
    Site only: the page for teachers and parents (what there is, signing up, a sample class).
-   The main screen itself is open to everybody: block FRONT in new.html.
+   It is the entrance (view "door"), before the main screen (block FRONT in new.html).
    ===================================================================== */
 DEMOD.learners = [{ name: "נועם כ.", sec: "read", level: 1, prof: "up" }, { name: "שמואל ל.", sec: "read", level: 2, prof: "flat" }, { name: "יוסי מ.", sec: "write", level: 2, prof: "up" }, { name: "אהרן ד.", sec: "write", level: 1, prof: "down" }];
 DEMOD.banner = "כיתה לדוגמה. שום דבר לא נשמר."; DEMOD.minutes = 60;
-function sbModeBind() { each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); renderHeader(); window.scrollTo(0, 0); }); }); }
+function sbModeBind() { each("[data-sbm]", function (b) { b.addEventListener("click", function () { if (V.view === "door") V.view = "sbauth"; SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); renderHeader(); window.scrollTo(0, 0); }); }); }
 /* leaving the sample class: to the main screen, or straight to the sign-up form */
 demoEnd = function (to) {
   clearTimeout(DEMO.tm); DEMO.on = false; var sid = null; try { stopSpeech(); } catch (e) {}
@@ -27944,11 +27973,6 @@ demoBar = function () {
     if (DEMO.on && out[V.view] && Date.now() - DEMO.t0 > 4000) { demoEnd(); return; }
     return o.apply(this, arguments);
   };
-  var a = renderSbAuth; renderSbAuth = function () {
-    var r = a.apply(this, arguments);
-    if (SB.mode === "in") { var c = document.querySelector("#main .sbauth"); if (c) { c.insertAdjacentHTML("beforeend", '<p class="small"><button type="button" class="linkbtn" id="sbwhat">מה יש בסולמאות למורים ולהורים?</button></p>'); $("sbwhat").addEventListener("click", function () { SB.mode = "welcome"; renderSbAuth(); renderHeader(); window.scrollTo(0, 0); }); } }
-    return r;
-  };
 })();
 /* ---------- the opening screen ---------- */
 renderSbWelcome = function () {
@@ -27956,16 +27980,113 @@ renderSbWelcome = function () {
   $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
     '<h1>כל תלמיד מתקדם בקריאה, בקצב שלו</h1><p class="sbwel-lead">סיפורים, משחקים ודפי עבודה מוכנים, ברמה של כל תלמיד. <b>בלי הכנה מצידך.</b></p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
-    '<div class="sbwel-btns"><button class="sbwel-btn up try" data-sbtry="1"><b>לנסות עכשיו</b><span>כל הסיפורים, המשחקים ודפי העבודה. בלי הרשמה</span></button><button class="sbwel-btn in" data-sbm="up"><b>הרשמה</b><span>שם ומייל. הקישור יגיע במייל אחרי אישור</span></button><button class="sbwel-btn in" data-sbm="in"><b>התחברות</b><span>כבר יש לי חשבון</span></button></div>' +
+    doorBtns(SB.on ? "" : '<button type="button" class="sbwel-btn in reg" data-sbm="up"><b>הרשמה</b><span>שם ומייל. הקישור יגיע במייל אחרי אישור</span></button>') +
     '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' +
     '<section class="sbfor"><h2>למי זה מתאים</h2><div class="sbfor3">' + [
       ["מורים וצוותי חינוך", "לחינוך המיוחד, לשילוב ולכיתה רגילה. תוכנית אישית לכל תלמיד, דפים מוכנים ודוח להורים."],
       ["הורים", "תרגול קצר בבית, בקצב של הילד. התוכנה בוחרת מה מתאים לו היום."],
       ["ילדים ובני נוער", "עם קשיי קריאה, הבנת הנקרא או כתיבה, וגם עם לקויות למידה."]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join("") + '</div></section>' +
     '<section class="sbshots"><h2>כך זה נראה</h2><div class="sbsh3">' + shots.map(function (x) { return '<figure><img src="art/' + x[0] + '.webp" alt="צילום מסך: ' + x[1] + '" width="900" height="640" loading="lazy"><figcaption>' + x[1] + '</figcaption></figure>'; }).join("") + '</div></section>' +
-    '<div class="sbpitch">' + introPitchHTML(false) + '<div class="nav-row sbend"><button class="btn primary lg" data-sbtry="1">לנסות עכשיו</button><button class="btn lg" data-sbdemo="1">לראות כיתה לדוגמה</button><button class="btn lg" data-sbm="up">הרשמה</button></div></div>';
-  sbModeBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
+    '<div class="sbpitch">' + introPitchHTML(false) + '<div class="nav-row sbend"><button class="btn primary lg" data-sbtry="1">לנסות עכשיו</button><button class="btn lg" data-sbdemo="1">לראות כיתה לדוגמה</button>' + (SB.on ? '' : '<button class="btn lg" data-sbm="up">הרשמה</button>') + '</div></div>';
+  sbModeBind(); doorBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
 };
+renderDoor = function () { renderSbWelcome(); SB.msg = ""; SB.ok = ""; };
+
+/* =====================================================================
+   Site only: a learner enters from any computer with his name and his six-digit code.
+   Nobody is signed in there. Everything goes through the Edge function "learner" (supabase/functions/learner):
+   it returns only what the learner's screens need and saves only what a learner may change.
+   Nothing about the learner is written to the browser; the visit ends with the tab, on "יציאה", or after 12 hours.
+   ===================================================================== */
+var RM = { on: false, tok: null, id: null, ver: null, base: null, dirty: false, busy: null, t: null, bad: 0 };
+function rmCall(b) { return SB.cli.functions.invoke("learner", { body: b }).then(function (r) { if (!r || r.error || !r.data) throw new Error("net"); return r.data; }); }
+function rmTok(v) { try { if (v) sessionStorage.setItem("rm_tok", v); else sessionStorage.removeItem("rm_tok"); } catch (e) {} }
+function rmEnter(tok, d) {
+  Object.keys(P).forEach(function (k) { delete P[k]; }); PA = P; P[d.id] = sbNormed(d.v);
+  RM.on = true; RM.tok = tok; RM.id = d.id; RM.ver = d.ver; RM.base = JSON.stringify(P[d.id]); RM.dirty = false; RM.bad = 0; rmTok(tok);
+  ROLE = null; TEACH = null; SL.t = null; NAVH = []; studentIn({ id: "", n: "", code: "" }, d.id); NAVH = []; window.scrollTo(0, 0);
+}
+/* the server has a newer state (a task from the teacher, or another device): the two are merged */
+function rmMerge(d) { var v = sbNormed(d.v), ch = sbMerge3(JSON.parse(RM.base), P[RM.id], v); RM.base = JSON.stringify(v); RM.ver = d.ver; return ch; }
+function rmQueue() { RM.dirty = true; clearTimeout(RM.t); RM.t = setTimeout(rmSave, 900); }
+function rmSave() {
+  clearTimeout(RM.t); if (RM.busy) return RM.busy.then(function () { return RM.dirty && RM.on ? rmSave() : null; });
+  if (!RM.on || !RM.dirty) return Promise.resolve();
+  var tok = RM.tok, tries = 0;
+  function one() {
+    var j = JSON.stringify(P[RM.id]); RM.dirty = false;
+    return rmCall({ a: "save", token: tok, ver: RM.ver, v: JSON.parse(j) }).then(function (d) {
+      if (tok !== RM.tok) return;
+      if (d.ok) { RM.ver = d.ver; RM.base = j; RM.bad = 0; setBanner(""); return; }
+      if (d.conflict && tries++ < 5) return (d.v ? Promise.resolve(d) : rmCall({ a: "load", token: tok })).then(function (x) { if (x.error) throw new Error(x.error); rmMerge(x); return one(); });
+      throw new Error(d.error || "net");
+    });
+  }
+  RM.busy = one().then(function () { RM.busy = null; }, function (e) {
+    RM.busy = null; if (tok !== RM.tok) return; if (e.message === "ended") { rmLeave("הכניסה הסתיימה. נכנסים שוב עם השם והקוד."); return; }
+    RM.dirty = true; RM.bad++; setBanner("אין כרגע חיבור. ההתקדמות תישמר כשהחיבור יחזור. לא סוגרים את החלון."); RM.t = setTimeout(rmSave, Math.min(60000, 4000 * RM.bad));
+  });
+  return RM.busy;
+}
+function rmClear() {
+  clearTimeout(RM.t); if (RM.id) delete P[RM.id]; RM.on = false; RM.tok = RM.id = RM.ver = RM.base = null; RM.dirty = false; rmTok(null); setBanner("");
+  try { LSO.rm.call(localStorage, "slm_stu"); sbClearLocal(); } catch (e) {}
+}
+function rmLeave(msg) { rmClear(); ROLE = null; STU = null; curId = null; SEC = null; NAVH = []; frStu(null); applySettings(); FR.code = false; FR.ready = false; RM.msg = msg || ""; $("main").innerHTML = ""; V.view = "slogin"; render(); }
+/* leaving: first save, then close the visit on the server */
+function rmExit(next) {
+  if (RM.leaving) return; RM.leaving = true; var tok = RM.tok, done = function () { RM.leaving = false; rmClear(); rmCall({ a: "out", token: tok }).then(null, function () {}); next(); };
+  if (!RM.dirty && !RM.busy) { done(); return; }
+  setBanner("שומרים…"); rmSave().then(function () { if (!RM.dirty || !RM.on) { done(); return; }
+    RM.leaving = false; if (confirm("ההתקדמות האחרונה עוד לא נשמרה, כי אין חיבור. לצאת בכל זאת?")) done(); });
+}
+function rmBoot() {
+  var tok = null; try { tok = sessionStorage.getItem("rm_tok"); } catch (e) {} if (!tok) return false;
+  rmCall({ a: "load", token: tok }).then(function (d) { if (d.v) rmEnter(tok, d); else { rmTok(null); doorGo(); } }, function () { doorGo(); }); return true;
+}
+/* once a minute: tasks the teacher sent meanwhile */
+function rmPoll() {
+  if (!RM.on || RM.dirty || RM.busy || document.hidden || ["shome", "sarea", "library", "games", "worksheets", "wpick", "films"].indexOf(V.view) < 0) return Promise.resolve();
+  var tok = RM.tok; return rmCall({ a: "load", token: tok, ver: RM.ver }).then(function (d) {
+    if (tok !== RM.tok || RM.dirty || RM.busy) return; if (d.error === "ended") { rmLeave("הכניסה הסתיימה. נכנסים שוב עם השם והקוד."); return; }
+    if (d.v && rmMerge(d)) render(true);
+  }, function () {});
+}
+setInterval(rmPoll, 60000);
+document.addEventListener("visibilitychange", function () { if (RM.on && document.hidden && RM.dirty) rmSave(); });
+window.addEventListener("beforeunload", function (e) { if (RM.on && RM.dirty) { rmSave(); e.preventDefault(); e.returnValue = ""; } });
+(function () {
+  var p = persist; persist = function (id) { if (RM.on) { if (id === RM.id) rmQueue(); return; } return p.apply(this, arguments); };
+  var l = lsWrite; lsWrite = function () { if (RM.on) return; return l.apply(this, arguments); };
+  var s = studentIn; studentIn = function () { var r = s.apply(this, arguments), id = curId;
+    if (RM.on) { try { LSO.rm.call(localStorage, "slm_stu"); } catch (e) {} frStu(null); }
+    /* on the teacher's device: what the learner did meanwhile on another computer */
+    else if (SB.on && ROLE === "student" && !isGuest(id) && !(typeof DEMO !== "undefined" && DEMO.on)) sbSharePull([id]).then(function (c) { if (c.length && curId === id) { persist(id); if (V.view === "shome" || V.view === "sarea") render(true); } }, function () {});
+    return r; };
+  var d = doorGo; doorGo = function () { if (RM.on) { rmExit(function () { d(); }); return; } return d.apply(this, arguments); };
+  var f = frontGo; frontGo = function () { if (RM.on) { rmExit(function () { f(); }); return; } return f.apply(this, arguments); };
+  var c = cttsActive; cttsActive = function () { return RM.on ? !!(CTTS.on && SB.cli) : c.apply(this, arguments); }; /* recordings that are ready */
+  var b = recBlocked; recBlocked = function () { return RM.on || b.apply(this, arguments); }; /* no recordings folder without an account */
+  var g = recGet; recGet = function (x) { if (!RM.on) return g.apply(this, arguments); return rmCall({ a: "file", token: RM.tok, ref: x.id }).then(function (r) { if (!r.url) throw { code: "missing" }; return fetch(r.url).then(function (q) { if (!q.ok) throw { code: "missing" }; return q.blob(); }); }); };
+  /* the learners' entrance on a device where nobody is signed in */
+  var o = renderSLogin; renderSLogin = function () {
+    if (SB.on) return o.apply(this, arguments);
+    if (document.querySelector("#main .frlog #rmcode")) return;
+    $("main").innerHTML = '<section class="card tlog frlog"><h1>כניסת תלמידים</h1><form id="rmform" novalidate><label class="field"><span>איך קוראים לך?</span><input id="rmname" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="frmsg"></label>' +
+      '<label class="field"><span>הקוד שלך, 6 ספרות</span><input id="rmcode" autocomplete="off" inputmode="numeric" dir="ltr" maxlength="9" aria-describedby="frmsg"></label><p id="frmsg" role="alert">' + esc(RM.msg || "") + '</p><button class="btn primary lg" type="submit" id="rmgo">כניסה</button></form><p class="small">את הקוד מקבלים מהמורה.</p></section>'; RM.msg = "";
+    $("rmname").focus();
+    $("rmform").addEventListener("submit", function (e) {
+      e.preventDefault(); var n = $("rmname").value.trim(), c = $("rmcode").value.replace(/\D/g, ""), m = $("frmsg"), b = $("rmgo");
+      if (frNorm(n).length < 2) { m.textContent = "כותבים את השם."; $("rmname").focus(); return; } if (c.length !== 6) { m.textContent = "בקוד יש 6 ספרות."; $("rmcode").focus(); return; }
+      b.disabled = true; m.textContent = "רגע, נכנסים…";
+      rmCall({ a: "login", name: n, code: c }).then(function (d) {
+        if (V.view !== "slogin") { if (d.token) rmCall({ a: "out", token: d.token }).then(null, function () {}); return; }
+        if (d.token) { rmEnter(d.token, d); return; } b.disabled = false;
+        m.textContent = d.error === "bad" ? "השם או הקוד לא נכונים. בודקים ומנסים שוב." : d.error === "slow" ? "היו יותר מדי ניסיונות. מנסים שוב מאוחר יותר, או מבקשים עזרה מהמורה." : "הכניסה לא הצליחה. מנסים שוב בעוד רגע."; if (d.error === "bad") $("rmcode").select();
+      }, function () { b.disabled = false; m.textContent = "אין חיבור כרגע. בודקים את האינטרנט ומנסים שוב."; });
+    });
+  };
+})();
 
 if (window.SB_CFG) sbStart(); else start();
 </script>

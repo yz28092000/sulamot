@@ -362,3 +362,5 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .frlog h1 { margin: 0 0 6px; font-size: 1.9rem; } .frlog input { font-size: 1.5rem !important; } .frsug { display: grid; gap: 8px; margin: 10px 0 0; } .frsug .slname { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; } #frmsg:empty { display: none; }
 :root[data-guest="1"] .plhub, :root[data-guest="1"] .lmmini, :root[data-role="student"]:not([data-pv]) .sbbar, body:has(.frlog) .sbbar, body:has(.frgrid) #settings { display: none !important; }
 @media (max-width: 760px) { .frgrid { grid-template-columns: 1fr 1fr; gap: 12px; } .frgl { grid-template-columns: 1fr 1fr; gap: 12px; } .frt b { font-size: 1.12rem; padding: 0 12px; } .frt span { font-size: .92rem; padding: 0 12px; } .frin { width: 100%; margin: 0; } .frin .btn { flex: 1; } }
+.sbwel-btns { grid-template-columns: 1fr 1fr !important; } .sbwel-btn.reg { grid-column: 1 / -1; }
+body:has(.sbwel) .sbbar { display: none !important; } #rmcode { letter-spacing: .18em; text-align: center; } .pctag { white-space: nowrap; }

@@ -2,7 +2,7 @@
    One row per visit to a screen in usage_log: time on the screen, buttons, where in the exercise, finished or not.
    Never recorded: typed text, answers, names of learners, the content of messages and assessments, IP address. */
 var ULG = { s: null, q: [], t: null, tok: "", seen: 0 };
-Object.assign(SBV, { front: "מסך ראשי", shome: "המשימות של היום (בית התלמיד)", sarea: "האזור שלי (תלמיד)", plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
+Object.assign(SBV, { door: "מסך הכניסה", front: "מסך ראשי", shome: "המשימות של היום (בית התלמיד)", sarea: "האזור שלי (תלמיד)", plan: "תוכנית הלומד", lmap: "מפת הלמידה", card: "כרטיס הלומד", cardrep: "דוח כרטיס", rpt: "דוח להורים", me: "האזור האישי", mt: "מעלות התורה", wsprint: "הדפסת דפי עבודה", group: "שיעור קבוצתי", wsfolder: "תיקיית דפי עבודה", wman: "תוכן לכתיבה", wphoto: "צילום מחברת", tlogin: "כניסת מורה", sbwait: "המתנה לאישור", recs: "הקלטות", wiz: "כתיבה בשלבים", rprobe: "מבדק קריאה", wprobe: "מבדק כתיבה", wrev: "בדיקת כתיבה", wk: "דף שבועי", lform: "צורת האותיות", films: "סרטים", studio: "סרטים", stedit: "סרטים" });
 var ULG_EX = { gplay: 1, ask: 1, wsdo: 1, wdo: 1, wiz: 1, read: 1, rprobe: 1, wprobe: 1 }, ULG_SENS = { sbmsg: 1, sbfb: 1, card: 1, recs: 1 };
 function ulgWhere() {
   var v = V.view, d = "", pos = "";
