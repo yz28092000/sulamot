@@ -63,6 +63,22 @@ function sbShot(k) {
   }
   return '<div class="sbscr" role="img"><div dir="rtl" aria-hidden="true">' + h + '</div></div>';
 }
+/* ---------- the guide film, for people who do not have an account yet ---------- */
+/* video/sulamot-guide.mp4 (made outside the site). Nothing is loaded before the press; the cover is drawn in code, so it needs no picture file. A new film: replace the file and raise ?v= */
+var GUIDEV = "video/sulamot-guide.mp4?v=1";
+function sbVidPill() { return SB.on ? "" : '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון של 2 דקות</span></button></div>'; }
+function sbVidHTML() {
+  return SB.on ? "" : '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, 2 דקות">' + HEROSVG +
+    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>2 דקות, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
+}
+function sbVidPlay() {
+  var box = document.querySelector(".sbvidbox"); if (!box) return;
+  var v = box.querySelector("video"); if (v) { v.play().catch(function () {}); return; }
+  v = document.createElement("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-label", "סרטון הדרכה: כך משתמשים באתר סולמאות");
+  v.onerror = function () { box.innerHTML = '<p class="sbvider" role="status">הסרטון לא נטען. אפשר לנסות שוב מאוחר יותר, או להיכנס ב"לנסות עכשיו" ולהכיר את האתר מבפנים.</p>'; };
+  v.src = GUIDEV; box.innerHTML = ""; box.appendChild(v); v.focus({ preventScroll: true }); v.play().catch(function () {});
+}
+function sbVidBind() { each("[data-sbvid]", function (b) { b.addEventListener("click", function () { if (b.getAttribute("data-sbvid") === "go") { var s = $("sbvid"); s.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } sbVidPlay(); }); }); }
 /* ---------- the opening screen ---------- */
 renderSbWelcome = function () {
   var N = introNums(), shots = [["sc_story", "קוראים סיפור ברמה שלך, עם הקראה"], ["sc_home", "לכל תלמיד מחכות המשימות של היום"], ["sc_plan", "המורה רואה מה המצב ומה עושים עכשיו"]];
@@ -70,13 +86,13 @@ renderSbWelcome = function () {
     '<h1>כל תלמיד מתקדם בקריאה, בקצב שלו</h1><p class="sbwel-lead">סיפורים, משחקים ודפי עבודה מוכנים, ברמה של כל תלמיד. <b>בלי הכנה מצידך.</b></p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
     doorBtns(SB.on ? "" : '<div class="dr-acc"><div class="dr-tx"><b><span class="ggn">עוד אין לך חשבון?</span><span class="ggb">מורים, הורים ומטפלים</span></b><span><span class="ggn">שם ומייל, והקישור מגיע אחרי אישור</span><span class="ggb">כניסה או הרשמה בלחיצה</span></span></div><div class="dr-ab">' + ggBtn("המשך עם Google") + '<button type="button" class="dr-reg reg" data-sbm="up">הרשמה<span class="ggb"> במייל</span></button></div></div>') +
-    '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' +
+    sbVidPill() + '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' + sbVidHTML() +
     '<section class="sbfor"><h2>למי זה מתאים</h2><div class="sbfor3">' + [
       ["מורים וצוותי חינוך", "לחינוך המיוחד, לשילוב ולכיתה רגילה. תוכנית אישית לכל תלמיד, דפים מוכנים ודוח להורים."],
       ["הורים", "תרגול קצר בבית, בקצב של הילד. התוכנה בוחרת מה מתאים לו היום."],
       ["ילדים ובני נוער", "עם קשיי קריאה, הבנת הנקרא או כתיבה, וגם עם לקויות למידה."]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join("") + '</div></section>' +
     '<section class="sbshots"><h2>כך זה נראה</h2><div class="sbsh3">' + shots.map(function (x) { return '<figure>' + sbShot(x[0].slice(3)).replace('role="img"', 'role="img" aria-label="דוגמה למסך: ' + x[1] + '"') + '<figcaption>' + x[1] + '</figcaption></figure>'; }).join("") + '</div></section>' +
     '<div class="sbpitch">' + introPitchHTML(false) + '<div class="nav-row sbend"><button class="btn primary lg" data-sbtry="1">לנסות עכשיו</button><button class="btn lg" data-sbdemo="1">לראות כיתה לדוגמה</button>' + (SB.on ? '' : '<button class="btn lg" data-sbm="up">הרשמה</button>') + '</div></div>';
-  sbModeBind(); doorBind(); ggBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
+  sbModeBind(); doorBind(); ggBind(); sbVidBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
 };
 renderDoor = function () { renderSbWelcome(); SB.msg = ""; SB.ok = ""; };

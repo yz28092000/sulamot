@@ -14,6 +14,7 @@ self.addEventListener("fetch", function (e) {
   if (r.method !== "GET") return;
   try { u = new URL(r.url); } catch (x) { return; }
   if (u.origin !== self.location.origin) return;
+  if (/\.mp4$/.test(u.pathname)) return; /* films are asked for in parts and are too big to keep */
   var nav = r.mode === "navigate";
   e.respondWith(fetch(r).then(function (res) {
     if (res && res.ok && res.type === "basic") { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(nav ? "./index.html" : r, cp); }); }

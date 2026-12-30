@@ -3808,6 +3808,16 @@ body:has(.sbwel) .sbbar { display: none !important; } #rmcode { letter-spacing: 
 @media (min-width: 761px) and (max-width: 1080px) { .dr-acc { grid-template-columns: 1fr; } .dr-role b { font-size: 1.2rem; } .dr-st { opacity: .5; } }
 @media (max-width: 520px) { .dr-st { opacity: .35; } }
 body:has(.sbwel) { overflow-x: clip; }
+/* the guide film at the entrance: a small button under the picture, and the film itself below the entrance */
+.dr-vid { display: flex; justify-content: center; } .dr-vid button { font: inherit; font-size: 1.04rem; color: var(--ink); background: var(--surface); border: 0; border-radius: 999px; min-height: 52px; padding: 6px 8px 6px 22px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 14px 28px -18px rgba(27, 42, 99, .6); transition: transform .18s; } .dr-vid button:hover { transform: translateY(-2px); } .dr-vid b { font-family: var(--font-head); font-weight: 500; }
+.dr-vid i { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 35% 28%, #FFF2CD, #E9BC58 52%, #B57822); } .dr-vid i::before { content: ""; border: solid transparent; border-width: 8px 12px 8px 0; border-right-color: #16224F; margin-right: 3px; }
+@media (min-width: 761px) { .dr-vid { position: absolute; inset-inline-end: -1%; width: 48%; top: calc(50% + min(15vw, 190px)); } }
+.sbvid { margin: 34px 0 0; text-align: center; } .sbvid h2 { font-size: 1.7rem; margin: 0; } .sbvid > p { margin: 4px 0 16px; color: var(--muted); font-size: 1.08rem; }
+.sbvidbox { width: 100%; max-width: 940px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #EEF2FB; box-shadow: 0 26px 50px -34px rgba(27, 42, 99, .7); display: grid; } .sbvidbox video { width: 100%; height: 100%; display: block; background: #EEF2FB; }
+.sbvidcov { font: inherit; border: 0; padding: 0; cursor: pointer; position: relative; width: 100%; height: 100%; color: #16214F; background: radial-gradient(circle at 28% 52%, #fff, #FFF0CF 30%, rgba(255, 240, 207, 0) 56%), linear-gradient(200deg, #FDFEFF, #DCE6FB); } .sbvidcov .herosvg { position: absolute; left: 3%; top: 50%; width: 52%; height: auto; transform: translateY(-50%); }
+.sbvidt { position: absolute; right: 5%; top: 24%; width: 42%; display: grid; gap: 6px; text-align: center; } .sbvidt b { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.15rem, 3.9vw, 2.5rem); line-height: 1.15; } .sbvidt span { color: #4A5680; font-size: clamp(.82rem, 1.9vw, 1.1rem); }
+.sbvidcov .dr-play { position: absolute; right: 26%; top: 56%; transform: translateX(50%); width: clamp(52px, 10vw, 92px); height: clamp(52px, 10vw, 92px); } .sbvidcov:hover .dr-play { transform: translateX(50%) scale(1.07); } .sbvider { align-self: center; margin: 0 auto; padding: 20px; max-width: 30em; font-size: 1.1rem; }
+@media (max-width: 760px) { .sbvidbox { border-radius: 20px; } .sbvidt { top: 13%; } .sbvidcov .dr-play { top: 63%; } }
 @media (min-width: 761px) and (max-width: 1180px) { .sbwel > .herosvg { inset-inline-end: 0; } .sbwel::before { inset-inline-end: 0; width: 46%; } }
 
 /* LUXCSS-END */
@@ -28410,6 +28420,22 @@ function sbShot(k) {
   }
   return '<div class="sbscr" role="img"><div dir="rtl" aria-hidden="true">' + h + '</div></div>';
 }
+/* ---------- the guide film, for people who do not have an account yet ---------- */
+/* video/sulamot-guide.mp4 (made outside the site). Nothing is loaded before the press; the cover is drawn in code, so it needs no picture file. A new film: replace the file and raise ?v= */
+var GUIDEV = "video/sulamot-guide.mp4?v=1";
+function sbVidPill() { return SB.on ? "" : '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון של 2 דקות</span></button></div>'; }
+function sbVidHTML() {
+  return SB.on ? "" : '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, 2 דקות">' + HEROSVG +
+    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>2 דקות, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
+}
+function sbVidPlay() {
+  var box = document.querySelector(".sbvidbox"); if (!box) return;
+  var v = box.querySelector("video"); if (v) { v.play().catch(function () {}); return; }
+  v = document.createElement("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-label", "סרטון הדרכה: כך משתמשים באתר סולמאות");
+  v.onerror = function () { box.innerHTML = '<p class="sbvider" role="status">הסרטון לא נטען. אפשר לנסות שוב מאוחר יותר, או להיכנס ב"לנסות עכשיו" ולהכיר את האתר מבפנים.</p>'; };
+  v.src = GUIDEV; box.innerHTML = ""; box.appendChild(v); v.focus({ preventScroll: true }); v.play().catch(function () {});
+}
+function sbVidBind() { each("[data-sbvid]", function (b) { b.addEventListener("click", function () { if (b.getAttribute("data-sbvid") === "go") { var s = $("sbvid"); s.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } sbVidPlay(); }); }); }
 /* ---------- the opening screen ---------- */
 renderSbWelcome = function () {
   var N = introNums(), shots = [["sc_story", "קוראים סיפור ברמה שלך, עם הקראה"], ["sc_home", "לכל תלמיד מחכות המשימות של היום"], ["sc_plan", "המורה רואה מה המצב ומה עושים עכשיו"]];
@@ -28417,14 +28443,14 @@ renderSbWelcome = function () {
     '<h1>כל תלמיד מתקדם בקריאה, בקצב שלו</h1><p class="sbwel-lead">סיפורים, משחקים ודפי עבודה מוכנים, ברמה של כל תלמיד. <b>בלי הכנה מצידך.</b></p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
     doorBtns(SB.on ? "" : '<div class="dr-acc"><div class="dr-tx"><b><span class="ggn">עוד אין לך חשבון?</span><span class="ggb">מורים, הורים ומטפלים</span></b><span><span class="ggn">שם ומייל, והקישור מגיע אחרי אישור</span><span class="ggb">כניסה או הרשמה בלחיצה</span></span></div><div class="dr-ab">' + ggBtn("המשך עם Google") + '<button type="button" class="dr-reg reg" data-sbm="up">הרשמה<span class="ggb"> במייל</span></button></div></div>') +
-    '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' +
+    sbVidPill() + '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' + sbVidHTML() +
     '<section class="sbfor"><h2>למי זה מתאים</h2><div class="sbfor3">' + [
       ["מורים וצוותי חינוך", "לחינוך המיוחד, לשילוב ולכיתה רגילה. תוכנית אישית לכל תלמיד, דפים מוכנים ודוח להורים."],
       ["הורים", "תרגול קצר בבית, בקצב של הילד. התוכנה בוחרת מה מתאים לו היום."],
       ["ילדים ובני נוער", "עם קשיי קריאה, הבנת הנקרא או כתיבה, וגם עם לקויות למידה."]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join("") + '</div></section>' +
     '<section class="sbshots"><h2>כך זה נראה</h2><div class="sbsh3">' + shots.map(function (x) { return '<figure>' + sbShot(x[0].slice(3)).replace('role="img"', 'role="img" aria-label="דוגמה למסך: ' + x[1] + '"') + '<figcaption>' + x[1] + '</figcaption></figure>'; }).join("") + '</div></section>' +
     '<div class="sbpitch">' + introPitchHTML(false) + '<div class="nav-row sbend"><button class="btn primary lg" data-sbtry="1">לנסות עכשיו</button><button class="btn lg" data-sbdemo="1">לראות כיתה לדוגמה</button>' + (SB.on ? '' : '<button class="btn lg" data-sbm="up">הרשמה</button>') + '</div></div>';
-  sbModeBind(); doorBind(); ggBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
+  sbModeBind(); doorBind(); ggBind(); sbVidBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
 };
 renderDoor = function () { renderSbWelcome(); SB.msg = ""; SB.ok = ""; };
 
