@@ -17,7 +17,7 @@ s = s[:m.start()] + '<script src="config.js"></script>' + s[m.end():]
 T = "<title>סולמאות – לימוד קריאה וכתיבה בעברית, שלב אחר שלב</title>"
 assert s.count(T) == 1, "site title not found"
 PWA = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1B2A63">'
-       '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">'
+       '<link rel="alternate icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="icon" type="image/svg+xml" sizes="any" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">'
        '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="סולמאות">'
        '<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>')
 s = s.replace(T, T + PWA)
