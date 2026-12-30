@@ -69,7 +69,7 @@ renderSbWelcome = function () {
   $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
     '<h1>כל תלמיד מתקדם בקריאה, בקצב שלו</h1><p class="sbwel-lead">סיפורים, משחקים ודפי עבודה מוכנים, ברמה של כל תלמיד. <b>בלי הכנה מצידך.</b></p>' +
     (SB.msg ? '<p class="sbmsg" role="status"><span class="sberr">' + esc(SB.msg) + '</span></p>' : (SB.ok ? '<p class="sbmsg" role="status"><span class="sbok">' + esc(SB.ok) + '</span></p>' : '')) +
-    doorBtns(SB.on ? "" : '<button type="button" class="sbwel-btn in reg" data-sbm="up"><b>הרשמה</b><span>שם ומייל. הקישור יגיע במייל אחרי אישור</span></button>') +
+    doorBtns(SB.on ? "" : '<div class="dr-acc"><div class="dr-tx"><b><span class="ggn">עוד אין לך חשבון?</span><span class="ggb">מורים, הורים ומטפלים</span></b><span><span class="ggn">שם ומייל, והקישור מגיע אחרי אישור</span><span class="ggb">כניסה או הרשמה בלחיצה</span></span></div><div class="dr-ab">' + ggBtn("המשך עם Google") + '<button type="button" class="dr-reg reg" data-sbm="up">הרשמה<span class="ggb"> במייל</span></button></div></div>') +
     '<p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>' +
     '<section class="sbfor"><h2>למי זה מתאים</h2><div class="sbfor3">' + [
       ["מורים וצוותי חינוך", "לחינוך המיוחד, לשילוב ולכיתה רגילה. תוכנית אישית לכל תלמיד, דפים מוכנים ודוח להורים."],
@@ -77,6 +77,6 @@ renderSbWelcome = function () {
       ["ילדים ובני נוער", "עם קשיי קריאה, הבנת הנקרא או כתיבה, וגם עם לקויות למידה."]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join("") + '</div></section>' +
     '<section class="sbshots"><h2>כך זה נראה</h2><div class="sbsh3">' + shots.map(function (x) { return '<figure>' + sbShot(x[0].slice(3)).replace('role="img"', 'role="img" aria-label="דוגמה למסך: ' + x[1] + '"') + '<figcaption>' + x[1] + '</figcaption></figure>'; }).join("") + '</div></section>' +
     '<div class="sbpitch">' + introPitchHTML(false) + '<div class="nav-row sbend"><button class="btn primary lg" data-sbtry="1">לנסות עכשיו</button><button class="btn lg" data-sbdemo="1">לראות כיתה לדוגמה</button>' + (SB.on ? '' : '<button class="btn lg" data-sbm="up">הרשמה</button>') + '</div></div>';
-  sbModeBind(); doorBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
+  sbModeBind(); doorBind(); ggBind(); each("[data-sbtry]", function (b) { b.addEventListener("click", frontGo); }); each("[data-sbdemo]", function (b) { b.addEventListener("click", demoStart); });
 };
 renderDoor = function () { renderSbWelcome(); SB.msg = ""; SB.ok = ""; };

@@ -40,21 +40,21 @@ def ball(x,y,r,g,sh=1):
     if sh:O.append(f'<ellipse cx="{x+r*.55:.0f}" cy="{y+r*.86:.0f}" rx="{r*1.25:.0f}" ry="{r*.34:.0f}" fill="#7686B4" opacity=".45" filter="url(#hsb2)"/>')
     O.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#hs{g})"/><ellipse cx="{x-r*.32:.1f}" cy="{y-r*.28:.1f}" rx="{r*.15:.1f}" ry="{r*.13:.1f}" fill="#fff" opacity=".8" filter="url(#hsb3)"/>')
 O.append('<ellipse cx="592" cy="326" rx="46" ry="9" fill="#4A4660" opacity=".5" filter="url(#hsb3)"/>')
-ball(585,255,72,'nv',0);O.append('<path d="M618 200 Q640 212 644 238" fill="none" stroke="#E8EEFF" stroke-width="7" stroke-linecap="round" opacity=".75" filter="url(#hsb3)"/>')
+O.append('<g class="hs-m" style="--d:.75s">');ball(585,255,72,'nv',0);O.append('<path d="M618 200 Q640 212 644 238" fill="none" stroke="#E8EEFF" stroke-width="7" stroke-linecap="round" opacity=".75" filter="url(#hsb3)"/></g>')
 # star
 def star(cx,cy,R,q=.56,rot=0):return 'M'+'L'.join(f'{cx+(R if i%2==0 else R*q)*math.sin(math.pi*i/5+rot):.1f} {cy-(R if i%2==0 else R*q)*math.cos(math.pi*i/5+rot):.1f}' for i in range(10))+'Z'
 s0=star(354,118,92);s1=star(354,118,80)
-O.append(f'<g stroke-linejoin="round"><path d="{s0}" fill="#A86F16" stroke="#A86F16" stroke-width="42" transform="translate(4 5)"/><path d="{s0}" fill="#E3A93C" stroke="#E3A93C" stroke-width="40"/><path d="{s0}" fill="none" stroke="#FFE3A0" stroke-width="30" transform="translate(-2 -3)"/><path d="{s0}" fill="none" stroke="#D99C2E" stroke-width="26" transform="translate(1 2)"/><path d="{s1}" fill="#DFAA42" stroke="#DFAA42" stroke-width="30"/></g><ellipse cx="335" cy="92" rx="62" ry="46" fill="#F3CB74" opacity=".4" filter="url(#hsb1)"/>')
+O.append(f'<g class="hs-s"><g stroke-linejoin="round"><path d="{s0}" fill="#A86F16" stroke="#A86F16" stroke-width="42" transform="translate(4 5)"/><path d="{s0}" fill="#E3A93C" stroke="#E3A93C" stroke-width="40"/><path d="{s0}" fill="none" stroke="#FFE3A0" stroke-width="30" transform="translate(-2 -3)"/><path d="{s0}" fill="none" stroke="#D99C2E" stroke-width="26" transform="translate(1 2)"/><path d="{s1}" fill="#DFAA42" stroke="#DFAA42" stroke-width="30"/></g><ellipse cx="335" cy="92" rx="62" ry="46" fill="#F3CB74" opacity=".4" filter="url(#hsb1)"/></g>')
 # letters: a stack of copies from the back to the front
-def let(ch,box,dx,dy,front,side0,side1,hi,rd=12):
+def let(ch,box,dx,dy,front,side0,side1,hi,dl,rd=12):
     p=glyph(ch,*[v+o for v,o in zip(box,(rd/2,rd/2,-rd/2,-rd/2))]);n=12;x0,y0,x1,y1=box
     O.append(f'<ellipse cx="{(x0+x1)/2+12:.0f}" cy="{y1-1}" rx="{(x1-x0)*.56:.0f}" ry="8" fill="#6A6480" opacity=".5" filter="url(#hsb3)"/>')
     D.append(f'<path id="hsg{ord(ch)}" d="{p}" stroke-width="{rd}" stroke-linejoin="round"/>');u=f'<use href="#hsg{ord(ch)}"'
     mix=lambda a,b,t:'#'+''.join('%02x'%round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t) for i in(1,3,5))
-    O.append('<g>'+''.join(u+f' x="{dx*(1-i/n):.1f}" y="{dy*(1-i/n):.1f}" fill="{(c:=mix(side0,side1,i/n))}" stroke="{c}"/>' for i in range(n))+u+f' fill="{hi}" stroke="{hi}"/>'+u+f' x="1.500" y="2" fill="{front}" stroke="{front}"/></g>')
-let('ג',(752,292,836,428),20,-15,'#DDA63C','#B97E1F','#EBC06A','#FBDB95')
-let('ב',(972,382,1092,509),2,-21,'#A5C1F2','#B9D0F8','#C9DBFB','#DCE8FF')
-let('א',(1196,474,1322,606),8,-22,'#2A3871','#4A5A98','#55659F','#7383BD')
+    O.append(f'<g class="hs-m" style="--d:{dl}s">'+''.join(u+f' x="{dx*(1-i/n):.1f}" y="{dy*(1-i/n):.1f}" fill="{(c:=mix(side0,side1,i/n))}" stroke="{c}"/>' for i in range(n))+u+f' fill="{hi}" stroke="{hi}"/>'+u+f' x="1.500" y="2" fill="{front}" stroke="{front}"/></g>')
+let('ג',(752,292,836,428),20,-15,'#DDA63C','#B97E1F','#EBC06A','#FBDB95',.5)
+let('ב',(972,382,1092,509),2,-21,'#A5C1F2','#B9D0F8','#C9DBFB','#DCE8FF',.25)
+let('א',(1196,474,1322,606),8,-22,'#2A3871','#4A5A98','#55659F','#7383BD',0)
 # ladder
 def rail(x0,y0,x1,y1):O.append(f'<path d="M{x0} {y0}L{x1} {y1}" stroke="#B07214" stroke-width="16"/><path d="M{x0-1} {y0}L{x1-1} {y1}" stroke="#E9AC3C" stroke-width="12"/><path d="M{x0-3} {y0}L{x1-3} {y1}" stroke="#FFD98F" stroke-width="4"/>')
 O.append('<g fill="none" stroke-linecap="round">')

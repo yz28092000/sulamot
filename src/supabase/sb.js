@@ -78,6 +78,7 @@ function sbEnter(user) {
   SB.job = "";
   var chk = SB.cli.from("profiles").select("status,job").eq("id", user.id).then(function (r) { if (r.error) { if (SB.admin) return "approved"; throw r.error; } var x = (r.data && r.data[0]) || {}; SB.job = x.job || ""; if (!SB.job && user.user_metadata && JOBS[user.user_metadata.job]) { SB.job = user.user_metadata.job; sbSetJob(SB.job); } return SB.admin ? "approved" : (x.status || "pending"); }, function (e) { if (SB.admin) return "approved"; throw e; });
   chk.then(function (st) {
+    if (st === "new") { SB.wait = null; SB.mode = "gjoin"; SB.gj = null; V.view = "sbauth"; render(); window.scrollTo(0, 0); return; }
     if (st !== "approved") { SB.wait = st; V.view = "sbwait"; render(); window.scrollTo(0, 0); return; }
     return sbLoad().then(function () {
       SB.on = true; SB.wait = null; mode = "local"; NOTE = ""; P = {}; PA = P; SEC = null; curId = null;
@@ -90,7 +91,7 @@ function renderSbWait() {
   var bl = SB.wait === "blocked", u = SB.user || {};
   $("main").innerHTML = '<section class="card sbauth sbwait"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
     (bl ? '<h1>החשבון אינו פעיל</h1><p>הגישה לחשבון הזה נחסמה על ידי מנהל האתר. אם לדעתך מדובר בטעות, אפשר לפנות אליו.</p>'
-        : '<h1>הבקשה התקבלה ✓</h1><p>תודה שנרשמת לסולמאות! הבקשה שלך נשלחה למנהל האתר, ותוכל להיכנס מיד אחרי שהיא תאושר.</p><p class="small">נרשמת עם <b dir="ltr">' + esc(u.email || "") + '</b>. אפשר לחזור לכאן בכל זמן ולבדוק אם הבקשה אושרה.</p>') +
+        : '<h1>הבקשה התקבלה ✓</h1><p>תודה שנרשמת לסולמאות! הבקשה שלך נשלחה למנהל האתר, ותוכל להיכנס מיד אחרי שהיא תאושר.' + (sbGoogle() ? ' כשהיא תאושר יגיע אליך מייל, ואז נכנסים שוב עם Google.' : '') + '</p><p class="small">נרשמת עם <b dir="ltr">' + esc(u.email || "") + '</b>. אפשר לחזור לכאן בכל זמן ולבדוק אם הבקשה אושרה.</p>') +
     '<div class="nav-row">' + (bl ? '' : '<button class="btn primary" id="sbwchk">בדיקה אם אושרתי</button>') + '<button class="btn" data-sbfb="1">פנייה למנהל</button><button class="btn quiet" id="sbwout">יציאה</button></div><p class="sbmsg" id="sbwmsg" role="status"></p></section>';
   if ($("sbwchk")) $("sbwchk").addEventListener("click", function () { $("sbwmsg").textContent = "בודק…"; sbEnter(SB.user); });
   $("sbwout").addEventListener("click", function () { SB.wait = null; SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.mode = "in"; SB.ok = ""; V.view = "sbauth"; render(); });
@@ -115,6 +116,49 @@ function sbAuthErr(e) {
   if (/Failed to fetch|NetworkError|network/i.test(m)) return "אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב.";
   return "משהו השתבש: " + m;
 }
+/* ---------- Google: one button for a person who has an account and for one who does not. The button shows only after Google was turned on in Supabase ---------- */
+function ggCheck() {
+  var C = window.SB_CFG || {}; if (!window.fetch) return;
+  fetch(C.url + "/auth/v1/settings", { headers: { apikey: C.anon } }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.external && d.external.google) document.documentElement.setAttribute("data-gg", "1"); }).then(null, function () {});
+}
+/* back from Google? the mark is left before leaving; a page that was only refreshed has none */
+function ggBack() { var g = null; try { g = sessionStorage.getItem("slm_gg"); sessionStorage.removeItem("slm_gg"); } catch (e) {} if (g && /[?&#]error(_code)?=/.test(location.href)) history.replaceState(null, "", location.pathname); return !!g; }
+function ggBtn(t) { return '<button type="button" class="ggbtn ggb" data-gg="1"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + t + '</span></button>'; }
+function ggBind() { each(".ggbtn", function (b) { b.addEventListener("click", function () {
+  var err = function (e) { b.disabled = false; SB.mode = "in"; SB.ok = ""; SB.msg = /provider is not enabled|Unsupported provider/i.test((e && e.message) || "") ? "הכניסה עם Google עוד לא הופעלה באתר. בינתיים נכנסים עם מייל וסיסמה." : sbAuthErr(e); V.view = "sbauth"; render(); };
+  b.disabled = true; try { sessionStorage.setItem("slm_gg", "1"); } catch (e) {}
+  SB.cli.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } }).then(function (r) { if (r && r.error) err(r.error); }, err);
+}); }); }
+/* chose a Google account that has no account here: the registration form, without a password */
+function renderGJoin() {
+  var u = SB.user || {}, mt = u.user_metadata || {}, J = SB.gj = SB.gj || { name: mt.full_name || mt.name || "" }, goog = ((u.app_metadata || {}).providers || [(u.app_metadata || {}).provider]).indexOf("google") >= 0;
+  var head = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div>', out = function (m) { SB.cli.auth.signOut().then(function () {}, function () {}); SB.user = null; SB.gj = null; SB.mode = m || "welcome"; SB.msg = ""; SB.ok = ""; if (m) { V.view = "sbauth"; render(); } else doorGo(); };
+  if (!goog) {
+    $("main").innerHTML = head + '<h1>ההרשמה לא הושלמה</h1><p>לחשבון הזה אין עדיין הרשמה מאושרת. אפשר לשלוח בקשת הצטרפות, או לפנות למנהל האתר.</p><div class="nav-row"><button class="btn primary" id="gjx">יציאה</button><button class="btn" data-sbfb="1">פנייה למנהל</button></div></section>';
+    $("gjx").addEventListener("click", function () { out(); }); return;
+  }
+  $("main").innerHTML = head + '<h1>עוד רגע מסיימים</h1><p class="small">עוד אין חשבון בסולמאות עם המייל הזה. בודקים את השם, בוחרים תפקיד, והבקשה נשלחת למנהל האתר. סיסמה לא צריך, תמיד נכנסים עם Google.</p>' +
+    '<p class="gjwho">' + '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>' + '<b dir="ltr">' + esc(u.email || "") + '</b><button type="button" class="linkbtn" id="gjother">חשבון אחר</button></p>' +
+    '<form id="gjf" novalidate><label class="field"><span>שם מלא</span><input id="gjn" autocomplete="name" maxlength="80" required value="' + esc(J.name || "") + '"></label>' +
+    '<label class="field"><span>התפקיד שלי</span><select id="gjj" required><option value="">בוחרים תפקיד…</option>' + JOBORD.map(function (j) { return '<option value="' + j + '"' + (J.job === j ? ' selected' : '') + '>' + esc(JOBS[j].n) + '</option>'; }).join("") + '</select></label>' +
+    '<div id="gjinst">' + instFieldsHTML(J.job === "principal", J.insts || [""]) + '</div>' +
+    '<label class="sbagree"><input type="checkbox" id="gjagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>' +
+    '<p class="sbmsg" id="gjmsg" role="status"></p><div class="nav-row"><button class="btn primary lg" type="submit" id="gjgo">שליחת ההרשמה</button><button class="btn quiet" type="button" id="gjx">לא עכשיו</button></div></form></section>';
+  var bindI = function () { instFieldsBind($("gjinst"), function () { return $("gjj").value === "principal"; }); }; bindI();
+  $("gjj").addEventListener("change", function () { J.insts = instFieldsRead($("gjinst")); J.job = $("gjj").value; $("gjinst").innerHTML = instFieldsHTML(J.job === "principal", J.insts.length ? J.insts : [""]); bindI(); });
+  $("gjx").addEventListener("click", function () { out(); }); $("gjother").addEventListener("click", function () { out("in"); });
+  $("gjf").addEventListener("submit", function (e) {
+    e.preventDefault(); var nm = $("gjn").value.trim(), jb = $("gjj").value, insts = instFieldsRead($("gjinst")), b = $("gjgo"), bad = function (t) { b.disabled = false; $("gjmsg").innerHTML = '<span class="sberr">' + esc(t) + '</span>'; };
+    if (!nm) return bad("כותבים שם מלא."); if (!JOBS[jb]) return bad("בוחרים תפקיד."); if (jb === "principal" && !insts.length) return bad("מנהל/ת מוסד כותב/ת את שם המוסד.");
+    if (!$("gjagr").checked) return bad("כדי ליצור חשבון צריך לאשר את תקנון השימוש ואת מדיניות הפרטיות.");
+    b.disabled = true; $("gjmsg").textContent = "שולח…"; J.name = nm; J.job = jb; J.insts = insts;
+    SB.cli.functions.invoke("google-join", { body: { action: "finish", name: nm, job: jb, insts: insts, terms: true } }).then(function (r) {
+      var d = (r && r.data) || {}; if (typeof d === "string") try { d = JSON.parse(d); } catch (x) { d = {}; }
+      if (!d.ok) return bad(d.error === "not_signed_in" ? "עבר זמן רב מדי. נכנסים שוב עם Google." : "השליחה לא הצליחה. מנסים שוב בעוד רגע.");
+      SB.gj = null; SB.mode = "welcome"; u.user_metadata = Object.assign({}, mt, { full_name: nm, job: jb }); sbEnter(u);
+    }, function () { bad("אין חיבור לשרת. בודקים את האינטרנט ומנסים שוב."); });
+  });
+}
 /* ---------- sign in / sign up / forgot / new password ---------- */
 function renderSbWelcome() {
   $("main").innerHTML = '<section class="card sbauth sbwel"><div class="sbauth-logos">' + slmLogo("full") + '</div>' +
@@ -126,6 +170,7 @@ function renderSbWelcome() {
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); window.scrollTo(0, 0); }); });
 }
 function renderSbAuth() {
+  if (SB.mode === "gjoin" && SB.user) return renderGJoin();
   if (SB.mode === "join") return renderSbJoin();
   if (SB.mode === "welcome" || !SB.mode) return renderSbWelcome();
   var md = SB.mode, t = { "in": "התחברות", up: "בקשת הצטרפות", forgot: "שכחתי סיסמה", reset: "בחירת סיסמה חדשה" }[md];
@@ -137,18 +182,13 @@ function renderSbAuth() {
   if (md === "up") f += '<label class="sbagree"><input type="checkbox" id="sbagr"> <span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ול<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>';
   $("main").innerHTML = '<section class="card sbauth"><div class="sbauth-logos">' + slmLogo("full") + '</div><h1>' + t + '</h1>' +
     (md === "up" ? '<p class="small">כותבים שם ומייל, והבקשה נשלחת למנהל האתר. אחרי שהוא יאשר, יגיע אליך למייל הזה קישור אישי. בקישור בוחרים תפקיד וסיסמה, ונכנסים. כל חשבון רואה רק את התלמידים והנתונים שלו.</p>' : '') + (md === "in" ? '<p class="small">נכנסים עם המייל והסיסמה שבחרתם בהרשמה.</p>' : '') + (md === "forgot" ? '<p class="small">נשלח אליכם מייל עם קישור לבחירת סיסמה חדשה.</p>' : '') +
+    (md === "in" || md === "up" ? ggBtn(md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '<div class="sbor ggb"><span>או עם מייל</span></div>' : '') +
     '<form id="sbform" novalidate>' + f + '<p class="sbmsg" id="sbmsg" role="status">' + (SB.msg ? '<span class="sberr">' + esc(SB.msg) + '</span>' : (SB.ok ? '<span class="sbok">' + esc(SB.ok) + '</span>' : '')) + '</p>' +
     '<div class="nav-row"><button class="btn primary lg" type="submit" id="sbgo">' + { "in": "התחברות", up: "שליחת בקשת הצטרפות", forgot: "שליחת קישור", reset: "שמירת הסיסמה" }[md] + '</button></div></form>' +
-    (md === "in" && SB_CFG.google ? '<div class="sbor"><span>או</span></div><button class="btn lg sbgoogle" type="button" id="sbgg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>' + (md === "up" ? "הרשמה עם Google" : "כניסה עם Google") + '</span></button><p class="small sbgnote">בכניסה או בהרשמה עם Google את/ה מאשר/ת את <a href="terms.html" target="_blank" rel="noopener">תקנון השימוש</a> ואת <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. חשבון חדש ממתין לאישור המנהל.</p>' : '') +
-    '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-frhome="1">חזרה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
+        '<p class="small sbsw">' + (md === "in" ? 'אין לך חשבון? <button class="linkbtn" data-sbm="up">שליחת בקשת הצטרפות</button> · <button class="linkbtn" data-sbm="forgot">שכחתי סיסמה</button>' : (md === "reset" ? '' : 'כבר יש לך חשבון? <button class="linkbtn" data-sbm="in">התחברות</button>')) + (md === "reset" ? '' : ' · <button class="linkbtn" data-frhome="1">חזרה</button>') + '</p><p class="small sblegal"><a href="terms.html" target="_blank" rel="noopener">תקנון שימוש</a> · <a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></p></section>';
   each("[data-sbm]", function (b) { b.addEventListener("click", function () { SB.mode = b.getAttribute("data-sbm"); SB.msg = ""; SB.ok = ""; renderSbAuth(); }); });
   var first = $("sbn") || $("sbe") || $("sbp"); if (first) try { first.focus(); } catch (e) {}
-  if ($("sbgg")) $("sbgg").addEventListener("click", function () {
-    var b = $("sbgg"); b.disabled = true;
-    SB.cli.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }).then(function (r) {
-      if (r && r.error) { b.disabled = false; SB.msg = /provider is not enabled|Unsupported provider/i.test(r.error.message || "") ? "הכניסה עם Google עוד לא הופעלה באתר. בינתיים נרשמים עם מייל וסיסמה." : sbAuthErr(r.error); $("sbmsg").innerHTML = '<span class="sberr">' + esc(SB.msg) + '</span>'; }
-    }, function (er) { b.disabled = false; $("sbmsg").innerHTML = '<span class="sberr">' + esc(sbAuthErr(er)) + '</span>'; });
-  });
+  ggBind();
   $("sbform").addEventListener("submit", function (e) {
     e.preventDefault();
     var em = $("sbe") ? $("sbe").value.trim() : "", pw = $("sbp") ? $("sbp").value : "", pw2 = $("sbp2") ? $("sbp2").value : "", nm = $("sbn") ? $("sbn").value.trim() : "";
@@ -227,7 +267,9 @@ function renderSbAdmin() {
   var qi = $("sbaq"); qi.addEventListener("input", function () { A.q = qi.value; var pos = qi.selectionStart; renderSbAdmin(); var n2 = $("sbaq"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} });
   each("[data-sbsu]", function (b) { b.addEventListener("click", function () {
     var id = b.getAttribute("data-sbsu"), st = b.getAttribute("data-sbst"); b.disabled = true;
-    SB.cli.rpc("admin_set_status", { target: id, new_status: st }).then(function (r) {
+    var gu = A.users.filter(function (u) { return u.id === id; })[0] || {}, plain = function () { return SB.cli.rpc("admin_set_status", { target: id, new_status: st }); };
+    /* a person who came with Google is told by email that the account is open */
+    (gu.provider === "google" && st === "approved" && gu.status !== "blocked" ? SB.cli.functions.invoke("google-join", { body: { action: "approve", id: id } }).then(function (r) { return r && r.data && r.data.ok ? r : plain(); }, plain) : plain()).then(function (r) {
       if (r && r.error) { b.disabled = false; alertNote("הפעולה נכשלה: " + (r.error.message || "")); return; }
       A.users.forEach(function (u) { if (u.id === id) u.status = st; }); sbMsgPoll(); renderSbAdmin();
     }, function () { b.disabled = false; });
@@ -248,6 +290,7 @@ function renderSbAdmin() {
 function alertNote(t) { var c = $("copied"); if (c) c.textContent = t; }
 function sbStatusCell(u) {
   if (String(u.email).toLowerCase() === String(SB_CFG.admin).toLowerCase()) return 'מנהל';
+  if (u.status === "new") return '<span class="sbst2 p">לא סיים הרשמה</span>';
   if (u.status === "pending") return '<span class="sbst2 p">ממתין</span> <button class="btn sm primary" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button>';
   if (u.status === "blocked") return '<span class="sbst2 b">חסום</span> <button class="btn sm quiet" data-sbst="approved" data-sbsu="' + esc(u.id) + '">אישור</button>';
   return '<span class="sbst2 a">פעיל</span> <button class="btn sm quiet" data-sbst="blocked" data-sbsu="' + esc(u.id) + '">חסימה</button>';
@@ -298,7 +341,8 @@ function sbStart() {
   try { var dd = sbMakeDict(); if (dd) { DICT = dd; micInit(); } } catch (e) {}
   setInterval(sbMsgPoll, 60000);
   SB.cli = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-  sbCfgLoad();
+  sbCfgLoad(); ggCheck();
+  var gg = ggBack();
   SB.cli.auth.onAuthStateChange(function (ev, session) {
     if (ev === "PASSWORD_RECOVERY") { SB.mode = "reset"; SB.msg = ""; SB.ok = ""; SB.user = session && session.user; V.view = "sbauth"; render(); }
   });
@@ -306,6 +350,6 @@ function sbStart() {
   SB.cli.auth.getSession().then(function (r) {
     var s = r && r.data && r.data.session;
     if (SB.joinTok) { V.view = "sbauth"; render(); return; }
-    if (s && SB.mode !== "reset") { SB.boot = true; sbEnter(s.user); } else if (SB.mode === "up") { V.view = "sbauth"; render(); } else if (SB.mode !== "reset" && !rmBoot()) doorGo();
+    if (s && SB.mode !== "reset") { SB.boot = !gg; sbEnter(s.user); } else if (gg) { SB.mode = "in"; SB.ok = ""; SB.msg = "הכניסה עם Google לא הושלמה. אפשר לנסות שוב, או להיכנס עם מייל."; V.view = "sbauth"; render(); } else if (SB.mode === "up") { V.view = "sbauth"; render(); } else if (SB.mode !== "reset" && !rmBoot()) doorGo();
   }, function () { doorGo(); });
 }
