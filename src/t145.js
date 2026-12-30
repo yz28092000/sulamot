@@ -20,7 +20,8 @@ const D = process.argv[2] || '/tmp/t145'; fs.mkdirSync(D, { recursive: true });
         if (!(await pg.locator('.f3-stage canvas').count())) bad.push(mode + lv + ' no canvas');
         if (lv === 0) { await pg.click('#flplay'); const a = await pg.evaluate(() => Film3D.Dir.dbg().clock); await pg.waitForTimeout(400); const c = await pg.evaluate(() => Film3D.Dir.dbg().clock); if (c > a + .3) bad.push('pause moved ' + a + ' ' + c); await pg.click('#flplay'); await pg.waitForTimeout(300); if (await pg.evaluate(() => Film3D.Dir.dbg().clock) <= c) bad.push('no resume'); }
         await pg.screenshot({ path: `${D}/${mode}_w${lv}.png` });
-        const t0 = Date.now(); while (Date.now() - t0 < 60000 && !(await pg.evaluate(() => GM.ex.done))) await pg.waitForTimeout(200); if (!(await pg.evaluate(() => GM.ex.done))) bad.push(mode + lv + ' film did not end');
+        await pg.evaluate(() => { window.__seen = {}; clearInterval(window.__sv); window.__sv = setInterval(() => { if (Film3D.at) __seen[Film3D.at.scene] = 1; }, 15); }); const t0 = Date.now(); while (Date.now() - t0 < 60000 && !(await pg.evaluate(() => GM.ex.done))) await pg.waitForTimeout(200); if (!(await pg.evaluate(() => GM.ex.done))) bad.push(mode + lv + ' film did not end');
+        { const n = await pg.evaluate(() => Object.keys(__seen).length); if (n !== 5) bad.push(mode + lv + ' scenes seen ' + n); }
         if (lv === 1) { if (await pg.evaluate(() => { document.getElementById('flprev').click(); return GM.ex.cur; }) !== 2) bad.push('prev'); }
       }
       await pg.click('#flbuild'); await pg.waitForTimeout(300); if (lv === 3) await pg.screenshot({ path: `${D}/${mode}_b.png`, fullPage: true });

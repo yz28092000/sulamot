@@ -17305,14 +17305,14 @@ function admMsg() {
 /* ---------- game: the story movie (animated scenes, the learner adds the subtitles in story order) ---------- */
 GAMES.film = { dom: "wx", n: "במאי הסרט", d: "צופים בסרט, ומוסיפים לכל סצנה את המשפט המתאים לפי מבנה הסיפור: פתיחה, בעיה, פעולה, פתרון וסיום.", col: "#c2365a", lv: 1, hello: "במשחק הזה צופים בסרט ומוסיפים לו כתוביות לפי סדר הסיפור.", how: "" };
 GLV.film = ["התחלה, אמצע וסוף", "ארבע סצנות", "חמש סצנות", "מבנה הסיפור", "הבמאי כותב"];
-GLVD.film = ["סרט של 3 סצנות. מסדרים 3 משפטים לפי הסדר.", "סרט של 4 סצנות, ויש משפט אחד מיותר.", "סרט של 5 סצנות, ויש משפט אחד מיותר.", "מסדרים את המשפטים, ומסמנים לכל סצנה את התפקיד שלה בסיפור.", "כותבים בעצמכם את המשפט של הפתרון, ומסמנים את מבנה הסיפור."];
+GLVD.film = ["סרט ב־3 חלקים: התחלה, אמצע וסוף. מסדרים 3 משפטים לפי הסדר.", "סרט של 4 סצנות, ויש משפט אחד מיותר.", "סרט של 5 סצנות, ויש משפט אחד מיותר.", "מסדרים את המשפטים, ומסמנים לכל סצנה את התפקיד שלה בסיפור.", "כותבים בעצמכם את המשפט של הפתרון, ומסמנים את מבנה הסיפור."];
 GSCHED.film = [["צופים בסרט עד הסוף, סצנה אחרי סצנה.", "בוחרים משפט, ואז לוחצים על הסצנה שהוא מתאר.", "לוחצים על ׳בדיקה׳.", "בסוף רואים את הסרט עם הכתוביות שלכם."], "3–5 סצנות", "5–7 דקות", 0];
 var FLROLE = ["פתיחה", "בעיה", "פעולה", "פתרון", "סיום"];
 var FLROLED = { "פתיחה": "מי, איפה ומתי", "בעיה": "מה השתבש", "פעולה": "מה עשו", "פתרון": "איך נפתר", "סיום": "איך זה נגמר" };
 var FILMS = [
     { t: "החתול על העץ", s: [
     { x: "יוסי טייל בגינה ליד הבית.", r: "פתיחה" },
-    { x: "פתאום הוא שמע חתול קטן מיילל על העץ.", r: "בעיה" },
+    { x: "פתאום הוא ראה חתול קטן תקוע על העץ.", r: "בעיה" },
     { x: "יוסי רץ הביתה וקרא לאבא.", r: "פעולה" },
     { x: "אבא הביא סולם והוריד את החתול בזהירות.", r: "פתרון" },
     { x: "יוסי ליטף את החתול, וכולם שמחו.", r: "סיום" }
@@ -17358,17 +17358,21 @@ function f3Load() {
   F3.p.catch(function () { F3.p = null; });
   return F3.p;
 }
-function flPic(sc, k) { return '<img src="' + ART.p + 'fm' + sc.fi + sc.si + k + '.webp" alt="" draggable="false" onerror="this.remove()">'; }
+function flPic(sc, k) { return '<img src="' + ART.p + 'fm' + sc.fi + (sc.p ? sc.p[k] : "" + sc.si + k) + '.webp" alt="" draggable="false" onerror="this.remove()">'; }
 function f3Stage(sc, sub) { return '<div class="fl-scene big"><div class="f3-stage">' + flPic(sc, 0) + '<div class="f3-box" id="f3box"></div></div>' + (sub !== undefined ? '<div class="fl-sub">' + esc(sub) + '</div>' : '') + '</div>'; }
 function f3Play(sc, o) {
   var box = $("f3box"), fail = function () { F3.off = true; if (GM.id === "film" && document.contains(box)) gmFilm(); };
-  f3Load().then(function (M) { if (!box || !document.contains(box)) return; o.film = sc.fi; o.scene = sc.si; o.lost = fail; try { M.mount(box, o); } catch (x) { M.stop(); fail(); } }, fail);
+  f3Load().then(function (M) { if (!box || !document.contains(box)) return; var Q = sc.q || [sc.si], done = o.end; if (o.restart || !(sc.at < Q.length)) sc.at = 0; o.film = sc.fi; o.scene = Q[sc.at]; o.lost = fail;
+    o.end = function () { if (sc.at < Q.length - 1) { sc.at++; if (document.contains(box)) try { M.mount(box, Object.assign({}, o, { scene: Q[sc.at], restart: true, pause: false })); } catch (x) { M.stop(); fail(); } } else done(); };
+    try { M.mount(box, o); } catch (x) { M.stop(); fail(); } }, fail);
 }
 /* FILM3-END */
-var FLV = [{ f: 0, sc: [0, 2, 4], dis: 0, lab: false, own: -1 }, { f: 1, sc: [0, 1, 3, 4], dis: 1, lab: false, own: -1 }, { f: 2, sc: [0, 1, 2, 3, 4], dis: 1, lab: false, own: -1 }, { f: 3, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: -1 }, { f: 4, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: 3 }];
+/* g: a part of the film may hold several scenes (q), played one after the other, so that a short film still tells the whole story; p = its three pictures (scene + shot) */
+var FLV = [{ f: 0, g: [{ q: [0], x: "יוסי טייל בגינה ליד הבית.", r: "התחלה" }, { q: [1, 2], p: ["11", "12", "21"], x: "פתאום הוא ראה חתול תקוע על העץ, ורץ לקרוא לאבא.", r: "אמצע" }, { q: [3, 4], p: ["31", "32", "41"], x: "אבא עלה בסולם והוריד את החתול, וכולם שמחו.", r: "סוף" }], dis: 0, lab: false, own: -1 }, { f: 1, g: [{ q: [0] }, { q: [1] }, { q: [2, 3], p: ["20", "30", "32"], x: "משה עמד בתחנה בלי מטרייה, ודני הזמין אותו להצטרף.", r: "פתרון" }, { q: [4] }], dis: 1, lab: false, own: -1 }, { f: 2, sc: [0, 1, 2, 3, 4], dis: 1, lab: false, own: -1 }, { f: 3, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: -1 }, { f: 4, sc: [0, 1, 2, 3, 4], dis: 1, lab: true, own: 3 }];
+FLV.forEach(function (L) { if (L.g) L.sc = L.g.map(function (g) { return g.q[0]; }); });
 var FLSHOT = 2300, FLN = 3; /* FLN: pictures in a scene */
 function flInit() {
-  var L = FLV[GM.ex.lv || 0], F = FILMS[L.f], scenes = L.sc.map(function (i) { return F.s[i]; });
+  var L = FLV[GM.ex.lv || 0], F = FILMS[L.f], scenes = L.g ? L.g.map(function (g) { return Object.assign({}, F.s[g.q[0]], g.x ? { x: g.x, r: g.r, q: g.q, p: g.p } : {}); }) : L.sc.map(function (i) { return F.s[i]; });
   var bank = scenes.map(function (x, i) { return { x: x.x, k: i }; }).filter(function (b) { return b.k !== L.own; }).concat(F.dis.slice(0, L.dis).map(function (d) { return { x: d, k: -1 }; }));
   GM.ex.F = F; GM.ex.L = L; GM.ex.scenes = scenes; GM.ex.bank = shuffle(bank); GM.ex.slot = scenes.map(function () { return null; }); GM.ex.lab = scenes.map(function () { return null; });
   GM.ex.own = ""; GM.ex.sel = null; GM.ex.ph = "watch"; GM.ex.cur = 0; GM.ex.shot = 0; GM.ex.auto = true; GM.ex.chk = null; GM.ex.tries = 0; GM.ex.first = null;
