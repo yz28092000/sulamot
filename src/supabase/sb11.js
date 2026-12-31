@@ -1,5 +1,5 @@
 /* ===== sb11: institutions — principals, staff and the institution's own dashboard (site only) =====
-   A principal names one or more institutions at registration (or in "החשבון שלי"), and the site admin verifies them.
+   A principal names one or more institutions at registration (or in the personal area, tab "המוסדות שלי"), and the site admin verifies them.
    Staff join an institution by name; their learners are then visible, read only, to the verified principal. */
 var INST = { mine: null, names: null, cur: "", tab: "ov", data: {}, busy: false, err: "", q: "", tch: "" };
 function instLoadMine(cb) {
@@ -27,7 +27,7 @@ function instFieldsBind(host, isPrin) {
   var a = host.querySelector("#instadd"); if (a) a.addEventListener("click", function () { var L = Array.prototype.map.call(host.querySelectorAll(".instin"), function (i) { return i.value; }); if (L.length >= 10) return; L.push(""); redraw(L); var ins = host.querySelectorAll(".instin"); ins[ins.length - 1].focus(); });
   Array.prototype.forEach.call(host.querySelectorAll("[data-instrm]"), function (b) { b.addEventListener("click", function () { var L = Array.prototype.map.call(host.querySelectorAll(".instin"), function (i) { return i.value; }); L.splice(+b.getAttribute("data-instrm"), 1); redraw(L); }); });
 }
-/* "החשבון שלי": my institutions */
+/* the personal area: my institutions */
 (function () {
   var o = renderMe;
   renderMe = function () {
@@ -37,7 +37,7 @@ function instFieldsBind(host, isPrin) {
     var box = document.createElement("section"); box.className = "card instacc"; box.id = "instacc"; if (sec) host.insertBefore(box, sec); else host.appendChild(box);
     function draw() {
       var M = INST.mine || [];
-      box.innerHTML = '<h2>🏫 המוסדות שלי</h2><p class="small">' + (SB.job === "principal" ? "מוסיפים את המוסדות שאת/ה מנהל/ת. מנהל האתר מאשר כל מוסד, ואז נפתחת הלשונית ׳המוסד שלי׳." : "כשמצטרפים למוסד, התלמידים שלך מוצגים גם למנהל/ת המוסד, לקריאה בלבד.") + '</p>' +
+      box.innerHTML = '<h2>המוסדות שלי</h2><p class="small">' + (SB.job === "principal" ? "מוסיפים את המוסדות שאת/ה מנהל/ת. מנהל האתר מאשר כל מוסד, ואז נפתחת הלשונית ׳המוסד שלי׳." : "כשמצטרפים למוסד, התלמידים שלך מוצגים גם למנהל/ת המוסד, לקריאה בלבד.") + '</p>' +
         (M.length ? '<ul class="instlist">' + M.map(function (m) { return '<li><b>' + esc(m.inst) + '</b><span class="small">' + (m.role === "principal" ? (m.ok ? "מנהל/ת המוסד ✓" : "מנהל/ת המוסד · ממתין לאישור מנהל האתר") : "צוות") + '</span><button class="btn sm quiet" data-instleave="' + esc(m.inst) + '">יציאה מהמוסד</button></li>'; }).join("") + '</ul>' : '<p class="small">עוד לא הצטרפת לאף מוסד.</p>') +
         '<form id="instaccf" class="row instaccf"><label class="field"><span>שם המוסד</span><input id="instaccn" maxlength="60" list="instdl2" placeholder="למשל: תלמוד תורה אור החיים"></label><datalist id="instdl2"></datalist>' +
         '<label class="field"><span>התפקיד במוסד</span><select id="instaccr"><option value="staff">צוות (מורה, מורת שילוב וכו׳)</option><option value="principal"' + (SB.job === "principal" ? " selected" : "") + '>מנהל/ת המוסד</option></select></label><button class="btn primary" type="submit">הוספה</button></form><p class="small" id="instaccmsg" role="status"></p>';
@@ -59,6 +59,26 @@ function instFieldsBind(host, isPrin) {
     }
     if (INST.mine) draw(); else { box.innerHTML = '<p class="small">טוען…</p>'; instLoadMine(draw); }
   };
+})();
+/* the personal area has tabs (owner's decision): details and settings, messages with the site's admin, my institutions. #main[data-met] says which one is shown (CSS below) */
+function meTab(t) { curId = null; SEC = null; ME.msg = ""; ME.nx = t; if (V.view === "me") { ME.tab = t; ME.nx = ""; renderMe(); } else go("me"); window.scrollTo(0, 0); }
+(function () {
+  var st = document.createElement("style"); st.textContent = '#main[data-met="set"] > #instacc, #main[data-met="set"] > #memsg, #main[data-met="msg"] > :not(.adm-head):not(.mets):not(#memsg), #main[data-met="inst"] > :not(.adm-head):not(.mets):not(#instacc) { display: none !important; } #memsg > .card { margin-top: 0; } .card:has(> .sbthread-big) { grid-template-columns: minmax(0, 1fr); } .card > .sbthread-big, .card > .sbsend { min-width: 0; max-width: 100%; } .sbthread-big { grid-template-columns: minmax(0, 1fr); } .instacc { padding-top: 22px !important; } .instacc h2 { margin-top: 0; } .instlist { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; } .instlist li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; border: 1px solid var(--line); border-radius: 16px; padding: 8px 16px; } .instlist li .btn { margin-inline-start: auto; }'; document.head.appendChild(st);
+  var oG = go; go = function (v) { if (v === "me" && V.view !== "me") { ME.tab = ME.nx || "set"; ME.nx = ""; } return oG.apply(this, arguments); };
+  var oR = render; render = function () { var m = $("main"); if (m && V.view !== "me") m.removeAttribute("data-met"); return oR.apply(this, arguments); };
+  var o = renderMe; renderMe = function () {
+    o.apply(this, arguments);
+    var m = $("main"), hd = m && m.querySelector(".adm-head"); if (V.view !== "me" || !hd || !SB.on || !SB.user) { if (m) m.removeAttribute("data-met"); return; }
+    var T = [["set", "פרטים והגדרות"]].concat(SB.admin ? [] : [["msg", "הודעות"]], [["inst", "המוסדות שלי"]]); if (!T.some(function (x) { return x[0] === ME.tab; })) ME.tab = "set";
+    m.setAttribute("data-met", ME.tab);
+    hd.insertAdjacentHTML("afterend", '<div class="adm-tabs mets" role="tablist">' + T.map(function (x) { return '<button type="button" class="adm-tab" role="tab" data-met="' + x[0] + '" aria-selected="' + (ME.tab === x[0]) + '">' + x[1] + (x[0] === "msg" ? ' <span class="mbadge" id="sbmb3"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>' : '') + '</button>'; }).join("") + '</div>');
+    Array.prototype.forEach.call(m.querySelectorAll(".mets [data-met]"), function (b) { b.addEventListener("click", function () { ME.tab = b.getAttribute("data-met"); ME.msg = ""; renderMe(); var x = $("main").querySelector('.mets [data-met="' + ME.tab + '"]'); if (x) x.focus({ preventScroll: true }); }); });
+    if (ME.tab === "msg") { var d = document.createElement("div"); d.id = "memsg"; m.querySelector(".mets").insertAdjacentElement("afterend", d); renderSbMsg(); }
+  };
+  /* new messages: a number on the button "האזור האישי" of the dashboard */
+  var bdg = function () { var b = $("tdme"); if (b && !SB.admin && !$("sbmb4")) b.insertAdjacentHTML("beforeend", ' <span class="mbadge" id="sbmb4"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>'); };
+  var oD = renderTDash; renderTDash = function () { var r = oD.apply(this, arguments); bdg(); return r; };
+  var oT = renderThera; renderThera = function () { var r = oT.apply(this, arguments); bdg(); return r; };
 })();
 /* the dashboard tab */
 window.TDX = window.TDX || [];
@@ -85,7 +105,7 @@ function instCnt(p, f, from) { return (p[f] || []).filter(function (x) { return 
 function instTab() {
   var host = $("admbody"); if (!host) return;
   var P0 = instPrin(), ok = P0.filter(function (m) { return m.ok; });
-  if (!P0.length) { host.innerHTML = '<section class="card"><h2>🏫 המוסד שלי</h2><p>עוד לא נוסף מוסד שאת/ה מנהל/ת. מוסיפים אותו במסך ׳החשבון שלי׳, ומנהל האתר מאשר.</p><div class="nav-row"><button class="btn primary" id="instgoacc">להוספת מוסד</button></div></section>'; $("instgoacc").addEventListener("click", function () { go("me"); setTimeout(function () { var x = $("instacc"); if (x) x.scrollIntoView({ block: "start" }); }, 100); }); return; }
+  if (!P0.length) { host.innerHTML = '<section class="card"><h2>🏫 המוסד שלי</h2><p>עוד לא נוסף מוסד שאת/ה מנהל/ת. מוסיפים אותו באזור האישי, בלשונית ׳המוסדות שלי׳, ומנהל האתר מאשר.</p><div class="nav-row"><button class="btn primary" id="instgoacc">להוספת מוסד</button></div></section>'; $("instgoacc").addEventListener("click", function () { meTab("inst"); }); return; }
   if (!ok.length) { host.innerHTML = '<section class="card"><h2>🏫 המוסד שלי</h2><p>הבקשה לנהל את ' + P0.map(function (m) { return "<b>" + esc(m.inst) + "</b>"; }).join(", ") + ' ממתינה לאישור מנהל האתר. אחרי האישור יופיעו כאן כל המורים והתלמידים של המוסד.</p><p class="small">בינתיים אפשר לעבוד עם סולמות הקריאה והכתיבה כרגיל.</p></section>'; return; }
   if (!INST.cur || !ok.some(function (m) { return m.inst === INST.cur; })) INST.cur = ok[0].inst;
   var D = INST.data[INST.cur];
@@ -122,7 +142,7 @@ function instTab() {
     var idle = L.filter(function (x) { return !x.last || x.last < now - 14 * 864e5; });
     if (idle.length) h += '<section class="card"><h2>לא היו פעילים יותר משבועיים</h2><p>' + idle.slice(0, 30).map(function (x) { return esc(x.p.name) + ' <span class="small">(' + esc(x.oname) + ')</span>'; }).join(" · ") + '</p></section>';
   } else if (INST.tab === "staff") {
-    h += '<section class="card"><h2>מורים וצוות</h2><p class="small">מורים מצטרפים למוסד במסך ׳החשבון שלי׳ או בהרשמה, כשהם כותבים את שם המוסד בדיוק כך: <b>' + esc(INST.cur) + '</b>.</p>' + (D.people.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>תפקיד</th><th>אימייל</th><th>תלמידים</th><th>פעילות אחרונה</th><th></th></tr></thead><tbody>' +
+    h += '<section class="card"><h2>מורים וצוות</h2><p class="small">מורים מצטרפים למוסד באזור האישי, בלשונית ׳המוסדות שלי׳, או בהרשמה, כשהם כותבים את שם המוסד בדיוק כך: <b>' + esc(INST.cur) + '</b>.</p>' + (D.people.length ? '<div class="tscroll"><table class="rgtable"><thead><tr><th>שם</th><th>תפקיד</th><th>אימייל</th><th>תלמידים</th><th>פעילות אחרונה</th><th></th></tr></thead><tbody>' +
       D.people.map(function (u) { var mine = L.filter(function (x) { return x.owner === u.user_id; }), last = Math.max.apply(null, [0].concat(mine.map(function (x) { return x.last; }))); return '<tr><td><b>' + esc(u.name || "—") + '</b>' + (u.role === "principal" ? ' <span class="small">(הנהלה)</span>' : "") + '</td><td>' + jobTag(u.job) + '</td><td dir="ltr">' + esc(u.email) + '</td><td>' + mine.length + (u.multi ? ' <span class="small" title="המורה במוסד נוסף: מוצגים רק התלמידים שהמוסד כתוב אצלם">*</span>' : "") + '</td><td>' + (last ? new Date(last).toLocaleDateString("he-IL") : "—") + '</td><td>' + (mine.length ? '<button class="btn sm" data-insttch="' + esc(u.user_id) + '">התלמידים</button> ' : "") + (u.role === "staff" ? '<button class="btn sm quiet" data-instrmu="' + esc(u.user_id) + '">הוצאה מהמוסד</button>' : "") + '</td></tr>'; }).join("") + '</tbody></table></div><p class="small">* מורה שעובד/ת גם במוסד אחר: מוצגים רק התלמידים ששם המוסד הזה כתוב אצלם.</p>' : '<p class="small">עוד אין צוות במוסד.</p>') + '</section>';
   } else if (INST.tab === "lrn") {
     var q = INST.q.trim(), F = L.filter(function (x) { return (!INST.tch || x.owner === INST.tch) && (!q || (x.p.name + " " + x.oname + " " + (x.p.cls || "")).indexOf(q) >= 0); }).sort(function (a, b) { return (a.p.cls || "").localeCompare(b.p.cls || "", "he") || a.p.name.localeCompare(b.p.name, "he"); });

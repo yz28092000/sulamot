@@ -14,14 +14,14 @@ const as = async (pg, email) => { await pg.evaluate(e => { const db = JSON.parse
   for (const n of ['דוד', 'אהרן']) { await pg.fill('#tdn', n); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300); }
   await pg.evaluate(() => { const ids = Object.keys(P); P[ids[0]].cls = 'ג׳1'; P[ids[0]].reads = [{ t: Date.now() - 864e5, s: ST[0].id, ms: 60000, w: 40 }]; P[ids[0]].att = [{ t: Date.now() - 864e5, s: 'r' }, { t: Date.now(), s: 'r' }]; P[ids[1]].cls = 'ג׳2'; ids.forEach(i => persist(i)); });
   await pg.waitForTimeout(1500);
-  await pg.evaluate(() => { go('me'); }); await pg.waitForTimeout(800);
+  await pg.evaluate(() => { meTab('inst'); }); await pg.waitForTimeout(800);
   console.log('acc view', await pg.evaluate(() => V.view + ' ' + TD.tab + ' ' + !!document.getElementById('instacc') + ' SB.on=' + SB.on + ' user=' + !!SB.user), errs); await pg.fill('#instaccn', 'תלמוד תורה אור'); await pg.selectOption('#instaccr', 'staff'); await pg.click('#instaccf button[type=submit]'); await pg.waitForTimeout(600);
   console.log('teacher institutions:', (await pg.locator('.instlist').innerText()).replace(/\s+/g, ' '));
   console.log('teacher has no institution tab:', await pg.locator('[data-tdt="inst"]').count() === 0);
   // a principal registers the same institution and a second one
   await mockUp(pg, 'הרב שמעון', 'rav@example.com', 'pass1234', 'principal'); await pg.waitForTimeout(500);
   console.log('principal tab first:', await pg.evaluate(() => TD.tab), await pg.locator('[data-tdt="inst"]').count());
-  await pg.evaluate(() => { go('me'); }); await pg.waitForTimeout(800);
+  await pg.evaluate(() => { meTab('inst'); }); await pg.waitForTimeout(800);
   for (const n of ['תלמוד תורה אור', 'ישיבת הנוער']) { await pg.fill('#instaccn', n); await pg.selectOption('#instaccr', 'principal'); await pg.click('#instaccf button[type=submit]'); await pg.waitForTimeout(600); }
   console.log('principal institutions:', (await pg.locator('.instlist').innerText()).replace(/\s+/g, ' '));
   await pg.evaluate(() => { TD.tab = 'inst'; renderTDash(); }); await pg.waitForTimeout(500);

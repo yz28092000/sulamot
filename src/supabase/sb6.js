@@ -289,4 +289,4 @@ function sbMeBind() {
   });
 }
 /* the name in the top bar opens the personal area */
-document.addEventListener("click", function (e) { var t = e.target && e.target.closest && e.target.closest(".sbme"); if (t && ROLE === "teacher" && SB.on) meGo(); });
+document.addEventListener("click", function (e) { var t = e.target && e.target.closest && e.target.closest(".sbme"); if (t && ROLE === "teacher" && SB.on) { if (SB.unread && !SB.admin && e.target.closest("#sbmb")) sbMsgOpen(); else meGo(); } });

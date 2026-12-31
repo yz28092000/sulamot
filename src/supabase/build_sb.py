@@ -35,6 +35,7 @@ rep('function render(keepScroll) {\n', '''function render(keepScroll) {
 ''')
 rep('var NOCUR = { load: 1,', 'var NOCUR = { sbauth: 1, sbwait: 1, sbadmin: 1, sbmsg: 1, sbfb: 1, load: 1,')
 rep('if (ROLE === "teacher" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats"', 'if (ROLE === "teacher" && V.view !== "sbadmin" && V.view !== "sbmsg" && V.view !== "sbfb" && V.view !== "tdash" && V.view !== "plan" && V.view !== "group" && V.view !== "stats"')
+rep('add("מסך", "הודעות", "", "הודעות צוות", function () { curId = null; SEC = null; TD.tab = "msg"; go("tdash"); });', 'add("מסך", "הודעות", "כתיבה למנהל האתר ותשובות", "הודעות צוות מנהל", function () { sbMsgOpen(); }); add("מסך", "המוסדות שלי", "הצטרפות למוסד", "מוסד ישיבה בית ספר צוות", function () { meTab("inst"); });')
 rep('  else if (v === "films") renderFilms();', '  else if (v === "films") renderFilms();\n  else if (v === "sbauth") renderSbAuth();\n  else if (v === "sbadmin") renderSbAdmin();\n  else if (v === "sbmsg") renderSbMsg();\n  else if (v === "sbfb") renderSbFb();\n  else if (v === "sbwait") renderSbWait();')
 rep('function gateOn() { return CFG.reqReg', 'function gateOn() { if (window.SB_CFG) return false; return CFG.reqReg')
 rep('function isRegistered() { return ', 'function isRegistered() { if (window.SB_CFG && SB.on) return true; return ')
@@ -45,10 +46,9 @@ rep('''  var h = '<div class="brand"><span class="slm-badge">' + slmLogo("h")'''
   }
   var h = '<div class="brand"><span class="slm-badge">' + slmLogo("h")''')
 rep('''  $("hdr").innerHTML = h;
-  var br = $("hdr").querySelector(".brand");''', '''  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="auto" title="' + esc(SB.user.email || "") + '">' + esc(String(sbName() || "").trim().split(/\\s+/)[0]) + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (ROLE !== "student" && !SB.admin ? '<button class="btn sm" id="sbmsgb">הודעות <span class="mbadge" id="sbmb"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span></button>' : '') + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול <span class="mbadge" id="sbadmb"' + (SB.pendN ? '' : ' hidden') + '>' + (SB.pendN || '') + '</span></button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
+  var br = $("hdr").querySelector(".brand");''', '''  if (window.SB_CFG && SB.on) h += '<div class="sbbar"><span class="sbme" dir="auto" title="' + esc(SB.user.email || "") + '">' + esc(String(sbName() || "").trim().split(/\\s+/)[0]) + (SB.admin ? '' : '<span class="mbadge" id="sbmb" title="הודעות חדשות"' + (SB.unread ? '' : ' hidden') + '>' + (SB.unread || '') + '</span>') + '</span><span id="sbst" class="sbst ' + SB.st + '">' + (SB.st === "saving" ? "שומר…" : (SB.st === "err" ? "השמירה נכשלה, מנסה שוב" : "נשמר ✓")) + '</span>' + (SB.admin ? '<button class="btn sm" id="sbadm">לוח ניהול <span class="mbadge" id="sbadmb"' + ((SB.pendN || 0) + (SB.unread || 0) ? '' : ' hidden') + '>' + ((SB.pendN || 0) + (SB.unread || 0) || '') + '</span></button>' : '') + '<button class="btn sm quiet" id="sbout">התנתקות</button></div>';
   $("hdr").innerHTML = h;
   if ($("sbout")) $("sbout").addEventListener("click", sbLogout);
-  if ($("sbmsgb")) $("sbmsgb").addEventListener("click", sbMsgOpen);
   if ($("sbadm")) $("sbadm").addEventListener("click", function () { SB.adm = null; go("sbadmin"); });
   var br = $("hdr").querySelector(".brand");''')
 # role screen and teacher login go straight to the account's own dashboard

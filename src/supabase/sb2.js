@@ -134,19 +134,25 @@ function sbMakeDict() {
 /* ---------- 2. messages between the admin and the teachers ---------- */
 var SBM = { rows: null, note: "" };
 function sbBadge(n) {
-  SB.unread = n || 0; ["sbmb", "sbmb2"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.unread || ""; b.hidden = !SB.unread; } });
+  SB.unread = n || 0; ["sbmb", "sbmb2", "sbmb3", "sbmb4"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.unread || ""; b.hidden = !SB.unread; } });
+  sbAdmBadge();
 }
+/* the number on "לוח ניהול": people who wait for approval and new messages */
+function sbAdmBadge() { var b = $("sbadmb"), n = (SB.pendN || 0) + (SB.unread || 0); if (b) { b.textContent = n || ""; b.hidden = !n; } }
 function sbMsgPoll() {
   if (!SB.on || SB.ro || !SB.cli || !SB.user) return;
   var q = SB.cli.from("messages").select("id", { count: "exact", head: true }).is("read_at", null);
   q = SB.admin ? q.eq("from_admin", false) : q.eq("owner_id", SB.user.id).eq("from_admin", true);
   q.then(function (r) { if (r && !r.error) sbBadge(r.count || 0); }, function () {});
-  if (SB.admin) Promise.all([SB.cli.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending"), SB.cli.from("join_requests").select("id", { count: "exact", head: true }).eq("status", "pending").then(null, function () { return {}; })]).then(function (rr) { var r = rr[0], r2 = rr[1] || {}; if (r && !r.error) { SB.pendN = (r.count || 0) + (r2.error ? 0 : (r2.count || 0)); ["sbaccb", "sbadmb"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.pendN || ""; b.hidden = !SB.pendN; } }); } }, function () {});
+  if (SB.admin) Promise.all([SB.cli.from("profiles").select("id", { count: "exact", head: true }).eq("status", "pending"), SB.cli.from("join_requests").select("id", { count: "exact", head: true }).eq("status", "pending").then(null, function () { return {}; })]).then(function (rr) { var r = rr[0], r2 = rr[1] || {}; if (r && !r.error) { SB.pendN = (r.count || 0) + (r2.error ? 0 : (r2.count || 0)); ["sbaccb"].forEach(function (id) { var b = $(id); if (b) { b.textContent = SB.pendN || ""; b.hidden = !SB.pendN; } }); sbAdmBadge(); } }, function () {});
   if (SB.admin) SB.cli.from("feedback").select("id", { count: "exact", head: true }).is("handled_at", null).then(function (r) { if (r && !r.error) sbFbBadge(r.count || 0); }, function () {});
 }
 function sbMsgOpen() {
-  if (SB.admin) { SB.admTab = "msg"; go("sbadmin"); } else go("sbmsg");
+  if (SB.admin) { SB.admTab = "msg"; go("sbadmin"); } else if (ROLE === "teacher" && TEACH) meTab("msg"); else go("sbmsg");
 }
+/* the messages of a teacher: a tab of the personal area (box #memsg), or a page of their own when there is no personal area */
+function sbMsgOn() { return V.view === "sbmsg" || (V.view === "me" && ME.tab === "msg" && !!$("memsg")); }
+function sbMsgBox() { return (V.view === "me" && $("memsg")) || $("main"); }
 function sbWhen(t) { try { return new Date(t).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return ""; } }
 /* messages: emoji, voice recording, playing voice, deleting */
 var SBEMO = ["😊", "🙂", "😀", "😄", "😉", "😅", "🤔", "😮", "😢", "🙏", "👍", "👏", "💪", "🙌", "👌", "🤝", "✅", "❌", "❓", "❗", "⭐", "🌟", "✨", "🎉", "🎈", "🎁", "💡", "📚", "📖", "✏️", "📝", "📅", "⏰", "📞", "🔔", "🏫", "🎓", "💙", "💚", "💛"];
@@ -278,22 +284,23 @@ function sbMarkRead(ownerId, fromAdmin) {
   return SB.cli.from("messages").update({ read_at: new Date().toISOString() }).eq("owner_id", ownerId).eq("from_admin", fromAdmin).is("read_at", null).then(function () { sbMsgPoll(); }, function () {});
 }
 function renderSbMsg() {
-  var m = $("main");
-  m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="small">בודק הצפנה…</p></section>';
+  if (!sbMsgOn()) return;
+  var m = sbMsgBox();
+  m.innerHTML = '<section class="card"><h2>הודעות</h2><p class="small">בודק הצפנה…</p></section>';
   e2eState().then(function (st) {
-    if (V.view !== "sbmsg") return;
-    if (st === "unsupported") { m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="sberr">הדפדפן הזה לא תומך בהצפנה של ההודעות. פותחים את האתר בדפדפן עדכני (Chrome, Safari, Edge או Firefox).</p></section>'; return; }
-    if (st !== "ready") { m.innerHTML = '<section class="card"><h1>הודעות</h1>' + e2eGateHTML(st) + '</section>'; e2eGateBind(st, renderSbMsg); return; }
+    if (!sbMsgOn()) return; m = sbMsgBox();
+    if (st === "unsupported") { m.innerHTML = '<section class="card"><h2>הודעות</h2><p class="sberr">הדפדפן הזה לא תומך בהצפנה של ההודעות. פותחים את האתר בדפדפן עדכני (Chrome, Safari, Edge או Firefox).</p></section>'; return; }
+    if (st !== "ready") { m.innerHTML = '<section class="card"><h2>הודעות</h2>' + e2eGateHTML(st) + '</section>'; e2eGateBind(st, renderSbMsg); return; }
     renderSbMsgReady();
-  }, function (e) { m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="sberr">לא הצלחתי לבדוק את ההצפנה. (' + esc((e && e.message) || "") + ')</p></section>'; });
+  }, function (e) { m.innerHTML = '<section class="card"><h2>הודעות</h2><p class="sberr">לא הצלחתי לבדוק את ההצפנה. (' + esc((e && e.message) || "") + ')</p></section>'; });
 }
 function renderSbMsgReady() {
-  var m = $("main");
-  m.innerHTML = '<section class="card"><h1>הודעות</h1><p class="small">כאן כותבים למנהל האתר ורואים את תשובותיו. <span class="sbe2e">🔒 ההודעות מוצפנות מקצה לקצה, למען שמירה על פרטיות המשתמשים</span></p><div id="sbthread" class="sbthread sbthread-big" role="log">טוען…</div>' +
+  var m = sbMsgBox();
+  m.innerHTML = '<section class="card"><h2>הודעות</h2><p class="small">כאן כותבים למנהל האתר ורואים את תשובותיו. <span class="sbe2e">🔒 ההודעות מוצפנות מקצה לקצה, למען שמירה על פרטיות המשתמשים</span></p><div id="sbthread" class="sbthread sbthread-big" role="log">טוען…</div>' +
     sbSendBox("sbmform", "sbmtx", "sbmgo", "sbmnote", "כתיבת הודעה למנהל…") + '</section>';
   function show() {
     sbMsgFetch(SB.user.id).then(e2eOpenAll).then(function (rows) {
-      if (V.view !== "sbmsg") return;
+      if (!sbMsgOn()) return;
       var th = $("sbthread"); if (!th) return; th.innerHTML = sbThreadHTML(rows, false, "own"); th.scrollTop = th.scrollHeight;
       sbAudioFill(th); sbDelBind(th, rows, show);
       if (rows.some(function (x) { return x.from_admin && !x.read_at; })) sbMarkRead(SB.user.id, true);
