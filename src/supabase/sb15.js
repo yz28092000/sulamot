@@ -65,11 +65,11 @@ function sbShot(k) {
 }
 /* ---------- the guide film, for everybody: visitors and signed-in teachers (owner's decision) ---------- */
 /* video/sulamot-guide.mp4 (made outside the site). Nothing is loaded before the press; the cover is drawn in code, so it needs no picture file. A new film: replace the file and raise ?v= */
-var GUIDEV = "video/sulamot-guide.mp4?v=1";
-function sbVidPill() { return '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון של 2 דקות</span></button></div>'; }
+var GUIDEV = "video/sulamot-guide.mp4?v=2";
+function sbVidPill() { return '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון קצר</span></button></div>'; }
 function sbVidHTML() {
-  return '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, 2 דקות">' + HEROSVG +
-    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>2 דקות, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
+  return '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות וחצי.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, שתי דקות וחצי">' + HEROSVG +
+    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>שתי דקות וחצי, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
 }
 function sbVidPlay(box) {
   box = box || document.querySelector(".sbvidbox"); if (!box) return;

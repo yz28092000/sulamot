@@ -3945,6 +3945,7 @@ body:has(.sbwel) { overflow-x: clip; }
 @media (max-width: 640px) { .shmine .shhead, .shtoday .shhead { flex-wrap: wrap; min-width: 0; } .shtasks .shsec { width: 100%; max-width: 100%; box-sizing: border-box; } .shtasks .shsec button { flex: 1 1 0; min-width: 0; padding-inline: 8px !important; gap: 6px; } .shlist li { min-width: 0; } .satabs { overflow-x: auto; scrollbar-width: none; } }
 @media (max-width: 380px) { .satabs { gap: 4px 12px; } .satabs .chip { font-size: .92rem; } }
 .ibrow { background: var(--surface) !important; color: var(--ink); } .ibrow b { color: var(--ink); }
+.ezt .dlt, .ezt td:has(> .dlt) > br { display: none; }
 
 /* LUXCSS-END */
 </style>
@@ -15612,7 +15613,7 @@ function cdWrites(p) {
 function cdGoalsHTML(p) {
   var G2 = cdGoals(p), T = (p.tasks || []).filter(function (x) { return !x.done; });
   var h = G2.length ? G2.map(function (x) { var g = x.g, lv = x.s.last, pct = lv === null ? 0 : Math.max(0, Math.min(100, Math.round(lv / Math.max(1, g.target) * 100))), bad = x.s.k === "low" || x.s.k === "late";
-    return '<div class="cdgl"><div class="row"><b>' + esc(GMET[g.m] ? GMET[g.m].short : "מטרה") + ' ' + g.target + (GMET[g.m] && GMET[g.m].u === "%" ? "%" : "") + ' עד ' + fmtD(g.by) + '</b><span class="' + (bad ? "cdbad" : "") + '">' + (lv === null ? "אין עדיין מדידה" : lv + " מתוך " + g.target) + (bad ? " · מתחת לקו" : (x.s.k === "done" ? " · הושגה" : "")) + '</span></div><div class="cdbar"><i class="' + (bad ? "bad" : "") + '" style="width:' + pct + '%"></i></div></div>'; }).join("") : '<p>אין מטרות פעילות. מגדירים מטרה במסך "תוכנית".</p>';
+    return '<div class="cdgl"><div class="row"><b>' + esc(GMET[g.m] ? GMET[g.m].short : "מטרה") + ' ' + g.target + (GMET[g.m] && GMET[g.m].u === "%" ? "%" : "") + ' עד ' + fmtD(g.by) + '</b><span class="' + (bad ? "cdbad" : "") + '">' + (lv === null ? "אין עדיין מדידה" : lv + " מתוך " + g.target) + (bad ? " · מתחת לקו" : (x.s.k === "done" ? " · הושגה" : "")) + '</span></div><div class="cdbar"><i class="' + (bad ? "bad" : "") + '" style="width:' + pct + '%"></i></div></div>'; }).join("") : '<p>אין מטרות פעילות. מגדירים מטרה בתיק התלמיד, תחת "מטרות".</p>';
   h += '<h3>משימות פתוחות (' + T.length + ')</h3>' + (T.length ? '<ul class="cdtasks">' + T.slice(0, 10).map(function (t) { var late = t.due && t.due < Date.now(); return '<li>' + esc(taskTitle(t)) + (t.due ? ' <span class="small' + (late ? ' cdbad' : '') + '">· עד ' + fmtD(t.due) + (late ? ' (עבר)' : '') + '</span>' : '') + '</li>'; }).join("") + '</ul>' : '<p>אין משימות פתוחות.</p>');
   return h;
 }
@@ -29250,11 +29251,11 @@ function sbShot(k) {
 }
 /* ---------- the guide film, for everybody: visitors and signed-in teachers (owner's decision) ---------- */
 /* video/sulamot-guide.mp4 (made outside the site). Nothing is loaded before the press; the cover is drawn in code, so it needs no picture file. A new film: replace the file and raise ?v= */
-var GUIDEV = "video/sulamot-guide.mp4?v=1";
-function sbVidPill() { return '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון של 2 דקות</span></button></div>'; }
+var GUIDEV = "video/sulamot-guide.mp4?v=2";
+function sbVidPill() { return '<div class="dr-vid"><button type="button" data-sbvid="go"><i aria-hidden="true"></i><span><b>איך זה עובד?</b> סרטון קצר</span></button></div>'; }
 function sbVidHTML() {
-  return '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, 2 דקות">' + HEROSVG +
-    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>2 דקות, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
+  return '<section class="sbvid" id="sbvid"><h2>סיור קצר באתר</h2><p>מהכניסה ועד הדוח למורה, בשתי דקות וחצי.</p><div class="sbvidbox"><button type="button" class="sbvidcov" data-sbvid="play" aria-label="הפעלת הסרטון: כך משתמשים באתר, שתי דקות וחצי">' + HEROSVG +
+    '<span class="sbvidt"><b>כך משתמשים באתר</b><span>שתי דקות וחצי, עם מוזיקה וכתוביות</span></span><i class="dr-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.500 5.200v13.600a1 1 0 01-1.550.830L5.200 13a1.200 1.200 0 010-2l9.750-6.630a1 1 0 011.550.830z"/></svg></i></button></div></section>';
 }
 function sbVidPlay(box) {
   box = box || document.querySelector(".sbvidbox"); if (!box) return;

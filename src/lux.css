@@ -503,3 +503,4 @@ body:has(.sbwel) { overflow-x: clip; }
 @media (max-width: 640px) { .shmine .shhead, .shtoday .shhead { flex-wrap: wrap; min-width: 0; } .shtasks .shsec { width: 100%; max-width: 100%; box-sizing: border-box; } .shtasks .shsec button { flex: 1 1 0; min-width: 0; padding-inline: 8px !important; gap: 6px; } .shlist li { min-width: 0; } .satabs { overflow-x: auto; scrollbar-width: none; } }
 @media (max-width: 380px) { .satabs { gap: 4px 12px; } .satabs .chip { font-size: .92rem; } }
 .ibrow { background: var(--surface) !important; color: var(--ink); } .ibrow b { color: var(--ink); }
+.ezt .dlt, .ezt td:has(> .dlt) > br { display: none; }
