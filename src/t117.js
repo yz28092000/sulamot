@@ -3,7 +3,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
 (async () => { const b = await chromium.launch(); const errs = [];
   for (const [vw, tag] of [[1100, 'd'], [390, 'm']]) {
   const pg = await b.newPage({ viewport: { width: vw, height: 900 } }); pg.on('pageerror', e => errs.push(e.message));
-  await pg.addInitScript(() => { window.__autoApprove = true;
+  await pg.addInitScript(() => { window.__autoApprove = true; try { localStorage.setItem('slm_3d', '0'); } catch (e) {}
     window.webkitSpeechRecognition = function () { const me = this; window.__sr = me; me.start = () => setTimeout(() => me.onstart && me.onstart(), 30); me.stop = () => setTimeout(() => me.onend && me.onend(), 30); };
     window.SpeechRecognition = window.webkitSpeechRecognition;
     window.__say = (text, fin) => { const r = [{ transcript: text }]; r.isFinal = !!fin; window.__sr.onresult({ resultIndex: 0, results: [r] }); }; });
@@ -11,7 +11,7 @@ const src = fs.readFileSync('t80.js', 'utf8'); eval(src.match(/async function mo
   await pg.route(/fonts\.googleapis/, r => r.fulfill({ body: '', contentType: 'text/css' }));
   await pg.goto('file://' + process.cwd() + '/supabase/_test.html'); await pg.waitForTimeout(700);
   await mockUp(pg, 'יצחק', 'yz28092000@gmail.com', 'admin12', 'teacher'); await pg.waitForTimeout(800);
-  await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
+  await pg.waitForSelector('#tdn', { timeout: 15000 }).catch(async () => { await pg.screenshot({ path: '/tmp/hs/t117.png' }); }); await pg.fill('#tdn', 'משה'); await pg.click('#tdadd button[type=submit]'); await pg.waitForTimeout(300);
   await pg.evaluate(() => { stuScreen(Object.keys(P)[0]); }); await pg.waitForTimeout(300);
   for (let r = 0; r < 5; r++) {
     const lv = r % 3;

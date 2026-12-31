@@ -2766,6 +2766,25 @@ input, select, textarea { border-radius: 12px; }
 .erstars { color: #ffd86b; letter-spacing: 2px; } .erstars i { color: rgba(255, 255, 255, .3); font-style: normal; }
 @media (max-width: 560px) { .ercard { padding: 14px; } .ersign { font-size: 1.2rem; } .erlet { width: 44px; height: 54px; font-size: 1.8rem; } .erwh button { width: 40px; } .ercryp { gap: 6px; padding: 10px; } .erkeys { grid-template-columns: repeat(3, 58px); } }
 @media (prefers-reduced-motion: reduce) { .erflame, .erglow, .erbub, .erwave, .ertw, .erlock.now { animation: none; } .erdoor { transition: none; } }
+.er3 { background: var(--surface) !important; padding: 0 !important; position: relative; width: 100%; max-width: none; }
+.er3-stage { position: relative; height: clamp(440px, 72vh, 700px); background: #1B2036; border-radius: 24px; overflow: hidden; }
+.er3-box { position: absolute; inset: 0; } .er3-box canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.er3-load { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; color: #EAF0FD; font-family: var(--font-head); font-size: 1.3rem; }
+.er3-hs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .er3-hs button { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; padding: 0; border: 4px solid transparent; border-radius: 50%; background: none; pointer-events: none; } .er3-hs button.off { visibility: hidden; } .er3-hs button:focus-visible { border-color: #fff; outline: 3px solid #1B2A63; }
+.er3 [hidden] { display: none !important; }
+.er3-turn { position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 76px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, .88); color: #1B2A63; font-size: 1.7rem; cursor: pointer; } .er3-turn.r { right: 12px; } .er3-turn.l { left: 12px; } .er3-turn:active { transform: translateY(-50%) scale(.94); }
+.er3-back, .er3-full { position: absolute; top: 12px; min-height: 46px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .92); color: #1B2A63; font: inherit; font-weight: 700; cursor: pointer; } .er3-back { top: auto; bottom: 12px; right: 12px; padding: 0 18px; box-shadow: 0 6px 16px -8px rgba(10, 16, 44, .7); } .er3-full { right: 12px; width: 46px; display: grid; place-items: center; } .er3-full svg { width: 24px; height: 24px; }
+.er3-turn:focus-visible, .er3-back:focus-visible, .er3-full:focus-visible { outline: 3px solid #E5AE45; outline-offset: 2px; }
+.er3-where { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 4px 16px; border-radius: 99px; background: rgba(27, 32, 54, .72); color: #fff; font-size: .95rem; white-space: nowrap; pointer-events: none; } .er3-where:empty { display: none; }
+.er3-panel .ercard { margin: 0; border-radius: 22px; padding: 16px 18px; } .er3-strip { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; } .er3-strip p { margin: 0; font-size: 1.2rem; font-weight: 600; flex: 1 1 14rem; }
+.er3-inv { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 18px 16px; } .er3-invt { color: var(--ink); } .er3 .erinvc { border-color: #B9C5E2; color: #4E587F; background: var(--surface); } .er3 .erinvc.ok { background: #FFF4D6; border-color: #E5AE45; color: #1B2A63; }
+.er3-key { display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--k); color: var(--ink); font-weight: 700; background: var(--surface); } .er3-key svg { width: 40px; height: 20px; color: var(--k); }
+.er3-lev { display: grid !important; grid-template-columns: auto; justify-items: start; gap: 2px; } .er3-ball { display: flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700; } .er3-ball::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--k); box-shadow: inset -3px -3px 5px rgba(0, 0, 0, .22); } .er3-ans { font-weight: 500; white-space: normal; }
+.er3-tiles { display: flex; gap: 10px; flex-wrap: wrap; direction: ltr; justify-content: center; } .er3-tile { display: grid; justify-items: center; min-width: 74px; padding: 6px 10px; border-radius: 16px; border: 4px solid #E5AE45; background: #FFFAF0; color: #1B2A63; font: inherit; cursor: pointer; direction: rtl; } .er3-tile b { font-size: 1.9rem; line-height: 1.1; font-family: var(--font-head); } .er3-tile[aria-pressed="true"] { opacity: .45; border-style: dashed; }
+.er3-back2 { display: none; margin-inline-start: auto; } .er3 .ernote { transform: none; font-size: 1.3rem; } .er3 .erscroll { font-size: 1.18rem; }
+@media (min-width: 700px) { .er3.side .er3-panel { position: absolute; top: 14px; left: 14px; width: calc(40% - 14px); height: calc(clamp(440px, 72vh, 700px) - 28px); display: grid; align-items: center; pointer-events: none; } .er3.side .er3-panel .ercard { max-height: 100%; overflow: auto; pointer-events: auto; box-shadow: 0 18px 40px -18px rgba(10, 16, 44, .6); } .er3.side .er3-tiles { display: none; } .er3.side .ersign { font-size: 1.22rem; padding: 10px 12px; line-height: 1.6; } .er3.side .erscroll { font-size: 1.08rem; line-height: 1.65; padding: 12px 14px; } .er3.side .er3-stage { height: clamp(440px, 72vh, 700px); }  .er3.side .er3-where { left: 70%; } }
+@media (max-width: 699px) { .er3 { overflow: visible; padding: 0 !important; } .er3-stage { height: clamp(260px, 46vh, 440px); position: sticky; top: 0; z-index: 3; } .er3-invt, .er3-back { display: none; } .er3-back2 { display: inline-flex; } .er3-tile { flex: 1 1 0; min-width: 0; padding: 6px 2px; } .er3-tiles { flex-wrap: nowrap; gap: 6px; } .er3-inv { gap: 6px; padding: 8px 12px 14px; } .er3 .erinvc { min-width: 0; flex: 1 1 3.4em; padding: 3px 4px; } .er3-key { padding: 6px 10px; font-size: .95rem; } .er3-panel .ercard { padding: 14px; } .er3-turn { width: 46px; height: 64px; } }
+.er3:fullscreen { overflow: auto; border-radius: 0; padding: 0; } .er3:fullscreen .er3-stage { height: calc(100vh - 150px); border-radius: 0; } .er3.side:fullscreen .er3-stage { height: calc(100vh - 74px); } .er3.side:fullscreen .er3-panel { height: calc(100vh - 102px); }
 /* ERCSS-END */
 /* STCSS-BEGIN */
 /* STCSS-END */
@@ -21488,6 +21507,7 @@ function erInv() {
 }
 /* ---------- play ---------- */
 function gmEroom() {
+  if (er3On()) { er3Play(); return; }
   var R = ERR[GM.ex.erR], it = GM.items[GM.i], h = "";
   if (GM.ex.erOpen) {
     h = '<div class="gpanel er er-' + R.id + '">' + erScene(null, false) + '<div class="ercard erstory"><h3>' + R.n + '</h3><p>' + R.story + '</p><p class="small">' + "כל מנעול שנפתח נותן ספרה. בסוף מקלידים את הספרות על הדלת ויוצאים." + '</p><div class="nav-row">' + (TTS.ok ? '<button class="btn quiet" id="ersay">' + IC.speaker + 'הקראה</button>' : "") + '<button class="btn primary lg" id="ergo">נכנסים לחדר</button></div></div></div>';
@@ -21537,7 +21557,8 @@ function erBody(it) {
 function erHintBtn(it) { return it.hint ? "" : '<button class="btn sm quiet" id="erhint">רמז</button>'; }
 function erWin(it, msg) {
   it.ok = 1; it.good = true; it.msg = msg; it.sc = it.mis + it.hint === 0 ? 1 : it.mis + it.hint <= 2 ? 0.5 : 0.25;
-  gmCredit(it.sc); snd("good"); if (it.k === "door") { confetti(40); } else confetti(12);
+  gmCredit(it.sc); if (GM.ex.e3) { er3Won(it, msg); return; }
+  snd("good"); if (it.k === "door") { confetti(40); } else confetti(12);
   renderGPlay();
 }
 function erMiss(it, msg) { it.mis++; it.good = false; it.msg = msg; snd("bad"); GM.mood = "sad"; renderGPlay(); }
@@ -21605,7 +21626,7 @@ function erRecStart(it) {
       if (!live()) return; tEv = Date.now();
       var tmp = ""; for (var k = e.resultIndex; k < e.results.length; k++) { if (e.results[k].isFinal) fin += " " + e.results[k][0].transcript; else tmp += " " + e.results[k][0].transcript; }
       it.said = fin + " " + tmp; var got = erMatch(it, it.said); it.got = got;
-      each("#ersign .erw", function (el, i) { el.classList.toggle("hit", !!got[i]); });
+      each("#ersign .erw", function (el, i) { el.classList.toggle("hit", !!got[i]); }); if (GM.ex.e3 && window.Room3D) Room3D.bulbs(got);
       if (it.w.every(function (_, i) { return got[i]; })) { erRecStop(); erVoiceEnd(it); }
     };
     r.onerror = function (e) {
@@ -21631,7 +21652,7 @@ function erRecStart(it) {
 function erVoiceEnd(it) {
   if (!it.listen) return; it.listen = 0; it.tries++;
   var n = it.w.length, k = it.w.filter(function (_, i) { return it.got[i]; }).length, need = [0.75, 0.85, 0.9][GM.ex.erL];
-  if (k / n >= need) { erWin(it, "קראת נכון ובבירור! " + "המנעול נפתח! בפנים מצאתם את הספרה <b>" + GM.ex.erD[GM.i] + "</b>."); return; }
+  if (k / n >= need) { erWin(it, GM.ex.e3 ? "קראת נכון ובבירור. " : "קראת נכון ובבירור! " + "המנעול נפתח! בפנים מצאתם את הספרה <b>" + GM.ex.erD[GM.i] + "</b>."); return; }
   if (it.said.trim()) { it.mis++; it.good = false; snd("bad"); }
   it.msg = (k ? "זוהו " + k + " מתוך " + n + " מילים. המילים שלא נשמעו נשארו בלי צבע. קוראים שוב, לאט וברור." : "לא שמעתי קריאה. מתקרבים למיקרופון וקוראים בקול.") + (it.tries >= 2 ? " אפשר גם לפתור בלי מיקרופון." : "");
   renderGPlay();
@@ -21642,8 +21663,240 @@ function erEscape(it) {
   c.st[key] = Math.max(c.st[key] || 0, st); persist(curId);
   erWin(it, "הדלת נפתחה! יצאתם מ" + ERR[GM.ex.erR].n + " וקיבלתם " + (st === 3 ? "שלושה כוכבים" : st === 2 ? "שני כוכבים" : "כוכב אחד") + "." + (GM.ex.erR < ERR.length - 1 ? " החדר הבא פתוח." : ""));
 }
-GAMES.eroom = { dom: "comp", n: "חדר בריחה", d: "ננעלתם בחדר! פותחים ארבעה מנעולים בעזרת קריאה נכונה: פתקים, חידות, שלט שקוראים בקול, מספרים ומגילה. חמישה חדרים ושלוש רמות.", hello: "הדלת ננעלה! רק מי שקורא נכון יוכל לצאת.", how: "", col: "#5a3ac8" };
-GSCHED.eroom = [["בוחרים חדר ורמה.", "בכל מנעול קוראים בעיון ופותרים: פתק, חידה, שלט בקול, מספרים או מגילה. כל מנעול נותן ספרה.", "בסוף קוראים את השלט שעל הדלת ומקלידים את הקוד."], "4 מנעולים ודלת", "8–12 דקות", 0];
+/* ---------- the room in 3D (room3d.js, sources: src/room3d): a real escape room. The learner looks around, finds hidden notes, opens locks by moving things,
+   collects number tiles and keys, and puts the tiles into the door. Without WebGL the drawn room above is used. ---------- */
+var ER3 = { p: null, off: false };
+var ERKEY = { r: ["אדום", "#e0453a"], b: ["כחול", "#2f6fd1"] };
+var ERLEV = [["הידית האדומה", "#e0453a"], ["הידית הכחולה", "#2f6fd1"], ["הידית הירוקה", "#22a05a"], ["הידית הצהובה", "#f2c230"]];
+var ERST = { lib: ["הינשוף", "ליד הינשוף"], lab: ["הרובוט", "ליד הרובוט"], ship: ["התוכי", "ליד התוכי"], obs: ["הינשוף", "ליד הינשוף"], cave: ["האריה", "ליד האריה"] };
+function er3Wall(w) {
+  if (!w) return "הדלת"; if (w === 1) return er3Name("note");
+  return (w === 2 ? ["word", "num"] : ["voice", "quest"]).filter(function (k) { return GM.items.some(function (x) { return x.k === k; }); }).map(er3Name).join(" · ");
+}
+/* in the 3D room the locks are in the room and not on the door */
+function er3Story(R) { return R.story.replace("על הדלת תלויים ארבעה מנעולים.", "בחדר מסתתרים ארבעה מנעולים.").replace("אבן גדולה חסמה את היציאה! כדי להזיז אותה צריך", "דלת כבדה נסגרה ביציאה! כדי לפתוח אותה צריך"); }
+/* what is written before the clue is found: an easy, a middle and a hard sentence */
+var ERFIND = {
+  note: ["מרימים את השטיח.", "הפתק נמצא מתחת לשטיח שליד המדפים.", "מישהו החביא כאן פתק במקום שדורכים עליו."],
+  word: ["מרימים את הדלי הכחול.", "החידה נמצאת מתחת לדלי הכחול שליד התיבה.", "החידה הוחבאה מתחת לכלי שממלאים בו מים."],
+  num: ["מזיזים את התמונה.", "מאחורי התמונה שעל הקיר מסתתרת כספת.", "לא כל תמונה תלויה כאן רק ליופי. כדאי לבדוק מה יש מאחוריה."],
+  voice: ["מורידים את הסדין הלבן.", "מתחת לסדין הלבן עומד פסל שיודע להקשיב.", "מי שמסתתר מתחת לבד הלבן מחכה למישהו שיקרא לו."],
+  quest: ["מושכים בחוט האדום.", "מושכים בחוט האדום, והמגילה נפתחת.", "המגילה מגולגלת. בקצה שלה תלוי משהו קטן ואדום."]
+};
+function er3On() { return !ER3.off && r3GL() && r3Want(); }
+function er3Load() {
+  if (window.Room3D) return Promise.resolve(window.Room3D);
+  if (ER3.p) return ER3.p;
+  ER3.p = r3Load().then(function () { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "room3d.js"; s.onload = function () { if (window.Room3D) res(window.Room3D); else rej(new Error("room3d")); }; s.onerror = function () { rej(new Error("room3d")); }; document.head.appendChild(s); }); });
+  ER3.p.catch(function () { ER3.p = null; });
+  return ER3.p;
+}
+function er3Name(k) { return { note: "מדפי החפצים", word: "תיבת האותיות", num: "הכספת", voice: ERST[ERR[GM.ex.erR].id][0], quest: "קיר הידיות", door: "הדלת" }[k]; }
+function er3State() {
+  var x = GM.ex; if (x.e3) return x.e3;
+  GM.items.forEach(function (it, i) { it.no = i + 1; it.free = i < 2 || i === 4 ? 1 : 0; it.kc = i === 2 ? "r" : i === 3 ? "b" : ""; it.found = 0; });
+  x.e3 = { key: "er" + Date.now(), items: GM.items, D: x.erD, lit: 0, keys: {}, placed: [], view: "room", msg: "" };
+  return x.e3;
+}
+function er3Reg() { return document.getElementById("er3box") && document.getElementById("er3"); }
+/* the room could not be drawn: the same puzzles go on in the drawn room */
+function er3Fail() {
+  ER3.off = true; var S = GM.ex.e3;
+  if (S) { GM.ex.erD = GM.items.slice(0, 4).map(function (it) { return S.D[it.no - 1]; }); GM.ex.e3 = null; }
+  if (GM.id === "eroom" && V.view === "gplay" && GM.ph === "play") renderGPlay();
+}
+function er3Sfx(k) {
+  if (!sndOn()) return; if (k === "win") { snd("win"); return; } if (k === "chime") { snd("good"); return; } if (k === "empty") { snd("soft"); return; }
+  try {
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return; if (!SND.ctx) SND.ctx = new C();
+    var c = SND.ctx, t = c.currentTime, v = calmOn() ? 0.05 : 0.13; if (c.state === "suspended") c.resume();
+    var tone = function (f1, f2, d, ty, at, g0) { var o = c.createOscillator(), g = c.createGain(); o.type = ty; o.frequency.setValueAtTime(f1, t + at); o.frequency.exponentialRampToValueAtTime(f2, t + at + d); g.gain.setValueAtTime(v * g0, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d); o.connect(g); g.connect(c.destination); o.start(t + at); o.stop(t + at + d + 0.02); };
+    var hiss = function (d, f, at, g0) { var n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0), s = c.createBufferSource(), q = c.createBiquadFilter(), g = c.createGain(); for (var i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n); q.type = "bandpass"; q.frequency.value = f; s.buffer = b; g.gain.value = v * g0; s.connect(q); q.connect(g); g.connect(c.destination); s.start(t + at); };
+    if (k === "click") tone(1300, 700, 0.04, "square", 0, 0.35);
+    if (k === "switch") { tone(900, 500, 0.05, "square", 0, 0.5); tone(520, 780, 0.25, "sine", 0.06, 0.8); }
+    if (k === "bolt") { hiss(0.09, 900, 0, 2); tone(190, 90, 0.16, "triangle", 0.03, 1.6); }
+    if (k === "thud") { hiss(0.16, 220, 0, 4); tone(110, 50, 0.28, "sine", 0, 2.2); }
+    if (k === "slide") hiss(0.45, 700, 0, 1.6);
+    if (k === "creak") { tone(240, 330, 0.3, "sawtooth", 0, 0.16); tone(300, 210, 0.4, "sawtooth", 0.28, 0.14); }
+    if (k === "chain") for (var j = 0; j < 7; j++) tone(1500 + (j * 370) % 900, 1100, 0.05, "triangle", j * 0.07, 0.6);
+  } catch (e) {}
+}
+function er3Label(id) {
+  var a = id.split(":"), k = a[0], v = a[1], it = GM.items[GM.i];
+  if (k === "lamp") return "מנורה עם חוט"; if (k === "st") return er3Name(v); if (k === "lock") return "מנעול"; if (k === "latch") return "הבריח של התיבה"; if (k === "wheel") return "גלגל הפתיחה של הכספת"; if (k === "handle") return "ידית הדלת";
+  if (k === "cover") return { note: "שטיח", word: "דלי כחול", num: "תמונה על הקיר", voice: "סדין לבן", quest: "מגילה מגולגלת עם חוט אדום" }[v];
+  if (k === "obj" && it.o) { var o = it.o[+v]; return ERO[o.t][0] + " " + ERC[o.c][ERO[o.t][1]] + ", מדף " + (o.sh ? "תחתון" : "עליון"); }
+  if (k === "die" && it.wh) return "קוביית אות " + (+v + 1) + ": " + it.wh[+v].o[it.wh[+v].p];
+  if (k === "key") return v === "x" ? "מחיקה" : "מקש " + v; if (k === "lev" || k === "alt") return ERLEV[+v][0];
+  if (k === "tile") return "לוחית " + GM.ex.e3.D[+v] + " ממנעול " + (+v + 1); if (k === "back") return "להוציא מהדלת את הלוחית ממנעול " + (+v + 1);
+  return "חפץ";
+}
+function er3Play() {
+  var S = er3State(), R = ERR[GM.ex.erR];
+  if (er3Reg() && $("er3").getAttribute("data-k") === S.key) { er3Paint(); return; }
+  var h = '<div class="gpanel er er3" id="er3" data-k="' + S.key + '"><div class="er3-stage"><div class="er3-box" id="er3box"><p class="er3-load">החדר נבנה…</p></div><button class="er3-turn r" id="er3r" aria-label="להסתובב ימינה"><span aria-hidden="true" dir="ltr">❯</span></button><button class="er3-turn l" id="er3l" aria-label="להסתובב שמאלה"><span aria-hidden="true" dir="ltr">❮</span></button><button class="er3-back" id="er3back">חזרה לחדר</button><button class="er3-full" id="er3full" aria-label="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="er3-where" id="er3where"></div></div><div class="er3-panel" id="er3panel"></div><div class="er3-inv" id="er3inv"></div></div>';
+  $("main").innerHTML = gmFrame(h, true); gmBind(); er3Paint();
+  $("er3r").addEventListener("click", function () { if (window.Room3D) { snd("tick"); Room3D.turn(1); } });
+  $("er3l").addEventListener("click", function () { if (window.Room3D) { snd("tick"); Room3D.turn(-1); } });
+  $("er3back").addEventListener("click", er3Leave);
+  var E = $("er3"); if (E.requestFullscreen) $("er3full").addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else E.requestFullscreen().catch(function () {}); }); else $("er3full").remove();
+  er3Load().then(function (M) {
+    var b = er3Reg() && $("er3box"); if (!b || GM.ex.e3 !== S) return;
+    var less = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); M.still = less; M.speed = less ? 2.2 : 1;
+    try {
+      M.mount(b, { key: S.key, room: R.id, S: S, view: S.view, pad: er3Pad(), tap: function (id) { er3Tap(id); }, label: er3Label, lost: er3Fail, sfx: er3Sfx,
+        listening: function () { var it = GM.items[GM.i]; return it && it.k === "voice" && it.listen; }, turn: function () { er3Where(); }, next: function () { return er3Next(); },
+        miss: function () { if (S.view === "room" && !S.lit && !GM.ex.erOpen) { S.msg = "קודם מדליקים את האור."; er3Paint(); } } });
+      M.go(S.view); er3Paint();
+    } catch (x) { if (window.console) console.warn(x); M.stop(); er3Fail(); }
+  }, er3Fail);
+}
+function er3Wide() { var e = $("er3"); return !!e && e.clientWidth >= 700; }
+function er3Pad() { return er3Wide() && GM.ex.e3 && (GM.ex.e3.view !== "room" || GM.ex.erOpen) ? 0.4 : 0; }
+window.addEventListener("resize", function () { if (window.Room3D && er3Reg() && GM.ex && GM.ex.e3) { Room3D.setPad(er3Pad()); $("er3").classList.toggle("side", er3Pad() > 0); } });
+function er3Cur() { var S = GM.ex.e3; if (!S || S.view === "room") return null; return GM.items.filter(function (x) { return x.k === S.view; })[0]; }
+/* the next thing to do, for the shining ring and the help button */
+function er3Next() {
+  var S = GM.ex.e3, it = er3Cur(); if (!S || GM.ex.erOpen) return null;
+  if (S.view === "room") {
+    if (!S.lit) return "lamp";
+    var a = GM.items.slice(0, 4).filter(function (x) { return !x.ok && (x.free || S.keys[x.kc]); })[0]; return "st:" + (a ? a.k : "door");
+  }
+  if (!it || it.ok) return null; if (it.k === "door") return null; if (!it.free) return S.keys[it.kc] ? "lock:" + it.k : null; if (!it.found) return "cover:" + it.k; return null;
+}
+function er3Where() { var w = $("er3where"), S = GM.ex.e3; if (w && S) w.textContent = S.view === "room" ? (S.lit && window.Room3D ? er3Wall(Room3D.wall()) : "") : ""; }
+function er3Paint() {
+  var S = GM.ex.e3, E = $("er3"); if (!S || !E) return; var it = er3Cur(), side = er3Pad() > 0, room = S.view === "room";
+  E.classList.toggle("side", side); E.classList.toggle("room", room && !GM.ex.erOpen); E.classList.toggle("dark", !S.lit);
+  $("er3back").hidden = room || !!(it && it.k === "door" && it.ok); $("er3l").hidden = $("er3r").hidden = !room || !S.lit || !!GM.ex.erOpen;
+  if (window.Room3D) { Room3D.setPad(er3Pad()); if (!Room3D.busy) Room3D.sync(); } er3Where();
+  var mas = document.querySelector(".stage .hmas"), bub = document.querySelector(".stage .hbub"); if (mas) mas.innerHTML = owlSvg(GM.mood); if (bub) bub.textContent = GM.say || GAMES.eroom.hello; gmHudUpdate();
+  $("er3inv").innerHTML = er3Inv(S); $("er3panel").innerHTML = '<div class="ercard">' + er3Body(S, it) + '</div>'; er3Bind(S, it);
+}
+function er3Inv(S) {
+  var by = {}, h = ""; GM.items.slice(0, 4).forEach(function (x) { if (x.ok && !x.fly) by[x.no] = 1; });
+  h = '<b class="er3-invt">מה מצאתם</b>' + [1, 2, 3, 4].map(function (n) { return '<span class="erinvc' + (by[n] ? " ok" : "") + '"><small>מנעול ' + n + '</small><b>' + (by[n] ? S.D[n - 1] : "?") + '</b></span>'; }).join("");
+  ["r", "b"].forEach(function (k) { if (S.keys[k]) h += '<span class="er3-key" style="--k:' + ERKEY[k][1] + '"><svg viewBox="0 0 40 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 10h20M30 10v6M35 10v5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>מפתח ' + ERKEY[k][0] + '</span>'; });
+  return h;
+}
+function er3Say(id) { return TTS.ok ? '<button class="btn sm quiet" id="' + (id || "ersay") + '">' + IC.speaker + 'הקראה</button>' : ""; }
+function er3Lv(list, bad, ok, pre) { return '<div class="eropts">' + list.map(function (o, i) { var b = bad.indexOf(i) >= 0; return '<button class="btn eropt er3-lev' + (ok === i ? " ok" : b ? " no" : "") + '" data-e3="' + pre + i + '"' + (b || ok >= 0 ? " disabled" : "") + '><span class="er3-ball" style="--k:' + ERLEV[i][1] + '">' + ERLEV[i][0] + '</span><span class="er3-ans">' + esc(o) + '</span></button>'; }).join("") + '</div>'; }
+function er3DoorTxt(it) { return it.txt.replace("מקלידים", "שמים בחריצים"); }
+function er3Head(it) { return '<div class="erhead"><span class="ertag">' + (it.k === "door" ? "היציאה" : "מנעול " + it.no) + '</span><b>' + er3Name(it.k) + '</b>' + (it.ok && it === GM.items[GM.i] ? "" : '<button class="btn sm er3-back2">חזרה לחדר</button>') + '</div>'; }
+function er3Body(S, it) {
+  var R = ERR[GM.ex.erR], fb = S.msg ? '<div class="fb" role="status">' + S.msg + '</div>' : "";
+  if (GM.ex.erOpen) return '<div class="erstory"><h3>' + R.n + '</h3><p>' + er3Story(R) + '</p><p class="small">בכל מנעול מסתתרת לוחית עם ספרה. אוספים ארבע לוחיות, שמים אותן בדלת ויוצאים.</p><div class="nav-row">' + er3Say() + '<button class="btn primary lg" id="ergo">נכנסים לחדר</button></div></div>';
+  if (S.view === "room") {
+    var left = 4 - GM.i;
+    return '<div class="er3-strip"><p>' + (S.msg ? S.msg : !S.lit ? "חשוך בחדר. מחפשים את המנורה ומושכים בחוט שלה." : left ? "מסתובבים בחדר ומחפשים. לוחצים על מה שרוצים לבדוק." : "כל המנעולים נפתחו. עכשיו הולכים לדלת.") + '</p><button class="btn sm quiet" id="er3help">מה עושים עכשיו?</button></div>';
+  }
+  var h = er3Head(it);
+  if (it.k === "door") {
+    if (GM.i < 4) return h + '<p class="gqq">הדלת נעולה. בדלת יש ארבעה חריצים, וצריך ארבע לוחיות עם ספרות.</p><p>' + (GM.i === 0 ? "עוד לא מצאתם אף לוחית." : GM.i === 1 ? "מצאתם לוחית אחת." : "מצאתם " + (GM.i === 2 ? "שתי" : "שלוש") + " לוחיות.") + ' מחפשים בחדר את השאר.</p>';
+    if (it.ok) return h + (S.done ? erDone(it) : '<p class="gqq">הדלת נפתחת…</p>');
+    return h + '<div class="ersign">' + er3DoorTxt(it) + '</div><p class="small">לוחצים על לוחית, והיא נכנסת לחריץ הפנוי. לחיצה נוספת מוציאה אותה. בסוף מושכים בידית של הדלת.</p><div class="er3-tiles">' + [0, 1, 2, 3].map(function (i) { var on = S.placed.indexOf(i) >= 0; return '<button class="er3-tile" data-e3="' + (on ? "back:" : "tile:") + i + '" aria-pressed="' + on + '"><b>' + S.D[i] + '</b><small>מנעול ' + (i + 1) + '</small></button>'; }).join("") + '</div>' + erFb(it) + '<div class="nav-row">' + er3Say() + '<button class="btn primary lg" data-e3="handle">מושכים בידית</button></div>';
+  }
+  if (it.ok) {
+    if (it !== GM.items[GM.i]) return h + '<p class="gqq">המנעול הזה כבר פתוח.</p>';
+    return h + (it.fly ? '<p class="gqq">נכון! המנעול נפתח…</p>' : erFb(it) + '<div class="nav-row"><button class="btn primary lg" id="gnext">' + (GM.i === 3 ? "לדלת היציאה" : "ממשיכים לחפש") + '</button></div>');
+  }
+  if (!it.free) return h + '<p class="gqq">שרשרת סוגרת על המקום הזה, והמנעול שלה ' + ERKEY[it.kc][0] + '.</p><p>' + (S.keys[it.kc] ? "יש לכם מפתח " + ERKEY[it.kc][0] + ". לוחצים על המנעול ופותחים אותו." : "צריך מפתח " + ERKEY[it.kc][0] + ". פותחים מנעול אחר, ושם מחכה המפתח.") + '</p>' + fb + (S.keys[it.kc] ? '<div class="nav-row"><button class="btn primary lg" data-e3="lock:' + it.k + '">פותחים במפתח</button></div>' : "");
+  if (!it.found) return h + '<div class="ernote"><p>' + ERFIND[it.k][GM.ex.erL] + '</p></div><p class="small">קוראים, ולוחצים על הדבר הנכון בחדר.</p><div class="nav-row">' + er3Say() + '</div>';
+  if (it.k === "note") h += '<div class="ernote"><p>' + it.txt + '</p></div><p class="small">קוראים את הפתק, ופותחים את החפץ הנכון שעל המדפים.</p>' + erFb(it) + '<div class="nav-row">' + er3Say() + erHintBtn(it) + '</div>';
+  else if (it.k === "word") h += '<div class="ernote"><p>' + esc(it.clue) + '</p></div><p class="small">לוחצים על קוביות האותיות והן מתגלגלות. כשהתשובה כתובה, מושכים בבריח של התיבה.</p>' + erFb(it) + '<div class="nav-row">' + er3Say() + erHintBtn(it) + '<button class="btn primary lg" data-e3="latch">פותחים את התיבה</button></div>';
+  else if (it.k === "num") h += '<div class="ernote"><p>' + it.txt + '</p></div><p class="small">קוראים את המספרים, לוחצים על המקשים של הכספת, ומסובבים את הגלגל.</p>' + erFb(it) + '<div class="nav-row">' + er3Say() + erHintBtn(it) + '<button class="btn primary lg" data-e3="wheel">מסובבים את הגלגל</button></div>';
+  else if (it.k === "quest") h += '<div class="erscroll">' + (it.st.title ? '<h4>' + esc(it.st.title) + '</h4>' : "") + it.st.s.map(function (s) { return esc(s); }).join(" ") + '</div><p class="gqq">' + esc(it.q.q) + '</p><p class="small">מושכים בידית שליד התשובה הנכונה.</p>' + er3Lv(it.q.o, it.bad, -1, "lev:") + erFb(it) + '<div class="nav-row">' + er3Say() + '</div>';
+  else if (it.alt) h += '<div class="ersign">' + esc(it.t) + '</div><p class="gqq">איזה משפט כתוב בדיוק כמו בשלט? קוראים כל מילה, אות אחר אות, ומושכים בידית.</p>' + er3Lv(it.alt.o, it.alt.bad, -1, "alt:") + erFb(it);
+  else {
+    var hasRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    h += '<p class="gqq">' + er3Name("voice") + ' פותח את הדלת הקטנה רק למי שקורא לו את השלט בקול.</p><div class="ersign" id="ersign">' + it.w.map(function (w, i) { return '<span class="erw' + (it.got[i] ? " hit" : "") + '">' + esc(w) + '</span>'; }).join(" ") + '</div><p class="small" id="erst">' + (it.listen ? er3Name("voice") + " מקשיב. קוראים את השלט, וכל מילה נכונה מדליקה נורה." : hasRec ? "לוחצים על המיקרופון וקוראים. כל מילה נכונה מדליקה נורה." : "אין כאן מיקרופון שמזהה דיבור. פותרים את המנעול בדרך אחרת.") + '</p>' + erFb(it) + '<div class="nav-row">' + (hasRec ? '<button class="btn primary lg" id="ermic">' + (it.listen ? "סיימתי לקרוא" : "🎤 מתחילים לקרוא") + '</button>' : "") + '<button class="btn quiet" id="eralt">' + (hasRec ? "אין לי מיקרופון" : "לפתור בלי מיקרופון") + '</button></div>';
+  }
+  return h;
+}
+function er3Bind(S, it) {
+  each("#er3panel [data-e3]", function (b) { b.addEventListener("click", function () { er3Tap(b.getAttribute("data-e3")); }); });
+  if ($("ergo")) $("ergo").addEventListener("click", function () { if (!window.Room3D || Room3D.busy) return; GM.ex.erOpen = 0; er3Paint(); Room3D.do.enter(); });
+  each(".er3-back2", function (b) { b.addEventListener("click", er3Leave); });
+  if ($("er3help")) $("er3help").addEventListener("click", er3Help);
+  if ($("gnext")) { $("gnext").addEventListener("click", er3Leave); $("gnext").focus({ preventScroll: true }); }
+  if ($("ersay")) $("ersay").addEventListener("click", function () { gmRead(GM.ex.erOpen ? er3Story(ERR[GM.ex.erR]) : !it.found && it.k !== "door" ? ERFIND[it.k][GM.ex.erL] : it.k === "word" ? it.clue : it.k === "quest" ? it.st.s.join(" ") + " " + it.q.q : it.k === "door" ? er3DoorTxt(it) : it.txt); });
+  if ($("erhint")) $("erhint").addEventListener("click", function () {
+    it.hint = 1; it.good = false;
+    if (it.k === "note") it.msg = "רמז: החפץ נמצא על המדף ה" + (it.o[it.a].sh ? "תחתון" : "עליון") + ".";
+    else if (it.k === "word") { it.msg = "רמז: האות הראשונה היא <b>" + it.w.charAt(0) + "</b>."; var w0 = it.wh[0]; w0.p = w0.o.indexOf(it.w.charAt(0)); }
+    else if (it.k === "num") it.msg = "רמז: הספרה הראשונה היא <b>" + it.d.charAt(0) + "</b>.";
+    snd("tick"); er3Paint();
+  });
+  if ($("eralt")) $("eralt").addEventListener("click", function () { if (Room3D.busy) return; erRecStop(); it.listen = 0; erVoiceAlt(it); it.msg = ""; er3Paint(); Room3D.do.alt(); });
+  if ($("ermic")) $("ermic").addEventListener("click", function () { if (it.listen) { erRecStop(); erVoiceEnd(it); } else erRecStart(it); });
+}
+function er3Help() {
+  var S = GM.ex.e3, n = er3Next(); if (!n || !window.Room3D) return;
+  if (n === "lamp") { Room3D.look(0); S.msg = "המנורה עומדת ליד הדלת. מושכים בחוט עם הכדור האדום."; }
+  else {
+    var k = n.slice(3), it = GM.items.filter(function (x) { return x.k === k; })[0]; Room3D.look({ door: 0, note: 1, word: 2, num: 2, voice: 3, quest: 3 }[k]);
+    S.msg = k === "door" ? "יש לכם את כל הלוחיות. לוחצים על הדלת." : !it.free ? "המפתח ה" + ERKEY[it.kc][0] + " מתאים למנעול שבשרשרת. לוחצים עליו." : { note: "בודקים את המדפים ואת השטיח.", word: "בודקים את התיבה שעל הרצפה.", num: "בודקים את התמונה שעל הקיר.", voice: "בודקים מה עומד מתחת לסדין הלבן.", quest: "בודקים את המגילה ואת הידיות." }[k];
+  }
+  snd("tick"); er3Paint(); er3Where(); Room3D.pulse(n);
+}
+function er3Go(k) {
+  var S = GM.ex.e3, it = GM.items.filter(function (x) { return x.k === k; })[0]; if (!it) return;
+  S.view = k; S.msg = ""; if (GM.items[GM.i].listen) { erRecStop(); GM.items[GM.i].listen = 0; }
+  if (k !== "door" && it.free && !it.ok) er3Take(it);
+  snd("tick"); Room3D.go(k); er3Paint(); er3Top();
+}
+/* the learner chooses the order: the chosen lock becomes the current one */
+function er3Take(it) { var j = GM.items.indexOf(it), i = GM.i; if (j > i) { GM.items[j] = GM.items[i]; GM.items[i] = it; } }
+function er3Leave() {
+  var S = GM.ex.e3, it = GM.items[GM.i]; if (!S || !window.Room3D || Room3D.busy) return;
+  if (it.listen) { erRecStop(); it.listen = 0; }
+  if (it.k === "door" && it.ok) { Room3D.stop(); if (document.fullscreenElement) document.exitFullscreen(); gmNext(it.sc || 0); return; }
+  var toDoor = it.ok && GM.i === 3; S.view = toDoor ? "door" : "room"; S.msg = ""; Room3D.go(S.view);
+  if (it.ok) gmNext(it.sc || 0); else er3Paint(); er3Top();
+}
+/* on a phone the text is under the room: a new place starts from its first line */
+function er3Top() { var e = $("er3"); if (e && !er3Wide() && e.getBoundingClientRect().top < 0) window.scrollBy(0, e.getBoundingClientRect().top); }
+function er3Tap(id) {
+  var S = GM.ex.e3, M = window.Room3D; if (!S || !M || M.busy || GM.ex.erOpen || M.acts().indexOf(id) < 0) return;
+  var a = id.split(":"), k = a[0], v = +a[1], it = GM.items[GM.i];
+  function same() { return GM.ex.e3 === S; }
+  if (k === "lamp") { S.lit = 1; S.msg = ""; M.do.lightOn().then(function () { if (same()) er3Paint(); }); return; }
+  if (k === "st") { er3Go(a[1]); return; }
+  if (k === "lock") {
+    var L = er3Cur(); if (!S.keys[L.kc]) { M.do.shakeLock(L.k); S.msg = "המנעול לא נפתח. צריך מפתח " + ERKEY[L.kc][0] + "."; er3Paint(); return; }
+    S.msg = ""; delete S.keys[L.kc]; $("er3inv").innerHTML = er3Inv(S); M.do.unlock(L.k).then(function () { if (!same()) return; L.free = 1; er3Take(L); er3Paint(); }); return;
+  }
+  if (k === "cover") { M.do.reveal(it.k).then(function () { if (!same()) return; it.found = 1; er3Paint(); }); return; }
+  if (k === "obj") { if (v === it.a) erWin(it, ""); else M.do.objBad(v).then(function () { if (same()) erMiss(it, "החפץ הזה ריק. קוראים שוב את הפתק, מילה אחרי מילה."); }); return; }
+  if (k === "die") { var w = it.wh[v]; w.p = (w.p + 1) % 4; M.do.roll(v); return; }
+  if (k === "latch") { var s = it.wh.map(function (x) { return x.o[x.p]; }).join(""); if (s === it.w) erWin(it, "<b>" + it.w + "</b>. "); else { errLog(it.w, false); M.do.latchBad().then(function () { if (same()) erMiss(it, "יצא <b>" + esc(s) + "</b>, וזו לא התשובה. בודקים כל אות, ומגלגלים שוב."); }); } return; }
+  if (k === "key") { if (a[1] === "x") it.val = it.val.slice(0, -1); else if (it.val.length < it.d.length) it.val += a[1]; M.do.key(a[1], it.val); return; }
+  if (k === "wheel") {
+    if (it.val.length < it.d.length) { it.msg = "חסרות ספרות. צריך " + it.d.length + " ספרות."; it.good = false; er3Paint(); return; }
+    if (it.val === it.d) erWin(it, "הקוד נכון! "); else M.do.safeBad().then(function () { if (!same()) return; it.val = ""; erMiss(it, "הקוד לא נכון. קוראים שוב כל מילה של מספר."); }); return;
+  }
+  if (k === "lev") { if (v === it.q.a) erWin(it, (it.q.x ? esc(it.q.x) + " " : "")); else M.do.levBad(v).then(function () { if (!same()) return; it.bad.push(v); erMiss(it, "זו לא התשובה. מחפשים במגילה את המשפט שעונה על השאלה."); }); return; }
+  if (k === "alt") { if (v === it.alt.a) erWin(it, "זה המשפט שכתוב בשלט. "); else M.do.levBad(v).then(function () { if (!same()) return; it.alt.bad.push(v); erMiss(it, "יש במשפט הזה אות אחת אחרת. משווים אות אחר אות."); }); return; }
+  if (k === "tile") { var p = [0, 1, 2, 3].filter(function (n) { return S.placed[n] === undefined || S.placed[n] < 0; })[0]; S.placed[p] = v; it.msg = ""; er3Paint(); M.do.place(v, p); return; }
+  if (k === "back") { S.placed[S.placed.indexOf(v)] = -1; it.msg = ""; er3Paint(); M.do.back(v); return; }
+  if (k === "handle") {
+    if ([0, 1, 2, 3].some(function (n) { return !(S.placed[n] >= 0); })) { it.msg = "חסרות לוחיות בדלת. צריך למלא את כל ארבעת החריצים."; it.good = false; er3Paint(); return; }
+    if (S.placed.map(function (n) { return S.D[n]; }).join("") === erDoorCode(it)) erEscape(it);
+    else M.do.doorBad().then(function () { if (!same()) return; S.placed = []; erMiss(it, "הדלת לא נפתחה. קוראים שוב את השלט: באיזה סדר צריך לשים את הלוחיות?"); });
+  }
+}
+/* called by erWin: the lock opens in the room, and only then the words are shown */
+function er3Won(it, msg) {
+  var S = GM.ex.e3, kc = it.k === "door" ? null : GM.i === 0 ? "r" : GM.i === 1 ? "b" : null; it.fly = 1; it.msg = "";
+  er3Paint();
+  (it.k === "door" ? Room3D.do.escape() : Room3D.do.open(it, kc)).then(function () {
+    if (GM.ex.e3 !== S) return; it.fly = 0;
+    if (it.k === "door") { S.done = 1; it.msg = msg; } else { if (kc) S.keys[kc] = 1; it.msg = "נכון! " + msg + "בפנים מצאתם לוחית עם הספרה <b>" + S.D[it.no - 1] + "</b>" + (kc ? " ומפתח " + ERKEY[kc][0] : "") + "."; }
+    er3Paint();
+  });
+}
+GAMES.eroom = { dom: "comp", n: "חדר בריחה", d: "ננעלתם בחדר! מסתובבים בו, מוצאים פתקים ומפתחות, ופותחים ארבעה מנעולים בעזרת קריאה נכונה. חמישה חדרים ושלוש רמות.", hello: "הדלת ננעלה! רק מי שקורא נכון יוכל לצאת.", how: "", col: "#5a3ac8" };
+GSCHED.eroom = [["בוחרים חדר ורמה.", "מחפשים בחדר פתקים ומפתחות. קוראים בעיון ופותחים כל מנעול. בכל מנעול מסתתרת ספרה.", "בסוף קוראים את השלט של הדלת, מסדרים את הספרות ויוצאים."], "4 מנעולים ודלת", "8–12 דקות", 0];
 GART.eroom = '<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g5er" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4dff"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient><linearGradient id="g5erl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8c8"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="320" height="150" fill="url(#g5er)"/><rect x="118" y="20" width="84" height="130" rx="4" fill="url(#g5erl)"/><path d="M118 20 l-30 10 v122 l30 -2z" fill="#8a5a2e"/><circle cx="100" cy="92" r="4" fill="#ffd86b"/>' +
   [[60, 40], [60, 80], [250, 50], [250, 96]].map(function (p, i) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><path d="M-9 0 v-8 a9 9 0 0 1 18 0' + (i % 2 ? ' v-6' : ' v8') + '" stroke="#e6e9ef" stroke-width="5" fill="none"/><rect x="-13" y="0" width="26" height="22" rx="5" fill="' + (i % 2 ? "#22c06a" : "#ffcf3a") + '"/></g>'; }).join("") + '<circle cx="290" cy="20" r="3" fill="#fff"/><circle cx="30" cy="130" r="2" fill="#fff"/><circle cx="20" cy="24" r="2" fill="#fff"/></svg>';
 /* ===== EROOM-END ===== */
