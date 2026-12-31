@@ -11,6 +11,7 @@ function ulgWhere() {
     else if ((v === "read" || v === "ask" || v === "sum") && STORY[G.sid]) { d = ST.indexOf(STORY[G.sid]) >= 0 ? STORY[G.sid].title : "קטע אישי"; if (v === "ask") pos = "שאלה " + (G.qi + 1) + " מתוך " + STORY[G.sid].q.length; }
     else if (v === "wsdo" && WS.sheet) { d = (WSC[WS.sheet.cat] || {}).n || ""; pos = "נענו " + Object.keys(WS.ans).length + " מתוך " + wsFlat().length; }
     else if (v === "tdash") { var b = document.querySelector('[data-tdt][aria-selected="true"]'); d = b ? b.textContent.replace(/[\d\s]+$/, "").trim() : ""; }
+    else if (v === "plan" && typeof tfOn === "function" && tfOn()) d = (tfInfo(TF.cat || "now") || [])[1] || "";
     else if (v === "films") d = { st: "מבנה סיפור", lib: "סיפורים מהספרייה", my: "הסרטים שלי" }[FLK] || "";
     else if (v === "sbauth") d = { welcome: "פתיחה", "in": "כניסה", up: "בקשת הצטרפות", forgot: "שכחתי סיסמה", reset: "סיסמה חדשה", join: "השלמת הרשמה" }[SB.mode] || "";
   } catch (e) {}

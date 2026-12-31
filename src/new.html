@@ -3684,6 +3684,64 @@ body:has(.sbwel) { overflow-x: clip; }
 .ezbox > .card + .tiles { margin-top: 14px; }
 .lmthead { padding-inline-end: 18px; } .lmthead::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2.4px 2.4px 0; transform: translateY(-2px) rotate(45deg); margin-inline-start: 4px; } .lmthead[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
 
+/* FILE: the learner's file (block TFILE). A list of titles at the side, one title at a time beside it; on a phone the list comes first, and then the title. */
+[data-tfh] { display: none !important; } :root[data-file] #hdr .user { display: none; }
+.tfhd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 22px; } .tfwho { display: flex; align-items: center; gap: 14px; flex: 1 1 260px; min-width: 0; } .tfwho h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; } .tfwho p { margin: 2px 0 0; color: var(--muted); }
+.tfwho .cdav { width: 58px; height: 58px; border-radius: 20px; font-size: 1.6rem; flex: none; } .tfact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .tfsw select { min-height: 48px; border-radius: 999px; padding-inline: 18px 34px; max-width: 210px; }
+.tfbk, .tfpath button, .tfall { font: inherit; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; } .tfbk { flex: 0 0 100%; margin-bottom: -8px; } .tfbk:hover, .tfpath button:hover, .tfall:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.tfbk::before, .tfall::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 2.2px 2.2px 0 0; transform: rotate(45deg); flex: none; }
+.tfg { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 34px; align-items: start; } .tfn { display: grid; gap: 18px; } .tfgr h2 { font: 400 .95rem/1.4 var(--font-body, Assistant, Arial, sans-serif); color: var(--muted); margin: 0 12px 4px; letter-spacing: 0; }
+.tfn button { font: inherit; width: 100%; display: flex; align-items: center; gap: 12px; text-align: start; background: none; border: 0; border-radius: 14px; padding: 7px 12px; min-height: 42px; color: var(--ink); cursor: pointer; } .tfn button b { font-weight: 400; font-size: 1.08rem; } .tfn button small { display: none; color: var(--muted); font-size: .95rem; line-height: 1.35; }
+.tfn button:hover { background: var(--lx); } .tfn button[aria-current] { background: var(--lx); } .tfn button[aria-current] b { font-weight: 700; } .tfn button[aria-current] .lxi { color: #B57822; } .tfn .lxi, .tfn button .lxi { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; color: var(--muted); }
+.tfnn { font-style: normal; font-size: .88rem; font-weight: 600; background: #FBEFD3; color: #6B4A10; border-radius: 999px; padding: 1px 9px; margin-inline-start: 4px; }
+.tft { margin-bottom: 16px; } .tft h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; outline: none; } .tft p { margin: 2px 0 0; color: var(--muted); font-size: 1.05rem; } .tfall { display: none; }
+#tfb, .tfx, #tfb .matwrap { display: grid; gap: 16px; } #tfb > *, .tfx > * { margin: 0 !important; min-width: 0; } #tfb .eztog { margin-top: 6px !important; } #tfb > .tfx:empty { display: none; }
+.tfrows { list-style: none; margin: 0; padding: 0; } .tfrows > li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line); } .tfrows > li:first-child { border-top: 0; } .tfrows > li > div:first-child { flex: 1 1 230px; min-width: 0; display: grid; } .tfrows b { font-weight: 600; font-size: 1.08rem; } .tfrows .btn { min-width: 128px; justify-content: center; }
+.tfrows > li.tstp { border-top: 0; padding-top: 0; } .tstp > * { flex: 1 1 100% !important; background: var(--lx); border-radius: 18px; padding: 14px 18px; display: block !important; } .tstp > .stugrid { display: grid !important; } .tstp > .nav-row { background: none; padding: 0; display: flex !important; }
+.tfcert #plrep, .tfcert #xrpt, .tfcert #xwk { display: none !important; } .tfcd { display: flex; align-items: center; gap: 18px; } .tfcd .pcode { font-size: 1.7rem; letter-spacing: .12em; } .tfdet #tde_x { display: none; }
+.tfpath { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: 14px; color: var(--muted); } .tfpath > * + *::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 0 1.8px 1.8px; transform: rotate(45deg); margin-inline: 2px 6px; flex: none; opacity: .7; } .tfpath span { display: inline-flex; align-items: center; color: var(--ink); font-weight: 600; }
+#main:has(> .tfpath) :is(#crback, #recback, #wsfback, #lfback, #rptback, #lmback, #wspback, #prbback) { display: none !important; }
+/* the dashboard: a row of one button for every learner */
+.tdtabs + .tdup { margin: -4px 0 12px; } .tdnm { font-size: 1.1rem; font-weight: 600; text-decoration: none !important; } .tdnm:hover { text-decoration: underline !important; } .ezt td.adacts { width: 1%; white-space: nowrap; }
+@media (max-width: 860px) {
+  .tfg { display: block; } .tf:not(.tfidx) .tfn, .tfidx .tfc { display: none; } .tf:not(.tfidx) .tfall { display: inline-flex; } .tf:not(.tfidx) .tfhd { gap: 0; margin-bottom: 0; } .tf:not(.tfidx) :is(.tfact, .tfwho p, .tfbk) { display: none; } .tf:not(.tfidx) .tfwho .cdav { width: 38px; height: 38px; border-radius: 13px; font-size: 1.1rem; } .tf:not(.tfidx) .tfwho h1 { font-size: 1.25rem; }
+  .tfn { gap: 22px; } .tfgr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 8px 8px; } .tfn button { padding: 10px 12px; min-height: 60px; } .tfn button span { display: grid; } .tfn button b { font-weight: 600; } .tfn button small { display: block; } .tfn button[aria-current] { background: none; } .tfn button[aria-current] b { font-weight: 600; } .tfn button[aria-current] .lxi { color: var(--muted); }
+  .tfact { width: 100%; } .tfact > * { flex: 1 1 auto; } .tfsw select { width: 100%; max-width: none; } .tfrows .btn { width: 100%; } .tfrows > li > div:first-child { flex-basis: 100%; }
+}
+@media print { .tfhd, .tfn, .tft, .tfpath, .eztog { display: none !important; } .tfg { display: block; } }
+.tft h2 { outline: none !important; } .tfsw select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.tdhid { display: none !important; } .tdsub { margin: -2px 0 16px; color: var(--muted); font-size: 1.05rem; }
+.lxh { display: inline-flex; align-items: center; gap: 8px; } h2.lxh, h1.lxh { display: flex; } .lxh .lxi { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#main details.gsq:not(.ezrow):not(.set):not(.ezbox):not(.card) { background: none !important; margin: 4px 0 !important; } #main details.gsq:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary { display: inline-flex; padding: 4px 0; min-height: 32px; font: 400 .95rem/1.4 var(--font-body, Assistant, Arial, sans-serif); color: var(--muted); } #main details.gsq > p { margin: 2px 0 8px !important; font-size: .95rem; color: var(--muted); }
+
+/* SNAV: the learner's menu (five places and "עוד"; on a phone a bar at the bottom), "my area" in three tabs, the writing library step by step */
+.navmore { position: relative; } .navmore > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 8px 2px; min-height: 44px; box-sizing: border-box; color: var(--muted); font-size: 1.05rem; } .navmore > summary::-webkit-details-marker { display: none; } .navmore > summary:hover, .navmore[open] > summary { color: var(--ink); } .navmore.on > summary { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 #E5AE45; } .navmore .lxi circle { fill: currentColor; }
+.navpop { position: absolute; z-index: 60; inset-inline-end: 0; top: calc(100% + 8px); min-width: 210px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 8px; display: grid; box-shadow: 0 24px 44px -22px rgba(27, 42, 99, .5); } .navpop button { width: 100%; justify-content: flex-start; padding: 8px 14px !important; min-height: 46px; border-radius: 12px !important; gap: 10px; } .navpop button:hover { background: var(--lx) !important; box-shadow: none !important; } .navpop button[aria-current="page"] { box-shadow: none !important; background: var(--lx) !important; } .navpop svg { width: 20px; height: 20px; flex: none; } .navpop .hsrch { margin: 0; border: 0; background: none; font: inherit; color: var(--muted); display: flex; align-items: center; }
+.hdbk { font: inherit; background: none; border: 0; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 2px; cursor: pointer; } .hdbk[hidden] { display: none !important; } .hdbk:hover { color: var(--ink); } .hdbk svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-lean] .app-header .brand-sub { display: none; } :root[data-lean] .app-header .user { margin-inline-start: auto; } :root[data-lean] .bar { flex-wrap: nowrap; } :root[data-lean] .snav { flex-wrap: nowrap; }
+:root[data-lean] #sitefoot { padding-block: 14px; } :root[data-lean] #sitefoot :is(.sf-logos, .sf-role) { display: none; } :root[data-lean] #sitefoot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; font-size: .92rem; } :root[data-lean] #sitefoot p { margin: 2px 0; font-size: inherit; }
+.wpx h1 { margin: 6px 0 4px; } .wpxg { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 18px; } .wpxc { font: inherit; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 0 0 18px; overflow: hidden; cursor: pointer; display: grid; align-content: start; gap: 2px; color: var(--ink); transition: transform .18s, box-shadow .18s; } .wpxc:hover { transform: translateY(-3px); box-shadow: 0 22px 34px -26px rgba(27, 42, 99, .7); } .wpxc b { font: 500 1.35rem/1.3 var(--font-head); padding: 12px 20px 0; } .wpxc > span:last-child { color: var(--muted); padding: 0 20px; } .wpxi { display: block; aspect-ratio: 640 / 300; background: var(--lx); } .wpxi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wpxh { margin-bottom: 14px; } .wpxh p { margin: 0; } .wpxh .tfall { display: inline-flex; } .satabs { margin-top: 6px; }
+@media (min-width: 1000px) { .wpxg { grid-template-columns: repeat(4, 1fr); } .wpxc b { font-size: 1.2rem; } }
+@media (min-width: 761px) and (max-width: 1080px) { :root[data-lean] .user-name, :root[data-lean] .user .small, :root[data-lean] .user br { display: none; } .snav { gap: 4px 16px !important; } }
+@media (max-width: 760px) {
+  :root[data-lean] .bar { padding-block: 8px; } :root[data-lean] .user > span:last-child { display: none; } .hdbk { order: 0; }
+  .nav.snav { position: fixed; z-index: 70; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); margin: 0; overflow: visible; box-shadow: 0 -14px 26px -22px rgba(27, 42, 99, .55); } .nav.snav > button, .navmore > summary { flex-direction: column; justify-content: center; gap: 2px; font-size: .84rem; padding: 6px 2px !important; min-height: 56px; width: 100%; text-align: center; white-space: nowrap; position: relative; } .nav.snav > button[aria-current="page"], .navmore.on > summary { box-shadow: inset 0 3px 0 #E5AE45 !important; } .nav.snav .lxi { width: 24px; height: 24px; } .snav .mbadge { position: absolute; top: 2px; inset-inline-end: 22%; }
+  .navpop { top: auto; bottom: calc(100% + 10px); inset-inline-end: 4px; min-width: 220px; } :root[data-lean]:not([data-nobar]) body { padding-bottom: 72px; } :root[data-nobar] .snav { display: none; }
+  .wpxg { gap: 12px; grid-template-columns: 1fr; } .wpxc { grid-template-columns: 118px 1fr; padding: 0; align-items: center; border-radius: 20px; column-gap: 14px; } .wpxi { grid-row: 1 / 3; aspect-ratio: auto; height: 100%; min-height: 92px; } .wpxc b { padding: 12px 0 0; align-self: end; font-size: 1.18rem; } .wpxc > span:last-child { padding: 0 0 12px 12px; align-self: start; line-height: 1.35; }
+  .satabs { gap: 4px 16px; flex-wrap: nowrap; } .satabs .chip { white-space: nowrap; font-size: .98rem; }
+  /* the teacher's header on a phone: two short rows instead of four */
+  :root[data-role="teacher"] .app-header .brand-sub { display: none; } :root[data-role="teacher"] .bar { gap: 4px 14px; padding-block: 8px; } :root[data-role="teacher"] .app-header .nav { flex-wrap: nowrap; margin-inline-start: auto; gap: 4px 16px; } :root[data-role="teacher"] .app-header .nav [data-a="tdash"] { display: none; } :root[data-role="teacher"] .app-header .hsrch span { display: none; }
+  :root[data-role="teacher"] .sbbar { flex: 0 0 100%; flex-wrap: nowrap; gap: 2px 8px; } :root[data-role="teacher"] .sbbar .btn { min-height: 40px; padding: 4px 10px; font-size: .92rem; white-space: nowrap; } :root[data-role="teacher"] .sbbar #sbout { margin-inline-start: auto; }
+  .tdtabs { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px !important; border: 0 !important; padding: 0 !important; } .tdtabs .adm-tab { background: var(--lx) !important; border-radius: 14px !important; padding: 8px 4px !important; min-height: 48px; font-size: .98rem; text-align: center; justify-content: center; } .tdtabs .adm-tab[aria-selected="true"] { background: var(--ink) !important; color: var(--surface) !important; box-shadow: none !important; }
+  .adm-head:has(+ .tdtabs) { padding: 14px 18px; }
+}
+:root[data-lean] .nav.snav { overflow: visible; } :root[data-lean] .app-header { position: relative; z-index: 40; overflow: visible !important; } .snav > button, .navmore > summary { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1080px) { .snav > button .lxi, .navmore > summary .lxi { display: none !important; } :root[data-lean] .bar { gap: 8px 14px; } }
+@media (max-width: 640px) { .shmine .shhead, .shtoday .shhead { flex-wrap: wrap; min-width: 0; } .shtasks .shsec { width: 100%; max-width: 100%; box-sizing: border-box; } .shtasks .shsec button { flex: 1 1 0; min-width: 0; padding-inline: 8px !important; gap: 6px; } .shlist li { min-width: 0; } .satabs { overflow-x: auto; scrollbar-width: none; } }
+@media (max-width: 380px) { .satabs { gap: 4px 12px; } .satabs .chip { font-size: .92rem; } }
+.ibrow { background: var(--surface) !important; color: var(--ink); } .ibrow b { color: var(--ink); }
+
 /* LUXCSS-END */
 </style>
 
@@ -10564,7 +10622,7 @@ function taskOpen(t) {
   if (t.k === "game" || t.k === "errs" || t.k === "place" || t.k === "trace") { gmOpen(t.k === "game" ? t.ref : t.k); return; }
   if (t.k === "ws") { if (WSC[t.ref]) wsOpen(t.ref); else go("worksheets"); return; }
   if (t.k === "read") { startStory(taskStory(p).id); return; }
-  if (t.k === "write") { SEC = "write"; go("wpick"); return; }
+  if (t.k === "write") { SEC = "write"; WPX.nx = "pick"; go("wpick"); return; }
   go("library");
 }
 function taskStripHTML() {
@@ -11115,7 +11173,7 @@ function roleDashHTML() {
   h += '<div class="nav-row">';
   if (j === "teacher" || j === "sped") h += '<button class="btn" id="jplace">מבדק מיפוי לכל מי שעוד לא עשה</button>';
   if (ids.length) h += '<button class="btn" id="jbulk" aria-expanded="' + RL.bulk + '">משימה לכמה תלמידים</button>';
-  if (j !== "teacher" && ids.length) h += '<button class="btn" id="jrep">הורדת דוח מטרות</button>';
+  if (ids.length) h += '<button class="btn" id="jrep">הורדת דוח מטרות</button>';
   h += '</div><p class="small" id="jmsg" role="status"></p>';
   if (RL.bulk && ids.length) {
     h += '<form id="jbf" class="plform"><div class="plrow"><label class="field"><span>מה שולחים</span><select id="jbg">' + rwOptions(j) + '</select></label><label class="field"><span>עד תאריך</span><input id="jbd" type="date" value="' + ymdIn(Date.now() + 7 * PD) + '"></label></div>' +
@@ -15184,7 +15242,7 @@ function tLmap() {
     h += '<li class="lmtrow' + (open ? " open" : "") + '"><button class="lmthead" data-lmto="' + t.id + '" aria-expanded="' + open + '"><span class="lmtn">' + (n + 1) + '</span><span class="lmtt"><b>' + esc(t.n) + '</b><span class="small">' + esc(L.st[t.s]) + ' · ' + items.length + ' פריטים' + (ids.length ? ' · נלמד אצל ' + doneN + ' מתוך ' + ids.length : '') + '</span></span><span class="lmtgo">' + (open ? "" : "לשליחה") + '</span></button>';
     if (open) {
       h += '<div class="lmtbody"><p>' + esc(t.d) + '</p><p class="small"><b>מה נשלח:</b></p><ul class="lmtitems">' + items.map(function (it) { return '<li>' + esc(it.n) + '</li>'; }).join("") + '</ul>';
-      if (!ids.length) h += '<p class="small">אין תלמידים ב' + (k === "w" ? "סולם הכתיבה" : "סולם הקריאה") + '. אפשר לשנות מסלול בכרטיס התלמיד.</p>';
+      if (!ids.length) h += '<p class="small">אין תלמידים ב' + (k === "w" ? "סולם הכתיבה" : "סולם הקריאה") + '. אפשר לשנות מסלול בתיק התלמיד, בפרטים.</p>';
       else {
         h += '<div class="lmtpick"><div class="row"><b>למי לשלוח?</b><button class="linkbtn" data-lmtall="1">כולם</button><button class="linkbtn" data-lmtnone="1">אף אחד</button></div><div class="lmtstu">' +
           ids.map(function (id) { var e = lmEval(P[id], t), has = (P[id].tasks || []).some(function (x) { return !x.done && x.lm === t.id; }); return '<label class="lmtchk"><input type="checkbox" data-lmts="' + esc(id) + '"' + (LMT.sel[id] ? " checked" : "") + '> ' + esc(P[id].name) + ' <span class="lmst lmst-' + e.st + '">' + ({ done: "נלמד", prog: "בתהליך", none: "עוד לא" })[e.st] + '</span>' + (has ? ' <span class="small">· כבר במשימות</span>' : '') + '</label>'; }).join("") + '</div>' +
@@ -15669,14 +15727,14 @@ function ibItems() {
   Object.keys(P).forEach(function (id) {
     if (FOREIGN && FOREIGN[id]) return; var p = P[id], nm = p.name, M = null;
     (p.writes || []).forEach(function (w) { if (w.man === "wait") { var days = Math.floor((now - w.t) / PD); out.push({ pr: days >= 2 ? 1 : 3, k: "review", id: id, t: nm + ": כתיבה מחכה לבדיקה", d: (w.wiz ? "כותבים בשלבים" : (WM[w.m] ? WM[w.m].n : "כתיבה")) + " · נשלח " + (days ? "לפני " + days + " ימים" : "היום"), a: "לבדיקה", go: function () { wrevOpen(id, w.t); } }); } });
-    cdGoals(p).forEach(function (x) { if (x.s.k === "low" || x.s.k === "late") out.push({ pr: 1, k: "goal", id: id, t: nm + ": מטרה " + (x.s.k === "late" ? "שתאריך היעד שלה עבר" : "מתחת לקו"), d: (GMET[x.g.m] ? GMET[x.g.m].short : "") + " · " + (x.s.last === null ? "אין מדידה" : x.s.last + " מתוך " + x.g.target), a: "לכרטיס התלמיד", go: function () { cdOpen(id); } }); });
+    cdGoals(p).forEach(function (x) { if (x.s.k === "low" || x.s.k === "late") out.push({ pr: 1, k: "goal", id: id, t: nm + ": מטרה " + (x.s.k === "late" ? "שתאריך היעד שלה עבר" : "מתחת לקו"), d: (GMET[x.g.m] ? GMET[x.g.m].short : "") + " · " + (x.s.last === null ? "אין מדידה" : x.s.last + " מתוך " + x.g.target), a: "למטרות", go: function () { tfOpen(id, "goals"); } }); });
     var late = (p.tasks || []).filter(function (t) { return !t.done && t.due && t.due < now; });
-    if (late.length) out.push({ pr: 2, k: "task", id: id, t: nm + ": " + (late.length === 1 ? "משימה אחת" : late.length + " משימות") + " שעבר התאריך שלהן", d: late.slice(0, 2).map(function (t) { return taskTitle(t); }).join(" · "), a: "לתוכנית", go: function () { planGo(id); } });
+    if (late.length) out.push({ pr: 2, k: "task", id: id, t: nm + ": " + (late.length === 1 ? "משימה אחת" : late.length + " משימות") + " שעבר התאריך שלהן", d: late.slice(0, 2).map(function (t) { return taskTitle(t); }).join(" · "), a: "למשימות", go: function () { tfOpen(id, "tasks"); } });
     ibDue(p).forEach(function (x) { out.push({ pr: x.k === "anchor" ? 2 : 2, k: "test", id: id, t: nm + ": הגיע הזמן ל" + x.t, d: x.until ? "עד " + fmtD(x.until) : "המדידה האחרונה לפני יותר משבועיים", a: "למבדק", go: function () { curId = id; SEC = secOf(p); try { applySettings(); } catch (e) {} PRB = prbBlank("read"); go("rprobe"); } }); });
     var a1 = cdPaceAt(p, now - 21 * PD, now + 1), a0 = cdPaceAt(p, now - 63 * PD, now - 21 * PD);
-    if (a1 && a0 && a0.v >= 20 && a1.v <= a0.v * 0.85) out.push({ pr: 2, k: "drop", id: id, t: nm + ": ירידה ב" + MNAME.pace, d: "מ־" + a0.v + " ל־" + a1.v + " מילים בדקה", a: "לכרטיס התלמיד", go: function () { cdOpen(id); } });
+    if (a1 && a0 && a0.v >= 20 && a1.v <= a0.v * 0.85) out.push({ pr: 2, k: "drop", id: id, t: nm + ": ירידה ב" + MNAME.pace, d: "מ־" + a0.v + " ל־" + a1.v + " מילים בדקה", a: "לקריאה", go: function () { tfOpen(id, "read"); } });
     var la = lastAct(p), idle = la ? Math.floor((now - la) / PD) : null;
-    if (la && idle >= 7) out.push({ pr: 3, k: "idle", id: id, t: nm + ": לא נכנס " + idle + " ימים", d: "הפעילות האחרונה: " + fmtD(la), a: "לכרטיס התלמיד", go: function () { cdOpen(id); } });
+    if (la && idle >= 7) out.push({ pr: 3, k: "idle", id: id, t: nm + ": לא נכנס " + idle + " ימים", d: "הפעילות האחרונה: " + fmtD(la), a: "לתיק", go: function () { tfOpen(id, "now"); } });
   });
   out.sort(function (a, b) { return a.pr - b.pr; });
   return out;
@@ -15692,10 +15750,12 @@ function ibHTML() {
   var missing = A ? ids.filter(function (id) { return ibDue(P[id]).some(function (x) { return x.k === "anchor"; }); }).length : 0, shortN = ids.filter(function (id) { return ibDue(P[id]).some(function (x) { return x.k === "short"; }); }).length;
   var sched = '<div class="ibsched"><b>לוח המבדקים:</b> ' + (A ? 'עכשיו מבדק עוגן, ' + A.n + ', עד ' + fmtD(A.e) + ' (' + missing + ' תלמידים עוד לא נבדקו)' : 'מבדק העוגן הבא: ' + (N ? N.n + ', מ־' + fmtD(N.s) : "—")) + ' · מדידה קצרה פעם בשבועיים לתלמידים עם מטרה פעילה: ' + shortN + ' השבוע.</div>';
   return '<section class="card ibcard" id="ibcard"><div class="ibhead"><h2>דורש תשומת לב <span class="ibn">' + L.length + '</span></h2></div>' +
-    (IB.open ? '<p class="small">רשימה אחת, לפי דחיפות. כשמטפלים בדבר, הוא יורד מהרשימה לבד.</p>' + sched +
-      '<div class="ibf" role="group" aria-label="סינון">' + IBF.map(function (f) { return '<button class="chip" data-ibf="' + f[0] + '" aria-pressed="' + (IB.f === f[0]) + '">' + f[1] + ' (' + cnt(f[0]) + ')</button>'; }).join("") + '</div>' +
-      (show.length ? '<ul class="iblist">' + show.slice(0, 30).map(function (x) { return '<li class="ibrow"><span class="ibdot ' + IBPR[x.pr][1] + '" aria-hidden="true"></span><div class="ibtx"><b>' + esc(x.t) + '</b><span class="small">' + esc(x.d) + '</span></div><span class="ibtag ' + IBPR[x.pr][1] + '">' + IBPR[x.pr][0] + '</span><button class="btn sm primary" data-ibgo="' + L.indexOf(x) + '">' + esc(x.a) + '</button></li>'; }).join("") + '</ul>' : '<p class="ibempty">אין כרגע דברים שדורשים טיפול. כל הכבוד!</p>') : '') + '</section>';
+    (IB.open ? '<p class="small">רשימה אחת, לפי דחיפות. כשמטפלים בדבר, הוא יורד מהרשימה לבד.</p>' + (ibShort() ? '' : sched +
+      '<div class="ibf" role="group" aria-label="סינון">' + IBF.map(function (f) { return '<button class="chip" data-ibf="' + f[0] + '" aria-pressed="' + (IB.f === f[0]) + '">' + f[1] + ' (' + cnt(f[0]) + ')</button>'; }).join("") + '</div>') +
+      (show.length ? '<ul class="iblist">' + show.slice(0, ibShort() ? 3 : 30).map(function (x) { return '<li class="ibrow"><span class="ibdot ' + IBPR[x.pr][1] + '" aria-hidden="true"></span><div class="ibtx"><b>' + esc(x.t) + '</b><span class="small">' + esc(x.d) + '</span></div><span class="ibtag ' + IBPR[x.pr][1] + '">' + IBPR[x.pr][0] + '</span><button class="btn sm primary" data-ibgo="' + L.indexOf(x) + '">' + esc(x.a) + '</button></li>'; }).join("") + '</ul>' + (ibShort() && L.length > 3 ? '<div class="nav-row"><button type="button" class="btn quiet" data-iball="1">להציג את כל ה־' + L.length + '</button></div>' : '') : '<p class="ibempty">אין כרגע דברים שדורשים טיפול. כל הכבוד!</p>') : '') + '</section>';
 }
+function ibShort() { return typeof tfMode === "function" && tfMode() && !IB.all; }
+document.addEventListener("click", function (e) { if (!e.target || !e.target.closest || !e.target.closest("[data-iball]")) return; IB.all = 1; var c = $("ibcard"); if (c) { c.outerHTML = ibHTML(); ibBind(); } });
 function ibBind() {
   each("[data-ibf]", function (b) { b.addEventListener("click", function () { IB.f = b.getAttribute("data-ibf"); var c = $("ibcard"); if (c) { c.outerHTML = ibHTML(); ibBind(); } }); });
   each("[data-ibgo]", function (b) { b.addEventListener("click", function () { var x = IBLIST[+b.getAttribute("data-ibgo")]; if (x && x.go) x.go(); }); });
@@ -17112,11 +17172,11 @@ function tImport() {
     paRebuild(); TD.msg = n ? "יובאו " + n + " לומדים לכיתה." : "לא נמצאו לומדים חדשים לייבוא."; tStu();
   });
 }
-function tCodeTab() {
-  $("admbody").innerHTML = '<section class="card tcodecard"><h2>איך התלמידים נכנסים</h2><ol class="plain tsteps"><li>נכנסים לסולמאות ובוחרים <b>כניסת תלמידים</b>.</li><li>מקלידים את הקוד האישי: אות ושתי ספרות.</li><li>במכשיר אישי הכניסה נזכרת, ובפעם הבאה לא צריך להקליד שוב.</li></ol>' +
+function tCodeHTML() {
+  return '<section class="card tcodecard"><h2>איך התלמידים נכנסים</h2><ol class="plain tsteps"><li>נכנסים לסולמאות ובוחרים <b>כניסת תלמידים</b>.</li><li>מקלידים את הקוד האישי: אות ושתי ספרות.</li><li>במכשיר אישי הכניסה נזכרת, ובפעם הבאה לא צריך להקליד שוב.</li></ol>' +
     '<p class="small">התלמידים רואים רק את הספרייה, המשחקים והפעילויות. הדוחות וההערכות מופיעים רק כאן, בלוח המורה.</p></section>' + pcCardHTML();
-  pcBind();
 }
+function tCodeTab() { $("admbody").innerHTML = tCodeHTML(); pcBind(); }
 function tAcc() {
   $("admbody").innerHTML = '<section class="card tlog"><h2>החלפת סיסמה</h2>' + (TD.msg ? '<p class="adm-banner">' + esc(TD.msg) + '</p>' : '') + '<form id="tpw" novalidate><label class="field"><span>הסיסמה הנוכחית</span><input id="tpo" type="password" autocomplete="current-password"></label><label class="field"><span>סיסמה חדשה</span><input id="tpn" type="password" autocomplete="new-password"></label><label class="field"><span>הסיסמה החדשה שוב</span><input id="tpn2" type="password" autocomplete="new-password"></label><p class="small" id="tpmsg" role="status"></p><div class="nav-row"><button class="btn primary" type="submit">שמירה</button></div></form></section>';
   $("tpw").addEventListener("submit", function (e) {
@@ -19600,16 +19660,18 @@ function srIndex() {
     add("מסך", "לוח המורה", "התלמידים, הכיתה וההערכות", "בית תלמידים כיתה", function () { curId = null; SEC = null; TD.tab = "stu"; go("tdash"); });
     add("מסך", "מסך התלמידים", "פתיחת המסך של תלמיד במכשיר הזה", "תלמיד מצב תלמיד כניסה", function () { stuPick(); });
     add("מסך", "מאגר דפי עבודה להדפסה", "כתיבה וקריאה לפי תחום ורמה", "דפי עבודה הדפסה pdf חוברת", function () { curId = null; WSB2.grp = "write"; WSB2.cat = "sp"; go("wsprint"); });
-    add("מסך", "הערכות", "טופס הערכת קריאה וכתיבה", "אבחון הערכה מבדק", function () { curId = null; SEC = null; TD.tab = "asm"; go("tdash"); });
-    add("מסך", "יומן נוכחות", "", "נוכחות", function () { curId = null; SEC = null; TD.tab = "att"; go("tdash"); });
+    add("מסך", "מבדקים", "מבדק מיפוי, קצב קריאה, מבדק כתיבה וטופס הערכה", "אבחון הערכה הערכות מבדק מיפוי טופס", function () { tdTab("asm"); });
+    if (tdNew()) { add("מסך", "משימות ודפים", "משימה לכמה תלמידים, דפי עבודה ונושא שלם", "שליחה משימה נושא מפת למידה", function () { tdTab("mat"); }); add("מסך", "נתוני הכיתה", "ממוצעים, מי צריך חיזוק ודוח מטרות", "דוח כללי סטטיסטיקה נתונים", function () { tdTab("cls"); }); }
+    add("מסך", "נוכחות ושעות", "יומן נוכחות, מערכת שעות ותזכורות", "נוכחות יומן מערכת שעות תזכורת", function () { curId = null; SEC = null; TD.tab = "att"; go("tdash"); });
     add("מסך", "שיעור קבוצתי", "", "קבוצה שיעור", function () { curId = null; SEC = null; TD.tab = "grp"; go("tdash"); });
     add("מסך", "הודעות", "", "הודעות צוות", function () { curId = null; SEC = null; TD.tab = "msg"; go("tdash"); });
-    add("מסך", "כניסת תלמידים", "קוד הכיתה", "קוד כניסה", function () { curId = null; SEC = null; TD.tab = "code"; go("tdash"); });
+    add("מסך", "קודי כניסה", "איך התלמידים נכנסים, והדפסת כרטיסים", "קוד כניסה כניסת תלמידים", function () { tdTab("code"); });
     add("מסך", "האזור האישי", "פרטים, הגדרות וקול ההקראה", "הגדרות סיסמה קול הקראה", function () { go("me"); });
     if (typeof SB !== "undefined" && SB && SB.admin) add("מסך", "לוח ניהול", "חשבונות, מודעות, מנויים והדגמה", "ניהול מנהל מודעות מנויים", function () { go("sbadmin"); });
     Object.keys(P).forEach(function (id) {
       var x = P[id]; if (typeof FOREIGN === "object" && FOREIGN[id]) return;
-      add("תלמיד", x.name, (x.sec === "both" ? "קריאה וכתיבה" : x.sec === "write" ? "סולם כתיבה" : "סולם קריאה") + " · דרגה " + x.level + (x.inst ? " · " + x.inst : "") + (x.cls ? " · כיתה " + x.cls : "") + " · התוכנית האישית", [x.inst, x.cls, x.tch].join(" "), function () { planGo(id); });
+      add("תלמיד", x.name, (x.sec === "both" ? "קריאה וכתיבה" : x.sec === "write" ? "סולם כתיבה" : "סולם קריאה") + " · דרגה " + x.level + (x.inst ? " · " + x.inst : "") + (x.cls ? " · כיתה " + x.cls : "") + " · התיק", [x.inst, x.cls, x.tch].join(" "), function () { planGo(id); });
+      if (tfMode()) tfCats(x).forEach(function (g) { g[1].forEach(function (c) { if (c[0] !== "now") add("תלמיד", x.name + ": " + c[1], c[2], "", function () { tfOpen(id, c[0]); }); }); });
       add("תלמיד", "המסך של " + x.name, "פתיחת המסך של התלמיד במכשיר הזה", x.name, function () { stuScreen(id); });
     });
   } else if (p) {
@@ -20807,7 +20869,7 @@ var PLCAT = [
   ["team", "צוות ושיתוף", ["הצוות של", "שיתוף"]]
 ];
 function plOrganize() {
-  var m = $("main"); if (!m || V.view !== "plan" || m.querySelector(".pltools")) return;
+  var m = $("main"); if (!m || V.view !== "plan" || m.querySelector(".pltools, .tf")) return;
   var secs = Array.prototype.slice.call(m.children).filter(function (e) { return e.tagName === "SECTION" && !e.classList.contains("adm-head"); });
   if (secs.length < 3) return;
   var groups = { track: [], plan: [], docs: [], team: [], more: [] };
@@ -24402,7 +24464,7 @@ function renderStuGames() {
   var card = function (k) {
     var g = GAMES[k], inf = gmInfo(p, k), lvt = "";
     if (g.lv) lvt = '<span class="gsm">' + glvGet(p, k).filter(function (x) { return x >= 1; }).length + ' מתוך 5 שלבים</span>';
-    return '<button class="gcard" data-g="' + k + '" style="--gc:' + g.col + '" aria-label="' + esc(g.n) + '"><span class="gart" aria-hidden="true">' + (GART[k] || "") + '</span><span class="gbody"><span class="gtt">' + g.n + '</span><span class="gds">' + g.d + '</span><span class="gmeta">' + (inf.n ? gmStarHTML(gmStars(inf.best)) : '<span class="gsm">משחק חדש!</span>') + lvt + '</span><span class="gplay">' + (inf.n ? "עוד פעם" : "שחקו") + '</span></span></button>';
+    return '<button class="gcard" data-g="' + k + '" style="--gc:' + g.col + '" aria-label="' + esc(g.n) + '"><span class="gart" aria-hidden="true">' + (GART[k] || "") + '</span><span class="gbody"><span class="gtt">' + g.n + '</span><span class="gds">' + g.d + '</span><span class="gmeta">' + (inf.n ? gmStarHTML(gmStars(inf.best)) : '') + lvt + '</span><span class="gplay">' + (inf.n ? "עוד פעם" : "שחקו") + '</span></span></button>';
   };
   var sec = function (t, a) { return a.length ? '<section class="gdom"><h2 class="gribbon">' + esc(t) + '</h2><div class="gcards">' + a.map(card).join("") + '</div></section>' : ""; };
   $("main").innerHTML = '<section class="shgames"><span class="small">לומדים עכשיו</span><h1>' + esc(G2.t.n) + '</h1><p>' + esc(G2.t.d) + '</p></section>' +
@@ -24722,7 +24784,7 @@ function tMats() {
   h.innerHTML = o; MAT.msg = ""; matBind(p, id); if (typeof sbShareBind === "function") sbShareBind(id);
 }
 function matSay(t, r) { MAT.msg = t; MAT.mr = r; matRe(); }
-function matRe() { if (V.view !== "card" || CD.tab !== "team") return; var y = window.scrollY; tMats(); window.scrollTo(0, y); }
+function matRe() { if (!$("cdteam")) return; var y = window.scrollY; tMats(); window.scrollTo(0, y); }
 function upKeys(root) { Array.prototype.forEach.call((root || document).querySelectorAll(".matup"), function (l) { l.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }); }); }
 function matBind(p, id) {
   var on = function (i, f) { if ($(i)) $(i).addEventListener("change", f); }, busy = function (r) { MAT.busy = 1; var s = $("cdteam").querySelector(".j-" + r + " .matsay"); if (s) s.textContent = "שומר…"; };
@@ -24977,11 +25039,11 @@ function schTab() {
 /* ===== EASY-BEGIN: simple screens. The teacher's dashboard, the learner's plan and the reading screen show first only what is needed now;
    every other tool stays, one press away. "תצוגה מלאה" (kept on this device) shows everything at once, as before. ===== */
 var EZ = { more: false, add: false, pl: false, plId: null, msg: "" };
-function ezFull() { return lsGet("sl_full") === "1"; }
-function ezTogHTML() { return '<p class="eztog"><button type="button" class="linkbtn small" data-ezfull="1">' + (ezFull() ? "לעבור לתצוגה פשוטה" : "לעבור לתצוגה מלאה, עם כל הכלים") + '</button></p>'; }
+function ezFull() { return lsGet("sl_all") === "1"; }
+function ezTogHTML() { return '<p class="eztog"><button type="button" class="linkbtn small" data-ezfull="1">' + (ezFull() ? "לעבור לתצוגה פשוטה" : "להציג את כל הכלים בדף אחד") + '</button></p>'; }
 document.addEventListener("click", function (e) {
   var b = e.target && e.target.closest && e.target.closest("[data-ezfull]"); if (!b) return;
-  lsSet("sl_full", ezFull() ? "0" : "1"); render(); window.scrollTo(0, 0);
+  lsSet("sl_all", ezFull() ? "0" : "1"); render(); window.scrollTo(0, 0);
 });
 function ezBox(id, title, open, note) {
   var d = document.createElement("details"); d.className = "ezbox"; d.id = id; d.open = !!open;
@@ -25048,6 +25110,7 @@ function ezDash() {
     var a = b.getAttribute("data-ezs");
     if (a === "place") { var n = ezPlace(ids); EZ.msg = n === 1 ? "המיפוי נשלח לתלמיד אחד." : "המיפוי נשלח ל־" + n + " תלמידים."; tStu(); }
     else if (a === "open") stuPick();
+    else if (tdNew()) tdTab("mat");
     else if ($("jbulk")) { RL.bulk = true; EZ.more = true; tStu(); var f = $("jbf"); if (f) f.scrollIntoView({ block: "center" }); }
     else planGo(ids[0]);
   }); });
@@ -25057,13 +25120,10 @@ function ezDash() {
   var d = renderTDash; renderTDash = function () { var m = $("main"); if (m) m.classList.remove("ez0"); return d.apply(this, arguments); };
   document.addEventListener("submit", function (e) { if (e.target && e.target.id === "tdadd") EZ.add = true; }, true); /* adding one after another: the form stays open */
 })();
-/* ---------- the learner's plan ---------- */
-function ezPlan() {
-  var m = $("main"), p = cur(); if (!m || !p || V.view !== "plan" || m.querySelector(".ezpl, .eztog")) return;
-  var bar = m.querySelector(".pltools"); if (!bar) return;
-  if (ezFull()) { m.insertAdjacentHTML("beforeend", ezTogHTML()); return; }
+/* the situation and the next step: in the plan and in the learner's file */
+function ezNowHTML(p, snd1) {
   planNorm(p);
-  var nx = [], pend = (p.tasks || []).filter(function (t) { return !t.done; }), wait = pend.some(function (t) { return t.k === "place"; }), snd1 = $("plplace"), mapped = !!p.place || dHas(p), s = tStats(p), wk = Date.now() - 7 * 864e5, days = {};
+  var nx = [], pend = (p.tasks || []).filter(function (t) { return !t.done; }), wait = pend.some(function (t) { return t.k === "place"; }), mapped = !!p.place || dHas(p), s = tStats(p), wk = Date.now() - 7 * 864e5, days = {};
   h2Acts(p).forEach(function (x) { if (x.t >= wk) days[h2Day(x.t)] = 1; }); days = Object.keys(days).length;
   var nums = [s.ft !== null ? ["הבנה", s.ft + "%"] : null, s.wa !== null ? ["כתיב", s.wa + "%"] : null, s.ga !== null ? ["משחקים", s.ga + "%"] : null, ["ימי תרגול השבוע", days]].filter(Boolean);
   dLads(p).forEach(function (l) { var t = lmNext(p, l, 0); if (t) nx.push([l, t]); });
@@ -25078,6 +25138,23 @@ function ezPlan() {
       '<div class="nav-row">' + (snd1 && nx.length ? '<button type="button" class="btn primary" data-ezp="send">שליחת חומר מתאים</button>' : '') + (ROLE === "teacher" ? '<button type="button" class="btn" data-ezp="open">פתיחת המסך של ' + esc(p.name) + '</button>' : '') + '</div>';
   }
   h += '<p class="small" role="status">' + esc(EZ.msg) + '</p></section>'; EZ.msg = "";
+  return h;
+}
+function ezNowBind(p) {
+  each("[data-ezp]", function (b) { b.addEventListener("click", function () {
+    var a = b.getAttribute("data-ezp");
+    if (a === "open") { stuScreen(curId); return; }
+    if (a === "place") { ezPlace([curId]); EZ.msg = "המבדק נשלח."; }
+    else { var n = 0; dLads(p).forEach(function (l) { n += plSend(p, l); }); EZ.msg = n ? "נשלחו " + n + " משימות." : "החומר המתאים כבר נמצא במשימות של התלמיד."; }
+    renderPlan();
+  }); });
+}
+/* ---------- the learner's plan ---------- */
+function ezPlan() {
+  var m = $("main"), p = cur(); if (!m || !p || V.view !== "plan" || m.querySelector(".ezpl, .eztog, .tf")) return;
+  var bar = m.querySelector(".pltools"); if (!bar) return;
+  if (ezFull()) { m.insertAdjacentHTML("beforeend", ezTogHTML()); return; }
+  planNorm(p); var h = ezNowHTML(p, $("plplace"));
   var docs = [["#xrpt", "דוח להורים"], ["#xwk", "דפי עבודה להדפסה"]].filter(function (x) { return m.querySelector(x[0]); });
   if (docs.length) h += '<section class="card ezpl ezdoc"><h2>דוחות ודפים</h2><div class="nav-row">' + docs.map(function (x) { return '<button type="button" class="btn" data-ezc="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div></section>';
   if (EZ.plId !== curId) { EZ.plId = curId; EZ.pl = !!EZ.next; } EZ.next = 0;
@@ -25086,13 +25163,7 @@ function ezPlan() {
   while (e) { ks.push(e); e = e.nextElementSibling; }
   w.className = "ezwrap"; w.innerHTML = h; m.insertBefore(w, bar); m.insertBefore(box, bar); ks.forEach(function (x) { if (x.id !== "foldbar") box.appendChild(x); }); m.insertAdjacentHTML("beforeend", ezTogHTML());
   each("[data-ezc]", function (b) { b.addEventListener("click", function () { var t = m.querySelector(b.getAttribute("data-ezc")); if (t) t.click(); }); });
-  each("[data-ezp]", function (b) { b.addEventListener("click", function () {
-    var a = b.getAttribute("data-ezp");
-    if (a === "open") { stuScreen(curId); return; }
-    if (a === "place") { ezPlace([curId]); EZ.msg = "המבדק נשלח."; }
-    else { var n = 0; dLads(p).forEach(function (l) { n += plSend(p, l); }); EZ.msg = n ? "נשלחו " + n + " משימות." : "החומר המתאים כבר נמצא במשימות של התלמיד."; }
-    renderPlan();
-  }); });
+  ezNowBind(p);
 }
 (function () {
   var o = renderPlan; renderPlan = function () { var r = o.apply(this, arguments); Promise.resolve().then(function () { try { ezPlan(); } catch (e) {} }); return r; };
@@ -25242,6 +25313,316 @@ renderSLogin = function () {
   });
 };
 /* ===== FRONT-END ===== */
+
+/* ===== TFILE-BEGIN: one file for every learner, and a short dashboard (owner's decision). A learner is one row with one button; the button opens "the file":
+   the learner's things under specific titles (TFG), one title at a time. All of it is the plan (view "plan"): the sections of the plan are sorted by tfCat, and tfExtra adds what
+   belonged to the card. Reports, recordings and the like open as full pages with a path back (tfPath). "הכול בדף אחד" (sl_all) shows the old long pages. ===== */
+var TF = { id: null, cat: null, h: [], obs: null, del: 0, ed: 0, wait: 0 };
+var TFG = [
+  ["עובדים עם התלמיד", [["now", "מה המצב", "הדרגה בכל נושא, ועל מה לעבוד עכשיו"], ["tasks", "משימות", "מה פתוח אצלו, מה נעשה ומה לשלוח"], ["goals", "מטרות", "לאן רוצים להגיע, ועד מתי"], ["map", "נושאי הלימוד", "מה כבר נלמד, ומה הנושא הבא"], ["sheets", "דפי עבודה", "דפים להדפסה, ודפים שכבר מילא"]]],
+  ["בודקים", [["place", "מיפוי ודרגות", "מבדק המיפוי, והדרגה בכל נושא"], ["tests", "מבדקים", "קצב קריאה, מבדק כתיבה ומבחן חיצוני"], ["asm", "הערכות", "טפסי ההערכה שמולאו עליו"]]],
+  ["עוקבים אחרי ההתקדמות", [["read", "קריאה", "הקצב לפי חודשים, סוגי הטעויות והקלטות"], ["write", "כתיבה", "הכתיבות האחרונות, מחברת הטעויות ועיצוב אותיות"], ["prog", "גרפים והיסטוריה", "תמונת מצב, ומה נעשה בכל שבוע"], ["log", "יומן ונוכחות", "מה היה בשיעורים, ומתי נכנס"]]],
+  ["מסכמים ומשתפים", [["rep", "דוחות ותעודות", "להורים, לצוות ולתיק"], ["team", "צוות ומטפלים", "מי עובד איתו, ומה נשלח אליהם"], ["det", "פרטים וקוד כניסה", "שם, כיתה, ימים, זמן שיעור וקוד"]]]
+];
+var TFI = { now: '<circle cx="12" cy="12" r="8.500"/><path d="M12 12l4-3M12 7v1"/>', tasks: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.500 6l1.500 1.500L7.500 5M3.500 12l1.500 1.500L7.500 11M3.500 18l1.500 1.500L7.500 17"/>', goals: '<path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/>', map: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/>', sheets: '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',
+  place: '<path d="M4 20h4v-5h4v-5h4V5h4"/>', tests: '<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/>', asm: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.500h6V4M8.500 11h7M8.500 15h5"/>', read: '<path d="M12 6c-2-1.600-5-2-8-1.600v13C7 17 10 17.400 12 19c2-1.600 5-2 8-1.600v-13C17 4 14 4.400 12 6z"/><path d="M12 6v13"/>', write: '<path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 013 3L8 19z"/><path d="M14.500 6.500l3 3"/>',
+  prog: '<path d="M4 4v16h16"/><path d="M7.500 15l4-4.500 3 2.500 5-6"/>', log: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', rep: '<path d="M7 3h7l4 4v14H7z"/><path d="M10 17v-3M12.500 17v-6M15 17v-4"/>', team: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.7-3.500 3.200-5.500 6.500-5.500s5.800 2 6.500 5.500"/><path d="M15.500 5.300a3.500 3.500 0 010 6.400M18 14.800c2 .8 3.200 2.600 3.600 5.200"/>', det: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/>' };
+function tfIco(d) { return '<svg class="lxi" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+function tfMode() { return ROLE === "teacher" && !ezFull() && !isThera(); }
+function tfOn() { return V.view === "plan" && tfMode() && !!cur(); }
+function tfCats(p) {
+  var par = isParent(), no = {}; if (par) ["place", "tests", "asm", "sheets"].forEach(function (k) { no[k] = 1; });
+  if (!secHas(p, "read")) no.read = 1; if (!secHas(p, "write")) no.write = 1;
+  return TFG.map(function (g) { return [g[0], g[1].filter(function (c) { return !no[c[0]]; })]; }).filter(function (g) { return g[1].length; });
+}
+function tfInfo(k) { var r = null; TFG.forEach(function (g) { g[1].forEach(function (c) { if (c[0] === k) r = c; }); }); return r; }
+/* opening a file, at a title or at its beginning */
+function tfOpen(id, cat) {
+  if (!P[id]) return; if (!tfMode()) { if (cat === "tasks" || !cat) planGo(id); else cdOpen(id); return; }
+  SEC = secOf(P[id]); curId = id; applySettings(); PL.msg = ""; TF.id = id; TF.cat = cat || null; TF.h = []; TF.del = 0; go("plan"); window.scrollTo(0, 0);
+}
+function tfGo(cat, back) {
+  if (cat === TF.cat) return; if (!back) { TF.h.push(TF.cat); if (TF.h.length > 30) TF.h.shift(); }
+  TF.cat = cat; TF.del = 0; renderPlan(); var t = document.querySelector("#main .tf"); window.scrollTo(0, 0); if (t && cat) { var h = $("tfh2"); if (h) h.focus({ preventScroll: true }); }
+}
+/* which title a section of the plan belongs to */
+function tfCat(e) {
+  var t = ((e.querySelector("h2,h3") || {}).textContent || "").trim(), c = e.classList, par = isParent(), at = function (s) { return t.indexOf(s) >= 0; };
+  if (c.contains("tfcert")) return "rep";
+  if (e.id === "rwfocus" || c.contains("matin") || c.contains("ezpl")) return "now";
+  if (e.id === "rwsend" || c.contains("weekcard") || at("משימות לבית") || c.contains("jbox")) return "tasks";
+  if (e.id === "pllog") return "log"; if (e.id === "plshare") return "team"; if (e.id === "tsnap") return "prog";
+  if (c.contains("plplan")) return par ? "map" : "place"; if (c.contains("apsec") || c.contains("bfasec")) return par ? "prog" : "tests";
+  if (c.contains("ertsec")) return "read"; if (at("מחברת הטעויות")) return secHas(cur(), "write") ? "write" : "read";
+  if (at("דוחות, דפי עבודה")) return "rep"; if (at("מעלות התורה")) return par ? "prog" : "sheets"; if (at("מטרות")) return "goals";
+  return "prog";
+}
+function tfRow(t, d, b, at) { return '<li><div><b>' + t + '</b><span class="small">' + d + '</span></div><button type="button" class="btn" ' + at + '>' + b + '</button></li>'; }
+function tfList(h, rows, note) { rows = rows.filter(Boolean); return rows.length ? '<section class="card"><h2>' + h + '</h2>' + (note ? '<p class="small">' + note + '</p>' : '') + '<ul class="tfrows">' + rows.join("") + '</ul></section>' : ''; }
+function tfAtt(p) {
+  var by = {}, dn = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "שבת"]; (p.att || []).forEach(function (x) { if (!x) return; var k = dKey(x.t); (by[k] = by[k] || []).push(hm(x.t)); }); Object.keys(p.absn || {}).forEach(function (k) { by[k] = by[k] || []; });
+  var ks = Object.keys(by).sort().reverse().slice(0, 12);
+  return '<section class="card"><h2>נוכחות</h2>' + (ks.length ? '<div class="cdlist">' + ks.map(function (k) { var d = new Date(k + "T12:00:00"), a = absOf(p, k); return '<div class="cdli"><b>יום ' + dn[d.getDay()] + ', ' + fmtD(d.getTime()) + '</b><span>' + (by[k].length ? "נכנס ב־" + by[k].slice(0, 4).join(", ") : "לא נכנס") + (a ? " · " + esc(a) : "") + '</span></div>'; }).join("") + '</div>' : '<p>עוד לא נרשמו כניסות.</p>') + (isParent() ? '' : '<div class="nav-row"><button type="button" class="btn" data-tdgo="att">ליומן של כל הכיתה</button></div>') + '</section>';
+}
+function tfAsm(p) {
+  asmLoad(); var L = ASM.list, x = (L || []).filter(function (y) { return y.a && y.a.learner === curId; });
+  if (L === null && TF.wait < 12) { TF.wait++; setTimeout(function () { if (tfOn() && TF.cat === "asm" && ASM.list !== null) { TF.wait = 0; renderPlan(); } else if (tfOn() && TF.cat === "asm" && ASM.list === null) tfAsm(p); }, 900); }
+  return '<section class="card" data-private="1"><h2>ההערכות של ' + esc(p.name) + '</h2>' + (L === null ? '<p>טוען…</p>' : x.length ? '<ul class="tfrows">' + x.map(function (y) { var tr = aTier(aScores(y.a)); return '<li><div><b>' + esc(y.a.date || fmtD(y.t)) + '</b><span class="small">' + (tr.t >= 0 ? esc(tr.n.split(":")[0]) : "עוד לא הושלמה") + (y.a.evaluator ? " · " + esc(y.a.evaluator) : "") + '</span></div><button type="button" class="btn" data-tfas="report:' + esc(y.id) + '">לדוח</button><button type="button" class="btn" data-tfas="form:' + esc(y.id) + '">עריכה</button></li>'; }).join("") + '</ul>' : '<p>עוד לא מולאה הערכה.</p>') +
+    '<div class="nav-row"><button type="button" class="btn primary" data-tfas="new:">' + IC.plus + 'הערכה חדשה</button></div></section>';
+}
+/* what the file adds to the sections of the plan, for every title */
+function tfExtra(k, p) {
+  var M, has = function (s) { return !!document.querySelector("#main " + s); }, both = p.sec === "both";
+  if (k === "now") return ezNowHTML(p, $("plplace")).replace("<h2>מה המצב</h2>", "<h2>הדרגות והמדדים</h2>");
+  if (k === "map") return '<section class="card"><h2>מה נלמד, ומה הנושא הבא</h2>' + cdTopics(p) + '<div class="nav-row">' + dLads(p).map(function (l) { return '<button type="button" class="btn" data-lmopen="' + l + '">' + (both ? LMAP[l].n + ": כל הנושאים" : "כל הנושאים במסלול") + '</button>'; }).join("") + '</div></section>';
+  if (k === "sheets") { var n = wsfList(p).length; return tfList("הדפסה, צפייה ושליחה", [has("#xwk") && tfRow("דפים חדשים להדפסה", "לפי נושא ורמה, עם דף תשובות.", "לבחירת דף", 'data-tfck="#xwk"'), tfRow("דפים שהתלמיד מילא", n ? n === 1 ? "דף אחד" : n + " דפים" : "עוד אין דפים", "לתיקייה", 'data-wsfgo="1"'), tfRow("דף לתרגול במחשב", "הדף מופיע לתלמיד במשימות.", "לשליחה", 'data-tfgo="tasks"')]); }
+  if (k === "asm") return tfAsm(p);
+  if (k === "read") { M = cdMetrics(p); return '<section class="card"><h2>' + MNAME.pace + ' לפי חודשים</h2>' + cdPaceChart(p) + '<ul class="eznum"><li><b>' + (M.acc.cur ? M.acc.cur.v + "%" : "—") + '</b><span>' + MNAME.acc + '</span></li><li><b>' + (M.comp.cur ? M.comp.cur.v + "%" : "—") + '</b><span>' + MNAME.comp + '</span></li></ul></section>' + tfList("הקלטות", [tfRow("ההקלטות של " + esc(p.name), (p.recs || []).length === 1 ? "הקלטה אחת" : (p.recs || []).length ? p.recs.length + " הקלטות" : "עוד אין הקלטות", "לתיקיית ההקלטות", 'data-recs="1"')]); }
+  if (k === "write") return '<section class="card"><h2>הכתיבות האחרונות</h2>' + cdWrites(p) + '</section>' + tfList("צורת הכתיבה", [tfRow("דף מעקב לעיצוב אותיות", "כל אות: יציבה, בתהליך או לתרגול.", "לדף המעקב", 'data-lmlf="1"')]);
+  if (k === "prog") return '<section class="card tfhist"><h2>מה נעשה בכל שבוע</h2>' + cdHist(p) + '</section>';
+  if (k === "log") return tfAtt(p);
+  if (k === "rep") return tfList("דוחות להדפסה או לשליחה", [tfRow("דוח קצר להורים", "עמוד אחד: מה למדנו, במילים פשוטות.", "לדוח", 'data-tfrep="parent"'), has("#xrpt") && tfRow("דוח התקדמות להורים", "כולל נתונים, ואפשר לשלוח במייל.", "לדוח", 'data-tfck="#xrpt"'), tfRow("דוח לצוות", "מפורט: מדדים, נושאים ומטרות.", "לדוח", 'data-tfrep="staff"'),
+    secHas(p, "read") && tfRow("כל הנתונים בקריאה", "הבנה, סיפורים ומשחקים, לפי תקופה.", "לנתונים", 'data-tfst="read"'), secHas(p, "write") && tfRow("כל הנתונים בכתיבה", "כתיב, כתיבה ומשחקים, לפי תקופה.", "לנתונים", 'data-tfst="write"')]);
+  if (k === "team") return matWho() ? '<div id="cdteam"></div>' : '';
+  if (k === "det") {
+    var f = orgEditRow(curId).replace(/^<tr[^>]*><td[^>]*>/, "").replace(/<\/td><\/tr>$/, "");
+    return (FOREIGN[curId] ? '' : '<section class="card tfcode" data-private="1"><h2>הקוד לכניסה</h2><div class="tfcd"><b class="pcode" dir="ltr">' + esc(myCode(p)) + '</b><button type="button" class="btn" data-pcnew="' + esc(curId) + '">קוד חדש</button></div><p class="small">' + (window.SB_CFG ? "עם השם והקוד נכנסים מכל מחשב, גם מהבית. קוד חדש מבטל את הקודם." : "כל תלמיד נכנס עם הקוד שלו.") + '</p><p class="small" id="pcmsg" role="status"></p></section>') +
+      '<section class="card tfdet" data-private="1"><h2>הפרטים של ' + esc(p.name) + '</h2>' + f + '</section>' +
+      (SHARED[curId] ? '' : '<section class="card"><h2>מחיקת התלמיד</h2>' + (TF.del ? '<p>למחוק את ' + esc(p.name) + ' ואת כל הנתונים שלו? אי אפשר לשחזר.</p><div class="nav-row"><button type="button" class="btn addel" data-tfdel="yes">כן, למחוק</button><button type="button" class="btn" data-tfdel="no">ביטול</button></div>' : '<div class="nav-row"><button type="button" class="btn quiet addel" data-tfdel="ask">מחיקה</button></div>') + '</section>');
+  }
+  return "";
+}
+function tfTag() {
+  var b = $("tfb"), k = TF.cat || "now"; if (!b) return;
+  Array.prototype.forEach.call(b.children, function (e) {
+    if (e.hasAttribute("data-tfx") || e.classList.contains("adm-head") || e.classList.contains("crumb")) return; /* what the file itself built, and the old title */
+    var c = e.tagName === "SECTION" || e.classList.contains("card") ? tfCat(e) : (e.classList.contains("adm-banner") || e.classList.contains("eztog") ? k : "");
+    if (c === "team" && $("cdteam")) c = ""; var off = c !== k; if (e.hasAttribute("data-tfh") !== off) { if (off) e.setAttribute("data-tfh", ""); else e.removeAttribute("data-tfh"); }
+  });
+}
+function tfBuild() {
+  var m = $("main"), p = cur(), kids = Array.prototype.slice.call(m.children); if (m.querySelector(".tf")) return;
+  if (TF.id !== curId) { TF.id = curId; TF.cat = null; TF.h = []; }
+  var G2 = tfCats(p), ok = G2.some(function (g) { return g[1].some(function (c) { return c[0] === TF.cat; }); }); if (TF.cat && !ok) TF.cat = null;
+  var k = TF.cat || "now", info = tfInfo(k), par = isParent(), ids = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); });
+  var open = (p.tasks || []).filter(function (t) { return !t.done; }).length, cnt = { tasks: open };
+  var w = document.createElement("div"); w.className = "tf" + (TF.cat ? "" : " tfidx");
+  w.innerHTML = '<header class="tfhd" data-private="1"><button type="button" class="tfbk" data-tfback="1">' + (par ? "הילדים שלי" : "כל התלמידים") + '</button><div class="tfwho"><span class="cdav" aria-hidden="true">' + esc(String(p.name || "?").charAt(0)) + '</span><div><h1>' + esc(p.name) + '</h1><p>' + esc(secLabel(p)) + ' · דרגה ' + p.level + (p.cls ? ' · כיתה ' + esc(p.cls) : '') + (SHARED[curId] ? ' · משותף איתך על ידי ' + esc(SHARED[curId].by || "מורה אחר") : '') + '</p></div></div><div class="tfact">' +
+    (ids.length > 1 ? '<label class="tfsw"><span class="vh">מעבר לתלמיד אחר</span><select id="tfsw">' + ids.map(function (id) { return '<option value="' + esc(id) + '"' + (id === curId ? " selected" : "") + '>' + esc(P[id].name) + '</option>'; }).join("") + '</select></label>' : '') + '<button type="button" class="btn primary" data-tfscr="1">פתיחת המסך שלו</button></div></header>' +
+    '<div class="tfg"><nav class="tfn" aria-label="התיק של ' + esc(p.name) + '">' + G2.map(function (g) { return '<div class="tfgr"><h2>' + g[0] + '</h2>' + g[1].map(function (c) { return '<button type="button" data-tfgo="' + c[0] + '"' + (c[0] === k ? ' aria-current="true"' : '') + '>' + tfIco(TFI[c[0]]) + '<span><b>' + c[1] + (cnt[c[0]] ? ' <i class="tfnn">' + cnt[c[0]] + '</i>' : '') + '</b><small>' + c[2] + '</small></span></button>'; }).join("") + '</div>'; }).join("") + '</nav>' +
+    '<div class="tfc"><div class="tft"><button type="button" class="tfall" data-tfgo="">כל התיק</button><h2 id="tfh2" tabindex="-1">' + info[1] + '</h2><p>' + info[2] + '</p></div><div id="tfb"></div></div></div>';
+  m.insertBefore(w, m.firstChild); var b = $("tfb"), x = document.createElement("div"); x.setAttribute("data-tfx", "1"); x.className = "tfx"; x.innerHTML = tfExtra(k, p);
+  kids.forEach(function (e) { if (e.classList.contains("adm-head") || e.classList.contains("crumb")) e.setAttribute("data-tfh", ""); b.appendChild(e); }); b.insertBefore(x, k === "prog" || k === "log" ? null : b.querySelector(".adm-banner") ? b.querySelector(".adm-banner").nextSibling : b.firstChild);
+  if (k === "rep") { var d = $("xcert"); d = d && d.closest("section"); if (d) { d.classList.add("tfcert"); d.querySelector("h2").textContent = "תעודות"; } }
+  if (k === "tasks") { Array.prototype.some.call(b.children, function (e) { if (e.tagName === "SECTION" && /משימות לבית/.test((e.querySelector("h2") || {}).textContent || "")) { b.insertBefore(e, x.nextSibling); return true; } return false; }); var nw = $("xnoweek"), wc = b.querySelector(".weekcard"); if (nw && wc) wc.appendChild(nw.closest("label")); }
+  tfTag(); b.insertAdjacentHTML("beforeend", '<p class="eztog"><button type="button" class="linkbtn small" data-ezfull="1">להציג את כל התיק בדף אחד</button></p>');
+  if (TF.obs) TF.obs.disconnect(); if (window.MutationObserver) { TF.obs = new MutationObserver(tfTag); TF.obs.observe(b, { childList: true }); }
+  if (k === "now") ezNowBind(p); if (k === "team" && $("cdteam")) tMats(); if (k === "det") { TD.edit = curId; TF.ed = 1; pcBind(); orgBind(); }
+  if ($("tfsw")) $("tfsw").addEventListener("change", function () { var id = this.value; if (!P[id]) return; curId = id; TF.id = id; TF.del = 0; SEC = secOf(P[id]); applySettings(); renderHeader(); renderPlan(); window.scrollTo(0, 0); });
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-tfgo],[data-tfck],[data-tfrep],[data-tfst],[data-tfas],[data-tfdel],[data-tfback],[data-tfscr],[data-tdgo],[data-tfopen],[data-tfhome]"); if (!b || ROLE !== "teacher") return;
+  var g = function (a) { return b.getAttribute(a); }, h = function (a) { return b.hasAttribute(a); };
+  if (h("data-tfopen")) { tfOpen(g("data-tfopen"), g("data-tfcat")); return; }
+  if (h("data-tdgo")) { tdTab(g("data-tdgo")); return; }
+  if (h("data-tfback")) { curId = null; SEC = null; TD.tab = "stu"; TF.h = []; NAVH = []; go("tdash"); NAVH = []; window.scrollTo(0, 0); return; }
+  if (!cur()) return;
+  if (h("data-tfhome")) { tfHome(); return; }
+  if (h("data-tfgo")) { snd("tick"); tfGo(g("data-tfgo") || null); return; }
+  if (h("data-tfck")) { var x = document.querySelector("#main " + g("data-tfck")); if (x) x.click(); return; }
+  if (h("data-tfrep")) { CD.rep = g("data-tfrep"); go("cardrep"); window.scrollTo(0, 0); return; }
+  if (h("data-tfst")) { SEC = g("data-tfst"); go(SEC === "write" ? "wstats" : "stats"); window.scrollTo(0, 0); return; }
+  if (h("data-tfscr")) { stuScreen(curId); return; }
+  if (h("data-tfas")) { var a = g("data-tfas").split(":"), y = (ASM.list || []).filter(function (z) { return z.id === a[1]; })[0]; if (a[0] !== "new" && !y) return;
+    if (a[0] === "new") asmNew(null, curId); else { ASM.cur = JSON.parse(JSON.stringify(y)); ASM.page = 0; ASM.mode = a[0]; } curId = null; SEC = null; TD.tab = "asm"; go("tdash"); window.scrollTo(0, 0); return; }
+  if (h("data-tfdel")) { var d = g("data-tfdel"); if (d !== "yes") { TF.del = d === "ask" ? 1 : 0; renderPlan(); return; } var id = curId; TF.del = 0; curId = null; SEC = null; TD.tab = "stu"; TD.edit = null; removeProfile(id); TD.msg = "התלמיד נמחק."; NAVH = []; go("tdash"); }
+});
+/* pages that open from the file (reports, recordings, sheets…): the path back instead of a different back button on each */
+var TFS = { stats: ["rep", "כל הנתונים בקריאה"], wstats: ["rep", "כל הנתונים בכתיבה"], cardrep: ["rep", "דוח"], rpt: ["rep", "דוח התקדמות להורים"], recs: ["read", "הקלטות"], lform: ["write", "עיצוב אותיות"], wsfolder: ["sheets", "דפים שמילא"], wsprint: ["sheets", "דפים להדפסה"], lmap: ["map", "כל הנושאים"], rprobe: ["tests", "מבדק קצב קריאה"], wprobe: ["tests", "מבדק כתיבה"] };
+function tfHome() { while (NAVH.length && NAVH.pop().v !== "plan"); if (typeof prbStop === "function") prbStop(); SEC = secOf(cur()); var s = TFS[V.view]; if (s && !TF.cat) TF.cat = s[0]; V.view = "plan"; render(); window.scrollTo(0, 0); }
+function tfPath() {
+  var m = $("main"), s = TFS[V.view], p = cur(); if (!m || !s || !p || !tfMode() || isParent() && V.view === "wsprint" || m.querySelector(".tfpath")) return;
+  var c = tfInfo(TF.id === curId && TF.cat || s[0]) || tfInfo(s[0]), n = document.createElement("nav"); n.className = "tfpath noprint"; n.setAttribute("aria-label", "איפה אני");
+  n.innerHTML = '<button type="button" data-tfback="1">' + (isParent() ? "הילדים שלי" : "כל התלמידים") + '</button><button type="button" data-tfhome="1" data-private="1">' + esc(p.name) + ": " + c[1] + '</button><span aria-current="page">' + s[1] + '</span>';
+  m.insertBefore(n, m.firstChild);
+}
+(function () {
+  function on() { var m = document.getElementById("main"); if (m && window.MutationObserver) new MutationObserver(function () { try { tfPath(); } catch (e) {} }).observe(m, { childList: true }); else if (!m) setTimeout(on, 200); }
+  on();
+  var oP = renderPlan; renderPlan = function () { var r = oP.apply(this, arguments); if (tfOn()) try { tfBuild(); } catch (e) { console.warn("tfile", e); } return r; };
+  var oG = planGo; planGo = function (id) { if (tfMode()) tfOpen(id); else oG(id); };
+  var oC = cdOpen; cdOpen = function (id) { CD.tab = "sum"; if (tfMode()) tfOpen(id); else oC(id); };
+  /* the old card leads into the file */
+  var oR = renderCard; renderCard = function () {
+    if (!tfMode() || !cur()) return oR.apply(this, arguments);
+    var c = { read: "read", write: "write", goals: "goals", hist: "prog", team: "team" }[CD.tab]; if (TF.id !== curId) { TF.id = curId; TF.cat = null; TF.h = []; } if (c) TF.cat = c; CD.tab = "sum"; V.view = "plan"; renderPlan();
+  };
+  var oB = goBack; goBack = function () { if (tfOn() && TF.h.length) { tfGo(TF.h.pop(), 1); return; } if (TFS[V.view] && tfMode() && cur()) { tfHome(); return; } if (tfOn()) { curId = null; SEC = null; TD.tab = "stu"; NAVH = []; V.view = "tdash"; render(); window.scrollTo(0, 0); return; } oB.apply(this, arguments); };
+  /* the learner's own screen, opened from the file, leads back to the file */
+  var oN = stuScreen; stuScreen = function (id) { var f = tfMode() && curId === id && (tfOn() || TFS[V.view]) ? { id: id, cat: TF.cat } : null; oN.apply(this, arguments); if (STUPV) STUPV.file = f; };
+  var oE = stuScreenEnd; stuScreenEnd = function () { var f = STUPV && STUPV.file; oE.apply(this, arguments); if (f && P[f.id]) { tfOpen(f.id, f.cat); NAVH = []; } };
+  var oH = renderHeader; renderHeader = function () { document.documentElement.toggleAttribute("data-file", tfMode() && !!cur() && (V.view === "plan" || V.view === "card" || !!TFS[V.view])); return oH.apply(this, arguments); };
+})();
+
+/* ---------- the dashboard: tabs whose names say what is inside ---------- */
+function tdNew() { return tfMode() && !isParent(); }
+function tdTab(id) { if (V.view !== "tdash") { curId = null; SEC = null; TD.tab = id; go("tdash"); window.scrollTo(0, 0); return; } if (TD.tab !== id) TDH.push(TD.tab); TD.tab = id; TD.confirm = null; TD.msg = ""; renderTDash(); window.scrollTo(0, 0); }
+var TDN = { inst: ["המוסד שלי"], stu: ["התלמידים שלי", "כל תלמיד בשורה אחת. הכפתור פותח את כל מה ששייך אליו."], att: ["נוכחות ושעות", "מי נכנס, מי נעדר, ומערכת השעות עם התזכורות."], grp: ["שיעור קבוצתי"], asm: ["מבדקים", "מבדקים והערכות למילוי: מה אפשר לשלוח, מה עוד לא נעשה ומה כבר מולא."], mat: ["משימות ודפים", "שליחה לכמה תלמידים יחד, ודפים להדפסה."], cls: ["נתוני הכיתה", "איך הכיתה מתקדמת, ומי צריך חיזוק."], msg: ["הודעות"] };
+window.TDX = window.TDX || [];
+TDX.push({ id: "mat", n: "משימות ודפים", at: 90, show: function () { return tdNew(); }, fn: function () { tStu(); } });
+TDX.push({ id: "cls", n: "נתוני הכיתה", at: 91, show: function () { return tdNew(); }, fn: function () { tStu(); } });
+function tdTabs() {
+  var bar = document.querySelector("#main > .adm-tabs"); if (!bar || !tfMode()) return;
+  if (isParent()) { each('#main > .adm-tabs [data-tdt="lmt"], #main > .adm-tabs [data-tdt="code"]', function (b) { b.remove(); }); bar.hidden = bar.children.length < 2; bar.toggleAttribute("data-tfh", bar.hidden); return; }
+  Object.keys(TDN).forEach(function (k) { var b = bar.querySelector('[data-tdt="' + k + '"]'); if (!b) return; if (k !== "inst" && k !== "msg") b.textContent = TDN[k][0]; bar.appendChild(b); });
+  each('#main > .adm-tabs [data-tdt="lmt"], #main > .adm-tabs [data-tdt="code"], #main > .adm-tabs [data-tdt="acc"]', function (b) { b.remove(); });
+  if (TD.tab === "lmt" || TD.tab === "code") { var up = TD.tab === "lmt" ? "mat" : "stu", u = bar.querySelector('[data-tdt="' + up + '"]'); if (u) u.setAttribute("aria-selected", "true"); if (!document.querySelector("#main .tdup")) bar.insertAdjacentHTML("afterend", '<p class="tdup"><button type="button" class="linkbtn" data-tdgo="' + up + '">חזרה ל' + TDN[up][0] + '</button></p>'); }
+  bar.classList.add("tdtabs"); var head = document.querySelector("#main > .adm-head"), d = TDN[TD.tab] && TDN[TD.tab][1]; if (head) head.classList.toggle("tdhid", TD.tab !== "stu");
+  if (d && TD.tab !== "stu" && !document.querySelector("#main > .tdsub")) bar.insertAdjacentHTML("afterend", '<p class="tdsub">' + d + '</p>');
+}
+/* "my learners": one row and one button for each, the three most urgent things, adding, and the entrance codes */
+function tdStu() {
+  var host = $("admbody"); if (!host || !tfMode()) return;
+  each("#admbody .orgtable .adacts", function (td) {
+    var c = td.querySelector("[data-tdcard]"); if (!c) return; var id = c.getAttribute("data-tdcard"), tr = td.closest("tr"), n = tr.querySelector("[data-tded]");
+    td.innerHTML = '<button type="button" class="btn primary" data-tfopen="' + esc(id) + '" aria-label="פתיחת התיק של ' + esc(P[id].name) + '">לתיק</button>';
+    if (n) { var o = document.createElement("button"); o.type = "button"; o.className = "linkbtn tdnm"; o.setAttribute("data-tfopen", id); o.textContent = P[id].name; n.replaceWith(o); }
+  });
+  var par = !tdNew(), list = host.querySelector(".orgtable"), sec = list && list.closest("section"), h = sec && sec.querySelector("h2"), nn = Object.keys(P).filter(function (id) { return !FOREIGN[id]; }).length; if (h) h.textContent = (par ? "הילדים שלי (" : "התלמידים שלי (") + nn + ")";
+  if (!par) each("#admbody .ezws, #ezmore, #admbody > .jbox:not(.matin):not(:has([data-job]))", function (e) { e.remove(); });
+  if (nn) { var c = ezBox("ezcode", "קודי כניסה", false, par ? "איך הילדים נכנסים, והדפסת כרטיסים" : "איך התלמידים נכנסים, והדפסת כרטיסים"); c.insertAdjacentHTML("beforeend", tCodeHTML()); var t = host.querySelector(".eztog"); host.insertBefore(c, t); pcBind(); }
+}
+/* the two tabs made of the tools that used to stand under the list */
+function tdPart(k) {
+  var host = $("admbody"), rows = [], pick = function (s) { var e = host.querySelector(s); return e; }, form = $("jbf"), role = form && form.closest("section"), noj = pick("[data-job]"), keep = [];
+  if (noj) keep.push(noj.closest("section"));
+  if (k === "mat") {
+    var ws = $("wspgo2"), mt = $("mtgo"), hid = document.createElement("div"); hid.hidden = true; [ws, mt].forEach(function (b) { if (b) hid.appendChild(b); });
+    if (role) { role.querySelector("h2").textContent = "משימה לכמה תלמידים"; each("#jchg, #jplace, #jbulk, #jrep", function (b) { b.remove(); }); Array.prototype.slice.call(role.children).forEach(function (e) { if (e.tagName === "P" && e.id !== "jmsg" || e.classList.contains("nav-row") && !e.children.length) e.remove(); }); keep.push(role); }
+    if (ws) rows.push(tfRow("דפי עבודה להדפסה", "לכל נושא ורמה, עם דף תשובות.", "לבחירת דף", 'data-tdck="wspgo2"'));
+    rows.push(tfRow("שליחת נושא שלם", "בוחרים נושא לימוד ותלמידים, וכל החומר שלו נכנס למשימות.", "לבחירת נושא", 'data-tdgo="lmt"'));
+    if (mt) rows.push(tfRow("מעלות התורה", (MT.cfg.on ? "פתוח לתלמידים." : "סגור לתלמידים."), "פתיחה", 'data-tdck="mtgo"'));
+    Array.prototype.slice.call(host.children).forEach(function (e) { if (keep.indexOf(e) < 0) e.remove(); });
+    host.insertAdjacentHTML("beforeend", tfList("חומרים", rows)); host.appendChild(hid);
+  } else {
+    var jr = $("jrep"); each("#admbody > *", function (e) { if (e.id === "ibcard" || e.querySelector("#tdadd, .orgtable, #jchg") && !e.classList.contains("rwcard") || e.classList.contains("matin")) { if (jr && e.contains(jr)) { jr.remove(); } e.remove(); } });
+    host.insertAdjacentHTML("beforeend", tfList("דוח כללי", [jr && tfRow("המטרות של כל הכיתה", "קובץ לאקסל: כל תלמיד, המטרות שלו והמצב שלהן.", "הורדה", 'data-tdck="jrep"')])); if (jr) { var hj = document.createElement("div"); hj.hidden = true; hj.appendChild(jr); host.appendChild(hj); }
+    if (!Object.keys(P).length) host.innerHTML = '<section class="card"><p>הנתונים יופיעו כאן אחרי שמוסיפים תלמידים.</p></section>';
+  }
+}
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-tdck]"), x = b && $(b.getAttribute("data-tdck")); if (x) x.click(); });
+/* "tests": what can be sent or filled in, what waits, and what was filled in. Nothing here belongs to one learner in advance */
+var TST = { k: "", msg: "", sel: {} };
+var TSTK = [["place", "מבדק מיפוי", "קובע דרגה בכל נושא. התלמיד עושה אותו לבד, בערך 20 דקות, ואפשר להפסיק באמצע.", "שליחה לתלמידים"], ["read", "מבדק קצב קריאה", "התלמיד קורא בקול שתי דקות, והמורה מסמן טעויות.", "בחירת תלמיד"], ["write", "מבדק כתיבה", "הכתבה קצרה על דף, ואז מצלמים את הדף.", "בחירת תלמיד"], ["asm", "טופס הערכת קריאה וכתיבה", "הערכה מפורטת, עם המלצות ותוכנית בשלבים. אפשר למלא גם בלי לבחור תלמיד.", "מילוי הטופס"]];
+function tstPlaced(p) { return !!p.place || dHas(p); }
+function tstWait() {
+  var out = []; orgIds().forEach(function (id) { var p = P[id]; (p.tasks || []).forEach(function (t) { if (t.k === "place" && !t.done) out.push({ id: id, k: "place", n: "מבדק מיפוי", d: "נשלח ב־" + fmtD(t.t) + (t.due ? " · עד " + fmtD(t.due) : "") }); }); ibDue(p).forEach(function (x) { out.push({ id: id, k: "read", n: x.k === "anchor" ? "מבדק קצב קריאה" : "מדידה קצרה בקריאה", d: x.t + (x.until ? " · עד " + fmtD(x.until) : "") }); }); }); return out;
+}
+function tstHTML() {
+  var ids = orgIds().sort(function (a, b) { return P[a].name.localeCompare(P[b].name, "he"); }), W2 = tstWait(), k = TST.k, N = anchNext();
+  var pick = !k ? "" : !ids.length ? '<p class="small">קודם מוסיפים תלמידים.</p>' : k === "place" ? '<form id="tstf"><p class="small">מסומנים תלמידים שעוד לא עשו מיפוי.</p><div class="jrow" role="group" aria-label="למי לשלוח">' + ids.map(function (id) { var p = P[id], w = (p.tasks || []).some(function (t) { return t.k === "place" && !t.done; }); return '<label class="jlr"><input type="checkbox" data-tsts="' + esc(id) + '"' + (w ? " disabled" : tstPlaced(p) ? "" : " checked") + '> ' + esc(p.name) + (w ? ' <span class="small">כבר נשלח</span>' : tstPlaced(p) ? ' <span class="small">כבר עשה</span>' : '') + '</label>'; }).join("") + '</div><div class="nav-row"><button class="btn primary" type="submit">שליחה</button><button type="button" class="btn quiet" data-tst="">ביטול</button></div></form>' :
+    '<div class="stugrid">' + ids.filter(function (id) { return secHas(P[id], k); }).map(function (id) { return '<button type="button" class="stucard" data-tstgo="' + k + ":" + esc(id) + '"><span class="avatar" aria-hidden="true">' + esc(P[id].name.trim().charAt(0)) + '</span><b>' + esc(P[id].name) + '</b></button>'; }).join("") + '</div><div class="nav-row"><button type="button" class="btn quiet" data-tst="">ביטול</button></div>';
+  return '<section class="card tst"><h2>מבדקים והערכות למילוי</h2><p class="small" id="tstm" role="status">' + esc(TST.msg) + '</p><ul class="tfrows">' + TSTK.map(function (x) { return tfRow(x[1], x[2], x[3], 'data-tst="' + x[0] + '" aria-expanded="' + (k === x[0]) + '"') + (k === x[0] ? '<li class="tstp" data-private="1">' + pick + '</li>' : ''); }).join("") + '</ul></section>' +
+    '<section class="card" data-private="1"><h2>עוד לא נעשו (' + W2.length + ')</h2>' + (W2.length ? '<ul class="tfrows">' + W2.slice(0, TST.all ? 200 : 6).map(function (x) { return '<li><div><b>' + esc(P[x.id].name) + ': ' + x.n + '</b><span class="small">' + esc(x.d) + '</span></div><button type="button" class="btn" data-tstgo="' + x.k + ":" + esc(x.id) + '">' + (x.k === "place" ? "פתיחת המסך שלו" : "לעשות עכשיו") + '</button></li>'; }).join("") + '</ul>' + (W2.length > 6 && !TST.all ? '<div class="nav-row"><button type="button" class="btn quiet" data-tstall="1">להציג את כל ה־' + W2.length + '</button></div>' : '') : '<p>אין מבדקים שמחכים.' + (N ? ' מבדק הקריאה הכללי הבא: ' + N.n + ', מ־' + fmtD(N.s) + '.' : '') + '</p>') + '</section>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-tst],[data-tstgo],[data-tstall]"); if (!b || ROLE !== "teacher") return;
+  if (b.hasAttribute("data-tstall")) { TST.all = 1; admAsm(); return; }
+  if (b.hasAttribute("data-tst")) { var k = b.getAttribute("data-tst"); if (k === "asm") { TST.k = ""; asmNew(); admAsm(); window.scrollTo(0, 0); return; } TST.k = TST.k === k ? "" : k; TST.msg = ""; admAsm(); return; }
+  var a = b.getAttribute("data-tstgo").split(":"), id = a[1], p = P[id]; if (!p) return; TST.k = ""; if (a[0] === "place") { stuScreen(id); return; }
+  TF.id = id; TF.cat = "tests"; TF.h = []; curId = id; SEC = secOf(p); applySettings(); PRB = prbBlank(a[0]); go(a[0] === "read" ? "rprobe" : "wprobe"); window.scrollTo(0, 0);
+});
+document.addEventListener("submit", function (e) {
+  if (!e.target || e.target.id !== "tstf") return; e.preventDefault(); var n = 0, now = Date.now(); each("[data-tsts]", function (c) { if (!c.checked || c.disabled) return; var id = c.getAttribute("data-tsts"), p = P[id]; if (!p) return; planNorm(p); p.tasks.push({ id: uid(), k: "place", t: now, due: now + 7 * PD }); persist(id); n++; });
+  TST.k = n ? "" : "place"; TST.msg = n ? "המבדק נשלח ל" + (n === 1 ? "תלמיד אחד" : "־" + n + " תלמידים") + "." : "לא נבחרו תלמידים."; admAsm(); if (n) snd("good");
+});
+(function () {
+  var oS = tStu; tStu = function () {
+    if (tfOn()) { if (TD.msg) { PL.msg = TD.msg; TD.msg = ""; } renderHeader(); renderPlan(); return; }
+    if ((TD.tab === "mat" || TD.tab === "cls") && tdNew()) { var b0 = RL.bulk; RL.bulk = TD.tab === "mat"; try { oS.apply(this, arguments); } finally { RL.bulk = b0; } try { tdPart(TD.tab); } catch (e) { console.warn("tfile", e); } return; }
+    var r = oS.apply(this, arguments); if (TD.tab === "stu") try { tdStu(); } catch (e) { console.warn("tfile", e); } return r;
+  };
+  var oC = tCodeTab; tCodeTab = function () { if (tfOn()) { renderPlan(); return; } if (TD.tab === "stu" && $("ezcode")) { var o = $("ezcode").open; tStu(); if ($("ezcode")) $("ezcode").open = o; return; } return oC.apply(this, arguments); };
+  var oD = renderTDash; renderTDash = function () { if (TF.ed) { TF.ed = 0; TD.edit = null; } var r = oD.apply(this, arguments); try { tdTabs(); } catch (e) { console.warn("tfile", e); } return r; };
+  var oA = admAsm; admAsm = function () {
+    var r = oA.apply(this, arguments), h = $("admbody"); if (V.view !== "tdash" || ASM.mode === "form" || ASM.mode === "report" || !tdNew() || !h || h.querySelector(".tst")) return r;
+    var f = h.firstElementChild; if (f && f.querySelector("#asnew")) { var w = f.querySelector(".asm-warn"), m = f.querySelector('[role="status"]'); if (m && m.textContent) TST.msg = m.textContent; f.remove(); h.insertAdjacentHTML("afterbegin", tstHTML()); TST.msg = ""; var t = h.querySelector(".rgtable"), s = t ? t.closest("section") : null; if (s) { s.setAttribute("data-private", "1"); s.insertAdjacentHTML("afterbegin", "<h2>הערכות שמולאו</h2>"); if (w) s.appendChild(w); } else if (ASM.list && !ASM.list.length) { var c = h.querySelector(".tst"); c = c && c.nextElementSibling && c.nextElementSibling.nextElementSibling; if (c && c.tagName === "SECTION") c.remove(); } }
+    return r;
+  };
+})();
+/* ===== TFILE-END ===== */
+/* ===== SNAV-BEGIN: the learner's menu, "my area" and the writing library, few things at a time (owner's decision).
+   The menu has five places and "עוד"; on a phone it is a bar at the bottom. No tool was removed. ===== */
+var SNV = { hide: { gplay: 1, read: 1, ask: 1, sum: 1, cm: 1, add: 1, wdo: 1, wsum: 1, wsdo: 1, wphoto: 1, wman: 1, wiz: 1 } };
+function snavBuild() {
+  var hd = $("hdr"), nav = hd && hd.querySelector(".nav"), p = cur(); if (!nav || nav.classList.contains("snav") || !p) return;
+  var q = function (s) { return nav.querySelector(s); }, v = V.view, inG = q('[data-a="games"]'), mk = function (t, on, f) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; if (on) b.setAttribute("aria-current", "page"); b.addEventListener("click", f); return b; };
+  var w = SEC === "write", lib = q('[data-a="lib"], [data-a="wlib"]'), bk = q('[data-a="back"]'), L = [q('[data-a="shome"]')];
+  var place = function (s) { if (s === SEC && lib) { lib.textContent = s === "write" ? "✍️ כתיבה" : "📚 קריאה"; return lib; } var b = mk(s === "write" ? "✍️ כתיבה" : "📚 קריאה", false, function () { snd("tick"); secSwitch(s); go(s === "write" ? "wpick" : "library"); }); b.setAttribute("data-nv", s); return b; };
+  if (secHas(p, "read")) L.push(place("read")); if (secHas(p, "write")) L.push(place("write"));
+  if (inG) { inG.textContent = "🎮 משחקים"; L.push(inG); } if (p.sec !== "both") L.push(q('[data-a="ws"]')); L.push(q('[data-a="sarea"]'));
+  var rest = Array.prototype.slice.call(nav.children).filter(function (b) { return L.indexOf(b) < 0 && b !== bk; }), d = document.createElement("details"), sw = q('[data-a="swsec"]'); d.className = "navmore"; if (sw && sw.parentNode) { sw.remove(); rest = rest.filter(function (b) { return b !== sw; }); }
+  rest.sort(function (a, b) { var o = function (x) { return x.getAttribute("data-a") === "switch" ? 9 : x.id === "hsrch" ? 8 : 1; }; return o(a) - o(b); });
+  d.innerHTML = '<summary><svg class="lxi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>עוד</summary><div class="navpop"></div>'; var pop = d.lastChild;
+  if (rest.some(function (b) { return b.getAttribute("aria-current"); })) d.classList.add("on");
+  nav.classList.add("snav"); L.filter(Boolean).forEach(function (b) { nav.appendChild(b); }); rest.forEach(function (b) { pop.appendChild(b); }); nav.appendChild(d);
+  if (bk) { bk.classList.add("hdbk"); hd.insertBefore(bk, hd.firstChild); bk.hidden = v === "shome"; }
+}
+document.addEventListener("click", function (e) { each(".navmore[open]", function (d) { if (!d.contains(e.target) || e.target.closest && e.target.closest(".navpop button")) d.open = false; }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") each(".navmore[open]", function (d) { d.open = false; d.querySelector("summary").focus(); }); });
+/* "my area": tasks, progress, adaptations */
+var SAT = { t: "task" }, SATN = [["task", "המשימות שלי"], ["ach", "ההתקדמות שלי"], ["set", "התאמות ופרטים"]];
+function satBuild() {
+  var m = $("main"), hero = m.querySelector(".shhero"); if (!hero || m.querySelector(".satabs")) return;
+  var n = stuFresh(cur()).length;
+  Array.prototype.forEach.call(m.children, function (e) { if (e === hero) return; var t = ((e.querySelector("h2") || {}).textContent || "").trim(), k = e.classList.contains("saach") || t === "המסלול שלי" ? "ach" : e.classList.contains("saset") || e.classList.contains("sadet") ? "set" : "task"; e.setAttribute("data-sat", k); });
+  var d = m.querySelector(".sadet"), s = m.querySelector(".saset"); if (d && s) s.parentNode.insertBefore(d, s.nextSibling);
+  hero.insertAdjacentHTML("afterend", '<div class="cdtabs satabs" role="tablist">' + SATN.map(function (x) { return '<button type="button" role="tab" class="chip" data-satt="' + x[0] + '">' + x[1] + (x[0] === "task" && n ? ' <span class="mbadge">' + n + '</span>' : '') + '</button>'; }).join("") + '</div>'); satShow();
+}
+function satShow() { each("#main [data-sat]", function (e) { e.toggleAttribute("data-tfh", e.getAttribute("data-sat") !== SAT.t); }); each("[data-satt]", function (b) { var on = b.getAttribute("data-satt") === SAT.t; b.setAttribute("aria-selected", String(on)); b.setAttribute("aria-pressed", String(on)); }); }
+document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-satt]"); if (!b) return; SAT.t = b.getAttribute("data-satt"); snd("tick"); satShow(); });
+/* the writing library: first what to do, then one step at a time */
+var WPX = { m: "", nx: "" };
+function wpxBuild() {
+  var m = $("main"); if (!m || m.querySelector(".wpx") || !$("wgo")) return;
+  var tag = function (e, k) { if (e) e.setAttribute("data-wpx", k); }, secs = Array.prototype.slice.call(m.children), seen = 0;
+  secs.forEach(function (e) { var t = ((e.querySelector && e.querySelector("h2") || {}).textContent || "").trim(), c = e.classList; if (c.contains("simlink")) tag(e, "x"); else if (c.contains("wmanlink")) tag(e, "page"); else if (/^1\./.test(t)) { tag(e, "pick"); seen = 1; } else if (seen) tag(e, "how"); });
+  var x = document.createElement("div"), wz = m.querySelector("[data-wizgo]"), k = WPX.m, st = STORY[W.sid]; x.className = "wpx";
+  var card = function (g, t, d, at) { return '<button type="button" class="wpxc" ' + at + '><span class="wpxi" aria-hidden="true"><img src="art/c_' + g + '.webp" alt="" width="640" height="300" loading="lazy"></span><b>' + t + '</b><span>' + d + '</span></button>'; };
+  if (!k) x.innerHTML = '<h1>מה כותבים היום?</h1><div class="wpxg">' + card("edn", "סיפור משלי", wz && /להמשיך/.test(wz.textContent) ? "ממשיכים מהמקום שעצרנו." : "מתכננים, כותבים ובודקים, שלב אחר שלב.", 'data-wpxck="[data-wizgo]"') + card("trace", "העתקה או הכתבה", "בוחרים קטע, ואז איך כותבים אותו.", 'data-wpxm="pick"') + card("sim", "סימנים לכתיב", "סימנים שעוזרים לבחור את האות הנכונה.", 'data-wpxck="[data-simgo]"') + card("errs", "דף מהמחברת", "מצלמים דף שכבר נכתב ובודקים אותו.", 'data-wpxm="page"') + '</div>';
+  else x.innerHTML = '<div class="wpxh"><button type="button" class="tfall wpxb" data-wpxm="' + (k === "how" ? "pick" : "") + '">' + (k === "how" ? "לבחור קטע אחר" : "חזרה") + '</button><h1>' + (k === "page" ? "דף מהמחברת" : k === "how" ? "איך כותבים את הקטע?" : "איזה קטע כותבים?") + '</h1>' + (k === "page" ? '' : '<p class="small">שלב ' + (k === "how" ? 2 : 1) + ' מתוך 2' + (k === "how" ? " · הקטע: " + esc(st ? st.title : "") : "") + '</p>') + '</div>';
+  each('#main > [data-wpx="pick"] h2, #main > [data-wpx="how"] h2', function (h2) { if (/^\d\. /.test(h2.textContent)) h2.textContent = h2.textContent.slice(3); }); if (k === "how") { var sp = m.querySelector('[data-wpx="how"] > p.small'); if (sp) sp.remove(); }
+  m.insertBefore(x, m.firstChild); each("#main > [data-wpx]", function (e) { e.toggleAttribute("data-tfh", e.getAttribute("data-wpx") !== k); });
+}
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest && e.target.closest("[data-wpxm],[data-wpxck]"); if (!b) return; snd("tick");
+  if (b.hasAttribute("data-wpxck")) { var x = document.querySelector("#main " + b.getAttribute("data-wpxck")); if (x) x.click(); return; }
+  WPX.m = b.getAttribute("data-wpxm"); renderWPick(); window.scrollTo(0, 0);
+});
+/* choosing a passage leads to the next step; a task of writing opens at the first step */
+document.addEventListener("click", function (e) { if (!e.target || !e.target.closest) return; if (V.view === "wpick" && ROLE === "student" && e.target.closest("[data-ws]")) { WPX.m = "how"; setTimeout(function () { window.scrollTo(0, 0); }, 0); } if (e.target.closest('[data-h2t="wpick"]')) WPX.nx = "pick"; }, true);
+(function () {
+  var oH = renderHeader; renderHeader = function () { var r = oH.apply(this, arguments), l = stuLean(), h = document.documentElement; h.toggleAttribute("data-lean", l); h.toggleAttribute("data-nobar", l && !!SNV.hide[V.view]); if (l) try { snavBuild(); } catch (e) { console.warn("tfile nav", e); } return r; };
+  var oA = renderSArea; renderSArea = function () { var r = oA.apply(this, arguments); try { satBuild(); } catch (e) { console.warn("tfile sat", e); } return r; };
+  var oW = renderWPick; renderWPick = function () { var r = oW.apply(this, arguments); if (ROLE === "student") try { wpxBuild(); } catch (e) { console.warn("tfile wpx", e); } return r; };
+  var oG = go; go = function (v) { if (v === "wpick" && V.view !== "wpick") { WPX.m = WPX.nx || ({ wdo: "pick", wsum: "pick" })[V.view] || ""; WPX.nx = ""; } if (v === "sarea" && V.view !== "sarea" && cur() && stuLean() && stuFresh(cur()).length) SAT.t = "task"; return oG.apply(this, arguments); };
+  var oB = goBack; goBack = function () { if (V.view === "wpick" && ROLE === "student" && WPX.m) { WPX.m = WPX.m === "how" ? "pick" : ""; renderWPick(); window.scrollTo(0, 0); return; } return oB.apply(this, arguments); };
+})();
+/* line icons instead of emoji, and the explanation of the percentages behind one small line */
+var LXE = { "🎙️": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/>', "📷": '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.500" r="3.500"/><path d="M8.500 7l1.500-2.500h4L15.500 7"/>', "📁": '<path d="M3 7a2 2 0 012-2h4l2 2.500h8a2 2 0 012 2V17a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>', "🏫": '<path d="M4 20V10l8-5 8 5v10z"/><path d="M10 20v-5h4v5M8 12h1M15 12h1"/>', "📖": LXI["📚"], "🎵": '<circle cx="7.500" cy="17.500" r="2.500"/><circle cx="17.500" cy="15.500" r="2.500"/><path d="M10 17.500V6l10-2v11.500"/>', "📚": LXI["📚"], "✍️": LXI["✍️"], "📜": LXI["📜"] };
+function lxMain() {
+  if (V.view === "gplay" || V.view === "films") return;
+  each("#main :is(button, h1, h2, h3, label, .adm-tab), #main .shsec button", function (b) {
+    var n = b.firstChild; if (!n || n.nodeType !== 3 || b.closest(".gcard,.h2bi,.wsc,[contenteditable]")) return; var t = n.nodeValue.replace(/^\s+/, "");
+    for (var k in LXE) if (t.indexOf(k) === 0) { n.nodeValue = t.slice(k.length).replace(/^\s+/, ""); b.insertAdjacentHTML("afterbegin", tfIco(LXE[k])); b.classList.add("lxh"); return; }
+  });
+  each("#main p.small", function (p) {
+    if (p.innerHTML.indexOf(GSNOTE) < 0 || p.closest(".cdrep,.rptpv,.wsfpv")) return; var r = p.innerHTML.replace(GSNOTE, "").replace(/\s+/g, " ").trim(), d = document.createElement("details"); d.className = "gsq"; d.innerHTML = "<summary>איך מחושבים האחוזים?</summary><p>" + GSNOTE + "</p>";
+    p.parentNode.insertBefore(d, p.nextSibling); if (r) p.innerHTML = r; else p.remove();
+  });
+}
+(function () { var t = 0; function on() { var m = document.getElementById("main"); if (!m) { setTimeout(on, 200); return; } if (window.MutationObserver) new MutationObserver(function () { if (t) return; t = 1; Promise.resolve().then(function () { t = 0; try { lxMain(); } catch (e) {} }); }).observe(m, { childList: true, subtree: true }); } on(); })();
+/* ===== SNAV-END ===== */
 
 /* a toy picture on the card of every game */
 Object.keys(GAMES).forEach(function (k) { GART[k] = artImg("c_" + k); });
