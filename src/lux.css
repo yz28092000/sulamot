@@ -325,7 +325,7 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .ezbox > summary::-webkit-details-marker { display: none; } .ezbox > summary b { font-family: var(--font-head); font-weight: 500; font-size: 1.08rem; }
 .ezbox > summary::after { content: ""; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline-start: auto; transition: transform .15s; } .ezbox[open] > summary::after { transform: rotate(-135deg); }
 .ezbox > summary:focus-visible, .ezrow > summary:focus-visible, .ezbw:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
-.ezbox > :not(summary) { margin-inline: 18px; } .ezbox > :last-child { margin-bottom: 18px; } #ezadd > section.card { border: 0 !important; padding-top: 0; margin-block: 0; } #ezadd > section > h2, #ezadd > section > .cardtg { display: none; }
+.ezbox > :not(summary) { margin-inline: 18px; } .ezbox > :last-child { margin-bottom: 18px; } #ezadd > section.card { border: 0 !important; padding-top: 0; margin-block: 0; } #ezadd > section > h2 { display: none; }
 #ezplall > :not(summary) { margin-inline: 14px; } .ezopt { background: var(--lx); border: 0; margin: 4px 0 12px; } .ezopt > summary { padding: 12px 16px; }
 .ezws { display: flex !important; align-items: center; gap: 14px; flex-wrap: wrap; } .ezws > div { flex: 1 1 220px; display: grid; } .ezws b { font-family: var(--font-head); font-weight: 500; font-size: 1.12rem; }
 .eztog { text-align: center; margin: 4px 0 18px; } .eztog .linkbtn { min-height: 44px; }
@@ -353,7 +353,7 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .sbscr > div { --u: calc(100cqw / 900); position: relative; width: 100%; height: 100%; font-family: Assistant, Arial, sans-serif; line-height: 1; } .sbscr div > * { position: absolute; display: block; } .sbscr span { transform: translateY(-50%); white-space: nowrap; } .sbscr .mid { text-align: center; color: #16214F; } .sbscr .h { font-family: Fredoka, Assistant, Arial, sans-serif; font-weight: 600; } .sbscr .a { font-family: Arial, "Liberation Sans", sans-serif; } .sbscr div > svg { fill: none; stroke: #34406F; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .sbscr div > svg.fill { fill: #fff; stroke: none; } .sbscr .lg svg { display: block; width: 100%; height: auto; } .sbsh3 figcaption { margin-top: 10px; font-family: var(--font-head); font-weight: 500; }
 .sbend { justify-content: center; margin-top: 22px; }
 @media (max-width: 760px) { .sbfor3, .sbsh3 { grid-template-columns: 1fr; } }
-.ezwrap { display: grid; gap: 18px; margin-bottom: 18px; } .ezwrap > .card { margin: 0 !important; } #main:has(> .ezwrap) > #foldbar, #main:has(.eztop) > #foldbar { display: none; }
+.ezwrap { display: grid; gap: 18px; margin-bottom: 18px; } .ezwrap > .card { margin: 0 !important; }
 .ezrd #tstop:disabled, .ezrd .ttsbar .ts { display: none !important; }
 #demobar #demoup { background: var(--reward) !important; color: #16214F !important; border-color: transparent !important; }
 @media (max-width: 640px) { .orgtable.ezt th:nth-child(2), .orgtable.ezt th:nth-child(4), .orgtable.ezt th:nth-child(8), .orgtable.ezt td:nth-child(2), .orgtable.ezt td:nth-child(4), .orgtable.ezt td:nth-child(8) { display: none; } .orgtable.ezt { min-width: 0 !important; } .ezbox > summary { flex-wrap: nowrap; } .ezbox > summary .small { flex: 1; } }
@@ -410,3 +410,38 @@ body:has(.sbwel) { overflow-x: clip; }
 .sbviddlg { border: 0; border-radius: 28px; padding: 16px 20px 20px; width: min(1040px, calc(100vw - 24px), calc((100dvh - 110px) * 1.7778)); max-width: none; background: var(--surface); color: var(--ink); box-sizing: border-box; } .sbviddlg::backdrop { background: rgba(22, 34, 79, .6); } .sbvidtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .sbvidtop b { font-family: var(--font-head); font-weight: 500; font-size: 1.25rem; } .sbviddlg .sbvidbox { max-width: none; border-radius: 18px; box-shadow: none; }
 @media (max-width: 760px) { .sbviddlg { padding: 12px; border-radius: 20px; } .sbvidbox { border-radius: 20px; } .sbvidt { top: 13%; } .sbvidcov .dr-play { top: 63%; } }
 @media (min-width: 761px) and (max-width: 1180px) { .sbwel > .herosvg { inset-inline-end: 0; } .sbwel::before { inset-inline-end: 0; width: 46%; } }
+
+/* PANELS: one look for everything that opens and closes, and for the rows of tabs.
+   Big = a panel of the page (section.card with a title, .ezbox, details.card): white, a title row of 60px. Small = inside a panel: mist.
+   Both: the title at the start, a short note, the arrow at the end of the same row (down = closed, up = open); the whole row can be pressed. */
+#main { --pnx: 26px; }
+.card.cfable { position: relative; padding-inline: var(--pnx); } .card.cfable.cf-top { padding-top: 0; }
+.cfable .cardh, .ezbox > summary b, details.card > summary b { font: 500 1.3rem/32px var(--font-head); color: var(--ink); letter-spacing: normal; }
+.cfable .cardh { margin: 0; cursor: pointer; padding-inline-end: 0; } .cfable > .cf-keep { padding-inline-end: 44px; box-sizing: border-box; }
+.cfable.cf-top > .cf-keep { padding-top: 14px; margin-top: 0; }
+.card.cfold { padding-block: 0 !important; min-height: 0; } .card.cfold > .cf-keep { margin: 0 !important; padding-block: 14px !important; border: 0; }
+.cardtg { position: absolute; inset-inline-end: calc(var(--pnx) - 13px); width: 36px; height: 36px; border: 0; border-radius: 12px; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.cardtg::after, .ezbox > summary::after, details.card > summary::after, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { content: ""; box-sizing: content-box; flex: none; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2.4px 2.4px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ezbox > summary::after, details.card > summary::after, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { margin-inline: auto 0; }
+.card.cfable:not(.cfold) > .cardtg::after, .ezbox[open] > summary::after, details.card[open] > summary::after, #main details[open]:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { transform: translateY(3px) rotate(-135deg); }
+.cardtg:hover, .cardtg:focus-visible, .cfable:has(> .cf-keep .cardh:hover) > .cardtg, .cfable:has(> .cardh:hover) > .cardtg { background: var(--lx); } .cardtg:focus-visible { outline: 3px solid var(--reward); outline-offset: 0; }
+.ezbox, details.card { display: block; padding: 0; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.ezbox > summary, details.card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 14px var(--pnx); min-height: 32px; line-height: 1.4; border-radius: inherit; margin: 0 !important; }
+.ezbox > summary::-webkit-details-marker, details.card > summary::-webkit-details-marker, #main details:not(.ezrow):not(.set) > summary::-webkit-details-marker { display: none; }
+.ezbox > :not(summary), details.card > :not(summary) { margin-inline: var(--pnx); } .ezbox > :last-child:not(summary), details.card > :last-child:not(summary) { margin-bottom: 22px; } #ezplall > :not(summary), #ezmore > :not(summary) { margin-inline: 14px; }
+#ezadd > section.card { margin: 0; padding-inline: var(--pnx); } .ezbox.ezopt { background: var(--lx); border: 0; } .ezbox.ezopt > summary { padding: 10px 16px; } .ezbox.ezopt > summary b { font-size: 1.12rem; line-height: 28px; } .ezbox.ezopt > :not(summary) { margin-inline: 16px; }
+#schbox .schin { padding-top: 0; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; padding: 10px 16px; min-height: 28px; line-height: 1.5; margin: 0; font-size: 1.05rem; color: var(--ink); }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary b, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary { font-family: var(--font-head); font-weight: 500; } #main details > summary .small { font-family: var(--font-body, Assistant, Arial, sans-serif); font-weight: 400; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) { background: var(--lx); border: 0; border-radius: 18px; padding: 0; margin-block: 8px; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) > :not(summary) { margin-inline: 16px; } #main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) > :last-child:not(summary) { margin-bottom: 14px; }
+#main .shmore > summary { background: var(--lx); border-radius: 18px; margin-bottom: 16px !important; } #main details:has(> summary.eyebrow) > summary, #main .mtrev > summary { padding-inline: 0; }
+#main summary:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
+.lmtabs, .cdtabs, .row[role="tablist"] { display: flex; flex-wrap: wrap; gap: 4px 24px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.lmtabs .chip, .cdtabs .chip, .row[role="tablist"] .chip { background: none !important; color: var(--muted) !important; border: 0 !important; border-radius: 0 !important; padding: 10px 2px !important; box-shadow: none !important; font-weight: 400 !important; font-size: 1.05rem; min-height: 44px; }
+.lmtabs .chip[aria-pressed="true"], .cdtabs .chip[aria-pressed="true"], .row[role="tablist"] .chip[aria-pressed="true"] { color: var(--ink) !important; font-weight: 700 !important; box-shadow: inset 0 -3px 0 #E5AE45 !important; }
+@media (max-width: 640px) { #main { --pnx: 18px; } .ezbox > summary, details.card > summary { flex-wrap: nowrap; } .ezbox > summary .small, details.card > summary .small { flex: 1; min-width: 0; } }
+@media print { .cardtg, .ezbox > summary::after, details > summary::after { display: none !important; } }
+.ezbox > .card + .card { margin-top: 14px; }
+.ezbox > .card + .tiles { margin-top: 14px; }
+.lmthead { padding-inline-end: 18px; } .lmthead::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2.4px 2.4px 0; transform: translateY(-2px) rotate(45deg); margin-inline-start: 4px; } .lmthead[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }

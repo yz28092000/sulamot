@@ -32,7 +32,6 @@ section.card.cfable { position: relative; } .cfable .cardh { padding-inline-end:
 .card.cfold > :not(.cf-keep):not(.cardtg) { display: none !important; } .card.cfold .cf-keep :not(.cardh):not(.cardh *):not(:has(.cardh)) { display: none !important; } .card.cfold .cf-keep { display: block !important; }
 body.site #tdout { display: none !important; }
 @media (max-width: 640px) { .tiles.tdtiles, .tiles.sbtiles { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; } .tiles.tdtiles .tile, .tiles.sbtiles .tile { padding: 10px 12px; min-width: 0; } .tiles.tdtiles .tile b, .tiles.sbtiles .tile b { font-size: 1.6rem; } } .card.cfold { padding-bottom: 14px; } .card.cfold .cf-keep { margin-bottom: 0; } .card.cfold .cf-keep h2, .card.cfold h2.cardh, .card.cfold h3.cardh { margin-bottom: 0; }
-.foldbar { display: flex; justify-content: flex-end; gap: 6px; align-items: center; font-size: .9rem; margin: 0 0 6px; }
 @media (prefers-reduced-motion: reduce) { .cardtg svg { transition: none; } }
 body.stupv .sbbar { display: none !important; }
 /* site search and the teacher's switch to a learner's screen */
@@ -3768,7 +3767,7 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .ezbox > summary::-webkit-details-marker { display: none; } .ezbox > summary b { font-family: var(--font-head); font-weight: 500; font-size: 1.08rem; }
 .ezbox > summary::after { content: ""; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline-start: auto; transition: transform .15s; } .ezbox[open] > summary::after { transform: rotate(-135deg); }
 .ezbox > summary:focus-visible, .ezrow > summary:focus-visible, .ezbw:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
-.ezbox > :not(summary) { margin-inline: 18px; } .ezbox > :last-child { margin-bottom: 18px; } #ezadd > section.card { border: 0 !important; padding-top: 0; margin-block: 0; } #ezadd > section > h2, #ezadd > section > .cardtg { display: none; }
+.ezbox > :not(summary) { margin-inline: 18px; } .ezbox > :last-child { margin-bottom: 18px; } #ezadd > section.card { border: 0 !important; padding-top: 0; margin-block: 0; } #ezadd > section > h2 { display: none; }
 #ezplall > :not(summary) { margin-inline: 14px; } .ezopt { background: var(--lx); border: 0; margin: 4px 0 12px; } .ezopt > summary { padding: 12px 16px; }
 .ezws { display: flex !important; align-items: center; gap: 14px; flex-wrap: wrap; } .ezws > div { flex: 1 1 220px; display: grid; } .ezws b { font-family: var(--font-head); font-weight: 500; font-size: 1.12rem; }
 .eztog { text-align: center; margin: 4px 0 18px; } .eztog .linkbtn { min-height: 44px; }
@@ -3796,7 +3795,7 @@ body:has(#main .shtoday) :is(.navhome, .hsrch, .navsec) { display: none !importa
 .sbscr > div { --u: calc(100cqw / 900); position: relative; width: 100%; height: 100%; font-family: Assistant, Arial, sans-serif; line-height: 1; } .sbscr div > * { position: absolute; display: block; } .sbscr span { transform: translateY(-50%); white-space: nowrap; } .sbscr .mid { text-align: center; color: #16214F; } .sbscr .h { font-family: Fredoka, Assistant, Arial, sans-serif; font-weight: 600; } .sbscr .a { font-family: Arial, "Liberation Sans", sans-serif; } .sbscr div > svg { fill: none; stroke: #34406F; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .sbscr div > svg.fill { fill: #fff; stroke: none; } .sbscr .lg svg { display: block; width: 100%; height: auto; } .sbsh3 figcaption { margin-top: 10px; font-family: var(--font-head); font-weight: 500; }
 .sbend { justify-content: center; margin-top: 22px; }
 @media (max-width: 760px) { .sbfor3, .sbsh3 { grid-template-columns: 1fr; } }
-.ezwrap { display: grid; gap: 18px; margin-bottom: 18px; } .ezwrap > .card { margin: 0 !important; } #main:has(> .ezwrap) > #foldbar, #main:has(.eztop) > #foldbar { display: none; }
+.ezwrap { display: grid; gap: 18px; margin-bottom: 18px; } .ezwrap > .card { margin: 0 !important; }
 .ezrd #tstop:disabled, .ezrd .ttsbar .ts { display: none !important; }
 #demobar #demoup { background: var(--reward) !important; color: #16214F !important; border-color: transparent !important; }
 @media (max-width: 640px) { .orgtable.ezt th:nth-child(2), .orgtable.ezt th:nth-child(4), .orgtable.ezt th:nth-child(8), .orgtable.ezt td:nth-child(2), .orgtable.ezt td:nth-child(4), .orgtable.ezt td:nth-child(8) { display: none; } .orgtable.ezt { min-width: 0 !important; } .ezbox > summary { flex-wrap: nowrap; } .ezbox > summary .small { flex: 1; } }
@@ -3853,6 +3852,41 @@ body:has(.sbwel) { overflow-x: clip; }
 .sbviddlg { border: 0; border-radius: 28px; padding: 16px 20px 20px; width: min(1040px, calc(100vw - 24px), calc((100dvh - 110px) * 1.7778)); max-width: none; background: var(--surface); color: var(--ink); box-sizing: border-box; } .sbviddlg::backdrop { background: rgba(22, 34, 79, .6); } .sbvidtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .sbvidtop b { font-family: var(--font-head); font-weight: 500; font-size: 1.25rem; } .sbviddlg .sbvidbox { max-width: none; border-radius: 18px; box-shadow: none; }
 @media (max-width: 760px) { .sbviddlg { padding: 12px; border-radius: 20px; } .sbvidbox { border-radius: 20px; } .sbvidt { top: 13%; } .sbvidcov .dr-play { top: 63%; } }
 @media (min-width: 761px) and (max-width: 1180px) { .sbwel > .herosvg { inset-inline-end: 0; } .sbwel::before { inset-inline-end: 0; width: 46%; } }
+
+/* PANELS: one look for everything that opens and closes, and for the rows of tabs.
+   Big = a panel of the page (section.card with a title, .ezbox, details.card): white, a title row of 60px. Small = inside a panel: mist.
+   Both: the title at the start, a short note, the arrow at the end of the same row (down = closed, up = open); the whole row can be pressed. */
+#main { --pnx: 26px; }
+.card.cfable { position: relative; padding-inline: var(--pnx); } .card.cfable.cf-top { padding-top: 0; }
+.cfable .cardh, .ezbox > summary b, details.card > summary b { font: 500 1.3rem/32px var(--font-head); color: var(--ink); letter-spacing: normal; }
+.cfable .cardh { margin: 0; cursor: pointer; padding-inline-end: 0; } .cfable > .cf-keep { padding-inline-end: 44px; box-sizing: border-box; }
+.cfable.cf-top > .cf-keep { padding-top: 14px; margin-top: 0; }
+.card.cfold { padding-block: 0 !important; min-height: 0; } .card.cfold > .cf-keep { margin: 0 !important; padding-block: 14px !important; border: 0; }
+.cardtg { position: absolute; inset-inline-end: calc(var(--pnx) - 13px); width: 36px; height: 36px; border: 0; border-radius: 12px; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.cardtg::after, .ezbox > summary::after, details.card > summary::after, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { content: ""; box-sizing: content-box; flex: none; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2.4px 2.4px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.ezbox > summary::after, details.card > summary::after, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { margin-inline: auto 0; }
+.card.cfable:not(.cfold) > .cardtg::after, .ezbox[open] > summary::after, details.card[open] > summary::after, #main details[open]:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary::after { transform: translateY(3px) rotate(-135deg); }
+.cardtg:hover, .cardtg:focus-visible, .cfable:has(> .cf-keep .cardh:hover) > .cardtg, .cfable:has(> .cardh:hover) > .cardtg { background: var(--lx); } .cardtg:focus-visible { outline: 3px solid var(--reward); outline-offset: 0; }
+.ezbox, details.card { display: block; padding: 0; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.ezbox > summary, details.card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 14px var(--pnx); min-height: 32px; line-height: 1.4; border-radius: inherit; margin: 0 !important; }
+.ezbox > summary::-webkit-details-marker, details.card > summary::-webkit-details-marker, #main details:not(.ezrow):not(.set) > summary::-webkit-details-marker { display: none; }
+.ezbox > :not(summary), details.card > :not(summary) { margin-inline: var(--pnx); } .ezbox > :last-child:not(summary), details.card > :last-child:not(summary) { margin-bottom: 22px; } #ezplall > :not(summary), #ezmore > :not(summary) { margin-inline: 14px; }
+#ezadd > section.card { margin: 0; padding-inline: var(--pnx); } .ezbox.ezopt { background: var(--lx); border: 0; } .ezbox.ezopt > summary { padding: 10px 16px; } .ezbox.ezopt > summary b { font-size: 1.12rem; line-height: 28px; } .ezbox.ezopt > :not(summary) { margin-inline: 16px; }
+#schbox .schin { padding-top: 0; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; padding: 10px 16px; min-height: 28px; line-height: 1.5; margin: 0; font-size: 1.05rem; color: var(--ink); }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary b, #main details:not(.ezrow):not(.set):not(.ezbox):not(.card) > summary { font-family: var(--font-head); font-weight: 500; } #main details > summary .small { font-family: var(--font-body, Assistant, Arial, sans-serif); font-weight: 400; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) { background: var(--lx); border: 0; border-radius: 18px; padding: 0; margin-block: 8px; }
+#main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) > :not(summary) { margin-inline: 16px; } #main details:not(.ezrow):not(.set):not(.ezbox):not(.card):not(.shmore):not(.mtfolder):not(.mtquick):not(.mtrev):not(:has(> summary.eyebrow)) > :last-child:not(summary) { margin-bottom: 14px; }
+#main .shmore > summary { background: var(--lx); border-radius: 18px; margin-bottom: 16px !important; } #main details:has(> summary.eyebrow) > summary, #main .mtrev > summary { padding-inline: 0; }
+#main summary:focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
+.lmtabs, .cdtabs, .row[role="tablist"] { display: flex; flex-wrap: wrap; gap: 4px 24px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.lmtabs .chip, .cdtabs .chip, .row[role="tablist"] .chip { background: none !important; color: var(--muted) !important; border: 0 !important; border-radius: 0 !important; padding: 10px 2px !important; box-shadow: none !important; font-weight: 400 !important; font-size: 1.05rem; min-height: 44px; }
+.lmtabs .chip[aria-pressed="true"], .cdtabs .chip[aria-pressed="true"], .row[role="tablist"] .chip[aria-pressed="true"] { color: var(--ink) !important; font-weight: 700 !important; box-shadow: inset 0 -3px 0 #E5AE45 !important; }
+@media (max-width: 640px) { #main { --pnx: 18px; } .ezbox > summary, details.card > summary { flex-wrap: nowrap; } .ezbox > summary .small, details.card > summary .small { flex: 1; min-width: 0; } }
+@media print { .cardtg, .ezbox > summary::after, details > summary::after { display: none !important; } }
+.ezbox > .card + .card { margin-top: 14px; }
+.ezbox > .card + .tiles { margin-top: 14px; }
+.lmthead { padding-inline-end: 18px; } .lmthead::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--ink2); border-width: 0 2.4px 2.4px 0; transform: translateY(-2px) rotate(45deg); margin-inline-start: 4px; } .lmthead[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
 
 /* LUXCSS-END */
 </style>
@@ -15375,7 +15409,7 @@ function tLmap() {
     var t = x.t, lv = lmLv(t), items = lmtItems(t), open = LMT.open === t.id;
     if (lv !== lastL) { lastL = lv; h += '<li class="lmtlv">רמה ' + lv + ': ' + esc(LEVELS[lv - 1].name) + '</li>'; }
     var doneN = ids.filter(function (id) { return lmEval(P[id], t).st === "done"; }).length;
-    h += '<li class="lmtrow' + (open ? " open" : "") + '"><button class="lmthead" data-lmto="' + t.id + '" aria-expanded="' + open + '"><span class="lmtn">' + (n + 1) + '</span><span class="lmtt"><b>' + esc(t.n) + '</b><span class="small">' + esc(L.st[t.s]) + ' · ' + items.length + ' פריטים' + (ids.length ? ' · נלמד אצל ' + doneN + ' מתוך ' + ids.length : '') + '</span></span><span class="lmtgo">' + (open ? "סגירה" : "לשליחה") + '</span></button>';
+    h += '<li class="lmtrow' + (open ? " open" : "") + '"><button class="lmthead" data-lmto="' + t.id + '" aria-expanded="' + open + '"><span class="lmtn">' + (n + 1) + '</span><span class="lmtt"><b>' + esc(t.n) + '</b><span class="small">' + esc(L.st[t.s]) + ' · ' + items.length + ' פריטים' + (ids.length ? ' · נלמד אצל ' + doneN + ' מתוך ' + ids.length : '') + '</span></span><span class="lmtgo">' + (open ? "" : "לשליחה") + '</span></button>';
     if (open) {
       h += '<div class="lmtbody"><p>' + esc(t.d) + '</p><p class="small"><b>מה נשלח:</b></p><ul class="lmtitems">' + items.map(function (it) { return '<li>' + esc(it.n) + '</li>'; }).join("") + '</ul>';
       if (!ids.length) h += '<p class="small">אין תלמידים ב' + (k === "w" ? "סולם הכתיבה" : "סולם הקריאה") + '. אפשר לשנות מסלול בכרטיס התלמיד.</p>';
@@ -15404,7 +15438,7 @@ function tLmap() {
   }); });
 }
 window.TDX = window.TDX || [];
-window.TDX.push({ id: "lmt", n: "🗺️ מפת למידה", at: 2, show: function () { return true; }, fn: tLmap });
+window.TDX.push({ id: "lmt", n: "מפת למידה", at: 2, show: function () { return true; }, fn: tLmap });
 /* ===== LMT-END ===== */
 /* ===== CARD-BEGIN: one learner card — four fixed metrics, each from ONE source, used by the card, the inbox and the reports.
    pace: the latest reading assessment (60 days), else recordings / highlighting / estimate (30 days).
@@ -15885,13 +15919,12 @@ function ibHTML() {
   var A = anchNow(), N = anchNext(), ids = Object.keys(P).filter(function (id) { return !(FOREIGN && FOREIGN[id]); });
   var missing = A ? ids.filter(function (id) { return ibDue(P[id]).some(function (x) { return x.k === "anchor"; }); }).length : 0, shortN = ids.filter(function (id) { return ibDue(P[id]).some(function (x) { return x.k === "short"; }); }).length;
   var sched = '<div class="ibsched"><b>לוח המבדקים:</b> ' + (A ? 'עכשיו מבדק עוגן, ' + A.n + ', עד ' + fmtD(A.e) + ' (' + missing + ' תלמידים עוד לא נבדקו)' : 'מבדק העוגן הבא: ' + (N ? N.n + ', מ־' + fmtD(N.s) : "—")) + ' · מדידה קצרה פעם בשבועיים לתלמידים עם מטרה פעילה: ' + shortN + ' השבוע.</div>';
-  return '<section class="card ibcard" id="ibcard"><div class="ibhead"><h2>דורש תשומת לב <span class="ibn">' + L.length + '</span></h2><button class="btn sm quiet" id="ibtog" aria-expanded="' + IB.open + '">' + (IB.open ? "הסתרה" : "הצגה") + '</button></div>' +
+  return '<section class="card ibcard" id="ibcard"><div class="ibhead"><h2>דורש תשומת לב <span class="ibn">' + L.length + '</span></h2></div>' +
     (IB.open ? '<p class="small">רשימה אחת, לפי דחיפות. כשמטפלים בדבר, הוא יורד מהרשימה לבד.</p>' + sched +
       '<div class="ibf" role="group" aria-label="סינון">' + IBF.map(function (f) { return '<button class="chip" data-ibf="' + f[0] + '" aria-pressed="' + (IB.f === f[0]) + '">' + f[1] + ' (' + cnt(f[0]) + ')</button>'; }).join("") + '</div>' +
       (show.length ? '<ul class="iblist">' + show.slice(0, 30).map(function (x) { return '<li class="ibrow"><span class="ibdot ' + IBPR[x.pr][1] + '" aria-hidden="true"></span><div class="ibtx"><b>' + esc(x.t) + '</b><span class="small">' + esc(x.d) + '</span></div><span class="ibtag ' + IBPR[x.pr][1] + '">' + IBPR[x.pr][0] + '</span><button class="btn sm primary" data-ibgo="' + L.indexOf(x) + '">' + esc(x.a) + '</button></li>'; }).join("") + '</ul>' : '<p class="ibempty">אין כרגע דברים שדורשים טיפול. כל הכבוד!</p>') : '') + '</section>';
 }
 function ibBind() {
-  if ($("ibtog")) $("ibtog").addEventListener("click", function () { IB.open = !IB.open; var c = $("ibcard"); if (c) { c.outerHTML = ibHTML(); ibBind(); } });
   each("[data-ibf]", function (b) { b.addEventListener("click", function () { IB.f = b.getAttribute("data-ibf"); var c = $("ibcard"); if (c) { c.outerHTML = ibHTML(); ibBind(); } }); });
   each("[data-ibgo]", function (b) { b.addEventListener("click", function () { var x = IBLIST[+b.getAttribute("data-ibgo")]; if (x && x.go) x.go(); }); });
 }
@@ -19968,51 +20001,45 @@ function stugoEnsure() {
 
 /* =====================================================================
    Folding panels: every panel with a heading can be closed to its title
-   and opened again. The choice is remembered on this device, per screen.
+   and opened again, by pressing the title row or its arrow. The choice is
+   remembered on this device, per screen. One look for all of them (these
+   panels and every <details>): the block PANELS in lux.css. There is no
+   other closing button outside the title row (owner's decision).
    ===================================================================== */
-var FOLD = { st: {}, skip: { read: 1, ask: 1, sum: 1, gplay: 1, wsdo: 1, wdo: 1, rprobe: 1, wprobe: 1, sbauth: 1, load: 1, intro: 1, sbsub: 1, sbwait: 1, role: 1, tlogin: 1, slogin: 1, home: 1, shome: 1, sarea: 1 }, t: null };
+var FOLD = { st: {}, skip: { read: 1, ask: 1, sum: 1, gplay: 1, wsdo: 1, wdo: 1, rprobe: 1, wprobe: 1, sbauth: 1, load: 1, intro: 1, sbsub: 1, sbwait: 1, role: 1, tlogin: 1, slogin: 1, home: 1, shome: 1 }, t: null };
 try { FOLD.st = JSON.parse(localStorage.getItem("slm_fold") || "{}") || {}; } catch (e) { FOLD.st = {}; }
 function foldSave() { try { localStorage.setItem("slm_fold", JSON.stringify(FOLD.st)); } catch (e) {} }
-function foldKey(h) { return (V.view === "sbadmin" ? "sbadmin:" + (SB && SB.admTab || "") : (V.view === "tdash" ? "tdash:" + (TD.tab || "") : V.view)) + "|" + String(h.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+function foldKey(h) { return (V.view === "sbadmin" ? "sbadmin:" + (SB && SB.admTab || "") : (V.view === "tdash" ? "tdash:" + (TD.tab || "") : V.view)) + "|" + String(h.textContent || "").replace(/\d+/g, "").replace(/\s+/g, " ").trim().slice(0, 60); }
 function foldSet(sec, closed) {
   sec.classList.toggle("cfold", closed);
   var b = sec.querySelector(":scope > .cardtg");
-  if (b) { b.setAttribute("aria-expanded", String(!closed)); b.setAttribute("aria-label", (closed ? "פתיחת " : "סגירת ") + "החלונית " + (sec.getAttribute("data-ft") || "")); b.title = closed ? "פתיחה" : "סגירה"; }
+  if (b) { b.setAttribute("aria-expanded", String(!closed)); b.setAttribute("aria-label", (closed ? "פתיחת " : "סגירת ") + "החלונית " + (sec.getAttribute("data-ft") || "")); foldTop(sec, b); }
 }
+/* the arrow stands in the middle of the title's first line */
+function foldTop(sec, b) { var h = sec.querySelector(".cardh"), a = h && h.getBoundingClientRect(); if (!a || !a.height) return; b.style.top = Math.max(6, Math.round(a.top - sec.getBoundingClientRect().top + parseFloat(getComputedStyle(h).paddingTop || 0) + 16 - 18)) + "px"; }
+function foldTops() { each("#main .cfable > .cardtg", function (b) { foldTop(b.parentNode, b); }); }
+window.addEventListener("resize", function () { clearTimeout(FOLD.rs); FOLD.rs = setTimeout(foldTops, 150); });
+document.addEventListener("toggle", function (e) { if (e.target && e.target.querySelector && e.target.querySelector(".cardtg")) foldTops(); }, true);
 function foldScan() {
   try { document.body.classList.toggle("site", !!window.SB_CFG); } catch (e) {}
-  var m = $("main"); if (!m || FOLD.skip[V.view]) { foldBar(0); return; }
-  var n = 0;
-  Array.prototype.forEach.call(m.querySelectorAll("section.card"), function (sec) {
-    if (sec.closest(".srdlg,.ttsdlg,.sbannfs,.ezwrap,.eztop,.ezws")) return;
+  var m = $("main"); if (!m || FOLD.skip[V.view]) return;
+  Array.prototype.forEach.call(m.querySelectorAll("section.card, div.card"), function (sec) {
+    if (sec.closest(".srdlg,.ttsdlg,.sbannfs,.ezws,#ezadd,.gpanel,.lfsheet") || (sec.tagName === "DIV" && (ROLE === "student" || sec.parentNode.closest(".card,details")))) return;
     var h = sec.querySelector("h2") || sec.querySelector("h3"); if (!h) return;
     var keep = h; while (keep.parentNode && keep.parentNode !== sec) keep = keep.parentNode;
     if (keep.parentNode !== sec || !keep.nextElementSibling && !keep.previousElementSibling) return;
-    n++;
     if (sec.getAttribute("data-fk")) return;
     var k = foldKey(h); sec.setAttribute("data-fk", k); sec.setAttribute("data-ft", String(h.textContent || "").trim().slice(0, 40)); keep.classList.add("cf-keep");
-    var b = document.createElement("button"); b.type = "button"; b.className = "cardtg";
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var b = document.createElement("button"); b.type = "button"; b.className = "cardtg"; if (keep === sec.firstElementChild) sec.classList.add("cf-top");
     sec.appendChild(b); h.classList.add("cardh"); sec.classList.add("cfable");
-    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var c = !sec.classList.contains("cfold"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; foldSave(); });
+    function turn() { var c = !sec.classList.contains("cfold"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; foldSave(); }
+    b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); turn(); });
+    sec.addEventListener("click", function (e) { /* the whole title row opens and closes */
+      if (e.defaultPrevented || !(e.target === sec || e.target === keep || h.contains(e.target)) || (e.target.closest("button,a,input,select,textarea,label,summary,[role=button]") || sec) !== sec && sec.contains(e.target.closest("button,a,input,select,textarea,label,summary,[role=button]"))) return;
+      if (e.clientY > h.getBoundingClientRect().bottom + 6 || String(window.getSelection && getSelection()).length) return; turn();
+    });
     foldSet(sec, !!FOLD.st[k]);
   });
-  foldBar(n);
-}
-function foldBar(n) {
-  var m = $("main"), bar = $("foldbar");
-  if (!m || n < 3) { if (bar) bar.remove(); return; }
-  if (bar && bar.parentNode === m) return;
-  if (bar) bar.remove();
-  bar = document.createElement("div"); bar.id = "foldbar"; bar.className = "foldbar";
-  bar.innerHTML = '<button type="button" class="linkbtn" data-fall="1">סגירת כל החלוניות</button><span aria-hidden="true">·</span><button type="button" class="linkbtn" data-fall="0">פתיחת כולן</button>';
-  var fc = null; Array.prototype.some.call(m.children, function (c) { if (c.matches && c.matches("section.card[data-fk]")) { fc = c; return true; } return false; });
-  m.insertBefore(bar, fc || m.firstChild);
-  each("[data-fall]", function (b) { b.addEventListener("click", function () {
-    var c = b.getAttribute("data-fall") === "1";
-    Array.prototype.forEach.call(m.querySelectorAll("section.card[data-fk]"), function (sec) { var k = sec.getAttribute("data-fk"); foldSet(sec, c); if (c) FOLD.st[k] = 1; else delete FOLD.st[k]; });
-    foldSave();
-  }); });
 }
 (function () {
   try {
