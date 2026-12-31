@@ -3218,6 +3218,18 @@ u.lmpmark { text-decoration-thickness: 3px; text-underline-offset: 6px; color: v
 @media (prefers-reduced-motion:reduce){.mts .mtt,.mfc,.msv,.mtw,.msl i,.mfnew{animation:none!important}.mts.go .mtt{opacity:1}}
 :root[data-calm="1"] :is(.mtt,.mfc,.msv,.mtw,.mfnew){animation:none!important}
 /* MORPHCSS-END */
+/* SCHEDCSS-BEGIN */
+.schpop { position: fixed; z-index: 1000; top: 16px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100vw - 24px)); box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 18px 20px; border-radius: 26px; background: #1B2A63; color: #fff; border: 4px solid #E5AE45; box-shadow: 0 26px 60px -14px rgba(10, 16, 44, .7); animation: schIn .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes schIn { from { opacity: 0; transform: translate(-50%, -50px); } }
+.sch-bell { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: #E5AE45; color: #1B2A63; } .sch-bell svg { width: 40px; height: 40px; transform-origin: 50% 10%; animation: schRing 1.1s ease-in-out 3; }
+@keyframes schRing { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(16deg); } 40%, 80% { transform: rotate(-16deg); } }
+.sch-b { display: grid; gap: 2px; } .sch-t { font-size: 1.1rem; } .sch-t b { font-size: 1.35rem; color: #FFD98A; } .sch-n { font-family: var(--font-head); font-size: 2rem; line-height: 1.2; overflow-wrap: anywhere; } .sch-x { color: #C9D6F5; font-size: 1rem; }
+.sch-a { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; } .schpop .btn { background: #fff !important; color: #1B2A63 !important; border: 0; box-shadow: none; min-height: 48px; } .schpop .btn.primary { background: #E5AE45 !important; color: #1B2A63 !important; } .schpop .btn.quiet { background: transparent !important; color: #fff !important; border: 2px solid rgba(255, 255, 255, .5); } .schpop .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.schin { display: grid; gap: 14px; padding-top: 12px; } .schin > p { margin: 0; } .schf { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 12px; align-items: end; } .schf [hidden] { display: none; } .schf #schm { margin: 0; grid-column: 1 / -1; } .schf #schm:empty { display: none; }
+.schw { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 14px; align-items: start; } .schd { background: var(--lx, #EEF2FB); border-radius: 20px; padding: 14px 16px; } .schd.on { box-shadow: inset 0 0 0 3px #E5AE45; } .schd h3 { margin: 0 0 6px; } .schd ul { list-style: none; margin: 0; padding: 0; } .schd li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(27, 42, 99, .12); } .schd li:first-child { border-top: 0; } .schhr { font-variant-numeric: tabular-nums; } .schnm { flex: 1; min-width: 6rem; } .schbt { display: flex; gap: 10px; } .schoff { flex-basis: 100%; }
+@media (max-width: 560px) { .schpop { padding: 14px; } .sch-bell { width: 52px; height: 52px; } .sch-n { font-size: 1.6rem; } .sch-a .btn { flex: 1 1 auto; } }
+@media (prefers-reduced-motion: reduce) { .schpop, .sch-bell svg { animation: none; } }
+/* SCHEDCSS-END */
 /* LUXCSS-BEGIN: the clean look - white, one deep navy, a touch of gold, 3D objects (visual layer only). Edit src/lux.css and run lux_apply.py */
 :root {
   --im-reading: url(art/im_reading.webp);
@@ -24782,6 +24794,109 @@ function renderThera() {
   document.addEventListener("click", function (e) { var b = e.target && e.target.closest && e.target.closest("[data-matgo]"); if (!b || !cur()) return; CD.tab = "team"; go("card"); });
 })();
 /* ===== MATS-END ===== */
+/* ===== SCHED-BEGIN: the teacher's weekly timetable, and a reminder that jumps up on any screen when the hour of a learner comes.
+   Kept in one record of the teacher: {on, items: [{id, d: 0-6, h: "HH:MM", p: learner id or "", n: name or words}]}. Never write names here: the code is public. ===== */
+var SCH = { c: {}, tid: "", el: null, key: "", sn: {}, edit: null, msg: "", title: "", open: false };
+var SCHLATE = 20; /* minutes after the hour in which the reminder may still jump up */
+function schTid() {
+  if (typeof DEMO !== "undefined" && DEMO.on) return "";
+  if (TEACH) return TEACH.id; if (ROLE === "student" && STU && STU.tid) return STU.tid;
+  if (typeof SB !== "undefined" && SB.on && SB.user) return SB.user.id;
+  var t = tSaved(); return t && t.id ? t.id : "";
+}
+function schNorm(o) {
+  o = o && typeof o === "object" ? o : {};
+  return { on: o.on === 0 ? 0 : 1, items: (Array.isArray(o.items) ? o.items : []).filter(function (x) { return x && x.d === (x.d | 0) && x.d >= 0 && x.d <= 6 && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.h || "") && (x.p || x.n); }).map(function (x) { return { id: String(x.id || uid()), d: x.d, h: x.h, p: String(x.p || ""), n: String(x.n || "").slice(0, 60) }; }).slice(0, 200).sort(function (a, b) { return a.d - b.d || (a.h < b.h ? -1 : a.h > b.h ? 1 : 0); }) };
+}
+function schGet(tid) {
+  if (!tid) return schNorm(null);
+  if (mode === "db" && DBX) {
+    if (!SCH.c[tid]) { SCH.c[tid] = schNorm(null); try { DBX.doc("classes/" + tid + "/m/sched").get().then(function (s) { var v = s && s.data ? s.data() : null; if (v) { SCH.c[tid] = schNorm(JSON.parse(JSON.stringify(v))); schTabAgain(); } }, function () {}); } catch (e) {} }
+    return SCH.c[tid];
+  }
+  try { return schNorm(JSON.parse(lsGet("slm_sch_" + tid) || "null")); } catch (e) { return schNorm(null); }
+}
+function schPut(tid, o) {
+  o = schNorm(o); if (!tid) return;
+  if (mode === "db" && DBX) { SCH.c[tid] = o; try { DBX.doc("classes/" + tid + "/m/sched").set(o).catch(function () { SCH.msg = "השמירה לא הצליחה. מנסים שוב."; schTabAgain(); }); } catch (e) {} return; }
+  lsSet("slm_sch_" + tid, JSON.stringify(o));
+}
+function schName(x) { var p = x.p && (P[x.p] || (typeof PA === "object" && PA[x.p])); return p && p.name ? p.name : x.n; }
+function schMin(h) { return +h.slice(0, 2) * 60 + +h.slice(3); }
+/* what was already answered today on this device */
+function schSeen(k, set) {
+  var d = dKey(Date.now()), o; try { o = JSON.parse(lsGet("slmsch_seen") || "{}"); } catch (e) { o = {}; } if (!o || o.d !== d) o = { d: d, k: {} };
+  if (set) { o.k[k] = 1; lsSet("slmsch_seen", JSON.stringify(o)); } return !!o.k[k];
+}
+/* the hour that is on now: the latest one that began, was not answered, and is not too late */
+function schDue(S, now) {
+  var d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), today = S.items.filter(function (x) { return x.d === d; }), past = today.filter(function (x) { return schMin(x.h) <= m; });
+  if (!S.on || !past.length) return null; var h = past[past.length - 1].h, late = m - schMin(h); if (late >= SCHLATE) return null;
+  var L = today.filter(function (x) { return x.h === h && !(ROLE === "student" && curId && x.p === curId); }), next = today.filter(function (x) { return x.h > h; })[0];
+  return L.length ? { h: h, late: late, items: L, next: next, k: h } : null;
+}
+function schShow(D, demo) {
+  var one = D.items.length === 1 ? D.items[0] : null, all = D.items.every(function (x) { return x.p; }), nm = D.items.map(schName).join(", "), can = one && one.p && P[one.p] && (TEACH || (ROLE === "student" && SL.t));
+  var el = document.createElement("div"); el.id = "schpop"; el.className = "schpop"; el.setAttribute("role", "alertdialog"); el.setAttribute("aria-labelledby", "schn"); el.setAttribute("aria-describedby", "schs");
+  el.innerHTML = '<div class="sch-bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="currentColor"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="currentColor"/></svg></div><div class="sch-b"><span class="sch-t"><b>' + D.h + '</b> <span id="schs"></span></span><b class="sch-n" id="schn">' + esc(nm) + '</b>' + (D.next ? '<span class="sch-x">אחר כך, בשעה ' + D.next.h + ': ' + esc(schName(D.next)) + '</span>' : "") + '</div><div class="sch-a"><button class="btn primary" id="schok">הבנתי</button>' + (can ? '<button class="btn" id="schgo">פתיחת הלוח שלו</button>' : "") + '<button class="btn quiet" id="schzz">להזכיר שוב בעוד 5 דקות</button></div>';
+  (document.fullscreenElement || document.body).appendChild(el); SCH.el = el; SCH.key = demo ? "demo" : D.k; schSay(D, all);
+  $("schok").addEventListener("click", function () { if (!demo) schSeen(D.k, true); schHide(); });
+  $("schzz").addEventListener("click", function () { if (!demo) SCH.sn[dKey(Date.now()) + D.k] = Date.now() + 5 * 60000; schHide(); });
+  if ($("schgo")) $("schgo").addEventListener("click", function () {
+    if (!demo) schSeen(D.k, true); schHide(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    var id = one.p; if (!P[id] || curId === id && ROLE === "student") return; try { stopSpeech(); } catch (e) {} if (GM && GM.id) gmStop();
+    if (TEACH) stuScreen(id); else studentIn(SL.t, id);
+  });
+  try { snd("win"); setTimeout(function () { if (SCH.el === el) snd("good"); }, 1600); } catch (e) {}
+  if (!SCH.title) SCH.title = document.title; document.title = "🔔 " + D.h + " " + nm;
+}
+function schSay(D, all) { var e = $("schs"), t = (all ? (D.items.length > 1 ? "עכשיו אמורים להיכנס:" : "עכשיו אמור להיכנס:") : "עכשיו:"); if (D.late > 0) t += " (עברו " + (D.late === 1 ? "דקה" : D.late === 2 ? "שתי דקות" : D.late + " דקות") + ")"; if (e && e.textContent !== t) e.textContent = t; }
+function schHide() { if (SCH.el) SCH.el.remove(); SCH.el = null; SCH.key = ""; if (SCH.title) { document.title = SCH.title; SCH.title = ""; } }
+function schTick() {
+  var tid = schTid(); if (SCH.key === "demo") return; if (!tid) { if (SCH.el) schHide(); return; }
+  var D = schDue(schGet(tid), new Date()), zz = D && SCH.sn[dKey(Date.now()) + D.k];
+  if (!D || schSeen(D.k) || (zz && Date.now() < zz)) { if (SCH.el) schHide(); return; }
+  if (SCH.el && SCH.key === D.k && document.contains(SCH.el)) { schSay(D, D.items.every(function (x) { return x.p; })); return; }
+  schHide(); schShow(D);
+}
+document.addEventListener("fullscreenchange", function () { if (SCH.el) (document.fullscreenElement || document.body).appendChild(SCH.el); });
+document.addEventListener("visibilitychange", function () { if (!document.hidden) schTick(); });
+setInterval(function () { try { schTick(); } catch (e) {} }, 3000);
+/* ---------- the timetable itself: in the attendance tab of the teacher ---------- */
+function schTabAgain() { if (V.view === "tdash" && TD.tab === "att" && $("schbox") && !(document.activeElement && $("schbox").contains(document.activeElement) && /INPUT|SELECT/.test(document.activeElement.tagName))) schTab(); }
+function schTab() {
+  var host = $("admbody"), tid = TEACH && TEACH.id; if (!host || !tid) return; var S = schGet(tid), old = $("schbox"), E = SCH.edit && S.items.filter(function (x) { return x.id === SCH.edit; })[0];
+  var ids = Object.keys(P).filter(function (id) { return !isGuest(id); }).sort(function (a, b) { return (P[a].name || "").localeCompare(P[b].name || "", "he"); }), day = E ? E.d : (SCH.d === undefined ? Math.min(5, new Date().getDay()) : SCH.d);
+  var h = '<summary><b>מערכת שעות ותזכורות</b><span class="small">' + (S.items.length ? S.items.length + " שיעורים בשבוע" + (S.on ? "" : " · התזכורות כבויות") : "כשמגיעה השעה קופצת תזכורת על המסך") + '</span></summary><div class="schin"><p class="small">כשמגיעה השעה קופצת תזכורת עם השם, בלוח המורה ובכל מסך אחר, כל עוד התוכנה פתוחה.</p>' +
+    '<div class="row"><button type="button" class="chip" id="schon" aria-pressed="' + !!S.on + '">תזכורות: ' + (S.on ? "פועלות" : "כבויות") + '</button><button type="button" class="btn sm quiet" id="schtry">לראות תזכורת לדוגמה</button></div>' +
+    '<form id="schf" class="schf" novalidate><label class="field"><span>יום</span><select id="schd">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<option value="' + i + '"' + (day === i ? " selected" : "") + '>יום ' + SDNAME[i] + '</option>'; }).join("") + '</select></label><label class="field"><span>שעה</span><input type="time" id="schh" step="300" value="' + (E ? E.h : "") + '"></label>' +
+    '<label class="field"><span>מי נכנס</span><select id="schp"><option value="">בוחרים…</option>' + ids.map(function (id) { return '<option value="' + esc(id) + '"' + (E && E.p === id ? " selected" : "") + '>' + esc(P[id].name) + '</option>'; }).join("") + '<option value="*"' + (E && !(E.p && P[E.p]) ? " selected" : "") + '>משהו אחר (הדרכה, ישיבה…)</option></select></label><label class="field" id="schnw"' + (E && !(E.p && P[E.p]) ? "" : " hidden") + '><span>מה רשום</span><input id="schnm" maxlength="60" value="' + (E && !(E.p && P[E.p]) ? esc(E.n) : "") + '"></label>' +
+    '<div class="nav-row"><button class="btn primary" type="submit">' + (E ? "שמירת השינוי" : "הוספה") + '</button>' + (E ? '<button type="button" class="btn quiet" id="schcx">ביטול</button>' : "") + '</div><p class="small" role="status" id="schm">' + esc(SCH.msg) + '</p></form><div class="schw">' +
+    [0, 1, 2, 3, 4, 5, 6].map(function (d) {
+      var L = S.items.filter(function (x) { return x.d === d; }); if (!L.length) return "";
+      return '<section class="schd' + (d === new Date().getDay() ? " on" : "") + '"><h3>יום ' + SDNAME[d] + '</h3><ul>' + L.map(function (x) {
+        var p = x.p && P[x.p], off = p && sdOf(p) && sdOf(p).indexOf(d) < 0;
+        return '<li><b class="schhr">' + x.h + '</b><span class="schnm" data-private>' + esc(schName(x)) + '</span><span class="schbt"><button type="button" class="linkbtn" data-sche="' + esc(x.id) + '" aria-label="עריכת השיעור בשעה ' + x.h + '">עריכה</button><button type="button" class="linkbtn" data-schx="' + esc(x.id) + '" aria-label="מחיקת השיעור בשעה ' + x.h + '">מחיקה</button></span>' + (off ? '<span class="schoff small">היום הזה לא מסומן בימי הלימוד שלו. <button type="button" class="linkbtn" data-schd="' + esc(x.p) + ":" + d + '">להוסיף</button></span>' : "") + '</li>'; }).join("") + '</ul></section>'; }).join("") + '</div></div>';
+  var box = document.createElement("details"); box.id = "schbox"; box.className = "card ezbox schbox"; box.open = SCH.open || !!E; box.innerHTML = h; if (old) old.replaceWith(box); else host.insertBefore(box, host.firstChild); SCH.msg = "";
+  box.addEventListener("toggle", function () { SCH.open = box.open; });
+  function save(f) { var o = schGet(tid); f(o); schPut(tid, o); SCH.open = true; schTab(); }
+  $("schon").addEventListener("click", function () { save(function (o) { o.on = o.on ? 0 : 1; }); snd("tick"); });
+  $("schtry").addEventListener("click", function () { schHide(); var x = S.items[0] || { p: "", n: "שם התלמיד" }; schShow({ h: x.h || "09:30", late: 0, items: [{ p: x.p || "-", n: schName(x) }], next: S.items[1], k: "demo" }, true); });
+  $("schp").addEventListener("change", function () { $("schnw").hidden = this.value !== "*"; if (this.value === "*") $("schnm").focus(); });
+  if ($("schcx")) $("schcx").addEventListener("click", function () { SCH.edit = null; schTab(); });
+  $("schf").addEventListener("submit", function (e) {
+    e.preventDefault(); var d = +$("schd").value, hh = $("schh").value.slice(0, 5), p = $("schp").value, n = $("schnm").value.trim();
+    if (!/^\d\d:\d\d$/.test(hh)) { $("schm").textContent = "חסרה שעה."; $("schh").focus(); return; }
+    if (!p || (p === "*" && !n)) { $("schm").textContent = p ? "כותבים מה רשום בשעה הזאת." : "בוחרים מי נכנס."; $(p ? "schnm" : "schp").focus(); return; }
+    var id = SCH.edit; SCH.edit = null; SCH.d = d; SCH.msg = "נשמר.";
+    save(function (o) { o.items = o.items.filter(function (x) { return x.id !== id; }); o.items.push({ id: id || uid(), d: d, h: hh, p: p === "*" ? "" : p, n: p === "*" ? n : P[p].name }); }); snd("ok");
+  });
+  each("[data-sche]", function (b) { b.addEventListener("click", function () { SCH.edit = b.getAttribute("data-sche"); schTab(); $("schh").focus(); }); });
+  each("[data-schx]", function (b) { b.addEventListener("click", function () { if (b.getAttribute("data-c")) { var id = b.getAttribute("data-schx"); SCH.msg = "נמחק."; save(function (o) { o.items = o.items.filter(function (x) { return x.id !== id; }); }); } else { b.setAttribute("data-c", "1"); b.textContent = "למחוק? לוחצים שוב"; } }); });
+  each("[data-schd]", function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-schd").split(":"), p = P[a[0]]; if (!p) return; p.days = (p.days || []).concat(+a[1]).sort(); persist(a[0]); tAtt(); }); });
+}
+(function () { var o = tAtt; tAtt = function () { var r = o.apply(this, arguments); try { schTab(); } catch (e) { if (window.console) console.warn(e); } return r; }; })();
+/* ===== SCHED-END ===== */
 /* ===== EASY-BEGIN: simple screens. The teacher's dashboard, the learner's plan and the reading screen show first only what is needed now;
    every other tool stays, one press away. "תצוגה מלאה" (kept on this device) shows everything at once, as before. ===== */
 var EZ = { more: false, add: false, pl: false, plId: null, msg: "" };

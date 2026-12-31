@@ -5,7 +5,7 @@
    rows into it after sign-in and saves every change back to Supabase.
    ===================================================================== */
 var SB = { on: false, cli: null, user: null, admin: false, ro: false, last: {}, q: {}, t: null, busy: false, st: "ok", mode: "welcome", msg: "", ok: "", prev: null, adm: null };
-var SBMAP = /^(kx-profiles-v2|kx-class-[^#]+)$/, SBSYNC = /^(kx-|slm_teachers$|slm_asm|slm_stu$)/;
+var SBMAP = /^(kx-profiles-v2|kx-class-[^#]+)$/, SBSYNC = /^(kx-|slm_teachers$|slm_asm|slm_stu$|slm_sch_)/;
 var LSO = { get: Storage.prototype.getItem, set: Storage.prototype.setItem, rm: Storage.prototype.removeItem };
 /* a new password: at least 8 characters, with letters and digits */
 function sbPwBad(pw) { if (pw.length < 8) return "הסיסמה צריכה להכיל לפחות 8 תווים."; if (!/\d/.test(pw) || !/[^\d\s]/.test(pw)) return "הסיסמה צריכה לכלול גם אותיות וגם ספרות."; return ""; }
